@@ -41,7 +41,8 @@ export default function PublicHome() {
             <div className="pub-container pd-hero-inner">
               <div className="pd-hero-text">
                 <span className="pd-hero-unit">{unit}</span>
-                <h1>{overview ? `Công khai kết quả điều hành năm ${overview.year}` : 'Thông tin công khai'}</h1>
+                <h1>Công khai kết quả điều hành</h1>
+                {overview && <span className="pd-hero-year">Năm {overview.year}</span>}
                 {overview?.updatedAt && <span className="pd-hero-meta">Số liệu cập nhật ngày {date(overview.updatedAt)}</span>}
               </div>
             </div>
@@ -49,11 +50,11 @@ export default function PublicHome() {
         )}
         <nav className="pub-container pub-services" aria-label="Dịch vụ dành cho người dân">
           {[
-            { to: '/phan-anh', icon: <FormOutlined />, title: 'Gửi phản ánh', description: 'Góp ý, phản ánh vấn đề tại địa phương' },
-            { to: '/phan-anh?tab=tra-cuu', icon: <FileSearchOutlined />, title: 'Tra cứu phản ánh', description: 'Theo dõi tiến độ và kết quả xử lý' },
-            { to: '/phan-anh?tab=cong-khai', icon: <CheckCircleOutlined />, title: 'Kết quả đã công khai', description: 'Xem những phản ánh đã được giải quyết' },
+            { to: '/phan-anh', icon: <FormOutlined />, title: 'Gửi phản ánh', description: 'Góp ý về vấn đề tại địa phương', primary: true },
+            { to: '/phan-anh?tab=tra-cuu', icon: <FileSearchOutlined />, title: 'Tra cứu phản ánh', description: 'Theo dõi tiến độ xử lý', primary: false },
+            { to: '/phan-anh?tab=cong-khai', icon: <CheckCircleOutlined />, title: 'Kết quả công khai', description: 'Xem phản ánh đã giải quyết', primary: false },
           ].map(service => (
-            <Link key={service.to} to={service.to} className="pub-service">
+            <Link key={service.to} to={service.to} className={`pub-service${service.primary ? ' pub-service-primary' : ''}`}>
               <span className="pub-service-icon">{service.icon}</span>
               <span><strong>{service.title}</strong><span>{service.description}</span></span>
               <ArrowRightOutlined aria-hidden />

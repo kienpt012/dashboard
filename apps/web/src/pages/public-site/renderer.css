@@ -20,6 +20,39 @@
   gap: var(--pd-gap);
 }
 
+/* Lưới đọc và xem trước: chiều cao nội dung không phụ thuộc số hàng kéo thả. */
+.pd-responsive .pd-grid { grid-auto-rows: auto; align-items: start; }
+.pd-responsive .pd-card { scroll-margin-top: 80px; }
+.pd-responsive .pd-metrics { flex: initial; }
+.pd-responsive .pd-empty { flex: initial; min-height: 88px; }
+.pd-responsive .pd-head { margin-bottom: 16px; padding-bottom: 12px; }
+.pd-responsive .pd-head h2 { font-size: 21px; }
+.pd-responsive .pd-metric { padding: 14px 16px; gap: 4px; }
+.pd-responsive .pd-metric-icon { width: 28px; height: 28px; font-size: 15px; margin-bottom: 2px; }
+.pd-responsive .pd-metric strong { font-size: 28px; }
+.pd-responsive .pd-cta { flex: initial; padding: 22px 24px; gap: 16px; }
+.pd-responsive .pd-cta-text { flex: 1 1 280px; }
+.pd-responsive .pd-cta-button { flex-shrink: 0; border-radius: 10px; }
+.pd-title-toggle { display: none; }
+
+/* Theo thiết bị của renderer để khung Studio và trang thật có cùng bố cục. */
+.pd-device-mobile .pd-head { align-items: flex-start; flex-direction: column; gap: 6px; }
+.pd-device-mobile .pd-head h2 { font-size: 20px; }
+.pd-device-mobile .pd-meta { font-size: 12px; }
+.pd-device-mobile .pd-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pd-device-mobile .pd-metric { padding: 12px; }
+.pd-device-mobile .pd-metric-icon { display: none; }
+.pd-device-mobile .pd-metric > span:last-child { font-size: 13px; }
+.pd-device-mobile .pd-targets { grid-template-columns: minmax(0, 1fr); }
+.pd-device-mobile .pd-target .pd-title-long { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.pd-device-mobile .pd-target-expanded .pd-title-long { display: block; }
+.pd-device-mobile .pd-title-toggle { display: inline-block; align-self: flex-start; padding: 10px 0; min-height: 44px; border: 0; background: none; color: var(--pd-accent); font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+.pd-device-mobile .pd-cta { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px; }
+.pd-device-mobile .pd-cta-text { flex: initial; }
+.pd-device-mobile .pd-cta-text strong { font-size: 18px; }
+.pd-device-mobile .pd-cta-text span { font-size: 14px; }
+.pd-device-mobile .pd-cta-button { justify-content: center; border-radius: 10px; padding: 10px 12px; text-align: center; }
+
 .pd-card {
   display: flex;
   flex-direction: column;

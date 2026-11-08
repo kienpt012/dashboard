@@ -48,7 +48,7 @@
   width: 100%;
   max-width: var(--pub-width, 1200px);
   margin: 0 auto;
-  padding: 0 24px;
+  padding-inline: 24px;
 }
 
 .pub-header {
@@ -65,6 +65,9 @@
   gap: 24px;
   height: 64px;
 }
+
+.pub-brand { flex-shrink: 0; }
+.pub-actions .ant-btn { font-size: 14px; }
 
 .pub-brand {
   display: flex;
@@ -184,13 +187,19 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--ioc-color-primary-border);
+  padding: 18px 20px;
+  border: 1px solid var(--ioc-color-border-secondary);
   border-radius: 14px;
   background: var(--ioc-color-bg-container);
   color: var(--pub-heading);
-  box-shadow: 0 3px 12px rgb(15 23 42 / 4%);
+  box-shadow: 0 2px 6px rgb(15 23 42 / 3%);
 }
+
+.pub-service-primary {
+  border-color: var(--ioc-color-primary-border);
+  background: var(--ioc-color-primary-bg);
+}
+.pub-service-primary .pub-service-icon { color: #fff; background: var(--ioc-color-primary); }
 
 .pub-service:hover {
   color: var(--ioc-color-primary);
@@ -199,7 +208,7 @@
 }
 
 .pub-service > span:nth-child(2) { flex: 1; min-width: 0; }
-.pub-service strong { display: block; font-size: 18px; line-height: 1.4; }
+.pub-service strong { display: block; font-size: 17px; line-height: 1.4; }
 .pub-service strong + span { display: block; margin-top: 5px; color: var(--pub-muted); font-size: 14px; }
 .pub-service-icon {
   display: grid;
@@ -221,7 +230,7 @@
 }
 
 .pub-footer {
-  margin-top: 24px;
+  margin-top: 0;
   background: color-mix(in srgb, var(--ioc-color-primary) 88%, #0b1220);
   color: rgba(255, 255, 255, 0.86);
   font-size: 13px;
@@ -233,6 +242,8 @@
   gap: 24px;
   flex-wrap: wrap;
   padding-block: 28px;
+  padding-inline-end: 88px;
+  overflow-wrap: anywhere;
 }
 
 .pub-footer-inner > div {
@@ -258,19 +269,31 @@
 }
 
 @media (max-width: 767px) {
-  .pub-services { grid-template-columns: minmax(0, 1fr); }
-  .pub-service { flex-wrap: nowrap; }
+  .pub-services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+  .pub-service { flex-wrap: nowrap; gap: 10px; padding: 14px; border-radius: 12px; }
+  .pub-service-primary { grid-column: 1 / -1; }
+  .pub-service:not(.pub-service-primary) { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pub-service:not(.pub-service-primary) > .anticon { display: none; }
+  .pub-service strong { font-size: 16px; }
+  .pub-service strong + span { font-size: 13px; line-height: 1.5; margin-top: 3px; }
+  .pub-service-icon { width: 36px; height: 36px; font-size: 20px; border-radius: 10px; }
   .pub .ant-card-body { padding: 18px; }
   .pub .ant-card-head { padding-inline: 18px; }
   .pub-container {
-    padding: 0 16px;
+    padding-inline: 16px;
   }
   .pub-section {
     padding: 28px 0;
   }
   .pub-footer-meta {
     align-items: flex-start;
+    border-top: 1px solid rgb(255 255 255 / 20%);
+    padding-top: 16px;
   }
+  .pub-footer-inner { flex-direction: column; gap: 16px; padding-block: 24px 32px; padding-inline-end: 72px; }
+  .pub-brand { flex-shrink: 1; }
+  .pub-brand-text strong { font-size: 14px; }
+  .pub-brand-text span { font-size: 12px; }
 }
 
 /* Trang chủ công khai */
@@ -280,7 +303,7 @@
 }
 
 .pd-page-body {
-  padding-block: 28px 40px;
+  padding-block: 24px 32px;
 }
 
 .pd-hero {
@@ -294,18 +317,20 @@
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
-  padding-block: 36px 34px;
+  padding-block: 26px;
 }
 
 .pd-hero-text {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   min-width: 0;
   flex: 1 1 420px;
 }
 
 .pd-hero-unit {
+  flex-basis: 100%;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -316,16 +341,19 @@
 .pd-hero h1 {
   margin: 0;
   color: #fff;
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(24px, 2.6vw, 32px);
   font-weight: 700;
   line-height: 1.25;
   text-wrap: balance;
 }
 
 .pd-hero-meta {
+  flex-basis: 100%;
   font-size: 14px;
   opacity: 0.85;
 }
+
+.pd-hero-year { padding: 2px 10px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 6px; font-size: 14px; font-weight: 600; }
 
 .pd-hero-actions {
   display: flex;
@@ -359,8 +387,12 @@
 
 @media (max-width: 767px) {
   .pd-hero-inner {
-    padding-block: 26px 24px;
+    padding-block: 20px;
   }
+  .pd-hero-unit { font-size: 11px; letter-spacing: .04em; }
+  .pd-hero-meta { font-size: 12px; }
+  .pd-hero-year { font-size: 12px; }
+  .pd-page-body { padding-block: 16px 24px; }
   .pd-hero-actions,
   .pd-hero-actions > a,
   .pd-hero-actions .ant-btn {

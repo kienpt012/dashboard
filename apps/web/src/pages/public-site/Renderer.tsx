@@ -102,14 +102,16 @@ function Overview({ widget, data }: { widget: PublicDashboardWidget; data: Publi
 }
 
 function TargetCard({ target }: { target: PublicTarget }) {
+  const [expanded, setExpanded] = useState(false);
   const status = STATUS[target.status] ?? STATUS.NOT_STARTED;
   const progress = Math.max(0, Math.min(100, Math.round(target.progress)));
   return (
-    <article className="pd-target">
+    <article className={`pd-target${expanded ? ' pd-target-expanded' : ''}`}>
       <div className="pd-target-top">
         <span className={`pd-status ${status.tone}`}>{status.label}</span>
       </div>
-      <h3 title={target.title}>{target.title}</h3>
+      <h3 className={target.title.length > 110 ? 'pd-title-long' : undefined} title={target.title}>{target.title}</h3>
+      {target.title.length > 110 && <button className="pd-title-toggle" type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? 'Thu gọn tên chỉ tiêu' : 'Đọc đầy đủ tên chỉ tiêu'}</button>}
       <span className="pd-dept">
         <i style={{ background: target.departmentColor }} />
         {target.department}
@@ -461,7 +463,10 @@ export function useBreakpoint(forced?: PublicDashboardBreakpoint, desktopMin = 1
   return { ref, breakpoint: forced ?? breakpoint };
 }
 
-/** Trang công khai theo cấu hình: lưới 12/8/4 cột, các khối đặt theo bố cục đã lưu, hàng tự giãn theo nội dung. */
+/** Giữ thứ tự và độ rộng trong Studio, để các khối tiêu chuẩn cao theo nội dung.
+ * Mobile xếp liên tục một cột; HTML tùy biến vẫn giữ chiều cao để iframe hiển thị đúng.
+ * Studio dùng cùng renderer ở chế độ xem trước.
+ */
 export function PublicRenderer({ config, data, breakpoint: forced }: { config: PublicDashboardConfig; data: PublicDashboardData; breakpoint?: PublicDashboardBreakpoint }) {
   const { dark } = useThemeMode();
   const { hash } = useLocation();
@@ -481,8 +486,8 @@ export function PublicRenderer({ config, data, breakpoint: forced }: { config: P
   const byId = new Map(config.widgets.map(widget => [widget.id, widget]));
   const ordered = [...layout].sort((a, b) => a.y - b.y || a.x - b.x);
   return (
-    <div ref={ref} className="pd" style={themeStyle(config, dark)}>
-      <div className="pd-grid" style={{ '--cols': COLS[breakpoint] } as CSSProperties}>
+    <div ref={ref} className={`pd pd-responsive pd-device-${breakpoint}`} style={themeStyle(config, dark)}>
+      <div className="pd-grid" style={{ '--cols': breakpoint === 'mobile' ? 1 : COLS[breakpoint] } as CSSProperties}>
         {ordered.map(item => {
           const widget = byId.get(item.i);
           if (!widget) return null;
@@ -491,7 +496,10 @@ export function PublicRenderer({ config, data, breakpoint: forced }: { config: P
               key={widget.id}
               id={`khoi-${widget.id}`}
               className={`pd-card pd-w-${widget.type}`}
-              style={{ gridColumn: `${item.x + 1} / span ${Math.min(item.w, COLS[breakpoint])}`, gridRow: `${item.y + 1} / span ${item.h}` }}
+              style={{
+                gridColumn: breakpoint === 'mobile' ? '1 / -1' : `${item.x + 1} / span ${Math.min(item.w, COLS[breakpoint] - item.x)}`,
+                minHeight: widget.type === 'customHtml' ? item.h * ROW_HEIGHT + (item.h - 1) * GAP : undefined,
+              }}
             >
               <WidgetView widget={widget} data={data} colors={colors} />
             </section>
