@@ -22,9 +22,6 @@ export interface OllamaChatOptions {
   signal?: AbortSignal;
 }
 
-// Client gọi Ollama local. Mọi lời gọi model đều đi qua service này để thống nhất
-// cấu hình, timeout và không bao giờ log nội dung tài liệu.
-@Injectable()
 /** Ollama chạy nhưng không có model được cấu hình (bị xoá, chưa tạo): lỗi của cả lượt, không phải của một đoạn. */
 export class OllamaModelMissingError extends ServiceUnavailableException {
   constructor(readonly model: string) {
@@ -33,6 +30,9 @@ export class OllamaModelMissingError extends ServiceUnavailableException {
   }
 }
 
+// Client gọi Ollama local. Mọi lời gọi model đều đi qua service này để thống nhất
+// cấu hình, timeout và không bao giờ log nội dung tài liệu.
+@Injectable()
 export class OllamaService {
   private readonly logger = new Logger(OllamaService.name);
   readonly baseUrl: string;
@@ -40,6 +40,8 @@ export class OllamaService {
   readonly embedModel: string;
   readonly requestTimeoutMs: number;
   readonly numCtx: number;
+  /** OLLAMA_NUM_GPU: số lớp nạp lên GPU; 0 = chỉ CPU (máy GPU nhỏ, tránh Ollama tự chia model ra GPU rồi chậm hẳn). */
+  readonly numGpu: number | null;
   /** Thời gian chờ một lần hỏi /api/version. Máy thiếu RAM đang nạp model có thể trả lời chậm hơn 3 giây. */
   readonly healthTimeoutMs: number;
   /** Giữ model nạp sẵn giữa các lần gọi (B8, B11), vd "30m"; rỗng = mặc định của Ollama. */
@@ -54,8 +56,10 @@ export class OllamaService {
     // Trên GPU 4GB (~10 tok/s), một chunk nhiều chỉ tiêu có thể cần sinh >2000 token
     // (~4 phút). Job chạy nền nên timeout dài là an toàn; lời gọi ngắn (Copilot định
     // tuyến intent) tự kết thúc sớm hơn nhiều.
-    this.requestTimeoutMs = boundedInteger(config.get<string>('OLLAMA_TIMEOUT_MS'), 480_000, 30_000, 900_000);
+    this.requestTimeoutMs = boundedInteger(config.get<string>('OLLAMA_TIMEOUT_MS'), 480_000, 30_000, 3_600_000);
     this.numCtx = boundedInteger(config.get<string>('OLLAMA_NUM_CTX'), 4096, 2048, 32_768);
+    const numGpu = (config.get<string>('OLLAMA_NUM_GPU') ?? '').trim();
+    this.numGpu = /^\d{1,3}$/.test(numGpu) ? Number(numGpu) : null;
     this.healthTimeoutMs = boundedInteger(config.get<string>('OLLAMA_HEALTH_TIMEOUT_MS'), 10_000, 1_000, 120_000);
     const keepAlive = (config.get<string>('OLLAMA_KEEP_ALIVE') ?? '').trim();
     this.keepAlive = /^-?\d+(\.\d+)?(ms|s|m|h)?$/.test(keepAlive) ? keepAlive : null;
@@ -100,7 +104,8 @@ export class OllamaService {
   ): Promise<OllamaChatResult> {
     const startedAt = Date.now();
     const model = options?.model || this.extractModel;
-    const timeoutMs = boundedInteger(options?.timeoutMs, this.requestTimeoutMs, 1_000, 900_000);
+    // Máy chỉ có CPU (3–5 token/giây) có thể cần hơn 15 phút cho một đoạn dày: OLLAMA_TIMEOUT_MS đặt được tới 60 phút.
+    const timeoutMs = boundedInteger(options?.timeoutMs, this.requestTimeoutMs, 1_000, 3_600_000);
     // Dùng stream để tránh trần headersTimeout 300s của undici (fetch Node):
     // với stream, header trả về ngay và token chảy liên tục nên chỉ còn giới hạn
     // tổng thời gian do AbortSignal kiểm soát.
@@ -118,6 +123,7 @@ export class OllamaService {
           options: {
             temperature: options?.temperature ?? 0.1,
             num_ctx: options?.numCtx ?? this.numCtx,
+            ...(this.numGpu !== null ? { num_gpu: this.numGpu } : {}),
           },
           messages,
         }),

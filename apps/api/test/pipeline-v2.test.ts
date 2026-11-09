@@ -712,3 +712,55 @@ test('Ollama mất model (404 not found): báo lỗi riêng, job dừng thay vì
   );
   assert.equal(written, false, 'không ghi đè đề xuất cũ bằng kết quả của luật');
 });
+
+test('@Injectable() gắn ngay vào class service (chèn class khác vào giữa làm API sập khi khởi động)', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const dir = join(__dirname, '../src');
+  for (const file of readdirSync(dir).filter(name => name.endsWith('.ts'))) {
+    const lines = readFileSync(join(dir, file), 'utf8').split('\n');
+    lines.forEach((line, index) => {
+      if (line.trim() !== '@Injectable()') return;
+      const next = lines.slice(index + 1).find(candidate => candidate.trim() && !candidate.trim().startsWith('//'));
+      assert.match(next ?? '', /^export class \w+(Service|Worker|Controller|Guard|Gateway|Provider|Scheduler|Store|Client|Repository|Interceptor|Filter|Strategy|Registry|Runner|Processor|Monitor|Queue)?\b(?! extends \w*Exception)/, `${file}:${index + 1}`);
+      assert.doesNotMatch(next ?? '', /extends \w*(Exception|Error)\b/, `${file}:${index + 1} gắn @Injectable() vào class lỗi`);
+    });
+  }
+});
+
+test('OLLAMA_NUM_GPU=0 gửi num_gpu cho Ollama (chạy chỉ CPU); bỏ trống thì không gửi', async () => {
+  const { OllamaService } = await import('../src/ollama');
+  const originalFetch = globalThis.fetch;
+  const bodies: any[] = [];
+  globalThis.fetch = (async (_url: string, init: any) => {
+    bodies.push(JSON.parse(init.body));
+    return new Response('{"message":{"content":"{}"},"done":true}\n', { status: 200 });
+  }) as typeof fetch;
+  try {
+    await new OllamaService(new ConfigService({ OLLAMA_NUM_GPU: '0' })).chatStructured([{ role: 'user', content: 'x' }], {}).catch(() => undefined);
+    await new OllamaService(new ConfigService({})).chatStructured([{ role: 'user', content: 'x' }], {}).catch(() => undefined);
+    assert.equal(bodies[0].options.num_gpu, 0);
+    assert.equal('num_gpu' in bodies[1].options, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('B7: đoạn ngắn nhưng dày chỉ tiêu (mục (1)–(13) liền nhau) được tách theo câu để Qwen trả lời kịp', async () => {
+  const { splitByNumberDensity, countTargetNumbers, resolveChunkingOptions } = await import('../src/structured-chunking');
+  const dense = '(1) Tốc độ tăng trưởng tổng sản phẩm trên địa bàn (GRDP) trên 10%; GRDP/người đạt 9.800 USD/người. '
+    + '(2) Tổng vốn đầu tư xã hội chiếm bình quân khoảng 30% trong GRDP. (3) Tỷ trọng đóng góp của TFP vào GRDP đạt khoảng 60%. '
+    + '(4) Tỷ trọng kinh tế số chiếm từ 30% GRDP. (5) Tổng chi cho R&D đạt 2 - 3% GRDP, bố trí ít nhất 4 - 5% tổng chi ngân sách cho khoa học. '
+    + '(6) Tốc độ tăng năng suất lao động bình quân khoảng 7,5%/năm. '
+    + '(7) Đạt 35 giường bệnh/10.000 dân, 18 bác sĩ/10.000 dân và 31 điều dưỡng/10.000 dân. '
+    + '(8) Người dân được khám sức khỏe định kỳ ít nhất 01 lần. (9) Tỉ lệ người dân tham gia bảo hiểm y tế ≥ 95%. '
+    + '(10) Tỉ lệ trường đạt chuẩn quốc gia: Mầm non 38%; Tiểu học 35,3%; Trung học cơ sở 42%; Trung học phổ thông 37,7%.';
+  assert.equal(countTargetNumbers(dense), 22, "số thứ tự (n) và năm không tính");
+  const parts = splitByNumberDensity(dense, 12);
+  assert.ok(parts.length >= 2, `tách thành ${parts.length} đoạn`);
+  assert.ok(parts.every(part => countTargetNumbers(part) <= 12));
+  assert.equal(parts.join(' ').replace(/\s+/g, ' '), dense.replace(/\s+/g, ' '), 'không mất chữ, giữ thứ tự');
+  assert.deepEqual(splitByNumberDensity('Tổng thu đạt ít nhất 125,5 tỷ đồng so với năm 2025.', 12).length, 1);
+  assert.equal(resolveChunkingOptions({}).maxNumbersPerChunk, 12);
+  assert.equal(resolveChunkingOptions({ CHUNK_MAX_NUMBERS: '8' }).maxNumbersPerChunk, 8);
+});
