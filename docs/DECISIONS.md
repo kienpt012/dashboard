@@ -150,6 +150,15 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
 - **Câu hỏi mở**: CER của VietOCR trên dataset1, ngưỡng gộp hai bộ đọc, ngưỡng B14 trên vài trăm cặp đã gán nhãn, thời
   gian mỗi trang trên CPU máy chủ, dung lượng image ocr-service.
 
+## D-016 · 2026-11-05 · Luật chỉ thay Qwen khi Qwen lỗi, bỏ bổ khuyết mặc định (sửa D-007; chốt 11/11)
+
+- Chạy thử trên máy người dùng (QĐ 015 mẫu, Qwen gốc và bản fine-tune): Qwen bắt 29–30/30 chỉ tiêu, còn mọi ứng viên
+  thừa của bản fine-tune đều do luật bổ khuyết thêm vào từ câu số liệu nền ("Số liệu nền năm 2025 là 80 hộ", "Kết quả
+  cân, đo…"). Bổ khuyết theo giá trị số không phân biệt được chỉ tiêu với số liệu nền.
+- Đoạn Qwen đọc được thì chỉ lấy kết quả Qwen. Luật vẫn chạy đầy đủ khi Qwen lỗi, hết giờ, Ollama tắt hoặc đoạn vượt
+  trần `EXTRACTION_MAX_LLM_CHUNKS` (graceful degradation của D-007 giữ nguyên).
+- `EXTRACTION_RULE_FILL_IN=true` bật lại bổ khuyết kiểu D-007 cho máy chỉ có model yếu.
+
 
 ## D-017 · 2026-11-06 · Thứ tự, số thứ tự, nhóm và lĩnh vực của đề xuất lấy từ cấu trúc văn bản
 
@@ -203,3 +212,26 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   nguyên thì không tính là sửa. Chuyên viên sửa thành ">= 130" thì lưu `targetText`, màn hình chỉ tiêu ghép thêm
   đơn vị tính. Không ghi vào CSDL lúc bóc tách để các màn hình đang hiển thị `targetText` không mất đơn vị.
 - **Câu hỏi mở**: đánh giá hoàn thành theo ký hiệu chưa làm; "khoảng X" tính đạt từ mức nào chờ người dùng chốt.
+
+## D-020 · 2026-11-11 · Kiểm tra đủ mục: đếm mục đánh số trong văn bản, hỏi lại Qwen các mục thiếu
+
+- **Bối cảnh**: VB-2026-0008 hai lần mất chỉ tiêu (mục (1)–(13), rồi (22)–(26)) mà lượt trích xuất vẫn báo hoàn tất;
+  chỉ phát hiện khi so tay với PDF. B10 kiểm từng bản ghi nên không thấy bản ghi không tồn tại.
+- **Chọn**: `extraction-completeness.ts` đếm các mục "(n)" (đầu dòng hoặc sau dấu kết câu) và hàng bảng có ô STT trong
+  từng đoạn; mục có số liệu mục tiêu (bỏ số hiệu văn bản, điều khoản) mà không đề xuất nào trích từ đó là mục thiếu.
+  Qwen được hỏi lại một lần với đoạn rút gọn chỉ gồm các mục thiếu (tối đa `EXTRACTION_RECHECK_MAX` lần mỗi văn bản);
+  bản ghi tìm được ở lượt hỏi lại có cảnh báo riêng. Mục vẫn thiếu ghi vào ghi chú của lượt ("trang 3 mục (22): …") và
+  `stats.missingItems` cho người duyệt đối chiếu.
+- **Giới hạn**: chỉ áp dụng cho đoạn Qwen đọc được; văn bản không đánh số thì không kiểm được (đợt 2: kiểm "số chưa
+  được trích"). Mục có số nhưng không phải chỉ tiêu sẽ thành ghi chú thừa, chấp nhận vì chỉ là nhắc đối chiếu.
+
+## D-021 · 2026-11-11 · Nhớ kết quả Qwen theo đoạn
+
+- **Bối cảnh**: trên CPU, Qwen chiếm khoảng 97% thời gian (VB-2026-0008: 2.068 giây cho 40 đoạn, đọc file 36 giây). Mỗi
+  lần sửa code rồi "Đọc lại" là chạy lại cả 35 phút dù phần lớn đoạn không đổi.
+- **Chọn**: bảng `LlmExtractionCache` lưu câu trả lời thô của Qwen, khoá bằng SHA-256 của mọi thứ quyết định câu trả
+  lời ở temperature 0: phiên bản prompt, tên model, digest của model trong Ollama, schema, và toàn bộ tin nhắn gửi đi.
+  Lưu câu trả lời thô (không lưu bản ghi đã làm sạch) để các sửa đổi ở bước làm sạch, B10, nhóm, ký hiệu vẫn có hiệu
+  lực khi đọc lại. Không hỏi được digest thì không nhớ; câu trả lời hỏng JSON không được lưu.
+- **Vệ sinh dữ liệu**: dòng gắn với văn bản tạo ra nó và bị xoá cùng văn bản; quá `EXTRACTION_LLM_CACHE_DAYS` (mặc định
+  90) thì bỏ. Đặt 0 để tắt, ví dụ khi cần đo thời gian chạy thật.

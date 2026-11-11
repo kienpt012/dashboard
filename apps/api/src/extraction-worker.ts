@@ -22,7 +22,7 @@ import {
   type ParsedDocument,
   type ParsedPage,
 } from './document-processing';
-import { EXTRACTION_PROMPT_VERSION, LlmIndicatorExtractor, type LlmExtractedIndicator } from './extraction-llm';
+import { EXTRACTION_PROMPT_VERSION, LlmIndicatorExtractor, type LlmExtractedIndicator, type LlmResultCache } from './extraction-llm';
 import {
   chunkLikelyHasIndicators,
   detectDeadline,
@@ -45,6 +45,8 @@ import {
 import { adjustedConfidence, validateConsistency, validateRecord, type ValidationFlag, type ValidationRecord } from './extraction-validation';
 import { dot, IndicatorMatcher, normalizeVector } from './indicator-matching';
 import { diceSimilarity, matchDepartmentByName } from './matching';
+import { detectThreshold } from './target-threshold';
+import { describeMissing, missingItems, recheckText } from './extraction-completeness';
 import {
   OcrServiceClient,
   OcrServiceUnavailableError,
@@ -117,6 +119,12 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
   private readonly maxAttempts: number;
   private readonly maxOcrPages: number;
   private readonly maxLlmChunks: number;
+  /** D-007 cũ: thêm ứng viên luật vào cả đoạn Qwen đã đọc được. Mặc định tắt (D-016): chỉ dùng luật khi Qwen lỗi. */
+  private readonly ruleFillIn: boolean;
+  /** Số lần tối đa hỏi lại Qwen cho các mục đánh số còn thiếu trong một văn bản (kiểm tra đủ mục); 0 = chỉ ghi chú. */
+  private readonly recheckMax: number;
+  /** Nhớ kết quả Qwen theo đoạn để "Đọc lại" không gọi lại Qwen cho đoạn không đổi; số ngày giữ (0 = tắt). */
+  private readonly llmCacheDays: number;
   private readonly llmExtractor: LlmIndicatorExtractor;
   private readonly ocrClient: OcrServiceClient;
   private readonly matcher: IndicatorMatcher;
@@ -134,6 +142,9 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     // Tài liệu hàng trăm trang: mỗi đoạn LLM tốn 2–5 phút GPU nên phải có trần;
     // đoạn vượt trần vẫn được bộ luật xử lý và job ghi chú rõ để người dùng biết.
     this.maxLlmChunks = parseBoundedInteger(config.get<string>('EXTRACTION_MAX_LLM_CHUNKS'), 40, 1, 500);
+    this.ruleFillIn = (config.get<string>('EXTRACTION_RULE_FILL_IN') ?? '').trim().toLowerCase() === 'true';
+    this.recheckMax = parseBoundedInteger(config.get<string>('EXTRACTION_RECHECK_MAX'), 10, 0, 100);
+    this.llmCacheDays = parseBoundedInteger(config.get<string>('EXTRACTION_LLM_CACHE_DAYS'), 90, 0, 3650);
     this.llmExtractor = new LlmIndicatorExtractor(ollama);
     this.ocrClient = new OcrServiceClient();
     this.matcher = new IndicatorMatcher(prisma, ollama);
@@ -690,6 +701,32 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     return result.map((value, index) => value ?? categoryByKeywords(items[index].modelCategory));
   }
 
+  /**
+   * Bộ nhớ kết quả Qwen theo đoạn cho một lượt. Khoá gồm digest của model trong Ollama, nên tạo lại model cùng tên từ
+   * trọng số khác thì không dùng nhầm kết quả cũ; không hỏi được digest hoặc EXTRACTION_LLM_CACHE_DAYS=0 thì không nhớ.
+   */
+  private async openLlmCache(documentId: string, signal: AbortSignal): Promise<{ store: LlmResultCache; modelDigest: string } | undefined> {
+    if (!this.llmCacheDays || typeof this.ollama.modelDigest !== 'function') return undefined;
+    const modelDigest = await this.ollama.modelDigest(this.ollama.extractModel, signal);
+    if (!modelDigest) return undefined;
+    const cutoff = new Date(Date.now() - this.llmCacheDays * 86_400_000);
+    await this.prisma.llmExtractionCache.deleteMany({ where: { createdAt: { lt: cutoff } } }).catch(() => undefined);
+    const store: LlmResultCache = {
+      get: async (key) => {
+        const row = await this.prisma.llmExtractionCache.findUnique({ where: { key }, select: { content: true, createdAt: true } });
+        return row && row.createdAt >= cutoff ? row.content : null;
+      },
+      put: async (key, entry) => {
+        await this.prisma.llmExtractionCache.upsert({
+          where: { key },
+          create: { key, model: entry.model, content: entry.content, durationMs: entry.durationMs, documentId },
+          update: { model: entry.model, content: entry.content, durationMs: entry.durationMs, createdAt: new Date() },
+        });
+      },
+    };
+    return { store, modelDigest };
+  }
+
   /** Gia hạn lease job trích xuất giữa hai lần gọi Qwen (một đoạn có thể gọi hai lần, mỗi lần tới 8 phút). */
   private async touchExtractJob(job: ClaimedJob, chunksDone?: number): Promise<void> {
     const touched = await this.prisma.extractionJob.updateMany({
@@ -788,8 +825,14 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       llmCapped: 0,
       ruleFallbackChunks: 0,
       llmMs: 0,
+      recheckCalls: 0,
+      recheckRecovered: 0,
+      llmCached: 0,
     };
+    const llmCache = llmAvailable ? await this.openLlmCache(document.id, signal) : undefined;
     let llmChunksUsed = 0;
+    // Mục đánh số có số liệu mà sau khi hỏi lại vẫn không có đề xuất nào: ghi vào ghi chú của lượt cho người duyệt.
+    const missingNotes: string[] = [];
 
     for (const [index, chunk] of chunks.entries()) {
       throwIfAborted(signal);
@@ -823,8 +866,9 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
               documentTitle: document.title,
               docNumber: document.docNumber,
               defaultYear: document.year,
-            }, signal, () => this.touchExtractJob(job));
+            }, signal, () => this.touchExtractJob(job), llmCache);
             stats.llmMs += result.durationMs;
+            if (result.cached) stats.llmCached += 1;
             if (result.retried) stats.llmRetried += 1;
             if (result.parseError) {
               stats.llmParseErrors += 1;
@@ -848,12 +892,46 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
             );
           }
         }
+        if (llmOk) {
+          // Kiểm tra đủ mục: mục "(22)…" hay hàng STT có số liệu mà Qwen không trích thì hỏi lại riêng các mục đó.
+          const refs = () => llmResults.map(item => ({ sourceQuote: item.sourceQuote, targetValue: item.targetValue, ordinal: item.ordinal }));
+          let missing = missingItems(chunk.text, chunk.kind, refs());
+          if (missing.length && stats.recheckCalls < this.recheckMax) {
+            stats.recheckCalls += 1;
+            try {
+              const again = await this.llmExtractor.extractFromChunk(recheckText(chunk.text, chunk.kind, missing), {
+                documentTitle: document.title,
+                docNumber: document.docNumber,
+                defaultYear: document.year,
+              }, signal, () => this.touchExtractJob(job), llmCache);
+              stats.llmMs += again.durationMs;
+              if (!again.parseError) {
+                const body = chunkBody(chunk.text);
+                const gaps = missing;
+                const recovered = again.indicators.filter((item) => {
+                  const position = locateQuote(body, item.sourceQuote, item.targetValue);
+                  return position !== null && gaps.some(gap => position >= gap.start && position < gap.end);
+                });
+                for (const item of recovered) item.warnings.push('Mục này Qwen bỏ sót ở lượt đầu, được trích ở lượt hỏi lại (kiểm tra đủ mục).');
+                stats.recheckRecovered += recovered.length;
+                llmResults = [...llmResults, ...recovered];
+                missing = missingItems(chunk.text, chunk.kind, refs());
+              }
+            } catch (error) {
+              throwIfAborted(signal);
+              if (error instanceof OllamaModelMissingError) throw error;
+              this.logger.warn(`Hỏi lại mục thiếu lỗi ở đoạn ${chunk.chunkIndex} của tài liệu ${document.id}: ${error instanceof Error ? error.name : 'unknown'}`);
+            }
+          }
+          for (const item of missing) missingNotes.push(describeMissing(item, chunk.pageFrom));
+        }
         if (!llmOk) stats.ruleFallbackChunks += 1;
         for (const item of llmResults) {
           pending.push({ chunk, method: ExtractionMethod.LLM, payload: item, fallbackReason: null, repaired });
         }
-        // Luật bổ khuyết: chỉ thêm khi LLM không tìm được mục có cùng giá trị trong đoạn.
-        for (const item of ruleResults) {
+        // Đoạn Qwen đọc được thì tin Qwen (D-016): luật bắt cả câu số liệu nền ("năm 2025 là 80 hộ") thành ứng viên rác.
+        // Luật chỉ thay Qwen khi Qwen lỗi/tắt/vượt trần; EXTRACTION_RULE_FILL_IN=true bật lại bổ khuyết kiểu D-007.
+        for (const item of llmOk && !this.ruleFillIn ? [] : ruleResults) {
           const covered = llmResults.some(llmItem =>
             llmItem.targetValue !== null
             && item.targetValue !== null
@@ -894,7 +972,12 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         && item.payload.targetValue !== null
         && Math.abs(kept.payload.targetValue - item.payload.targetValue) < 1e-9
         && (kept.payload.unit ?? '').toLowerCase().trim() === (item.payload.unit ?? '').toLowerCase().trim());
-      if (!nearDuplicate) deduplicated.push(item);
+      // "đạt 2 - 3% GRDP" đôi khi ra thêm một bản ghi lấy cận trên (3): cùng đoạn, tên giống, giá trị là cận của
+      // khoảng mà bản ghi kia đã mang thì bỏ.
+      if (nearDuplicate || deduplicated.some(kept => isRangeBoundDuplicate(kept, item))) continue;
+      const bound = deduplicated.findIndex(kept => isRangeBoundDuplicate(item, kept));
+      if (bound >= 0) deduplicated.splice(bound, 1);
+      deduplicated.push(item);
     }
     const seenKeys = new Set<string>();
     const distinct = deduplicated.filter((item) => {
@@ -1045,6 +1128,12 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       stats.llmCapped
         ? `Tài liệu lớn: ${stats.llmCapped} đoạn vượt trần ${this.maxLlmChunks} đoạn gửi Qwen nên dùng bộ luật. Tăng EXTRACTION_MAX_LLM_CHUNKS nếu cần đọc sâu hơn.`
         : null,
+      stats.llmCached
+        ? `${stats.llmCached}/${stats.llmChunks} đoạn dùng lại kết quả Qwen đã lưu (nội dung, model và prompt không đổi).`
+        : null,
+      missingNotes.length
+        ? `Còn ${missingNotes.length} mục đánh số có số liệu nhưng chưa có đề xuất, cần đối chiếu với văn bản: ${missingNotes.slice(0, 8).join('; ')}${missingNotes.length > 8 ? '; …' : ''}.`
+        : null,
       matching.method === 'dice' && unique.length
         ? `Không nhúng được bằng ${this.ollama.embedModel}: so trùng theo chữ thay vì theo nghĩa.`
         : null,
@@ -1056,6 +1145,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       byMethod: countBy(candidateRows.map(row => row.extractionMethod)),
       ruleFallbackCandidates: unique.filter(item => item.fallbackReason).length,
       validation: ruleCounts,
+      missingItems: missingNotes.slice(0, 30),
       flaggedCandidates: candidateRows.filter(row => row.validationFlags !== undefined).length,
       matchMethod: matching.method,
       matchClasses: countBy(candidateRows.map(row => row.matchClass ?? 'MOI')),
@@ -1331,4 +1421,19 @@ export function resolveFrequency(model: TargetFrequency | null | undefined, quot
   const detected = detectFrequency(quote ?? '');
   if (detected.frequency || detected.warning) return detected.frequency;
   return targetYear ? TargetFrequency.YEARLY : null;
+}
+
+/**
+ * `bound` chỉ là cận trên của khoảng giá trị mà `range` đã mang ("2 - 3%" và bản ghi lẻ "3%"): cùng đoạn, tên rất
+ * giống, câu trích của `range` đọc ra khoảng có cận trên bằng giá trị của `bound`.
+ */
+export function isRangeBoundDuplicate(
+  range: { chunk: { id: string }; payload: { name: string; targetValue: number | null; sourceQuote?: string | null } },
+  bound: { chunk: { id: string }; payload: { name: string; targetValue: number | null; sourceQuote?: string | null } },
+): boolean {
+  if (range.chunk.id !== bound.chunk.id || range.payload.targetValue === null || bound.payload.targetValue === null) return false;
+  if (diceSimilarity(range.payload.name, bound.payload.name) < 0.8) return false;
+  const threshold = detectThreshold(range.payload.sourceQuote, range.payload.targetValue);
+  if (threshold?.operator !== 'range' || threshold.upper === null) return false;
+  return Math.abs(threshold.upper - bound.payload.targetValue) < 1e-9;
 }

@@ -12,7 +12,7 @@ import {
   yearOnlyFromComparison,
   type ValidationRecord,
 } from '../src/extraction-validation';
-import { ExtractionWorker, formIndicators, resolveFrequency, resolveSourceElements } from '../src/extraction-worker';
+import { ExtractionWorker, formIndicators, isRangeBoundDuplicate, resolveFrequency, resolveSourceElements } from '../src/extraction-worker';
 import { parseSectionHeader } from '../src/extraction-llm';
 import {
   classifyMatch,
@@ -40,6 +40,7 @@ import {
   resolveChunkingOptions,
   splitByNumberDensity,
   splitInlineStructure,
+  stripWatermark,
 } from '../src/structured-chunking';
 
 const options = resolveChunkingOptions({});
@@ -817,4 +818,222 @@ test('B7: mục bị tách theo mật độ số mang lại số thứ tự và 
   assert.ok(parts.length >= 2);
   for (const part of parts.slice(1)) assert.match(part, /^\(10\) Tỷ lệ huy động trẻ trong độ tuổi đi học …/);
   assert.match(parts[parts.length - 1], /37,7%/);
+});
+
+
+test('B7: chữ in mờ "MẪU - DỰ THẢO" không cắt mục (13) thành nhóm riêng', () => {
+  assert.equal(stripWatermark('(13) Tỉ lệ học sinh MẪU - DỰ THẢO sinh viên'), '(13) Tỉ lệ học sinh sinh viên');
+  assert.equal(stripWatermark('Ý kiến góp ý dự thảo nghị quyết'), 'Ý kiến góp ý dự thảo nghị quyết');
+  assert.deepEqual(classifyLine('(13) Tỉ lệ học sinh, sinh viên', 'heading'), { rank: 8, heading: false });
+  assert.deepEqual(classifyLine('(1) Chỉ tiêu về kinh tế', 'paragraph'), { rank: 8, heading: true });
+  const chunks = chunkStructuredPages([{
+    page: 2,
+    elements: [
+      el('p2-e0', 'paragraph', 'b) Chỉ tiêu văn hóa - xã hội'),
+      el('p2-e1', 'paragraph', '(12) Tỷ lệ lao động qua đào tạo đạt 90%.'),
+      el('p2-e2', 'heading', '(13) Tỉ lệ học sinh, sinh viên MẪU - DỰ THẢO'),
+      el('p2-e3', 'paragraph', 'được học tiếng Anh đạt 80%.'),
+    ],
+  }], options);
+  const item = chunks.find(chunk => /80%/.test(chunk.text))!;
+  assert.match(item.headingPath.join(' > '), /b\) Chỉ tiêu văn hóa - xã hội$/);
+  assert.doesNotMatch(item.text, /DỰ THẢO/);
+});
+
+test('bỏ bản ghi lẻ lấy cận trên của khoảng "2 - 3%"', () => {
+  const range = { chunk: { id: 'c1' }, payload: { name: 'Tổng chi xã hội cho nghiên cứu phát triển', targetValue: 2, sourceQuote: 'Tổng chi xã hội cho nghiên cứu phát triển đạt 2 - 3% GRDP' } };
+  const bound = { chunk: { id: 'c1' }, payload: { name: 'Tổng chi xã hội cho nghiên cứu phát triển', targetValue: 3, sourceQuote: 'đạt 2 - 3% GRDP' } };
+  assert.equal(isRangeBoundDuplicate(range, bound), true);
+  assert.equal(isRangeBoundDuplicate(bound, range), false);
+  assert.equal(isRangeBoundDuplicate(range, { ...bound, chunk: { id: 'c2' } }), false);
+});
+
+test('Worker B8 (D-016): đoạn Qwen đọc được thì không thêm ứng viên luật, trừ khi bật EXTRACTION_RULE_FILL_IN', async () => {
+  const chunkText = '[Mục: Điều 2 > 1. Chỉ tiêu kinh tế]\n(1) Phấn đấu thu ngân sách nhà nước đạt 1.200 tỷ đồng. (2) Tỷ lệ hộ nghèo giảm còn dưới 1,5%.';
+  const llmItem = {
+    indicatorName: 'Tỷ lệ hộ nghèo', ordinalNumber: '2', parentIndicator: null, description: null, category: 'kinh tế',
+    targetValue: 1.5, unit: '%', valueDirection: 'LOWER_IS_BETTER', reportingFrequency: null, deadline: null, targetYear: 2026,
+    responsibleDepartment: null, coordinatingDepartments: null, legalBasis: null,
+    sourceQuote: '(2) Tỷ lệ hộ nghèo giảm còn dưới 1,5%.', confidence: 0.9,
+    fieldConfidence: { name: 0.9, targetValue: 0.9, unit: 0.9, frequency: 0.5, deadline: 0.5, responsibleDepartment: 0.5 },
+  };
+  async function run(env: Record<string, string>) {
+    const workerRef: { id?: string } = {};
+    let created: any[] = [];
+    const tx = {
+      extractionJob: { updateMany: async () => ({ count: 1 }), findUnique: async () => null },
+      indicatorCandidate: { deleteMany: async () => ({}), createMany: async ({ data }: any) => { created = data; } },
+    };
+    const prisma = {
+      extractionJob: {
+        findUnique: async () => ({ status: 'PROCESSING', lockedBy: workerRef.id, cancelRequestedAt: null }),
+        updateMany: async () => ({ count: 1 }),
+      },
+      sourceDocument: { findUnique: async () => ({ id: 'doc-1', title: 'KH 15', docNumber: '15/KH-UBND', year: 2026, status: 'PROCESSED' }) },
+      documentChunk: {
+        findMany: async () => [
+          { id: 'c1', chunkIndex: 0, pageFrom: 1, pageTo: 1, text: chunkText, kind: 'section', hasDigits: true, headingPath: ['Điều 2'], elementIds: ['p1-e2'], leadSentence: null },
+        ],
+      },
+      documentPage: { findMany: async () => [{ pageNumber: 1, elements: [el('p1-e2', 'paragraph', chunkText.split('\n')[1])] }] },
+      localityProfile: { findUnique: async () => null },
+      department: { findMany: async () => [] },
+      ...fakeEmbeddingPrisma([]),
+      $transaction: async (fn: any) => fn(tx),
+    };
+    const ollama = {
+      ...fakeOllama(),
+      extractModel: 'qwen3-chitieu:v2',
+      numCtx: 8192,
+      isAvailable: async () => true,
+      chatStructured: async () => ({ content: JSON.stringify({ indicators: [llmItem] }), model: 'qwen3-chitieu:v2', durationMs: 5 }),
+    };
+    const worker = new ExtractionWorker(prisma as any, ollama as any, new ConfigService({ EXTRACTION_MAX_LLM_CHUNKS: '10', ...env })) as any;
+    workerRef.id = worker.workerId;
+    await worker.processExtractJob(
+      { id: 'job-3', documentId: 'doc-1', kind: ExtractionJobKind.INDICATOR_EXTRACT, attempts: 1, createdById: 'u1' },
+      new AbortController().signal,
+    );
+    return created;
+  }
+  const strict = await run({});
+  assert.deepEqual(strict.map((c: any) => c.extractionMethod), [ExtractionMethod.LLM]);
+  const fillIn = await run({ EXTRACTION_RULE_FILL_IN: 'true' });
+  assert.ok(fillIn.some((c: any) => c.extractionMethod === ExtractionMethod.RULE_BASED && c.targetValue === 1200), 'bật lại D-007 thì luật bổ khuyết 1.200 tỷ');
+});
+
+test('Worker B8 (đủ mục): mục đánh số Qwen bỏ sót được hỏi lại riêng; vẫn thiếu thì ghi vào ghi chú của lượt', async () => {
+  const chunkText = '[Mục: Điều 3 > d) Chỉ tiêu]\n(21) Tỷ lệ hài lòng của người dân đạt 95%. (22) Tỷ lệ hồ sơ trực tuyến đạt 80%. (23) Tỷ lệ số hóa hồ sơ đạt 70%.';
+  const item = (ordinal: string, name: string, value: number) => ({
+    indicatorName: name, ordinalNumber: ordinal, parentIndicator: null, description: null, category: null,
+    targetValue: value, unit: '%', valueDirection: 'HIGHER_IS_BETTER', reportingFrequency: null, deadline: null, targetYear: 2026,
+    responsibleDepartment: null, coordinatingDepartments: null, legalBasis: null,
+    sourceQuote: `(${ordinal}) ${name} đạt ${value}%.`, confidence: 0.9,
+    fieldConfidence: { name: 0.9, targetValue: 0.9, unit: 0.9, frequency: 0.5, deadline: 0.5, responsibleDepartment: 0.5 },
+  });
+  const workerRef: { id?: string } = {};
+  let created: any[] = [];
+  let completed: any = null;
+  const prompts: string[] = [];
+  const tx = {
+    extractionJob: { updateMany: async ({ data }: any) => { if (data?.status === 'COMPLETED') completed = data; return { count: 1 }; }, findUnique: async () => null },
+    indicatorCandidate: { deleteMany: async () => ({}), createMany: async ({ data }: any) => { created = data; } },
+  };
+  const prisma = {
+    extractionJob: {
+      findUnique: async () => ({ status: 'PROCESSING', lockedBy: workerRef.id, cancelRequestedAt: null }),
+      updateMany: async () => ({ count: 1 }),
+    },
+    sourceDocument: { findUnique: async () => ({ id: 'doc-1', title: 'NQ 01', docNumber: '01/NQ-HĐND', year: 2026, status: 'PROCESSED' }) },
+    documentChunk: {
+      findMany: async () => [
+        { id: 'c1', chunkIndex: 0, pageFrom: 3, pageTo: 3, text: chunkText, kind: 'section', hasDigits: true, headingPath: ['Điều 3', 'd) Chỉ tiêu'], elementIds: ['p3-e2'], leadSentence: null },
+      ],
+    },
+    documentPage: { findMany: async () => [{ pageNumber: 3, elements: [el('p3-e2', 'paragraph', chunkText.split('\n')[1])] }] },
+    localityProfile: { findUnique: async () => null },
+    department: { findMany: async () => [] },
+    ...fakeEmbeddingPrisma([]),
+    $transaction: async (fn: any) => fn(tx),
+  };
+  const ollama = {
+    ...fakeOllama(),
+    extractModel: 'qwen3-chitieu:v2',
+    numCtx: 8192,
+    isAvailable: async () => true,
+    chatStructured: async (messages: any[]) => {
+      const user = messages[messages.length - 1].content as string;
+      prompts.push(user);
+      // Lượt đầu chỉ trả mục (21); lượt hỏi lại (không còn mục 21 trong đoạn) trả mục (22), vẫn bỏ (23).
+      const indicators = user.includes('(21)') ? [item('21', 'Tỷ lệ hài lòng của người dân', 95)] : [item('22', 'Tỷ lệ hồ sơ trực tuyến', 80)];
+      return { content: JSON.stringify({ indicators }), model: 'qwen3-chitieu:v2', durationMs: 5 };
+    },
+  };
+  const worker = new ExtractionWorker(prisma as any, ollama as any, new ConfigService({ EXTRACTION_MAX_LLM_CHUNKS: '10' })) as any;
+  workerRef.id = worker.workerId;
+  await worker.processExtractJob(
+    { id: 'job-4', documentId: 'doc-1', kind: ExtractionJobKind.INDICATOR_EXTRACT, attempts: 1, createdById: 'u1' },
+    new AbortController().signal,
+  );
+  assert.equal(prompts.length, 2);
+  assert.match(prompts[1], /\[Mục: Điều 3 > d\) Chỉ tiêu\]\n\(22\) Tỷ lệ hồ sơ trực tuyến đạt 80%\.\n\(23\)/);
+  assert.doesNotMatch(prompts[1], /hài lòng/);
+  assert.deepEqual(created.map((c: any) => c.targetValue), [95, 80]);
+  assert.deepEqual(created.map((c: any) => c.ordinal), ['21', '22']);
+  assert.equal(completed.stats.recheckCalls, 1);
+  assert.equal(completed.stats.recheckRecovered, 1);
+  assert.match(completed.note, /Còn 1 mục đánh số có số liệu nhưng chưa có đề xuất.*trang 3 mục \(23\): Tỷ lệ số hóa hồ sơ đạt 70%/);
+});
+
+test('Worker B8 (bộ nhớ theo đoạn): đọc lại văn bản không đổi thì không gọi lại Qwen; đổi digest model thì gọi lại', async () => {
+  const chunkText = '[Mục: Điều 2]\n(1) Tỷ lệ hộ nghèo giảm còn dưới 1,5%.';
+  const llmItem = {
+    indicatorName: 'Tỷ lệ hộ nghèo', ordinalNumber: '1', parentIndicator: null, description: null, category: null,
+    targetValue: 1.5, unit: '%', valueDirection: 'LOWER_IS_BETTER', reportingFrequency: null, deadline: null, targetYear: 2026,
+    responsibleDepartment: null, coordinatingDepartments: null, legalBasis: null,
+    sourceQuote: '(1) Tỷ lệ hộ nghèo giảm còn dưới 1,5%.', confidence: 0.9,
+    fieldConfidence: { name: 0.9, targetValue: 0.9, unit: 0.9, frequency: 0.5, deadline: 0.5, responsibleDepartment: 0.5 },
+  };
+  const rows = new Map<string, any>();
+  let calls = 0;
+  let digest = 'sha256:aaa';
+  async function run() {
+    const workerRef: { id?: string } = {};
+    let created: any[] = [];
+    let completed: any = null;
+    const tx = {
+      extractionJob: { updateMany: async ({ data }: any) => { if (data?.status === 'COMPLETED') completed = data; return { count: 1 }; }, findUnique: async () => null },
+      indicatorCandidate: { deleteMany: async () => ({}), createMany: async ({ data }: any) => { created = data; } },
+    };
+    const prisma = {
+      extractionJob: {
+        findUnique: async () => ({ status: 'PROCESSING', lockedBy: workerRef.id, cancelRequestedAt: null }),
+        updateMany: async () => ({ count: 1 }),
+      },
+      sourceDocument: { findUnique: async () => ({ id: 'doc-1', title: 'KH 15', docNumber: '15/KH-UBND', year: 2026, status: 'PROCESSED' }) },
+      documentChunk: {
+        findMany: async () => [
+          { id: 'c1', chunkIndex: 0, pageFrom: 1, pageTo: 1, text: chunkText, kind: 'section', hasDigits: true, headingPath: ['Điều 2'], elementIds: ['p1-e2'], leadSentence: null },
+        ],
+      },
+      documentPage: { findMany: async () => [{ pageNumber: 1, elements: [el('p1-e2', 'paragraph', chunkText.split('\n')[1])] }] },
+      localityProfile: { findUnique: async () => null },
+      department: { findMany: async () => [] },
+      llmExtractionCache: {
+        deleteMany: async () => ({ count: 0 }),
+        findUnique: async ({ where }: any) => rows.get(where.key) ?? null,
+        upsert: async ({ where, create }: any) => { rows.set(where.key, { ...create, createdAt: new Date() }); },
+      },
+      ...fakeEmbeddingPrisma([]),
+      $transaction: async (fn: any) => fn(tx),
+    };
+    const ollama = {
+      ...fakeOllama(),
+      extractModel: 'qwen3-chitieu:v2',
+      numCtx: 8192,
+      isAvailable: async () => true,
+      modelDigest: async () => digest,
+      chatStructured: async () => { calls += 1; return { content: JSON.stringify({ indicators: [llmItem] }), model: 'qwen3-chitieu:v2', durationMs: 5 }; },
+    };
+    const worker = new ExtractionWorker(prisma as any, ollama as any, new ConfigService({ EXTRACTION_MAX_LLM_CHUNKS: '10' })) as any;
+    workerRef.id = worker.workerId;
+    await worker.processExtractJob(
+      { id: 'job-5', documentId: 'doc-1', kind: ExtractionJobKind.INDICATOR_EXTRACT, attempts: 1, createdById: 'u1' },
+      new AbortController().signal,
+    );
+    return { created, completed };
+  }
+  const first = await run();
+  assert.equal(calls, 1);
+  assert.equal(first.completed.stats.llmCached, 0);
+  assert.equal(rows.size, 1);
+  assert.equal([...rows.values()][0].documentId, 'doc-1');
+  const second = await run();
+  assert.equal(calls, 1, 'lượt đọc lại dùng kết quả đã lưu');
+  assert.equal(second.completed.stats.llmCached, 1);
+  assert.match(second.completed.note, /1\/1 đoạn dùng lại kết quả Qwen đã lưu/);
+  assert.deepEqual(second.created.map((c: any) => [c.name, c.targetValue]), first.created.map((c: any) => [c.name, c.targetValue]));
+  digest = 'sha256:bbb';
+  await run();
+  assert.equal(calls, 2, 'model tạo lại từ trọng số khác thì không dùng kết quả cũ');
 });
