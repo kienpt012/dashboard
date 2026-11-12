@@ -235,3 +235,90 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   lực khi đọc lại. Không hỏi được digest thì không nhớ; câu trả lời hỏng JSON không được lưu.
 - **Vệ sinh dữ liệu**: dòng gắn với văn bản tạo ra nó và bị xoá cùng văn bản; quá `EXTRACTION_LLM_CACHE_DAYS` (mặc định
   90) thì bỏ. Đặt 0 để tắt, ví dụ khi cần đo thời gian chạy thật.
+
+## D-022 · 2026-11-11 · Bảng có hàng, cột được đọc bằng code, không gửi Qwen
+
+- **Bối cảnh**: lần chạy trên máy người dùng (CPU) cho thấy Qwen chiếm gần hết thời gian, trong khi bảng chỉ tiêu
+  (Phụ lục, biểu giao chỉ tiêu, file Excel) đã có sẵn cấu trúc hàng và cột. Qwen đọc bảng dễ lệch cột (lấy số của cột
+  "Thực hiện" làm kế hoạch), bỏ hàng, và mất mã số, ô kế hoạch nguyên văn.
+- **Chọn**: `table-extraction.ts` nhận vai trò từng cột theo chữ ở hàng tiêu đề (STT, tên chỉ tiêu, mã số, đơn vị tính,
+  kế hoạch, thực hiện, so sánh, chủ trì, phối hợp, thời hạn, tần suất, ghi chú) rồi lập mỗi hàng một bản ghi
+  (`ExtractionMethod.TABLE`, `promptVersion` = `table-v1`). Không có luật riêng cho một mẫu bảng nào: tiêu đề nhiều
+  tầng, ô gộp, hàng đánh số cột, hàng nhóm (I, A, chữ in hoa, hàng gộp cả bảng), hàng con (a, -, +), bảng nối trang
+  không lặp tiêu đề, và cột của từng địa phương đều suy từ cấu trúc.
+- **Cột kế hoạch chính**: cột của chính địa phương, rồi năm của văn bản, rồi "cả năm"; cột quý, tháng bị trừ điểm; cột
+  của năm trước coi là số thực hiện. Ô chính trống thì lấy cột kế hoạch khác có số và ghi cảnh báo; các cột kế hoạch
+  còn lại chép vào mô tả. Ô kế hoạch giữ nguyên văn ở `targetText` ("Tăng 4-5%", "dưới 1,5%").
+- **Bảng nhiệm vụ** (không có cột kế hoạch nhưng có cột chủ trì hoặc thời hạn): mỗi hàng thành đề xuất loại Nhiệm vụ
+  (`targetKind = TASK`) theo quy ước hoàn thành 100% ("Hoàn thành", đơn vị %), hạn lấy ở cột thời hạn ("Quý II/2026" là
+  30/6/2026), không có thì cuối năm văn bản. Lý do: màn duyệt bắt buộc đủ đơn vị, giá trị, năm, hạn cho mọi loại.
+- **Khi nào Qwen vẫn đọc**: bảng không nhận ra hàng tiêu đề, dưới một nửa số hàng lập được bản ghi, hoặc văn bản đã đọc
+  từ bản cũ nên hàng không khớp được với đoạn. Hàng có tên nhưng không có giá trị được ghi vào ghi chú của lượt
+  ("Bảng có N hàng không lập được đề xuất") và `stats.tableUnreadRows`. `EXTRACTION_TABLE_READER=false` để tắt.
+- **Excel**: API tự đọc .xlsx thành bảng có cấu trúc (ô, ô gộp, địa chỉ ô, chỉ sheet đang hiện) nên không cần
+  ocr-service. Số trong ô được ghi theo cách người Việt nhìn thấy ("12,1", "95%"), giống nhau ở cả API và ocr-service.
+- **Giới hạn**: bảng scan mà OCR đọc sai cấu trúc thì code đọc sai theo; người duyệt vẫn là bước chốt (D-006). Bảng
+  ma trận (mỗi cột là một đơn vị) mới lấy cột của chính địa phương, các cột khác chép vào mô tả.
+
+## D-023 · 2026-11-12 · "Mức cần đạt" nhận theo cách viết quanh con số; lĩnh vực theo đề mục của văn bản
+
+- **Bối cảnh**: lượt chạy VB-2026-0008 có 27 cảnh báo "mục chưa có đề xuất" phần lớn ở Điều 4 (nhiệm vụ, giải pháp): mục
+  giao việc cũng có con số (ngày hạn, số hiệu văn bản, "02 đợt tập huấn") nên bị coi là chỉ tiêu bị sót. Bộ lọc đoạn
+  cho qua mọi đoạn có chữ số và chữ "kế hoạch". Chấm QĐ 015: 2/30 sai lĩnh vực vì từ khoá trong tên thắng đề mục.
+- **Chọn**: `target-signal.ts` bỏ các con số không thể là mức cần đạt (số hiệu, điều khoản, ngày tháng, năm, số thứ
+  tự, mốc tuổi, mẫu số dân) rồi xét chữ quanh con số còn lại: có %, có đơn vị, hoặc đứng sau từ đo lường ("đạt",
+  "trên", "ít nhất", "giảm còn"). Ở phần nhiệm vụ, giải pháp, tổ chức thực hiện (nhận theo đề mục gần nhất) thì đòi
+  chặt hơn: phải có % hoặc vừa có từ đo lường vừa có đơn vị. Cùng một phép thử dùng cho bốn chỗ:
+  - **Kiểm tra đủ mục** (D-020): mục giao việc không còn bị báo thiếu.
+  - **Lọc đoạn** (`EXTRACTION_CHUNK_FILTER=target`, mặc định): đoạn chỉ còn số hiệu, ngày tháng, hoặc đoạn giao việc
+    không ghi mức cần đạt thì không gửi Qwen (`stats.skippedNoTarget`). Đặt `basic` để dùng bộ lọc cũ.
+  - **Số chưa được trích**: con số ghi rõ là mức cần đạt mà không thuộc đề xuất nào được liệt kê trong ghi chú của
+    lượt và `stats.uncoveredNumbers` để người duyệt đối chiếu; không tự lập đề xuất.
+  - **Luật B10 "Loại thông tin"**: gắn cờ số liệu nền ("năm 2025 là 80 hộ", "hiện có", "ước thực hiện") và câu trong
+    phần nhiệm vụ không ghi mức cần đạt. Chỉ gắn cờ, không tự bỏ (D-006).
+- **Lĩnh vực**: đề mục của chính văn bản xét trước (người soạn đã xếp nhóm); đề mục "Văn hoá - xã hội" là nhóm rộng nên
+  tên nói rõ Y tế hay Giáo dục thì theo tên. Không có đề mục thì theo nhóm của mục gần nhất trong danh mục chuẩn
+  (bge-m3, cùng lần so khớp gợi ý mã), rồi tới từ khoá trong tên, rồi so nghĩa với mô tả lĩnh vực.
+- **Đơn vị bình quân theo dân số**: câu trích ghi "trên 10.000 dân", "/vạn dân" mà đơn vị chỉ còn "giường" thì ghép
+  thành "giường/10.000 dân" (4 dòng sai đơn vị ở VB-2026-0008).
+- **Bỏ trùng**: hai hàng của cùng một bảng luôn là hai bản ghi riêng (nhiệm vụ cùng quy ước 100% hay có tên gần nhau).
+- **Giới hạn**: lọc chặt hơn có thể làm sót chỉ tiêu viết khác thường ở phần nhiệm vụ ("xây mới 3 trường"); cần chấm
+  lại trên bộ đề khi có thêm văn bản thật.
+
+## D-024 · 2026-11-12 · Tự nhận loại văn bản; hồ sơ xử lý theo loại; nhiệm vụ bóc bằng luật
+
+- **Bối cảnh**: quy trình chỉ bóc "chỉ tiêu kế hoạch" và cán bộ phải tự chọn loại văn bản. Kế hoạch, công văn, chỉ thị
+  chủ yếu giao việc có đơn vị thực hiện và thời hạn, không phải chỉ tiêu số.
+- **Nhận loại** (`document-type.ts`, không cần model): số ký hiệu theo Nghị định 30/2020/NĐ-CP ("333/QĐ-UBND",
+  "05-NQ/ĐU", "30/2020/NĐ-CP"; công văn là "tên cơ quan-đơn vị soạn thảo" như "1234/UBND-VP") rồi tới tên loại in hoa
+  ở đầu văn bản. Bước đọc văn bản chỉ điền loại, số ký hiệu, ngày ban hành khi cán bộ để trống (loại "Khác"); cán bộ
+  sửa được như cũ. Thêm năm loại: Nghị định, Thông tư, Chỉ thị, Chương trình, Thông báo.
+- **Hồ sơ xử lý** (một bảng trong `document-type.ts`): chỉ tiêu được bóc ở mọi loại (bảng bằng code, văn xuôi bằng
+  Qwen). Kế hoạch, chương trình bóc thêm nhiệm vụ ở phần nhiệm vụ/tổ chức thực hiện; công văn, chỉ thị, thông báo bóc
+  nhiệm vụ ở mọi phần không phải phần chỉ tiêu; báo cáo được ghi chú rằng con số trong câu văn có thể là kết quả.
+  Thêm loại mới là thêm một dòng.
+- **Nhiệm vụ từ văn xuôi** (`task-extraction.ts`, `promptVersion` = `task-v1`): câu giao việc có đơn vị ("Giao Phòng
+  Kinh tế chủ trì, phối hợp với…", "Công an phường tăng cường…", hoặc đề mục "2. Phòng Kinh tế") hoặc có thời hạn
+  ("trước ngày 30/6/2026", "trong quý II/2026"). Câu ghi mức cần đạt bằng số là chỉ tiêu, để Qwen đọc. Mỗi nhiệm vụ là
+  đề xuất loại Nhiệm vụ theo quy ước hoàn thành 100% như bảng nhiệm vụ (D-022).
+- **Vì sao bằng luật, chưa dùng model**: Qwen đã fine-tune chỉ học chỉ tiêu; thêm một lượt model cho nhiệm vụ làm
+  gấp đôi thời gian trên CPU, trong khi chưa có văn bản thật có đáp án để đo. Luật chạy tức thì và người duyệt thấy rõ
+  đơn vị, hạn lấy từ đâu. Khi có 2–3 kế hoạch, công văn thật kèm đáp án sẽ đo và quyết định có cần model hay không.
+- **Excel**: bảng tải về có thêm sheet "Nhiệm vụ" (STT, nội dung, chủ trì, phối hợp, thời hạn, trang, trích dẫn) để xem
+  và in; sửa và tải lên vẫn qua sheet "Chỉ tiêu".
+- **Định dạng**: nhận thêm .odt, .ods, .rtf (LibreOffice của ocr-service đổi sang .docx/.xlsx như .doc, .xls).
+- **Giới hạn**: quyết định ban hành kèm kế hoạch được nhận là Quyết định nên không bóc nhiệm vụ văn xuôi (bảng nhiệm vụ
+  vẫn được đọc); đổi loại thành Kế hoạch rồi "Đọc lại" nếu cần. Báo cáo chưa cập nhật tiến độ vào chỉ tiêu đã có.
+
+## D-025 · 2026-11-12 · Gửi nhiều đoạn cho Qwen cùng lúc khi có GPU; một bản cài chạy trên cả CPU và GPU
+
+- **Bối cảnh**: Qwen chiếm khoảng 97% thời gian và worker gửi lần lượt từng đoạn. Người dùng muốn không phụ thuộc hạ
+  tầng: cùng một bản cài phải chạy được trên máy chỉ có CPU và máy có GPU.
+- **Chọn**: các đoạn đi qua một hàng chạy có giới hạn (`runLimited`); kết quả gom theo đoạn rồi nối lại theo thứ tự đoạn
+  nên thứ tự đề xuất và ghi chú không đổi dù chạy song song. `EXTRACTION_LLM_CONCURRENCY=auto` (mặc định) bắt đầu bằng
+  1; sau lần gọi Qwen thật đầu tiên API hỏi Ollama `/api/ps`, model nằm trên GPU (từ nửa model trở lên) thì tăng lên 2.
+  Đặt số 1–8 để ép. Trên CPU giữ 1: một yêu cầu đã dùng hết nhân, chạy song song chỉ làm các yêu cầu chờ nhau tới hết giờ.
+- **ocr-service**: image mặc định vẫn là torch bản CPU; `TORCH_INDEX_URL` (build arg) cho phép build bản CUDA,
+  `VIETOCR_DEVICE=auto` dùng GPU khi container thấy GPU và tự lùi về CPU khi không có. `docker-compose.gpu.yml` chỉ thêm
+  phần cấp GPU cho container ocr.
+- **Chưa đo**: mức tăng tốc thật trên GPU (cần máy có GPU từ 8GB); con số trong tài liệu đề xuất là ước tính.

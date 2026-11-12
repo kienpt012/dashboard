@@ -306,16 +306,16 @@ export type PublicTargetListResponse={
   department:string|null;
 };
 
-export type DocumentType='KE_HOACH'|'QUYET_DINH'|'CONG_VAN'|'BAO_CAO'|'NGHI_QUYET'|'PHU_LUC'|'KHAC';
+export type DocumentType='KE_HOACH'|'QUYET_DINH'|'CONG_VAN'|'BAO_CAO'|'NGHI_QUYET'|'NGHI_DINH'|'THONG_TU'|'CHI_THI'|'CHUONG_TRINH'|'THONG_BAO'|'PHU_LUC'|'KHAC';
 export type DocumentStatus='UPLOADED'|'PROCESSING'|'PROCESSED'|'FAILED';
 export type ExtractionJobKind='DOCUMENT_PARSE'|'INDICATOR_EXTRACT';
 export type ExtractionJobStatus='PENDING'|'PROCESSING'|'COMPLETED'|'FAILED'|'DEAD_LETTER'|'CANCELLED';
 export type CandidateKind='NEW_INDICATOR'|'PROGRESS_UPDATE';
 export type CandidateStatus='PROPOSED'|'SUBMITTED'|'APPROVED'|'REJECTED';
-export type ExtractionMethod='RULE_BASED'|'LLM'|'FORM_TEMPLATE';
+export type ExtractionMethod='RULE_BASED'|'LLM'|'FORM_TEMPLATE'|'TABLE';
 
 /** B10: luật kiểm tra bản ghi; B14: xếp loại so trùng. */
-export type ValidationRule='cau_truc'|'bam_nguon'|'don_vi'|'mien_gia_tri'|'nam_va_han'|'ten_chi_tieu'|'nhat_quan'|'chat_luong_ocr';
+export type ValidationRule='cau_truc'|'bam_nguon'|'don_vi'|'mien_gia_tri'|'nam_va_han'|'ten_chi_tieu'|'nhat_quan'|'chat_luong_ocr'|'loai_thong_tin';
 export type ValidationFlag={rule:ValidationRule;message:string};
 export const validationRuleLabels:Record<ValidationRule,string>={
   cau_truc:'Cấu trúc',
@@ -326,6 +326,7 @@ export const validationRuleLabels:Record<ValidationRule,string>={
   ten_chi_tieu:'Tên chỉ tiêu',
   nhat_quan:'Nhất quán',
   chat_luong_ocr:'Chất lượng OCR',
+  loai_thong_tin:'Loại thông tin',
 };
 export type MatchClass='TRUNG'|'GAN_TRUNG'|'MOI';
 export type SimilarTarget={id:string;code:string;title:string;unit:string;year:number;score:number};
@@ -337,6 +338,11 @@ export const documentTypeLabels:Record<DocumentType,string>={
   CONG_VAN:'Công văn',
   BAO_CAO:'Báo cáo',
   NGHI_QUYET:'Nghị quyết',
+  NGHI_DINH:'Nghị định',
+  THONG_TU:'Thông tư',
+  CHI_THI:'Chỉ thị',
+  CHUONG_TRINH:'Chương trình',
+  THONG_BAO:'Thông báo',
   PHU_LUC:'Phụ lục',
   KHAC:'Khác',
 };

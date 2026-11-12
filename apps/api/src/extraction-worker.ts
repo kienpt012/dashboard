@@ -3,24 +3,28 @@ import { ConfigService } from '@nestjs/config';
 import {
   CandidateKind,
   CandidateStatus,
+  DocumentType,
   DocumentStatus,
   ExtractionJobKind,
   ExtractionJobStatus,
   ExtractionMethod,
+  FrameworkKind,
   Prisma,
   TargetDirection,
   TargetFrequency,
 } from '@prisma/client';
 import { randomUUID } from 'node:crypto';
 import {
+  CONVERTED_MIME_TYPES,
   openPdf,
   parseDocx,
   parseImage,
   parsePdf,
-  parseXlsx,
+  parseXlsxTables,
   resolveOcrConfig,
   type ParsedDocument,
   type ParsedPage,
+  type XlsxSheetTable,
 } from './document-processing';
 import { EXTRACTION_PROMPT_VERSION, LlmIndicatorExtractor, type LlmExtractedIndicator, type LlmResultCache } from './extraction-llm';
 import {
@@ -46,7 +50,7 @@ import { adjustedConfidence, validateConsistency, validateRecord, type Validatio
 import { dot, IndicatorMatcher, normalizeVector } from './indicator-matching';
 import { diceSimilarity, matchDepartmentByName } from './matching';
 import { detectThreshold } from './target-threshold';
-import { describeMissing, missingItems, recheckText } from './extraction-completeness';
+import { describeMissing, missingItems, recheckText, uncoveredFigures } from './extraction-completeness';
 import {
   OcrServiceClient,
   OcrServiceUnavailableError,
@@ -62,6 +66,10 @@ import { PrismaService } from './prisma.service';
 import { pdfPageSpans } from './source-layout';
 import { textLayoutPage, unitSection, type LayoutSpan } from './source-locator';
 import { chunkFallbackPages, chunkStructuredPages, fallbackElements, resolveChunkingOptions, type ChunkingOptions, type StructuredChunk } from './structured-chunking';
+import { readDocumentTables, tableRowsInChunk, type TableChunkRows, type TableRecord } from './table-extraction';
+import { detectDocumentMeta, documentProfile } from './document-type';
+import { extractTasks, TASK_RULE_VERSION, type ProseTask } from './task-extraction';
+import { hasTargetFigure, sectionKind, unitWithDenominator } from './target-signal';
 
 interface ClaimedJob {
   id: string;
@@ -125,6 +133,12 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
   private readonly recheckMax: number;
   /** Nhớ kết quả Qwen theo đoạn để "Đọc lại" không gọi lại Qwen cho đoạn không đổi; số ngày giữ (0 = tắt). */
   private readonly llmCacheDays: number;
+  /** Bảng đã có cấu trúc hàng/cột được đọc bằng code, không gửi Qwen (D-022); "false" để tắt. */
+  private readonly tableReader: boolean;
+  /** Lọc đoạn trước khi gọi Qwen: "target" (mặc định) đòi con số trông như mức cần đạt; "basic" là bộ lọc cũ. */
+  private readonly chunkFilter: 'target' | 'basic';
+  /** Số đoạn gửi Qwen cùng lúc; "auto" = 1 trên CPU, 2 khi Ollama chạy model trên GPU. */
+  private readonly llmConcurrency: number | 'auto';
   private readonly llmExtractor: LlmIndicatorExtractor;
   private readonly ocrClient: OcrServiceClient;
   private readonly matcher: IndicatorMatcher;
@@ -145,6 +159,10 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     this.ruleFillIn = (config.get<string>('EXTRACTION_RULE_FILL_IN') ?? '').trim().toLowerCase() === 'true';
     this.recheckMax = parseBoundedInteger(config.get<string>('EXTRACTION_RECHECK_MAX'), 10, 0, 100);
     this.llmCacheDays = parseBoundedInteger(config.get<string>('EXTRACTION_LLM_CACHE_DAYS'), 90, 0, 3650);
+    this.tableReader = (config.get<string>('EXTRACTION_TABLE_READER') ?? '').trim().toLowerCase() !== 'false';
+    this.chunkFilter = (config.get<string>('EXTRACTION_CHUNK_FILTER') ?? '').trim().toLowerCase() === 'basic' ? 'basic' : 'target';
+    const concurrency = (config.get<string>('EXTRACTION_LLM_CONCURRENCY') ?? '').trim().toLowerCase();
+    this.llmConcurrency = !concurrency || concurrency === 'auto' ? 'auto' : parseBoundedInteger(concurrency, 1, 1, 8);
     this.llmExtractor = new LlmIndicatorExtractor(ollama);
     this.ocrClient = new OcrServiceClient();
     this.matcher = new IndicatorMatcher(prisma, ollama);
@@ -410,7 +428,10 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
   private async processParseJob(job: ClaimedJob): Promise<void> {
     const document = await this.prisma.sourceDocument.findUnique({
       where: { id: job.documentId },
-      select: { id: true, mimeType: true, originalName: true, data: true, status: true, autoExtract: true },
+      select: {
+        id: true, mimeType: true, originalName: true, data: true, status: true, autoExtract: true,
+        docType: true, docNumber: true, issuedDate: true,
+      },
     });
     if (!document) {
       await this.completeJob(job, {});
@@ -450,10 +471,21 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       throw new Error('Không đọc được nội dung văn bản nào từ tài liệu (kể cả sau OCR).');
     }
 
+    // Loại văn bản, số ký hiệu, ngày ban hành đọc từ trang đầu; chỉ điền chỗ cán bộ để trống (loại "Khác").
+    const meta = detectDocumentMeta(outcome.pages[0]?.text);
+    const metaUpdate: Prisma.SourceDocumentUpdateManyMutationInput = {};
+    if (meta.docType && document.docType === DocumentType.KHAC) {
+      metaUpdate.docType = meta.docType;
+      notes.push(`Loại văn bản nhận theo ${meta.basis}: ${documentProfile(meta.docType).label}.`);
+    }
+    if (meta.docNumber && document.docNumber === null) metaUpdate.docNumber = meta.docNumber;
+    if (meta.issuedDate && document.issuedDate === null) metaUpdate.issuedDate = new Date(`${meta.issuedDate}T00:00:00.000+07:00`);
+
     const chunks = outcome.chunks;
     const elapsedMs = Date.now() - startedAt;
     const stats = {
       ...outcome.stats,
+      detectedDocType: meta.docType,
       chunks: chunks.length,
       chunksWithoutDigits: chunks.filter(chunk => !chunk.hasDigits).length,
       elapsedMs,
@@ -499,6 +531,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
           ocrUsed: outcome.ocrUsed,
           parserVersion: outcome.parserVersion,
           processingError: null,
+          ...metaUpdate,
         },
       });
       // Nối tiếp tự động sang bước trích xuất chỉ tiêu (trừ văn bản chỉ lưu để tra cứu, định vị nguồn).
@@ -607,13 +640,12 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       parsed = await parseDocx(buffer);
       kind = 'docx';
     } else if (document.mimeType === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
-      parsed = await parseXlsx(buffer);
-      kind = 'xlsx';
+      return xlsxOutcome(await parseXlsxTables(buffer), this.chunking);
     } else if (document.mimeType.startsWith('image/')) {
       parsed = await parseImage(buffer, ocr);
       kind = 'image';
-    } else if (document.mimeType === 'application/msword' || document.mimeType === 'application/vnd.ms-excel') {
-      throw new Error('Tệp Word/Excel 97–2003 (.doc, .xls) cần ocr-service để chuyển đổi. Hãy bật ocr-service hoặc lưu lại thành .docx/.xlsx.');
+    } else if (CONVERTED_MIME_TYPES.includes(document.mimeType)) {
+      throw new Error('Tệp .doc, .xls, .odt, .ods, .rtf cần ocr-service để chuyển đổi. Hãy bật ocr-service hoặc lưu lại thành .docx/.xlsx.');
     } else {
       throw new Error(`Định dạng không được hỗ trợ: ${document.mimeType}`);
     }
@@ -630,12 +662,12 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         ocrConfidence: page.ocrConfidence ?? null,
         layout: page.layout ?? null,
         kind: pageKind(page),
-        elements: kind === 'xlsx' ? null : fallbackElements(page),
+        elements: fallbackElements(page),
       })),
       pageCount: parsed.pageCount,
       hasTextLayer: parsed.hasTextLayer,
       ocrUsed: parsed.ocrUsed,
-      chunks: chunkFallbackPages(parsed.pages, this.chunking, kind === 'xlsx'),
+      chunks: chunkFallbackPages(parsed.pages, this.chunking),
       parserVersion: kind === 'pdf' || kind === 'image' ? 'fallback pdf.js + tesseract' : `fallback ${kind}`,
       notes,
       stats: {
@@ -675,11 +707,19 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
    * Không đủ căn cứ thì để trống cho người duyệt chọn.
    */
   private async resolveCategories(
-    items: { headingPath: string[]; group: string | null; name: string; modelCategory: string | null }[],
+    items: { headingPath: string[]; group: string | null; name: string; catalogGroup?: string | null; modelCategory: string | null }[],
     canEmbed: boolean,
     signal: AbortSignal,
   ): Promise<(string | null)[]> {
-    const result = items.map(item => categoryByKeywords(item.name) ?? categoryFromHeadings(item.headingPath));
+    // Đề mục của chính văn bản là căn cứ mạnh nhất (người soạn đã xếp nhóm); đề mục "Văn hoá - xã hội" là nhóm rộng
+    // nên tên chỉ tiêu nói rõ Y tế hay Giáo dục thì theo tên. Không có đề mục thì theo mục gần nhất trong danh mục
+    // chuẩn (bge-m3), rồi mới tới từ khoá trong tên.
+    const result = items.map((item) => {
+      const byHeading = categoryFromHeadings(item.headingPath);
+      const byName = categoryByKeywords(item.name);
+      if (byHeading && byName && NARROWER_CATEGORIES[byHeading]?.includes(byName)) return byName;
+      return byHeading ?? categoryByKeywords(item.catalogGroup) ?? byName;
+    });
     const missing = result.map((value, index) => (value ? -1 : index)).filter(index => index >= 0);
     if (missing.length && canEmbed) {
       try {
@@ -741,7 +781,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     const startedAt = Date.now();
     const document = await this.prisma.sourceDocument.findUnique({
       where: { id: job.documentId },
-      select: { id: true, title: true, docNumber: true, year: true, status: true },
+      select: { id: true, title: true, docNumber: true, year: true, status: true, docType: true },
     });
     if (!document) {
       await this.completeJob(job, {});
@@ -781,6 +821,36 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       for (const element of elements) if (element?.id) elementById.set(element.id, element);
     }
 
+    // Bảng có cấu trúc hàng/cột: code đọc thẳng từng hàng theo hàng tiêu đề (D-022), không gửi Qwen. Gắn bản ghi vào
+    // đoạn chứa hàng của nó; bảng nào còn hàng không khớp được với đoạn (văn bản đọc từ bản cũ) thì để Qwen đọc.
+    const locality = await loadLocality(this.prisma);
+    const tableRows = new Map<string, TableChunkRows>();
+    if (this.tableReader) {
+      const readings = readDocumentTables(
+        pageRows.map(row => ({ pageNumber: row.pageNumber, elements: elementsByPage.get(row.pageNumber) ?? [] })),
+        {
+          format: this.chunking.tableFormat,
+          defaultYear: document.year,
+          localityTerms: locality.configured ? [locality.shortName?.trim() || locality.name.replace(/^(phường|xã|thị trấn|đặc khu)\s+/iu, '')] : [],
+        },
+      );
+      const assigned = new Map<string, { rows: Set<number>; chunkIds: string[] }>();
+      for (const chunk of allChunks) {
+        const ids = Array.isArray(chunk.elementIds) ? (chunk.elementIds as string[]) : [];
+        const reading = chunk.kind === 'table' && ids.length === 1 ? readings.get(ids[0]) : undefined;
+        if (!reading?.recognized) continue;
+        const entry = assigned.get(ids[0]) ?? { rows: new Set<number>(), chunkIds: [] };
+        assigned.set(ids[0], entry);
+        entry.chunkIds.push(chunk.id);
+        tableRows.set(chunk.id, tableRowsInChunk(reading, chunkBody(chunk.text), entry.rows));
+      }
+      for (const [elementId, entry] of assigned) {
+        const reading = readings.get(elementId)!;
+        if (reading.records.every(record => entry.rows.has(record.row))) continue;
+        for (const chunkId of entry.chunkIds) tableRows.delete(chunkId);
+      }
+    }
+
     // Hỏi lại tối đa 3 lần với thời gian chờ dài: kết luận nhầm "Ollama không hoạt động" sẽ đẩy cả văn bản sang bộ luật.
     const llmAvailable = await this.ollama.isAvailable(signal, { timeoutMs: this.ollama.healthTimeoutMs, attempts: 3 });
     const initialized = await this.prisma.extractionJob.updateMany({
@@ -809,13 +879,22 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       fallbackReason: string | null;
       repaired: boolean;
       formTemplate?: string | null;
+      /** Bản ghi do bộ đọc bảng tạo: giữ mã số, ô kế hoạch nguyên văn, số thực hiện, nhóm trong bảng và vị trí hàng. */
+      table?: TableRecord;
+      position?: number;
+      /** Nhiệm vụ bóc từ câu giao việc trong văn xuôi (kế hoạch, công văn, chỉ thị). */
+      proseTask?: ProseTask;
     }
-    const pending: PendingCandidate[] = [];
+    const isTask = (item: PendingCandidate) => !!item.proseTask || item.table?.kind === 'task';
+    const profile = documentProfile(document.docType);
     const stats = {
       chunks: chunks.length,
       skippedNoDigits: 0,
       skippedNoSignal: 0,
+      skippedNoTarget: 0,
+      taskCandidates: 0,
       formChunks: 0,
+      tableChunks: 0,
       llmChunks: 0,
       llmSucceeded: 0,
       llmFailed: 0,
@@ -831,22 +910,63 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     };
     const llmCache = llmAvailable ? await this.openLlmCache(document.id, signal) : undefined;
     let llmChunksUsed = 0;
-    // Mục đánh số có số liệu mà sau khi hỏi lại vẫn không có đề xuất nào: ghi vào ghi chú của lượt cho người duyệt.
-    const missingNotes: string[] = [];
+    // Kết quả và ghi chú gom theo đoạn rồi nối lại theo thứ tự đoạn, để chạy nhiều đoạn cùng lúc vẫn cho đúng thứ tự:
+    // - missing: mục đánh số có số liệu mà sau khi hỏi lại vẫn không có đề xuất nào;
+    // - table: hàng của bảng có tên nhưng không có giá trị để lập đề xuất;
+    // - uncovered: con số ghi rõ là mức cần đạt mà không thuộc đề xuất nào (văn bản không đánh số).
+    const perChunk = chunks.map(() => ({ pending: [] as PendingCandidate[], missing: [] as string[], table: [] as string[], uncovered: [] as string[] }));
+    // Số đoạn gửi Qwen cùng lúc. "auto": bắt đầu bằng 1; sau lần gọi Qwen thật đầu tiên, nếu Ollama báo model đang nằm
+    // trên GPU thì tăng lên 2. Trên CPU một yêu cầu đã dùng hết nhân, chạy song song chỉ làm các yêu cầu chờ nhau hết giờ.
+    let concurrency = this.llmConcurrency === 'auto' ? 1 : this.llmConcurrency;
+    let processorChecked = this.llmConcurrency !== 'auto';
+    let chunksDone = 0;
 
-    for (const [index, chunk] of chunks.entries()) {
+    await runLimited(chunks, () => concurrency, async (chunk, index) => {
       throwIfAborted(signal);
+      const { pending, missing: missingNotes, table: tableNotes, uncovered: uncoveredNotes } = perChunk[index];
+      // Phần của văn bản theo đề mục: phần nhiệm vụ, giải pháp đầy con số không phải mức cần đạt (ngày hạn, "02 đợt").
+      const chunkHeadings = Array.isArray(chunk.headingPath) ? (chunk.headingPath as string[]) : [];
+      const section = sectionKind(chunkHeadings);
+      // Hồ sơ theo loại văn bản: kế hoạch, chương trình bóc nhiệm vụ ở phần nhiệm vụ/tổ chức thực hiện; công văn, chỉ thị,
+      // thông báo bóc ở mọi phần không phải phần chỉ tiêu. Bằng luật, không gọi Qwen.
+      if (profile.tasks !== 'none' && chunk.kind !== 'table' && chunk.kind !== 'form' && section !== 'target'
+        && (profile.tasks === 'all' || section === 'task')) {
+        for (const task of extractTasks(chunk.text, { headingPath: chunkHeadings, defaultYear: document.year, inTaskSection: section === 'task' })) {
+          stats.taskCandidates += 1;
+          pending.push({
+            chunk, method: ExtractionMethod.RULE_BASED, payload: taskPayload(task, document.year), fallbackReason: null, repaired: false,
+            proseTask: task, position: task.position,
+          });
+        }
+      }
       if (chunk.kind === 'form') {
         // Biểu mẫu cố định: luật tạo bản ghi từ ô đã khớp mẫu, không gọi Qwen (nhanh và đúng hơn).
         stats.formChunks += 1;
         for (const item of formIndicators(chunk, elementById, document.year)) {
           pending.push({ chunk, method: ExtractionMethod.FORM_TEMPLATE, payload: item.payload, fallbackReason: null, repaired: false, formTemplate: item.template });
         }
+      } else if (tableRows.has(chunk.id)) {
+        stats.tableChunks += 1;
+        const rows = tableRows.get(chunk.id)!;
+        for (const { record, position, line } of rows.records) {
+          pending.push({
+            chunk, method: ExtractionMethod.TABLE, payload: tablePayload(record, line), fallbackReason: null, repaired: false,
+            table: record, position,
+          });
+        }
+        for (const item of rows.unread) {
+          const text = item.line.replace(/\s+/g, ' ');
+          tableNotes.push(`trang ${chunk.pageFrom}: ${text.length > 70 ? `${text.slice(0, 69)}…` : text} (${item.reason})`);
+        }
       } else if (!chunk.hasDigits) {
         // Căn cứ pháp lý, lời mở đầu: không có chữ số nào thì không có chỉ tiêu, không gửi Qwen.
         stats.skippedNoDigits += 1;
       } else if (!chunkLikelyHasIndicators(chunk.text)) {
         stats.skippedNoSignal += 1;
+      } else if (this.chunkFilter === 'target' && !hasTargetFigure(chunkBody(chunk.text), section === 'task')) {
+        // Chỉ còn số hiệu văn bản, ngày tháng, năm (căn cứ pháp lý, nơi nhận, điều khoản thi hành), hoặc đoạn giao việc
+        // không ghi mức cần đạt: không gửi Qwen.
+        stats.skippedNoTarget += 1;
       } else {
         const ruleResults = extractIndicatorsFromText(chunk.text);
         let llmResults: LlmExtractedIndicator[] = [];
@@ -870,6 +990,12 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
             stats.llmMs += result.durationMs;
             if (result.cached) stats.llmCached += 1;
             if (result.retried) stats.llmRetried += 1;
+            if (!processorChecked && !result.cached) {
+              processorChecked = true;
+              if (typeof this.ollama.modelOnGpu === 'function' && await this.ollama.modelOnGpu(this.ollama.extractModel, signal)) {
+                concurrency = AUTO_GPU_CONCURRENCY;
+              }
+            }
             if (result.parseError) {
               stats.llmParseErrors += 1;
               fallbackReason = 'Qwen trả JSON sai cấu trúc cả hai lần';
@@ -895,7 +1021,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         if (llmOk) {
           // Kiểm tra đủ mục: mục "(22)…" hay hàng STT có số liệu mà Qwen không trích thì hỏi lại riêng các mục đó.
           const refs = () => llmResults.map(item => ({ sourceQuote: item.sourceQuote, targetValue: item.targetValue, ordinal: item.ordinal }));
-          let missing = missingItems(chunk.text, chunk.kind, refs());
+          let missing = missingItems(chunk.text, chunk.kind, refs(), section === 'task');
           if (missing.length && stats.recheckCalls < this.recheckMax) {
             stats.recheckCalls += 1;
             try {
@@ -915,7 +1041,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
                 for (const item of recovered) item.warnings.push('Mục này Qwen bỏ sót ở lượt đầu, được trích ở lượt hỏi lại (kiểm tra đủ mục).');
                 stats.recheckRecovered += recovered.length;
                 llmResults = [...llmResults, ...recovered];
-                missing = missingItems(chunk.text, chunk.kind, refs());
+                missing = missingItems(chunk.text, chunk.kind, refs(), section === 'task');
               }
             } catch (error) {
               throwIfAborted(signal);
@@ -924,6 +1050,9 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
             }
           }
           for (const item of missing) missingNotes.push(describeMissing(item, chunk.pageFrom));
+          for (const figure of uncoveredFigures(chunk.text, refs(), { planYear: document.year, skip: missing })) {
+            uncoveredNotes.push(`trang ${chunk.pageFrom}: "${figure.snippet}"`);
+          }
         }
         if (!llmOk) stats.ruleFallbackChunks += 1;
         for (const item of llmResults) {
@@ -941,6 +1070,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
           }
         }
       }
+      chunksDone += 1;
       const progressed = await this.prisma.extractionJob.updateMany({
         where: {
           id: job.id,
@@ -948,10 +1078,14 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
           lockedBy: this.workerId,
           cancelRequestedAt: null,
         },
-        data: { chunksDone: index + 1, lockedAt: new Date() },
+        data: { chunksDone, lockedAt: new Date() },
       });
       if (progressed.count !== 1) throw await this.resolveExtractJobStop(job);
-    }
+    });
+    const pending = perChunk.flatMap(entry => entry.pending);
+    const missingNotes = perChunk.flatMap(entry => entry.missing);
+    const tableNotes = perChunk.flatMap(entry => entry.table);
+    const uncoveredNotes = perChunk.flatMap(entry => entry.uncovered);
 
     await this.assertExtractJobActive(job, signal);
     const departments = await this.prisma.department.findMany({
@@ -965,34 +1099,44 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     // thành phần ("Tỷ lệ nước thải... xử lý" vs "... thu gom") có tên gần nhau
     // nhưng giá trị khác, tuyệt đối không được gộp.
     const deduplicated: typeof pending = [];
-    for (const item of [...pending].sort((a, b) => b.payload.confidence - a.payload.confidence)) {
-      const nearDuplicate = deduplicated.some(kept =>
-        diceSimilarity(kept.payload.name, item.payload.name) >= 0.8
+    const exactKey = (item: PendingCandidate) => `${item.payload.name.toLowerCase().trim()}|${item.payload.targetValue ?? ''}|${item.payload.unit ?? ''}`;
+    // Hàng bảng và câu giao việc là bản ghi "theo dòng": nguồn là bảng (phần tử) hoặc đoạn chứa câu.
+    const rowLike = (item: PendingCandidate) => !!item.table || !!item.proseTask;
+    const tableOf = (item: PendingCandidate) => (item.table && Array.isArray(item.chunk.elementIds)
+      ? `t:${String((item.chunk.elementIds as string[])[0] ?? '')}`
+      : `c:${item.chunk.id}`);
+    const isDuplicate = (kept: PendingCandidate, item: PendingCandidate) => {
+      // Hai hàng của cùng một bảng (hai câu giao việc của cùng một đoạn) luôn là hai bản ghi riêng: nhiệm vụ cùng quy
+      // ước 100% có tên gần nhau là chuyện thường. Khác nguồn thì chỉ trùng khi giống hệt tên, giá trị, đơn vị và hạn.
+      if (rowLike(kept) && rowLike(item)) {
+        return tableOf(kept) !== tableOf(item)
+          && exactKey(kept) === exactKey(item)
+          && (kept.payload.deadline ?? '') === (item.payload.deadline ?? '');
+      }
+      if (exactKey(kept) === exactKey(item)) return true;
+      return diceSimilarity(kept.payload.name, item.payload.name) >= 0.8
         && kept.payload.targetValue !== null
         && item.payload.targetValue !== null
         && Math.abs(kept.payload.targetValue - item.payload.targetValue) < 1e-9
-        && (kept.payload.unit ?? '').toLowerCase().trim() === (item.payload.unit ?? '').toLowerCase().trim());
-      // "đạt 2 - 3% GRDP" đôi khi ra thêm một bản ghi lấy cận trên (3): cùng đoạn, tên giống, giá trị là cận của
-      // khoảng mà bản ghi kia đã mang thì bỏ.
-      if (nearDuplicate || deduplicated.some(kept => isRangeBoundDuplicate(kept, item))) continue;
-      const bound = deduplicated.findIndex(kept => isRangeBoundDuplicate(item, kept));
+        && (kept.payload.unit ?? '').toLowerCase().trim() === (item.payload.unit ?? '').toLowerCase().trim();
+    };
+    // "đạt 2 - 3% GRDP" đôi khi ra thêm một bản ghi lấy cận trên (3): cùng đoạn, tên giống, giá trị là cận của
+    // khoảng mà bản ghi kia đã mang thì bỏ. Hàng của bảng là bản ghi riêng nên không xét.
+    const isBound = (range: PendingCandidate, bound: PendingCandidate) => !rowLike(range) && !rowLike(bound) && isRangeBoundDuplicate(range, bound);
+    for (const item of [...pending].sort((a, b) => b.payload.confidence - a.payload.confidence)) {
+      if (deduplicated.some(kept => isDuplicate(kept, item) || isBound(kept, item))) continue;
+      const bound = deduplicated.findIndex(kept => isBound(item, kept));
       if (bound >= 0) deduplicated.splice(bound, 1);
       deduplicated.push(item);
     }
-    const seenKeys = new Set<string>();
-    const distinct = deduplicated.filter((item) => {
-      const key = `${item.payload.name.toLowerCase().trim()}|${item.payload.targetValue ?? ''}|${item.payload.unit ?? ''}`;
-      if (seenKeys.has(key)) return false;
-      seenKeys.add(key);
-      return true;
-    });
+    const distinct = deduplicated;
     // Thứ tự đọc của văn bản: mô hình chỉ thấy từng đoạn, nên app tự xếp theo vị trí câu trích dẫn trong văn bản.
     // Bỏ trùng ở trên giữ bản tin cậy cao nhưng không được làm đổi thứ tự hiển thị.
     const pendingIndex = new Map(pending.map((item, index) => [item, index]));
     const placed = distinct
       .map((item) => {
         const body = chunkBody(item.chunk.text);
-        const position = locateQuote(body, item.payload.sourceQuote, item.payload.targetValue);
+        const position = item.position ?? locateQuote(body, item.payload.sourceQuote, item.payload.targetValue);
         return { item, body, position, order: documentOrderKey(item.chunk.chunkIndex, position) };
       })
       .sort((a, b) => a.order - b.order || (pendingIndex.get(a.item) ?? 0) - (pendingIndex.get(b.item) ?? 0));
@@ -1000,7 +1144,6 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
 
     // B11–B14: so trùng với chỉ tiêu đang có và gợi ý mã trong danh mục (bge-m3; Ollama tắt thì Dice).
     throwIfAborted(signal);
-    const locality = await loadLocality(this.prisma);
     const matching = await this.matcher.matchMany(unique.map(item => ({
       name: item.payload.name,
       unit: item.payload.unit,
@@ -1022,6 +1165,11 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         sourceQuote: item.payload.sourceQuote,
         parentName: 'parentName' in item.payload ? item.payload.parentName : null,
         structureRepaired: item.repaired,
+        task: isTask(item),
+        planYear: document.year,
+        section: item.table || item.proseTask || item.method === ExtractionMethod.FORM_TEMPLATE
+          ? undefined
+          : sectionKind(Array.isArray(item.chunk.headingPath) ? (item.chunk.headingPath as string[]) : []),
         expectedUnits: [match?.suggestion?.unit, match && match.matchClass !== 'MOI' ? match.best?.unit : null].filter(Boolean),
         ocr: sources[index].ocr,
       };
@@ -1029,13 +1177,18 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     const consistency = validateConsistency(validationInputs);
 
     // Nhóm theo đề mục của chính văn bản; lĩnh vực chuẩn (cho dashboard) ưu tiên tên chỉ tiêu, đề mục, rồi so nghĩa, rồi mô hình.
-    const headingPaths = unique.map(item => (Array.isArray(item.chunk.headingPath) ? (item.chunk.headingPath as string[]) : []));
+    // Đề mục nhóm nằm trong bảng ("I. CHỈ TIÊU KINH TẾ") nối tiếp chuỗi đề mục của đoạn chứa bảng.
+    const headingPaths = unique.map(item => [
+      ...(Array.isArray(item.chunk.headingPath) ? (item.chunk.headingPath as string[]) : []),
+      ...(item.table?.groups ?? []),
+    ]);
     const groups = documentGroups(headingPaths);
     const categories = await this.resolveCategories(
       unique.map((item, index) => ({
         headingPath: headingPaths[index],
         group: groups[index],
         name: item.payload.name,
+        catalogGroup: matching.results[index]?.suggestion?.group ?? null,
         modelCategory: item.method === ExtractionMethod.LLM ? (item.payload as LlmExtractedIndicator).category : null,
       })),
       matching.method !== 'dice',
@@ -1056,15 +1209,18 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         ? matchDepartmentByName(payload.responsibleDepartmentName, departments)
         : null;
       const isLlm = item.method === ExtractionMethod.LLM;
-      const llmPayload = isLlm ? (payload as LlmExtractedIndicator) : null;
-      const rulePayload = !isLlm ? (payload as RuleExtractedIndicator) : null;
+      // Bản ghi của bộ đọc bảng mang đủ trường như bản ghi của Qwen (số thứ tự, chỉ tiêu cha, mô tả).
+      const llmPayload = isLlm || item.table || item.proseTask ? (payload as LlmExtractedIndicator) : null;
+      const rulePayload = !llmPayload ? (payload as RuleExtractedIndicator) : null;
       const warnings = [...payload.warnings];
       if (item.fallbackReason) {
         warnings.unshift(`${item.fallbackReason} ở đoạn này: bản ghi do bộ luật dự phòng tạo, cần đối chiếu kỹ với văn bản.`);
       }
       const headingPath = headingPaths[index];
       // Số thứ tự như văn bản ghi ("(9)", "9.", ô STT): dò trong văn bản gốc trước, mô hình chỉ là phương án phụ.
-      const ordinal = detectOrdinal(placed[index].body, placed[index].position, item.chunk.kind) ?? llmPayload?.ordinal ?? null;
+      const ordinal = item.table || item.proseTask
+        ? (item.table ?? item.proseTask)!.ordinal
+        : detectOrdinal(placed[index].body, placed[index].position, item.chunk.kind) ?? llmPayload?.ordinal ?? null;
 
       candidateRows.push({
         documentId: document.id,
@@ -1074,7 +1230,14 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         status: CandidateStatus.PROPOSED,
         extractionMethod: item.method,
         model: isLlm ? this.ollama.extractModel : null,
-        promptVersion: isLlm ? EXTRACTION_PROMPT_VERSION : item.method === ExtractionMethod.FORM_TEMPLATE ? `form:${item.formTemplate ?? 'mau'}` : 'rule-v1',
+        promptVersion: isLlm ? EXTRACTION_PROMPT_VERSION
+          : item.table ? TABLE_READER_VERSION
+            : item.proseTask ? TASK_RULE_VERSION
+            : item.method === ExtractionMethod.FORM_TEMPLATE ? `form:${item.formTemplate ?? 'mau'}` : 'rule-v1',
+        ...(isTask(item) ? { targetKind: FrameworkKind.TASK } : {}),
+        standardCode: item.table?.code ?? null,
+        targetText: item.table?.targetText ?? (item.proseTask ? TASK_TARGET_TEXT : null),
+        actualValue: item.table?.actualValue ?? null,
         name: payload.name,
         ordinal,
         parentName: llmPayload?.parentName ?? null,
@@ -1082,7 +1245,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         category: categories[index],
         groupName: groups[index],
         documentOrder: placed[index].order,
-        unit: payload.unit,
+        unit: item.table || item.proseTask ? payload.unit : unitWithDenominator(payload.unit, payload.sourceQuote),
         targetValue: payload.targetValue,
         targetYear: payload.targetYear ?? document.year ?? null,
         direction: payload.direction ?? TargetDirection.HIGHER_IS_BETTER,
@@ -1134,6 +1297,18 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       missingNotes.length
         ? `Còn ${missingNotes.length} mục đánh số có số liệu nhưng chưa có đề xuất, cần đối chiếu với văn bản: ${missingNotes.slice(0, 8).join('; ')}${missingNotes.length > 8 ? '; …' : ''}.`
         : null,
+      stats.taskCandidates
+        ? `Văn bản loại ${profile.label}: bóc thêm ${stats.taskCandidates} nhiệm vụ từ câu giao việc (bằng luật, cần đối chiếu đơn vị và hạn).`
+        : null,
+      profile.reportsResults
+        ? 'Văn bản là báo cáo: con số trong câu văn có thể là kết quả đã thực hiện, không phải mức giao; cột "Thực hiện" của bảng được ghi vào số thực hiện.'
+        : null,
+      uncoveredNotes.length
+        ? `Có ${uncoveredNotes.length} con số ghi như mức cần đạt nhưng chưa thuộc đề xuất nào, cần đối chiếu: ${uncoveredNotes.slice(0, 6).join('; ')}${uncoveredNotes.length > 6 ? '; …' : ''}.`
+        : null,
+      tableNotes.length
+        ? `Bảng có ${tableNotes.length} hàng không lập được đề xuất: ${tableNotes.slice(0, 6).join('; ')}${tableNotes.length > 6 ? '; …' : ''}.`
+        : null,
       matching.method === 'dice' && unique.length
         ? `Không nhúng được bằng ${this.ollama.embedModel}: so trùng theo chữ thay vì theo nghĩa.`
         : null,
@@ -1146,6 +1321,9 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       ruleFallbackCandidates: unique.filter(item => item.fallbackReason).length,
       validation: ruleCounts,
       missingItems: missingNotes.slice(0, 30),
+      llmConcurrency: concurrency,
+      tableUnreadRows: tableNotes.slice(0, 30),
+      uncoveredNumbers: uncoveredNotes.slice(0, 30),
       flaggedCandidates: candidateRows.filter(row => row.validationFlags !== undefined).length,
       matchMethod: matching.method,
       matchClasses: countBy(candidateRows.map(row => row.matchClass ?? 'MOI')),
@@ -1251,6 +1429,101 @@ function countBy(values: (string | null | undefined)[]): Record<string, number> 
   return counts;
 }
 
+/** Nhóm rộng trong văn bản kế hoạch bao gồm các lĩnh vực hẹp hơn: tên chỉ tiêu nói rõ lĩnh vực hẹp thì theo tên. */
+const NARROWER_CATEGORIES: Record<string, string[]> = {
+  'Văn hoá - xã hội': ['Y tế', 'Giáo dục'],
+};
+
+/** Số đoạn gửi Qwen cùng lúc khi tự nhận thấy model chạy trên GPU (Ollama cần OLLAMA_NUM_PARALLEL từ 2 trở lên). */
+const AUTO_GPU_CONCURRENCY = 2;
+
+/**
+ * Chạy `task` cho từng phần tử theo thứ tự, tối đa `limit()` việc cùng lúc; giới hạn được hỏi lại mỗi khi một việc
+ * xong nên có thể tăng giữa chừng. Việc đầu tiên lỗi thì không nhận việc mới, chờ các việc đang chạy xong rồi báo lỗi đó.
+ */
+export function runLimited<T>(items: readonly T[], limit: () => number, task: (item: T, index: number) => Promise<void>): Promise<void> {
+  return new Promise((resolve, reject) => {
+    let next = 0;
+    let active = 0;
+    let failed = false;
+    let failure: unknown;
+    const settle = () => {
+      if (failed) {
+        if (active === 0) reject(failure);
+        return;
+      }
+      if (next >= items.length && active === 0) {
+        resolve();
+        return;
+      }
+      while (active < Math.max(1, limit()) && next < items.length) {
+        const index = next;
+        next += 1;
+        active += 1;
+        task(items[index], index).then(
+          () => { active -= 1; settle(); },
+          (error) => { active -= 1; if (!failed) { failed = true; failure = error; } settle(); },
+        );
+      }
+    };
+    settle();
+  });
+}
+
+/** Mục tiêu quy ước của nhiệm vụ: hoàn thành 100% (màn duyệt bắt buộc đủ đơn vị, giá trị, năm, hạn cho mọi loại). */
+const TASK_TARGET_TEXT = 'Hoàn thành';
+
+/** Nhiệm vụ bóc từ văn xuôi theo đúng khuôn bản ghi trích xuất; hạn không ghi thì cuối năm kế hoạch. */
+export function taskPayload(task: ProseTask, year: number | null): LlmExtractedIndicator {
+  return {
+    name: task.name,
+    ordinal: task.ordinal,
+    parentName: null,
+    description: null,
+    category: null,
+    targetValue: 100,
+    unit: '%',
+    direction: TargetDirection.HIGHER_IS_BETTER,
+    frequency: task.frequency,
+    deadline: task.deadline ?? (year ? `${year}-12-31` : null),
+    targetYear: year,
+    responsibleDepartmentName: task.responsibleDepartmentName,
+    coordinatingDepartments: task.coordinatingDepartments,
+    legalBasis: null,
+    sourceQuote: task.sourceQuote,
+    confidence: task.confidence,
+    fieldConfidence: { name: task.confidence, responsibleDepartment: task.responsibleDepartmentName ? task.confidence : 0.3, deadline: task.deadline ? 0.8 : 0.3 },
+    warnings: [...task.warnings],
+  };
+}
+
+/** Phiên bản bộ đọc bảng, ghi vào promptVersion của đề xuất để biết bản ghi do bản luật nào tạo. */
+export const TABLE_READER_VERSION = 'table-v1';
+
+/** Bản ghi của bộ đọc bảng theo đúng khuôn bản ghi trích xuất; câu trích là dòng của hàng trong đoạn. */
+export function tablePayload(record: TableRecord, line: string): LlmExtractedIndicator {
+  return {
+    name: record.name,
+    ordinal: record.ordinal,
+    parentName: record.parentName,
+    description: record.description,
+    category: null,
+    targetValue: record.targetValue,
+    unit: record.unit,
+    direction: record.direction,
+    frequency: record.frequency,
+    deadline: record.deadline,
+    targetYear: record.targetYear,
+    responsibleDepartmentName: record.responsibleDepartmentName,
+    coordinatingDepartments: record.coordinatingDepartments,
+    legalBasis: null,
+    sourceQuote: line.length > 600 ? `${line.slice(0, 597)}...` : line,
+    confidence: record.confidence,
+    fieldConfidence: record.fieldConfidence,
+    warnings: [...record.warnings],
+  };
+}
+
 /** Bộ đọc của phần tử OCR (để đo tỷ lệ dòng phải rà soát và áp luật Chất lượng OCR). */
 const OCR_SOURCES = new Set(['vietocr', 'paddle', 'merged', 'tesseract', 'opencv']);
 
@@ -1273,6 +1546,40 @@ export interface ParseOutcome {
   parserVersion: string;
   notes: string[];
   stats: Record<string, unknown>;
+}
+
+/**
+ * Excel đọc ngay trong API: mỗi sheet là một trang có một bảng có cấu trúc (ô, ô gộp, địa chỉ ô), cùng khuôn với
+ * ocr-service. Nhờ vậy bảng Excel được chia đoạn theo hàng, lặp hàng tiêu đề và được bộ đọc bảng đọc bằng code.
+ */
+export function xlsxOutcome(sheets: XlsxSheetTable[], chunking: ChunkingOptions): ParseOutcome {
+  const pages: ParsedPageRecord[] = sheets.map((sheet, index) => {
+    const page = index + 1;
+    const base = { page, bbox: null, confidence: null, source: 'xlsx', flags: [] as string[] };
+    const elements: StructuredElement[] = [
+      { ...base, id: `p${page}-e0`, type: 'heading', label: 'sheet', text: `Bảng: ${sheet.sheet}`, level: 1 },
+      {
+        ...base, id: `p${page}-e1`, type: 'table', label: 'table', text: sheet.text,
+        table: {
+          numRows: sheet.numRows,
+          numCols: sheet.numCols,
+          sheet: sheet.sheet,
+          cells: sheet.cells.map(cell => ({ ...cell, header: false, rowHeader: false, bbox: null, confidence: null, source: 'xlsx', flags: [] })),
+        },
+      },
+    ];
+    return { pageNumber: page, text: `Bảng: ${sheet.sheet}\n${sheet.text}`, ocrUsed: false, ocrConfidence: null, layout: null, kind: 'xlsx', elements };
+  });
+  return {
+    pages,
+    pageCount: pages.length,
+    hasTextLayer: pages.length > 0,
+    ocrUsed: false,
+    chunks: chunkStructuredPages(pages.map(page => ({ page: page.pageNumber, elements: page.elements ?? [] })), chunking),
+    parserVersion: 'fallback xlsx',
+    notes: [],
+    stats: { parser: 'fallback', pages: pages.length, ocrPages: 0, skippedOcrPages: 0, pageKinds: pages.length ? { xlsx: pages.length } : {} },
+  };
 }
 
 function normalizeForSearch(value: string) {

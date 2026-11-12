@@ -1,4 +1,5 @@
 import { diceSimilarity } from './matching';
+import { baselineReason, hasTargetFigure, type SectionKind } from './target-signal';
 
 // B10. Kiểm tra bản ghi chỉ tiêu bằng luật. Bản ghi trượt luật KHÔNG bị xóa: nó mang cờ và vào hàng chờ duyệt
 // (B15) như mọi đề xuất AI khác (D-006), người duyệt thấy rõ trượt luật nào. Luật chạy lại khi người duyệt sửa bản ghi.
@@ -11,7 +12,8 @@ export type ValidationRule =
   | 'nam_va_han'
   | 'ten_chi_tieu'
   | 'nhat_quan'
-  | 'chat_luong_ocr';
+  | 'chat_luong_ocr'
+  | 'loai_thong_tin';
 
 export interface ValidationFlag {
   rule: ValidationRule;
@@ -27,6 +29,7 @@ export const VALIDATION_RULE_LABELS: Record<ValidationRule, string> = {
   ten_chi_tieu: 'Tên chỉ tiêu',
   nhat_quan: 'Nhất quán',
   chat_luong_ocr: 'Chất lượng OCR',
+  loai_thong_tin: 'Loại thông tin',
 };
 
 export interface ValidationRecord {
@@ -46,6 +49,12 @@ export interface ValidationRecord {
   ocr?: { flags: string[]; minConfidence: number | null } | null;
   /** Trường người duyệt đã sửa: không bắt bẻ lại bằng câu trích có thể đọc sai. */
   humanEditedFields?: string[];
+  /** Nhiệm vụ (không phải chỉ tiêu số): mục tiêu quy ước "hoàn thành 100%" không cần có nguyên văn trong câu trích. */
+  task?: boolean;
+  /** Năm kế hoạch của văn bản, dùng khi bản ghi không có năm (nhận số liệu nền "năm 2025 là 80 hộ"). */
+  planYear?: number | null;
+  /** Phần của văn bản chứa câu trích (chỉ đặt cho bản ghi đọc từ văn xuôi). */
+  section?: SectionKind;
 }
 
 export const OCR_MIN_CONFIDENCE = 0.7;
@@ -103,7 +112,19 @@ export function dateAppearsIn(date: string, text: string): boolean {
   const patterns = [
     new RegExp(`\\b0?${d}\\s*[/.-]\\s*0?${m}\\s*[/.-]\\s*${year}\\b`),
     new RegExp(`ngày\\s+0?${d}\\s+tháng\\s+0?${m}\\s+năm\\s+${year}`),
+    // "trước 30/6": ngày và tháng, không ghi năm.
+    new RegExp(`(^|[^\\d/.-])0?${d}\\s*/\\s*0?${m}(?![\\d/])`),
   ];
+  // Hạn là ngày cuối kỳ thì câu trích ghi kỳ là đủ: "tháng 6/2026", "quý II/2026", "6 tháng đầu năm".
+  const monthNumber = Number(month);
+  if (Number(day) === new Date(Date.UTC(Number(year), monthNumber, 0)).getUTCDate()) {
+    patterns.push(new RegExp(`tháng\\s*0?${m}(?!\\d)`));
+    if (monthNumber % 3 === 0) {
+      const quarter = monthNumber / 3;
+      patterns.push(new RegExp(`quý\\s*(${quarter}|${['i', 'ii', 'iii', 'iv'][quarter - 1]})(?![\\p{L}\\d])`, 'u'));
+    }
+    if (monthNumber === 6) patterns.push(/(6|sáu) tháng đầu năm/);
+  }
   return patterns.some(pattern => pattern.test(normalized));
 }
 
@@ -143,7 +164,7 @@ export function validateRecord(record: ValidationRecord, sourceText?: string | n
     if (sourceText && !normalizeText(sourceText).includes(normalizeText(quote))) {
       flags.push({ rule: 'bam_nguon', message: 'Câu trích không có nguyên văn trong đoạn nguồn.' });
     }
-    if (record.targetValue !== null && record.targetValue !== undefined && !editedAny(record, ['targetValue'])) {
+    if (record.targetValue !== null && record.targetValue !== undefined && !record.task && !editedAny(record, ['targetValue'])) {
       const found = numbersInText(quote).some(value => sameNumber(value, record.targetValue!));
       if (!found) {
         flags.push({ rule: 'bam_nguon', message: `Giá trị ${record.targetValue} không có nguyên văn trong câu trích, nghi bị suy ra.` });
@@ -195,8 +216,22 @@ export function validateRecord(record: ValidationRecord, sourceText?: string | n
   }
 
   // Tên phải bám câu trích: model có lúc lấy tên của chỉ tiêu liền trước (giá trị và câu trích đúng, tên sai).
-  if (nameMissingFromQuote(name, record.sourceQuote)) {
+  // Chỉ tiêu thành phần mang tên cha ở đầu ("Tỷ lệ trường đạt chuẩn — Mầm non") mà câu trích chỉ là dòng "- Mầm non":
+  // so phần tên riêng của nó.
+  const parentPrefix = record.parentName ? `${record.parentName.trim()} — ` : '';
+  const ownName = parentPrefix && name.startsWith(parentPrefix) ? name.slice(parentPrefix.length) : name;
+  if (nameMissingFromQuote(ownName, record.sourceQuote)) {
     flags.push({ rule: 'ten_chi_tieu', message: 'Tên chỉ tiêu không khớp câu trích dẫn, có thể lấy nhầm tên của chỉ tiêu bên cạnh.' });
+  }
+
+  // Loại thông tin: số liệu nền (kết quả kỳ trước, hiện trạng) và câu giao việc không ghi mức cần đạt không phải
+  // chỉ tiêu kế hoạch. Chỉ nhắc người duyệt, không tự bỏ bản ghi.
+  if (quote && !record.task && record.targetValue !== null && record.targetValue !== undefined && !editedAny(record, ['targetValue'])) {
+    const reason = baselineReason(quote, record.targetValue, record.targetYear ?? record.planYear ?? null);
+    if (reason) flags.push({ rule: 'loai_thong_tin', message: `Có thể là số liệu nền, không phải mức cần đạt: ${reason}.` });
+  }
+  if (quote && !record.task && record.section === 'task' && !hasTargetFigure(quote, true)) {
+    flags.push({ rule: 'loai_thong_tin', message: 'Câu nằm trong phần nhiệm vụ, giải pháp và không ghi rõ mức cần đạt: có thể là nhiệm vụ, không phải chỉ tiêu.' });
   }
 
   // Chất lượng OCR: dòng nguồn không mang cờ can_ra_soat và độ tin cậy OCR từ 70% trở lên.

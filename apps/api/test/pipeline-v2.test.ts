@@ -12,7 +12,7 @@ import {
   yearOnlyFromComparison,
   type ValidationRecord,
 } from '../src/extraction-validation';
-import { ExtractionWorker, formIndicators, isRangeBoundDuplicate, resolveFrequency, resolveSourceElements } from '../src/extraction-worker';
+import { ExtractionWorker, formIndicators, isRangeBoundDuplicate, resolveFrequency, resolveSourceElements, runLimited } from '../src/extraction-worker';
 import { parseSectionHeader } from '../src/extraction-llm';
 import {
   classifyMatch,
@@ -1036,4 +1036,326 @@ test('Worker B8 (bộ nhớ theo đoạn): đọc lại văn bản không đổi
   digest = 'sha256:bbb';
   await run();
   assert.equal(calls, 2, 'model tạo lại từ trọng số khác thì không dùng kết quả cũ');
+});
+
+// ---------------------------------------------------------------------------
+// D-022: bảng có cấu trúc được đọc bằng code, không gửi Qwen
+
+function tableElement(id: string, page: number, rows: (string | null)[][], extra: Partial<StructuredElement> = {}): StructuredElement {
+  const numCols = Math.max(...rows.map(row => row.length));
+  const cells = rows.flatMap((row, rowIndex) => row.map((text, colIndex) => (text
+    ? { row: rowIndex, col: colIndex, rowSpan: 1, colSpan: 1, text, header: rowIndex === 0, bbox: null, confidence: null, source: 'pdf_text', flags: [] }
+    : null))).filter((cell): cell is NonNullable<typeof cell> => cell !== null);
+  return el(id, 'table', '', { page, table: { numRows: rows.length, numCols, cells }, ...extra });
+}
+
+async function runTableDocument(elements: StructuredElement[], env: Record<string, string> = {}, llmIndicators: any[] | null = null, doc: Record<string, unknown> = {}, ollamaExtra: Record<string, unknown> = {}) {
+  const pages = [...new Set(elements.map(element => element.page))].map(page => ({ page, elements: elements.filter(element => element.page === page) }));
+  const chunks = chunkStructuredPages(pages, { ...options, tableRowsPerChunk: 4 });
+  const workerRef: { id?: string } = {};
+  let created: any[] = [];
+  let completed: any = null;
+  let llmCalls = 0;
+  const tx = {
+    extractionJob: { updateMany: async ({ data }: any) => { if (data?.status === 'COMPLETED') completed = data; return { count: 1 }; }, findUnique: async () => null },
+    indicatorCandidate: { deleteMany: async () => ({}), createMany: async ({ data }: any) => { created = data; } },
+  };
+  const prisma = {
+    extractionJob: {
+      findUnique: async () => ({ status: 'PROCESSING', lockedBy: workerRef.id, cancelRequestedAt: null }),
+      updateMany: async () => ({ count: 1 }),
+    },
+    sourceDocument: { findUnique: async () => ({ id: 'doc-1', title: 'QĐ giao chỉ tiêu', docNumber: '333/QĐ-UBND', year: 2026, status: 'PROCESSED', ...doc }) },
+    documentChunk: { findMany: async () => chunks.map(chunk => ({ ...chunk, id: `c${chunk.chunkIndex}` })) },
+    documentPage: { findMany: async () => pages.map(page => ({ pageNumber: page.page, elements: page.elements })) },
+    localityProfile: { findUnique: async () => null },
+    department: { findMany: async () => [{ id: 'dep-kt', name: 'Phòng Kinh tế', code: 'KT' }] },
+    ...fakeEmbeddingPrisma([]),
+    $transaction: async (fn: any) => fn(tx),
+  };
+  const ollama = {
+    ...fakeOllama(),
+    extractModel: 'qwen3-chitieu:v2',
+    numCtx: 8192,
+    isAvailable: async () => true,
+    chatStructured: async () => {
+      llmCalls += 1;
+      return { content: JSON.stringify({ indicators: llmIndicators ?? [] }), model: 'qwen3-chitieu:v2', durationMs: 5 };
+    },
+    ...ollamaExtra,
+  };
+  const worker = new ExtractionWorker(prisma as any, ollama as any, new ConfigService({ EXTRACTION_MAX_LLM_CHUNKS: '10', ...env })) as any;
+  workerRef.id = worker.workerId;
+  await worker.processExtractJob(
+    { id: 'job-t', documentId: 'doc-1', kind: ExtractionJobKind.INDICATOR_EXTRACT, attempts: 1, createdById: 'u1' },
+    new AbortController().signal,
+  );
+  return { created, completed, llmCalls, chunks };
+}
+
+const ASSIGNMENT_TABLE = [
+  ['STT', 'Chỉ tiêu', 'Mã số', 'Đơn vị tính', 'Kế hoạch năm 2026', 'Đơn vị chủ trì'],
+  ['I', 'CHỈ TIÊU KINH TẾ', null, null, null, null],
+  ['1', 'Tốc độ tăng tổng giá trị sản phẩm trên địa bàn', 'CT2', '%', '10 - 10,5', 'Phòng Kinh tế'],
+  ['2', 'Tổng thu ngân sách nhà nước trên địa bàn', 'CT3', 'Tỷ đồng', '1.133', 'Phòng Kinh tế'],
+  ['II', 'CHỈ TIÊU VĂN HÓA - XÃ HỘI', null, null, null, null],
+  ['9', 'Tỷ lệ trường đạt chuẩn quốc gia', null, null, null, null],
+  ['-', 'Mầm non', null, '%', '70', null],
+  ['-', 'Tiểu học', null, '%', '≥ 95', null],
+  ['11', 'Tỷ lệ hộ nghèo theo chuẩn Thành phố', 'CT15', '%', '< 1,5', null],
+  ['12', 'Chỉ số hài lòng của người dân', null, null, null, null],
+];
+
+test('Worker D-022: bảng giao chỉ tiêu được code đọc từng hàng, không gọi Qwen; giữ nhóm, mã số, ô kế hoạch và thứ tự', async () => {
+  const { created, completed, llmCalls, chunks } = await runTableDocument([
+    el('p1-e0', 'heading', 'PHỤ LỤC 1'),
+    tableElement('p1-e1', 1, ASSIGNMENT_TABLE),
+  ]);
+  assert.ok(chunks.length >= 2, 'bảng dài được chia nhiều đoạn');
+  assert.equal(llmCalls, 0);
+  assert.equal(completed.stats.tableChunks, chunks.filter(chunk => chunk.kind === 'table').length);
+  assert.deepEqual(completed.stats.byMethod, { TABLE: 5 });
+  assert.deepEqual(created.map((c: any) => [c.ordinal, c.name, c.targetValue, c.unit]), [
+    ['1', 'Tốc độ tăng tổng giá trị sản phẩm trên địa bàn', 10, '%'],
+    ['2', 'Tổng thu ngân sách nhà nước trên địa bàn', 1133, 'Tỷ đồng'],
+    [null, 'Tỷ lệ trường đạt chuẩn quốc gia — Mầm non', 70, '%'],
+    [null, 'Tỷ lệ trường đạt chuẩn quốc gia — Tiểu học', 95, '%'],
+    ['11', 'Tỷ lệ hộ nghèo theo chuẩn Thành phố', 1.5, '%'],
+  ]);
+  const [growth, budget, nursery, , poverty] = created;
+  assert.equal(growth.extractionMethod, ExtractionMethod.TABLE);
+  assert.equal(growth.promptVersion, 'table-v1');
+  assert.equal(growth.model, null);
+  assert.equal(growth.standardCode, 'CT2');
+  assert.equal(growth.targetText, '10 - 10,5');
+  assert.equal(growth.groupName, 'I. CHỈ TIÊU KINH TẾ');
+  assert.equal(growth.category, 'Kinh tế');
+  assert.equal(growth.responsibleDepartmentId, 'dep-kt');
+  assert.equal(budget.sourceQuote, '2 Tổng thu ngân sách nhà nước trên địa bàn CT3 Tỷ đồng 1.133 Phòng Kinh tế');
+  assert.equal(nursery.groupName, 'II. CHỈ TIÊU VĂN HÓA - XÃ HỘI');
+  assert.equal(nursery.parentName, 'Tỷ lệ trường đạt chuẩn quốc gia');
+  assert.equal(poverty.direction, 'LOWER_IS_BETTER');
+  // Bản ghi đọc đúng từ bảng không dính cờ Bám nguồn hay Tên chỉ tiêu.
+  for (const candidate of created) {
+    const rules = ((candidate.validationFlags ?? []) as { rule: string }[]).map(flag => flag.rule);
+    assert.ok(!rules.includes('bam_nguon') && !rules.includes('ten_chi_tieu'), `${candidate.name}: ${rules.join(',')}`);
+  }
+  assert.ok(created.every((c: any, index: number) => index === 0 || c.documentOrder > created[index - 1].documentOrder), 'thứ tự theo hàng của bảng');
+  assert.match(completed.note, /Bảng có 1 hàng không lập được đề xuất: trang 1: 12 Chỉ số hài lòng của người dân \(không có giá trị kế hoạch\)/);
+});
+
+test('Worker D-022: EXTRACTION_TABLE_READER=false hoặc bảng không nhận ra bố cục thì vẫn gửi Qwen như trước', async () => {
+  const off = await runTableDocument([tableElement('p1-e1', 1, ASSIGNMENT_TABLE)], { EXTRACTION_TABLE_READER: 'false' });
+  assert.ok(off.llmCalls >= 1);
+  assert.equal(off.completed.stats.tableChunks, 0);
+  const unknown = await runTableDocument([tableElement('p1-e1', 1, [
+    ['Hạng mục', 'Số liệu'],
+    ['Tỷ lệ hộ dân đạt chuẩn văn hóa phấn đấu đạt', '95%'],
+    ['Số hộ kinh doanh phấn đấu đạt', '1.200 hộ'],
+  ])]);
+  assert.equal(unknown.completed.stats.tableChunks, 0);
+  assert.ok(unknown.llmCalls >= 1);
+});
+
+test('Worker D-022: bảng nhiệm vụ của kế hoạch thành đề xuất loại Nhiệm vụ, hạn lấy từ ô thời gian', async () => {
+  const { created, llmCalls } = await runTableDocument([tableElement('p1-e1', 1, [
+    ['STT', 'Nội dung công việc', 'Đơn vị chủ trì', 'Đơn vị phối hợp', 'Thời gian hoàn thành', 'Sản phẩm'],
+    ['1', 'Xây dựng kế hoạch tuyên truyền cải cách hành chính năm 2026', 'Phòng Kinh tế', 'Các khu phố', 'Quý II/2026', 'Kế hoạch'],
+    ['2', 'Rà soát thủ tục hành chính thuộc thẩm quyền giải quyết', 'Phòng Kinh tế', null, 'Thường xuyên', 'Báo cáo'],
+  ])]);
+  assert.equal(llmCalls, 0);
+  assert.deepEqual(created.map((c: any) => [c.targetKind, c.targetValue, c.unit, c.targetText]), [
+    ['TASK', 100, '%', 'Hoàn thành'],
+    ['TASK', 100, '%', 'Hoàn thành'],
+  ]);
+  assert.equal(created[0].deadline.toISOString().slice(0, 10), '2026-06-30');
+  assert.equal(created[0].coordinatingDepartments, 'Các khu phố');
+  assert.equal(created[1].deadline.toISOString().slice(0, 10), '2026-12-31');
+  for (const candidate of created) {
+    const rules = ((candidate.validationFlags ?? []) as { rule: string }[]).map(flag => flag.rule);
+    assert.deepEqual(rules.filter(rule => rule === 'bam_nguon' || rule === 'cau_truc'), [], candidate.name);
+  }
+});
+
+test('Worker: đoạn không có mức cần đạt không gửi Qwen; số chưa được trích, số liệu nền và đơn vị "/10.000 dân" được xử lý', async () => {
+  const llm = (name: string, value: number, unit: string, quote: string) => ({
+    indicatorName: name, ordinalNumber: null, parentIndicator: null, description: null, category: null,
+    targetValue: value, unit, valueDirection: 'HIGHER_IS_BETTER', reportingFrequency: null, deadline: null, targetYear: 2026,
+    responsibleDepartment: null, coordinatingDepartments: null, legalBasis: null, sourceQuote: quote, confidence: 0.9,
+    fieldConfidence: { name: 0.9, targetValue: 0.9, unit: 0.9, frequency: 0.5, deadline: 0.5, responsibleDepartment: 0.5 },
+  });
+  const { created, completed, llmCalls } = await runTableDocument([
+    el('p1-e0', 'heading', 'Điều 3. Mục tiêu, chỉ tiêu chủ yếu'),
+    el('p1-e1', 'paragraph', 'Phấn đấu tỷ lệ hộ dân sử dụng nước sạch đạt 99,5%. Tỷ lệ thu gom rác thải sinh hoạt đạt trên 98%. '
+      + 'Số giường bệnh trên 10.000 dân đạt 30 giường. Năm 2025 tỷ lệ hộ nghèo của phường là 1,2%.'),
+    el('p1-e2', 'heading', 'Điều 4. Nhiệm vụ, giải pháp chủ yếu'),
+    el('p1-e3', 'paragraph', 'Tổ chức 02 đợt tập huấn cho 150 cán bộ khu phố theo kế hoạch, hoàn thành trước ngày 30/6/2026.'),
+    el('p1-e4', 'heading', 'Điều 5. Hiệu lực thi hành'),
+    el('p1-e5', 'paragraph', 'Quyết định này có hiệu lực từ ngày 01/01/2026 và thay thế Kế hoạch số 12/KH-UBND.'),
+  ], {}, [
+    llm('Tỷ lệ hộ dân sử dụng nước sạch', 99.5, '%', 'Phấn đấu tỷ lệ hộ dân sử dụng nước sạch đạt 99,5%'),
+    llm('Số giường bệnh trên 10.000 dân', 30, 'giường', 'Số giường bệnh trên 10.000 dân đạt 30 giường'),
+    llm('Tỷ lệ hộ nghèo của phường', 1.2, '%', 'Năm 2025 tỷ lệ hộ nghèo của phường là 1,2%'),
+  ]);
+  assert.equal(llmCalls, 1, 'chỉ đoạn chỉ tiêu được gửi Qwen');
+  assert.equal(completed.stats.skippedNoTarget, 2);
+  assert.equal(completed.stats.uncoveredNumbers.length, 1);
+  assert.match(completed.stats.uncoveredNumbers[0], /thu gom rác thải sinh hoạt đạt trên 98/);
+  assert.match(completed.note, /1 con số ghi như mức cần đạt/);
+  const byName = new Map<string, any>(created.map((c: any) => [c.name, c]));
+  assert.equal(byName.get('Số giường bệnh trên 10.000 dân').unit, 'giường/10.000 dân');
+  const rules = (name: string) => ((byName.get(name).validationFlags ?? []) as { rule: string }[]).map(flag => flag.rule);
+  assert.ok(rules('Tỷ lệ hộ nghèo của phường').includes('loai_thong_tin'));
+  assert.ok(!rules('Tỷ lệ hộ dân sử dụng nước sạch').includes('loai_thong_tin'));
+
+  const basic = await runTableDocument([
+    el('p1-e2', 'heading', 'Điều 4. Nhiệm vụ, giải pháp chủ yếu'),
+    el('p1-e3', 'paragraph', 'Tổ chức 02 đợt tập huấn cho 150 cán bộ khu phố theo kế hoạch, hoàn thành trước ngày 30/6/2026.'),
+  ], { EXTRACTION_CHUNK_FILTER: 'basic' }, []);
+  assert.equal(basic.llmCalls, 1, 'bộ lọc cũ vẫn gửi đoạn giao việc');
+});
+
+test('Worker: kế hoạch bóc thêm nhiệm vụ từ câu giao việc bằng luật; quyết định thì không', async () => {
+  const elements = [
+    el('p1-e0', 'heading', 'III. TỔ CHỨC THỰC HIỆN'),
+    el('p1-e1', 'heading', '1. Phòng Kinh tế'),
+    el('p1-e2', 'paragraph', '- Chủ trì, phối hợp với Công an phường rà soát, lập danh sách hộ kinh doanh chưa đăng ký; hoàn thành trước ngày 30/6/2026.'),
+    el('p1-e3', 'paragraph', '- Tham mưu Ủy ban nhân dân phường ban hành kế hoạch chỉnh trang đô thị trong quý II/2026.'),
+    el('p1-e4', 'paragraph', '- Rà soát, lập danh sách hộ kinh doanh có nguy cơ ngừng hoạt động; hoàn thành trước ngày 30/9/2026.'),
+  ];
+  const plan = await runTableDocument(elements, {}, [], { docType: 'KE_HOACH', docNumber: '15/KH-UBND' });
+  assert.equal(plan.llmCalls, 0, 'đoạn giao việc không ghi mức cần đạt không gửi Qwen');
+  assert.equal(plan.completed.stats.taskCandidates, 3);
+  assert.match(plan.completed.note, /bóc thêm 3 nhiệm vụ/);
+  assert.deepEqual(plan.created.map((c: any) => [c.targetKind, c.extractionMethod, c.promptVersion, c.targetText, c.targetValue, c.unit]), [
+    ['TASK', 'RULE_BASED', 'task-v1', 'Hoàn thành', 100, '%'],
+    ['TASK', 'RULE_BASED', 'task-v1', 'Hoàn thành', 100, '%'],
+    ['TASK', 'RULE_BASED', 'task-v1', 'Hoàn thành', 100, '%'],
+  ]);
+  const [first, second, third] = plan.created;
+  assert.equal(first.name, 'Rà soát, lập danh sách hộ kinh doanh chưa đăng ký');
+  assert.equal(first.responsibleDepartmentId, 'dep-kt');
+  assert.equal(first.coordinatingDepartments, 'Công an phường');
+  assert.equal(first.deadline.toISOString().slice(0, 10), '2026-06-30');
+  assert.equal(second.deadline.toISOString().slice(0, 10), '2026-06-30');
+  assert.equal(third.deadline.toISOString().slice(0, 10), '2026-09-30');
+  for (const candidate of plan.created) {
+    const rules = ((candidate.validationFlags ?? []) as { rule: string }[]).map(flag => flag.rule);
+    assert.deepEqual(rules.filter(rule => rule === 'bam_nguon' || rule === 'cau_truc' || rule === 'loai_thong_tin'), [], candidate.name);
+  }
+  const decision = await runTableDocument(elements, {}, [], { docType: 'QUYET_DINH' });
+  assert.equal(decision.created.length, 0);
+});
+
+test('Worker đọc văn bản: loại "Khác" được điền loại, số ký hiệu và ngày ban hành từ trang đầu; loại cán bộ đã chọn giữ nguyên', async () => {
+  async function parse(document: Record<string, unknown>) {
+    const workerRef: { id?: string } = {};
+    let updated: any = null;
+    let completed: any = null;
+    const tx = {
+      documentPage: { deleteMany: async () => ({}), createMany: async () => ({}) },
+      documentChunk: { deleteMany: async () => ({}), createMany: async () => ({}) },
+      sourceDocument: { updateMany: async ({ data }: any) => { updated = data; return { count: 1 }; } },
+      extractionJob: { create: async () => ({}) },
+    };
+    const prisma = {
+      extractionJob: {
+        findUnique: async () => ({ status: 'PROCESSING', lockedBy: workerRef.id, cancelRequestedAt: null }),
+        updateMany: async ({ data }: any) => { if (data?.status === 'COMPLETED') completed = data; return { count: 1 }; },
+      },
+      sourceDocument: {
+        findUnique: async () => ({ id: 'doc-1', mimeType: 'application/pdf', originalName: 'kh.pdf', data: Buffer.from('%PDF-'), status: 'UPLOADED', autoExtract: false, ...document }),
+        updateMany: async () => ({ count: 1 }),
+      },
+      $transaction: async (fn: any) => fn(tx),
+    };
+    const worker = new ExtractionWorker(prisma as any, fakeOllama() as any, new ConfigService({})) as any;
+    workerRef.id = worker.workerId;
+    const text = 'ỦY BAN NHÂN DÂN PHƯỜNG\nSố: 15/KH-UBND\nLái Thiêu, ngày 05 tháng 02 năm 2026\nKẾ HOẠCH\nCải cách hành chính năm 2026';
+    worker.parseWithFallback = async () => ({
+      pages: [{ pageNumber: 1, text, ocrUsed: false, ocrConfidence: null, layout: null, kind: 'text', elements: null }],
+      pageCount: 1, hasTextLayer: true, ocrUsed: false, chunks: [], parserVersion: 'fallback pdf', notes: [], stats: {},
+    });
+    await worker.processParseJob({ id: 'job-p', documentId: 'doc-1', kind: ExtractionJobKind.DOCUMENT_PARSE, attempts: 1, createdById: 'u1' });
+    return { updated, completed };
+  }
+  const blank = await parse({ docType: 'KHAC', docNumber: null, issuedDate: null });
+  assert.equal(blank.updated.docType, 'KE_HOACH');
+  assert.equal(blank.updated.docNumber, '15/KH-UBND');
+  assert.equal(blank.updated.issuedDate.toISOString(), '2026-02-04T17:00:00.000Z');
+  assert.match(blank.completed.note, /Loại văn bản nhận theo số ký hiệu 15\/KH-UBND: Kế hoạch/);
+  const chosen = await parse({ docType: 'BAO_CAO', docNumber: '99/BC-UBND', issuedDate: new Date('2026-01-01') });
+  assert.equal(chosen.updated.docType, undefined);
+  assert.equal(chosen.updated.docNumber, undefined);
+  assert.equal(chosen.updated.issuedDate, undefined);
+});
+
+test('runLimited: giữ đúng giới hạn, giới hạn tăng giữa chừng, lỗi đầu tiên dừng nhận việc mới', async () => {
+  let limit = 1;
+  let active = 0;
+  const peaks: number[] = [];
+  await runLimited([1, 2, 3, 4, 5, 6], () => limit, async (_item, index) => {
+    active += 1;
+    peaks[index] = active;
+    await new Promise(resolve => setTimeout(resolve, 5));
+    if (index === 1) limit = 3;
+    active -= 1;
+  });
+  assert.deepEqual(peaks.slice(0, 2), [1, 1]);
+  assert.equal(Math.max(...peaks), 3);
+  const started: number[] = [];
+  await assert.rejects(runLimited([1, 2, 3, 4], () => 1, async (item) => {
+    started.push(item);
+    if (item === 2) throw new Error('dừng');
+  }), /dừng/);
+  assert.deepEqual(started, [1, 2]);
+  await runLimited([], () => 2, async () => { throw new Error('không được gọi'); });
+});
+
+test('Worker: số đoạn gửi Qwen cùng lúc là 1 trên CPU, tự lên 2 khi Ollama báo model nằm trên GPU; thứ tự đề xuất không đổi', async () => {
+  const names = ['nước sạch', 'thu gom rác', 'cây xanh', 'chiếu sáng', 'thoát nước'];
+  const elements = [el('p1-e0', 'heading', 'Điều 3. Chỉ tiêu chủ yếu')];
+  names.forEach((name, index) => {
+    // Mỗi đoạn văn đủ dài để thành một đoạn riêng.
+    elements.push(el(`p1-e${index + 1}`, 'paragraph', `Phấn đấu tỷ lệ hộ dân được phục vụ ${name} trên địa bàn phường đạt ${90 + index}% vào cuối năm kế hoạch. ${'Các đơn vị phối hợp thực hiện đồng bộ nhiều giải pháp. '.repeat(30)}`));
+  });
+  async function run(env: Record<string, string>, onGpu: boolean | null) {
+    let active = 0;
+    let peak = 0;
+    const result = await runTableDocument(elements, env, null, {}, {
+      modelOnGpu: async () => onGpu,
+      chatStructured: async (messages: any[]) => {
+        active += 1;
+        peak = Math.max(peak, active);
+        await new Promise(resolve => setTimeout(resolve, 15));
+        active -= 1;
+        // Dòng "[Đầu mục: …]" lặp câu đầu của mục ở mọi đoạn: chỉ đọc phần thân đoạn.
+        const text = String(messages[messages.length - 1].content).replace(/^\[(Mục|Đầu mục):.*\]$/gmu, '');
+        const match = /phục vụ ([^\d]+?) trên địa bàn phường đạt (\d+)%/u.exec(text);
+        const indicators = match ? [{
+          indicatorName: `Tỷ lệ hộ dân được phục vụ ${match[1]}`, ordinalNumber: null, parentIndicator: null, description: null, category: null,
+          targetValue: Number(match[2]), unit: '%', valueDirection: 'HIGHER_IS_BETTER', reportingFrequency: null, deadline: null, targetYear: 2026,
+          responsibleDepartment: null, coordinatingDepartments: null, legalBasis: null,
+          sourceQuote: `Phấn đấu tỷ lệ hộ dân được phục vụ ${match[1]} trên địa bàn phường đạt ${match[2]}%`, confidence: 0.9,
+          fieldConfidence: { name: 0.9, targetValue: 0.9, unit: 0.9, frequency: 0.5, deadline: 0.5, responsibleDepartment: 0.5 },
+        }] : [];
+        return { content: JSON.stringify({ indicators }), model: 'qwen3-chitieu:v2', durationMs: 15 };
+      },
+    });
+    return { ...result, peak };
+  }
+  const cpu = await run({}, false);
+  assert.ok(cpu.chunks.length >= 5, `cần nhiều đoạn, có ${cpu.chunks.length}`);
+  assert.equal(cpu.peak, 1);
+  assert.equal(cpu.completed.stats.llmConcurrency, 1);
+  assert.deepEqual(cpu.completed.stats.byMethod, { LLM: 5 });
+  const gpu = await run({}, true);
+  assert.equal(gpu.peak, 2);
+  assert.equal(gpu.completed.stats.llmConcurrency, 2);
+  const fixed = await run({ EXTRACTION_LLM_CONCURRENCY: '3' }, false);
+  assert.equal(fixed.peak, 3);
+  const order = (created: any[]) => created.map(c => c.targetValue);
+  assert.deepEqual(order(cpu.created), [90, 91, 92, 93, 94]);
+  assert.deepEqual(order(gpu.created), order(cpu.created));
+  assert.deepEqual(order(fixed.created), order(cpu.created));
 });
