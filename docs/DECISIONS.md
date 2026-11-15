@@ -461,3 +461,21 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
 - **Phạm vi**: chỉ dự báo chỉ tiêu kế hoạch và chấm điểm; chỉ tiêu thống kê không có mức giao, nhiệm vụ chỉ có xong/chưa
   xong nên theo dõi bằng hạn.
 - **Câu hỏi mở**: cần lịch sử thật của địa phương để hiệu chuẩn và đánh giá lại trước khi dùng xác suất cho quyết định.
+## D-028 · 2026-11-15 · Máy hết RAM thì lượt trích xuất báo lỗi, không trả bản thiếu từ bộ luật
+
+- **Bối cảnh**: VB-2026-0009 (16 trang) trên máy 16 GB còn dưới 2 GB trống: Ollama trả 500 "out-of-memory during startup"
+  cho cả 23/23 đoạn, worker chuyển hết sang bộ luật dự phòng và hoàn tất sau 86 giây với 43 dòng (17/37 chỉ tiêu Điều 3).
+  Ghi chú của lượt có nói "Qwen lỗi ở 23/23 đoạn" nhưng kết quả trông như một lượt đã xong.
+- **Chọn**: `OllamaOutOfMemoryError` (nhận theo nội dung lỗi của Ollama) là lỗi của cả lượt như `OllamaModelMissingError`:
+  dừng, không ghi đè đề xuất cũ, báo "Máy không đủ RAM để nạp model…". Đoạn đã đọc xong vẫn nằm trong bộ nhớ theo đoạn
+  nên lượt chạy lại không mất công.
+- **Chưa làm**: lỗi khác của Qwen ở mọi đoạn (hết giờ, 500 khác) vẫn dùng bộ luật như cũ và chỉ ghi chú.
+
+## D-029 · 2026-11-16 · Đề mục phần chỉ tiêu phải gọi tên "chỉ tiêu", "mục tiêu" ở đầu đề mục
+
+- **Bối cảnh**: luật bỏ dòng nhắc lại (D-027) không có tác dụng trên VB-2026-0009…0011. Đoạn nhắc lại nằm dưới "Điều 4. Một
+  số nhiệm vụ, giải pháp chủ yếu > 1. Huy động… bảo đảm mục tiêu tăng trưởng… > 1.1. Thu, chi ngân sách"; chữ "mục tiêu" nằm
+  sâu trong đề mục con làm `sectionKind` xếp cả đoạn vào phần chỉ tiêu, nên hai dòng bị coi là cùng phần.
+- **Chọn**: chỉ coi là đề mục phần chỉ tiêu khi "chỉ tiêu", "mục tiêu", "kết quả cần đạt" đứng trong 6 từ đầu của đề mục.
+  Ảnh hưởng cả ba chỗ dùng `sectionKind`: lọc đoạn chặt ở phần nhiệm vụ, cờ "có thể là nhiệm vụ", và luật bỏ dòng nhắc lại.
+- **Rủi ro**: đề mục phần chỉ tiêu viết dài ("2. Về kinh tế - xã hội, phấn đấu đạt các chỉ tiêu sau") giờ theo đề mục cha.

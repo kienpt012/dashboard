@@ -715,6 +715,23 @@ test('Ollama mất model (404 not found): báo lỗi riêng, job dừng thay vì
     /Chưa có model "qwen3-chitieu:v2-fix"/,
   );
   assert.equal(written, false, 'không ghi đè đề xuất cũ bằng kết quả của luật');
+
+  // Máy hết RAM (Ollama 500 "out-of-memory during startup"): cũng là lỗi của cả lượt, không ra bản thiếu từ luật.
+  const { OllamaOutOfMemoryError } = await import('../src/ollama');
+  globalThis.fetch = (async () => new Response('{"error":"out-of-memory during startup: failed to allocate buffer of size 1765048320"}', { status: 500 })) as typeof fetch;
+  try {
+    const real = new OllamaService(new ConfigService({ OLLAMA_EXTRACT_MODEL: 'qwen3-chitieu:v2-fix' }));
+    await assert.rejects(real.chatStructured([{ role: 'user', content: 'x' }], {}), (error: unknown) => error instanceof OllamaOutOfMemoryError);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  const starved = workerWith(prisma, { ...ollama, chatStructured: async () => { throw new OllamaOutOfMemoryError('qwen3-chitieu:v2-fix'); } });
+  workerRef.id = starved.workerId;
+  await assert.rejects(
+    starved.processExtractJob({ id: 'job-10', documentId: 'doc-9', kind: ExtractionJobKind.INDICATOR_EXTRACT, attempts: 1, createdById: 'u1' }, new AbortController().signal),
+    /không đủ RAM/,
+  );
+  assert.equal(written, false);
 });
 
 test('@Injectable() gắn ngay vào class service (chèn class khác vào giữa làm API sập khi khởi động)', async () => {
@@ -1387,7 +1404,7 @@ test('Worker: chỉ tiêu nhắc lại ở phần nhiệm vụ không thành dò
     documentChunk: {
       findMany: async () => [
         { id: 'c0', chunkIndex: 0, pageFrom: 2, pageTo: 2, text: targets, kind: 'section', hasDigits: true, headingPath: ['Điều 3. Chỉ tiêu phát triển kinh tế - xã hội', 'a) Chỉ tiêu về kinh tế'], elementIds: [], leadSentence: null },
-        { id: 'c1', chunkIndex: 1, pageFrom: 4, pageTo: 4, text: tasks, kind: 'section', hasDigits: true, headingPath: ['Điều 4. Nhiệm vụ, giải pháp chủ yếu', '1.5. Cải cách hành chính, cải thiện môi trường đầu tư'], elementIds: [], leadSentence: null },
+        { id: 'c1', chunkIndex: 1, pageFrom: 4, pageTo: 4, text: tasks, kind: 'section', hasDigits: true, headingPath: ['Điều 4. Một số nhiệm vụ, giải pháp chủ yếu', '1. Huy động và sử dụng hiệu quả các nguồn lực bảo đảm mục tiêu tăng trưởng nền kinh tế của Thành phố', '1.1. Thu, chi ngân sách:'], elementIds: [], leadSentence: null },
       ],
     },
     documentPage: { findMany: async () => [] },
