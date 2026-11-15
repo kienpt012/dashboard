@@ -801,26 +801,26 @@ function PublishedTab() {
   if (!list.data?.length) return <Empty description="Chưa có kết quả được công khai" />;
   return (
     <>
-    <div className="fbp-filters">
-      <Input aria-label="Tìm kết quả công khai" prefix={<SearchOutlined />} placeholder="Tìm theo nội dung, mã phản ánh, đơn vị…" allowClear value={search} onChange={event => setSearch(event.target.value)} />
-      <Select aria-label="Lọc theo lĩnh vực" placeholder="Tất cả lĩnh vực" allowClear options={options(FEEDBACK_CATEGORY)} value={category} onChange={setCategory} />
-    </div>
-    <p className="fbp-intro" role="status">{filtered.length} kết quả trong danh sách công khai</p>
-    <div className="fbp-published">
-      {filtered.map(item => (
-        <Link key={item.code} to={`/phan-anh/cong-khai/${encodeURIComponent(item.code)}`} className="fbp-pub-card">
-          <span className="fbp-sub">{[item.category ? FEEDBACK_CATEGORY[item.category] : null, item.department?.name].filter(Boolean).join(' · ')}</span>
-          <strong>{item.publicTitle || 'Kết quả xử lý phản ánh'}</strong>
-          {item.publicSummary && <span className="fbp-clamp"><span className="fbp-result-label">Tóm tắt phản ánh</span>{item.publicSummary}</span>}
-          <span className="fbp-read-result">Xem kết quả xử lý →</span>
-          <span className="fbp-sub fbp-pub-foot">
-            <span className="fbp-mono">{item.code}</span>
-            <span>Công khai {date(item.publicPublishedAt)}</span>
-          </span>
-        </Link>
-      ))}
-    </div>
-    {!filtered.length && <Empty description="Không có kết quả phù hợp"><Button onClick={() => { setSearch(''); setCategory(undefined); }}>Xóa bộ lọc</Button></Empty>}
+      <div className="fbp-filters">
+        <Input aria-label="Tìm kết quả công khai" prefix={<SearchOutlined />} placeholder="Tìm theo nội dung, mã phản ánh, đơn vị…" allowClear value={search} onChange={event => setSearch(event.target.value)} />
+        <Select aria-label="Lọc theo lĩnh vực" placeholder="Tất cả lĩnh vực" allowClear options={options(FEEDBACK_CATEGORY)} value={category} onChange={setCategory} />
+      </div>
+      <p className="fbp-intro" role="status">{filtered.length} kết quả trong danh sách công khai</p>
+      <div className="fbp-published">
+        {filtered.map(item => (
+          <Link key={item.code} to={`/phan-anh/cong-khai/${encodeURIComponent(item.code)}`} className="fbp-pub-card">
+            <span className="fbp-sub">{[item.category ? FEEDBACK_CATEGORY[item.category] : null, item.department?.name].filter(Boolean).join(' · ')}</span>
+            <strong>{item.publicTitle || 'Kết quả xử lý phản ánh'}</strong>
+            {item.publicSummary && <span className="fbp-clamp"><span className="fbp-result-label">Tóm tắt phản ánh</span>{item.publicSummary}</span>}
+            <span className="fbp-read-result">Xem kết quả xử lý →</span>
+            <span className="fbp-sub fbp-pub-foot">
+              <span className="fbp-mono">{item.code}</span>
+              <span>Công khai {date(item.publicPublishedAt)}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+      {!filtered.length && <Empty description="Không có kết quả phù hợp"><Button onClick={() => { setSearch(''); setCategory(undefined); }}>Xóa bộ lọc</Button></Empty>}
     </>
   );
 }

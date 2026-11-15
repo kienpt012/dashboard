@@ -403,6 +403,9 @@
 .fbp-clamp {
   color: var(--ioc-color-text-secondary);
   overflow-wrap: anywhere;
+  border-top: 1px solid var(--ioc-color-border-secondary);
+  padding-top: 12px;
+  margin-top: 6px;
 }
 
 .fbp-pub-foot {
