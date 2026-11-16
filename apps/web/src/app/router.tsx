@@ -44,7 +44,6 @@ const pages = {
   FeedbackPublic: lazy(() => import('@/pages/public/FeedbackPublic')),
   PublishedFeedback: lazy(() => import('@/pages/public/PublishedFeedback')),
   Schedule: lazy(() => import('@/pages/schedule/Schedule')),
-  SchedulePublic: lazy(() => import('@/pages/public/SchedulePublic')),
 };
 
 function guarded(Page: LazyExoticComponent<ComponentType>, roles: readonly Role[] = ALL) {
@@ -80,7 +79,6 @@ const router = createBrowserRouter([
       { path: '/', element: <pages.PublicHome /> },
       { path: '/phan-anh', element: <pages.FeedbackPublic /> },
       { path: '/phan-anh/cong-khai/:code', element: <pages.PublishedFeedback /> },
-      { path: '/lich-lam-viec', element: <pages.SchedulePublic /> },
       { path: '/admin/login', element: <Login /> },
       { path: '/admin/forgot-password', element: <ForgotPassword /> },
       { path: '/dang-nhap', element: <Navigate to="/admin/login" replace /> },

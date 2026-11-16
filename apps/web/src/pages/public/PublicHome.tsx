@@ -1,6 +1,5 @@
-import { ArrowRightOutlined, CheckCircleOutlined, FileSearchOutlined, FormOutlined, ReloadOutlined } from '@ant-design/icons';
+import { ReloadOutlined } from '@ant-design/icons';
 import { Button, Result, Skeleton } from 'antd';
-import { Link } from 'react-router-dom';
 import { localityTitle, useLocality } from '@/app/locality';
 import { useThemeMode } from '@/app/theme';
 import { useApi } from '@/hooks/useApi';
@@ -48,19 +47,6 @@ export default function PublicHome() {
             </div>
           </section>
         )}
-        <nav className="pub-container pub-services" aria-label="Dịch vụ dành cho người dân">
-          {[
-            { to: '/phan-anh', icon: <FormOutlined />, title: 'Gửi phản ánh', description: 'Góp ý về vấn đề tại địa phương', primary: true },
-            { to: '/phan-anh?tab=tra-cuu', icon: <FileSearchOutlined />, title: 'Tra cứu phản ánh', description: 'Theo dõi tiến độ xử lý', primary: false },
-            { to: '/phan-anh?tab=cong-khai', icon: <CheckCircleOutlined />, title: 'Kết quả công khai', description: 'Xem phản ánh đã giải quyết', primary: false },
-          ].map(service => (
-            <Link key={service.to} to={service.to} className={`pub-service${service.primary ? ' pub-service-primary' : ''}`}>
-              <span className="pub-service-icon">{service.icon}</span>
-              <span><strong>{service.title}</strong><span>{service.description}</span></span>
-              <ArrowRightOutlined aria-hidden />
-            </Link>
-          ))}
-        </nav>
         {page.error && !page.data ? (
           <div className="pub-container pd-page-body">
             <Result

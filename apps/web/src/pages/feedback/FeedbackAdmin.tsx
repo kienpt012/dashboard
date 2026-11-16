@@ -128,7 +128,7 @@ function ActionModal({ item, action, onClose }: { item: Feedback; action: Action
       destroyOnHidden
     >
       <Typography.Paragraph type="secondary">
-        {item.code} · {item.title}
+        {item.title}
       </Typography.Paragraph>
       <Form form={form} layout="vertical" requiredMark={false} onFinish={values => run.mutate(values)}>
         {action === 'triage' && (
@@ -296,7 +296,7 @@ function FeedbackDrawer({ id, onClose }: { id: string | null; onClose: () => voi
       open={Boolean(id)}
       onClose={onClose}
       size={760}
-      title={item ? `${item.code}` : 'Phản ánh'}
+      title={item?.title ?? 'Phản ánh'}
       extra={item && <Tag color={FEEDBACK_STATUS[item.status].color}>{FEEDBACK_STATUS[item.status].label}</Tag>}
       footer={
         buttons.length > 0 && (
@@ -516,7 +516,7 @@ export default function FeedbackAdmin() {
               <Input
                 allowClear
                 prefix={<SearchOutlined />}
-                placeholder={user.role === 'VIEWER' ? 'Mã phản ánh' : 'Mã, tiêu đề, nội dung'}
+                placeholder={user.role === 'VIEWER' ? 'Mã phản ánh' : 'Tiêu đề, nội dung'}
                 value={text}
                 onChange={event => {
                   setText(event.target.value);
@@ -573,7 +573,7 @@ export default function FeedbackAdmin() {
               setPage(1);
             }}
             columns={[
-              { title: 'Phản ánh', key: 'title', sorter: true, sortOrder: sortOrder('title'), render: (_, item) => <TitleCell title={item.title} sub={item.code} /> },
+              { title: 'Phản ánh', key: 'title', sorter: true, sortOrder: sortOrder('title'), render: (_, item) => <TitleCell title={item.title} /> },
               { title: 'Lĩnh vực', key: 'category', dataIndex: 'category', width: 170, render: (value: Feedback['category']) => <Tag color={FEEDBACK_CATEGORY_COLOR[value]}>{FEEDBACK_CATEGORY[value]}</Tag> },
               { title: 'Ưu tiên', key: 'priority', dataIndex: 'priority', width: 110, sorter: true, sortOrder: sortOrder('priority'), sortDirections: ['descend', 'ascend'], render: (value: Feedback['priority']) => <Tag color={FEEDBACK_PRIORITY[value].color}>{FEEDBACK_PRIORITY[value].label}</Tag> },
               { title: 'Trạng thái', key: 'status', dataIndex: 'status', width: 190, sorter: true, sortOrder: sortOrder('status'), render: (value: Feedback['status'], item) => <Flex vertical align="start" gap={4}><Tag color={FEEDBACK_STATUS[value].color}>{FEEDBACK_STATUS[value].label}</Tag>{item.reopenRequestedAt && <Tag color="orange">Đề nghị xem xét lại</Tag>}</Flex> },

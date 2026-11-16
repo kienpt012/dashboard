@@ -44,7 +44,7 @@ export default function Datasets() {
         <div className="table-filters">
           <FilterBar
             active={kind === 'all' ? 0 : 1}
-            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Tên, mã bảng, phòng quản lý" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
+            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Tên bảng, phòng quản lý" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
             filters={
               <Segmented
                 value={kind}
@@ -69,7 +69,7 @@ export default function Datasets() {
             pagination={false}
             onRow={item => ({ onClick: () => navigate(`/admin/kho-du-lieu/${item.code}`), className: 'link-row' })}
             columns={[
-              { title: 'Bảng dữ liệu', key: 'name', sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), defaultSortOrder: 'ascend', render: (_, item) => <TitleCell title={item.name} sub={item.code} to={`/admin/kho-du-lieu/${item.code}`} /> },
+              { title: 'Bảng dữ liệu', key: 'name', sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), defaultSortOrder: 'ascend', render: (_, item) => <TitleCell title={item.name} to={`/admin/kho-du-lieu/${item.code}`} /> },
               { title: 'Phòng quản lý', key: 'owner', width: 220, sorter: (a, b) => (a.ownerDepartment?.name ?? '').localeCompare(b.ownerDepartment?.name ?? '', 'vi'), render: (_, item) => item.ownerDepartment?.name ?? <span className="muted">—</span> },
               { title: 'Số dòng', dataIndex: 'rowCount', width: 112, align: 'center', sorter: (a, b) => (a.rowCount ?? -1) - (b.rowCount ?? -1), sortDirections: ['descend', 'ascend'], render: value => (value === null ? <span className="muted">—</span> : <span className="num">{num(value)}</span>) },
               {

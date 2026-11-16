@@ -274,7 +274,7 @@ export default function Documents() {
         <div className="table-filters">
           <FilterBar
             active={[status, departmentId].filter(Boolean).length}
-            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Trích yếu, số hiệu, mã, tên tệp" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
+            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Trích yếu, số hiệu, tên tệp" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
             filters={
               <>
                 <Select allowClear placeholder="Trạng thái" value={status} onChange={setStatus} options={(Object.keys(DOC_STATUS) as DocumentStatus[]).map(key => ({ value: key, label: DOC_STATUS[key].label }))} style={{ width: 160 }} />
@@ -299,7 +299,7 @@ export default function Documents() {
                 title: 'Văn bản',
                 key: 'title',
                 sorter: (a, b) => a.title.localeCompare(b.title, 'vi'),
-                render: (_, item) => <TitleCell title={item.title} sub={[item.code, item.docNumber, item.originalName].filter(Boolean).join(' · ')} to={`/admin/documents/${item.id}`} />,
+                render: (_, item) => <TitleCell title={item.title} sub={[item.docNumber, item.originalName].filter(Boolean).join(' · ')} to={`/admin/documents/${item.id}`} />,
               },
               { title: 'Loại', dataIndex: 'docType', width: 120, sorter: (a, b) => (documentTypeLabels[a.docType] ?? '').localeCompare(documentTypeLabels[b.docType] ?? '', 'vi'), render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
               {

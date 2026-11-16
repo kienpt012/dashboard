@@ -421,11 +421,7 @@ function LeaderSchedule({ widget }: { widget: PublicDashboardWidget }) {
     <>
       <Head
         title={widget.title}
-        extra={
-          <Link className="pd-link" to="/lich-lam-viec">
-            {data ? `Tuần ${weekRange(data.weekStart)}` : 'Xem cả tuần'} <ArrowRightOutlined />
-          </Link>
-        }
+        extra={data ? <span className="pd-link">Tuần {weekRange(data.weekStart)}</span> : undefined}
       />
       {data?.schedule && entries.length ? (
         <div className="pd-schedule">
