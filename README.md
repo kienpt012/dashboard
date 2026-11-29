@@ -160,6 +160,33 @@ Không muốn tự cập nhật trong một lần chạy: `.\start-ioc.cmd -NoUp
 `.\start-ioc.cmd -ResetData` (xoá toàn bộ dữ liệu, hỏi xác nhận trước). Sau khi nâng cấp từ bản 1, vào **Thiết lập địa phương**
 để khai thông tin đơn vị nếu màn hình điều hành nhắc.
 
+### Sao lưu và chuyển sang máy khác
+
+Dữ liệu (tài khoản, chỉ tiêu, báo cáo, văn bản, minh chứng) nằm trong volume PostgreSQL của Docker, **không** nằm trong
+thư mục mã nguồn; tệp `.env` giữ mật khẩu CSDL và khoá bí mật. Sao lưu, chạy trong thư mục cài đặt khi IOC đang chạy:
+
+```powershell
+docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -Fc -f /tmp/ioc.dump "$POSTGRES_DB"'
+docker compose cp postgres:/tmp/ioc.dump .\backups\ioc-$(Get-Date -Format yyyyMMdd).dump
+```
+
+Chuyển sang máy khác:
+
+1. Sao lưu như trên. Chép cả thư mục cài đặt sang máy mới, **giữ nguyên `.env`** (mật khẩu phải khớp với bản sao lưu).
+2. Trên máy mới chạy `start-ioc.cmd`: trình khởi động cài Docker Desktop nếu thiếu và tạo CSDL trống có bộ dữ liệu mẫu.
+3. Khôi phục bản sao lưu (dừng API trước để không có kết nối nào đang mở):
+
+   ```powershell
+   docker compose stop api
+   docker compose cp .\backups\ioc-20261129.dump postgres:/tmp/ioc.dump
+   docker compose exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists /tmp/ioc.dump'
+   docker compose start api
+   ```
+
+Máy chỉ chạy bộ dữ liệu mẫu thì bỏ qua bước sao lưu, khôi phục: `start-ioc.cmd` tự nạp lại bộ mẫu. Không trỏ Docker Desktop
+của máy mới vào thư mục ổ đĩa ảo (`docker_data.vhdx`) của máy cũ; dùng bản sao lưu như trên. Thư mục mã nguồn nằm trên ổ
+cắm ngoài thì git trên máy mới có thể báo `dubious ownership`: chạy `git config --global --add safe.directory <đường-dẫn>`.
+
 ## Xử lý sự cố
 
 | Hiện tượng | Cách xử lý |
@@ -179,13 +206,20 @@ Không muốn tự cập nhật trong một lần chạy: `.\start-ioc.cmd -NoUp
 
 ```powershell
 npm ci
-npm run db:generate
-npm run dev      # API và web (Vite, cổng 5173)
-npm test
+npm run db:generate      # bắt buộc sau mỗi lần cài gói
+npm run dev              # API và web (Vite, cổng 5173)
+npm test                 # kiểm thử API
+npm run test:workspace   # kiểm thử bàn làm việc, lịch âm, Markdown, Dockerfile
 npm run build
 ```
 
-Các bộ kiểm thử tích hợp `qa:access`, `qa:feedback`, `qa:import`, `qa:documents` cần API và PostgreSQL đang chạy.
+Các kịch bản `scripts/qa-*.mjs` (`npm run qa:access`, `qa:feedback`, `qa:import`, `qa:documents`, `qa:schedule`, `qa:desk`…)
+chạy trên API và PostgreSQL thật, chỉ với CSDL thử. `scripts/dev/` có công cụ tạo CSDL thử trong cụm Docker, nạp biến môi
+trường cho API dev và chụp màn hình có đăng nhập — xem [scripts/dev/README.md](scripts/dev/README.md). Trước khi gộp thay
+đổi lớn, dựng thử `docker build -f apps/web/Dockerfile .` và `docker build -f apps/api/Dockerfile .` vì CI không dựng image.
+
+Hướng dẫn sử dụng (`docs/huong-dan-su-dung/`) dựng bằng `python docs/huong-dan-su-dung/build.py --strict` (cần Python với
+`python-docx`, `Pillow`) rồi `docs/huong-dan-su-dung/xuat-pdf.ps1` để xuất PDF (cần Microsoft Word).
 
 ## Cấu trúc
 
@@ -194,7 +228,7 @@ apps/api    NestJS API, Prisma schema, migration, dữ liệu mẫu
 apps/web    Ứng dụng React
 deploy/     Script và cấu hình triển khai VPS
 docs/       Tài liệu kiến trúc, nghiệp vụ, vận hành
-scripts/    Trình khởi động Windows, kiểm thử tích hợp, triển khai
+scripts/    Trình khởi động Windows, kiểm thử tích hợp, công cụ phát triển (scripts/dev), triển khai
 ```
 
 Tài liệu: [mục lục](docs/README.md) · [kiến trúc](docs/ARCHITECTURE.md) · [nghiệp vụ](docs/NGHIEP_VU_HE_THONG.md) · [triển khai VPS](docs/DEPLOYMENT_VPS.md)

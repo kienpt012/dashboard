@@ -113,7 +113,7 @@ lưu trước vào thư mục `backups`). Dữ liệu thật của địa phươ
 | Phiên bản công khai | Mỗi lần công bố trang công khai được lưu thành một phiên bản, khôi phục được |
 | Mã màn hình | Mã như `DH-01`, `CT-06` hiện ở dải định danh cuối trang khu vực quản trị, dùng khi báo lỗi và tra tài liệu; mã CC- của cổng công khai chỉ dùng trong tài liệu |
 | Jarvis | Trợ lý điều hành trả lời câu hỏi về số liệu bằng chữ hoặc giọng nói |
-| Bàn làm việc | Màn hình riêng của mỗi cán bộ sau khi đăng nhập: việc hôm nay và ngày mai, nhắc việc, giấy note, ứng dụng công vụ, tiện ích (DH-00) |
+| Bàn làm việc | Màn hình riêng của mỗi cán bộ sau khi đăng nhập: việc hôm nay và ngày mai, nhắc việc, giấy note, ứng dụng công vụ, tiện ích (BLV-01) |
 | Giấy note | Lời nhắn ngắn người này dán lên bàn làm việc của người khác; chỉ người gửi và người nhận đọc được |
 | Nhắc việc (note hệ thống) | Giấy nhắc hệ thống tự tạo từ hạn báo cáo, tình trạng chỉ tiêu, nhiệm vụ; tự mất khi việc đã xử lý |
 | Ứng dụng công vụ | Phần mềm, trang web công vụ được quản trị viên khai báo để mở nhanh từ bàn làm việc (HT-08) |

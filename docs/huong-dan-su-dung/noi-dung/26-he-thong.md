@@ -249,7 +249,7 @@ Nếu quên mật khẩu hiện tại, dùng quy trình khôi phục ở mục 1
 
 **Đường dẫn:** menu `Hệ thống` › `Ứng dụng công vụ` (`/admin/ung-dung`) · **Vai trò:** quản trị hệ thống.
 
-Khai báo danh mục phần mềm công vụ hiện trên khay ứng dụng của **Bàn làm việc** (DH-00): thư công vụ, dịch vụ công, quản lý văn bản và các trang tra cứu thường dùng.
+Khai báo danh mục phần mềm công vụ hiện trên khay ứng dụng của **Bàn làm việc** (BLV-01): thư công vụ, dịch vụ công, quản lý văn bản và các trang tra cứu thường dùng.
 
 ![Danh mục ứng dụng công vụ](anh/ht-08.png)
 
