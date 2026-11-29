@@ -476,7 +476,7 @@ Trong quá trình thực hiện:
 
 ## 3.11 Dán note nhắc việc và theo dõi
 
-1. Lãnh đạo hoặc trưởng phòng mở **Hồ sơ chỉ tiêu** (CT-06) của việc cần nhắc, chọn `Thao tác` › `Dán note nhắc việc`; hoặc bấm `Dán note` ngay trên **Bàn làm việc** (DH-00).
+1. Lãnh đạo hoặc trưởng phòng mở **Hồ sơ chỉ tiêu** (CT-06) của việc cần nhắc, chọn `Thao tác` › `Dán note nhắc việc`; hoặc bấm `Dán note` ngay trên **Bàn làm việc** (BLV-01).
 2. Kiểm tra người nhận (hệ thống điền sẵn người phụ trách và trưởng phòng chủ trì khi dán từ hồ sơ), nhập nội dung, đặt hạn, bấm `Dán note`.
 3. Người nhận thấy tờ note trên bàn làm việc của mình cùng thông báo; đọc, `Trả lời` nếu cần trao đổi, làm xong bấm `Đã xong`.
 4. Người gửi mở tiện ích `Note đã dán` để xem ai đã xem, ai đã xong; cần rút lại thì bấm `Thu hồi`.

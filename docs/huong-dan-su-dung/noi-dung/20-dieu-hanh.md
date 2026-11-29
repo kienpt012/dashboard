@@ -6,7 +6,7 @@ Tra cứu theo mã màn hình để biết các vùng thông tin và cách thự
 
 Nhóm `Điều hành` gồm bàn làm việc của từng cán bộ và các màn hình theo dõi tình hình thực hiện, xử lý việc được giao, trình chiếu khi họp, rà soát trách nhiệm của người đứng đầu, quản lý văn bản chỉ đạo và lịch làm việc của lãnh đạo.
 
-### DH-00 · Bàn làm việc
+### BLV-01 · Bàn làm việc
 
 **Đường dẫn:** menu `Điều hành` › `Bàn làm việc` (`/admin`) · **Vai trò:** tất cả; mỗi người một bàn riêng.
 
@@ -346,7 +346,7 @@ Trả lời câu hỏi "tháng này phòng phải làm gì": các nhiệm vụ �
 
 **Đường dẫn:** menu `Điều hành` › `Lịch làm việc` (`/admin/lich-lam-viec`) · **Vai trò:** tất cả được xem; lập lịch: cán bộ Văn phòng, văn thư, lãnh đạo, quản trị.
 
-Lịch làm việc theo tuần của lãnh đạo UBND. Lịch đã công khai hiện trên cổng thông tin cho người dân (CC-06); các dòng lịch của hôm nay và ngày mai hiện trên **Bàn làm việc** (DH-00) của mọi cán bộ.
+Lịch làm việc theo tuần của lãnh đạo UBND. Lịch đã công khai hiện trên cổng thông tin cho người dân (CC-06); các dòng lịch của hôm nay và ngày mai hiện trên **Bàn làm việc** (BLV-01) của mọi cán bộ.
 
 ![Lịch làm việc theo tuần](anh/dh-08.png)
 
