@@ -1645,3 +1645,113 @@ a.donut-row:hover {
 .shell .ant-table-thead > tr > th.ant-table-cell {
   font-weight: 700;
 }
+
+/* Chữ đã đọc trình bày theo cấu trúc: đề mục, mục đánh số, bảng (ô cách nhau bằng tab). */
+.doc-text.is-structured {
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.doc-structured p {
+  margin: 0 0 6px;
+}
+
+.doc-structured .dt-title {
+  margin: 12px 0 8px;
+  text-align: center;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.doc-structured .dt-heading {
+  margin: 14px 0 6px;
+  font-weight: 650;
+}
+
+.doc-structured .dt-item {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+
+.doc-structured .dt-sub {
+  padding-left: 1.5em;
+  color: var(--ioc-color-text-secondary);
+}
+
+.doc-structured .dt-sheet {
+  margin: 10px 0 6px;
+  font-weight: 600;
+  color: var(--ioc-color-text-secondary);
+}
+
+.doc-structured .dt-table-wrap {
+  overflow-x: auto;
+  margin: 6px 0 12px;
+}
+
+.doc-structured .dt-table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: 13px;
+}
+
+.doc-structured .dt-table td {
+  border: 1px solid var(--ioc-color-border-secondary);
+  padding: 4px 8px;
+  vertical-align: top;
+}
+
+.doc-structured .dt-table tr:first-child td,
+.doc-structured .dt-table .dt-caption td {
+  font-weight: 600;
+  background: var(--ioc-color-fill-quaternary);
+}
+
+/* Bản gốc tệp Word và ảnh chụp trong khung xem văn bản. */
+.doc-preview.is-docx,
+.doc-preview.is-image {
+  overflow: auto;
+}
+
+.docx-view .docx-wrapper {
+  background: transparent;
+  padding: 20px 16px 4px;
+}
+
+.docx-view .docx-wrapper > section.docx {
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+.docx-view .docx-hit {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ioc-color-warning) 28%, transparent);
+  outline: 2px solid var(--ioc-color-warning);
+}
+
+.doc-image {
+  padding: 16px;
+}
+
+.doc-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 760px) {
+  .docx-view .docx-wrapper {
+    padding: 8px;
+  }
+
+  .docx-view .docx-wrapper > section.docx {
+    width: 100% !important;
+    padding: 16px !important;
+  }
+}

@@ -312,7 +312,7 @@ Quy trình dùng khi phường nhận văn bản giao chỉ tiêu (quyết đị
 1. Mở `Kho văn bản` (DL-02), bấm `Tải văn bản lên`.
 2. Kéo tệp vào khung hoặc bấm để chọn. Hệ thống nhận PDF (kể cả bản quét), Word (.docx), Excel (.xlsx) và ảnh chụp JPEG, PNG, WEBP; tối đa 25 MB mỗi tệp.
 3. Nhập thông tin văn bản: `Trích yếu`, `Loại văn bản`, `Số hiệu`, `Cơ quan ban hành`, `Ngày ban hành`, `Năm áp dụng`, `Phòng liên quan`, `Ghi chú`. Trích yếu để trống thì lấy theo tên tệp.
-4. Chọn bật hoặc tắt `AI tự đề xuất chỉ tiêu từ văn bản này`:
+4. Chọn bật hoặc tắt `Đề xuất chỉ tiêu từ văn bản`:
    - Bật (mặc định) với văn bản giao chỉ tiêu cần đưa vào danh mục.
    - Tắt với văn bản chỉ để lưu, tra cứu và làm căn cứ (quyết định chung, phụ lục chương trình công tác). Văn bản vẫn được đọc đầy đủ để tìm kiếm và định vị nguồn; muốn trích xuất sau, mở văn bản và bấm `Trích xuất lại`.
 5. Bấm `Tải lên`. Hệ thống cấp mã văn bản (VB-năm-số thứ tự) và mở trang `Xác minh trích xuất` (DL-04) của văn bản.
@@ -330,8 +330,8 @@ Quy trình dùng khi phường nhận văn bản giao chỉ tiêu (quyết đị
 1. Tại DL-04, cột phải liệt kê đề xuất. Mỗi thẻ có:
    - nhãn `Tin cậy` (xanh lá từ 80%, vàng từ 60%, đỏ dưới 60%);
    - loại đề xuất `Chỉ tiêu mới` hoặc `Cập nhật số liệu`, trang lấy ra (`Trang n`);
-   - nhãn `Có thể trùng` và dòng "Gần giống CT-…" khi danh mục đã có chỉ tiêu tương tự.
-2. Bấm vào một thẻ. Khung trái ở chế độ `Bản gốc` mở đúng trang của văn bản và tô sáng dòng có nhãn **Đề xuất lấy từ đây**. Chế độ `Chữ đã đọc` hiện nội dung đã đọc, câu trích dẫn được tô màu.
+   - nhãn `Có thể trùng` và dòng "Gần giống: <tên chỉ tiêu>" khi danh mục đã có chỉ tiêu tương tự.
+2. Bấm vào một thẻ. Khung trái ở chế độ `Bản gốc` mở đúng trang của văn bản và tô sáng dòng có nhãn **Đề xuất lấy từ đây** (văn bản Word: tô khung đoạn chứa câu trích). Chế độ `Chữ đã đọc` hiện nội dung đã đọc, câu trích dẫn được tô màu.
 3. So tên chỉ tiêu, giá trị mục tiêu, đơn vị, năm, kỳ báo cáo, phòng chủ trì với dòng được tô sáng.
 4. Nếu sai hoặc thiếu, bấm `Sửa`, điều chỉnh các trường (`Tên chỉ tiêu`, `Giá trị mục tiêu`, `Đơn vị tính`, `Mục tiêu ghi bằng chữ`, `Chiều đánh giá`, `Năm`, `Kỳ báo cáo`, `Hạn hoàn thành`, `Phòng chủ trì`, `Bộ chỉ tiêu`, `Căn cứ`…), bấm `Lưu`. Thẻ có thêm nhãn `Đã hiệu chỉnh`.
 5. Đề xuất trùng hoặc không phải chỉ tiêu: trưởng phòng, lãnh đạo bấm `Từ chối`; văn thư bấm `Loại` (chỉ với đề xuất của AI chưa trình). Nhập lý do, bấm `Từ chối`.

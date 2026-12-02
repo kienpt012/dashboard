@@ -241,3 +241,15 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
 - **Phạm vi**: chỉ dự báo chỉ tiêu kế hoạch và chấm điểm; chỉ tiêu thống kê không có mức giao, nhiệm vụ chỉ có xong/chưa
   xong nên theo dõi bằng hạn.
 - **Câu hỏi mở**: cần lịch sử thật của địa phương để hiệu chuẩn và đánh giá lại trước khi dùng xác suất cho quyết định.
+
+## D-040 · 2026-12-02 · Kho văn bản hiện bản gốc cho mọi định dạng; chữ đã đọc trình bày theo cấu trúc
+
+- **Bối cảnh**: ở Xác minh trích xuất (DL-04), văn bản Word và ảnh chỉ có phần chữ thô, xuống dòng thưa, đọc dài và khó
+  đối chiếu; người dùng yêu cầu nội dung phải hiển thị trực quan, bỏ đoạn giải thích dài trên giao diện.
+- **Chọn**: chế độ `Bản gốc` cho PDF (pdf.js, như cũ), Word (thư viện `docx-preview`, Apache-2.0, chỉ tải khi mở văn bản
+  Word) và ảnh chụp. Chọn một đề xuất thì đoạn chứa câu trích được tô khung và cuộn tới giữa khung xem, không kéo cả trang.
+  `Chữ đã đọc` nhận đề mục, mục đánh số, dòng chi tiết của mục, nối dòng bị ngắt giữa câu và hiện các dòng có ô cách nhau
+  bằng tab (Excel, bảng) thành bảng.
+- **An toàn**: tệp Word là nội dung không đáng tin — không dựng khối HTML nhúng (altChunk), chỉ giữ liên kết http(s),
+  mailto và liên kết nội bộ, mở ở thẻ mới; ảnh nhúng dùng data URL, nằm trong chính sách CSP sẵn có.
+- **Không chọn**: chuyển Word sang PDF ở máy chủ (cần LibreOffice trong image API, nặng thêm vài trăm MB).

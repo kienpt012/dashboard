@@ -62,7 +62,7 @@ Kho văn bản lưu văn bản giao chỉ tiêu, văn bản chỉ đạo và min
 1. Bấm `Tải văn bản lên`.
 2. Kéo tệp vào khung hoặc bấm để chọn: PDF (kể cả bản quét), Word (.docx), Excel (.xlsx) hoặc ảnh chụp JPEG, PNG, WEBP; tối đa 25 MB mỗi tệp.
 3. Nhập `Trích yếu` (bỏ trống thì hệ thống lấy theo tên tệp) và các thông tin còn lại.
-4. Chọn bật hoặc tắt `AI tự đề xuất chỉ tiêu từ văn bản này`.
+4. Chọn bật hoặc tắt `Đề xuất chỉ tiêu từ văn bản`.
 5. Bấm `Tải lên`. Hệ thống mở **Xác minh trích xuất** (DL-04) của văn bản vừa tải; văn bản ở trạng thái `Chờ xử lý`, rồi `Đang xử lý` trong lúc hệ thống đọc; văn bản dài, bản quét cần vài phút.
 
 ![Hộp tải văn bản lên](anh/dl-02-tai-len.png)
@@ -72,7 +72,7 @@ Kho văn bản lưu văn bản giao chỉ tiêu, văn bản chỉ đạo và min
 3. **`Loại văn bản`, `Số hiệu`, `Cơ quan ban hành`, `Ngày ban hành`.**
 4. **`Năm áp dụng`, `Phòng liên quan`.**
 5. **`Ghi chú`.**
-6. **`AI tự đề xuất chỉ tiêu từ văn bản này`** — bật với văn bản giao chỉ tiêu mới. Tắt khi văn bản chỉ để lưu, tra cứu và định vị nguồn (ví dụ phụ lục giao chỉ tiêu cho nhiều xã, phường đã có chỉ tiêu trong hệ thống); vẫn chạy trích xuất sau được tại DL-04.
+6. **`Đề xuất chỉ tiêu từ văn bản`** — bật với văn bản giao chỉ tiêu mới. Tắt khi văn bản chỉ để lưu, tra cứu và định vị nguồn (ví dụ phụ lục giao chỉ tiêu cho nhiều xã, phường đã có chỉ tiêu trong hệ thống); vẫn chạy trích xuất sau được tại DL-04.
 7. **`Tải lên`.**
 
 #### Sửa thông tin văn bản
@@ -90,7 +90,7 @@ Màn hình đặt bản gốc của văn bản cạnh các chỉ tiêu AI đề 
 ![Xác minh trích xuất](anh/dl-04.png)
 
 1. **`Tệp gốc, Trích xuất lại`** — tải tệp; yêu cầu AI đọc lại văn bản (có hỏi xác nhận). Khi AI đang chạy, nút `Dừng trích xuất` hiện thay; kết quả chưa hoàn tất sẽ không được áp dụng.
-2. **`Bản gốc / Chữ đã đọc`** — xem hình trang văn bản hoặc phần chữ hệ thống đọc được (dùng để kiểm tra bản quét có đọc đúng không).
+2. **`Bản gốc / Chữ đã đọc`** — `Bản gốc` hiện văn bản như khi mở bằng phần mềm gốc (PDF, Word, ảnh chụp); `Chữ đã đọc` hiện phần chữ hệ thống đọc được, trình bày theo đề mục, mục đánh số và bảng, dùng để kiểm tra bản quét có đọc đúng không. Tệp Excel chỉ có chế độ chữ, các ô hiện thành bảng.
 3. **`Về dòng tô sáng`** — đưa khung xem về đoạn của đề xuất đang chọn.
 4. **Đoạn tô sáng "Đề xuất lấy từ đây"** — bấm vào một thẻ đề xuất, bản gốc tự chuyển đúng trang và tô đoạn văn AI đã dựa vào.
 5. **Lọc đề xuất** — `Chờ xử lý`, `Đã duyệt`, `Từ chối`, `Tất cả`.
