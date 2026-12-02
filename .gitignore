@@ -16,7 +16,7 @@ qa-artifacts/
 
 # Ghi chú làm việc cục bộ
 /.agents/
-/.claude/worktrees/
+/.claude/
 /CLAUDE.md
 /TASKS.md
 /PROGRESS.md
