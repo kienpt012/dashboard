@@ -142,8 +142,9 @@ Máy khác trong mạng nội bộ truy cập qua `http://<IP-máy-chủ>:8080`;
 | `.\start-ioc.cmd -Yes` | Tự đồng ý các câu hỏi, trừ xoá dữ liệu |
 | `.\start-ioc.cmd -NoBrowser -NoPause` | Không mở trình duyệt, không chờ nhấn phím khi kết thúc |
 | `.\start-ioc.cmd -ResetData` | Xoá toàn bộ dữ liệu và khởi tạo lại; yêu cầu gõ tên dự án để xác nhận |
-| `.\stop-ioc.cmd` | Dừng IOC, Ollama và Docker Desktop; dữ liệu được giữ nguyên |
-| `.\stop-ioc.cmd -KeepDocker -KeepAI` | Chỉ dừng container IOC |
+| `.\stop-ioc.cmd` | Dừng toàn bộ: container IOC, tiến trình dev chạy từ thư mục dự án, Ollama, Docker Desktop và máy ảo WSL; báo RAM, GPU đã trả lại. Dữ liệu được giữ nguyên |
+| `.\stop-ioc.cmd -NoAutostart` | Như trên, đồng thời tắt tự chạy cùng Windows của Docker Desktop và Ollama (`start-ioc.cmd` vẫn tự mở khi cần) |
+| `.\stop-ioc.cmd -KeepDocker -KeepAI` | Chỉ dừng container IOC và tiến trình dev, để nguyên Docker và Ollama |
 
 Không dùng `docker compose down -v`: lệnh này xoá volume dữ liệu.
 

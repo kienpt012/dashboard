@@ -1,5 +1,6 @@
 @echo off
-rem IOC Lai Thieu - dung he thong, giai phong RAM va GPU. Du lieu duoc giu nguyen.
+rem IOC Lai Thieu - dung toan bo he thong (container, tien trinh dev, Ollama, Docker, WSL), giai phong RAM va GPU.
+rem Du lieu duoc giu nguyen. Tham so: -NoAutostart -KeepDocker -KeepAI -NoPause
 rem Toan bo logic nam o scripts\stop-ioc.ps1.
 setlocal EnableDelayedExpansion
 
