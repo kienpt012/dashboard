@@ -14,7 +14,7 @@ qa-artifacts/
 .codex-report-work*/
 *.tsbuildinfo
 
-# Local AI tooling and working notes
+# Ghi chú làm việc cục bộ
 /.agents/
 /.claude/worktrees/
 /CLAUDE.md
