@@ -33,4 +33,5 @@ Tài liệu được chia theo mục đích sử dụng để tránh dồn nội
 - [Đóng góp của đề tài](THESIS_CONTRIBUTION.md)
 - [Đánh giá hiện trạng ban đầu (26/07/2026)](research/01-current-system-assessment.md)
 - [Lựa chọn mô hình](research/02-model-selection.md)
+- [Dữ liệu công khai về phường Lái Thiêu cho mô hình dự báo (02/12/2026)](research/03-du-lieu-cong-khai-lai-thieu.md)
 - [Thí nghiệm và kết quả](experiments/README.md)
