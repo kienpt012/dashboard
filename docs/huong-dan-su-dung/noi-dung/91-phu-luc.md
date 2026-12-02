@@ -58,7 +58,7 @@ còn thiếu báo cáo quý III"). Jarvis chỉ trả lời trong phạm vi số
 
 #### Văn bản hàng trăm trang mà AI chỉ đề xuất vài chỉ tiêu?
 Với phụ lục giao chỉ tiêu cho nhiều đơn vị, AI chỉ đọc phần của địa phương mình (xem ghi chú của lượt trích xuất ở DL-04).
-Văn bản chỉ để tra cứu thì tắt `AI tự đề xuất chỉ tiêu từ văn bản này` khi tải lên.
+Văn bản chỉ để tra cứu thì tắt `Đề xuất chỉ tiêu từ văn bản` khi tải lên.
 
 #### In hoặc xuất báo cáo thế nào?
 Mở `Báo cáo tổng hợp` (CT-05), chọn năm, bộ chỉ tiêu, phòng, rồi bấm `Xuất Excel` hoặc `In báo cáo`. Danh mục chỉ tiêu

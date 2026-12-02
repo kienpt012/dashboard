@@ -152,8 +152,8 @@ function FrameworkForm({ open, framework, year, codes, onClose }: { open: boolea
         <Form.Item
           name="sourceDocumentId"
           label="Văn bản giao (trong kho)"
+          tooltip="Hồ sơ chỉ tiêu mở đúng dòng giao trong văn bản này"
           className="span-2"
-          extra="Hệ thống tự tìm dòng của từng chỉ tiêu trong văn bản này để mở đúng chỗ khi xem hồ sơ chỉ tiêu."
         >
           <Select
             allowClear

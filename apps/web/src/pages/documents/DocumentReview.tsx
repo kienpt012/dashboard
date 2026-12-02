@@ -1,4 +1,4 @@
-import { CheckOutlined, CloseOutlined, DownloadOutlined, EditOutlined, PauseCircleOutlined, RedoOutlined, RobotOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined, DownloadOutlined, EditOutlined, PauseCircleOutlined, RedoOutlined, SafetyCertificateOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons';
 import { Alert, App, Badge, Button, Card, Col, Descriptions, Empty, Flex, Pagination, Progress, Result, Row, Segmented, Space, Tag, Tooltip, Typography } from 'antd';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -17,10 +17,32 @@ import { documentTypeLabels, type DocumentTextResponse, type IndicatorCandidate,
 import { ApproveModal, ProposalForm, type Proposal } from '../proposals/Proposals';
 import { DOC_STATUS } from './Documents';
 import { LegalBasis } from '@/components/LegalBasis';
+import { DocText, scrollIntoBox } from '@/components/DocText';
+import { LazyDocxViewer } from '@/components/docx/LazyDocxViewer';
 import { LazyPdfViewer } from '@/components/pdf/LazyPdfViewer';
 import type { Box } from '@/components/pdf/PdfViewer';
 
 type Location = { pageNumber: number; box: Box | null; matchBox: Box | null; quote: string; score: number };
+type Original = 'pdf' | 'docx' | 'image' | null;
+
+const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+
+function originalKind(mimeType?: string): Original {
+  if (mimeType === 'application/pdf') return 'pdf';
+  if (mimeType === DOCX) return 'docx';
+  return mimeType?.startsWith('image/') ? 'image' : null;
+}
+
+/** Ảnh chụp văn bản hiển thị nguyên bản, vừa khung. */
+function ImageOriginal({ bytes, type, title }: { bytes: ArrayBuffer; type: string; title: string }) {
+  const [url, setUrl] = useState<string>();
+  useEffect(() => {
+    const next = URL.createObjectURL(new Blob([bytes], { type }));
+    setUrl(next);
+    return () => URL.revokeObjectURL(next);
+  }, [bytes, type]);
+  return <div className="doc-image">{url && <img src={url} alt={title} />}</div>;
+}
 
 const STATUS: Record<string, { label: string; color: string }> = {
   PROPOSED: { label: 'Chưa trình', color: 'default' },
@@ -31,22 +53,6 @@ const STATUS: Record<string, { label: string; color: string }> = {
 
 const JOB_LABEL: Record<string, string> = { DOCUMENT_PARSE: 'Đọc văn bản', INDICATOR_EXTRACT: 'Trích xuất chỉ tiêu' };
 const JOB_STATUS: Record<string, string> = { PENDING: 'đang chờ', PROCESSING: 'đang chạy', COMPLETED: 'hoàn tất', FAILED: 'lỗi', DEAD_LETTER: 'lỗi, đã dừng thử lại', CANCELLED: 'đã dừng' };
-
-/** Tô sáng đoạn trích dẫn ngay trên văn bản gốc (khoảng trắng/xuống dòng khác nhau vẫn khớp), giữ nguyên cách xuống dòng. */
-function Highlighted({ text, quote }: { text: string; quote?: string | null }) {
-  const words = (quote ?? '').trim().split(/\s+/).filter(Boolean);
-  if (words.join(' ').length < 8) return <>{text}</>;
-  const pattern = new RegExp(words.map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'iu');
-  const match = pattern.exec(text);
-  if (!match) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, match.index)}
-      <mark className="quote-mark">{match[0]}</mark>
-      {text.slice(match.index + match[0].length)}
-    </>
-  );
-}
 
 function confidenceColor(value: number) {
   return value >= 0.8 ? 'green' : value >= 0.6 ? 'gold' : 'red';
@@ -65,7 +71,7 @@ function CandidateCard({ item, active, screen, onSelect, onEdit, onApprove, onRe
       </Flex>
       <Space size={[4, 4]} wrap style={{ margin: '6px 0' }}>
         <Tooltip title={item.extractionMethod === 'LLM' ? `Mô hình ${item.model ?? ''}` : 'Theo quy tắc'}>
-          <Tag icon={<RobotOutlined />} color={confidenceColor(item.confidence)}>
+          <Tag icon={<SafetyCertificateOutlined />} color={confidenceColor(item.confidence)}>
             Tin cậy {pct(item.confidence * 100)}
           </Tag>
         </Tooltip>
@@ -96,12 +102,12 @@ function CandidateCard({ item, active, screen, onSelect, onEdit, onApprove, onRe
       {item.warnings?.length ? <Alert type="warning" showIcon title={item.warnings.join('; ')} style={{ marginTop: 6 }} /> : null}
       {item.matchedTarget && (
         <div className="entry-meta" style={{ marginTop: 6 }}>
-          Gần giống <Link to={`/admin/targets/${item.matchedTarget.id}`}>{item.matchedTarget.code}</Link> — {item.matchedTarget.title}
+          Gần giống: <Link to={`/admin/targets/${item.matchedTarget.id}`}>{item.matchedTarget.title}</Link>
         </div>
       )}
       {item.createdTarget && (
         <div className="entry-meta" style={{ marginTop: 6 }}>
-          Đã tạo chỉ tiêu <Link to={`/admin/targets/${item.createdTarget.id}`}>{item.createdTarget.code}</Link>
+          Đã tạo chỉ tiêu: <Link to={`/admin/targets/${item.createdTarget.id}`}>{item.createdTarget.title}</Link>
         </div>
       )}
       {item.status === 'SUBMITTED' && item.autoApproveAt && (
@@ -170,24 +176,25 @@ export default function DocumentReview() {
   const [approving, setApproving] = useState<Proposal | null>(null);
   const [rejecting, setRejecting] = useState<IndicatorCandidate | null>(null);
   const textRef = useRef<HTMLDivElement>(null);
-  // PDF: xem bản gốc (tô sáng đúng dòng của đề xuất) hoặc chữ hệ thống đã đọc.
-  const isPdf = detail?.mimeType === 'application/pdf';
-  const [view, setView] = useState<'pdf' | 'text'>('pdf');
-  // Tệp PDF gắn với mã văn bản: chuyển sang văn bản khác thì tải lại, không giữ bản của văn bản trước.
+  // PDF, Word, ảnh: xem bản gốc (PDF tô đúng dòng của đề xuất) hoặc chữ hệ thống đã đọc.
+  const original = originalKind(detail?.mimeType);
+  const isPdf = original === 'pdf';
+  const [view, setView] = useState<'original' | 'text'>('original');
+  // Tệp gốc gắn với mã văn bản: chuyển sang văn bản khác thì tải lại, không giữ bản của văn bản trước.
   const [file, setFile] = useState<{ id: string; buffer: ArrayBuffer } | null>(null);
   const bytes = file?.id === id ? file.buffer : null;
   useEffect(() => {
-    if (!isPdf || view !== 'pdf' || bytes) return;
+    if (!original || view !== 'original' || bytes) return;
     let active = true;
     http
       .blob(`/documents/${id}/download`)
       .then(blob => blob.arrayBuffer())
       .then(buffer => active && setFile({ id, buffer }))
-      .catch(error => active && message.error(errorText(error, 'Không mở được tệp PDF')));
+      .catch(error => active && message.error(errorText(error, 'Không mở được tệp gốc')));
     return () => {
       active = false;
     };
-  }, [isPdf, view, bytes, id, message]);
+  }, [original, view, bytes, id, message]);
 
   const reextract = useAction(() => http.post(`/documents/${id}/extract`), { success: 'Đã yêu cầu trích xuất lại', refresh: [`/documents/${id}`, '/candidates'] });
   const cancel = useAction((jobId: string) => http.post(`/documents/${id}/extraction-jobs/${jobId}/cancel`), { success: 'Đã dừng trích xuất', refresh: [`/documents/${id}`, '/candidates'] });
@@ -226,7 +233,7 @@ export default function DocumentReview() {
   }, [selected?.id, selected?.pageNumber]);
 
   useEffect(() => {
-    textRef.current?.querySelector('.quote-mark')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    scrollIntoBox(textRef.current?.querySelector('.quote-mark'));
   }, [selectedId, page]);
 
   if (doc.error && !doc.data) {
@@ -342,35 +349,43 @@ export default function DocumentReview() {
             title="Nội dung văn bản"
             extra={
               <Flex gap={8} align="center">
-                {isPdf && (
+                {original && (
                   <Segmented
                     size="small"
                     value={view}
-                    onChange={value => setView(value as 'pdf' | 'text')}
+                    onChange={value => setView(value as 'original' | 'text')}
                     options={[
-                      { value: 'pdf', label: 'Bản gốc' },
+                      { value: 'original', label: 'Bản gốc' },
                       { value: 'text', label: 'Chữ đã đọc' },
                     ]}
                   />
                 )}
-                {(!isPdf || view === 'text') && pages.length > 1 && <Pagination simple size="small" current={current?.pageNumber ?? 1} total={pages.length} pageSize={1} onChange={setPage} />}
+                {(!original || view === 'text') && pages.length > 1 && <Pagination simple size="small" current={current?.pageNumber ?? 1} total={pages.length} pageSize={1} onChange={setPage} />}
               </Flex>
             }
           >
-            {isPdf && view === 'pdf' ? (
-              <div className="doc-preview is-pdf review-pdf">
-                {bytes ? <LazyPdfViewer data={bytes} focus={pdfFocus} /> : <PageSkeleton />}
+            {original && view === 'original' ? (
+              <div className={`doc-preview is-pdf review-pdf${original === 'pdf' ? '' : ` is-${original}`}`}>
+                {!bytes ? (
+                  <PageSkeleton />
+                ) : original === 'pdf' ? (
+                  <LazyPdfViewer data={bytes} focus={pdfFocus} />
+                ) : original === 'docx' ? (
+                  <LazyDocxViewer data={bytes} quote={selected ? quoteOf(selected) : null} />
+                ) : (
+                  <ImageOriginal bytes={bytes} type={detail.mimeType} title={detail.title} />
+                )}
               </div>
             ) : text.isLoading ? (
               <PageSkeleton />
             ) : current ? (
-              <ScrollBox bodyClassName="doc-text" ref={textRef} label="Về đầu văn bản">
+              <ScrollBox bodyClassName="doc-text is-structured" ref={textRef} label="Về đầu văn bản">
                 {current.ocrUsed && (
                   <Tag style={{ marginBottom: 8 }}>
                     Nhận dạng ảnh{current.ocrConfidence ? ` · độ tin cậy ${pct(current.ocrConfidence)}` : ''}
                   </Tag>
                 )}
-                <Highlighted text={current.text} quote={selected && selected.pageNumber === current.pageNumber ? selected.sourceQuote : selected?.pageNumber ? null : selected?.sourceQuote} />
+                <DocText text={current.text} quote={selected && selected.pageNumber === current.pageNumber ? selected.sourceQuote : selected?.pageNumber ? null : selected?.sourceQuote} />
               </ScrollBox>
             ) : (
               <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={processing ? 'Đang đọc văn bản' : 'Chưa có nội dung'} style={{ padding: 32 }} />

@@ -202,12 +202,12 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
         <DocumentFields />
         <Form.Item
           name="autoExtract"
-          label="AI tự đề xuất chỉ tiêu từ văn bản này"
+          label="Đề xuất chỉ tiêu từ văn bản"
+          tooltip="Tắt nếu chỉ lưu để tra cứu; có thể trích xuất sau"
           valuePropName="checked"
           className="span-2"
-          extra="Tắt khi văn bản chỉ để lưu, tra cứu và định vị nguồn (ví dụ phụ lục giao chỉ tiêu cho nhiều xã, phường). Có thể chạy trích xuất sau trong trang văn bản."
         >
-          <Switch />
+          <Switch checkedChildren="Có" unCheckedChildren="Không" />
         </Form.Item>
       </Form>
     </Modal>

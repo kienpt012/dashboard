@@ -45,3 +45,6 @@
 .ws-widget-task-add { flex-wrap: wrap; }
 .ws-widget-task-add input:not([type=date]) { min-width: 110px; flex: 1 1 130px; }
 .ws-widget-task-add input[type=date] { flex: 0 1 132px; width: 132px; min-width: 0; }
+.ws-settings-syntax{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:#8692a7;margin:0}
+.ws-settings-syntax span{display:inline-flex;align-items:center;gap:6px}
+.ws-settings-syntax kbd{padding:2px 7px;border:1px solid #a1c1cd40;border-radius:5px;background:#91b1be18;font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:inherit}
