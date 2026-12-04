@@ -67,7 +67,7 @@ export default function ForecastModel() {
       </>}</Query>
       <Card title="Danh sách dự báo" extra={<Button icon={<FileExcelOutlined />} loading={downloading} onClick={() => void download(false)}>Xuất Excel</Button>}>
         <Space wrap style={{ marginBottom: 16 }}><YearSelect value={year} onChange={setYear} /><Select aria-label="Nguy cơ dự báo" allowClear placeholder="Nguy cơ (dự báo)" value={risk} onChange={setRisk} options={Object.entries(RISK).map(([value, item]) => ({ value, label: item.label }))} style={{ width: 185 }} /></Space>
-        <Query query={forecasts}>{data => <Table rowKey="targetId" columns={forecastColumns()} dataSource={data.items} scroll={{ x: 900 }} pagination={{ defaultPageSize: 20, showSizeChanger: true }} expandable={{ expandedRowRender: item => <><ul>{item.factors.map(factor => <li key={factor}>{factor}</li>)}</ul><span className="muted">{item.sourceLabel}</span></> }} />}</Query>
+        <Query query={forecasts}>{data => <Table rowKey="targetId" columns={forecastColumns()} dataSource={data.items} scroll={{ x: 900 }} pagination={{ defaultPageSize: 20, showSizeChanger: true }} expandable={{ expandedRowRender: item => <><p>{item.warning.text}</p><ul>{item.factors.map(factor => <li key={factor}>{factor}</li>)}</ul><span className="muted">Phương pháp: {item.method}. {item.intervalLabel}. Xác suất: {item.sourceLabel}</span></> }} />}</Query>
       </Card>
     </div>
   </Page>;

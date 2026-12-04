@@ -203,13 +203,14 @@ Trong thẻ `Nguồn số liệu` ở cột phải, trưởng phòng chủ trì,
 
 #### Đọc khối Dự báo
 Khối `Dự báo` có với chỉ tiêu kế hoạch và chấm điểm còn hạn, đã có ít nhất một kỳ số liệu được duyệt.
-- **`Xác suất không đạt đúng hạn`** — khả năng chỉ tiêu không đạt mức giao khi hết hạn, kèm mức `Thấp` (dưới 40 %), `Trung bình` (40–70 %) hoặc `Cao` (từ 70 %). Hai đầu ghi `dưới 5%`, `trên 95%`.
-- **`Giá trị dự báo cuối kỳ`** — số ước tính đạt được khi hết hạn nếu giữ nhịp thực hiện như các kỳ gần đây, đặt cạnh mức giao.
-- **`Khoảng tin cậy`** — khoảng mà giá trị cuối kỳ có nhiều khả năng rơi vào; ghi `Chưa đủ kỳ` khi số kỳ đã báo cáo còn ít.
+- **`Cảnh báo sớm`** — so giá trị dự báo cuối kỳ với mức giao theo chiều đánh giá: `Dự báo không đạt` (đỏ), `Cần theo dõi` (vàng: dự báo đạt nhưng khoảng dự báo còn khả năng không đạt, hoặc chỉ tiêu dạng tỷ lệ mới có một kỳ và chưa đạt) hoặc `Dự báo đạt` (xanh), kèm câu căn cứ.
+- **`Giá trị dự báo cuối kỳ`** — với chỉ tiêu báo cáo lũy kế (tiền, số người, số vụ…): giá trị kỳ gần nhất cộng mức tăng bình quân mỗi tháng của ba tháng gần nhất nhân với số tháng còn lại (mới có một kỳ thì dùng nhịp bình quân từ đầu kỳ). Với chỉ tiêu dạng tỷ lệ, điểm số: theo xu hướng các kỳ (mới có một kỳ thì giữ mức hiện tại). Đặt cạnh mức giao.
+- **`Khoảng dự báo 95%`** — khoảng mà giá trị cuối kỳ có nhiều khả năng rơi vào; ghi `Chưa đủ kỳ` khi mới có dưới ba kỳ số liệu.
+- **`Xác suất không đạt đúng hạn`** — khả năng chỉ tiêu không đạt mức giao khi hết hạn theo mô hình phân loại (HT-09), kèm mức `Thấp` (dưới 40 %), `Trung bình` (40–70 %) hoặc `Cao` (từ 70 %). Hai đầu ghi `dưới 5%`, `trên 95%`.
 - **Các yếu tố** — hai, ba lý do chính dẫn tới kết quả dự báo, ví dụ `Đạt 77% khi đã qua 87% thời gian`, `Nhịp thực hiện các kỳ gần đây tăng`.
 - **Biểu đồ** — đường thực hiện theo thời gian, đoạn dự báo đến hết hạn và đường mức giao.
 
-> Dự báo là công cụ cảnh báo sớm, không thay cho đánh giá chính thức. Dòng nguồn dưới khối ghi mô hình được huấn luyện ngày nào, bằng bao nhiêu mẫu và có dùng dữ liệu mô phỏng hay không; chỉ nên dựa vào xác suất khi mô hình đã được huấn luyện bằng số liệu thật của địa phương (HT-09). Chỉ tiêu thống kê và nhiệm vụ không có dự báo.
+> Dự báo là công cụ cảnh báo sớm, không thay cho đánh giá chính thức. Dòng nguồn dưới khối ghi phương pháp dự báo, cách tính khoảng dự báo và mô hình tính xác suất: huấn luyện ngày nào, bằng bao nhiêu mẫu và có dùng dữ liệu mô phỏng hay không; chỉ nên dựa vào xác suất khi mô hình đã được huấn luyện bằng số liệu thật của địa phương (HT-09). Chỉ tiêu thống kê và nhiệm vụ không có dự báo.
 
 #### Yêu cầu cập nhật lại số liệu đã duyệt
 Dùng khi báo cáo đã duyệt nhưng sau đó phát hiện số chưa đúng. Lãnh đạo và trưởng phòng không tự sửa con số mà yêu cầu người phụ trách gửi lại.

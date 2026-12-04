@@ -11,7 +11,7 @@ import {
   SearchOutlined,
   UndoOutlined,
 } from '@ant-design/icons';
-import { App, Badge, Button, Card, Descriptions, Dropdown, Grid, Input, Segmented, Select, Space, Table, Tag, Tooltip, type MenuProps, type TableColumnsType } from 'antd';
+import { App, Badge, Button, Card, Descriptions, Dropdown, Flex, Grid, Input, Segmented, Select, Space, Table, Tag, Tooltip, type MenuProps, type TableColumnsType } from 'antd';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
@@ -21,7 +21,7 @@ import { ReasonModal } from '@/components/ReasonModal';
 import { LoadError } from '@/components/States';
 import { DeptTag, KindTag, StatusTag, STATUS, STATUS_ORDER } from '@/components/Tags';
 import { ReadScopeSwitch, useReadScope } from '@/components/ReadScope';
-import { ForecastRiskTag, RISK } from '../forecast/ForecastViews';
+import { byWarning, ForecastRiskTag, ForecastWarningTag, RISK, WARNING } from '../forecast/ForecastViews';
 import type { ForecastList } from '../forecast/types';
 import { LinkedIcon, TargetLinkSuggestions } from './TargetLinks';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -83,6 +83,7 @@ export default function Targets() {
   const documentRef = params.get('docRef') ?? '';
   const status = params.get('status') ?? '';
   const risk = params.get('risk') ?? '';
+  const warning = params.get('warning') ?? '';
   const linked = params.get('linked') === '1';
   const forecasts = useApi<ForecastList>(`/forecast${query({ year, scope: readScope.scope })}`, { staleTime: 60_000 });
   const forecastMap = useMemo(() => new Map((forecasts.data?.items ?? []).map(item => [item.targetId, item])), [forecasts.data]);
@@ -124,11 +125,12 @@ export default function Targets() {
       if (status && target.status !== status) return false;
       if (linked && !target.linkGroupId) return false;
       if (risk && forecastMap.get(target.id)?.risk !== risk) return false;
+      if (warning && forecastMap.get(target.id)?.warning.level !== warning) return false;
       if (assignee === 'none' && (target.assigneeId || target.valueSource === 'COMPUTED' || target.valueSource === 'CHILDREN')) return false;
       if (!needle) return true;
       return `${target.code} ${docRefText(target)} ${target.title} ${target.groupName ?? ''} ${target.assignee?.fullName ?? ''}`.toLocaleLowerCase('vi').includes(needle);
     }).sort((a, b) => ({ CENTRAL: 0, PROVINCE: 1, LOCAL: 2 }[a.issuingLevel ?? 'LOCAL'] - { CENTRAL: 0, PROVINCE: 1, LOCAL: 2 }[b.issuingLevel ?? 'LOCAL']) || (a.docRef ?? '').localeCompare(b.docRef ?? '', 'vi') || (a.ordinal ?? '').localeCompare(b.ordinal ?? '', 'vi', { numeric: true }));
-  }, [list.data, search, status, assignee, linked, risk, forecastMap, documentRef]);
+  }, [list.data, search, status, assignee, linked, risk, warning, forecastMap, documentRef]);
 
   const counts = useMemo(() => {
     const result: Partial<Record<TargetStatusKey, number>> = {};
@@ -277,7 +279,11 @@ export default function Targets() {
         </Space>
       ),
     },
-    { title: 'Nguy cơ (dự báo)', key: 'forecast', width: 170, sorter: (a, b) => (forecastMap.get(a.id)?.probability ?? -1) - (forecastMap.get(b.id)?.probability ?? -1), render: (_, target) => <ForecastRiskTag item={forecastMap.get(target.id)} /> },
+    {
+      title: 'Dự báo', key: 'forecast', width: 180,
+      sorter: (a, b) => { const x = forecastMap.get(a.id), y = forecastMap.get(b.id); return x && y ? byWarning(y, x) : Number(Boolean(x)) - Number(Boolean(y)); },
+      render: (_, target) => { const item = forecastMap.get(target.id); return item ? <Flex vertical gap={4} align="flex-start"><ForecastWarningTag item={item} /><ForecastRiskTag item={item} /></Flex> : <span className="muted">—</span>; },
+    },
     {
       title: 'Hạn',
       dataIndex: 'dueDate',
@@ -335,7 +341,7 @@ export default function Targets() {
       <Card className="card-flush">
         <div className="table-filters">
           <FilterBar
-            active={[frameworkId, departmentId, kind, status, assignee, risk, linked].filter(Boolean).length}
+            active={[frameworkId, departmentId, kind, status, assignee, risk, warning, linked].filter(Boolean).length}
             search={
             <Input
               allowClear
@@ -354,6 +360,7 @@ export default function Targets() {
             filters={
               <>
             <Select allowClear showSearch={{ optionFilterProp: 'label' }} aria-label="Văn bản giao" placeholder="Văn bản giao" value={documentRef || undefined} onChange={value => update({ docRef: value ?? null })} options={[...new Set((list.data ?? []).map(item => item.docRef).filter((item): item is string => Boolean(item)))].map(value => ({ value, label: value }))} style={{ width: 250 }} />
+            <Select allowClear aria-label="Cảnh báo sớm" placeholder="Cảnh báo sớm" value={warning || undefined} onChange={value => update({ warning: value ?? null })} options={Object.entries(WARNING).map(([value, item]) => ({ value, label: item.label }))} style={{ width: 185 }} />
             <Select allowClear aria-label="Nguy cơ dự báo" placeholder="Nguy cơ (dự báo)" value={risk || undefined} onChange={value => update({ risk: value ?? null })} options={Object.entries(RISK).map(([value, item]) => ({ value, label: item.label }))} style={{ width: 185 }} />
             <Select allowClear aria-label="Liên kết văn bản" placeholder="Liên kết văn bản" value={linked ? '1' : undefined} onChange={value => update({ linked: value ?? null })} options={[{ value: '1', label: 'Có ở nhiều văn bản' }]} style={{ width: 190 }} />
             <YearSelect value={year} onChange={value => update({ year: String(value) })} />

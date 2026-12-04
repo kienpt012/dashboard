@@ -271,14 +271,14 @@ Nếu phần mềm kia có một địa chỉ trả về số việc mới dư�
 
 **Đường dẫn:** menu `Hệ thống` › `Mô hình dự báo` (`/admin/du-bao`) · **Vai trò:** quản trị hệ thống, lãnh đạo UBND.
 
-Màn hình quản lý mô hình dự báo khả năng không đạt của chỉ tiêu (khối `Dự báo` ở CT-06, `Dự báo nguy cơ` ở DH-01).
+Màn hình quản lý mô hình dự báo khả năng không đạt của chỉ tiêu (khối `Dự báo` ở CT-06, `Cảnh báo sớm` ở DH-01).
 
 ![Mô hình dự báo](anh/ht-09.png)
 
 - **`Thông tin mô hình`** — thời điểm huấn luyện, số mẫu, số chỉ tiêu lịch sử, số dòng lịch sử thực tế và mô phỏng. Dòng cảnh báo màu vàng cho biết mô hình đang dùng bao nhiêu mẫu mô phỏng.
 - **`Đánh giá trên tập kiểm tra`** — chỉ số AUC, độ chính xác, Brier và bảng so dự báo với thực tế trên phần dữ liệu để riêng không dùng khi huấn luyện.
 - **`Tầm quan trọng đặc trưng`** — các yếu tố mô hình dựa vào nhiều nhất (chênh lệch giữa mức đạt và thời gian đã qua, xu hướng các kỳ gần, tỷ lệ báo cáo trễ…).
-- **Danh sách dự báo** — dự báo của các chỉ tiêu còn hạn trong năm, lọc theo mức nguy cơ, xuất được Excel.
+- **Danh sách dự báo** — dự báo của các chỉ tiêu còn hạn trong năm, xếp theo cảnh báo sớm, lọc theo mức nguy cơ, xuất được Excel (có cột cảnh báo, căn cứ và phương pháp).
 
 #### Nhập số liệu lịch sử thật và huấn luyện lại
 Mô hình càng có nhiều năm số liệu thật càng đáng tin. Bộ mẫu ban đầu chỉ có số liệu mô phỏng để minh hoạ.
