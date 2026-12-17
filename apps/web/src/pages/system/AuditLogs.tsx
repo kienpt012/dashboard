@@ -142,6 +142,35 @@ const ACTION: Record<string, string> = {
   TRANSFERRED: 'Chuyển việc',
   USER_CREATED: 'Tạo tài khoản',
   USER_UPDATED: 'Cập nhật tài khoản',
+  CANDIDATE_SHEET_IMPORTED: 'Nạp bảng đề xuất từ Excel',
+  DESK_NOTE_CREATED: 'Gửi ghi chú',
+  DESK_NOTE_RECALLED: 'Thu hồi ghi chú',
+  DESK_NOTE_REPLIED: 'Trả lời ghi chú',
+  DESK_NOTE_STATE_UPDATED: 'Cập nhật trạng thái ghi chú',
+  DIRECTIVE_CREATED: 'Tạo văn bản chỉ đạo',
+  DIRECTIVE_EXPORTED: 'Xuất thống kê văn bản chỉ đạo',
+  DIRECTIVE_TASKS_PASTED: 'Dán danh sách nhiệm vụ',
+  DIRECTIVE_TASK_UPDATED: 'Cập nhật nhiệm vụ',
+  DIRECTIVE_UPDATED: 'Cập nhật văn bản chỉ đạo',
+  EXPORT_SUMMARY_REPORT: 'Xuất báo cáo tổng hợp',
+  FORECAST_HISTORY_IMPORTED: 'Nạp số liệu lịch sử dự báo',
+  FORECAST_TRAINED: 'Huấn luyện mô hình dự báo',
+  REPORT_MIRRORED: 'Đồng bộ báo cáo sang chỉ tiêu liên kết',
+  REPORT_REVISION_REQUESTED: 'Yêu cầu sửa báo cáo',
+  TARGET_LINKED: 'Liên kết chỉ tiêu',
+  TARGET_LINK_IGNORED: 'Bỏ qua gợi ý liên kết',
+  TARGET_UNLINKED: 'Bỏ liên kết chỉ tiêu',
+  WORKSPACE_UPDATED: 'Cập nhật bàn làm việc',
+  WORK_APP_CREATED: 'Thêm ứng dụng công vụ',
+  WORK_APP_UPDATED: 'Cập nhật ứng dụng công vụ',
+  VERIFICATION_SUBMITTED: 'Trình bảng chỉ tiêu',
+  VERIFICATION_DISPATCHED: 'Duyệt chuyển bảng cho đơn vị',
+  VERIFICATION_RECEIVED: 'Đơn vị tiếp nhận bảng',
+  VERIFICATION_CHECKING: 'Giao chuyên viên đối chiếu',
+  VERIFICATION_REVIEWED: 'Hoàn tất đối chiếu',
+  VERIFICATION_CORRECTION: 'Đề nghị Văn phòng sửa bảng',
+  VERIFICATION_RETURNED: 'Trả bảng cho Văn thư',
+  VERIFICATION_FINALIZED: 'Chốt bảng chỉ tiêu',
 };
 
 const ENTITY: Record<string, string> = {
@@ -172,6 +201,13 @@ const ENTITY: Record<string, string> = {
   AgentAction: 'Thao tác của Jarvis',
   Copilot: 'Jarvis',
   ExtractionJob: 'Lượt trích xuất',
+  VerificationSheet: 'Bảng đối chiếu chỉ tiêu',
+  DeskNote: 'Ghi chú',
+  WorkApp: 'Ứng dụng công vụ',
+  WorkSchedule: 'Lịch làm việc',
+  UserWorkspace: 'Bàn làm việc',
+  ForecastModel: 'Mô hình dự báo',
+  ForecastHistory: 'Số liệu lịch sử dự báo',
 };
 
 // Bao phủ SAFE_METADATA_KEYS và các khóa metadata được backend ghi vào nhật ký.
@@ -422,8 +458,8 @@ export default function AuditLogs() {
                     <div><Tag>{ENTITY[row.entityType] ?? row.entityType}</Tag></div>
                     {row.metadata?.code ? <span className="secondary" style={{ overflowWrap: 'anywhere' }}>{String(row.metadata.code)}</span> : null}
                     {row.entityId ? (
-                      <Typography.Paragraph type="secondary" copyable={{ text: row.entityId }} style={{ margin: 0, maxWidth: '100%', fontSize: 12, overflowWrap: 'anywhere' }}>
-                        {row.entityId}
+                      <Typography.Paragraph type="secondary" copyable={{ text: row.entityId, tooltips: ['Sao chép mã nội bộ', 'Đã sao chép'] }} style={{ margin: 0, maxWidth: '100%', fontSize: 12, overflowWrap: 'anywhere' }}>
+                        {row.metadata?.code ? null : 'Mã nội bộ'}
                       </Typography.Paragraph>
                     ) : <span>Toàn hệ thống</span>}
                   </div>
