@@ -694,7 +694,7 @@ export class ImportController {
           });
           if (approved) {
             const evaluation = evaluateTarget({
-              targetValue: target.targetValue,
+              targetValue: target.targetValue, targetText: target.targetText,
               currentValue: change.newValue,
               direction: target.direction,
               dueDate: target.dueDate,

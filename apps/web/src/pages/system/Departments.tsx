@@ -3,7 +3,7 @@ import { App, Badge, Button, Card, ColorPicker, Form, Input, InputNumber, Modal,
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { TitleCell } from '@/components/Data';
+import { serialColumn, TitleCell } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useAction } from '@/hooks/useApi';
@@ -12,7 +12,6 @@ import { http } from '@/lib/api';
 import { num } from '@/lib/format';
 import { can, ADMINS, isGlobal } from '@/lib/roles';
 import type { Department } from '@/types/core';
-import { byNumber, byText, NUMBER_FIRST } from '@/lib/sort';
 
 type Kind = 'LEADERSHIP' | 'OFFICE' | 'SPECIALIZED' | 'CENTER' | 'OTHER';
 export const DEPARTMENT_KIND: Record<Kind, string> = {
@@ -154,10 +153,10 @@ export default function Departments() {
               rowExpandable: item => Boolean(item.responsibilities || item.description),
             }}
             columns={[
+              serialColumn<Department>(),
               {
                 title: 'Đơn vị',
                 key: 'name',
-                sorter: byText(item => item.name),
                 render: (_, item) => (
                   <TitleCell
                     title={
@@ -170,19 +169,17 @@ export default function Departments() {
                   />
                 ),
               },
-              { title: 'Loại', dataIndex: 'kind', width: 220, sorter: byText(item => (item.kind ? (DEPARTMENT_KIND[item.kind as Kind] ?? item.kind) : '')), render: (value: Kind) => (value ? DEPARTMENT_KIND[value] ?? value : '—') },
-              { title: 'Cán bộ', key: 'users', width: 116, align: 'center', sorter: byNumber(item => item._count?.users ?? 0), sortDirections: NUMBER_FIRST, render: (_, item) => num(item._count?.users ?? 0) },
+              { title: 'Loại', dataIndex: 'kind', width: 220, render: (value: Kind) => (value ? DEPARTMENT_KIND[value] ?? value : '—') },
+              { title: 'Cán bộ', key: 'users', width: 116, align: 'center', render: (_, item) => num(item._count?.users ?? 0) },
               {
                 title: 'Chỉ tiêu',
                 key: 'targets',
                 width: 116,
                 align: 'center',
-                sorter: byNumber(item => item._count?.targets ?? 0),
-                sortDirections: NUMBER_FIRST,
                 render: (_, item) => <Link to={`/admin/targets?departmentId=${item.id}`}>{num(item._count?.targets ?? 0)}</Link>,
               },
-              { title: 'Phản ánh', key: 'feedbacks', width: 120, align: 'center', sorter: byNumber(item => item._count?.feedbacks ?? 0), sortDirections: NUMBER_FIRST, render: (_, item) => num(item._count?.feedbacks ?? 0) },
-              { title: 'Trạng thái', dataIndex: 'isActive', width: 130, sorter: byNumber(item => (item.isActive ? 0 : 1)), render: value => (value ? <Badge status="success" text="Hoạt động" /> : <Tag>Ngừng</Tag>) },
+              { title: 'Phản ánh', key: 'feedbacks', width: 120, align: 'center', render: (_, item) => num(item._count?.feedbacks ?? 0) },
+              { title: 'Trạng thái', dataIndex: 'isActive', width: 130, render: value => (value ? <Badge status="success" text="Hoạt động" /> : <Tag>Ngừng</Tag>) },
               ...(admin
                 ? [
                     {

@@ -1,3 +1,4 @@
+import { visibleDocuments } from './verification-access';
 import {
   BadRequestException,
   Body,
@@ -47,6 +48,7 @@ import type { Response } from 'express';
 import { memoryStorage } from 'multer';
 import { audit, getActor, isGlobalRole, resolveDepartmentScope, WORKING_ROLES } from './access';
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
+import { correctionRates } from './correction-rate';
 import { CONVERTED_KINDS, detectDocumentKind } from './document-processing';
 import { VALIDATION_RULE_LABELS, type ValidationFlag } from './extraction-validation';
 import { resolveOcrServiceConfig } from './ocr-service';
@@ -106,6 +108,11 @@ class UploadDocumentDto {
   @Transform(({ value }: { value: unknown }) => (value === 'true' ? true : value === 'false' ? false : value))
   @IsBoolean({ message: 'Lựa chọn trích xuất không hợp lệ' })
   autoExtract?: boolean;
+
+  @IsOptional()
+  @Transform(({ value }) => value === 'true' ? true : value === 'false' ? false : value)
+  @IsBoolean()
+  verificationRequired?: boolean;
 }
 
 // Sửa thông tin văn bản (không đổi tệp): tiêu đề, số hiệu, cơ quan, ngày ban hành… Gửi chuỗi rỗng để xoá trường.
@@ -164,6 +171,7 @@ const DOCUMENT_LIST_SELECT = {
   ocrUsed: true,
   parserVersion: true,
   autoExtract: true,
+  verificationRequired: true,
   year: true,
   departmentId: true,
   department: { select: { id: true, code: true, name: true, color: true } },
@@ -181,6 +189,15 @@ export class DocumentsController {
     private readonly extractionWorker: ExtractionWorker,
   ) {}
 
+  private async checkSource(tx: Prisma.TransactionClient, id: string, role: Role) {
+    const source = await tx.sourceDocument.findUnique({
+      where: { id }, select: { verificationRequired: true, _count: { select: { verificationSheets: true } } },
+    });
+    if (!source?.verificationRequired) return;
+    if (source._count.verificationSheets) throw new ConflictException('Văn bản đã lập bảng đối chiếu, cần giữ nguyên hồ sơ nguồn');
+    if (role !== Role.CLERK && role !== Role.ADMIN) throw new ForbiddenException('Chỉ Văn thư hoặc quản trị được xử lý lại hồ sơ nguồn');
+  }
+
   @Get()
   async list(
     @Req() req: any,
@@ -191,7 +208,7 @@ export class DocumentsController {
     const actor = getActor(req);
     // Văn bản điều hành dùng chung trong phường: mọi vai trò đăng nhập đều xem được
     // danh mục; bộ lọc phòng ban là tùy chọn, không phải rào chắn phạm vi.
-    const where: Prisma.SourceDocumentWhereInput = {};
+    const where: Prisma.SourceDocumentWhereInput = visibleDocuments(actor);
     if (status && status in DocumentStatus) {
       where.status = status as DocumentStatus;
     }
@@ -223,7 +240,8 @@ export class DocumentsController {
 
   /**
    * B17. Theo dõi chất lượng quy trình xử lý văn bản: tỷ lệ dòng OCR phải rà soát, tỷ lệ bản ghi trượt từng luật B10,
-   * tỷ lệ bản ghi do luật dự phòng thay vì Qwen, số chỉ tiêu gần trùng, thời gian xử lý mỗi trang.
+   * tỷ lệ bản ghi do luật dự phòng thay vì Qwen, số chỉ tiêu gần trùng, thời gian xử lý mỗi trang, tỷ lệ người duyệt phải
+   * sửa từng trường và tỷ lệ đề xuất bị loại theo nguồn (Qwen, đọc bảng, luật).
    */
   @Get('quality')
   async quality(@Req() req: any, @Query('days') daysRaw?: string) {
@@ -241,7 +259,7 @@ export class DocumentsController {
     });
     const candidates = await this.prisma.indicatorCandidate.findMany({
       where: { createdAt: { gte: since }, origin: 'AI' },
-      select: { documentId: true, extractionMethod: true, promptVersion: true, validationFlags: true, matchClass: true, status: true, humanEdited: true, warnings: true },
+      select: { documentId: true, extractionMethod: true, promptVersion: true, validationFlags: true, matchClass: true, status: true, humanEdited: true, editedFields: true, warnings: true },
       take: 20_000,
     });
     const num = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : 0);
@@ -324,6 +342,8 @@ export class DocumentsController {
         humanEdited: candidates.filter(candidate => candidate.humanEdited).length,
       },
       llm: { chunks: llmChunks, broken: llmBroken, brokenRate: ratio(llmBroken, llmChunks) },
+      // Người duyệt phải sửa trường nào, theo nguồn đề xuất: độ chính xác đo trên văn bản thật.
+      corrections: correctionRates(candidates.filter(candidate => !isProseTask(candidate))),
       timing: {
         parseMsPerPage: pages ? Math.round(parseMs / pages) : null,
         extractMsPerPage: pages ? Math.round(extractMs / pages) : null,
@@ -334,9 +354,9 @@ export class DocumentsController {
 
   @Get(':id')
   async detail(@Req() req: any, @Param('id') id: string) {
-    getActor(req);
+    const actor = getActor(req);
     const document = await this.prisma.sourceDocument.findUnique({
-      where: { id },
+      where: { id, AND: visibleDocuments(actor) },
       select: {
         ...DOCUMENT_LIST_SELECT,
         description: true,
@@ -364,7 +384,7 @@ export class DocumentsController {
           orderBy: { createdAt: 'desc' },
           take: 10,
         },
-        _count: { select: { candidates: true, pages: true, chunks: true } },
+        _count: { select: { candidates: true, pages: true, chunks: true, verificationSheets: true } },
       },
     });
     if (!document) throw new NotFoundException('Không tìm thấy tài liệu');
@@ -375,6 +395,7 @@ export class DocumentsController {
     });
     return {
       ...document,
+      hasVerificationSheets: document._count.verificationSheets > 0,
       counts: {
         candidates: document._count.candidates,
         pages: document._count.pages,
@@ -389,9 +410,9 @@ export class DocumentsController {
 
   @Get(':id/text')
   async text(@Req() req: any, @Param('id') id: string) {
-    getActor(req);
+    const actor = getActor(req);
     const document = await this.prisma.sourceDocument.findUnique({
-      where: { id },
+      where: { id, AND: visibleDocuments(actor) },
       select: { id: true, code: true, title: true, status: true, pageCount: true },
     });
     if (!document) throw new NotFoundException('Không tìm thấy tài liệu');
@@ -409,9 +430,9 @@ export class DocumentsController {
     @Param('id') id: string,
     @Res({ passthrough: true }) response: Response,
   ) {
-    getActor(req);
+    const actor = getActor(req);
     const document = await this.prisma.sourceDocument.findUnique({
-      where: { id },
+      where: { id, AND: visibleDocuments(actor) },
       select: { originalName: true, mimeType: true, size: true, data: true },
     });
     if (!document) throw new NotFoundException('Không tìm thấy tài liệu');
@@ -440,6 +461,9 @@ export class DocumentsController {
     @UploadedFile() file?: Express.Multer.File,
   ) {
     const actor = getActor(req);
+    if (dto.verificationRequired && actor.role !== Role.CLERK) {
+      throw new ForbiddenException('Văn thư tiếp nhận hồ sơ cần đối chiếu theo đơn vị');
+    }
     if (!file || !file.buffer?.length) {
       throw new BadRequestException('Vui lòng chọn tệp tài liệu để tải lên');
     }
@@ -495,6 +519,7 @@ export class DocumentsController {
               sha256,
               data: Uint8Array.from(file.buffer),
               autoExtract: dto.autoExtract ?? true,
+              verificationRequired: dto.verificationRequired ?? false,
               docType: dto.docType ?? DocumentType.KHAC,
               docNumber: dto.docNumber?.trim() || undefined,
               issuedBy: dto.issuedBy?.trim() || undefined,
@@ -540,6 +565,7 @@ export class DocumentsController {
   async reExtract(@Req() req: any, @Param('id') id: string) {
     const actor = getActor(req);
     return this.prisma.$transaction(async (tx) => {
+      await this.checkSource(tx, id, actor.role);
       const document = await tx.sourceDocument.findUnique({
         where: { id },
         select: { id: true, code: true, status: true, departmentId: true },
@@ -587,6 +613,7 @@ export class DocumentsController {
   async reParse(@Req() req: any, @Param('id') id: string) {
     const actor = getActor(req);
     return this.prisma.$transaction(async (tx) => {
+      await this.checkSource(tx, id, actor.role);
       const document = await tx.sourceDocument.findUnique({
         where: { id },
         select: { id: true, code: true, status: true, departmentId: true },
@@ -719,6 +746,7 @@ export class DocumentsController {
       if (!department || !department.isActive) throw new BadRequestException('Phòng ban được gắn không tồn tại hoặc đã ngừng hoạt động');
     }
     return this.prisma.$transaction(async (tx) => {
+      await this.checkSource(tx, id, actor.role);
       const document = await tx.sourceDocument.findUnique({ where: { id }, select: { id: true, uploadedById: true, departmentId: true } });
       if (!document) throw new NotFoundException('Không tìm thấy tài liệu');
       // Người tải lên, văn thư, lãnh đạo, quản trị sửa được; cán bộ phòng sửa văn bản của phòng mình.
@@ -757,6 +785,7 @@ export class DocumentsController {
   async remove(@Req() req: any, @Param('id') id: string) {
     const actor = getActor(req);
     return this.prisma.$transaction(async (tx) => {
+      await this.checkSource(tx, id, actor.role);
       const document = await tx.sourceDocument.findUnique({
         where: { id },
         select: { id: true, code: true, title: true, departmentId: true },

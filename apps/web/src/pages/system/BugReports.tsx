@@ -1,15 +1,14 @@
 import { PictureOutlined, SearchOutlined } from '@ant-design/icons';
 import { App, Button, Card, Descriptions, Drawer, Flex, Form, Image, Input, Segmented, Select, Table, Tag, Tooltip } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
+import { serialColumn, useTablePagination } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useAction, useApi } from '@/hooks/useApi';
 import { errorText, http } from '@/lib/api';
 import { dateTime, fromNow, num } from '@/lib/format';
-import { byDate, byNumber, byRank, byText, NUMBER_FIRST } from '@/lib/sort';
 
 type Status = 'NEW' | 'IN_PROGRESS' | 'RESOLVED' | 'WONT_FIX';
-const STATUS_RANK: Status[] = ['NEW', 'IN_PROGRESS', 'RESOLVED', 'WONT_FIX'];
 type Report = {
   id: string;
   reporterName: string;
@@ -125,9 +124,12 @@ export default function BugReports() {
   const [status, setStatus] = useState<Status | 'ALL'>('ALL');
   const [text, setText] = useState('');
   const [open, setOpen] = useState<Report | null>(null);
+  const pg = useTablePagination(20);
   const rows = useMemo(() => {
     const needle = text.trim().toLocaleLowerCase('vi');
-    return (list.data ?? []).filter(item => (status === 'ALL' || item.status === status) && (!needle || `${item.description} ${item.url} ${item.screenCode ?? ''} ${item.reporterName}`.toLocaleLowerCase('vi').includes(needle)));
+    return (list.data ?? [])
+      .filter(item => (status === 'ALL' || item.status === status) && (!needle || `${item.description} ${item.url} ${item.screenCode ?? ''} ${item.reporterName}`.toLocaleLowerCase('vi').includes(needle)))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }, [list.data, status, text]);
   const count = (value: Status) => (list.data ?? []).filter(item => item.status === value).length;
 
@@ -158,16 +160,17 @@ export default function BugReports() {
             loading={list.isLoading}
             dataSource={rows}
             scroll={{ x: 900 }}
-            pagination={{ defaultPageSize: 20 }}
+            pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange }}
             onRow={item => ({ onClick: () => setOpen(item), className: 'link-row' })}
             locale={{ emptyText: 'Chưa có báo lỗi' }}
             columns={[
-              { title: 'Mô tả', dataIndex: 'description', sorter: byText(item => item.description), render: value => <span className="clamp-2">{value}</span> },
-              { title: 'Màn hình', dataIndex: 'screenCode', width: 128, sorter: byText(item => item.screenCode), render: (value, item) => <Tooltip title={item.url}>{value ?? '—'}</Tooltip> },
-              { title: 'Người gửi', dataIndex: 'reporterName', width: 180, sorter: byText(item => item.reporterName) },
-              { title: 'Ảnh', dataIndex: 'hasScreenshot', width: 70, align: 'center', sorter: byNumber(item => Number(item.hasScreenshot)), sortDirections: NUMBER_FIRST, render: value => (value ? <PictureOutlined /> : null) },
-              { title: 'Trạng thái', dataIndex: 'status', width: 130, sorter: byRank(STATUS_RANK, item => item.status), render: (value: Status) => <Tag color={STATUS[value].color}>{STATUS[value].label}</Tag> },
-              { title: 'Gửi lúc', dataIndex: 'createdAt', width: 130, sorter: byDate(item => item.createdAt), defaultSortOrder: 'descend', render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
+              serialColumn<Report>(pg.page, pg.pageSize),
+              { title: 'Mô tả', dataIndex: 'description', render: value => <span className="clamp-2">{value}</span> },
+              { title: 'Màn hình', dataIndex: 'screenCode', width: 128, render: (value, item) => <Tooltip title={item.url}>{value ?? '—'}</Tooltip> },
+              { title: 'Người gửi', dataIndex: 'reporterName', width: 180 },
+              { title: 'Ảnh', dataIndex: 'hasScreenshot', width: 70, align: 'center', render: value => (value ? <PictureOutlined /> : null) },
+              { title: 'Trạng thái', dataIndex: 'status', width: 130, render: (value: Status) => <Tag color={STATUS[value].color}>{STATUS[value].label}</Tag> },
+              { title: 'Gửi lúc', dataIndex: 'createdAt', width: 130, render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
             ]}
           />
         )}

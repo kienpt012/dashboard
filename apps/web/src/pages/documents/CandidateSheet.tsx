@@ -69,7 +69,7 @@ function NameList({ title, items }: { title: string; items: { key: string; text:
  * Bảng chỉ tiêu theo khuôn Phụ lục 1: chuyên viên tải về, chuẩn hoá trong Excel, tải lên lại; hệ thống hiện trước các
  * thay đổi rồi mới ghi, và có thể trình luôn để từng phòng chủ trì nhận đề xuất của phòng mình.
  */
-export function CandidateSheetActions({ documentId, documentCode }: { documentId: string; documentCode: string }) {
+export function CandidateSheetActions({ documentId, documentCode, verification }: { documentId: string; documentCode: string; verification?: boolean }) {
   const { message, modal } = App.useApp();
   const client = useQueryClient();
   const input = useRef<HTMLInputElement>(null);
@@ -78,7 +78,8 @@ export function CandidateSheetActions({ documentId, documentCode }: { documentId
   const [preview, setPreview] = useState<SheetResult | null>(null);
   const [checking, setChecking] = useState(false);
   const [applying, setApplying] = useState(false);
-  const [submit, setSubmit] = useState(true);
+  const [sendImmediately, setSubmit] = useState(true);
+  const submit = !verification && sendImmediately;
 
   async function download() {
     setDownloading(true);
@@ -207,9 +208,9 @@ export function CandidateSheetActions({ documentId, documentCode }: { documentId
                 description={'Muốn loại chỉ tiêu, hãy chọn "Bỏ" ở cột Xử lý thay vì xoá hàng.'}
               />
             )}
-            <Checkbox checked={submit} onChange={event => setSubmit(event.target.checked)}>
+            {!verification && <Checkbox checked={submit} onChange={event => setSubmit(event.target.checked)}>
               Trình luôn các đề xuất đủ thông tin; mỗi phòng chủ trì nhận đề xuất của phòng mình để duyệt
-            </Checkbox>
+            </Checkbox>}
           </Flex>
         )}
       </Modal>

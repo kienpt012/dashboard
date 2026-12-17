@@ -276,7 +276,7 @@ export class DossierController {
     const reviewerNames = new Map(reviewers.map(user => [user.id, user.fullName]));
     const threshold = setting?.riskThreshold ?? 70;
     const metric = evaluateTarget({
-      targetValue: target.targetValue, currentValue: target.currentValue, direction: target.direction, dueDate: target.dueDate,
+      targetValue: target.targetValue, targetText: target.targetText, currentValue: target.currentValue, direction: target.direction, dueDate: target.dueDate,
       riskThreshold: threshold, hasReport: Boolean(target.lastReportedAt), kind: target.kind,
     });
     const reportedPeriods = new Set(target.updates.filter(update => update.reviewStatus !== ProgressReviewStatus.REJECTED && update.periodKey).map(update => update.periodKey!));

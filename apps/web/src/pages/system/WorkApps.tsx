@@ -2,6 +2,7 @@ import { ArrowDownOutlined, ArrowUpOutlined, EditOutlined, EyeOutlined, PlusOutl
 import { Badge, Button, Card, Form, Input, InputNumber, Modal, Select, Space, Switch, Table, Tag, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { fold } from '@/app/nav';
+import { serialColumn } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -46,6 +47,7 @@ export default function WorkApps() {
   const reorder = useAction(async ({ app, direction }: { app: WorkApp; direction: number }) => { const all = [...(list.data ?? [])].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name)); const index = all.findIndex(row => row.id === app.id); const next = index + direction; if (next < 0 || next >= all.length) return; [all[index], all[next]] = [all[next], all[index]]; for (let i = 0; i < all.length; i++) { if (all[i].sortOrder !== i * 10) await http.put(`/workspace/apps/admin/${all[i].id}`, { ...appBody(all[i]), sortOrder: i * 10 }); } }, { success: 'Đã sắp thứ tự', refresh: ['/workspace/apps'] });
   const rows = [...(list.data ?? [])].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name)).filter(app => fold(`${app.name} ${app.group}`).includes(fold(search)));
   return <Page title="Ứng dụng công vụ" meta={`${list.data?.length ?? 0} ứng dụng`} extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => setEditing(null)}>Thêm ứng dụng</Button>}><Card className="card-flush"><div className="table-filters"><Input prefix={<SearchOutlined />} placeholder="Tên ứng dụng, nhóm" aria-label="Tìm ứng dụng công vụ" value={search} onChange={e => setSearch(e.target.value)} allowClear style={{ maxWidth: 340 }} /></div>{list.error ? <LoadError error={list.error} retry={() => void list.refetch()} /> : <Table rowKey="id" loading={list.isLoading} dataSource={rows} pagination={false} scroll={{ x: 950 }} columns={[
+    serialColumn<WorkApp>(),
     { title: 'Ứng dụng', width: 270, render: (_, app) => <div className="desk-app-table-name"><WorkAppIcon icon={app.icon} color={app.color} /><div><strong>{app.name}</strong><small>{app.description}</small></div></div> },
     { title: 'Nhóm', dataIndex: 'group', width: 140 },
     { title: 'Đối tượng', render: (_, app) => !app.roles.length && !app.departmentIds.length ? 'Mọi người' : <div>{app.roles.map(role => <Tag key={role}>{roleLabel[role]}</Tag>)}{app.departmentIds.map(id => <Tag key={id}>{departments.data?.find(d => d.id === id)?.name || 'Phòng ban'}</Tag>)}</div> },

@@ -108,7 +108,7 @@ export class ExportsController {
       orderBy: [{ department: { name: 'asc' } }, { code: 'asc' }],
     });
     const evaluations = new Map(targets.map(target => [target.id, evaluateTarget({
-      targetValue: target.targetValue,
+      targetValue: target.targetValue, targetText: target.targetText,
       currentValue: target.currentValue,
       direction: target.direction,
       dueDate: target.dueDate,

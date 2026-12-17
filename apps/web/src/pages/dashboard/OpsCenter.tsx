@@ -7,7 +7,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLocality } from '@/app/locality';
 import { useMe } from '@/app/session';
 import { Chart, type ChartOption } from '@/components/Chart';
-import { DistBar, Metric, ProgressCell, TitleCell, YearSelect } from '@/components/Data';
+import { DistBar, Metric, ProgressCell, serialColumn, TitleCell, YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { ScrollBox } from '@/components/Scroll';
 import { NoData, PageSkeleton, Query } from '@/components/States';
@@ -46,6 +46,25 @@ function alertLink(alert: AlertItem, departments: OverviewDepartment[]) {
 function alertWhen(alert: AlertItem) {
   if (!alert.at) return '';
   return alert.kind === 'OVERDUE' || alert.kind === 'EXPLANATION_OVERDUE' ? `Hạn ${date(alert.at)}` : fromNow(alert.at);
+}
+
+function splitAlert(alert: AlertItem) {
+  if (alert.subject) {
+    const raw = alert.statusText ?? '';
+    return {
+      subject: alert.subject,
+      status: raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '',
+    };
+  }
+  const sep = alert.title.indexOf(' — ');
+  if (sep > 0) {
+    const raw = alert.title.slice(sep + 3);
+    return {
+      subject: alert.title.slice(0, sep),
+      status: raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '',
+    };
+  }
+  return { subject: alert.title, status: '' };
 }
 
 function StatusDonut({ data }: { data: Overview }) {
@@ -144,14 +163,14 @@ function Frameworks({ data }: { data: Overview }) {
         ),
       }}
       columns={[
+        serialColumn<Overview['frameworks'][number]>(),
         {
           title: 'Bộ chỉ tiêu',
           key: 'name',
-          sorter: (a, b) => a.name.localeCompare(b.name, 'vi'),
           render: (_, framework) => <TitleCell title={framework.name} sub={framework.issuingLevelLabel} to={`/admin/targets?frameworkId=${framework.id}&year=${data.year}`} />,
         },
-        { title: 'Loại', key: 'kind', width: 120, sorter: (a, b) => a.kind.localeCompare(b.kind), render: (_, framework) => <KindTag kind={framework.kind} /> },
-        { title: 'Chỉ tiêu', key: 'total', width: 96, align: 'center', sorter: (a, b) => a.summary.total - b.summary.total, render: (_, framework) => <span className="num">{num(framework.summary.total)}</span> },
+        { title: 'Loại', key: 'kind', width: 120, render: (_, framework) => <KindTag kind={framework.kind} /> },
+        { title: 'Chỉ tiêu', key: 'total', width: 96, align: 'center', render: (_, framework) => <span className="num">{num(framework.summary.total)}</span> },
         {
           title: 'Kết quả',
           key: 'result',
@@ -177,7 +196,6 @@ function Frameworks({ data }: { data: Overview }) {
           key: 'missing',
           width: 144,
           align: 'center',
-          sorter: (a, b) => a.missingReports - b.missingReports,
           render: (_, framework) => <span className={`num${framework.missingReports ? ' tone-warn' : ' muted'}`}>{num(framework.missingReports)}</span>,
         },
       ]}
@@ -219,10 +237,10 @@ function Departments({ data }: { data: Overview }) {
         ),
       }}
       columns={[
+        serialColumn<OverviewDepartment>(),
         {
           title: 'Phòng ban',
           key: 'name',
-          sorter: (a, b) => a.name.localeCompare(b.name, 'vi'),
           render: (_, department) => {
             const manager = department.managers[0];
             return (
@@ -239,7 +257,7 @@ function Departments({ data }: { data: Overview }) {
             );
           },
         },
-        { title: 'Chỉ tiêu', dataIndex: 'total', width: 96, align: 'center', sorter: (a, b) => a.total - b.total, render: value => <span className="num">{num(value)}</span> },
+        { title: 'Chỉ tiêu', dataIndex: 'total', width: 96, align: 'center', render: value => <span className="num">{num(value)}</span> },
         { title: 'Nhiệm vụ', key: 'tasks', width: 145, render: (_, department) => <Link to={`/admin/van-ban-chi-dao?departmentId=${department.id}&year=${data.year}`}><span>{num(department.tasks.completed)}/{num(department.tasks.total)} xong</span>{department.tasks.overdue > 0 && <div className="tone-bad">{num(department.tasks.overdue)} quá hạn</div>}</Link> },
         {
           title: 'Tình trạng',
@@ -252,13 +270,12 @@ function Departments({ data }: { data: Overview }) {
             />
           ),
         },
-        { title: 'Tiến độ', dataIndex: 'progress', width: 170, render: value => <ProgressCell value={value} />, sorter: (a, b) => a.progress - b.progress },
+        { title: 'Tiến độ', dataIndex: 'progress', width: 170, render: value => <ProgressCell value={value} /> },
         {
           title: 'Thiếu báo cáo',
           dataIndex: 'missingReports',
           width: 136,
           align: 'center',
-          sorter: (a, b) => a.missingReports - b.missingReports,
           render: value => <span className={`num${value ? ' tone-warn' : ' muted'}`}>{num(value)}</span>,
         },
         {
@@ -266,7 +283,6 @@ function Departments({ data }: { data: Overview }) {
           dataIndex: 'unassigned',
           width: 116,
           align: 'center',
-          sorter: (a, b) => a.unassigned - b.unassigned,
           render: (value, department) =>
             value ? (
               <Link to={`/admin/targets?assignee=none&departmentId=${department.id}&year=${data.year}`} className="num tone-warn">
@@ -281,7 +297,6 @@ function Departments({ data }: { data: Overview }) {
           dataIndex: 'pendingReports',
           width: 112,
           align: 'center',
-          sorter: (a, b) => a.pendingReports - b.pendingReports || a.oldestPendingDays - b.oldestPendingDays,
           render: (value, department) => (
             <Tooltip title={value ? `Lâu nhất ${department.oldestPendingDays} ngày` : undefined}>
               <span className={`num${department.oldestPendingDays >= 3 ? ' tone-bad' : value ? ' tone-warn' : ' muted'}`}>{num(value)}</span>
@@ -295,7 +310,6 @@ function Departments({ data }: { data: Overview }) {
                 dataIndex: 'openExplanations',
                 width: 108,
                 align: 'center' as const,
-                sorter: (a: OverviewDepartment, b: OverviewDepartment) => a.openExplanations - b.openExplanations,
                 render: (value: number) => <span className={`num${value ? ' tone-warn' : ' muted'}`}>{num(value)}</span>,
               },
             ]
@@ -329,12 +343,20 @@ function Alerts({ data }: { data: Overview }) {
         <ScrollBox className="fill" bodyClassName="feed">
           {list.map((alert, index) => {
             const to = alertLink(alert, data.departments);
+            const { subject, status } = splitAlert(alert);
+            const dueText =
+              alert.kind === 'EXPLANATION_OVERDUE' && alert.at
+                ? `Hạn giải trình ${date(alert.at)}${alert.dueDate ? ` · Hạn chỉ tiêu ${date(alert.dueDate)}` : ''}`
+                : alert.dueDate
+                  ? `Hạn ${date(alert.dueDate)}`
+                  : alertWhen(alert);
             return (
               <div className="feed-item" key={`${alert.kind}-${alert.targetId ?? alert.candidateId ?? index}`}>
                 <i className={`sev ${alert.severity}`} />
                 <div className="feed-body">
-                  {alert.targetKind && <Tag color={alert.targetKind === 'TASK' ? 'purple' : 'blue'}>{alert.targetKind === 'TASK' ? 'Nhiệm vụ' : 'Chỉ tiêu'}</Tag>}{to ? <Link to={to}>{alert.title}</Link> : <span>{alert.title}</span>}
-                  <span className="feed-meta">{[alert.departmentName, docRefText(alert), alertWhen(alert)].filter(Boolean).join(' · ')}</span>
+                  {to ? <Link to={to} className="feed-title">{subject}</Link> : <strong className="feed-title">{subject}</strong>}
+                  {status && <span className="feed-status">{status}</span>}
+                  <span className="feed-meta">{[dueText, alert.departmentName].filter(Boolean).join(' · ')}</span>
                 </div>
               </div>
             );
@@ -379,26 +401,32 @@ function Recent({ data }: { data: Overview }) {
         {list.map(event => {
           const to = event.target ? `/admin/targets/${event.target.id}` : event.candidate ? `/admin/proposals?id=${event.candidate.id}` : undefined;
           const subject = event.target ? event.target.title : event.candidate?.name;
+          const heading = subject || event.label;
+          const extraInfo = event.target
+            ? [
+                event.target.lastReportedAt ? `Đã báo cáo vào lúc ${dateTime(event.target.lastReportedAt)}` : 'Chưa báo cáo',
+                event.target.dueDate ? `Thời gian hết hạn: ${date(event.target.dueDate)}` : null,
+              ].filter(Boolean).join(' · ')
+            : event.candidate?.autoApproveAt
+              ? `Thời gian hết hạn: ${dateTime(event.candidate.autoApproveAt)}`
+              : null;
           return (
             <div className="feed-item" key={event.id}>
               <div className="feed-body">
-                <span>
-                  <Tag color={activityColor(event.action)}>{event.label}</Tag><b>{event.actorName}</b>
-                </span>
-                {subject &&
-                  (to ? (
-                    <Link to={to} className="clamp-2" title={subject}>
-                      {subject}
-                    </Link>
-                  ) : (
-                    <span className="clamp-2" title={subject}>
-                      {subject}
-                    </span>
-                  ))}
+                {to ? (
+                  <Link to={to} className="feed-title clamp-2" title={heading}>
+                    {heading}
+                  </Link>
+                ) : (
+                  <strong className="feed-title clamp-2" title={heading}>
+                    {heading}
+                  </strong>
+                )}
+                {extraInfo && <span className="feed-status">{extraInfo}</span>}
                 <Tooltip title={dateTime(event.createdAt)}>
-                  <span className="feed-meta">
-                    {dateTime(event.createdAt)}
-                    {event.note ? ` · ${event.note}` : ''}
+                  <span className="feed-meta feed-tags">
+                    <Tag color={activityColor(event.action)}>{event.label}</Tag>
+                    <span>{[event.actorName, dateTime(event.createdAt), event.note].filter(Boolean).join(' · ')}</span>
                   </span>
                 </Tooltip>
               </div>
@@ -491,18 +519,6 @@ export default function OpsCenter() {
               </Col>
             </Row>
 
-            <DirectiveOpsCard year={year} />
-            <ForecastTop year={year} scope={readScope.scope} />
-            <Card title="Bộ chỉ tiêu" className="card-flush">
-              <Frameworks data={data} />
-            </Card>
-
-            {!departmentScope && (
-              <Card title="Theo phòng ban" className="card-flush">
-                <Departments data={data} />
-              </Card>
-            )}
-
             <Row gutter={[16, 16]}>
               <Col xs={24} xl={14} className="col-fill">
                 <Card className="card-flush card-tabs card-stretch">
@@ -520,6 +536,18 @@ export default function OpsCenter() {
                 </Card>
               </Col>
             </Row>
+
+            <DirectiveOpsCard year={year} />
+            <ForecastTop year={year} scope={readScope.scope} />
+            <Card title="Bộ chỉ tiêu" className="card-flush">
+              <Frameworks data={data} />
+            </Card>
+
+            {!departmentScope && (
+              <Card title="Theo phòng ban" className="card-flush">
+                <Departments data={data} />
+              </Card>
+            )}
           </Flex>
         )}
       </Query>

@@ -28,6 +28,7 @@ import { FeedbackMailOutboxWorker, MailService } from './mail';
 import { SmsService } from './sms';
 import { PasswordResetDeliveryRegistry } from './password-reset-delivery';
 import { DocumentsController } from './documents';
+import { VerificationController } from './verification';
 import { CandidateSheetController } from './candidate-sheet';
 import { CandidatesController } from './candidates';
 import { CopilotController } from './copilot';
@@ -87,6 +88,7 @@ import {
     DocumentsController,
     CandidatesController,
     CandidateSheetController,
+    VerificationController,
     CopilotController,
     PublicDashboardAdminController,
     LocalityController,

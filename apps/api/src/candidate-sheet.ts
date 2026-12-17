@@ -1,7 +1,9 @@
+import { ensureDraftOpen } from './verification-access';
 import {
   BadRequestException,
   ConflictException,
   Controller,
+  ForbiddenException,
   Get,
   NotFoundException,
   Param,
@@ -245,7 +247,7 @@ export function buildCandidateWorkbook(input: {
       lastParent = parent;
     }
     const row = sheet.addRow([]);
-    row.getCell(COL.stt).value = parent ? '-' : candidate.ordinal ?? '';
+    row.getCell(COL.stt).value = candidate.ordinal || (parent ? '-' : '');
     row.getCell(COL.name).value = candidate.name;
     row.getCell(COL.unit).value = candidate.unit ?? '';
     const { value: plan, inferred } = formatPlan(candidate);
@@ -396,6 +398,8 @@ export interface SheetRow {
   groupName: string | null;
   parentName: string | null;
   /** Thứ tự của hàng trong bảng (chuyên viên có thể đổi chỗ hàng). */
+  pageNumber?: number | null;
+  sourceQuote?: string;
   order: number;
 }
 
@@ -506,6 +510,7 @@ export function readCandidateWorkbook(workbook: ExcelJS.Workbook): { documentId:
       continue;
     }
     const sub = /^[-–+•]/.test(stt);
+    const child = sub || /^\d+(?:\.\d+)+$/.test(stt);
     const frequency = byLabel(FREQUENCY_LABELS, text('frequency'));
     const direction = byLabel(DIRECTION_LABELS, text('direction'));
     const deadline = parseDeadline(row.getCell(COL.deadline));
@@ -538,10 +543,12 @@ export function readCandidateWorkbook(workbook: ExcelJS.Workbook): { documentId:
       direction: direction ?? null,
       drop: action === normalizeVietnamese(DROP_LABEL),
       groupName: group,
-      parentName: sub ? parent : null,
+      parentName: child ? parent : null,
       order: rows.length,
+      pageNumber: /^\d{1,6}$/.test(text('page')) ? Number(text('page')) || null : null,
+      sourceQuote: text('quote').slice(0, 2000),
     });
-    if (!sub) parent = name;
+    if (!child) parent = name;
   }
   return { documentId: metaValues.get('documentId')!, rows, issues };
 }
@@ -669,7 +676,13 @@ export function planSheet(
       if (field === 'deadline') return !sameDate(current.deadline, row.deadline);
       if (field === 'documentOrder') return false;
       // Ký hiệu do hệ thống tự điền khi tải về ("≥ 8" từ "8% trở lên") không tính là sửa.
-      if (field === 'targetText' && !current.targetText && row.targetText === derivedPlanText(current)) return false;
+      // Excel chứa cả chữ và số. Giữ nguyên giá trị đã xác minh nếu ô kế hoạch không đổi
+      // (ví dụ mốc năm 2030 trong một nhiệm vụ, hoặc mục tiêu 0 vụ ghi hoàn toàn bằng chữ).
+      if (field === 'targetValue' || field === 'targetText') {
+        const original = derivedPlanText(current);
+        if (original && (row.targetText === original ||
+            (!row.targetText && row.targetValue === current.targetValue && parsePlan(original).targetText === null))) return false;
+      }
       return (current[field] ?? null) !== (next[field] ?? null);
     });
     const reordered = renumber && current.documentOrder !== row.order;
@@ -686,7 +699,7 @@ export function planSheet(
   return plan;
 }
 
-function sendWorkbook(res: Response, buffer: ExcelJS.Buffer, fileName: string) {
+export function sendWorkbook(res: Response, buffer: ExcelJS.Buffer, fileName: string) {
   res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   res.setHeader('Content-Disposition', `attachment; filename="${fileName}"; filename*=UTF-8''${encodeURIComponent(fileName)}`);
   res.setHeader('Cache-Control', 'no-store');
@@ -703,9 +716,12 @@ function filePart(value: string) {
 export class CandidateSheetController {
   constructor(private prisma: PrismaService) {}
 
-  private async loadDocument(id: string) {
-    const document = await this.prisma.sourceDocument.findUnique({ where: { id }, select: { id: true, code: true, title: true, docNumber: true, year: true } });
+  private async loadDocument(id: string, actor: Actor) {
+    const document = await this.prisma.sourceDocument.findUnique({ where: { id }, select: { id: true, code: true, title: true, docNumber: true, year: true, verificationRequired: true } });
     if (!document) throw new NotFoundException('Không tìm thấy văn bản');
+    if (document.verificationRequired && actor.role !== 'CLERK') {
+      throw new ForbiddenException('Hãy tải bản đã duyệt chuyển từ mục Đối chiếu theo đơn vị');
+    }
     return document;
   }
 
@@ -719,10 +735,10 @@ export class CandidateSheetController {
   @Roles(...WORKING_ROLES)
   async download(@Req() req: any, @Res() res: Response, @Param('id') id: string) {
     const actor = getActor(req);
-    const document = await this.loadDocument(id);
+    const document = await this.loadDocument(id, actor);
     const [records, departments, locality] = await Promise.all([
       this.prisma.indicatorCandidate.findMany({
-        where: { AND: [{ documentId: id, status: { in: [CandidateStatus.PROPOSED, CandidateStatus.SUBMITTED] } }, this.scope(actor)] },
+        where: { AND: [{ documentId: id, verificationSheetId: null, status: { in: [CandidateStatus.PROPOSED, CandidateStatus.SUBMITTED] } }, this.scope(actor)] },
         select: { ...SHEET_SELECT, targetKind: true, coordinatingDepartments: true },
         orderBy: [{ documentOrder: { sort: 'asc', nulls: 'last' } }, { createdAt: 'asc' }, { id: 'asc' }],
       }),
@@ -761,7 +777,10 @@ export class CandidateSheetController {
     if (!file.originalname.toLowerCase().endsWith('.xlsx') || file.buffer.length < 4 || file.buffer[0] !== 0x50 || file.buffer[1] !== 0x4b) {
       throw new BadRequestException('Chỉ nhận file Excel .xlsx');
     }
-    const document = await this.loadDocument(id);
+    const document = await this.loadDocument(id, actor);
+    if (document.verificationRequired && (submitRaw === '1' || submitRaw === 'true')) {
+      throw new ConflictException('Lưu hiệu chỉnh rồi trình từng bảng cho Chánh Văn phòng');
+    }
     const workbook = new ExcelJS.Workbook();
     try {
       await workbook.xlsx.load(file.buffer as any);
@@ -775,7 +794,7 @@ export class CandidateSheetController {
 
     const load = async (client: Prisma.TransactionClient | PrismaService) => {
       const [existing, departments] = await Promise.all([
-        client.indicatorCandidate.findMany({ where: { AND: [{ documentId: id }, this.scope(actor)] }, select: SHEET_SELECT }),
+        client.indicatorCandidate.findMany({ where: { AND: [{ documentId: id, verificationSheetId: null }, this.scope(actor)] }, select: SHEET_SELECT }),
         client.department.findMany({ where: { isActive: true }, select: { id: true, name: true, code: true } }),
       ]);
       return planSheet(parsed.rows, parsed.issues, existing, departments, actor);
@@ -801,10 +820,16 @@ export class CandidateSheetController {
         if (plan.errors.length) {
           throw new BadRequestException(`Bảng còn ${plan.errors.length} lỗi; sửa rồi tải lên lại: ${plan.errors.slice(0, 3).map(error => `hàng ${error.row}: ${error.message}`).join('; ')}`);
         }
+        if (document.verificationRequired) {
+          await ensureDraftOpen(tx, id, [
+            ...plan.creates.map(row => row.responsibleDepartmentId),
+            ...plan.updates.map(row => row.data.responsibleDepartmentId as string | undefined),
+          ]);
+        }
         const touched: string[] = [];
         for (const change of plan.updates) {
           const done = await tx.indicatorCandidate.updateMany({
-            where: { id: change.id, version: change.version, status: { in: [CandidateStatus.PROPOSED, CandidateStatus.SUBMITTED] } },
+            where: { id: change.id, version: change.version, verificationSheetId: null, status: { in: [CandidateStatus.PROPOSED, CandidateStatus.SUBMITTED] } },
             data: {
               ...(change.data as Prisma.IndicatorCandidateUpdateManyMutationInput),
               ...(change.fields.length ? { humanEdited: true } : {}),
@@ -846,7 +871,8 @@ export class CandidateSheetController {
               responsibleDepartmentId: row.responsibleDepartmentId ?? (isGlobalRole(actor.role) ? null : actor.departmentId ?? null),
               legalBasis: document.docNumber,
               targetKind: FrameworkKind.PLAN,
-              sourceQuote: '',
+              sourceQuote: row.sourceQuote ?? '',
+              pageNumber: row.pageNumber,
               confidence: 1,
               humanEdited: true,
               proposedById: actor.id,
@@ -857,7 +883,7 @@ export class CandidateSheetController {
         }
         for (const drop of plan.drops) {
           const done = await tx.indicatorCandidate.updateMany({
-            where: { id: drop.id, version: drop.version, status: { in: [CandidateStatus.PROPOSED, CandidateStatus.SUBMITTED] } },
+            where: { id: drop.id, version: drop.version, verificationSheetId: null, status: { in: [CandidateStatus.PROPOSED, CandidateStatus.SUBMITTED] } },
             data: {
               status: CandidateStatus.REJECTED,
               reviewNote: 'Chuyên viên loại khi chuẩn hoá bảng chỉ tiêu',
@@ -926,7 +952,7 @@ export class CandidateSheetController {
           },
         });
         return { applied: true, ...summary(plan), submitted: submitted.length, incomplete };
-      }, { timeout: 60_000 });
+      }, { timeout: 60_000, ...(document.verificationRequired ? { isolationLevel: Prisma.TransactionIsolationLevel.Serializable } : {}) });
     } catch (error) {
       if (isConcurrencyError(error)) throw new ConflictException('Đề xuất vừa thay đổi. Vui lòng tải bảng mới.');
       throw error;

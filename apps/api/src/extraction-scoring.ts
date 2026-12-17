@@ -19,6 +19,8 @@ export interface GoldIndicator {
   group?: string | null;
   /** Lĩnh vực chuẩn. */
   category?: string | null;
+  /** Chiều đánh giá: càng cao càng tốt hay càng thấp càng tốt. */
+  direction?: TargetDirection | null;
 }
 
 export interface GoldDocument {
@@ -40,7 +42,7 @@ export interface ScoredCandidate {
   extractionMethod?: string | null;
 }
 
-export type ScoredField = 'unit' | 'ordinal' | 'plan' | 'group' | 'category';
+export type ScoredField = 'unit' | 'ordinal' | 'plan' | 'group' | 'category' | 'direction';
 
 export interface ExtractionScore {
   gold: number;
@@ -59,6 +61,15 @@ const normalize = (value: string | null | undefined) => (value ?? '').normalize(
 const normalizeOrdinal = (value: string | null | undefined) => normalize(value).replace(/[().\s]/g, '');
 // Nhóm: bỏ dấu đánh số đầu đề mục ("a) Chỉ tiêu về kinh tế" và "1. Chỉ tiêu về kinh tế" là cùng nhóm).
 const normalizeGroup = (value: string | null | undefined) => normalize(value).replace(/^([ivxlc]+|\d{1,2}|[a-zđ])[.)]\s*/u, '');
+// Ký hiệu mức so theo nghĩa, không theo cách viết: ô bảng "≥ 106%" và câu văn ">= 106" là một; ô chỉ ghi số ("6,7%")
+// là "= 6,7"; "≤ hạng 3" là "<= 3".
+const normalizePlan = (value: string | null | undefined) => {
+  const text = normalize(value).replace(/≥|=>/gu, '>=').replace(/≤|=</gu, '<=');
+  const match = /^(>=|<=|>|<|=|khoảng|~)?\s*(?:hạng\s*)?(\d[\d.,]*)(?:\s*%?\s*[-–]\s*(\d[\d.,]*))?/u.exec(text);
+  if (!match) return text;
+  if (match[3]) return `${match[2]} - ${match[3]}`;
+  return `${match[1] === '~' ? 'khoảng' : match[1] ?? '='} ${match[2]}`;
+};
 const sameValue = (a: number, b: number) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
 const ratio = (part: number, whole: number) => (whole ? Math.round((part / whole) * 1000) / 1000 : 0);
 
@@ -67,6 +78,7 @@ function actualField(candidate: ScoredCandidate, field: ScoredField): string | n
   if (field === 'ordinal') return candidate.ordinal ?? null;
   if (field === 'group') return candidate.groupName ?? null;
   if (field === 'category') return candidate.category ?? null;
+  if (field === 'direction') return candidate.direction ?? null;
   return derivedPlanText({
     targetText: candidate.targetText ?? null,
     targetValue: candidate.targetValue,
@@ -78,6 +90,7 @@ function actualField(candidate: ScoredCandidate, field: ScoredField): string | n
 function fieldEqual(field: ScoredField, expected: string, actual: string | null): boolean {
   if (field === 'ordinal') return normalizeOrdinal(expected) === normalizeOrdinal(actual);
   if (field === 'group') return normalizeGroup(expected) === normalizeGroup(actual);
+  if (field === 'plan') return normalizePlan(expected) === normalizePlan(actual);
   return normalize(expected) === normalize(actual);
 }
 
@@ -111,6 +124,7 @@ export function scoreExtraction(gold: GoldIndicator[], candidates: ScoredCandida
     plan: { checked: 0, correct: 0, accuracy: null },
     group: { checked: 0, correct: 0, accuracy: null },
     category: { checked: 0, correct: 0, accuracy: null },
+    direction: { checked: 0, correct: 0, accuracy: null },
   };
   const mismatches: ExtractionScore['mismatches'] = [];
   for (const [goldIndex, candidateIndex] of goldToCandidate) {
@@ -144,7 +158,7 @@ export function scoreExtraction(gold: GoldIndicator[], candidates: ScoredCandida
   };
 }
 
-const FIELD_LABELS: Record<ScoredField, string> = { unit: 'Đơn vị tính', ordinal: 'Số thứ tự', plan: 'Ký hiệu kế hoạch', group: 'Nhóm', category: 'Lĩnh vực' };
+const FIELD_LABELS: Record<ScoredField, string> = { unit: 'Đơn vị tính', ordinal: 'Số thứ tự', plan: 'Ký hiệu kế hoạch', group: 'Nhóm', category: 'Lĩnh vực', direction: 'Chiều đánh giá' };
 
 /** Báo cáo chữ cho người đọc: tỷ lệ, rồi danh sách thiếu, thừa, sai trường. */
 export function formatScore(title: string, score: ExtractionScore): string {

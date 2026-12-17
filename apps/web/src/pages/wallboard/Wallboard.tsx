@@ -3,7 +3,7 @@ import { CaretRightOutlined, CloseOutlined, FullscreenExitOutlined, FullscreenOu
 import { Button, Spin } from 'antd';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { localityInitials, type PublicLocality } from '@/app/locality';
+import { type PublicLocality } from '@/app/locality';
 import { useUser } from '@/app/session';
 import { Chart, type ChartOption } from '@/components/Chart';
 import { STATUS, STATUS_ORDER } from '@/components/Tags';
@@ -630,7 +630,9 @@ export default function Wallboard() {
         </div>
         <header className="wb-top">
           <div className="wb-brand">
-            <span className="wb-mark">{localityInitials(data?.locality ?? ({ shortName: 'IOC', name: 'IOC' } as PublicLocality))}</span>
+            <span className="wb-mark brand-mark-logo">
+              <img src="/logo.jpg" alt={data?.locality.brandName ?? 'IOC'} className="brand-logo-img" />
+            </span>
             <div className="wb-brand-text">
               <strong>{data?.locality.brandName ?? 'IOC'}</strong>
               <span>

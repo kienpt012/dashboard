@@ -1,5 +1,5 @@
-import { Progress, Select, Tooltip, Typography } from 'antd';
-import type { ReactNode } from 'react';
+import { Progress, Select, Tooltip, Typography, type TableColumnsType } from 'antd';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { currentYear, num, pct } from '@/lib/format';
 import type { TargetStatusKey } from '@/types/domain';
@@ -97,4 +97,29 @@ export function TitleCell({ title, sub, to }: { title: ReactNode; sub?: ReactNod
 
 export function Muted({ children }: { children: ReactNode }) {
   return <Typography.Text type="secondary">{children}</Typography.Text>;
+}
+
+/** Cột số thứ tự dùng chung cho các bảng liệt kê/chỉ tiêu (tự cộng dồn theo trang). */
+export function serialColumn<T>(page = 1, pageSize = 20): TableColumnsType<T>[number] {
+  return {
+    title: 'Số thứ tự',
+    key: '__stt',
+    width: 94,
+    align: 'center',
+    render: (_value, _row, index) => <span className="muted num">{(page - 1) * pageSize + index + 1}</span>,
+  };
+}
+
+/** Theo dõi trang và kích thước trang cho bảng phân trang nội bộ để tính Số thứ tự chính xác. */
+export function useTablePagination(defaultPageSize = 20) {
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(defaultPageSize);
+  return {
+    page,
+    pageSize,
+    onChange: (next: number, size: number) => {
+      setPage(size !== pageSize ? 1 : next);
+      setPageSize(size);
+    },
+  };
 }

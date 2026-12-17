@@ -56,6 +56,23 @@ export function greetingName(fullName: string) {
   return words.length >= 3 && middle !== 'thị' && middle !== 'văn' ? words.slice(-2).join(' ') : words.at(-1) ?? '';
 }
 
+const WS_THEME_TOKENS = {
+  light: { primary: '#176e61', bgBase: '#ffffff' },
+  dark: { bgBase: '#101e29' },
+} as const;
+
+function workspaceTheme(dark: boolean, accent: string) {
+  return {
+    algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm,
+    token: {
+      colorPrimary: dark ? accent : WS_THEME_TOKENS.light.primary,
+      colorBgBase: dark ? WS_THEME_TOKENS.dark.bgBase : WS_THEME_TOKENS.light.bgBase,
+      borderRadius: 12,
+      fontFamily: "'Be Vietnam Pro', system-ui, sans-serif",
+    },
+  };
+}
+
 export default function Workspace() {
   const me = useMe();
   return <WorkspaceForUser key={me.id} />;
@@ -207,7 +224,7 @@ function WorkspaceForUser() {
   const visibleWallpaper = config.appearance.daylight ? resolveDaylightPreset(now) : config.appearance.wallpaper;
   const backgroundStyle = { '--ws-accent': config.appearance.accent, '--ws-blur': `${config.appearance.blur}px`, '--ws-overlay': config.appearance.overlay / 100 } as CSSProperties;
 
-  return <ConfigProvider theme={{ algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm, token: { colorPrimary: dark ? config.appearance.accent : '#176e61', colorBgBase: dark ? '#101e29' : '#ffffff', borderRadius: 12, fontFamily: "'Be Vietnam Pro', system-ui, sans-serif" } }}>
+  return <ConfigProvider theme={workspaceTheme(dark, config.appearance.accent)}>
     <section className={`ws-root ws-theme-${visibleWallpaper}${dark ? '' : ' ws-light'} ws-dock-${config.appearance.dock ?? 'bottom'}${focus ? ' ws-is-focused' : ''}`} style={backgroundStyle} aria-label="Bàn làm việc cá nhân">
       <div className="ws-background" style={visibleWallpaper === 'custom' && config.appearance.customWallpaper ? { backgroundImage: `url("${config.appearance.customWallpaper}")` } : undefined}><Landscape /><WallpaperArtwork preset={visibleWallpaper} /></div>
       <div className="ws-shade" />
@@ -218,7 +235,7 @@ function WorkspaceForUser() {
             <span className={`ws-save ws-save-${status}`} aria-live="polite">{status === 'saved' ? <CheckOutlined /> : status === 'saving' ? <CloudSyncOutlined spin /> : <span className="ws-status-dot" />}{({ loading: 'Đang tải', saved: 'Đã đồng bộ', pending: 'Chờ lưu', saving: 'Đang lưu', error: 'Chưa lưu', conflict: 'Cần đồng bộ' })[status]}</span>
             <Tooltip title="Tìm trong IOC · Ctrl K"><button className="ws-icon-btn" aria-label="Tìm trong IOC" onClick={requestCommand}><SearchOutlined /></button></Tooltip>
             <Tooltip title={focus ? 'Thoát tập trung · Esc' : 'Chế độ tập trung · Ctrl Shift F'}><button className="ws-icon-btn" aria-label={focus ? 'Thoát tập trung' : 'Chế độ tập trung'} onClick={() => setFocus(v => !v)}>{focus ? <FullscreenExitOutlined /> : <ExpandOutlined />}</button></Tooltip>
-            <NoteComposerButton /><button className="ws-button ws-customize" onClick={() => setAppearance(true)} disabled={!ready}><SettingOutlined /> Cá nhân hóa</button>
+            <NoteComposerButton /><button className="ws-button ws-customize" aria-label="Cá nhân hóa" onClick={() => setAppearance(true)} disabled={!ready}><SettingOutlined /> <span className="ws-customize-label">Cá nhân hóa</span></button>
             <Dropdown trigger={['click']} menu={{ items: [
               { key: 'export', label: 'Xuất bản sao bàn làm việc', icon: <DownloadOutlined />, disabled: !ready, onClick: exportWorkspace },
               { key: 'import', label: 'Nhập bản sao JSON', icon: <UploadOutlined />, disabled: !ready, onClick: () => importRef.current?.click() },

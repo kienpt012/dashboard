@@ -6,7 +6,17 @@ import { useApi } from '@/hooks/useApi';
 import { dateTime, num, pct } from '@/lib/format';
 
 // B17. Theo dõi chất lượng quy trình xử lý văn bản: dòng OCR phải rà soát, bản ghi trượt từng luật B10, bản ghi do luật
-// dự phòng thay vì Qwen, chỉ tiêu gần trùng, thời gian xử lý mỗi trang.
+// dự phòng thay vì Qwen, chỉ tiêu gần trùng, thời gian xử lý mỗi trang, tỷ lệ người duyệt phải sửa từng trường.
+
+type CorrectionGroup = {
+  decided: number;
+  approved: number;
+  rejected: number;
+  rejectedRate: number | null;
+  edited: number;
+  editedRate: number | null;
+  fields: { field: string; label: string; count: number; rate: number | null }[];
+};
 
 type Quality = {
   days: number;
@@ -28,6 +38,7 @@ type Quality = {
     humanEdited: number;
   };
   llm: { chunks: number; broken: number; brokenRate: number | null };
+  corrections?: { all: CorrectionGroup; byMethod: (CorrectionGroup & { method: string; label: string })[] };
   timing: { parseMsPerPage: number | null; extractMsPerPage: number | null };
   recent: {
     documentId: string;
@@ -128,6 +139,34 @@ export function QualityPanel({ open, onClose }: { open: boolean; onClose: () => 
               { title: 'Tỷ lệ', dataIndex: 'rate', align: 'right', render: (value: number | null) => rate(value) },
             ]}
           />
+
+          {data.corrections && data.corrections.all.decided > 0 && (
+            <>
+              <Typography.Title level={5} style={{ marginTop: 20 }}>Người duyệt phải sửa</Typography.Title>
+              <Typography.Paragraph type="secondary" style={{ marginBottom: 8 }}>
+                {num(data.corrections.all.edited)}/{num(data.corrections.all.approved)} đề xuất đã duyệt phải sửa ít nhất một trường
+                ({rate(data.corrections.all.editedRate)}); {num(data.corrections.all.rejected)}/{num(data.corrections.all.decided)} đề xuất bị loại
+                ({rate(data.corrections.all.rejectedRate)}).
+              </Typography.Paragraph>
+              <Table
+                size="small"
+                rowKey="field"
+                pagination={false}
+                scroll={{ x: 560 }}
+                dataSource={data.corrections.all.fields.filter(item => item.count > 0 || ['name', 'targetValue', 'unit'].includes(item.field))}
+                columns={[
+                  { title: 'Trường', dataIndex: 'label' },
+                  { title: 'Tất cả', dataIndex: 'rate', align: 'right', render: (value: number | null, row) => `${rate(value)} (${num(row.count)})` },
+                  ...data.corrections.byMethod.map(group => ({
+                    title: <Tooltip title={`${num(group.approved)} đã duyệt, ${num(group.rejected)} bị loại`}>{group.label}</Tooltip>,
+                    key: group.method,
+                    align: 'right' as const,
+                    render: (_: unknown, row: { field: string }) => rate(group.fields.find(item => item.field === row.field)?.rate),
+                  })),
+                ]}
+              />
+            </>
+          )}
 
           <Typography.Title level={5} style={{ marginTop: 20 }}>Văn bản gần đây</Typography.Title>
           <Table

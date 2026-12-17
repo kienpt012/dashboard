@@ -31,7 +31,7 @@ export interface LlmExtractedIndicator {
   warnings: string[];
 }
 
-const EXTRACTION_SCHEMA = {
+export const EXTRACTION_SCHEMA = {
   type: 'object',
   properties: {
     indicators: {
@@ -179,7 +179,7 @@ function asConfidence(value: unknown, fallback: number): number {
   return Math.min(1, Math.max(0, Math.round(parsed * 100) / 100));
 }
 
-function normalizeQuoteForComparison(value: string): string {
+export function normalizeQuoteForComparison(value: string): string {
   return value
     .normalize('NFC')
     .toLowerCase()
@@ -351,7 +351,10 @@ export function sanitizeLlmIndicators(
     const targetValue = asFiniteNumber(raw.targetValue);
     if (targetValue === null) warnings.push('Không xác định được giá trị mục tiêu dạng số.');
 
-    const unitValue = asTrimmedString(raw.unit, 50);
+    // Qwen đôi khi gộp mẫu số của tỷ trọng vào đơn vị, ví dụ "30% trong GRDP".
+    // Câu nguồn vẫn lưu đầy đủ đối tượng so sánh.
+    const unitRaw = asTrimmedString(raw.unit, 50);
+    const unitValue = unitRaw && /^%\s+(?:trong\s+|của\s+|so với\s+)?(?:GRDP|GDP)$/iu.test(unitRaw) ? '%' : unitRaw;
     // Ô tiêu đề bảng ("Chỉ tiêu", "Đơn vị tính"...) không phải chỉ tiêu — bỏ tất định.
     if (isTableHeaderArtifact(name, targetValue, unitValue)) continue;
 

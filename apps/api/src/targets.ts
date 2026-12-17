@@ -244,7 +244,7 @@ export class TargetsController {
 
         const evaluation = isPublic
           ? evaluateTarget({
-              targetValue: target.targetValue,
+              targetValue: target.targetValue, targetText: target.targetText,
               currentValue: target.currentValue,
               direction: target.direction,
               dueDate: target.dueDate,
@@ -400,7 +400,7 @@ export class TargetsController {
     const evaluated = targets.map(({ _count, ...target }) => ({
       ...target,
       ...evaluateTarget({
-        targetValue: target.targetValue,
+        targetValue: target.targetValue, targetText: target.targetText,
         currentValue: target.currentValue,
         direction: target.direction,
         dueDate: target.dueDate,
@@ -607,7 +607,7 @@ export class TargetsController {
       throw new BadRequestException('Hạn hoàn thành phải thuộc cùng năm kế hoạch');
     }
     const evaluation = evaluateTarget({
-      targetValue,
+      targetValue, targetText: target.targetText,
       currentValue: target.currentValue,
       direction,
       dueDate,
@@ -945,7 +945,7 @@ export class TargetsController {
           throw new ConflictException('Dữ liệu chỉ tiêu vừa thay đổi. Vui lòng tải lại trước khi báo cáo.');
         }
         const evaluation = evaluateTarget({
-          targetValue: currentTarget.targetValue,
+          targetValue: currentTarget.targetValue, targetText: currentTarget.targetText,
           currentValue: dto.value,
           direction: currentTarget.direction,
           dueDate: currentTarget.dueDate,
@@ -1076,7 +1076,7 @@ export class TargetsController {
       throw new ConflictException('Chỉ tiêu đã có số liệu mới. Hãy đối chiếu và yêu cầu người gửi báo cáo lại.');
     }
     const evaluation = evaluateTarget({
-      targetValue: update.target.targetValue,
+      targetValue: update.target.targetValue, targetText: update.target.targetText,
       currentValue: update.value,
       direction: update.target.direction,
       dueDate: update.target.dueDate,

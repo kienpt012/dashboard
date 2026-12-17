@@ -255,6 +255,7 @@ enum AgentActionStatus {
 }
 
 model Department {
+  verificationSheets VerificationSheet[]
   id                  String               @id @default(cuid())
   code                String               @unique
   name                String
@@ -764,6 +765,8 @@ model SourceDocument {
   sha256          String                @unique
   data            Bytes
   // false: chỉ đọc và lưu văn bản (tra cứu, định vị nguồn), không tự chạy AI trích xuất chỉ tiêu.
+  verificationRequired Boolean @default(false)
+  verificationSheets VerificationSheet[]
   autoExtract     Boolean               @default(true)
   docType         DocumentType          @default(KHAC)
   docNumber       String?
@@ -1002,7 +1005,47 @@ model AgentAction {
 }
 
 // Chỉ tiêu ứng viên do AI/rule đề xuất. Chỉ trở thành Target chính thức sau khi người có thẩm quyền duyệt.
+enum VerificationStage {
+  SUBMITTED
+  DISPATCHED
+  RECEIVED
+  CHECKING
+  REVIEWED
+  CORRECTION
+  RETURNED
+  FINALIZED
+}
+
+// Phiên bản đã trình giữ cả dữ liệu và tệp PL1, kể cả sau khi trả sửa.
+model VerificationSheet {
+  id             String            @id @default(cuid())
+  documentId     String
+  document       SourceDocument    @relation(fields: [documentId], references: [id], onDelete: Restrict)
+  departmentId   String
+  department     Department        @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  revision       Int
+  version        Int               @default(1)
+  stage          VerificationStage @default(SUBMITTED)
+  rows           Json
+  workbook       Bytes
+  submittedById  String
+  assigneeId     String?
+  scope          String?
+  dueAt          DateTime?
+  review         Json?
+  history        Json
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  candidates     IndicatorCandidate[]
+
+  @@unique([documentId, departmentId, revision])
+  @@index([departmentId, stage])
+  @@index([assigneeId, stage])
+}
+
 model IndicatorCandidate {
+  verificationSheetId String?
+  verificationSheet VerificationSheet? @relation(fields: [verificationSheetId], references: [id], onDelete: Restrict)
   id                        String           @id @default(cuid())
   documentId                String?
   document                  SourceDocument?  @relation(fields: [documentId], references: [id], onDelete: Cascade)
@@ -1090,6 +1133,7 @@ model IndicatorCandidate {
   @@index([status, createdAt])
   @@index([documentId, status])
   @@index([documentId, documentOrder])
+  @@index([verificationSheetId])
   @@index([status, autoApproveAt])
 }
 

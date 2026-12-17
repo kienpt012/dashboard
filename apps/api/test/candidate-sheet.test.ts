@@ -93,10 +93,10 @@ test('Đọc lại bảng không sửa: không có thay đổi', async () => {
 
 const admin = { id: 'u-admin', username: 'admin', fullName: 'Văn thư', role: 'CLERK', departmentId: null } as any;
 
-function existing() {
-  return sheetCandidates.map((item, index) => ({
+function existing(items = sheetCandidates) {
+  return items.map((item, index) => ({
     id: item.id, version: item.version, status: CandidateStatus.PROPOSED, documentId: 'doc-1', name: item.name,
-    ordinal: item.parentName ? null : item.ordinal, parentName: item.parentName, description: item.description, category: item.category,
+    ordinal: item.ordinal, parentName: item.parentName, description: item.description, category: item.category,
     groupName: item.groupName, documentOrder: 10_000 * index + 37, unit: item.unit, targetValue: item.targetValue, targetText: item.targetText,
     targetYear: 2026, direction: item.direction, frequency: item.frequency, deadline: item.deadline,
     responsibleDepartmentId: item.departmentName === 'Trạm Y tế' ? 'd-yt' : 'd-kt', proposedById: null,
@@ -104,6 +104,26 @@ function existing() {
     validationFlags: null, responsibleDepartment: { name: item.departmentName! },
   }));
 }
+
+test('PL2 không sửa trên Excel giữ số mục con, mức 0 vụ và mốc 2030 chưa có số giao năm 2026', async () => {
+  const parentName = 'Phát triển cây xanh';
+  const items = [
+    candidate('tree', { parentName, ordinal: '22.1', unit: 'Cây', targetValue: 200, targetText: '200' }),
+    candidate('park', { parentName, ordinal: '22.2', unit: 'Ha', targetValue: null, targetText: 'Chuẩn bị đầu tư để đến năm 2030 hoàn thành 02 ha công viên' }),
+    candidate('fire', { ordinal: '28', unit: 'Vụ', targetValue: 0, targetText: 'Không để xảy ra cháy nổ', direction: TargetDirection.LOWER_IS_BETTER }),
+  ];
+  const workbook = buildCandidateWorkbook({
+    document: { id: 'doc-1', title: 'PL2', docNumber: '333', year: 2026 },
+    candidates: items, departments: departments.map(item => item.name),
+  });
+  const loaded = new ExcelJS.Workbook();
+  await loaded.xlsx.load(await workbook.xlsx.writeBuffer() as any);
+  const parsed = readCandidateWorkbook(loaded);
+  const plan = planSheet(parsed.rows, parsed.issues, existing(items), departments, admin);
+  assert.deepEqual(plan.errors, []);
+  assert.deepEqual(plan.updates, []);
+  assert.equal(plan.unchanged, 3);
+});
 
 test('Chuyên viên sửa giá trị, đổi phòng, thêm hàng mới, bỏ một hàng: xem trước đúng từng thay đổi', async () => {
   const workbook = await roundTrip(sheet => {

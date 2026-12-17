@@ -4,6 +4,7 @@ import {
   EyeInvisibleOutlined,
   EyeOutlined,
   FileExcelOutlined,
+  FilterOutlined,
   FolderOpenOutlined,
   InboxOutlined,
   MoreOutlined,
@@ -11,11 +12,11 @@ import {
   SearchOutlined,
   UndoOutlined,
 } from '@ant-design/icons';
-import { App, Badge, Button, Card, Descriptions, Dropdown, Grid, Input, Segmented, Select, Space, Table, Tag, Tooltip, type MenuProps, type TableColumnsType } from 'antd';
+import { App, Badge, Button, Card, Descriptions, Dropdown, Flex, Grid, Input, Popover, Segmented, Select, Space, Table, Tag, Tooltip, type MenuProps, type TableColumnsType } from 'antd';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { ProgressCell, TitleCell, YearSelect } from '@/components/Data';
+import { ProgressCell, serialColumn, TitleCell, useTablePagination, YearSelect } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { ReasonModal } from '@/components/ReasonModal';
 import { LoadError } from '@/components/States';
@@ -36,7 +37,6 @@ import type { FrameworkKind, TargetStatusKey } from '@/types/domain';
 import { KIND_OPTIONS, TargetForm } from './TargetForm';
 
 const ISSUING: Record<string, string> = { CENTRAL: 'Trung ương giao', PROVINCE: 'Tỉnh/Thành phố giao', LOCAL: 'Địa phương tự đặt' };
-const STATUS_SORT: TargetStatusKey[] = ['OVERDUE', 'AT_RISK', 'NOT_STARTED', 'ON_TRACK', 'COMPLETED'];
 
 function planText(target: Target) {
   return target.targetText ? planWithUnit(target.targetText, target.unit) : `${num(target.targetValue)} ${target.unit}`;
@@ -195,12 +195,13 @@ export default function Targets() {
     return items;
   }
 
+  const pg = useTablePagination(20);
   const columns: TableColumnsType<Target> = [
+    serialColumn<Target>(pg.page, pg.pageSize),
     {
       title: 'Chỉ tiêu',
       key: 'title',
       width: screens.md ? 340 : 240,
-      sorter: (a, b) => a.title.localeCompare(b.title, 'vi'),
       render: (_, target) => (
         <TitleCell
           title={<>{target.title}<LinkedIcon linked={target.linkGroupId} /></>}
@@ -214,7 +215,6 @@ export default function Targets() {
       key: 'owner',
       className: 'table-group-end',
       width: 200,
-      sorter: (a, b) => a.department.name.localeCompare(b.department.name, 'vi') || (a.assignee?.fullName ?? '').localeCompare(b.assignee?.fullName ?? '', 'vi'),
       render: (_, target) => (
         <div className="cell-title">
           <DeptTag name={target.department.name} color={target.department.color} />
@@ -227,8 +227,6 @@ export default function Targets() {
       key: 'plan',
       width: 130,
       align: 'right',
-      sorter: (a, b) => a.targetValue - b.targetValue,
-      sortDirections: ['descend', 'ascend'],
       render: (_, target) => <span className="num">{planText(target)}</span>,
     },
     {
@@ -236,8 +234,6 @@ export default function Targets() {
       key: 'current',
       width: 140,
       align: 'right',
-      sorter: (a, b) => (a.lastReportedAt ? a.currentValue : -Infinity) - (b.lastReportedAt ? b.currentValue : -Infinity),
-      sortDirections: ['descend', 'ascend'],
       render: (_, target) =>
         target.lastReportedAt ? (
           <Tooltip title={`Cập nhật ${dateTime(target.lastReportedAt)}`}>
@@ -257,15 +253,12 @@ export default function Targets() {
       key: 'progress',
       className: 'table-group-end',
       width: 150,
-      sorter: (a, b) => (a.progress ?? 0) - (b.progress ?? 0),
-      sortDirections: ['descend', 'ascend'],
       render: (_, target) => (target.kind === 'STAT' ? <span className="muted">—</span> : <ProgressCell value={target.progress ?? 0} status={target.status} />),
     },
     {
       title: 'Tình trạng',
       key: 'status',
       width: 128,
-      sorter: (a, b) => STATUS_SORT.indexOf(a.status as TargetStatusKey) - STATUS_SORT.indexOf(b.status as TargetStatusKey),
       render: (_, target) => (
         <Space size={4} wrap>
           <StatusTag status={target.status} />
@@ -277,12 +270,11 @@ export default function Targets() {
         </Space>
       ),
     },
-    { title: 'Nguy cơ (dự báo)', key: 'forecast', width: 170, sorter: (a, b) => (forecastMap.get(a.id)?.probability ?? -1) - (forecastMap.get(b.id)?.probability ?? -1), render: (_, target) => <ForecastRiskTag item={forecastMap.get(target.id)} /> },
+    { title: 'Nguy cơ (dự báo)', key: 'forecast', width: 170, render: (_, target) => <ForecastRiskTag item={forecastMap.get(target.id)} /> },
     {
       title: 'Hạn',
       dataIndex: 'dueDate',
       width: 120,
-      sorter: (a, b) => a.dueDate.localeCompare(b.dueDate),
       render: value => date(value),
     },
     {
@@ -298,6 +290,105 @@ export default function Targets() {
   ];
 
   const scoped = !global;
+  const extraCount = [frameworkId, kind, documentRef, risk, linked, assignee, global && archived ? '1' : ''].filter(Boolean).length;
+  const docRefOptions = useMemo(
+    () => [...new Set((list.data ?? []).map(item => item.docRef).filter((item): item is string => Boolean(item)))].map(value => ({ value, label: value })),
+    [list.data],
+  );
+  const filterChips = [
+    search ? { key: 'q', label: `Từ khóa: "${search}"`, clear: () => { setText(''); update({ q: null }); } } : null,
+    global && departmentId ? { key: 'departmentId', label: `Phòng: ${departments.data?.find(item => item.id === departmentId)?.name ?? departmentId}`, clear: () => update({ departmentId: null }) } : null,
+    status ? { key: 'status', label: `Tình trạng: ${STATUS[status as TargetStatusKey]?.label ?? status}`, clear: () => update({ status: null }) } : null,
+    frameworkId ? { key: 'frameworkId', label: `Bộ chỉ tiêu: ${frameworkId === 'none' ? 'Không thuộc bộ nào' : frameworks.data?.find(item => item.id === frameworkId)?.name ?? frameworkId}`, clear: () => update({ frameworkId: null }) } : null,
+    kind ? { key: 'kind', label: `Loại: ${KIND_OPTIONS.find(item => item.value === kind)?.label ?? kind}`, clear: () => update({ kind: null }) } : null,
+    documentRef ? { key: 'docRef', label: `Văn bản: ${documentRef}`, clear: () => update({ docRef: null }) } : null,
+    risk ? { key: 'risk', label: `Nguy cơ: ${RISK[risk as keyof typeof RISK]?.label ?? risk}`, clear: () => update({ risk: null }) } : null,
+    linked ? { key: 'linked', label: 'Liên kết: Có ở nhiều văn bản', clear: () => update({ linked: null }) } : null,
+    assignee ? { key: 'assignee', label: `Phụ trách: ${assignee === 'me' ? 'Tôi phụ trách' : assignee === 'none' ? 'Chưa giao người' : assignee}`, clear: () => update({ assignee: null }) } : null,
+    global && archived ? { key: 'archived', label: 'Lưu trữ', clear: () => update({ archived: null }) } : null,
+  ].filter((item): item is { key: string; label: string; clear: () => void } => Boolean(item));
+
+  function resetFilters() {
+    setText('');
+    update({ q: null, frameworkId: null, departmentId: null, kind: null, docRef: null, status: null, risk: null, linked: null, assignee: null, archived: null });
+  }
+
+  const popupContainer = (trigger: HTMLElement) => trigger.parentElement ?? document.body;
+  const moreFilters = (
+    <Flex vertical gap={10} className="filter-stack" style={screens.md ? { width: 300 } : undefined}>
+      <Select
+        allowClear
+        placeholder="Bộ chỉ tiêu"
+        aria-label="Bộ chỉ tiêu"
+        value={frameworkId || undefined}
+        onChange={value => update({ frameworkId: value ?? null })}
+        options={[...frameworkOptions(frameworks.data), { value: 'none', label: 'Không thuộc bộ nào' }]}
+        popupMatchSelectWidth={false}
+        getPopupContainer={popupContainer}
+      />
+      <Select
+        allowClear
+        placeholder="Loại"
+        aria-label="Loại"
+        value={kind || undefined}
+        onChange={value => update({ kind: value ?? null })}
+        options={KIND_OPTIONS}
+        popupMatchSelectWidth={false}
+        getPopupContainer={popupContainer}
+      />
+      <Select
+        allowClear
+        showSearch={{ optionFilterProp: 'label' }}
+        aria-label="Văn bản giao"
+        placeholder="Văn bản giao"
+        value={documentRef || undefined}
+        onChange={value => update({ docRef: value ?? null })}
+        options={docRefOptions}
+        popupMatchSelectWidth={false}
+        getPopupContainer={popupContainer}
+      />
+      <Select
+        allowClear
+        aria-label="Nguy cơ dự báo"
+        placeholder="Nguy cơ (dự báo)"
+        value={risk || undefined}
+        onChange={value => update({ risk: value ?? null })}
+        options={Object.entries(RISK).map(([value, item]) => ({ value, label: item.label }))}
+        getPopupContainer={popupContainer}
+      />
+      <Select
+        allowClear
+        aria-label="Liên kết văn bản"
+        placeholder="Liên kết văn bản"
+        value={linked ? '1' : undefined}
+        onChange={value => update({ linked: value ?? null })}
+        options={[{ value: '1', label: 'Có ở nhiều văn bản' }]}
+        getPopupContainer={popupContainer}
+      />
+      <Select
+        allowClear
+        placeholder="Người phụ trách"
+        aria-label="Người phụ trách"
+        value={assignee || undefined}
+        onChange={value => update({ assignee: value ?? null })}
+        options={[
+          { value: 'me', label: 'Tôi phụ trách' },
+          { value: 'none', label: 'Chưa giao người' },
+        ]}
+        getPopupContainer={popupContainer}
+      />
+      {global && (
+        <Segmented
+          value={archived ? 'archived' : 'active'}
+          onChange={value => update({ archived: value === 'archived' ? '1' : null })}
+          options={[
+            { value: 'active', label: 'Đang theo dõi' },
+            { value: 'archived', label: 'Lưu trữ' },
+          ]}
+        />
+      )}
+    </Flex>
+  );
 
   return (
     <Page
@@ -335,85 +426,74 @@ export default function Targets() {
       <Card className="card-flush">
         <div className="table-filters">
           <FilterBar
-            active={[frameworkId, departmentId, kind, status, assignee, risk, linked].filter(Boolean).length}
+            active={[frameworkId, departmentId, kind, status, assignee, risk, linked, global && archived ? '1' : ''].filter(Boolean).length}
             search={
-            <Input
-              allowClear
-              prefix={<SearchOutlined />}
-              placeholder="Mã, tên chỉ tiêu, người phụ trách"
-              value={text}
-              onChange={event => {
-                setText(event.target.value);
-                if (!event.target.value) update({ q: null });
-              }}
-              onPressEnter={() => update({ q: text.trim() || null })}
-              onBlur={() => update({ q: text.trim() || null })}
-              style={{ width: '100%', maxWidth: 300 }}
-            />
+              <Input
+                allowClear
+                prefix={<SearchOutlined />}
+                placeholder="Mã, tên chỉ tiêu, người phụ trách"
+                value={text}
+                onChange={event => {
+                  setText(event.target.value);
+                  if (!event.target.value) update({ q: null });
+                }}
+                onPressEnter={() => update({ q: text.trim() || null })}
+                onBlur={() => update({ q: text.trim() || null })}
+                style={{ width: screens.md ? 240 : '100%', maxWidth: 300 }}
+              />
             }
             filters={
               <>
-            <Select allowClear showSearch={{ optionFilterProp: 'label' }} aria-label="Văn bản giao" placeholder="Văn bản giao" value={documentRef || undefined} onChange={value => update({ docRef: value ?? null })} options={[...new Set((list.data ?? []).map(item => item.docRef).filter((item): item is string => Boolean(item)))].map(value => ({ value, label: value }))} style={{ width: 250 }} />
-            <Select allowClear aria-label="Nguy cơ dự báo" placeholder="Nguy cơ (dự báo)" value={risk || undefined} onChange={value => update({ risk: value ?? null })} options={Object.entries(RISK).map(([value, item]) => ({ value, label: item.label }))} style={{ width: 185 }} />
-            <Select allowClear aria-label="Liên kết văn bản" placeholder="Liên kết văn bản" value={linked ? '1' : undefined} onChange={value => update({ linked: value ?? null })} options={[{ value: '1', label: 'Có ở nhiều văn bản' }]} style={{ width: 190 }} />
-            <YearSelect value={year} onChange={value => update({ year: String(value) })} />
-            <Select
-              allowClear
-              placeholder="Bộ chỉ tiêu"
-              value={frameworkId || undefined}
-              onChange={value => update({ frameworkId: value ?? null })}
-              options={[...frameworkOptions(frameworks.data), { value: 'none', label: 'Không thuộc bộ nào' }]}
-              style={{ width: 240 }}
-              popupMatchSelectWidth={false}
-            />
-            {global && (
-              <Select
-                allowClear
-                placeholder="Phòng ban"
-                value={departmentId || undefined}
-                onChange={value => update({ departmentId: value ?? null })}
-                options={departmentOptions(departments.data, false)}
-                style={{ width: 200 }}
-                popupMatchSelectWidth={false}
-              />
-            )}
-            <Select allowClear placeholder="Loại" value={kind || undefined} onChange={value => update({ kind: value ?? null })} options={KIND_OPTIONS} style={{ width: 150 }} popupMatchSelectWidth={false} />
-            <Select
-              allowClear
-              placeholder="Tình trạng"
-              value={status || undefined}
-              onChange={value => update({ status: value ?? null })}
-              options={STATUS_ORDER.map(key => ({ value: key, label: `${STATUS[key].label} (${counts[key] ?? 0})` }))}
-              style={{ width: 170 }}
-              popupMatchSelectWidth={false}
-            />
-            <Select
-              allowClear
-              placeholder="Người phụ trách"
-              value={assignee || undefined}
-              onChange={value => update({ assignee: value ?? null })}
-              options={[
-                { value: 'me', label: 'Tôi phụ trách' },
-                { value: 'none', label: 'Chưa giao người' },
-              ]}
-              style={{ width: 160 }}
-            />
+                <YearSelect value={year} onChange={value => update({ year: String(value) })} />
+                {global && (
+                  <Select
+                    allowClear
+                    placeholder="Phòng ban"
+                    aria-label="Phòng ban"
+                    value={departmentId || undefined}
+                    onChange={value => update({ departmentId: value ?? null })}
+                    options={departmentOptions(departments.data, false)}
+                    style={{ width: 185 }}
+                    popupMatchSelectWidth={false}
+                  />
+                )}
+                <Select
+                  allowClear
+                  placeholder="Tình trạng"
+                  aria-label="Tình trạng"
+                  value={status || undefined}
+                  onChange={value => update({ status: value ?? null })}
+                  options={STATUS_ORDER.map(key => ({ value: key, label: `${STATUS[key].label} (${counts[key] ?? 0})` }))}
+                  style={{ width: 165 }}
+                  popupMatchSelectWidth={false}
+                />
               </>
             }
             extra={
-              global && (
-                <Segmented
-                  value={archived ? 'archived' : 'active'}
-                  onChange={value => update({ archived: value === 'archived' ? '1' : null })}
-                  options={[
-                    { value: 'active', label: 'Đang theo dõi' },
-                    { value: 'archived', label: 'Lưu trữ' },
-                  ]}
-                />
+              screens.md ? (
+                <Popover trigger="click" placement="bottomRight" title="Bộ lọc khác" content={moreFilters}>
+                  <Button icon={<FilterOutlined />}>
+                    Bộ lọc khác
+                    {extraCount > 0 && <Badge count={extraCount} size="small" style={{ marginInlineStart: 6 }} />}
+                  </Button>
+                </Popover>
+              ) : (
+                moreFilters
               )
-            
             }
           />
+          {filterChips.length > 0 && (
+            <div className="filter-chips" aria-label="Bộ lọc đang áp dụng">
+              {filterChips.map(chip => (
+                <Tag key={chip.key} closable onClose={chip.clear}>
+                  {chip.label}
+                </Tag>
+              ))}
+              <Button type="link" size="small" onClick={resetFilters}>
+                Đặt lại
+              </Button>
+            </div>
+          )}
         </div>
         {list.error && !list.data ? (
           <LoadError error={list.error} retry={() => void list.refetch()} />
@@ -425,7 +505,7 @@ export default function Targets() {
             loading={list.isLoading || (list.isFetching && !list.data)}
             scroll={{ x: 1620 }}
             onRow={target => ({ onDoubleClick: () => navigate(`/admin/targets/${target.id}`) })}
-            pagination={{ defaultPageSize: 20, showSizeChanger: true, pageSizeOptions: [20, 50, 100], showTotal: total => `${num(total)} chỉ tiêu`, hideOnSinglePage: false }}
+            pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, pageSizeOptions: [20, 50, 100], showTotal: total => `${num(total)} chỉ tiêu`, hideOnSinglePage: false }}
             expandable={{
               expandedRowRender: target => <TargetDetail target={target} />,
             }}

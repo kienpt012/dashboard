@@ -3,6 +3,7 @@ import { EditOutlined, FileTextOutlined, InboxOutlined, PlusOutlined, SnippetsOu
 import { App, Button, Card, DatePicker, Descriptions, Flex, Grid, Select, Table, Tag, Tooltip } from 'antd';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useTablePagination } from '@/components/Data';
 import { DocumentViewer } from '@/components/DocumentViewer';
 import { Page } from '@/components/Page';
 import { Query } from '@/components/States';
@@ -21,6 +22,7 @@ function DetailBody({ directive, options }: { directive: Detail; options: Direct
   const [editor, setEditor] = useState<'document' | 'task' | 'paste' | 'bulk' | null>(null);
   const [editingTask, setEditingTask] = useState<DirectiveTask | null>(null);
   const [documentId, setDocumentId] = useState<string | null>(null);
+  const pg = useTablePagination(20);
   const dispatch = directive.permissions.canDispatch && directive.isActive;
   const tasks = directive.tasks;
   const selectedTasks = tasks.filter(task => selected.includes(task.id));
@@ -48,8 +50,8 @@ function DetailBody({ directive, options }: { directive: Detail; options: Direct
         <div className="directive-task-actions"><Button type="primary" icon={<PlusOutlined />} onClick={() => { setEditingTask(null); setEditor('task'); }}>Thêm nhiệm vụ</Button><Button icon={<SnippetsOutlined />} onClick={() => setEditor('paste')}>Dán danh sách</Button></div>
         {selectedTasks.length > 0 && <Flex gap={8} align="center" wrap><span>Đã chọn {selectedTasks.length}</span><Button onClick={() => setEditor('bulk')}>Giao phòng / đặt hạn</Button><Button onClick={() => modal.confirm({ title: `Lưu trữ ${selectedTasks.length} nhiệm vụ?`, okText: 'Lưu trữ', cancelText: 'Hủy', onOk: () => archiveTasks.mutateAsync() })}>Lưu trữ</Button><Button type="text" onClick={() => setSelected([])}>Bỏ chọn</Button></Flex>}
       </Flex>}
-      <Table rowKey="id" dataSource={tasks} scroll={{ x: dispatch ? 1560 : 1360 }} sticky pagination={{ defaultPageSize: 20, showSizeChanger: true }} rowSelection={dispatch ? { selectedRowKeys: selected, onChange: keys => setSelected(keys) } : undefined} columns={[
-        { title: 'STT', key: 'index', width: 60, render: (_, task, index) => task.ordinal || index + 1 },
+      <Table rowKey="id" dataSource={tasks} scroll={{ x: dispatch ? 1560 : 1360 }} sticky pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true }} rowSelection={dispatch ? { selectedRowKeys: selected, onChange: keys => setSelected(keys) } : undefined} columns={[
+        { title: 'Số thứ tự', key: 'index', width: 94, align: 'center', render: (_, task, index) => <span className="muted num">{task.ordinal || (pg.page - 1) * pg.pageSize + index + 1}</span> },
         { title: 'Nội dung nhiệm vụ', key: 'title', width: screens.md ? 300 : 240, render: (_, task) => <div className="directive-name"><Link to={`/admin/targets/${task.id}`}>{task.title}</Link><DocRef value={task} /><span className="directive-cell-meta">{task.dispatchedByName ? `Phân việc: ${task.dispatchedByName} · ${dateTime(task.dispatchedAt)}` : 'Chưa ghi nhận người phân việc'}</span></div> },
         { title: 'Phòng chủ trì', key: 'department', width: 210, render: (_, task) => dispatch ? <div className="directive-name"><span>{task.department.name}</span><Select className="directive-inline" aria-label={`Phòng chủ trì: ${task.title}`} value={task.departmentId} labelRender={() => 'Đổi phòng chủ trì'} options={departments} showSearch={{ optionFilterProp: 'label' }} disabled={saveTask.isPending} onChange={value => saveTask.mutate({ task, changes: { departmentId: value } })} /></div> : task.department.name },
         { title: 'Phòng phối hợp', key: 'coordinators', width: 210, render: (_, task) => dispatch ? <div className="directive-name"><span>{task.coordinators.map(item => item.department.name).join('; ') || '—'}</span><Select className="directive-inline" mode="multiple" maxTagCount={0} maxTagPlaceholder={() => 'Chọn phòng'} placeholder="Chọn phòng" aria-label={`Phòng phối hợp: ${task.title}`} value={task.coordinators.map(item => item.departmentId)} options={departments.filter(item => item.value !== task.departmentId)} showSearch={{ optionFilterProp: 'label' }} disabled={saveTask.isPending} onChange={values => saveTask.mutate({ task, changes: { coordinatorDepartmentIds: values } })} /></div> : task.coordinators.map(item => item.department.name).join('; ') || '—' },

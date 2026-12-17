@@ -59,6 +59,22 @@ test('B7: đề mục đánh số ngắn là đề mục, mục mang số liệu
   assert.equal(classifyLine('Căn cứ Luật Tổ chức chính quyền địa phương', 'paragraph'), null);
 });
 
+test('B7: phần căn cứ đầu văn bản không thành câu đầu mục lặp ở mọi đoạn', () => {
+  const chunks = chunkStructuredPages([{
+    page: 1,
+    elements: [
+      el('p1-e0', 'heading', 'ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH'),
+      el('p1-e1', 'paragraph', 'Căn cứ Luật Tổ chức chính quyền địa phương ngày 16 tháng 6 năm 2025; Căn cứ Nghị quyết số 01/NQ-CP ngày 08 tháng 01 năm 2026 của Chính phủ;'),
+      el('p1-e2', 'heading', 'Điều 3. Chỉ tiêu phát triển kinh tế - xã hội'),
+      el('p1-e3', 'paragraph', 'a) Chỉ tiêu về kinh tế'),
+      el('p1-e4', 'list_item', '(1) Tốc độ tăng trưởng GRDP trên 10%.'),
+    ],
+  }], options);
+  const withItem = chunks.find(chunk => chunk.elementIds.includes('p1-e4'))!;
+  assert.equal(withItem.leadSentence, null);
+  assert.ok(!withItem.text.includes('[Đầu mục:'));
+});
+
 test('B7: đoạn mang heading_path, câu đầu mục và id phần tử nguồn', () => {
   const chunks = chunkStructuredPages([{
     page: 1,
@@ -493,6 +509,60 @@ test('Worker B2–B7: ocr-service đọc theo lô trang, gia hạn lease sau m�
   assert.equal(saved.completed.stats.ocrFlaggedElements, 1);
 });
 
+test('Worker: Qwen hỏng quá nửa số đoạn thì lượt được đánh dấu chưa đáng tin (mở rộng D-028)', async () => {
+  const workerRef: { id?: string } = {};
+  let completed: any;
+  const economy = '[Mục: Điều 2 > 1. Chỉ tiêu kinh tế]\n(1) Phấn đấu thu ngân sách nhà nước đạt 1.200 tỷ đồng.';
+  const society = '[Mục: Điều 2 > 2. Chỉ tiêu xã hội]\n(2) Tỷ lệ người dân tham gia bảo hiểm y tế đạt 95%.';
+  const tx = {
+    extractionJob: { updateMany: async ({ data }: any) => { completed = data; return { count: 1 }; }, findUnique: async () => null },
+    indicatorCandidate: { deleteMany: async () => ({}), createMany: async () => undefined },
+  };
+  const prisma = {
+    extractionJob: {
+      findUnique: async () => ({ status: 'PROCESSING', lockedBy: workerRef.id, cancelRequestedAt: null }),
+      updateMany: async () => ({ count: 1 }),
+    },
+    sourceDocument: { findUnique: async () => ({ id: 'doc-1', title: 'KH 15', docNumber: '15/KH-UBND', year: 2026, status: 'PROCESSED' }) },
+    documentChunk: {
+      findMany: async () => [
+        { id: 'c0', chunkIndex: 0, pageFrom: 1, pageTo: 1, text: economy, kind: 'section', hasDigits: true, headingPath: ['Điều 2', '1. Chỉ tiêu kinh tế'], elementIds: ['p1-e0'], leadSentence: null },
+        { id: 'c1', chunkIndex: 1, pageFrom: 1, pageTo: 1, text: society, kind: 'section', hasDigits: true, headingPath: ['Điều 2', '2. Chỉ tiêu xã hội'], elementIds: ['p1-e1'], leadSentence: null },
+      ],
+    },
+    documentPage: {
+      findMany: async () => [{
+        pageNumber: 1,
+        elements: [
+          el('p1-e0', 'list_item', '(1) Phấn đấu thu ngân sách nhà nước đạt 1.200 tỷ đồng.'),
+          el('p1-e1', 'list_item', '(2) Tỷ lệ người dân tham gia bảo hiểm y tế đạt 95%.'),
+        ],
+      }],
+    },
+    localityProfile: { findUnique: async () => null },
+    department: { findMany: async () => [] },
+    ...fakeEmbeddingPrisma([]),
+    $transaction: async (fn: any) => fn(tx),
+  };
+  const ollama = {
+    ...fakeOllama(),
+    extractModel: 'qwen3:4b-instruct-2507-q4_K_M',
+    numCtx: 8192,
+    isAvailable: async () => true,
+    chatStructured: async () => { throw new Error('Ollama trả lỗi 500: llama runner process has terminated'); },
+  };
+  const worker = workerWith(prisma, ollama);
+  workerRef.id = worker.workerId;
+  await worker.processExtractJob(
+    { id: 'job-3', documentId: 'doc-1', kind: ExtractionJobKind.INDICATOR_EXTRACT, attempts: 1, createdById: 'u1' },
+    new AbortController().signal,
+  );
+  assert.equal(completed.status, 'COMPLETED');
+  assert.equal(completed.stats.degraded, true);
+  assert.match(completed.note, /^Kết quả chưa đáng tin: Qwen lỗi ở 2\/2 đoạn/);
+  assert.doesNotMatch(completed.note, /Qwen lỗi ở 2\/2 đoạn: các đoạn này/, 'không lặp lại ghi chú lỗi thường');
+});
+
 test('Worker B8: Qwen hết giờ thì dùng luật, ghi rõ trên job và bản ghi, không ghi tên model', async () => {
   const workerRef: { id?: string } = {};
   let completed: any;
@@ -759,7 +829,7 @@ test('OLLAMA_NUM_GPU=0 gửi num_gpu cho Ollama (chạy chỉ CPU); bỏ trống
   }) as typeof fetch;
   try {
     await new OllamaService(new ConfigService({ OLLAMA_NUM_GPU: '0' })).chatStructured([{ role: 'user', content: 'x' }], {}).catch(() => undefined);
-    await new OllamaService(new ConfigService({})).chatStructured([{ role: 'user', content: 'x' }], {}).catch(() => undefined);
+    await new OllamaService(new ConfigService({ OLLAMA_NUM_GPU: '' })).chatStructured([{ role: 'user', content: 'x' }], {}).catch(() => undefined);
     assert.equal(bodies[0].options.num_gpu, 0);
     assert.equal('num_gpu' in bodies[1].options, false);
   } finally {
@@ -1436,7 +1506,8 @@ test('Worker: chỉ tiêu nhắc lại ở phần nhiệm vụ không thành dò
     { id: 'job-8', documentId: 'doc-8', kind: ExtractionJobKind.INDICATOR_EXTRACT, attempts: 1, createdById: 'u1' },
     new AbortController().signal,
   );
-  assert.deepEqual(created.map(row => [row.name, row.unit]), [['Tỷ trọng kinh tế số', '% trong GRDP']], 'giữ bản ở phần chỉ tiêu, bỏ bản nhắc lại và hai bản ghi bịa');
+  assert.deepEqual(created.map(row => [row.name, row.unit]), [['Tỷ trọng kinh tế số', '%']], 'giữ bản ở phần chỉ tiêu, bỏ bản nhắc lại và hai bản ghi bịa');
+  assert.match(created[0].sourceQuote, /30% GRDP/u, 'câu trích vẫn giữ căn cứ tính tỷ trọng');
   assert.equal(completed.stats.droppedUnsupported, 2);
   assert.match(completed.note, /Bỏ 2 bản ghi Qwen/);
 });

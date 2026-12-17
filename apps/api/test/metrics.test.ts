@@ -5,6 +5,30 @@ import { TargetDirection, TargetStatus } from '@prisma/client';
 import { calculateProgress, evaluateTarget } from '../src/metrics';
 import { currentVietnamYear, parsePlanningDueDate } from '../src/planning-date';
 
+test('PL2 mục 26 phải vượt 80%, còn ≥ 80% thì chấp nhận bằng', () => {
+  const threshold = { targetValue: 80, targetText: '> 80%', hasReport: true };
+  for (const currentValue of [79.99, 80]) {
+    const metric = evaluateTarget({ ...threshold, currentValue, dueDate: '2026-12-31', now: new Date('2027-01-01') });
+    assert.equal(metric.completed, false);
+    assert.equal(metric.status, TargetStatus.OVERDUE);
+    assert.ok(metric.progress < 100);
+  }
+  assert.equal(evaluateTarget({ ...threshold, currentValue: 80.01 }).completed, true);
+  for (const targetText of ['≥ 80%', '>=80%', '80']) {
+    assert.equal(evaluateTarget({ ...threshold, targetText, currentValue: 80 }).completed, true);
+  }
+  const lower = { ...threshold, direction: TargetDirection.LOWER_IS_BETTER, currentValue: 80 };
+  assert.equal(evaluateTarget({ ...lower, targetText: '<80' }).completed, false);
+  assert.equal(evaluateTarget({ ...lower, targetText: '<=80' }).completed, true);
+});
+
+test('PL2 mục 28 phân biệt chưa báo cáo, báo cáo 0 vụ và phát sinh 1 vụ', () => {
+  const fire = { targetValue: 0, direction: TargetDirection.LOWER_IS_BETTER, currentValue: 0 };
+  assert.equal(evaluateTarget({ ...fire, hasReport: false }).status, TargetStatus.NOT_STARTED);
+  assert.equal(evaluateTarget({ ...fire, hasReport: true }).completed, true);
+  assert.equal(evaluateTarget({ ...fire, currentValue: 1, hasReport: true }).completed, false);
+});
+
 test('chỉ tiêu càng cao càng tốt tính và chặn tiến độ trong 0-100', () => {
   assert.equal(calculateProgress(100, 62), 62);
   assert.equal(calculateProgress(100, 150), 100);

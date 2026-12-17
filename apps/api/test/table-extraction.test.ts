@@ -192,6 +192,12 @@ test('Bảng báo cáo hai cột chỉ tiêu + luỹ kế (mẫu Phụ lục 1):
     ['1', 'Tỷ lệ khu phố văn hóa', '', '%', '98%', 'Không', '97%', ''],
   ]);
   const reading = readTable(report, { defaultYear: 2026 });
+  const fromCity = readTable(report, { defaultYear: 2026, preferProvincialPlan: true });
+  assert.equal(fromCity.records.find(row => row.code === 'CT2')?.targetValue, 11);
+  assert.equal(fromCity.records.find(row => row.code === 'CT3')?.targetValue, 1133);
+  assert.equal(fromCity.records.find(row => row.code === 'CT4')?.actualValue, 73);
+  assert.equal(fromCity.records.find(row => row.code === 'CT15')?.targetValue, null);
+  assert.equal(fromCity.records.some(row => row.targetValue === 98), false);
   assert.equal(reading.recognized, true);
   const byName = (name: string) => reading.records.find(record => record.name.startsWith(name))!;
   const growth = byName('Tốc độ tăng');
@@ -419,4 +425,29 @@ test('Excel: số theo kiểu Việt, ô phần trăm, ô gộp, công thức; �
   const placed = tableChunks.flatMap(chunk => tableRowsInChunk(reading, chunkBody(chunk.text), assigned).records.map(item => ({ chunk, ...item })));
   assert.equal(placed.length, 4);
   for (const item of placed) assert.ok(chunkBody(item.chunk.text).slice(item.position).startsWith(item.line));
+});
+
+test('PL2: không biến chỉ tiêu dài hạn thành giá trị năm giao, giữ đúng các mục bằng chữ', () => {
+  const rows = readTable(table([
+    ['TT', 'CHỈ TIÊU CHỦ YẾU', 'Đơn vị tính', 'Kế hoạch 2026', 'Kỳ báo cáo (*)'],
+    ['1', 'Tỷ lệ hồ sơ đúng hạn', '%', '96,88', 'Tháng, quý, 6 tháng, năm'],
+    ['2', 'Diện tích công viên', 'Ha', 'Hoàn thành chuẩn bị đầu tư đến năm 2030 phát triển 02 ha', 'Quý, 6 tháng, năm'],
+    ['3', 'Phòng chống cháy', 'Vụ', 'Không để xảy ra cháy nổ nghiêm trọng', 'Năm'],
+    ['4', 'Địa bàn an toàn', '', 'Địa phương không phức tạp về ma túy', 'Năm'],
+  ]), { defaultYear: 2026 }).records;
+  assert.deepEqual(rows.map(r => r.targetValue), [96.88, null, 0, null]);
+  assert.equal(rows[0].frequency, TargetFrequency.MONTHLY);
+  assert.equal(rows[2].direction, TargetDirection.LOWER_IS_BETTER);
+  assert.match(rows[1].targetText!, /2030/);
+  assert.match(rows[3].targetText!, /ma túy/);
+});
+
+test('PL2 phân biệt mức giảm so với năm gốc và tỷ lệ còn lại', () => {
+  const rows = readTable(table([
+    ['TT', 'Chỉ tiêu chủ yếu', 'Đơn vị tính', 'Kế hoạch 2026'],
+    ['1', 'Kéo giảm số vụ', '%', 'Giảm 10% số vụ so với năm 2025'],
+    ['2', 'Tỷ lệ hồ sơ trễ', '%', 'Giảm còn 10%'],
+  ]), { defaultYear: 2026 }).records;
+  assert.deepEqual(rows.map(row => row.direction), ['HIGHER_IS_BETTER', 'LOWER_IS_BETTER']);
+  assert.match(rows[0].description!, /năm gốc/);
 });

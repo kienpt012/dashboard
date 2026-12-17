@@ -1,3 +1,5 @@
+import { pdfIndicatorGrid } from './pdf-grid';
+import { scanIndicatorGrid } from './scan-grid';
 import { Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
@@ -32,6 +34,7 @@ import {
   detectDeadline,
   detectFrequency,
   extractIndicatorsFromText,
+  numberedIndicators,
   parseVietnameseNumber,
   type RuleExtractedIndicator,
 } from './extraction-rules';
@@ -66,10 +69,10 @@ import { PrismaService } from './prisma.service';
 import { pdfPageSpans } from './source-layout';
 import { textLayoutPage, unitSection, type LayoutSpan } from './source-locator';
 import { chunkFallbackPages, chunkStructuredPages, fallbackElements, resolveChunkingOptions, type ChunkingOptions, type StructuredChunk } from './structured-chunking';
-import { readDocumentTables, tableRowsInChunk, type TableChunkRows, type TableRecord } from './table-extraction';
-import { detectDocumentMeta, documentProfile } from './document-type';
+import { readDocumentTables, renderTableRows, tableRowsInChunk, type TableChunkRows, type TableRecord } from './table-extraction';
+import { appendixDecision, detectDocumentMeta, documentProfile, isProvincialIssuer } from './document-type';
 import { extractTasks, TASK_RULE_VERSION, type ProseTask } from './task-extraction';
-import { hasTargetFigure, sectionKind, unitWithDenominator } from './target-signal';
+import { baselineReason, hasTargetFigure, positionOfValue, sectionKind, unitWithDenominator } from './target-signal';
 
 interface ClaimedJob {
   id: string;
@@ -430,7 +433,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       where: { id: job.documentId },
       select: {
         id: true, mimeType: true, originalName: true, data: true, status: true, autoExtract: true,
-        docType: true, docNumber: true, issuedDate: true,
+        docType: true, docNumber: true, issuedDate: true, issuedBy: true,
       },
     });
     if (!document) {
@@ -464,6 +467,9 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       }
     }
     if (!outcome) outcome = await this.parseWithFallback(job, document, buffer);
+    if (document.mimeType === 'application/pdf' && this.tableReader) {
+      await this.restorePdfGrids(outcome, buffer, job);
+    }
     notes.push(...outcome.notes);
 
     const totalText = outcome.pages.reduce((sum, page) => sum + page.text.length, 0);
@@ -479,6 +485,17 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       notes.push(`Loại văn bản nhận theo ${meta.basis}: ${documentProfile(meta.docType).label}.`);
     }
     if (meta.docNumber && document.docNumber === null) metaUpdate.docNumber = meta.docNumber;
+    if ((!meta.docType || meta.docType === DocumentType.PHU_LUC) && !meta.docNumber
+      && (document.docType === DocumentType.KHAC || document.docType === DocumentType.PHU_LUC)) {
+      const appendix = appendixDecision(outcome.pages);
+      if (appendix && (!document.docNumber || document.docNumber === appendix.docNumber)
+        && (!document.issuedBy || document.issuedBy === appendix.issuedBy)) {
+        if (!document.docNumber) metaUpdate.docNumber = appendix.docNumber;
+        if (!document.issuedBy) metaUpdate.issuedBy = appendix.issuedBy;
+        if (document.docType === DocumentType.KHAC) metaUpdate.docType = DocumentType.PHU_LUC;
+        notes.push('Căn cứ ghi trên phụ lục ' + appendix.docNumber + ' của ' + appendix.issuedBy + '.');
+      }
+    }
     if (meta.issuedDate && document.issuedDate === null) metaUpdate.issuedDate = new Date(`${meta.issuedDate}T00:00:00.000+07:00`);
 
     const chunks = outcome.chunks;
@@ -544,7 +561,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
           },
         });
       }
-    });
+    }, { timeout: 60000 });
     await this.completeJob(job, {
       chunksTotal: chunks.length,
       chunksDone: chunks.length,
@@ -620,6 +637,56 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     };
   }
 
+  // Bảng PDF có đường kẻ giữ được các ô nhiều dòng, kể cả khi bộ đọc văn bản đã nối nhầm hàng.
+  private async restorePdfGrids(outcome: ParseOutcome, buffer: Buffer, job: ClaimedJob) {
+    const hasGridHeader = (page: ParsedPageRecord) => page.ocrUsed
+      ? page.layout && page.layout.length >= 12 && /kế hoạch|mục tiêu|chỉ tiêu|đơn vị tính/iu.test(page.text)
+      : page.layout?.some(span => /^(?:stt|tt|số tt)$/iu.test(span[4]));
+    if (!outcome.pages.some(hasGridHeader)) return;
+    const locality = await loadLocality(this.prisma);
+    const term = locality.configured ? locality.shortName?.trim() || locality.name : '';
+    const section = term ? unitSection(outcome.pages.map(p => textLayoutPage(p.pageNumber, p.text)), term) : null;
+    const scope = section?.multiUnit ? new Set(section.pages) : null;
+    let pdf: Awaited<ReturnType<typeof openPdf>> | undefined;
+    let restored = 0, scanned = 0;
+    for (const page of outcome.pages) {
+      if (scope && !scope.has(page.pageNumber)) continue;
+      if (!page.layout || !hasGridHeader(page)) continue;
+      pdf ??= await openPdf(buffer);
+      const table = page.ocrUsed
+        ? await scanIndicatorGrid(pdf, page.pageNumber, page.layout).catch(error => {
+          this.logger.warn('Không phục hồi được lưới scan trang ' + page.pageNumber + ': ' + String(error).slice(0,150));
+          return null;
+        })
+        : await pdfIndicatorGrid(await pdf.getPage(page.pageNumber), page.pageNumber, page.layout).catch(() => null);
+      if (!table) continue;
+      // Chỉ thay trang chuyên bảng. Không làm mất các đoạn văn xuôi phía trên/dưới bảng.
+      const [,top,,bottom] = table.bbox!;
+      const outside = page.layout.filter(span => span[3] < top || span[1] > bottom);
+      if (outside.reduce((n, span) => n + span[4].length, 0) > 1200) continue;
+      const rest = (before: boolean) => fallbackElements({
+        pageNumber: page.pageNumber, ocrUsed: page.ocrUsed, ocrConfidence: page.ocrConfidence ?? undefined,
+        text: outside.filter(span => before ? span[3] < top : span[1] > bottom).map(span => span[4]).join('\n'),
+      }).map(element => ({ ...element, id: element.id + (before ? '-above' : '-below') }));
+      page.elements = [...rest(true), table, ...rest(false)];
+      if (page.ocrUsed) {
+        scanned++;
+        page.text = page.elements.map(element => element.text).join('\n');
+      }
+      if (++restored % 20 === 0) await this.touchParseJob(job, outcome.pageCount, outcome.pageCount);
+    }
+    if (restored || scope) {
+      const pages = outcome.pages.map(p => ({ page: p.pageNumber, elements: p.elements ?? [] }));
+      outcome.chunks = scope
+        ? pages.flatMap(page => chunkStructuredPages([page], this.chunking)).map((chunk, chunkIndex) => ({ ...chunk, chunkIndex }))
+        : chunkStructuredPages(pages, this.chunking);
+      outcome.stats.nativePdfTables = restored - scanned;
+      outcome.stats.scannedPdfTables = scanned;
+      if (restored > scanned) outcome.notes.push('Đọc theo đường kẻ và ô của ' + (restored-scanned) + ' trang bảng PDF.');
+      if (scanned) outcome.notes.push('Dựng lại bảng trên ' + scanned + ' trang scan từ vị trí chữ OCR. Cần đối chiếu tên, số và dấu so sánh.');
+    }
+  }
+
   /** Bộ đọc dự phòng trong Node (pdf.js + Tesseract), không còn trần 20 trang OCR (EXTRACTION_MAX_OCR_PAGES=0). */
   private async parseWithFallback(
     job: ClaimedJob,
@@ -693,8 +760,8 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     if (!section.multiUnit) return null;
     const units = section.otherUnits + (section.pages.length ? 1 : 0);
     if (!section.pages.length) {
-      // Không nhận ra phần của mình (tên trên văn bản viết khác?): đọc toàn văn bản để không bỏ sót, cán bộ loại đề xuất thừa.
-      return { pages: null, note: `Văn bản giao cho ${units} đơn vị nhưng không nhận ra phần của ${term}: AI đọc toàn văn bản.` };
+      // Không tạo đề xuất của các địa phương khác khi thiếu phần của đơn vị hiện tại.
+      return { pages: new Set<number>(), note: `Không tìm thấy phần của ${term} trong ${units} đơn vị. Kiểm tra tên địa phương và văn bản nguồn.` };
     }
     const ranges = pageRanges(section.pages);
     return { pages: new Set(section.pages), note: `Văn bản giao cho ${units} đơn vị: chỉ trích xuất phần của ${term} (trang ${ranges}).` };
@@ -781,7 +848,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     const startedAt = Date.now();
     const document = await this.prisma.sourceDocument.findUnique({
       where: { id: job.documentId },
-      select: { id: true, title: true, docNumber: true, year: true, status: true, docType: true },
+      select: { id: true, title: true, docNumber: true, issuedBy: true, year: true, status: true, docType: true, verificationRequired: true },
     });
     if (!document) {
       await this.completeJob(job, {});
@@ -803,14 +870,18 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     const section = await this.localitySection(document.id);
     const own = section?.pages;
     const chunks = own
-      ? allChunks.filter(chunk => Array.from({ length: chunk.pageTo - chunk.pageFrom + 1 }, (_, offset) => chunk.pageFrom + offset).some(page => own.has(page)))
+      ? allChunks.filter(chunk => Array.from({ length: chunk.pageTo - chunk.pageFrom + 1 }, (_, offset) => chunk.pageFrom + offset).every(page => own.has(page)))
       : allChunks;
+    if (own?.size && !chunks.length) {
+      throw new Error('Các đoạn cũ nằm lẫn nhiều đơn vị. Hãy đọc lại văn bản để tách từng trang.');
+    }
     const sectionNote = section?.note ?? null;
     if (sectionNote) this.logger.log(`Tài liệu ${document.id}: ${sectionNote}`);
 
     // Phần tử B6 của các trang (id → phần tử) để gắn nguồn tới từng dòng/ô và cờ OCR cho bản ghi.
     const pageRows = await this.prisma.documentPage.findMany({
-      where: { documentId: document.id },
+      where: { documentId: document.id, ...(own ? { pageNumber: { in: [...own] } } : {}) },
+      orderBy: { pageNumber: 'asc' },
       select: { pageNumber: true, elements: true },
     });
     const elementById = new Map<string, StructuredElement>();
@@ -830,6 +901,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         pageRows.map(row => ({ pageNumber: row.pageNumber, elements: elementsByPage.get(row.pageNumber) ?? [] })),
         {
           format: this.chunking.tableFormat,
+          preferProvincialPlan: document.verificationRequired,
           defaultYear: document.year,
           localityTerms: locality.configured ? [locality.shortName?.trim() || locality.name.replace(/^(phường|xã|thị trấn|đặc khu)\s+/iu, '')] : [],
         },
@@ -852,7 +924,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     }
 
     // Hỏi lại tối đa 3 lần với thời gian chờ dài: kết luận nhầm "Ollama không hoạt động" sẽ đẩy cả văn bản sang bộ luật.
-    const llmAvailable = await this.ollama.isAvailable(signal, { timeoutMs: this.ollama.healthTimeoutMs, attempts: 3 });
+    const llmAvailable = chunks.length > 0 && await this.ollama.isAvailable(signal, { timeoutMs: this.ollama.healthTimeoutMs, attempts: 3 });
     const initialized = await this.prisma.extractionJob.updateMany({
       where: {
         id: job.id,
@@ -887,6 +959,12 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
     }
     const isTask = (item: PendingCandidate) => !!item.proseTask || item.table?.kind === 'task';
     const profile = documentProfile(document.docType);
+    // Quyết định gửi riêng cho phường có thể giao nhiều mức trong một mục.
+    // Chỉ tách phần nhiệm vụ khi đã nhận diện được danh sách giao chỉ tiêu.
+    const wardDecision = document.verificationRequired && document.docType === DocumentType.QUYET_DINH
+      && chunks.some(chunk => chunk.kind === 'section' && Array.isArray(chunk.headingPath)
+        && sectionKind(chunk.headingPath as string[]) === 'target'
+        && /(?:^|\s)\(\d{1,3}\)\s+/u.test(chunkBody(chunk.text)));
     const stats = {
       chunks: chunks.length,
       skippedNoDigits: 0,
@@ -928,6 +1006,8 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       // Phần của văn bản theo đề mục: phần nhiệm vụ, giải pháp đầy con số không phải mức cần đạt (ngày hạn, "02 đợt").
       const chunkHeadings = Array.isArray(chunk.headingPath) ? (chunk.headingPath as string[]) : [];
       const section = sectionKind(chunkHeadings);
+      const numbered = section === 'target' && chunk.kind === 'section'
+        ? numberedIndicators(chunkBody(chunk.text), document.year) : null;
       // Hồ sơ theo loại văn bản: kế hoạch, chương trình bóc nhiệm vụ ở phần nhiệm vụ/tổ chức thực hiện; công văn, chỉ thị,
       // thông báo bóc ở mọi phần không phải phần chỉ tiêu. Bằng luật, không gọi Qwen.
       if (profile.tasks !== 'none' && chunk.kind !== 'table' && chunk.kind !== 'form' && section !== 'target'
@@ -959,17 +1039,19 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
           const text = item.line.replace(/\s+/g, ' ');
           tableNotes.push(`trang ${chunk.pageFrom}: ${text.length > 70 ? `${text.slice(0, 69)}…` : text} (${item.reason})`);
         }
+      } else if (wardDecision && chunk.kind === 'section' && section === 'task') {
+        stats.skippedNoTarget += 1;
       } else if (!chunk.hasDigits) {
         // Căn cứ pháp lý, lời mở đầu: không có chữ số nào thì không có chỉ tiêu, không gửi Qwen.
         stats.skippedNoDigits += 1;
-      } else if (!chunkLikelyHasIndicators(chunk.text)) {
+      } else if (!numbered && !chunkLikelyHasIndicators(chunk.text)) {
         stats.skippedNoSignal += 1;
-      } else if (this.chunkFilter === 'target' && !hasTargetFigure(chunkBody(chunk.text), section === 'task')) {
+      } else if (!numbered && this.chunkFilter === 'target' && !hasTargetFigure(chunkBody(chunk.text), section === 'task')) {
         // Chỉ còn số hiệu văn bản, ngày tháng, năm (căn cứ pháp lý, nơi nhận, điều khoản thi hành), hoặc đoạn giao việc
         // không ghi mức cần đạt: không gửi Qwen.
         stats.skippedNoTarget += 1;
       } else {
-        const ruleResults = extractIndicatorsFromText(chunk.text);
+        const ruleResults = numbered ?? extractIndicatorsFromText(chunk.text);
         let llmResults: LlmExtractedIndicator[] = [];
         let llmOk = false;
         let repaired = false;
@@ -1057,18 +1139,36 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
           }
         }
         if (!llmOk) stats.ruleFallbackChunks += 1;
+        if (wardDecision && numbered) {
+          llmResults = llmResults.filter(item => !baselineReason(item.sourceQuote, item.targetValue, document.year));
+        }
         for (const item of llmResults) {
           pending.push({ chunk, method: ExtractionMethod.LLM, payload: item, fallbackReason: null, repaired });
         }
         // Đoạn Qwen đọc được thì tin Qwen (D-016): luật bắt cả câu số liệu nền ("năm 2025 là 80 hộ") thành ứng viên rác.
         // Luật chỉ thay Qwen khi Qwen lỗi/tắt/vượt trần; EXTRACTION_RULE_FILL_IN=true bật lại bổ khuyết kiểu D-007.
-        for (const item of llmOk && !this.ruleFillIn ? [] : ruleResults) {
+        const checkNumbered = wardDecision && numbered !== null;
+        for (const item of llmOk && !this.ruleFillIn && !checkNumbered ? [] : ruleResults) {
           const covered = llmResults.some(llmItem =>
             llmItem.targetValue !== null
             && item.targetValue !== null
-            && Math.abs(llmItem.targetValue - item.targetValue) < 1e-9);
+            && Math.abs(llmItem.targetValue - item.targetValue) < 1e-9
+            && (!checkNumbered || !llmItem.ordinal || llmItem.ordinal === item.ordinal));
           if (!covered) {
-            pending.push({ chunk, method: ExtractionMethod.RULE_BASED, payload: item, fallbackReason: llmOk ? null : fallbackReason, repaired: false });
+            if (llmOk && checkNumbered) item.warnings.push('Mức giao bổ sung theo mục đánh số, cần đối chiếu câu gốc.');
+            // Câu trích của luật bao trọn mục. Khi ghép với Qwen, sắp theo vị trí
+            // mức số trong mục thay vì đẩy tất cả mức bổ sung lên trước câu đầu.
+            let position: number | undefined;
+            if (llmOk && checkNumbered && item.targetValue !== null && item.ordinal) {
+              const body = chunkBody(chunk.text);
+              const start = body.indexOf(item.sourceQuote);
+              const marker = '(' + item.ordinal + ')';
+              if (start >= 0 && item.sourceQuote.startsWith(marker)) {
+                const offset = positionOfValue(item.sourceQuote.slice(marker.length), item.targetValue);
+                if (offset !== null) position = start + marker.length + offset;
+              }
+            }
+            pending.push({ chunk, method: ExtractionMethod.RULE_BASED, payload: item, position, fallbackReason: llmOk ? null : fallbackReason, repaired: false });
           }
         }
       }
@@ -1243,7 +1343,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       // Số thứ tự như văn bản ghi ("(9)", "9.", ô STT): dò trong văn bản gốc trước, mô hình chỉ là phương án phụ.
       const ordinal = item.table || item.proseTask
         ? (item.table ?? item.proseTask)!.ordinal
-        : detectOrdinal(placed[index].body, placed[index].position, item.chunk.kind) ?? llmPayload?.ordinal ?? null;
+        : rulePayload?.ordinal ?? detectOrdinal(placed[index].body, placed[index].position, item.chunk.kind) ?? llmPayload?.ordinal ?? null;
 
       candidateRows.push({
         documentId: document.id,
@@ -1259,7 +1359,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
             : item.method === ExtractionMethod.FORM_TEMPLATE ? `form:${item.formTemplate ?? 'mau'}` : 'rule-v1',
         ...(isTask(item) ? { targetKind: FrameworkKind.TASK } : {}),
         standardCode: item.table?.code ?? null,
-        targetText: item.table?.targetText ?? (item.proseTask ? TASK_TARGET_TEXT : null),
+        targetText: item.table?.targetText ?? rulePayload?.targetText ?? (item.proseTask ? TASK_TARGET_TEXT : null),
         actualValue: item.table?.actualValue ?? null,
         name: payload.name,
         ordinal,
@@ -1280,6 +1380,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         responsibleDepartmentId: departmentMatch?.id ?? null,
         coordinatingDepartments: rulePayload?.coordinatingDepartments ?? llmPayload?.coordinatingDepartments ?? null,
         legalBasis: llmPayload?.legalBasis ?? document.docNumber ?? null,
+        issuingLevel: isProvincialIssuer(document.issuedBy) ? 'PROVINCE' : undefined,
         sourceQuote: payload.sourceQuote,
         confidence: adjustedConfidence(payload.confidence, flags),
         fieldConfidence: payload.fieldConfidence as Prisma.InputJsonValue,
@@ -1303,12 +1404,18 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
 
     await this.assertExtractJobActive(job, signal);
     const llmBroken = stats.llmFailed + stats.llmParseErrors;
+    // Qwen hỏng quá nửa số đoạn (hết giờ, lỗi 500, JSON hỏng) mà không phải lỗi của cả lượt (hết RAM, thiếu model — D-028):
+    // lượt vẫn xong bằng bộ luật nhưng kết quả phải được đánh dấu chưa đáng tin, không trông như một lượt bình thường.
+    const degraded = llmAvailable && stats.llmChunks >= 2 && llmBroken * 2 > stats.llmChunks;
     const note = [
-      sectionNote,
-      !llmAvailable
-        ? 'Ollama không hoạt động: toàn bộ trích xuất dùng bộ luật, bản ghi gắn nhãn "Kết quả từ luật".'
+      degraded
+        ? `Kết quả chưa đáng tin: Qwen lỗi ở ${llmBroken}/${stats.llmChunks} đoạn (quá nửa), phần lớn đề xuất đến từ bộ luật dự phòng. Kiểm tra Ollama rồi trích xuất lại.`
         : null,
-      llmAvailable && llmBroken
+      sectionNote,
+      chunks.length && !llmAvailable
+        ? 'Ollama không hoạt động. Các bảng có cấu trúc dùng bộ đọc bảng, phần văn xuôi dùng luật dự phòng.'
+        : null,
+      llmAvailable && llmBroken && !degraded
         ? `Qwen lỗi ở ${llmBroken}/${stats.llmChunks} đoạn${stats.llmTimedOut ? ` (${stats.llmTimedOut} đoạn hết giờ)` : ''}: các đoạn này dùng bộ luật dự phòng, bản ghi gắn nhãn "Kết quả từ luật".`
         : null,
       stats.llmCapped
@@ -1345,6 +1452,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
       candidates: candidateRows.length,
       byMethod: countBy(candidateRows.map(row => row.extractionMethod)),
       ruleFallbackCandidates: unique.filter(item => item.fallbackReason).length,
+      degraded,
       validation: ruleCounts,
       missingItems: missingNotes.slice(0, 30),
       llmConcurrency: concurrency,
@@ -1397,6 +1505,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         where: {
           documentId: document.id,
           status: CandidateStatus.PROPOSED,
+          verificationSheetId: null,
           humanEdited: false,
         },
       });
@@ -1653,12 +1762,18 @@ export function resolveSourceElements(
   for (const element of elements) {
     if (element.type === 'table' && element.table) {
       // Ô bảng: lấy các ô có chữ nằm trong câu trích (một hàng của chỉ tiêu).
+      // Ô có cùng số ở hàng kế bên không được mang cờ/lời đọc sang chỉ tiêu hiện tại.
+      const sourceRow = element.table.gridFallback && quote.length >= 6
+        ? renderTableRows(element).find(line => normalizeForSearch(line.text) === quote.replace(/\s*\|\s*/g, ' ').trim())
+        : undefined;
       const cells = element.table.cells.filter(cell => {
+        if (sourceRow) return cell.row === sourceRow.row;
         const text = normalizeForSearch(cell.text ?? '');
         return text.length >= 2 && quote.includes(text);
       });
       if (!cells.length) continue;
       hits.push(element);
+      if (element.table.gridFallback) element.flags.forEach(flag => flags.add(flag));
       for (const cell of cells) {
         cell.flags?.forEach(flag => flags.add(flag));
         if (cell.confidence !== null && cell.confidence !== undefined && OCR_SOURCES.has(cell.source ?? '')) {

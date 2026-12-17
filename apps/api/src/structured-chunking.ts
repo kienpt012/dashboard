@@ -63,6 +63,9 @@ const PATTERNS: { re: RegExp; rank: number; always: boolean }[] = [
   { re: /^[a-zđ]\)\s+\S/u, rank: 8, always: false },
 ];
 
+// Phần căn cứ, đề nghị ở đầu văn bản hành chính (Nghị định 30/2020/NĐ-CP): không dùng làm câu đầu mục.
+const PREAMBLE = /^\s*(căn\s+cứ|theo\s+đề\s+nghị|xét\s+đề\s+nghị|xét\s+tờ\s+trình)/iu;
+
 const ITEM_START = /^(\d{1,2}(\.\d{1,2}){0,2}[.)]|\(\d{1,3}\)|[a-zđ]\)|[-–+•])\s*\S/u;
 
 /** Phân loại một phần tử: đề mục (cấp mấy), mục đánh số mang nội dung, hay đoạn thường (null). */
@@ -259,9 +262,10 @@ export function chunkStructuredPages(pages: Pick<StructuredPage, 'page' | 'eleme
           }
           continue;
         }
-        // Đoạn đầu tiên ngay dưới đề mục, trước mục đánh số: câu đầu mục.
+        // Đoạn đầu tiên ngay dưới đề mục, trước mục đánh số: câu đầu mục. Phần căn cứ ở đầu văn bản ("Căn cứ Luật…",
+        // "Theo đề nghị của…") không phải câu đầu mục: nếu nhận, nó bị lặp ở mọi đoạn bên dưới đề mục gốc.
         const top = stack[stack.length - 1];
-        if (top && top.lead === null && !units.length) top.lead = text.length > 300 ? `${text.slice(0, 299)}…` : text;
+        if (top && top.lead === null && !units.length && !PREAMBLE.test(text)) top.lead = text.length > 300 ? `${text.slice(0, 299)}…` : text;
         addUnit({ text, page: element.page, ids: [element.id], flagged });
       }
     }

@@ -3,6 +3,7 @@ import { SearchOutlined } from '@ant-design/icons';
 import { Card, DatePicker, Descriptions, Input, Select, Table, Tag, Typography } from 'antd';
 import type { Dayjs } from 'dayjs';
 import { useState } from 'react';
+import { serialColumn } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
@@ -317,9 +318,8 @@ export default function AuditLogs() {
   const [range, setRange] = useState<[Dayjs | null, Dayjs | null] | null>(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [order, setOrder] = useState<'asc' | 'desc'>('desc');
   const list = useApi<Response>(
-    `/audit-logs${query({ page, pageSize, order, search: search || undefined, action, entityType, departmentId, fromDate: range?.[0]?.format('YYYY-MM-DD'), toDate: range?.[1]?.format('YYYY-MM-DD') })}`,
+    `/audit-logs${query({ page, pageSize, order: 'desc', search: search || undefined, action, entityType, departmentId, fromDate: range?.[0]?.format('YYYY-MM-DD'), toDate: range?.[1]?.format('YYYY-MM-DD') })}`,
     { keepPrevious: true },
   );
   const reset = () => setPage(1);
@@ -393,22 +393,13 @@ export default function AuditLogs() {
                 />
               ),
             }}
-            onChange={(_pagination, _filters, sorter, extra) => {
-              if (extra.action !== 'sort') return;
-              const next = Array.isArray(sorter) ? sorter[0] : sorter;
-              // Bảng phân trang ở máy chủ: chỉ sắp xếp theo thời điểm (máy chủ hỗ trợ), không sắp xếp riêng trang đang xem.
-              setOrder(next?.order === 'ascend' ? 'asc' : 'desc');
-              setPage(1);
-            }}
             columns={[
+              serialColumn<Log>(page, pageSize),
               {
                 title: 'Thời điểm',
                 key: 'createdAt',
                 dataIndex: 'createdAt',
                 width: 160,
-                sorter: true,
-                sortOrder: order === 'asc' ? 'ascend' : 'descend',
-                sortDirections: ['descend', 'ascend', 'descend'],
                 render: value => <span className="num">{dateTime(value)}</span> },
               {
                 title: 'Người thực hiện',

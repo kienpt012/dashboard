@@ -1,7 +1,8 @@
+import { VerificationInbox } from './Verification';
 import { CloudUploadOutlined, DashboardOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileSearchOutlined, InboxOutlined, MoreOutlined, SearchOutlined } from '@ant-design/icons';
 import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Input, InputNumber, Modal, Select, Switch, Table, Tag, Tooltip, Upload, type UploadFile } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
 import { TitleCell } from '@/components/Data';
@@ -132,7 +133,7 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
   useEffect(() => {
     if (open) {
       form.resetFields();
-      form.setFieldsValue({ year: currentYear(), departmentId: user.departmentId ?? undefined, docNumber, autoExtract: true });
+      form.setFieldsValue({ year: currentYear(), departmentId: user.departmentId ?? undefined, docNumber, autoExtract: true, verificationRequired: user.role === 'CLERK' });
       setFile(null);
     }
   }, [open, form, user.departmentId, docNumber]);
@@ -202,12 +203,18 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
       </Upload.Dragger>
       <Form form={form} layout="vertical" onFinish={values => upload.mutate(values)} className="form-grid">
         <DocumentFields />
+        {user.role === 'CLERK' && (
+          <Form.Item name="verificationRequired" label="Đối chiếu theo đơn vị" valuePropName="checked"
+            className="span-2" extra="Trình Chánh Văn phòng, giao chuyên viên đối chiếu rồi Thủ trưởng chốt từng bảng Excel.">
+            <Switch />
+          </Form.Item>
+        )}
         <Form.Item
           name="autoExtract"
           label="AI tự đề xuất chỉ tiêu từ văn bản này"
           valuePropName="checked"
           className="span-2"
-          extra="Tắt khi văn bản chỉ để lưu, tra cứu và định vị nguồn (ví dụ phụ lục giao chỉ tiêu cho nhiều xã, phường). Có thể chạy trích xuất sau trong trang văn bản."
+          extra="Tải quyết định giao chỉ tiêu của phường và phụ lục kèm theo nếu có. Tắt tùy chọn này khi chỉ cần lưu và tra cứu văn bản."
         >
           <Switch />
         </Form.Item>
@@ -239,7 +246,10 @@ export default function Documents() {
   const list = useApi<SourceDocument[]>(`/documents${query({ search, status, departmentId })}`, { keepPrevious: true });
   const busy = (list.data ?? []).some(item => item.status === 'PROCESSING' || item.status === 'UPLOADED');
   const live = useApi<SourceDocument[]>(busy ? `/documents${query({ search, status, departmentId })}` : null, { refetchInterval: 5000 });
-  const rows = live.data ?? list.data ?? [];
+  const rows = useMemo(
+    () => [...(live.data ?? list.data ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    [live.data, list.data],
+  );
 
   const remove = useAction((item: SourceDocument) => http.delete(`/documents/${item.id}`), { success: 'Đã xoá văn bản', refresh: ['/documents', '/candidates'] });
 
@@ -270,6 +280,7 @@ export default function Documents() {
       wide
     >
       <QualityPanel open={qualityOpen} onClose={() => setQualityOpen(false)} />
+      <VerificationInbox />
       <Card className="card-flush">
         <div className="table-filters">
           <FilterBar
@@ -298,14 +309,12 @@ export default function Documents() {
               {
                 title: 'Văn bản',
                 key: 'title',
-                sorter: (a, b) => a.title.localeCompare(b.title, 'vi'),
                 render: (_, item) => <TitleCell title={item.title} sub={[item.docNumber, item.originalName].filter(Boolean).join(' · ')} to={`/admin/documents/${item.id}`} />,
               },
-              { title: 'Loại', dataIndex: 'docType', width: 120, sorter: (a, b) => (documentTypeLabels[a.docType] ?? '').localeCompare(documentTypeLabels[b.docType] ?? '', 'vi'), render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
+              { title: 'Loại', dataIndex: 'docType', width: 120, render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
               {
                 title: 'Ban hành',
                 key: 'issued',
-                sorter: (a, b) => (a.issuedDate ?? '').localeCompare(b.issuedDate ?? '') || (a.issuedBy ?? '').localeCompare(b.issuedBy ?? '', 'vi'),
                 width: 190,
                 render: (_, item) => (
                   <div className="cell-title">
@@ -317,7 +326,6 @@ export default function Documents() {
               {
                 title: 'Trạng thái',
                 dataIndex: 'status',
-                sorter: (a, b) => ['FAILED', 'UPLOADED', 'PROCESSING', 'PROCESSED'].indexOf(a.status) - ['FAILED', 'UPLOADED', 'PROCESSING', 'PROCESSED'].indexOf(b.status),
                 width: 150,
                 render: (value: DocumentStatus, item) => (
                   <Tooltip title={item.processingError || undefined}>
@@ -325,12 +333,10 @@ export default function Documents() {
                   </Tooltip>
                 ),
               },
-              { title: 'Đề xuất', dataIndex: 'candidateCount', width: 108, align: 'center', sorter: (a, b) => a.candidateCount - b.candidateCount, sortDirections: ['descend', 'ascend'], render: value => (value ? <Tag color="purple">{value}</Tag> : <span className="muted">0</span>) },
+              { title: 'Đề xuất', dataIndex: 'candidateCount', width: 108, align: 'center', render: value => (value ? <Tag color="purple">{value}</Tag> : <span className="muted">0</span>) },
               {
                 title: 'Tải lên',
                 key: 'uploaded',
-                sorter: (a, b) => a.createdAt.localeCompare(b.createdAt) || a.uploadedBy.fullName.localeCompare(b.uploadedBy.fullName, 'vi'),
-                defaultSortOrder: 'descend',
                 width: 170,
                 render: (_, item) => (
                   <Tooltip title={`${dateTime(item.createdAt)} · ${fileSize(item.size)}`}>

@@ -2,7 +2,7 @@ import { PlusOutlined, ReloadOutlined, SearchOutlined } from '@ant-design/icons'
 import { Button, Card, Checkbox, Grid, Input, Select, Table, Tabs, Tag, Tooltip } from 'antd';
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { YearSelect } from '@/components/Data';
+import { serialColumn, useTablePagination, YearSelect } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { Query } from '@/components/States';
 import { ReadScopeSwitch, useReadScope } from '@/components/ReadScope';
@@ -32,6 +32,7 @@ export default function Directives() {
     if (value) next.set(key, value); else next.delete(key);
     setParams(next, { replace: true });
   }
+  const pg = useTablePagination(20);
   const kinds = options.data?.kinds ?? [];
   return <div className="directive-page"><Page title="Văn bản chỉ đạo" wide extra={<>
     <ReadScopeSwitch value={readScope} />
@@ -51,13 +52,14 @@ export default function Directives() {
     <Tabs activeKey={tab} onChange={value => update('tab', value)} destroyOnHidden items={[
       { key: 'list', label: 'Danh sách văn bản', children: <Query query={list}>{data => <Card className="card-flush">
         <TaskLegend />
-        <Table rowKey="id" dataSource={data.items} sticky scroll={{ x: 1080 }} pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal: total => `${num(total)} văn bản` }} columns={[
-          { title: 'Số ký hiệu · Trích yếu', key: 'name', width: screens.md ? 400 : 280, sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), render: (_, item) => <div className="directive-name"><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.docNumber || 'Chưa có số ký hiệu'}</Link><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.name}</Link>{!item.isActive && <span><Tag>Đã lưu trữ</Tag></span>}</div> },
+        <Table rowKey="id" dataSource={data.items} sticky scroll={{ x: 1080 }} pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, showTotal: total => `${num(total)} văn bản` }} columns={[
+          serialColumn<DirectiveList['items'][number]>(pg.page, pg.pageSize),
+          { title: 'Số ký hiệu · Trích yếu', key: 'name', width: screens.md ? 400 : 280, render: (_, item) => <div className="directive-name"><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.docNumber || 'Chưa có số ký hiệu'}</Link><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.name}</Link>{!item.isActive && <span><Tag>Đã lưu trữ</Tag></span>}</div> },
           { title: 'Loại', dataIndex: 'directiveKind', width: 170, render: value => kinds.find(item => item.value === value)?.label || 'Nhiệm vụ' },
-          { title: 'Ngày ban hành', dataIndex: 'issuedDate', width: 130, sorter: (a, b) => (a.issuedDate || '').localeCompare(b.issuedDate || ''), render: value => date(value) },
-          { title: 'Nhiệm vụ', key: 'total', width: 100, align: 'center', sorter: (a, b) => a.summary.total - b.summary.total, render: (_, item) => num(item.summary.total) },
+          { title: 'Ngày ban hành', dataIndex: 'issuedDate', width: 130, render: value => date(value) },
+          { title: 'Nhiệm vụ', key: 'total', width: 100, align: 'center', render: (_, item) => num(item.summary.total) },
           { title: 'Tiến độ thực hiện', key: 'progress', width: 190, render: (_, item) => <div className="directive-name"><StatusProgress summary={item.summary} /><span className="directive-cell-meta">Hoàn thành {num(item.summary.completed)}/{num(item.summary.total)}</span></div> },
-          { title: 'Quá hạn', key: 'overdue', width: 90, align: 'center', sorter: (a, b) => a.summary.overdue - b.summary.overdue, render: (_, item) => <span className={item.summary.overdue ? 'tone-bad' : 'muted'}>{num(item.summary.overdue)}</span> },
+          { title: 'Quá hạn', key: 'overdue', width: 90, align: 'center', render: (_, item) => <span className={item.summary.overdue ? 'tone-bad' : 'muted'}>{num(item.summary.overdue)}</span> },
         ]} />
       </Card>}</Query> },
       { key: 'month', label: 'Việc theo tháng', children: <Query query={options}>{data => <MonthlyWorkPanel options={data} />}</Query> },

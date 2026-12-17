@@ -1,9 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { detectDocumentMeta, documentProfile } from '../src/document-type';
+import { appendixDecision, detectDocumentMeta, documentProfile, isProvincialIssuer } from '../src/document-type';
 import { extractTasks, organizationOfHeading, taskDeadline } from '../src/task-extraction';
 
 const head = (lines: string[]) => lines.join('\n');
+
+test('căn cứ phụ lục phân biệt UBND cấp giao với phường nhận và bỏ qua số hiệu xung đột', () => {
+  const text = 'ĐƠN VỊ: ỦY BAN NHÂN DÂN PHƯỜNG LÁI THIÊU\n(Kèm theo Quyết định số 333/QĐ-UBND ngày 15 tháng 01 năm 2026 của Ủy ban nhân dân Thành phố Hồ Chí Minh)';
+  const info = appendixDecision([{ text }, { text: 'trang tiếp' }, { text: text.replace('tháng', '\ntháng') }]);
+  assert.deepEqual(info, { docNumber: '333/QĐ-UBND', issuedBy: 'Ủy ban nhân dân Thành phố Hồ Chí Minh' });
+  assert.equal(isProvincialIssuer(info?.issuedBy), true);
+  assert.equal(isProvincialIssuer('UBND phường Lái Thiêu'), false);
+  assert.equal(appendixDecision([{ text }, { text: text.replace('333', '222') }]), null);
+  assert.equal(appendixDecision([{ text: 'Theo Quyết định số 333/QĐ-UBND' }]), null);
+});
 
 test('loại văn bản theo số ký hiệu và tên loại in hoa', () => {
   const decision = detectDocumentMeta(head([

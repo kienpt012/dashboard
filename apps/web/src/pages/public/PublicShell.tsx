@@ -2,7 +2,7 @@ import { LoginOutlined, MenuOutlined } from '@ant-design/icons';
 import { Button, ConfigProvider, Drawer, Grid } from 'antd';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { agencyLines, localityInitials, localityTitle, useLocality } from '@/app/locality';
+import { agencyLines, localityTitle, useLocality } from '@/app/locality';
 import { BackToTop } from '@/components/Scroll';
 import { currentYear } from '@/lib/format';
 import { useThemeMode } from '@/app/theme';
@@ -45,7 +45,9 @@ export function PublicShell({ children, title, width, footer = true }: { childre
       <header className="pub-header">
         <div className="pub-container pub-header-inner">
           <Link to="/" className="pub-brand">
-            <span className="pub-mark">{localityInitials(locality)}</span>
+            <span className="pub-mark brand-mark-logo">
+              <img src="/logo.jpg" alt={locality.brandName} className="brand-logo-img" />
+            </span>
             <span className="pub-brand-text">
               <strong>{unit}</strong>
               <span>{locality.brandName}</span>

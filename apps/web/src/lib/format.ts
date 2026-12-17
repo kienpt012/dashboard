@@ -63,5 +63,11 @@ export function fileSize(bytes?: number | null) {
 /** Kế hoạch ghi bằng ký hiệu (">= 125,5", "70 - 75", "khoảng 12.000") chưa có đơn vị thì ghép đơn vị vào. */
 export function planWithUnit(text: string, unit: string | null | undefined) {
   const bare = !/\p{L}/u.test(text.replace(/^khoảng\s+/u, ''));
-  return bare && unit ? `${text} ${unit}` : text;
+  return bare && unit && !text.includes(unit) ? `${text} ${unit}` : text;
+}
+
+export function candidatePlan(item: { targetText?: string | null; targetValue?: number | null; unit?: string | null }) {
+  const text = item.targetText?.trim();
+  if (text) return planWithUnit(text, item.unit);
+  return item.targetValue == null ? '—' : withUnit(item.targetValue, item.unit);
 }

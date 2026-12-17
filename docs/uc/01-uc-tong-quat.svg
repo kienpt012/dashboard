@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1340" viewBox="0 0 1440 1340" style="font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;background:#ffffff;">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-inc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="1340" fill="#ffffff"/>
+  <rect x="0" y="0" width="1440" height="84" fill="#0f172a"/>
+  <rect x="0" y="80" width="1440" height="4" fill="#1d4ed8"/>
+  <text x="36" y="36" font-size="21" font-weight="700" fill="#ffffff">SƠ ĐỒ USE CASE TỔNG QUÁT — HỆ THỐNG IOC CẤP XÃ</text>
+  <text x="36" y="61" font-size="13" font-weight="400" fill="#cbd5e1">Kiến trúc tổng thể 6 nhóm phân hệ theo mô hình &#x27;Từ dữ liệu đến trách nhiệm&#x27; (6 vai trò người dùng + AI/OCR &amp; Giám sát thời hạn)</text>
+  <rect x="240" y="96" width="960" height="1156" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2" filter="url(#cardShadow)"/>
+  <path d="M 252 96 H 1188 Q 1200 96 1200 108 V 134 H 240 V 108 Q 240 96 252 96 Z" fill="#1d4ed8"/>
+  <text x="720" y="120" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">Hệ thống Trung tâm điều hành thông minh cấp xã (IOC)</text>
+  <rect x="265" y="148" width="910" height="192" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="157" width="6" height="18" rx="3" fill="#1d4ed8"/>
+  <text x="291" y="171" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 1 · Bàn làm việc số, Điều hành &amp; Trợ lý ảo</text>
+  <rect x="265" y="356" width="910" height="192" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="365" width="6" height="18" rx="3" fill="#1d4ed8"/>
+  <text x="291" y="379" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 2 · Kho văn bản &amp; AI Bóc tách chỉ tiêu</text>
+  <rect x="265" y="564" width="910" height="266" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="573" width="6" height="18" rx="3" fill="#1d4ed8"/>
+  <text x="291" y="587" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 3 · Chỉ tiêu, Hồ sơ 3 phần &amp; Văn bản chỉ đạo</text>
+  <rect x="265" y="846" width="910" height="118" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="855" width="6" height="18" rx="3" fill="#1d4ed8"/>
+  <text x="291" y="869" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 4 · Kho dữ liệu nghiệp vụ &amp; Chỉ tiêu tự tính</text>
+  <rect x="265" y="980" width="910" height="118" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="989" width="6" height="18" rx="3" fill="#1d4ed8"/>
+  <text x="291" y="1003" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 5 · Cổng công khai &amp; Phản ánh kiến nghị</text>
+  <rect x="265" y="1114" width="910" height="118" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="1123" width="6" height="18" rx="3" fill="#1d4ed8"/>
+  <text x="291" y="1137" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 6 · Quản trị địa phương &amp; Xuất bản công khai</text>
+  <path d="M 165 156 C 225.8 156, 239.2 220, 300 220" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 205 156, 224 183, 254 183 L 692 183 C 725 183, 735 208, 770 208" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 225.8 156, 239.2 294, 300 294" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 205 156, 224 465, 254 465 L 692 465 C 725 465, 735 490, 770 490" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 225.8 156, 239.2 636, 300 636" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 225.8 156, 239.2 710, 300 710" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 225.8 156, 239.2 784, 300 784" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 415 C 225.8 415, 239.2 220, 300 220" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 415 C 225.8 415, 239.2 428, 300 428" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 415 C 225.8 415, 239.2 502, 300 502" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 415 C 205 415, 224 1015, 254 1015 L 692 1015 C 725 1015, 735 1040, 770 1040" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 674 C 225.8 674, 239.2 220, 300 220" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 674 C 205 674, 224 257, 254 257 L 692 257 C 725 257, 735 232, 770 232" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 674 C 205 674, 224 539, 254 539 L 692 539 C 725 539, 735 514, 770 514" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 674 C 225.8 674, 239.2 636, 300 636" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 674 C 225.8 674, 239.2 710, 300 710" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 674 C 225.8 674, 239.2 784, 300 784" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 674 C 205 674, 224 1015, 254 1015 L 692 1015 C 725 1015, 735 1040, 770 1040" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 933 C 225.8 933, 239.2 220, 300 220" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 933 C 225.8 933, 239.2 502, 300 502" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 933 C 205 933, 224 673, 254 673 L 692 673 C 725 673, 735 648, 770 648" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 933 C 225.8 933, 239.2 918, 300 918" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 933 C 205 933, 224 1015, 254 1015 L 692 1015 C 725 1015, 735 1040, 770 1040" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 1192 C 225.8 1192, 239.2 220, 300 220" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 1192 C 205 1192, 224 257, 254 257 L 692 257 C 725 257, 735 232, 770 232" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1275 157 C 1235 157, 1216 1015, 1186 1015 L 748 1015 C 715 1015, 705 1040, 670 1040" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1275 502 C 1235 502, 1216 1149, 1186 1149 L 748 1149 C 715 1149, 705 1174, 670 1174" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1275 502 C 1214.2 502, 1200.8 1186, 1140 1186" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1275 502 C 1214.2 502, 1200.8 502, 1140 502" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1275 502 C 1214.2 502, 1200.8 1052, 1140 1052" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1247 847 C 1207 847, 1216 331, 1186 331 L 748 331 C 715 331, 705 306, 670 306" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1247 847 C 1198.8 847, 1188.2 428, 1140 428" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1247 847 C 1198.8 847, 1188.2 1186, 1140 1186" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1247 1192 C 1198.8 1192, 1188.2 710, 1140 710" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1247 1192 C 1198.8 1192, 1188.2 918, 1140 918" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 770 220 C 720 220, 720 294, 670 294" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-ext)"/>
+  <rect x="686" y="248" width="68" height="17" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="0.8"/>
+  <text x="720" y="260" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">«extend»</text>
+  <path d="M 670 428 L 770 428" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-inc)"/>
+  <rect x="686" y="419" width="68" height="17" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="0.8"/>
+  <text x="720" y="431" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">«include»</text>
+  <path d="M 670 502 L 770 502" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-ext)"/>
+  <rect x="686" y="493" width="68" height="17" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="0.8"/>
+  <text x="720" y="505" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">«extend»</text>
+  <path d="M 670 710 L 770 710" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-ext)"/>
+  <rect x="686" y="701" width="68" height="17" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="0.8"/>
+  <text x="720" y="713" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">«extend»</text>
+  <path d="M 670 918 L 770 918" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-inc)"/>
+  <rect x="686" y="909" width="68" height="17" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="0.8"/>
+  <text x="720" y="921" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">«include»</text>
+  <path d="M 670 1052 L 770 1052" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-inc)"/>
+  <rect x="686" y="1043" width="68" height="17" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="0.8"/>
+  <text x="720" y="1055" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">«include»</text>
+  <ellipse cx="485" cy="220" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="185" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G01</text>
+  <text x="485" y="219" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Sử dụng Bàn làm việc số &amp; Giấy</text>
+  <text x="485" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">note</text>
+  <ellipse cx="955" cy="220" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="185" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="955" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G02</text>
+  <text x="955" y="219" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Giám sát Trung tâm điều hành &amp;</text>
+  <text x="955" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Trình chiếu</text>
+  <ellipse cx="485" cy="294" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="259" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="270" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G03</text>
+  <text x="485" y="293" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Tra cứu &amp; duyệt nhanh qua Trợ lý</text>
+  <text x="485" y="308" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Jarvis</text>
+  <ellipse cx="485" cy="428" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="393" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="404" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G04</text>
+  <text x="485" y="427" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Tải văn bản &amp; chuẩn hóa siêu dữ</text>
+  <text x="485" y="442" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">liệu</text>
+  <ellipse cx="955" cy="428" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="393" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="955" y="404" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G05</text>
+  <text x="955" y="427" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">OCR &amp; AI trích xuất chỉ tiêu,</text>
+  <text x="955" y="442" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">nhiệm vụ</text>
+  <ellipse cx="485" cy="502" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="467" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="478" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G06</text>
+  <text x="485" y="501" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Rà soát, chuẩn hóa PL1 &amp; Trình đề</text>
+  <text x="485" y="516" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">xuất</text>
+  <ellipse cx="955" cy="502" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="467" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="955" y="478" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G07</text>
+  <text x="955" y="501" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Phê duyệt / Gộp đề xuất thành Chỉ</text>
+  <text x="955" y="516" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">tiêu</text>
+  <ellipse cx="485" cy="636" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="601" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="612" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G08</text>
+  <text x="485" y="635" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Phân rã Văn bản chỉ đạo &amp; Giao</text>
+  <text x="485" y="650" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">chuyên viên</text>
+  <ellipse cx="955" cy="636" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="601" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="955" y="612" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G09</text>
+  <text x="955" y="635" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Báo cáo số liệu theo kỳ kèm minh</text>
+  <text x="955" y="650" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">chứng</text>
+  <ellipse cx="485" cy="710" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="675" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="686" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G10</text>
+  <text x="485" y="709" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Duyệt báo cáo / Yêu cầu cập nhật</text>
+  <text x="485" y="724" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">lại</text>
+  <ellipse cx="955" cy="710" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="675" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="955" y="686" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G11</text>
+  <text x="955" y="709" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Tự thông qua &amp; Leo thang khi quá</text>
+  <text x="955" y="724" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">hạn</text>
+  <ellipse cx="485" cy="784" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="749" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="760" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G12</text>
+  <text x="485" y="783" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Yêu cầu giải trình &amp; Đánh giá kết</text>
+  <text x="485" y="798" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">quả kỳ</text>
+  <ellipse cx="485" cy="918" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="883" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="894" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G13</text>
+  <text x="485" y="917" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Cập nhật Kho dữ liệu / Nhập số</text>
+  <text x="485" y="932" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">liệu Excel</text>
+  <ellipse cx="955" cy="918" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="883" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="955" y="894" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G14</text>
+  <text x="955" y="917" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Tự tính điểm chỉ tiêu theo công</text>
+  <text x="955" y="932" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">thức JSON</text>
+  <ellipse cx="485" cy="1052" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="1017" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="1028" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G15</text>
+  <text x="485" y="1051" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Gửi, tra cứu &amp; đánh giá Phản ánh</text>
+  <text x="485" y="1066" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">kiến nghị</text>
+  <ellipse cx="955" cy="1052" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="1017" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="955" y="1028" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G16</text>
+  <text x="955" y="1051" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Xử lý phản ánh SLA &amp; Công bố ẩn</text>
+  <text x="955" y="1066" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">danh</text>
+  <ellipse cx="485" cy="1186" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="1151" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="485" y="1162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G17</text>
+  <text x="485" y="1185" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Thiết lập hồ sơ địa phương, tài</text>
+  <text x="485" y="1200" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">khoản &amp; cấu hình</text>
+  <ellipse cx="955" cy="1186" rx="185" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="1151" width="68" height="15" rx="7.5" fill="#1d4ed8"/>
+  <text x="955" y="1162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-G18</text>
+  <text x="955" y="1185" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Biên tập Cổng công khai, Nhật ký &amp;</text>
+  <text x="955" y="1200" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Dự báo</text>
+  <circle cx="115" cy="132" r="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+  <line x1="115" y1="144" x2="115" y2="166" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="98" y1="152" x2="132" y2="152" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="166" x2="102" y2="184" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="166" x2="128" y2="184" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="115" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lãnh đạo UBND</text>
+  <rect x="81" y="206" width="68" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="115" y="218" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">LEADER</text>
+  <circle cx="115" cy="391" r="12" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+  <line x1="115" y1="403" x2="115" y2="425" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="98" y1="411" x2="132" y2="411" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="425" x2="102" y2="443" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="425" x2="128" y2="443" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="115" y="458" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Văn thư</text>
+  <rect x="81" y="465" width="68" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="115" y="477" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">CLERK</text>
+  <circle cx="115" cy="650" r="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="115" y1="662" x2="115" y2="684" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="98" y1="670" x2="132" y2="670" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="684" x2="102" y2="702" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="684" x2="128" y2="702" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="115" y="717" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Trưởng phòng / Đơn</text>
+  <text x="115" y="731" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">vị</text>
+  <rect x="81" y="738" width="68" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="115" y="750" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">MANAGER</text>
+  <circle cx="115" cy="909" r="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
+  <line x1="115" y1="921" x2="115" y2="943" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="98" y1="929" x2="132" y2="929" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="943" x2="102" y2="961" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="943" x2="128" y2="961" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="115" y="976" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Chuyên viên</text>
+  <rect x="81" y="983" width="68" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="115" y="995" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">STAFF</text>
+  <circle cx="115" cy="1168" r="12" fill="#ffffff" stroke="#475569" stroke-width="2.2"/>
+  <line x1="115" y1="1180" x2="115" y2="1202" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="98" y1="1188" x2="132" y2="1188" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="1202" x2="102" y2="1220" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="1202" x2="128" y2="1220" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="115" y="1235" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Người xem</text>
+  <rect x="81" y="1242" width="68" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="115" y="1254" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">VIEWER</text>
+  <circle cx="1325" cy="133" r="12" fill="#ffffff" stroke="#0891b2" stroke-width="2.2"/>
+  <line x1="1325" y1="145" x2="1325" y2="167" stroke="#0891b2" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1308" y1="153" x2="1342" y2="153" stroke="#0891b2" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1325" y1="167" x2="1312" y2="185" stroke="#0891b2" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1325" y1="167" x2="1338" y2="185" stroke="#0891b2" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="1325" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Người dân / Doanh</text>
+  <text x="1325" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">nghiệp</text>
+  <rect x="1286" y="221" width="79" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1325" y="233" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Công khai</text>
+  <circle cx="1325" cy="478" r="12" fill="#ffffff" stroke="#be123c" stroke-width="2.2"/>
+  <line x1="1325" y1="490" x2="1325" y2="512" stroke="#be123c" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1308" y1="498" x2="1342" y2="498" stroke="#be123c" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1325" y1="512" x2="1312" y2="530" stroke="#be123c" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1325" y1="512" x2="1338" y2="530" stroke="#be123c" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="1325" y="545" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Quản trị hệ thống</text>
+  <rect x="1291" y="552" width="68" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1325" y="564" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">ADMIN</text>
+  <rect x="1249" y="813" width="152" height="64" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="1325" y="829" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0284c7">«system»</text>
+  <text x="1325" y="846" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Lớp AI / OCR &amp; Dự</text>
+  <text x="1325" y="860" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">báo</text>
+  <rect x="1265" y="881" width="121" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1325" y="893" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Qwen3 · VietOCR</text>
+  <rect x="1249" y="1158" width="152" height="64" rx="10" fill="#eff6ff" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="1325" y="1174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">«system»</text>
+  <text x="1325" y="1191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Giám sát thời hạn</text>
+  <rect x="1268" y="1226" width="114" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1325" y="1238" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Accountability</text>
+  <rect x="36" y="1286" width="1368" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="64" cy="1304" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="64" y1="1309" x2="64" y2="1316" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="78" y="1309" font-size="11.5" font-weight="600" fill="#334155">Tác nhân (Actor)</text>
+  <ellipse cx="235" cy="1305" rx="18" ry="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="262" y="1309" font-size="11.5" font-weight="600" fill="#334155">Ca sử dụng (Use Case)</text>
+  <line x1="440" y1="1305" x2="480" y2="1305" stroke="#64748b" stroke-width="1.5"/>
+  <text x="490" y="1309" font-size="11.5" font-weight="600" fill="#334155">Tương tác trực tiếp</text>
+  <line x1="645" y1="1305" x2="690" y2="1305" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-inc)"/>
+  <text x="700" y="1309" font-size="11.5" font-weight="600" fill="#0284c7">«include» (Bắt buộc gọi kèm)</text>
+  <line x1="910" y1="1305" x2="955" y2="1305" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-ext)"/>
+  <text x="965" y="1309" font-size="11.5" font-weight="600" fill="#d97706">«extend» (Mở rộng điều kiện)</text>
+  <rect x="1195" y="1296" width="34" height="17" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="1238" y="1309" font-size="11.5" font-weight="600" fill="#1e40af">Tác nhân hệ thống / AI</text>
+</svg>

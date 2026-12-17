@@ -3,7 +3,7 @@ import { Alert, App, Button, Card, Col, Descriptions, Row, Select, Space, Statis
 import { useState } from 'react';
 import { Page } from '@/components/Page';
 import { Query } from '@/components/States';
-import { YearSelect } from '@/components/Data';
+import { useTablePagination, YearSelect } from '@/components/Data';
 import { Chart, chartColors } from '@/components/Chart';
 import { useThemeMode } from '@/app/theme';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -16,6 +16,7 @@ export default function ForecastModel() {
   const [year, setYear] = useState(currentYear());
   const [risk, setRisk] = useState<ForecastRisk | undefined>();
   const [downloading, setDownloading] = useState(false);
+  const pg = useTablePagination(20);
   const { message } = App.useApp();
   const { dark } = useThemeMode();
   const colors = chartColors(dark);
@@ -67,7 +68,7 @@ export default function ForecastModel() {
       </>}</Query>
       <Card title="Danh sách dự báo" extra={<Button icon={<FileExcelOutlined />} loading={downloading} onClick={() => void download(false)}>Xuất Excel</Button>}>
         <Space wrap style={{ marginBottom: 16 }}><YearSelect value={year} onChange={setYear} /><Select aria-label="Nguy cơ dự báo" allowClear placeholder="Nguy cơ (dự báo)" value={risk} onChange={setRisk} options={Object.entries(RISK).map(([value, item]) => ({ value, label: item.label }))} style={{ width: 185 }} /></Space>
-        <Query query={forecasts}>{data => <Table rowKey="targetId" columns={forecastColumns()} dataSource={data.items} scroll={{ x: 900 }} pagination={{ defaultPageSize: 20, showSizeChanger: true }} expandable={{ expandedRowRender: item => <><ul>{item.factors.map(factor => <li key={factor}>{factor}</li>)}</ul><span className="muted">{item.sourceLabel}</span></> }} />}</Query>
+        <Query query={forecasts}>{data => <Table rowKey="targetId" columns={forecastColumns(pg.page, pg.pageSize)} dataSource={[...data.items].sort((a, b) => b.probability - a.probability)} scroll={{ x: 900 }} pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true }} expandable={{ expandedRowRender: item => <><ul>{item.factors.map(factor => <li key={factor}>{factor}</li>)}</ul><span className="muted">{item.sourceLabel}</span></> }} />}</Query>
       </Card>
     </div>
   </Page>;

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLocality, type PublicLocality } from '@/app/locality';
 import { useMe } from '@/app/session';
-import { DistBar, Metric, YearSelect } from '@/components/Data';
+import { DistBar, Metric, serialColumn, YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { DocRef } from '@/components/DocRef';
 import { LoadError, PageSkeleton } from '@/components/States';
@@ -17,7 +17,6 @@ import { can, FRAMEWORK_EDITORS, LEADERSHIP } from '@/lib/roles';
 import { fold } from '@/app/nav';
 import type { Framework, FrameworkKind, FrameworkTemplate, IssuingLevel } from '@/types/domain';
 import type { SourceDocument } from '@/types/core';
-import { byNumber, byText, NUMBER_FIRST } from '@/lib/sort';
 
 type ApplyResult = { frameworkId: string; code: string; name: string; createdTargets: number; createdDatasets: string[]; computedTargets: number; needsPlanValue: number };
 type Outcome = { targetId: string; code: string; title: string; previousValue: number; value: number | null; changed: boolean; warnings: string[] };
@@ -312,10 +311,11 @@ function RecomputeResult({ data, onClose }: { data: { framework: Framework; outc
           pagination={false}
           dataSource={data?.outcomes ?? []}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(row => row.title), render: (_, row) => <div><Link to={`/admin/targets/${row.targetId}`}>{row.title}</Link><DocRef value={row} /></div> },
-            { title: 'Trước', dataIndex: 'previousValue', width: 90, align: 'right', sorter: byNumber(row => row.previousValue), sortDirections: NUMBER_FIRST, render: value => num(value) },
-            { title: 'Sau', dataIndex: 'value', width: 90, align: 'right', sorter: byNumber(row => row.value), sortDirections: NUMBER_FIRST, render: (value, row) => <b className={row.changed ? 'tone-info' : undefined}>{num(value)}</b> },
-            { title: 'Lưu ý', dataIndex: 'warnings', width: 220, sorter: byNumber(row => row.warnings.length), sortDirections: NUMBER_FIRST, render: (warnings: string[]) => (warnings.length ? <span className="tone-warn">{warnings.join('; ')}</span> : '') },
+            serialColumn<Outcome>(),
+            { title: 'Chỉ tiêu', key: 'title', render: (_, row) => <div><Link to={`/admin/targets/${row.targetId}`}>{row.title}</Link><DocRef value={row} /></div> },
+            { title: 'Trước', dataIndex: 'previousValue', width: 90, align: 'right', render: value => num(value) },
+            { title: 'Sau', dataIndex: 'value', width: 90, align: 'right', render: (value, row) => <b className={row.changed ? 'tone-info' : undefined}>{num(value)}</b> },
+            { title: 'Lưu ý', dataIndex: 'warnings', width: 220, render: (warnings: string[]) => (warnings.length ? <span className="tone-warn">{warnings.join('; ')}</span> : '') },
           ]}
         />
       )}

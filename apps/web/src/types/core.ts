@@ -351,6 +351,7 @@ export const documentTypeLabels:Record<DocumentType,string>={
 };
 
 export type SourceDocument={
+  verificationRequired?:boolean;
   id:string;
   code:string;
   title:string;
@@ -400,6 +401,7 @@ export type ExtractionJobInfo={
 };
 
 export type SourceDocumentDetail=SourceDocument&{
+  hasVerificationSheets?:boolean;
   description?:string|null;
   sha256?:string;
   jobs:ExtractionJobInfo[];
@@ -437,9 +439,11 @@ export type CandidateFieldConfidence={
 };
 
 export type IndicatorCandidate={
+  targetText?:string|null;
+  verificationSheetId?:string|null;
   id:string;
   documentId:string;
-  document:{id:string;code:string;title:string;docNumber?:string|null};
+  document:{id:string;code:string;title:string;docNumber?:string|null;verificationRequired?:boolean};
   chunkId?:string|null;
   pageNumber?:number|null;
   kind:CandidateKind;

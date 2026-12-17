@@ -93,6 +93,8 @@ export interface TableReadOptions {
   defaultYear?: number | null;
   /** Tên địa phương ("Lái Thiêu"): bảng giao cho nhiều đơn vị theo cột thì lấy cột của địa phương mình. */
   localityTerms?: string[];
+  /** Luồng đối chiếu chỉ tiêu cấp trên giao không trộn kế hoạch Đảng ủy với UBND cấp tỉnh. */
+  preferProvincialPlan?: boolean;
   /** Bố cục và nhóm đang mở của bảng ngay trước (bảng nối sang trang sau không lặp hàng tiêu đề). */
   previous?: TableCarry | null;
 }
@@ -660,7 +662,11 @@ export function readTable(element: StructuredElement, options: TableReadOptions 
   const codeCol = columnOf('code');
   const unitCol = columnOf('unit');
   const plans = columnsOf('plan');
-  const primaryPlan = layout.planColumn !== null ? layout.columns[layout.planColumn] : null;
+  const provincial = options.preferProvincialPlan && plans.length > 1
+    ? plans.filter(item => /ubnd\s*(?:tp\b|thành phố|tỉnh)/iu.test(item.label))
+    : [];
+  const fixedPlan = provincial.length === 1 ? provincial[0] : null;
+  const primaryPlan = fixedPlan ?? (layout.planColumn !== null ? layout.columns[layout.planColumn] : null);
   const cumulative = (label: string) => Number(/l[ũu]y kế|luỹ kế|hiện tại/iu.test(label));
   const actualCol = [...columnsOf('actual')].sort((a, b) => cumulative(b.label) - cumulative(a.label) || (b.year ?? 0) - (a.year ?? 0) || b.index - a.index)[0] ?? null;
   const attributeRoles: TableColumnRole[] = ['responsible', 'coordinating', 'deadline', 'frequency', 'unit'];
@@ -847,8 +853,15 @@ export function readTable(element: StructuredElement, options: TableReadOptions 
 
     // Giá trị kế hoạch: cột chính; ô đó trống hoặc không có số thì lấy cột kế hoạch khác có số.
     const planCells = plans.map(item => ({ column: item, text: raw[item.index], parsed: parsePlanCell(raw[item.index]) }));
-    let chosen = planCells.find(item => item.column.index === layout.planColumn) ?? null;
-    if ((!chosen || chosen.parsed.value === null) && planCells.some(item => item.parsed.value !== null)) {
+    let chosen = planCells.find(item => item.column.index === primaryPlan?.index) ?? null;
+    if (fixedPlan && chosen) {
+      if (/^(?:không(?: có)?|chưa có)$/iu.test(chosen.text)) {
+        lastRecord = null;
+        continue;
+      }
+      details.push('Cột giao chỉ tiêu: ' + fixedPlan.label);
+    }
+    if (!fixedPlan && (!chosen || chosen.parsed.value === null) && planCells.some(item => item.parsed.value !== null)) {
       const other = planCells.find(item => item.parsed.value !== null)!;
       if (chosen) {
         warnings.push(`Giá trị lấy ở cột "${other.column.label}" vì cột "${chosen.column.label}" ${chosen.text ? `ghi "${limit(chosen.text, 60)}"` : 'để trống'}.`);
@@ -874,8 +887,22 @@ export function readTable(element: StructuredElement, options: TableReadOptions 
       fieldConfidence.targetValue = Math.min(fieldConfidence.targetValue, 0.75);
     }
     const plan: PlanValue = usable && chosen ? chosen.parsed : { value: null, upper: null, unit: null, operator: null, direction: null };
+    // Mốc dài hạn trong ô kế hoạch không phải khối lượng phải hoàn thành trong năm giao.
+    const future = chosen?.text.match(/(?:đến|vào)\s+năm\s+((?:19|20)\d{2})/iu);
+    if (future && year && Number(future[1]) > year &&
+        (future.index === 0 || /chuẩn bị|lập dự án|hoàn thiện thủ tục/iu.test(chosen!.text))) {
+      plan.value = null;
+      plan.unit = null;
+      warnings.push('Mốc dài hạn khác năm kế hoạch. Cần xác nhận nhiệm vụ năm hiện tại trước khi trình.');
+    }
+    if (chosen && /^(?:không để (?:xảy ra|phát sinh)|không phát sinh)\s/iu.test(chosen.text)
+        && plan.value === null && unitCol !== null && /^(?:vụ|lần|trường hợp)$/iu.test(cells[unitCol])) {
+      plan.value = 0;
+      plan.direction = TargetDirection.LOWER_IS_BETTER;
+      warnings.push('Diễn giải mục tiêu không phát sinh là 0. Cần đối chiếu với văn bản.');
+    }
     if (usable && chosen && plan.value === null) {
-      warnings.push(`Ô kế hoạch không có con số: "${limit(chosen.text, 80)}".`);
+      warnings.push(`Cần xác nhận cách đo cho ô kế hoạch: "${limit(chosen.text, 80)}".`);
       fieldConfidence.targetValue = 0.3;
       confidence = Math.min(confidence, 0.6);
     }
@@ -894,9 +921,24 @@ export function readTable(element: StructuredElement, options: TableReadOptions 
     if (plan.operator === 'range' && chosen) details.unshift(`Khoảng kế hoạch: ${chosen.text}`);
     if (note) details.push(`Ghi chú: ${note}`);
     if (deadlineText && !deadline) details.push(`Thời hạn: ${deadlineText}`);
-    const direction = plan.direction ?? (LOWER_NAME.test(nameText) ? TargetDirection.LOWER_IS_BETTER : TargetDirection.HIGHER_IS_BETTER);
+    // Khi báo cáo mức giảm so với năm gốc, giảm 12% vượt kế hoạch giảm 10%.
+    // Vẫn dùng chiều thấp hơn cho "giảm còn 10%" hay số vụ còn lại.
+    const reduction = unit === '%' && usable && chosen && /^(?:kéo\s+)?giảm\s+\d+(?:[,.]\d+)?\s*%.*so với (?:năm )?(?:20\d{2}|trước)/iu.test(chosen.text.trim());
+    if (reduction) {
+      details.push('Báo cáo tỷ lệ giảm so với năm gốc bằng số dương. Mức giảm càng lớn càng tốt');
+      warnings.push('Kiểm tra năm gốc và cách tính tỷ lệ giảm trước khi giao.');
+    }
+    const direction = reduction ? TargetDirection.HIGHER_IS_BETTER
+      : plan.direction ?? (LOWER_NAME.test(nameText) ? TargetDirection.LOWER_IS_BETTER : TargetDirection.HIGHER_IS_BETTER);
     fieldConfidence.direction = plan.operator === 'gte' || plan.operator === 'lte' ? 0.9 : plan.direction ? 0.8 : 0.6;
-    const actual = actualText ? parsePlanCell(actualText) : null;
+    let actual = actualText ? parsePlanCell(actualText) : null;
+    if (fixedPlan && actualText && actual) {
+      // Cột lũy kế có thể ghi cả phân số và tỷ lệ, hoặc nhiều kết quả khác đơn vị.
+      const rates = actualText.match(/\d+(?:[.,]\d+)?\s*%/gu) ?? [];
+      if (unit === '%' && rates.length === 1 && !reduction) actual = parsePlanCell(rates[0]);
+      else if (rates.length > 1 || (unit === '%' && (reduction || /\p{L}|\//u.test(actualText))) ||
+               (actual.value === year && /\p{L}/u.test(actualText))) actual = null;
+    }
     const record: TableRecord = {
       kind: 'indicator', row, line, ordinal, name: displayName, parentName: parent?.name ?? null, code, unit,
       targetValue: plan.value, targetText: usable && chosen ? limit(chosen.text, 200) : null,
@@ -912,7 +954,7 @@ export function readTable(element: StructuredElement, options: TableReadOptions 
 
   // Phần lớn hàng không đọc được giá trị thì bố cục nhiều khả năng nhận sai: để Qwen đọc bảng này.
   const readable = records.filter(record => record.kind === 'task' || record.targetValue !== null).length;
-  const recognized = readable > 0 && readable >= (records.length + unread.length) * 0.5;
+  const recognized = !!fixedPlan || (readable > 0 && readable >= (records.length + unread.length) * 0.5);
   return { layout, recognized, records, unread, rows, carry: { layout, groups } };
 }
 

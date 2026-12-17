@@ -12,7 +12,7 @@ import {
 import { Avatar, Badge, Button, Drawer, Dropdown, Grid, Layout, Menu, Tooltip, type MenuProps } from 'antd';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { localityInitials, useLocality } from '@/app/locality';
+import { useLocality } from '@/app/locality';
 import { useMe } from '@/app/session';
 import { useThemeMode, type ThemeChoice } from '@/app/theme';
 import { BackToTop } from '@/components/Scroll';
@@ -27,6 +27,7 @@ import { CommandPalette } from './CommandPalette';
 import { Jarvis, JarvisMark, type JarvisHandle, type JarvisVoiceState } from './Jarvis';
 import { Notifications } from './Notifications';
 import { PinToWorkspace } from '@/pages/workspace/PinToWorkspace';
+import type { DeskBriefingData } from '@/pages/workspace/desk-api';
 import './layout.css';
 
 const COLLAPSE_KEY = 'ioc_nav_collapsed';
@@ -43,7 +44,9 @@ function Brand({ collapsed }: { collapsed?: boolean }) {
   const locality = useLocality();
   return (
     <Link to="/admin" className={`brand${collapsed ? ' collapsed' : ''}`}>
-      <span className="brand-mark">{localityInitials(locality)}</span>
+      <span className="brand-mark brand-mark-logo">
+        <img src="/logo.jpg" alt={locality.brandName} className="brand-logo-img" />
+      </span>
       {!collapsed && (
         <span className="brand-text">
           <strong>{locality.brandName}</strong>
@@ -58,9 +61,12 @@ function useCounts() {
   const user = useMe();
   const approvals = useApi<unknown[]>(can(user, APPROVERS) ? '/targets/pending-updates' : null, { refetchInterval: 120_000 });
   const feedback = useApi<{ received?: number; reopenRequested?: number }>('/feedbacks/stats', { refetchInterval: 120_000 });
+  const briefing = useApi<DeskBriefingData>('/workspace/briefing', { refetchInterval: 120_000 });
   return {
     '/admin/approvals': approvals.data?.length ?? 0,
     '/admin/feedback': (feedback.data?.received ?? 0) + (feedback.data?.reopenRequested ?? 0),
+    '/admin/viec-cua-toi': briefing.data?.counts.work ?? 0,
+    '/admin/proposals': briefing.data?.counts.proposals ?? 0,
   } as Record<string, number>;
 }
 

@@ -128,3 +128,15 @@ export function thresholdText(threshold: Threshold | null): string | null {
   if (threshold.operator === '~') return `khoảng ${value}`;
   return `${threshold.operator} ${value}`;
 }
+
+/** Dùng chung khi nhập báo cáo trên web và khi máy chủ duyệt giá trị. */
+export function meetsTarget(
+  target: { targetValue: number; targetText?: string | null; direction?: string | null },
+  value: number,
+) {
+  const lower = target.direction === 'LOWER_IS_BETTER';
+  if (value !== target.targetValue) return lower ? value < target.targetValue : value > target.targetValue;
+  // Không áp dụng so sánh nghiêm ngặt cho >=, <= hoặc dấu ở giữa câu.
+  const sign = target.targetText?.match(/^\s*([<>])\s*(?=\d)/u)?.[1];
+  return sign !== (lower ? '<' : '>');
+}

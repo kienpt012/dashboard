@@ -216,3 +216,22 @@ test('đọc khung dòng từ TSV của Tesseract (chuẩn hoá theo kích thư�
     [0.1, 0.12, 0.22, 0.13, 'hộ nghèo'],
   ]);
 });
+
+test('Phụ lục ghi rõ ĐƠN VỊ chỉ có một hoặc hai phường không được lấy nhầm phường', () => {
+  const others = appendix([['Phường Kim Long', 2]]);
+  assert.deepEqual(unitSection(others, 'Lái Thiêu'), { pages: [], otherUnits: 1, multiUnit: true });
+  const both = appendix([['Phường Kim Long', 3], ['Phường Lái Thiêu', 2]]);
+  assert.deepEqual(unitSection(both, 'Lái Thiêu').pages, [4, 5]);
+  assert.deepEqual(unitSection(both, 'An Phú').pages, []);
+});
+
+test('Docling gộp tiêu đề kế hoạch và tên đơn vị, vẫn dừng đúng trước phường tiếp theo', () => {
+  const pages = [
+    textLayoutPage(100, '24 Tuyển quân 73 người'),
+    textLayoutPage(101, 'CHỈ TIÊU KẾ HOẠCH NĂM 2026 ĐƠN VỊ: ỦY BAN NHÂN DÂN PHƯỜNG LÁI THIÊU'),
+    textLayoutPage(102, '24 Tuyển quân 65 người'),
+    textLayoutPage(103, 'ĐƠN VỊ: ỦY BAN NHÂN DÂN PHƯỜNG LINH XUÂN'),
+  ];
+  assert.deepEqual(unitSection(pages, 'Lái Thiêu').pages, [101, 102]);
+  assert.deepEqual(unitSection(pages, 'Linh Xuân').pages, [103]);
+});

@@ -2,7 +2,7 @@ import { EditOutlined, PlusOutlined, SearchOutlined } from '@ant-design/icons';
 import { Avatar, Badge, Button, Card, Form, Input, Modal, Select, Switch, Table, Tag, Tooltip } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import { useMe } from '@/app/session';
-import { TitleCell } from '@/components/Data';
+import { serialColumn, TitleCell, useTablePagination } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -113,15 +113,18 @@ export default function Users() {
   const [role, setRole] = useState<Role>();
   const [departmentId, setDepartmentId] = useState<string>();
   const [editing, setEditing] = useState<User | null | undefined>(undefined);
+  const pg = useTablePagination(20);
 
   const rows = useMemo(() => {
     const needle = text.trim().toLocaleLowerCase('vi');
-    return (list.data ?? []).filter(
-      item =>
-        (!role || item.role === role) &&
-        (!departmentId || item.departmentId === departmentId) &&
-        (!needle || `${item.username} ${item.fullName} ${item.email ?? ''} ${item.position ?? ''}`.toLocaleLowerCase('vi').includes(needle)),
-    );
+    return (list.data ?? [])
+      .filter(
+        item =>
+          (!role || item.role === role) &&
+          (!departmentId || item.departmentId === departmentId) &&
+          (!needle || `${item.username} ${item.fullName} ${item.email ?? ''} ${item.position ?? ''}`.toLocaleLowerCase('vi').includes(needle)),
+      )
+      .sort((a, b) => a.fullName.localeCompare(b.fullName, 'vi'));
   }, [list.data, text, role, departmentId]);
 
   return (
@@ -156,14 +159,13 @@ export default function Users() {
             loading={list.isLoading}
             dataSource={rows}
             scroll={{ x: 1000 }}
-            pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal: total => `${num(total)} tài khoản` }}
+            pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, showTotal: total => `${num(total)} tài khoản` }}
             columns={[
+              serialColumn<User>(pg.page, pg.pageSize),
               {
                 title: 'Cán bộ',
                 key: 'name',
                 width: 260,
-                sorter: (a, b) => a.fullName.localeCompare(b.fullName, 'vi'),
-                defaultSortOrder: 'ascend',
                 render: (_, item) => (
                   <span style={{ display: 'flex', gap: 10, alignItems: 'center', minWidth: 0 }}>
                     <Avatar size={32} className="user-avatar">
@@ -175,17 +177,16 @@ export default function Users() {
                   </span>
                 ),
               },
-              { title: 'Vai trò', dataIndex: 'role', width: 160, sorter: (a, b) => ROLES.indexOf(a.role) - ROLES.indexOf(b.role), render: (value: Role) => <Tag color={ROLE_COLOR[value]}>{roleLabel[value]}</Tag> },
-              { title: 'Chức vụ', dataIndex: 'position', width: 220, sorter: (a, b) => (a.position ?? '').localeCompare(b.position ?? '', 'vi'), render: value => value || <span className="muted">—</span> },
-              { title: 'Phòng ban', key: 'dept', width: 220, sorter: (a, b) => (a.department?.name ?? 'Toàn địa phương').localeCompare(b.department?.name ?? 'Toàn địa phương', 'vi'), render: (_, item) => item.department?.name ?? <span className="muted">Toàn địa phương</span> },
+              { title: 'Vai trò', dataIndex: 'role', width: 160, render: (value: Role) => <Tag color={ROLE_COLOR[value]}>{roleLabel[value]}</Tag> },
+              { title: 'Chức vụ', dataIndex: 'position', width: 220, render: value => value || <span className="muted">—</span> },
+              { title: 'Phòng ban', key: 'dept', width: 220, render: (_, item) => item.department?.name ?? <span className="muted">Toàn địa phương</span> },
               {
                 title: 'Đăng nhập gần nhất',
                 dataIndex: 'lastLoginAt',
                 width: 190,
-                sorter: (a, b) => (a.lastLoginAt ?? '').localeCompare(b.lastLoginAt ?? ''),
                 render: value => (value ? <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> : <span className="muted">Chưa đăng nhập</span>),
               },
-              { title: 'Trạng thái', dataIndex: 'isActive', width: 120, sorter: (a, b) => Number(b.isActive) - Number(a.isActive), render: value => (value ? <Badge status="success" text="Hoạt động" /> : <Badge status="default" text="Đã khoá" />) },
+              { title: 'Trạng thái', dataIndex: 'isActive', width: 120, render: value => (value ? <Badge status="success" text="Hoạt động" /> : <Badge status="default" text="Đã khoá" />) },
               { key: 'edit', width: 56, fixed: 'right', render: (_, item) => <Button type="text" icon={<EditOutlined />} onClick={() => setEditing(item)} aria-label="Sửa" /> },
             ]}
           />

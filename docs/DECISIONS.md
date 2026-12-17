@@ -479,3 +479,59 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
 - **Chọn**: chỉ coi là đề mục phần chỉ tiêu khi "chỉ tiêu", "mục tiêu", "kết quả cần đạt" đứng trong 6 từ đầu của đề mục.
   Ảnh hưởng cả ba chỗ dùng `sectionKind`: lọc đoạn chặt ở phần nhiệm vụ, cờ "có thể là nhiệm vụ", và luật bỏ dòng nhắc lại.
 - **Rủi ro**: đề mục phần chỉ tiêu viết dài ("2. Về kinh tế - xã hội, phấn đấu đạt các chỉ tiêu sau") giờ theo đề mục cha.
+
+## D-040 · 2026-12-02 · Ngưỡng cỡ chữ, bộ lọc hai tầng, ưu tiên cảnh báo và kiểm tra tương phản giao diện
+
+- **Bối cảnh**: rà soát giao diện `apps/web` sau khi hoàn tất phần lớn góp ý G-30…G-34 (`docs/requirements/06-ke-hoach-giao-dien.md`).
+- **Chọn**:
+  - **Cỡ chữ Bàn làm việc**: đặt ngưỡng tối thiểu `11px` cho nhãn phụ, thời gian, chú thích và `12px` cho nội dung có nghĩa đọc (`workspace.css`, `desk.css`); gom toàn bộ màu sáng/tối của Bàn làm việc về biến `--ws-*` ở một chỗ, bỏ khối ghi đè ở cuối tệp.
+  - **Bộ lọc Danh mục chỉ tiêu**: giữ 4 bộ lọc chính (Tìm kiếm, Năm, Phòng ban, Tình trạng) trên thanh chính để vừa một dòng ở 1366px; đưa các lọc phụ vào nút **Bộ lọc khác** kèm hàng chip lọc và nút **Đặt lại**, giữ nguyên tham số URL cũ.
+  - **Trung tâm điều hành**: đưa hàng Cảnh báo/Việc bị treo + Hoạt động gần đây lên ngay dưới hàng đầu để lãnh đạo thấy điểm nóng ngay khi mở trang.
+  - **Menu & Tìm nhanh**: `useCounts()` dùng lại `/workspace/briefing` cho `Việc của tôi` và `Đề xuất chỉ tiêu`; `CommandPalette` (`Ctrl K`) thêm nhóm Văn bản chỉ đạo và 5 mục mở gần nhất trong `localStorage` (bọc `try/catch`).
+  - **Màu chủ đạo ở Thiết lập**: cảnh báo khi độ tương phản chữ trắng trên màu đã chọn dưới `4,5:1` và gợi ý màu đậm hơn, không tự ý đổi màu địa phương chọn.
+- **Không chọn (để sau)**: dạng thẻ thay bảng trên điện thoại, thu gọn menu theo từng nhóm, control bar trình chiếu, skeleton riêng theo trang, tìm kiếm trang công khai, chế độ lưới giấy note — chưa có góp ý thực tế từ người dùng để bù chi phí bảo trì giao diện song song.
+
+## D-041 · 2026-12-03 · Đo model trích xuất trước/sau huấn luyện ở mức model, trên cùng đoạn và cùng prompt
+
+- **Bối cảnh**: `qwen3-chitieu:v2-fix` (LoRA trên Qwen3-4B-Instruct-2507) đang chạy production nhưng chưa có số đo so với
+  model gốc; tài liệu còn ghi "chưa fine-tune". Đo qua cả quy trình (chạy lại trích xuất trong CSDL) lẫn cả bước hậu xử lý,
+  bộ đọc bảng, luật bổ khuyết nên không tách được phần đóng góp của model.
+- **Chọn**: `scripts/eval-extraction-model.ts` gửi **cùng các đoạn** (chia lại bằng bộ chia đoạn hiện tại, qua cùng cổng lọc
+  của worker), **cùng prompt và schema**, cùng bước làm sạch `sanitizeLlmIndicators` cho từng model, chấm bằng
+  `scoreExtraction` (thêm trường chiều đánh giá). Không chấm nhóm/lĩnh vực vì do worker quyết định theo đề mục. Lưu đầu ra
+  thô từng đoạn để chạy lại (`--resume`) và để soi lỗi.
+- **Bộ đề**: `model-real-v1` (QĐ 015 mẫu, đáp án người soạn; Điều 3 dự thảo 01 theo QĐ 333, đáp án Claude soạn **cần người
+  rà**) và `model-synth-v1` (tổng hợp giữ riêng, D-042). Văn bản trong bộ đề không được đưa vào dữ liệu huấn luyện.
+- **Giới hạn**: dự thảo 01 dựng theo bố cục QĐ 333 nên có thể gần dữ liệu huấn luyện v2; dữ liệu và tham số huấn luyện v2
+  không có trong kho mã.
+
+## D-042 · 2026-12-03 · Dữ liệu huấn luyện tổng hợp theo bố cục QĐ 333, dựng qua bộ chia đoạn production
+
+- **Bối cảnh**: văn bản thật có đáp án ít; gán nhãn tay tốn công; dùng model lớn gán nhãn thì nhãn mang lỗi của model đó.
+- **Chọn**: `scripts/generate-training-data.ts` dựng văn bản (trang + phần tử như ocr-service) từ ngân hàng 70 chỉ tiêu, 5
+  nhóm có thành phần, nhiều cách viết mức (≥, khoảng, khoảng giá trị, giảm còn dưới, xếp hạng), cả trường hợp khó (số liệu
+  năm trước, cột thực hiện, câu ra lệnh cho AI, bảng mất hàng tiêu đề); nhãn biết sẵn khi dựng, câu trích kiểm tra nguyên
+  văn. Đoạn gửi model đi qua **đúng** `chunkStructuredPages` và cổng lọc của worker; JSON đáp án theo thứ tự khoá của
+  grammar Ollama. Tập kiểm tra giữ riêng phường, 11 chỉ tiêu, 1 nhóm, 7 cách viết.
+- **Ràng buộc dùng**: dữ liệu tổng hợp không quá khoảng một nửa tổng số mẫu khi trộn với dữ liệu thật; điểm trên tập tổng
+  hợp không thay được điểm trên văn bản thật.
+- **Kèm**: `scripts/export-training-data.ts` xuất mẫu thật từ đoạn đã duyệt hết (đề xuất đã duyệt với giá trị sau khi sửa,
+  bỏ đề xuất bị loại), tách train/test theo văn bản; thư mục xuất nằm trong `.gitignore`.
+
+## D-043 · 2026-12-03 · Phần căn cứ đầu văn bản không làm câu đầu mục
+
+- **Bối cảnh**: ở dự thảo 01 (VB-2026-0008), đoạn "Căn cứ Luật Tổ chức chính quyền địa phương…; Căn cứ Nghị quyết…" nằm ngay
+  dưới đề mục gốc "ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH" nên bị nhận làm câu đầu mục và lặp thành dòng `[Đầu mục: Căn cứ…]`
+  (khoảng 300 ký tự) ở **mọi** đoạn của Điều 3: tốn ngữ cảnh, và câu đầu mục không mang thông tin đơn vị chủ trì.
+- **Chọn**: đoạn bắt đầu bằng "Căn cứ", "Theo đề nghị", "Xét đề nghị", "Xét tờ trình" không được nhận làm câu đầu mục.
+- **Ảnh hưởng**: chữ của các đoạn đó đổi nên khoá bộ nhớ kết quả Qwen (D-021) đổi: văn bản cũ trích xuất lại sẽ gọi Qwen lại
+  cho các đoạn này.
+
+## D-044 · 2026-12-03 · Đo tỷ lệ người duyệt phải sửa từng trường, theo nguồn đề xuất
+
+- **Bối cảnh**: trang Chất lượng chỉ đếm đề xuất "đã sửa", không biết sửa trường nào, của bước nào; không có thước đo độ
+  chính xác trên văn bản thật ngoài đáp án soạn tay.
+- **Chọn**: `GET /documents/quality` trả thêm `corrections`: trong đề xuất đã duyệt, tỷ lệ phải sửa từng trường trích xuất
+  (tên, giá trị, cách ghi mức, đơn vị, số thứ tự, chiều, năm, kỳ báo cáo, hạn, phòng phụ trách, lĩnh vực) và tỷ lệ bị loại,
+  chia theo nguồn (Qwen, đọc bảng, luật, biểu mẫu). Sửa khung chỉ tiêu, loại chỉ tiêu là phân loại, không tính.
+- **Dùng**: so model trước/sau khi đổi trên dữ liệu thật sau một thời gian chạy; chọn đoạn cần đưa vào dữ liệu huấn luyện.

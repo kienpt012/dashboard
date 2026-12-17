@@ -30,7 +30,7 @@ Cả hai phương án cùng chạy trong một hệ thống với cùng schema �
 
 ## 5. Bài học triển khai AI trong ràng buộc chính quyền cơ sở
 
-Tổng kết kinh nghiệm thiết kế dưới ràng buộc thực tế: riêng tư dữ liệu (không cloud LLM), chi phí 0 đồng API, khả năng chạy offline, phần cứng phổ thông — dẫn tới các quyết định có thể tái áp dụng: pipeline bất đồng bộ né giới hạn ~10 tok/s, lộ trình nâng cấp model theo bậc thay vì đổi kiến trúc, graceful degradation về rule-based, và điều kiện tiên quyết nghiêm ngặt trước khi fine-tune (chưa bắt đầu vì chưa đủ điều kiện — [AI_MODEL_STRATEGY.md](AI_MODEL_STRATEGY.md)).
+Tổng kết kinh nghiệm thiết kế dưới ràng buộc thực tế: riêng tư dữ liệu (không cloud LLM), chi phí 0 đồng API, khả năng chạy offline, phần cứng phổ thông — dẫn tới các quyết định có thể tái áp dụng: pipeline bất đồng bộ né giới hạn ~10 tok/s, lộ trình nâng cấp model theo bậc thay vì đổi kiến trúc, graceful degradation về rule-based, và điều kiện tiên quyết nghiêm ngặt trước khi nhận một bản fine-tune (bản LoRA v2 đang chạy được đo trước/sau trên cùng đoạn, cùng prompt; dữ liệu huấn luyện tiếp gồm dữ liệu tổng hợp qua bộ chia đoạn production và dữ liệu thật từ người duyệt — [AI_MODEL_STRATEGY.md](AI_MODEL_STRATEGY.md) §3).
 
 - **[đã có bằng chứng]** chuỗi quyết định D-001…D-008 kèm căn cứ trong [nhật ký quyết định](DECISIONS.md); số đo hiệu năng nền tảng E-001/E-002.
 - **[chờ thí nghiệm]** đánh giá hiệu quả nghiệp vụ (RQ4) và đánh giá định lượng IOC Copilot (RQ5).

@@ -2,16 +2,17 @@ import { CalculatorOutlined, CheckOutlined, CloseOutlined, DatabaseOutlined, Lin
 import { Alert, App, Button, Flex, Form, Input, InputNumber, Modal, Select, Space, Table, Tag, Tooltip, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { serialColumn } from '@/components/Data';
 import { ReasonModal } from '@/components/ReasonModal';
 import { NoData } from '@/components/States';
 import { DeptTag, ReviewTag } from '@/components/Tags';
 import { http } from '@/lib/api';
 import { date, dateTime, num, planWithUnit } from '@/lib/format';
+import { meetsTarget } from '../../../../api/src/target-threshold';
 import { APPROVERS, can, isGlobal } from '@/lib/roles';
 import { useDossier, useDossierRun, type DossierData, type DossierReport } from './context';
 import { EvidenceList, EvidencePicker, uploadEvidenceFiles } from './evidence';
 import { RevisionRequest } from './RevisionRequest';
-import { byNumber, byText, NUMBER_FIRST } from '@/lib/sort';
 
 export function valueText(value: number | null | undefined, unit: string) {
   return `${num(value)}${unit ? ` ${unit}` : ''}`;
@@ -46,7 +47,7 @@ export function ReportModal({ open, presetPeriod, onClose }: { open: boolean; pr
   }, [open, presetPeriod, d, form]);
 
   const period = d.periods.find(item => item.key === periodKey);
-  const reaches = typeof value === 'number' && d.kind !== 'STAT' && (d.direction === 'LOWER_IS_BETTER' ? value <= d.targetValue : value >= d.targetValue);
+  const reaches = typeof value === 'number' && d.kind !== 'STAT' && meetsTarget(d, value);
   const late = Boolean(period?.overdue && !period.reported);
   const behind = d.kind !== 'STAT' && typeof value === 'number' && !reaches && (d.status === 'AT_RISK' || d.status === 'OVERDUE');
   const needsExplanation = late || behind;
@@ -298,10 +299,10 @@ function Children() {
       scroll={{ x: 640 }}
       title={() => <Typography.Text strong>Chỉ tiêu con ({d.children.length})</Typography.Text>}
       columns={[
+        serialColumn<DossierData['children'][number]>(),
         {
           title: 'Chỉ tiêu',
           key: 'title',
-          sorter: byText(child => `${child.standardCode || child.ordinal || ''} ${child.title}`),
           render: (_, child) => (
             <Link to={`/admin/targets/${child.id}`}>
               {child.standardCode || child.ordinal ? <span className="muted">{child.standardCode || child.ordinal} </span> : null}
@@ -313,7 +314,6 @@ function Children() {
           title: 'Phụ trách',
           key: 'owner',
           width: 200,
-          sorter: byText(child => `${child.department.name} ${child.assignee?.fullName ?? ''}`),
           render: (_, child) => (
             <div className="cell-title">
               <DeptTag name={child.department.name} color={child.department.color} />
@@ -326,8 +326,6 @@ function Children() {
           key: 'plan',
           width: 110,
           align: 'right',
-          sorter: byNumber(child => (child.kind === 'SCORE' ? (child.maxScore ?? child.targetValue) : child.targetValue)),
-          sortDirections: NUMBER_FIRST,
           render: (_, child) => (child.kind === 'SCORE' ? `${num(child.maxScore ?? child.targetValue)} điểm` : (child.targetText ? planWithUnit(child.targetText, child.unit) : valueText(child.targetValue, child.unit))),
         },
         {
@@ -335,8 +333,6 @@ function Children() {
           key: 'current',
           width: 110,
           align: 'right',
-          sorter: byNumber(child => (child.lastReportedAt ? child.currentValue : null)),
-          sortDirections: NUMBER_FIRST,
           render: (_, child) => (child.lastReportedAt ? (child.kind === 'SCORE' ? `${num(child.currentValue)} điểm` : valueText(child.currentValue, child.unit)) : <span className="muted">Chưa có</span>),
         },
       ]}

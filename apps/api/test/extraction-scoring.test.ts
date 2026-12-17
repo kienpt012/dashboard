@@ -56,3 +56,21 @@ test('đáp án QĐ 015 mẫu: 30 chỉ tiêu, đủ trường, tự chấm vớ
   assert.equal(score.precision, 1);
   assert.equal(score.mismatches.length, 0);
 });
+
+test('Chấm: ký hiệu mức so theo nghĩa, ô bảng "≥ 106%" bằng ">= 106" của câu văn', () => {
+  const expected = [
+    { name: 'Tỷ lệ thu thuế so với dự toán', value: 106, unit: '%', plan: '>= 106' },
+    { name: 'Tốc độ tăng trưởng GRDP', value: 6.7, unit: '%', plan: '= 6,7' },
+    { name: 'Chỉ số cải cách hành chính', value: 3, unit: null, plan: '<= 3' },
+    { name: 'Tỷ lệ hộ dân sử dụng nước sạch', value: 99.6, unit: '%', plan: 'khoảng 99,6' },
+    { name: 'Tỷ lệ lao động qua đào tạo', value: 70, unit: '%', plan: '70 - 75' },
+    { name: 'Tốc độ tăng doanh thu', value: 8, unit: '%', plan: '> 8' },
+  ];
+  const cells = ['≥ 106%', '6,7%', '≤ hạng 3', 'Khoảng 99,6%', '70 - 75%', '>= 8'];
+  const score = scoreExtraction(expected, expected.map((item, index) => ({
+    name: item.name, targetValue: item.value, unit: item.unit, ordinal: null, groupName: null, category: null,
+    targetText: cells[index], sourceQuote: null, extractionMethod: 'TABLE',
+  })));
+  assert.equal(score.fields.plan.correct, 5);
+  assert.deepEqual(score.mismatches.map(item => item.name), ['Tốc độ tăng doanh thu']);
+});

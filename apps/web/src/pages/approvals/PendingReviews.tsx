@@ -2,13 +2,13 @@ import { docRefText } from '@/components/DocRef';
 import { CheckOutlined, CloseOutlined, WarningOutlined } from '@ant-design/icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { App, Button, Descriptions, Form, Input, Modal, Space, Table, Tag, Tooltip, Typography } from 'antd';
-import { useEffect, useState } from 'react';
-import { TitleCell } from '@/components/Data';
+import { useEffect, useMemo, useState } from 'react';
+import { serialColumn, TitleCell, useTablePagination } from '@/components/Data';
 import { ReasonModal } from '@/components/ReasonModal';
 import { DeptTag } from '@/components/Tags';
 import { invalidate } from '@/hooks/useApi';
 import { ApiError, errorText, http } from '@/lib/api';
-import { dateTime, fromNow, msUntil, num, until } from '@/lib/format';
+import { dateTime, fromNow, num } from '@/lib/format';
 
 export type PendingUpdate = {
   id: string;
@@ -39,7 +39,6 @@ export type PendingUpdate = {
   canReview: boolean;
 };
 
-const DAY = 86_400_000;
 const REFRESH = ['/targets', '/my-work', '/ioc', '/notifications'];
 
 function proposed(row: PendingUpdate) {
@@ -109,6 +108,11 @@ export function PendingReviews({ rows, loading, compact }: { rows: PendingUpdate
   const [approving, setApproving] = useState<PendingUpdate | null>(null);
   const [rejecting, setRejecting] = useState<PendingUpdate | null>(null);
   const [busy, setBusy] = useState(false);
+  const pg = useTablePagination(20);
+  const sortedRows = useMemo(
+    () => [...rows].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()),
+    [rows],
+  );
 
   async function reject(reason: string) {
     if (!rejecting) return;
@@ -132,9 +136,9 @@ export function PendingReviews({ rows, loading, compact }: { rows: PendingUpdate
         rowKey="id"
         size={compact ? 'small' : 'middle'}
         loading={loading}
-        dataSource={rows}
+        dataSource={sortedRows}
         scroll={{ x: 1040 }}
-        pagination={rows.length > 20 ? { pageSize: 20, showTotal: total => `${num(total)} báo cáo` } : false}
+        pagination={sortedRows.length > 20 ? { current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showTotal: total => `${num(total)} báo cáo` } : false}
         locale={{ emptyText: 'Không có báo cáo chờ duyệt' }}
         expandable={{
           expandedRowRender: row => (
@@ -153,17 +157,16 @@ export function PendingReviews({ rows, loading, compact }: { rows: PendingUpdate
           ),
         }}
         columns={[
+          serialColumn<PendingUpdate>(pg.page, pg.pageSize),
           {
             title: 'Chỉ tiêu',
             key: 'target',
-            sorter: (a, b) => a.target.code.localeCompare(b.target.code, 'vi'),
             render: (_, row) => <TitleCell title={row.target.title} sub={[docRefText(row.target), row.periodLabel].filter(Boolean).join(' · ')} to={`/admin/targets/${row.target.id}`} />,
           },
           {
             title: 'Phòng',
             key: 'dept',
             width: 190,
-            sorter: (a, b) => a.target.department.name.localeCompare(b.target.department.name, 'vi'),
             render: (_, row) => <DeptTag name={row.target.department.name} color={row.target.department.color} />,
           },
           {
@@ -183,35 +186,24 @@ export function PendingReviews({ rows, loading, compact }: { rows: PendingUpdate
           {
             title: 'Người gửi',
             key: 'user',
-            width: 170,
-            sorter: (a, b) => a.createdAt.localeCompare(b.createdAt),
-            defaultSortOrder: 'ascend',
+            width: 160,
+            render: (_, row) => row.user.fullName,
+          },
+          {
+            title: 'Thời gian gửi',
+            key: 'createdAt',
+            width: 160,
             render: (_, row) => (
               <Tooltip title={dateTime(row.createdAt)}>
                 <div className="cell-title">
-                  <strong>{row.user.fullName}</strong>
+                  <span>{dateTime(row.createdAt)}</span>
                   <span>{fromNow(row.createdAt)}</span>
                 </div>
               </Tooltip>
             ),
           },
           {
-            title: 'Tự thông qua',
-            key: 'auto',
-            width: 136,
-            align: 'center',
-            sorter: (a, b) => msUntil(a.autoApproveAt) - msUntil(b.autoApproveAt),
-            render: (_, row) => {
-              if (!row.autoApproveAt) return <span className="muted">—</span>;
-              const left = msUntil(row.autoApproveAt);
-              return (
-                <Tooltip title={dateTime(row.autoApproveAt)}>
-                  <Tag color={left <= DAY ? 'red' : left <= 2 * DAY ? 'orange' : 'default'}>{left > 0 ? until(row.autoApproveAt) : 'Đến hạn'}</Tag>
-                </Tooltip>
-              );
-            },
-          },
-          {
+            title: 'Duyệt chỉ tiêu',
             key: 'actions',
             width: 196,
             fixed: 'right',

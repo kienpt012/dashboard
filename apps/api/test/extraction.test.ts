@@ -71,6 +71,7 @@ test('trích xuất luật: câu chỉ tiêu điển hình ra đủ trường ch
   assert.ok(results.length >= 2);
   const first = results.find(item => item.name.includes('thủ tục hành chính'));
   assert.ok(first);
+  assert.equal(first.name, 'Tỷ lệ hồ sơ thủ tục hành chính giải quyết đúng hạn');
   assert.equal(first.targetValue, 98);
   assert.equal(first.unit, '%');
   assert.equal(first.direction, TargetDirection.HIGHER_IS_BETTER);
@@ -241,4 +242,14 @@ test('gán phòng ban theo tên: đúng khi đủ chắc chắn, trả null khi 
   assert.equal(matchDepartmentByName('Phòng Kinh tế, Hạ tầng và Đô thị', departments)?.id, 'b');
   assert.equal(matchDepartmentByName('Trung tâm Phục vụ hành chính công', departments)?.id, 'c');
   assert.equal(matchDepartmentByName('Đơn vị hoàn toàn khác lạ', departments), null);
+});
+test('Qwen giữ căn cứ tỷ trọng trong câu nguồn và chuẩn hóa đơn vị %', () => {
+  const text = 'Tổng vốn đầu tư xã hội chiếm bình quân khoảng 30% trong GRDP';
+  const raw = JSON.stringify({ indicators: [{
+    indicatorName: 'Tổng vốn đầu tư xã hội', sourceQuote: text, unit: '% trong GRDP', targetValue: 30,
+  }] });
+  const [row] = sanitizeLlmIndicators(raw, text).indicators;
+  assert.equal(row.unit, '%');
+  assert.equal(row.sourceQuote, text);
+  assert.equal(row.targetValue, 30);
 });

@@ -4,14 +4,14 @@ import { Badge, Button, Card, Grid, Result, Space, Table, Tabs, Tag, Tooltip } f
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { ProgressCell, TitleCell } from '@/components/Data';
+import { ProgressCell, serialColumn, TitleCell, useTablePagination } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { PageSkeleton, Query } from '@/components/States';
 import { DeptTag, ReviewTag, StatusTag } from '@/components/Tags';
 import { useApi } from '@/hooks/useApi';
 import { date, dateTime, fromNow, msUntil, num, until } from '@/lib/format';
 import { periodLabel } from '@/lib/periods';
-import { byDate, byDateNullsLast, byNumber, byRank, byText, NUMBER_FIRST, TARGET_STATUS_RANK } from '@/lib/sort';
+import { byDate, byDateNullsLast, byRank, TARGET_STATUS_RANK } from '@/lib/sort';
 import { APPROVERS, can, FRAMEWORK_EDITORS, isGlobal, SUPERVISORS } from '@/lib/roles';
 import type { MyWork as MyWorkData, TargetBrief } from '@/types/domain';
 import { RevisionWork } from './RevisionWork';
@@ -33,7 +33,6 @@ type Submission = {
 
 const DAY = 86_400_000;
 const PROPOSAL_RANK = ['SUBMITTED', 'PROPOSED', 'REJECTED', 'APPROVED'];
-const REVIEW_RANK = ['REJECTED', 'PENDING', 'APPROVED'];
 
 const PROPOSAL_STATUS: Record<string, { label: string; color: string }> = {
   PROPOSED: { label: 'Chưa trình', color: 'default' },
@@ -70,40 +69,76 @@ function Content({ data }: { data: MyWorkData }) {
   const reviewer = can(user, APPROVERS);
   const pending = useApi<PendingUpdate[]>(reviewer ? '/targets/pending-updates' : null);
   const submissions = useApi<Submission[]>(reporter ? `/targets/my-submissions?year=${data.year}` : null);
+  const reportPg = useTablePagination(20);
+  const unassignedPg = useTablePagination(20);
+  const myTargetsPg = useTablePagination(20);
+  const submissionsPg = useTablePagination(20);
 
   const known = useMemo(() => new Map([...data.myTargets, ...data.needReport].map(target => [target.id, target as TargetBrief & { pendingReport?: boolean }])), [data]);
-  const openRejected = data.rejectedReports.filter(report => {
-    const target = known.get(report.target.id);
-    if (!target) return true;
-    if (target.pendingReport) return false;
-    return !(target.lastReportedAt && report.reviewedAt && new Date(target.lastReportedAt) > new Date(report.reviewedAt));
-  });
+  const openRejected = useMemo(
+    () =>
+      data.rejectedReports
+        .filter(report => {
+          const target = known.get(report.target.id);
+          if (!target) return true;
+          if (target.pendingReport) return false;
+          return !(target.lastReportedAt && report.reviewedAt && new Date(target.lastReportedAt) > new Date(report.reviewedAt));
+        })
+        .sort((a, b) => byDate<typeof a>(item => item.reviewedAt)(b, a)),
+    [data.rejectedReports, known],
+  );
+  const needReportRows = useMemo(
+    () => [...data.needReport].sort((a, b) => b.missingPeriods.length - a.missingPeriods.length),
+    [data.needReport],
+  );
+  const proposalRows = useMemo(
+    () => [...data.proposals].sort(byDateNullsLast(item => item.autoApproveAt)),
+    [data.proposals],
+  );
+  const explanationRows = useMemo(
+    () => [...data.explanations].sort(byDate(item => item.request.dueAt)),
+    [data.explanations],
+  );
+  const unassignedRows = useMemo(
+    () => [...data.unassigned].sort(byDate(item => item.dueDate)),
+    [data.unassigned],
+  );
+  const myTargetRows = useMemo(
+    () => [...data.myTargets].sort(byRank(TARGET_STATUS_RANK, item => item.status)),
+    [data.myTargets],
+  );
+  const submissionRows = useMemo(
+    () => [...(submissions.data ?? [])].sort((a, b) => byDate<Submission>(item => item.createdAt)(b, a)),
+    [submissions.data],
+  );
+  const myProposalRows = useMemo(
+    () => [...data.myProposals].sort(byRank(PROPOSAL_RANK, item => item.status)),
+    [data.myProposals],
+  );
 
   const tabs = [
     { key: 'cap-nhat-lai', label: 'Cần cập nhật lại', count: data.revisionRequests?.length ?? 0, hot: Boolean(data.revisionRequests?.length), show: reporter || Boolean(data.revisionRequests?.length), work: true, children: <RevisionWork items={data.revisionRequests ?? []} /> },
     {
       key: 'bao-cao',
       label: 'Cần báo cáo',
-      count: data.needReport.length,
-      hot: data.needReport.some(target => target.missingPeriods.length > 0 && !target.pendingReport),
-      show: reporter || data.needReport.length > 0,
+      count: needReportRows.length,
+      hot: needReportRows.some(target => target.missingPeriods.length > 0 && !target.pendingReport),
+      show: reporter || needReportRows.length > 0,
       work: true,
       children: (
         <Table
           rowKey="id"
-          dataSource={data.needReport}
-          pagination={data.needReport.length > 20 ? { pageSize: 20 } : false}
+          dataSource={needReportRows}
+          pagination={needReportRows.length > 20 ? { current: reportPg.page, pageSize: reportPg.pageSize, onChange: reportPg.onChange } : false}
           scroll={{ x: 900 }}
           locale={{ emptyText: 'Không có chỉ tiêu cần báo cáo' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(target => target.code), render: (_, target) => targetTitle(target) },
+            serialColumn<MyWorkData['needReport'][number]>(reportPg.page, reportPg.pageSize),
+            { title: 'Chỉ tiêu', key: 'title', render: (_, target) => targetTitle(target) },
             {
               title: 'Kỳ cần báo cáo',
               key: 'periods',
               width: 280,
-              sorter: byNumber(target => target.missingPeriods.length),
-              sortDirections: NUMBER_FIRST,
-              defaultSortOrder: 'descend',
               render: (_, target) => (
                 <Space size={4} wrap>
                   {target.pendingReport && <Tag color="gold">Có báo cáo chờ duyệt</Tag>}
@@ -116,8 +151,8 @@ function Content({ data }: { data: MyWorkData }) {
                 </Space>
               ),
             },
-            { title: 'Hiện tại', key: 'value', width: 170, align: 'right', sorter: byNumber(target => target.currentValue), sortDirections: NUMBER_FIRST, render: (_, target) => <span className="num">{plan(target)}</span> },
-            { title: 'Tình trạng', key: 'status', width: 130, sorter: byRank(TARGET_STATUS_RANK, target => target.status), render: (_, target) => <StatusTag status={target.status} /> },
+            { title: 'Hiện tại', key: 'value', width: 170, align: 'right', render: (_, target) => <span className="num">{plan(target)}</span> },
+            { title: 'Tình trạng', key: 'status', width: 130, render: (_, target) => <StatusTag status={target.status} /> },
             {
               key: 'action',
               width: 110,
@@ -154,10 +189,11 @@ function Content({ data }: { data: MyWorkData }) {
           scroll={{ x: 760 }}
           locale={{ emptyText: 'Không có báo cáo bị trả lại' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(report => report.target.code), render: (_, report) => targetTitle(report.target) },
-            { title: 'Giá trị đã gửi', dataIndex: 'value', width: 130, align: 'right', sorter: byNumber(report => report.value), sortDirections: NUMBER_FIRST, render: value => <span className="num">{num(value)}</span> },
+            serialColumn<MyWorkData['rejectedReports'][number]>(),
+            { title: 'Chỉ tiêu', key: 'title', render: (_, report) => targetTitle(report.target) },
+            { title: 'Giá trị đã gửi', dataIndex: 'value', width: 130, align: 'right', render: value => <span className="num">{num(value)}</span> },
             { title: 'Lý do trả lại', dataIndex: 'reviewNote', render: value => <span className="tone-bad">{value || '—'}</span> },
-            { title: 'Lúc', dataIndex: 'reviewedAt', width: 130, sorter: byDate(report => report.reviewedAt), defaultSortOrder: 'descend', render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
+            { title: 'Lúc', dataIndex: 'reviewedAt', width: 130, render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
             {
               key: 'action',
               width: 120,
@@ -186,22 +222,22 @@ function Content({ data }: { data: MyWorkData }) {
     {
       key: 'de-xuat',
       label: 'Đề xuất chờ xử lý',
-      count: data.proposals.length,
-      hot: data.proposals.some(item => item.autoApproveAt && msUntil(item.autoApproveAt) <= 2 * DAY),
+      count: proposalRows.length,
+      hot: proposalRows.some(item => item.autoApproveAt && msUntil(item.autoApproveAt) <= 2 * DAY),
       show: can(user, FRAMEWORK_EDITORS) || role === 'MANAGER',
       work: true,
       children: (
         <Table
           rowKey="id"
-          dataSource={data.proposals}
+          dataSource={proposalRows}
           pagination={false}
           scroll={{ x: 820 }}
           locale={{ emptyText: 'Không có đề xuất chờ xử lý' }}
           columns={[
+            serialColumn<MyWorkData['proposals'][number]>(),
             {
               title: 'Đề xuất',
               key: 'name',
-              sorter: byText(item => item.name),
               render: (_, item) => (
                 <TitleCell
                   title={item.name}
@@ -210,9 +246,9 @@ function Content({ data }: { data: MyWorkData }) {
                 />
               ),
             },
-            { title: 'Trạng thái', dataIndex: 'status', width: 130, sorter: byRank(PROPOSAL_RANK, item => item.status), render: value => <Tag color={PROPOSAL_STATUS[value]?.color}>{PROPOSAL_STATUS[value]?.label ?? value}</Tag> },
-            { title: 'Tự thông qua', key: 'auto', width: 140, sorter: byDateNullsLast(item => item.autoApproveAt), defaultSortOrder: 'ascend', render: (_, item) => <Countdown at={item.autoApproveAt} /> },
-            { title: 'Tạo lúc', dataIndex: 'createdAt', width: 140, sorter: byDate(item => item.createdAt), render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
+            { title: 'Trạng thái', dataIndex: 'status', width: 130, render: value => <Tag color={PROPOSAL_STATUS[value]?.color}>{PROPOSAL_STATUS[value]?.label ?? value}</Tag> },
+            { title: 'Duyệt chỉ tiêu', key: 'auto', width: 140, render: (_, item) => <Countdown at={item.autoApproveAt} /> },
+            { title: 'Thời gian', dataIndex: 'createdAt', width: 140, render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
           ]}
         />
       ),
@@ -220,21 +256,22 @@ function Content({ data }: { data: MyWorkData }) {
     {
       key: 'giai-trinh',
       label: 'Giải trình',
-      count: data.explanations.length,
-      hot: data.explanations.length > 0,
-      show: reporter || data.explanations.length > 0,
+      count: explanationRows.length,
+      hot: explanationRows.length > 0,
+      show: reporter || explanationRows.length > 0,
       work: true,
       children: (
         <Table
           rowKey={target => target.request.id}
-          dataSource={data.explanations}
+          dataSource={explanationRows}
           pagination={false}
           scroll={{ x: 760 }}
           locale={{ emptyText: 'Không có yêu cầu giải trình' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', width: 320, sorter: byText(target => target.code), render: (_, target) => targetTitle(target) },
+            serialColumn<MyWorkData['explanations'][number]>(),
+            { title: 'Chỉ tiêu', key: 'title', width: 320, render: (_, target) => targetTitle(target) },
             { title: 'Nội dung yêu cầu', key: 'message', render: (_, target) => target.request.message },
-            { title: 'Hạn trả lời', key: 'due', width: 140, sorter: byDate(target => target.request.dueAt), defaultSortOrder: 'ascend', render: (_, target) => <Countdown at={target.request.dueAt} soon={DAY} /> },
+            { title: 'Hạn trả lời', key: 'due', width: 140, render: (_, target) => <Countdown at={target.request.dueAt} soon={DAY} /> },
             {
               key: 'action',
               width: 110,
@@ -254,21 +291,22 @@ function Content({ data }: { data: MyWorkData }) {
     {
       key: 'chua-giao',
       label: 'Chưa giao người',
-      count: data.unassigned.length,
+      count: unassignedRows.length,
       hot: false,
       show: can(user, SUPERVISORS),
       work: true,
       children: (
         <Table
           rowKey="id"
-          dataSource={data.unassigned}
-          pagination={data.unassigned.length > 20 ? { pageSize: 20 } : false}
+          dataSource={unassignedRows}
+          pagination={unassignedRows.length > 20 ? { current: unassignedPg.page, pageSize: unassignedPg.pageSize, onChange: unassignedPg.onChange } : false}
           scroll={{ x: 760 }}
           locale={{ emptyText: 'Mọi chỉ tiêu đã có người phụ trách' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(target => target.code), render: (_, target) => targetTitle(target) },
-            ...(isGlobal(user) ? [{ title: 'Phòng', key: 'dept', width: 220, sorter: byText<TargetBrief>(target => target.departmentName), render: (_: unknown, target: TargetBrief) => <DeptTag name={target.departmentName} color={target.departmentColor} /> }] : []),
-            { title: 'Hạn', dataIndex: 'dueDate', width: 120, sorter: byDate(target => target.dueDate), defaultSortOrder: 'ascend', render: value => date(value) },
+            serialColumn<TargetBrief>(unassignedPg.page, unassignedPg.pageSize),
+            { title: 'Chỉ tiêu', key: 'title', render: (_, target) => targetTitle(target) },
+            ...(isGlobal(user) ? [{ title: 'Phòng', key: 'dept', width: 220, render: (_: unknown, target: TargetBrief) => <DeptTag name={target.departmentName} color={target.departmentColor} /> }] : []),
+            { title: 'Hạn', dataIndex: 'dueDate', width: 120, render: value => date(value) },
             {
               key: 'action',
               width: 100,
@@ -286,23 +324,24 @@ function Content({ data }: { data: MyWorkData }) {
     {
       key: 'chi-tieu',
       label: 'Chỉ tiêu của tôi',
-      count: data.myTargets.length,
+      count: myTargetRows.length,
       hot: false,
       show: reporter,
       work: false,
       children: (
         <Table
           rowKey="id"
-          dataSource={data.myTargets}
-          pagination={data.myTargets.length > 20 ? { pageSize: 20 } : false}
+          dataSource={myTargetRows}
+          pagination={myTargetRows.length > 20 ? { current: myTargetsPg.page, pageSize: myTargetsPg.pageSize, onChange: myTargetsPg.onChange } : false}
           scroll={{ x: 860 }}
           locale={{ emptyText: 'Chưa được giao chỉ tiêu nào' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(target => target.code), render: (_, target) => targetTitle(target) },
-            { title: 'Hiện tại', key: 'value', width: 170, align: 'right', sorter: byNumber(target => target.currentValue), sortDirections: NUMBER_FIRST, render: (_, target) => <span className="num">{plan(target)}</span> },
-            { title: 'Tiến độ', key: 'progress', width: 150, sorter: byNumber(target => (target.kind === 'STAT' ? null : target.progress)), sortDirections: NUMBER_FIRST, render: (_, target) => (target.kind === 'STAT' ? <span className="muted">—</span> : <ProgressCell value={target.progress} status={target.status} />) },
-            { title: 'Tình trạng', key: 'status', width: 130, sorter: byRank(TARGET_STATUS_RANK, target => target.status), defaultSortOrder: 'ascend', render: (_, target) => <StatusTag status={target.status} /> },
-            { title: 'Báo cáo gần nhất', dataIndex: 'lastReportedAt', width: 150, sorter: byDate(target => target.lastReportedAt), render: value => (value ? <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> : <span className="muted">Chưa có</span>) },
+            serialColumn<TargetBrief>(myTargetsPg.page, myTargetsPg.pageSize),
+            { title: 'Chỉ tiêu', key: 'title', render: (_, target) => targetTitle(target) },
+            { title: 'Hiện tại', key: 'value', width: 170, align: 'right', render: (_, target) => <span className="num">{plan(target)}</span> },
+            { title: 'Tiến độ', key: 'progress', width: 150, render: (_, target) => (target.kind === 'STAT' ? <span className="muted">—</span> : <ProgressCell value={target.progress} status={target.status} />) },
+            { title: 'Tình trạng', key: 'status', width: 130, render: (_, target) => <StatusTag status={target.status} /> },
+            { title: 'Báo cáo gần nhất', dataIndex: 'lastReportedAt', width: 150, render: value => (value ? <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> : <span className="muted">Chưa có</span>) },
           ]}
         />
       ),
@@ -310,7 +349,7 @@ function Content({ data }: { data: MyWorkData }) {
     {
       key: 'da-gui',
       label: 'Báo cáo đã gửi',
-      count: submissions.data?.length ?? 0,
+      count: submissionRows.length,
       hot: false,
       show: reporter,
       work: false,
@@ -318,16 +357,17 @@ function Content({ data }: { data: MyWorkData }) {
         <Table
           rowKey="id"
           loading={submissions.isLoading}
-          dataSource={submissions.data ?? []}
-          pagination={(submissions.data?.length ?? 0) > 20 ? { pageSize: 20 } : false}
+          dataSource={submissionRows}
+          pagination={submissionRows.length > 20 ? { current: submissionsPg.page, pageSize: submissionsPg.pageSize, onChange: submissionsPg.onChange } : false}
           scroll={{ x: 860 }}
           locale={{ emptyText: 'Chưa gửi báo cáo nào' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(row => row.target.code), render: (_, row) => targetTitle(row.target, row.periodKey ? periodLabel(row.periodKey) : undefined) },
-            { title: 'Giá trị', key: 'value', width: 140, align: 'right', sorter: byNumber(row => row.value), sortDirections: NUMBER_FIRST, render: (_, row) => <span className="num">{row.valueText || `${num(row.value)} ${row.target.unit}`}</span> },
-            { title: 'Kết quả', key: 'status', width: 130, sorter: byRank(REVIEW_RANK, row => row.reviewStatus), render: (_, row) => <ReviewTag status={row.reviewStatus} auto={row.autoApproved} /> },
+            serialColumn<Submission>(submissionsPg.page, submissionsPg.pageSize),
+            { title: 'Chỉ tiêu', key: 'title', render: (_, row) => targetTitle(row.target, row.periodKey ? periodLabel(row.periodKey) : undefined) },
+            { title: 'Giá trị', key: 'value', width: 140, align: 'right', render: (_, row) => <span className="num">{row.valueText || `${num(row.value)} ${row.target.unit}`}</span> },
+            { title: 'Kết quả', key: 'status', width: 130, render: (_, row) => <ReviewTag status={row.reviewStatus} auto={row.autoApproved} /> },
             { title: 'Ghi chú duyệt', dataIndex: 'reviewNote', render: (value, row) => value || (row.reviewer ? row.reviewer.fullName : <span className="muted">—</span>) },
-            { title: 'Gửi lúc', dataIndex: 'createdAt', width: 150, sorter: byDate(row => row.createdAt), defaultSortOrder: 'descend', render: value => dateTime(value) },
+            { title: 'Gửi lúc', dataIndex: 'createdAt', width: 150, render: value => dateTime(value) },
           ]}
         />
       ),
@@ -335,20 +375,21 @@ function Content({ data }: { data: MyWorkData }) {
     {
       key: 'de-xuat-cua-toi',
       label: 'Đề xuất của tôi',
-      count: data.myProposals.length,
+      count: myProposalRows.length,
       hot: false,
-      show: reporter || role === 'CLERK' || data.myProposals.length > 0,
+      show: reporter || role === 'CLERK' || myProposalRows.length > 0,
       work: false,
       children: (
         <Table
           rowKey="id"
-          dataSource={data.myProposals}
+          dataSource={myProposalRows}
           pagination={false}
           scroll={{ x: 760 }}
           locale={{ emptyText: 'Chưa có đề xuất' }}
           columns={[
-            { title: 'Đề xuất', key: 'name', sorter: byText(item => item.name), render: (_, item) => <TitleCell title={item.name} sub={fromNow(item.createdAt)} to={`/admin/proposals?id=${item.id}`} /> },
-            { title: 'Trạng thái', dataIndex: 'status', width: 130, sorter: byRank(PROPOSAL_RANK, item => item.status), defaultSortOrder: 'ascend', render: value => <Tag color={PROPOSAL_STATUS[value]?.color}>{PROPOSAL_STATUS[value]?.label ?? value}</Tag> },
+            serialColumn<MyWorkData['myProposals'][number]>(),
+            { title: 'Đề xuất', key: 'name', render: (_, item) => <TitleCell title={item.name} sub={fromNow(item.createdAt)} to={`/admin/proposals?id=${item.id}`} /> },
+            { title: 'Trạng thái', dataIndex: 'status', width: 130, render: value => <Tag color={PROPOSAL_STATUS[value]?.color}>{PROPOSAL_STATUS[value]?.label ?? value}</Tag> },
             {
               title: 'Kết quả',
               key: 'result',

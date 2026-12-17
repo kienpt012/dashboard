@@ -23,6 +23,21 @@ body {
   text-wrap: pretty;
 }
 
+.brand-mark-logo {
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  padding: 0;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
 a {
   color: var(--ioc-color-primary);
 }
@@ -582,13 +597,39 @@ h1.ant-typography {
   line-height: 1.45;
 }
 
-.feed-body>a:hover {
+.feed-body .feed-title {
+  color: var(--ioc-color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.feed-body .feed-status {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ioc-color-text-secondary);
+}
+
+.feed-body>a:hover,
+.feed-body .feed-title:hover {
   color: var(--ioc-color-primary);
 }
 
 .feed-meta {
   font-size: 12px;
   color: var(--ioc-color-text-tertiary);
+}
+
+.feed-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 2px;
+}
+
+.feed-tags .ant-tag {
+  margin-inline-end: 0;
 }
 
 /* Biểu đồ vành khăn có chú giải */
@@ -712,6 +753,18 @@ a.donut-row:hover {
 .table-filters {
   padding: 14px 16px 2px;
   border-bottom: 1px solid var(--ioc-color-border-secondary);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 12px;
+}
+
+.filter-chips .ant-tag {
+  margin-inline-end: 0;
 }
 
 .form-more.ant-collapse>.ant-collapse-item>.ant-collapse-header {

@@ -201,7 +201,7 @@ export async function recomputeTargets(
     },
     select: {
       id: true, code: true, title: true, kind: true, year: true, formula: true, version: true, currentValue: true,
-      targetValue: true, direction: true, dueDate: true, frequency: true, lastReportedAt: true, departmentId: true, parentId: true,
+      targetValue: true, targetText: true, direction: true, dueDate: true, frequency: true, lastReportedAt: true, departmentId: true, parentId: true,
     },
   });
   const relevant = candidates.filter(target => {
@@ -227,7 +227,7 @@ export async function recomputeTargets(
     outcomes.push({ targetId: target.id, code: target.code, title: target.title, previousValue: target.currentValue, value, changed, warnings: result.warnings });
     if (!changed || value === null) continue;
     const evaluation = evaluateTarget({
-      targetValue: target.targetValue,
+      targetValue: target.targetValue, targetText: target.targetText,
       currentValue: value,
       direction: target.direction,
       dueDate: target.dueDate,
@@ -308,7 +308,7 @@ export async function rollupParents(prisma: PrismaService, parentIds: string[], 
       const weights = parent.children.reduce((sum, child) => sum + child.weight, 0) || 1;
       const progress = parent.children.reduce((sum, child) => {
         const metric = evaluateTarget({
-          targetValue: child.targetValue, currentValue: child.currentValue, direction: child.direction,
+          targetValue: child.targetValue, targetText: child.targetText, currentValue: child.currentValue, direction: child.direction,
           dueDate: child.dueDate, riskThreshold: threshold, hasReport: Boolean(child.lastReportedAt), kind: child.kind,
         });
         return sum + metric.progress * child.weight;
@@ -318,7 +318,7 @@ export async function rollupParents(prisma: PrismaService, parentIds: string[], 
     value = Math.round(value * 100) / 100;
     if (value === parent.currentValue && parent.lastReportedAt) continue;
     const evaluation = evaluateTarget({
-      targetValue: parent.targetValue, currentValue: value, direction: parent.direction, dueDate: parent.dueDate,
+      targetValue: parent.targetValue, targetText: parent.targetText, currentValue: value, direction: parent.direction, dueDate: parent.dueDate,
       riskThreshold: threshold, hasReport: true, kind: parent.kind,
     });
     const now = new Date();

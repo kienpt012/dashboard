@@ -59,6 +59,26 @@ function lastDayValid(year: number, month: number, day: number) {
   return month >= 1 && month <= 12 && day >= 1 && day <= new Date(Date.UTC(year, month, 0)).getUTCDate();
 }
 
+/** Phụ lục bảng có thể đặt chú thích kèm theo ở cuối lớp chữ của mỗi trang.
+ * Chỉ gợi ý căn cứ chung khi các chú thích quyết định của UBND thống nhất. */
+export function appendixDecision(pages: { text: string }[]) {
+  let result: { docNumber: string; issuedBy: string } | null = null;
+  for (const page of pages) {
+    const text = page.text.normalize('NFC').replace(/\s+/gu, ' ');
+    const pattern = /\(\s*Kèm theo Quyết định số (\d+\/QĐ-UBND) ngày \d{1,2} tháng \d{1,2} năm \d{4} của ((?:Ủy ban nhân dân|UBND) [^()]{2,100})\)/giu;
+    for (const match of text.matchAll(pattern)) {
+      const docNumber = match[1].toUpperCase(), issuedBy = match[2].trim();
+      if (result && (result.docNumber !== docNumber || result.issuedBy.toLowerCase() !== issuedBy.toLowerCase())) return null;
+      result = { docNumber, issuedBy };
+    }
+  }
+  return result;
+}
+
+export function isProvincialIssuer(issuer?: string | null) {
+  return /^(?:Ủy ban nhân dân|UBND)\s+(?:tỉnh|thành phố)\s+\S/iu.test(issuer?.trim() ?? '');
+}
+
 /** Đọc loại, số ký hiệu và ngày ban hành từ phần đầu văn bản (trang 1). */
 export function detectDocumentMeta(firstPageText: string | null | undefined): DocumentMeta {
   const text = (firstPageText ?? '').normalize('NFC').slice(0, 4000);

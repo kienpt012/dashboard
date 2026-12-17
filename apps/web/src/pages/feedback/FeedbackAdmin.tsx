@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { Metric, TitleCell } from '@/components/Data';
+import { Metric, serialColumn, TitleCell } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError, PageSkeleton } from '@/components/States';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -453,8 +453,6 @@ export default function FeedbackAdmin() {
   const [category, setCategory] = useState<string>();
   const [departmentId, setDepartmentId] = useState<string>();
   const [scope, setScope] = useState<'all' | 'mine' | 'reopen' | 'expired'>('all');
-  // Sắp xếp do máy chủ thực hiện trên toàn bộ kết quả, không chỉ trang đang xem.
-  const [sort, setSort] = useState<{ key: string; order: 'ascend' | 'descend' | null }>({ key: 'createdAt', order: 'descend' });
   const departments = useDepartments();
   const selectedId = params.get('id');
 
@@ -468,11 +466,10 @@ export default function FeedbackAdmin() {
     reopenRequested: scope === 'reopen' ? true : undefined,
     waitingCitizenExpired: scope === 'expired' ? true : undefined,
   };
-  const list = useApi<FeedbackListResponse>(`/feedbacks${query({ ...filters, page, pageSize: 20, sort: sort.order ? `${sort.key}:${sort.order === 'ascend' ? 'asc' : 'desc'}` : undefined })}`, {
+  const list = useApi<FeedbackListResponse>(`/feedbacks${query({ ...filters, page, pageSize: 20, sort: 'createdAt:desc' })}`, {
     keepPrevious: true,
     refetchInterval: 120_000,
   });
-  const sortOrder = (key: string) => (sort.key === key ? sort.order : null);
   const stats = useApi<FeedbackStats>(`/feedbacks/stats${query({ departmentId: global ? departmentId : undefined })}`, { refetchInterval: 120_000 });
   const s = stats.data;
 
@@ -566,17 +563,12 @@ export default function FeedbackAdmin() {
             pagination={{ current: page, pageSize: 20, total: list.data?.total ?? 0, onChange: setPage, showSizeChanger: false, showTotal: total => `${num(total)} hồ sơ` }}
             onRow={item => ({ onClick: () => setParams({ id: item.id }, { replace: true }), className: 'link-row' })}
             locale={{ emptyText: 'Không có phản ánh' }}
-            onChange={(_pagination, _filters, sorter, extra) => {
-              if (extra.action !== 'sort') return;
-              const next = Array.isArray(sorter) ? sorter[0] : sorter;
-              setSort({ key: String(next?.columnKey ?? 'createdAt'), order: next?.order ?? null });
-              setPage(1);
-            }}
             columns={[
-              { title: 'Phản ánh', key: 'title', sorter: true, sortOrder: sortOrder('title'), render: (_, item) => <TitleCell title={item.title} /> },
+              serialColumn<Feedback>(page, 20),
+              { title: 'Phản ánh', key: 'title', render: (_, item) => <TitleCell title={item.title} /> },
               { title: 'Lĩnh vực', key: 'category', dataIndex: 'category', width: 170, render: (value: Feedback['category']) => <Tag color={FEEDBACK_CATEGORY_COLOR[value]}>{FEEDBACK_CATEGORY[value]}</Tag> },
-              { title: 'Ưu tiên', key: 'priority', dataIndex: 'priority', width: 110, sorter: true, sortOrder: sortOrder('priority'), sortDirections: ['descend', 'ascend'], render: (value: Feedback['priority']) => <Tag color={FEEDBACK_PRIORITY[value].color}>{FEEDBACK_PRIORITY[value].label}</Tag> },
-              { title: 'Trạng thái', key: 'status', dataIndex: 'status', width: 190, sorter: true, sortOrder: sortOrder('status'), render: (value: Feedback['status'], item) => <Flex vertical align="start" gap={4}><Tag color={FEEDBACK_STATUS[value].color}>{FEEDBACK_STATUS[value].label}</Tag>{item.reopenRequestedAt && <Tag color="orange">Đề nghị xem xét lại</Tag>}</Flex> },
+              { title: 'Ưu tiên', key: 'priority', dataIndex: 'priority', width: 110, render: (value: Feedback['priority']) => <Tag color={FEEDBACK_PRIORITY[value].color}>{FEEDBACK_PRIORITY[value].label}</Tag> },
+              { title: 'Trạng thái', key: 'status', dataIndex: 'status', width: 190, render: (value: Feedback['status'], item) => <Flex vertical align="start" gap={4}><Tag color={FEEDBACK_STATUS[value].color}>{FEEDBACK_STATUS[value].label}</Tag>{item.reopenRequestedAt && <Tag color="orange">Đề nghị xem xét lại</Tag>}</Flex> },
               {
                 title: 'Đơn vị xử lý',
                 key: 'dept',
@@ -602,7 +594,7 @@ export default function FeedbackAdmin() {
                   );
                 },
               },
-              { title: 'Tiếp nhận', key: 'createdAt', dataIndex: 'createdAt', width: 120, sorter: true, sortOrder: sortOrder('createdAt'), sortDirections: ['descend', 'ascend'], render: value => <Tooltip title={`${dateTime(value)} · ${fromNow(value)}`}>{date(value)}</Tooltip> },
+              { title: 'Tiếp nhận', key: 'createdAt', dataIndex: 'createdAt', width: 120, render: value => <Tooltip title={`${dateTime(value)} · ${fromNow(value)}`}>{date(value)}</Tooltip> },
             ]}
           />
         )}

@@ -3,6 +3,7 @@ import { Alert, App, Badge, Button, Checkbox, Drawer, Empty, Form, Input, Modal,
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
+import { serialColumn, useTablePagination } from '@/components/Data';
 import { DocumentViewer } from '@/components/DocumentViewer';
 import { useAction, useApi } from '@/hooks/useApi';
 import { http } from '@/lib/api';
@@ -137,10 +138,12 @@ export function SentNotesWidget() {
   const { modal } = App.useApp();
   const [open, setOpen] = useState(false);
   const [conversation, setConversation] = useState<string | null>(null);
+  const pg = useTablePagination(10);
   const recall = useAction((id: string) => http.post(`/workspace/notes/${id}/recall`), { success: 'Đã thu hồi note', refresh: REFRESH });
   const rows = notes.data?.sent ?? [];
   return <div className="desk-sent-widget">{notes.error ? <Alert type="warning" title="Chưa tải được note đã dán" /> : notes.isLoading ? <Spin /> : !rows.length ? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa dán note" /> : <div className="desk-sent-list">{rows.slice(0, 5).map(n => <button key={n.id} onClick={() => { setOpen(true); }}><strong>{n.target?.title || n.content}</strong><span>{n.recipients.length} người nhận · {n.recipients.filter(r => r.seenAt).length} đã xem · {n.recipients.filter(r => r.doneAt).length} đã xong</span>{n.recalledAt && <Tag>Đã thu hồi</Tag>}</button>)}</div>}<Button size="small" onClick={() => setOpen(true)}>Note đã dán</Button>
-    <Drawer title="Note đã dán" open={open} onClose={() => setOpen(false)} size={900}><Table rowKey="id" dataSource={rows} pagination={{ pageSize: 10 }} scroll={{ x: 650 }} columns={[
+    <Drawer title="Note đã dán" open={open} onClose={() => setOpen(false)} size={900}><Table rowKey="id" dataSource={rows} pagination={rows.length > 10 ? { current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange } : false} scroll={{ x: 650 }} columns={[
+      serialColumn<DeskNote>(pg.page, pg.pageSize),
       { title: 'Nội dung', render: (_, n) => <div className="desk-sent-content">{n.target && <Link to={`/admin/targets/${n.target.id}`}>{n.target.title}</Link>}<p>{n.content}</p><small>{dateTime(n.createdAt)}</small></div> },
       { title: 'Theo dõi', width: 240, render: (_, n) => <div>{n.recipients.map(r => <div className="desk-recipient-status" key={r.userId}><strong>{r.user.fullName}</strong><small>{r.seenAt ? `Đã xem ${dateTime(r.seenAt)}` : 'Chưa xem'}</small>{r.doneAt && <small>Đã xong {dateTime(r.doneAt)}</small>}</div>)}</div> },
       { title: 'Thao tác', width: 150, render: (_, n) => <Space orientation="vertical"><Button size="small" icon={<CommentOutlined />} onClick={() => setConversation(n.id)}>Trả lời</Button>{n.recalledAt ? <Tag>Đã thu hồi</Tag> : <Button size="small" danger icon={<UndoOutlined />} loading={recall.isPending} onClick={() => modal.confirm({ title: 'Thu hồi note?', content: 'Note sẽ được gỡ khỏi bàn của người nhận.', okText: 'Thu hồi', cancelText: 'Hủy', onOk: () => recall.mutateAsync(n.id) })}>Thu hồi</Button>}</Space> },
