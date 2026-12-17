@@ -48,6 +48,4 @@ export function byRank<T, K extends string>(order: readonly K[], get: Get<T, K |
 
 /** Tình trạng chỉ tiêu, nặng nhất trước. */
 export const TARGET_STATUS_RANK: TargetStatusKey[] = ['OVERDUE', 'AT_RISK', 'NOT_STARTED', 'ON_TRACK', 'COMPLETED'];
-
-/** Cột số: lần bấm đầu xếp lớn trước. */
-export const NUMBER_FIRST = ['descend', 'ascend'] as ('descend' | 'ascend')[];
+

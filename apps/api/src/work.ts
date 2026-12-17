@@ -132,11 +132,6 @@ export async function leaderIds(tx: Pick<WorkClient, 'user'>): Promise<string[]>
   return admins.map(user => user.id);
 }
 
-export async function clerkIds(tx: WorkClient): Promise<string[]> {
-  const clerks = await tx.user.findMany({ where: { role: Role.CLERK, isActive: true }, select: { id: true } });
-  return clerks.map(user => user.id);
-}
-
 /** Ngày theo giờ Việt Nam dạng YYYY-MM-DD — dùng làm hậu tố khóa chống nhắc trùng trong ngày. */
 export function vietnamDayKey(now: Date = new Date()): string {
   return new Date(now.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);

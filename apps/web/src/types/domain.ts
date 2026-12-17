@@ -8,24 +8,10 @@ export type Frequency='MONTHLY'|'QUARTERLY'|'SEMIANNUAL'|'YEARLY';
 export type DirectiveKind='KE_HOACH'|'CHUONG_TRINH'|'THONG_BAO_KET_LUAN'|'CONG_VAN'|'QUYET_DINH'|'NGHI_QUYET'|'CHI_THI'|'BAO_CAO'|'KHAC';
 export type EvaluationResult='EXCEEDED'|'ACHIEVED'|'PARTIAL'|'NOT_ACHIEVED';
 
-export const frameworkKindLabels:Record<FrameworkKind,string>={
-  PLAN:'Kế hoạch – thực hiện',
-  SCORE:'Chấm điểm',
-  TASK:'Nhiệm vụ',
-  STAT:'Thống kê',
-};
-
 export const issuingLevelLabels:Record<IssuingLevel,string>={
   CENTRAL:'Trung ương giao',
   PROVINCE:'Tỉnh/Thành phố giao',
   LOCAL:'Phường giao',
-};
-
-export const frequencyLabels:Record<Frequency,string>={
-  MONTHLY:'Hằng tháng',
-  QUARTERLY:'Hằng quý',
-  SEMIANNUAL:'6 tháng',
-  YEARLY:'Hằng năm',
 };
 
 export const directiveKindLabels:Record<DirectiveKind,string>={
@@ -38,13 +24,6 @@ export const directiveKindLabels:Record<DirectiveKind,string>={
   CHI_THI:'Chỉ thị',
   BAO_CAO:'Báo cáo',
   KHAC:'Văn bản khác',
-};
-
-export const evaluationLabels:Record<EvaluationResult,{label:string;tone:'ok'|'info'|'warn'|'bad'}>={
-  EXCEEDED:{label:'Vượt',tone:'ok'},
-  ACHIEVED:{label:'Đạt',tone:'info'},
-  PARTIAL:{label:'Đạt một phần',tone:'warn'},
-  NOT_ACHIEVED:{label:'Không đạt',tone:'bad'},
 };
 
 export type FrameworkSummary={

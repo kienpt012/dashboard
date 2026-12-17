@@ -108,20 +108,3 @@ export function PublicShell({ children, title, width, footer = true }: { childre
     </ConfigProvider>
   );
 }
-
-/** Tiêu đề khu vực trong trang công khai. */
-export function PublicSection({ title, extra, children, id, tone }: { title?: ReactNode; extra?: ReactNode; children: ReactNode; id?: string; tone?: 'alt' }) {
-  return (
-    <section className={`pub-section${tone ? ` ${tone}` : ''}`} id={id}>
-      <div className="pub-container">
-        {(title || extra) && (
-          <div className="pub-section-head">
-            {title && <h2>{title}</h2>}
-            {extra}
-          </div>
-        )}
-        {children}
-      </div>
-    </section>
-  );
-}

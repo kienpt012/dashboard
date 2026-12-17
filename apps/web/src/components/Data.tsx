@@ -1,4 +1,4 @@
-import { Progress, Select, Tooltip, Typography, type TableColumnsType } from 'antd';
+import { Progress, Select, Tooltip, type TableColumnsType } from 'antd';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { currentYear, num, pct } from '@/lib/format';
@@ -29,19 +29,6 @@ export function DistBar({ counts, total, width }: { counts: Partial<Record<Targe
         ))}
       </div>
     </Tooltip>
-  );
-}
-
-export function StatusLegend() {
-  return (
-    <div className="legend">
-      {STATUS_ORDER.map(key => (
-        <span key={key}>
-          <i style={{ background: STATUS[key].hex }} />
-          {STATUS[key].label}
-        </span>
-      ))}
-    </div>
   );
 }
 
@@ -93,10 +80,6 @@ export function TitleCell({ title, sub, to }: { title: ReactNode; sub?: ReactNod
       {sub && <span>{sub}</span>}
     </div>
   );
-}
-
-export function Muted({ children }: { children: ReactNode }) {
-  return <Typography.Text type="secondary">{children}</Typography.Text>;
 }
 
 /** Cột số thứ tự dùng chung cho các bảng liệt kê/chỉ tiêu (tự cộng dồn theo trang). */
