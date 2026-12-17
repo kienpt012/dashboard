@@ -187,7 +187,7 @@ function DossierView({ d }: { d: DossierData }) {
               </Tooltip>
             ) : (
               <Button type="primary" icon={<SendOutlined />} onClick={() => setReporting({})}>
-                {d.kind === 'TASK' ? 'Báo cáo kết quả' : me.role === 'ADMIN' ? 'Quản trị ghi nhận' : 'Báo cáo số liệu'}
+                {d.kind === 'TASK' ? 'Báo cáo kết quả' : 'Báo cáo số liệu'}
               </Button>
             ))}
         </>

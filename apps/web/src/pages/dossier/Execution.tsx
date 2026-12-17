@@ -35,7 +35,6 @@ export function ReportModal({ open, presetPeriod, onClose }: { open: boolean; pr
   const [form] = Form.useForm<ReportValues>();
   const [files, setFiles] = useState<File[]>([]);
   const [saving, setSaving] = useState(false);
-  const leader = me.role === 'ADMIN';
   const periodKey = Form.useWatch('periodKey', form);
   const value = Form.useWatch('value', form);
 
@@ -74,7 +73,7 @@ export function ReportModal({ open, presetPeriod, onClose }: { open: boolean; pr
         if (failures.length) message.warning(`Chưa tải được: ${failures.join('; ')}`);
       }
       return response;
-    }, leader ? 'Đã ghi nhận số liệu' : 'Đã gửi báo cáo, chờ duyệt');
+    }, 'Đã gửi báo cáo, chờ duyệt');
     setSaving(false);
     if (result) onClose();
   }
@@ -85,7 +84,7 @@ export function ReportModal({ open, presetPeriod, onClose }: { open: boolean; pr
       open={open}
       onCancel={onClose}
       onOk={() => form.submit()}
-      okText={leader ? 'Quản trị ghi nhận' : 'Gửi báo cáo'}
+      okText="Gửi báo cáo"
       okButtonProps={{ icon: <SendOutlined /> }}
       confirmLoading={saving}
       width={680}
@@ -123,7 +122,7 @@ export function ReportModal({ open, presetPeriod, onClose }: { open: boolean; pr
           rules={[
             ({ getFieldValue }) => ({
               validator: (_, current: string | undefined) =>
-                leader || current?.trim() || getFieldValue('note')?.trim() ? Promise.resolve() : Promise.reject(new Error('Ghi nguồn số liệu hoặc ghi chú')),
+                current?.trim() || getFieldValue('note')?.trim() ? Promise.resolve() : Promise.reject(new Error('Ghi nguồn số liệu hoặc ghi chú')),
             }),
           ]}
         >

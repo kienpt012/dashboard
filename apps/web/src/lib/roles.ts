@@ -8,7 +8,7 @@ export const roleLabel: Record<Role, string> = {
   ADMIN: 'Quản trị hệ thống',
   LEADER: 'Lãnh đạo UBND',
   CLERK: 'Văn thư',
-  MANAGER: 'Trưởng phòng',
+  MANAGER: 'Thủ trưởng đơn vị',
   STAFF: 'Chuyên viên',
   VIEWER: 'Người xem',
 };
@@ -17,11 +17,13 @@ export const ALL: readonly Role[] = ROLES;
 export const WORKING: readonly Role[] = ['ADMIN', 'LEADER', 'CLERK', 'MANAGER', 'STAFF'];
 export const GLOBAL: readonly Role[] = ['ADMIN', 'LEADER', 'CLERK'];
 export const LEADERSHIP: readonly Role[] = ['ADMIN', 'LEADER'];
-export const APPROVERS: readonly Role[] = ['ADMIN', 'LEADER', 'MANAGER'];
+// Duyệt nghiệp vụ (báo cáo, đề xuất, đánh giá): lãnh đạo UBND và thủ trưởng đơn vị. Quản trị hệ thống chỉ xem.
+export const APPROVERS: readonly Role[] = ['LEADER', 'MANAGER'];
 export const SUPERVISORS: readonly Role[] = ['ADMIN', 'LEADER', 'MANAGER'];
-// Lãnh đạo xem và duyệt; quản trị được ghi nhận số liệu khởi tạo.
-export const REPORTERS: readonly Role[] = ['ADMIN', 'MANAGER', 'STAFF'];
-export const IMPORTERS: readonly Role[] = REPORTERS;
+// Báo cáo kết quả kỳ: thủ trưởng và chuyên viên của đơn vị phụ trách.
+export const REPORTERS: readonly Role[] = ['MANAGER', 'STAFF'];
+// Nhập Excel: thêm quản trị để nạp số liệu khởi tạo khi triển khai.
+export const IMPORTERS: readonly Role[] = ['ADMIN', 'MANAGER', 'STAFF'];
 export const FRAMEWORK_EDITORS: readonly Role[] = ['ADMIN', 'LEADER', 'CLERK'];
 export const DATASET_ADMINS: readonly Role[] = ['ADMIN', 'LEADER', 'CLERK'];
 export const ADMINS: readonly Role[] = ['ADMIN'];

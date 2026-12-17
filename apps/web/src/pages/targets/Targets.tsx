@@ -168,7 +168,7 @@ export default function Targets() {
 
   function rowMenu(target: Target): MenuProps['items'] {
     const items: MenuProps['items'] = [{ key: 'open', icon: <FolderOpenOutlined />, label: 'Mở hồ sơ', onClick: () => navigate(`/admin/targets/${target.id}`) }];
-    if (can(user, REPORTERS) && (user.role === 'ADMIN' || (user.departmentId === target.department.id && (user.role === 'MANAGER' || target.assigneeId === user.id))) && target.valueSource === 'MANUAL' && !target.isArchived) {
+    if (can(user, REPORTERS) && user.departmentId === target.department.id && (user.role === 'MANAGER' || target.assigneeId === user.id) && target.valueSource === 'MANUAL' && !target.isArchived) {
       items.push({ key: 'report', icon: <EditOutlined />, label: 'Báo cáo số liệu', onClick: () => navigate(`/admin/targets/${target.id}?bao-cao=1`) });
     }
     if (!leader) return items;

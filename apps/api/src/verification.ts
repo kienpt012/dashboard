@@ -63,7 +63,7 @@ type Sheet = Prisma.VerificationSheetGetPayload<{ select: typeof selectSheet }>;
 
 type Review = { checks: CheckRow[]; sourceChecked: boolean; missing: string };
 const labels = {
-  SUBMITTED: 'Chờ Chánh Văn phòng duyệt', DISPATCHED: 'Đã duyệt chuyển', RECEIVED: 'Đã tiếp nhận',
+  SUBMITTED: 'Chờ Lãnh đạo Văn phòng duyệt', DISPATCHED: 'Đã duyệt chuyển', RECEIVED: 'Đã tiếp nhận',
   CHECKING: 'Đang đối chiếu', REVIEWED: 'Đã gửi kết quả đối chiếu', CORRECTION: 'Kiến nghị sửa bảng',
   RETURNED: 'Đã trả Văn thư sửa', FINALIZED: 'Đã chốt',
 } satisfies Record<VerificationStage, string>;
@@ -95,7 +95,7 @@ async function officeIds(tx: Tx) {
     where: { role: Role.MANAGER, isActive: true, department: { kind: 'OFFICE', isActive: true } },
     select: { id: true },
   });
-  if (!staff.length) throw new BadRequestException('Chưa có Chánh Văn phòng đang hoạt động');
+  if (!staff.length) throw new BadRequestException('Chưa có Lãnh đạo Văn phòng (Chánh hoặc Phó Chánh) đang hoạt động');
   return staff.map(user => user.id);
 }
 

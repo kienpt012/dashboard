@@ -779,7 +779,7 @@ export class CandidateSheetController {
     }
     const document = await this.loadDocument(id, actor);
     if (document.verificationRequired && (submitRaw === '1' || submitRaw === 'true')) {
-      throw new ConflictException('Lưu hiệu chỉnh rồi trình từng bảng cho Chánh Văn phòng');
+      throw new ConflictException('Lưu hiệu chỉnh rồi trình từng bảng cho Lãnh đạo Văn phòng');
     }
     const workbook = new ExcelJS.Workbook();
     try {

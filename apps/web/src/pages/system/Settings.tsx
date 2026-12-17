@@ -75,7 +75,7 @@ function SettingsForm({ data }: { data: Settings }) {
     <Form form={form} layout="vertical" onFinish={values => save.mutate(values)}>
       <Card title="Phân việc" style={{ marginBottom: 16 }}>
         <Form.Item name="dispatchMode" label="Người phân việc cho phòng" rules={[{ required: true }]} style={{ maxWidth: 480, marginBottom: 0 }}>
-          <Select options={[{ value: 'LEADER', label: 'Lãnh đạo UBND' }, { value: 'OFFICE', label: 'Chánh Văn phòng' }]} />
+          <Select options={[{ value: 'LEADER', label: 'Lãnh đạo UBND' }, { value: 'OFFICE', label: 'Lãnh đạo Văn phòng' }]} />
         </Form.Item>
       </Card>
       <Row gutter={[16, 16]}>

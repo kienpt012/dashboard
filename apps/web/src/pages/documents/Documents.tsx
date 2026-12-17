@@ -205,7 +205,7 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
         <DocumentFields />
         {user.role === 'CLERK' && (
           <Form.Item name="verificationRequired" label="Đối chiếu theo đơn vị" valuePropName="checked"
-            className="span-2" extra="Trình Chánh Văn phòng, giao chuyên viên đối chiếu rồi Thủ trưởng chốt từng bảng Excel.">
+            className="span-2" extra="Trình Lãnh đạo Văn phòng, giao chuyên viên đối chiếu rồi Thủ trưởng chốt từng bảng Excel.">
             <Switch />
           </Form.Item>
         )}

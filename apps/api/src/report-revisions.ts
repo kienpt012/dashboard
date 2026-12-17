@@ -30,7 +30,7 @@ export class ReportRevisionsController {
   constructor(private readonly prisma: PrismaService, private readonly rateLimit: RateLimitService) {}
 
   @Post(':id/updates/:updateId/request-revision')
-  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER)
+  @Roles(Role.LEADER, Role.MANAGER)
   async request(@Req() req: any, @Param('id') id: string, @Param('updateId') updateId: string, @Body() dto: RequestReportRevisionDto) {
     const actor = getActor(req);
     this.rateLimit.consume('report-revision', actor.id, { limit: 20, windowMs: 60_000 });

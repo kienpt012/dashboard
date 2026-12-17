@@ -441,7 +441,7 @@ export class TargetsController {
       periodLabel: update.periodKey ? periodLabel(update.periodKey) : null,
       evidenceCount: _count.evidences,
       autoApproveAt: autoDays > 0 ? new Date(update.createdAt.getTime() + autoDays * 86_400_000) : null,
-      canReview: update.userId !== actor.id,
+      canReview: update.userId !== actor.id && actor.role !== Role.ADMIN,
     }));
   }
 
@@ -827,7 +827,7 @@ export class TargetsController {
 
   @Post(':id/progress')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.MANAGER, Role.STAFF)
+  @Roles(Role.MANAGER, Role.STAFF)
   async progress(@Param('id') id: string, @Body() dto: ProgressDto, @Req() req: any) {
     const actor = getActor(req);
     assertCanEnterProgress(actor);
@@ -1013,7 +1013,7 @@ export class TargetsController {
 
   @Patch('updates/:updateId/review')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER)
+  @Roles(Role.LEADER, Role.MANAGER)
   async review(@Req() req: any, @Param('updateId') updateId: string, @Body() dto: ReviewDto) {
     const actor = getActor(req);
     const departmentId = resolveDepartmentScope(actor);

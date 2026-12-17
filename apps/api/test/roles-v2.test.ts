@@ -7,6 +7,9 @@ import { DocumentsController } from '../src/documents';
 import { FeedbackController } from '../src/feedback';
 import { ImportController } from '../src/import';
 import { TargetsController } from '../src/targets';
+import { CandidatesController, canDecideCandidate } from '../src/candidates';
+import { DossierController } from '../src/dossier';
+import { ReportRevisionsController } from '../src/report-revisions';
 
 // Quyền của hai vai trò mới ở các phân hệ có từ bản 1 (D-014): lãnh đạo UBND chỉ xem và duyệt số liệu,
 // văn thư tiếp nhận văn bản và chuyển phản ánh nhưng không xử lý thay phòng chuyên môn, không báo cáo số liệu.
@@ -73,4 +76,22 @@ test('phạm vi dữ liệu: lãnh đạo, văn thư toàn địa phương; trư
   assert.equal(canSuperviseDepartment(actor(Role.CLERK), 'd2'), false);
   assert.equal(canSuperviseDepartment(actor(Role.MANAGER, 'd1'), 'd1'), true);
   assert.equal(canSuperviseDepartment(actor(Role.MANAGER, 'd1'), 'd2'), false);
+});
+
+// Quản trị hệ thống (A7) chỉ xem: không duyệt/đánh giá nghiệp vụ; lãnh đạo UBND và thủ trưởng đơn vị giữ quyền.
+test('quản trị hệ thống không được duyệt, đánh giá hay giao việc nghiệp vụ', () => {
+  const routes: [{ prototype: object }, string][] = [
+    [CandidatesController, 'approve'], [CandidatesController, 'merge'], [CandidatesController, 'reject'],
+    [TargetsController, 'review'], [TargetsController, 'progress'], [ReportRevisionsController, 'request'],
+    [DossierController, 'assign'], [DossierController, 'evaluate'], [DossierController, 'requestExplanation'],
+  ];
+  for (const [controller, method] of routes) {
+    assert.ok(!rolesOf(controller, method).includes(Role.ADMIN), `quản trị không được ${method}`);
+  }
+  for (const [controller, method] of routes.filter(([, method]) => method !== 'progress')) {
+    assert.ok(rolesOf(controller, method).includes(Role.LEADER), `lãnh đạo phải được ${method}`);
+  }
+  const proposal = { responsibleDepartmentId: 'd1', proposedById: 'someone' };
+  assert.equal(canDecideCandidate(actor(Role.ADMIN), proposal), false);
+  assert.equal(canDecideCandidate(actor(Role.LEADER), proposal), true);
 });
