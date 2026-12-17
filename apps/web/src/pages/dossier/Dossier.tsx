@@ -114,7 +114,7 @@ function DossierView({ d }: { d: DossierData }) {
   async function remind() {
     const result = await run(() => http.post<{ sent: number; message: string }>(`/targets/${d.id}/remind`));
     if (result) {
-      if (result.sent) message.success(d.assignee ? `Đã nhắc ${d.assignee.fullName}` : 'Đã nhắc trưởng phòng chủ trì');
+      if (result.sent) message.success(d.assignee ? `Đã nhắc ${d.assignee.fullName}` : 'Đã nhắc thủ trưởng đơn vị chủ trì');
       else message.info(result.message);
     }
   }
@@ -123,7 +123,7 @@ function DossierView({ d }: { d: DossierData }) {
     deskNote.item,
     ...(p.canAssign ? [{ key: 'assign', icon: <UserAddOutlined />, label: d.assignee ? 'Giao lại' : 'Giao chuyên viên', onClick: () => setPeople('assign') }] : []),
     ...(p.canTransfer ? [{ key: 'transfer', icon: <SwapOutlined />, label: 'Chuyển đồng nghiệp', onClick: () => setPeople('transfer') }] : []),
-    ...(p.canReturn ? [{ key: 'return', icon: <UndoOutlined />, label: 'Trả về trưởng phòng', onClick: () => setPeople('return') }] : []),
+    ...(p.canReturn ? [{ key: 'return', icon: <UndoOutlined />, label: 'Trả về thủ trưởng', onClick: () => setPeople('return') }] : []),
     ...(p.canAssign ? [{ key: 'remind', icon: <BellOutlined />, label: 'Nhắc việc', onClick: () => void remind() }] : []),
     ...(p.canRequestExplanation && !d.explanationRequests.some(item => item.status === 'OPEN') ? [{ key: 'explain', icon: <FileSearchOutlined />, label: 'Yêu cầu giải trình', onClick: () => setExplaining(true) }] : []),
   ];

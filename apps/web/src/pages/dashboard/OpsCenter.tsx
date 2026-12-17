@@ -220,7 +220,7 @@ function Departments({ data }: { data: Overview }) {
             column={{ xs: 1, md: 2, xl: 4 }}
             items={[
               {
-                label: 'Trưởng phòng',
+                label: 'Thủ trưởng đơn vị',
                 children: department.managers.length
                   ? department.managers.map(manager => `${manager.fullName} (${manager.lastLoginAt ? `đăng nhập ${fromNow(manager.lastLoginAt)}` : 'chưa đăng nhập'})`).join('; ')
                   : 'Chưa có',
@@ -251,7 +251,7 @@ function Departments({ data }: { data: Overview }) {
                     {department.name}
                   </span>
                 }
-                sub={manager ? manager.fullName : 'Chưa có trưởng phòng'}
+                sub={manager ? manager.fullName : 'Chưa có thủ trưởng'}
                 to={`/admin/targets?departmentId=${department.id}&year=${data.year}`}
               />
             );

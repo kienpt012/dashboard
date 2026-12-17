@@ -14,7 +14,7 @@ import { useDossier, useDossierRun } from './context';
 
 export type PeopleAction = 'assign' | 'transfer' | 'return';
 
-const ACTION_TITLE: Record<PeopleAction, string> = { assign: 'Giao chuyên viên phụ trách', transfer: 'Chuyển cho đồng nghiệp', return: 'Trả về trưởng phòng' };
+const ACTION_TITLE: Record<PeopleAction, string> = { assign: 'Giao chuyên viên phụ trách', transfer: 'Chuyển cho đồng nghiệp', return: 'Trả về thủ trưởng' };
 
 export function PeopleModal({ action, onClose }: { action: PeopleAction | null; onClose: () => void }) {
   const { d, me } = useDossier();
@@ -32,7 +32,7 @@ export function PeopleModal({ action, onClose }: { action: PeopleAction | null; 
     if (!action) return;
     setSaving(true);
     const body = action === 'assign' ? { assigneeId: values.userId, note: values.text?.trim() || undefined } : action === 'transfer' ? { toUserId: values.userId, reason: values.text?.trim() } : { reason: values.text?.trim() };
-    const done = await run(() => http.post(`/targets/${d.id}/${action}`, body), action === 'assign' ? 'Đã giao việc' : action === 'transfer' ? 'Đã chuyển việc' : 'Đã trả về trưởng phòng');
+    const done = await run(() => http.post(`/targets/${d.id}/${action}`, body), action === 'assign' ? 'Đã giao việc' : action === 'transfer' ? 'Đã chuyển việc' : 'Đã trả về thủ trưởng');
     setSaving(false);
     if (done !== undefined) onClose();
   }
@@ -40,7 +40,7 @@ export function PeopleModal({ action, onClose }: { action: PeopleAction | null; 
   return (
     <Modal title={action ? ACTION_TITLE[action] : ''} open={Boolean(action)} onCancel={onClose} onOk={() => form.submit()} okText="Xác nhận" confirmLoading={saving} width={520} destroyOnHidden>
       {action === 'transfer' && (
-        <Typography.Paragraph type="secondary">Còn {transfersLeft} lượt chuyển. Hết lượt chỉ được trả về trưởng phòng.</Typography.Paragraph>
+        <Typography.Paragraph type="secondary">Còn {transfersLeft} lượt chuyển. Hết lượt chỉ được trả về thủ trưởng.</Typography.Paragraph>
       )}
       <Form form={form} layout="vertical" requiredMark={false} onFinish={values => void submit(values)}>
         {action !== 'return' && (
@@ -217,7 +217,7 @@ export function ResponsibilityCard({ onAction }: { onAction: (action: PeopleActi
           ...(d.managers.length
             ? [
                 {
-                  label: 'Trưởng phòng',
+                  label: 'Thủ trưởng đơn vị',
                   children: d.managers.map(manager => manager.fullName).join(', '),
                 },
               ]
@@ -254,7 +254,7 @@ export function ResponsibilityCard({ onAction }: { onAction: (action: PeopleActi
           )}
           {p.canReturn && (
             <Button size="small" onClick={() => onAction('return')}>
-              Trả về trưởng phòng
+              Trả về thủ trưởng
             </Button>
           )}
         </Flex>

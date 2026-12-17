@@ -177,7 +177,7 @@ function Content({ data }: { data: Data }) {
               </span>
             ))
           ) : (
-            <span className="tone-warn">Chưa có trưởng phòng</span>
+            <span className="tone-warn">Chưa có thủ trưởng</span>
           )}
         </div>
       ),
