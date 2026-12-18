@@ -16,7 +16,9 @@ và bộ chỉ tiêu được chọn qua trình thiết lập, không viết c�
   55 chỉ tiêu thống kê cấp xã (Thông tư 148/2026/TT-BTC), mẫu KT-XH và chuyển đổi số (DTI) của TP.HCM.
 - **Hồ sơ chỉ tiêu ba phần**: chỉ đạo điều hành – thực hiện (số liệu theo kỳ, nguồn, minh chứng, giải trình) – đánh giá;
   chỉ tiêu cha–con; phiếu nguồn số liệu; dòng thời gian trách nhiệm.
-- **Kho dữ liệu** và **chỉ tiêu tự tính** bằng công thức khai báo, có dấu vết tới từng dòng dữ liệu; nhập Excel theo mẫu.
+- **Kho dữ liệu** và **chỉ tiêu tự tính** bằng công thức khai báo, có dấu vết tới từng dòng dữ liệu; nhập Excel theo mẫu;
+  **kết nối dữ liệu ngoài** — lấy số liệu theo chu kỳ từ LGSP (API đại diện, access token), API của hệ thống chuyên ngành
+  hoặc tệp JSON, XML, Excel, qua cùng bước kiểm tra với nhập Excel, có nhật ký kết nối.
 - **Văn bản chỉ đạo**: chương trình công tác, thông báo kết luận, kế hoạch… được phân rã thành nhiệm vụ giao cho phòng
   (người phân việc là lãnh đạo UBND hoặc Chánh Văn phòng tuỳ địa phương); bảng **việc theo tháng** của từng phòng, in được;
   thống kê thực hiện theo văn bản, phòng, tháng và xuất Excel.
@@ -36,7 +38,8 @@ và bộ chỉ tiêu được chọn qua trình thiết lập, không viết c�
 Tài liệu nghiệp vụ bản 2: [phân tích yêu cầu](docs/requirements/01-phan-tich-yeu-cau-khach-hang.md) ·
 [thiết kế](docs/requirements/02-thiet-ke-ioc-v2.md) · [góp ý sau báo cáo 10/2026](docs/requirements/05-gop-y-sau-bao-cao-2026-10.md) ·
 [quyết định D-009…D-039](docs/DECISIONS.md). Tài liệu theo mảng: [bàn làm việc số](docs/digital-workspace.md) ·
-[văn bản chỉ đạo](docs/van-ban-chi-dao.md) · [dự báo và quyền xem](docs/du-bao-va-quyen-xem.md).
+[văn bản chỉ đạo](docs/van-ban-chi-dao.md) · [dự báo và quyền xem](docs/du-bao-va-quyen-xem.md) ·
+[kết nối dữ liệu ngoài](docs/ket-noi-du-lieu.md).
 
 ## Cài đặt
 
@@ -66,7 +69,7 @@ Lần cài đầu mất khoảng 10 phút, chưa tính thời gian tải model. 
 
 ### Linux, macOS
 
-**Yêu cầu:** Docker Engine hoặc Docker Desktop có Compose v2.
+**Yêu cầu:** Docker Engine hoặc Docker Desktop có Compose v2.24 trở lên.
 
 ```bash
 git clone https://github.com/kienpt012/dashboard.git ioc && cd ioc
@@ -116,6 +119,15 @@ Mật khẩu: `DEMO_ADMIN_PASSWORD` (tài khoản `admin`) và `DEMO_USER_PASSWO
 3. Tạo tài khoản lãnh đạo, văn thư, trưởng phòng, chuyên viên; trưởng phòng giao chỉ tiêu cho chuyên viên.
 4. Bộ chỉ tiêu riêng của tỉnh chưa có trong thư viện: tạo bộ mới ở **Bộ chỉ tiêu** rồi nhập chỉ tiêu, hoặc bổ sung một
    mẫu trong `apps/api/src/templates/` (xem các mẫu có sẵn và test `apps/api/test/ioc-v2.test.ts`).
+
+## Kết nối dữ liệu ngoài
+
+Bảng của Kho dữ liệu lấy được số liệu từ LGSP, API của hệ thống chuyên ngành hoặc tệp đặt trong thư mục `du-lieu-ket-noi`
+(đổi bằng `CONNECTOR_FILE_HOST_DIR`). Mật khẩu, khoá của tài khoản kết nối ghi trong `.env.connectors` (sao chép từ
+`.env.connectors.example`, không đưa vào Git), không lưu trong CSDL. Máy chủ nội bộ hoặc dùng http phải có trong
+`CONNECTOR_ALLOWED_HOSTS`. Sửa xong chạy `docker compose up -d api`, rồi khai báo nguồn ở thẻ **Kết nối** của bảng
+(quản trị viên); nhật ký các lượt lấy xem ở **Dữ liệu › Kết nối dữ liệu**. Hướng dẫn đầy đủ:
+[kết nối dữ liệu ngoài](docs/ket-noi-du-lieu.md).
 
 ## Địa chỉ
 
@@ -200,6 +212,8 @@ cắm ngoài thì git trên máy mới có thể báo `dubious ownership`: chạ
 | API báo sai mật khẩu PostgreSQL | `POSTGRES_PASSWORD` phải khớp giá trị lúc tạo dữ liệu; nếu không cần dữ liệu cũ, chạy `start-ioc.cmd -ResetData` |
 | Clone lại và mất `.env` | Chạy `start-ioc.cmd`; cấu hình được khôi phục từ container cũ nếu container còn tồn tại |
 | Máy khác không đăng nhập được | Thêm `http://<IP>:<cổng>` vào `CORS_ORIGINS` trong `.env` rồi chạy lại |
+| Nguồn kết nối báo `HOST_NOT_ALLOWED` | Thêm tên máy chủ nguồn vào `CONNECTOR_ALLOWED_HOSTS` trong `.env`, chạy `docker compose up -d api` |
+| Nguồn kết nối báo thiếu biến `CONNECTOR_…` | Điền biến đó trong `.env.connectors`, chạy `docker compose up -d api` |
 
 ## Phát triển
 

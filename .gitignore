@@ -14,6 +14,10 @@ qa-artifacts/
 .codex-report-work*/
 *.tsbuildinfo
 
+# Bí mật tài khoản kết nối dữ liệu ngoài và thư mục tệp nguồn
+.env.connectors
+/du-lieu-ket-noi/
+
 # Ghi chú làm việc cục bộ
 /.agents/
 /.claude/

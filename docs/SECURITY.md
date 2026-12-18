@@ -56,6 +56,17 @@ Không có endpoint công khai nào chạm tới tài liệu/ứng viên.
 
 - Không có API key AI nào — toàn bộ model chạy local qua Ollama/Tesseract, cấu hình bằng biến môi trường đường dẫn/URL.
 - Secrets nền tảng (`JWT_SECRET`, mật khẩu cơ sở dữ liệu, SMTP, `PASSWORD_RESET_PEPPER`) nằm trong `.env` và không được commit.
+- Bí mật của tài khoản kết nối dữ liệu ngoài (LGSP, API) nằm trong `.env.connectors` (không commit), đọc qua biến
+  `CONNECTOR_<MÃ>_<TRƯỜNG>`; CSDL chỉ giữ mã tài khoản, giao diện chỉ báo đã đặt hay chưa. Access token LGSP chỉ ở bộ nhớ.
+
+## 6a. Kết nối dữ liệu ngoài
+
+- Chỉ ADMIN khai báo, chạy, xem nhật ký kết nối; chạy tay và chạy thử có giới hạn tần suất.
+- Chống SSRF: máy chủ ngoài `CONNECTOR_ALLOWED_HOSTS` chỉ được gọi qua HTTPS cổng 443 tới địa chỉ công cộng, DNS phân giải
+  trước và kết nối đúng địa chỉ đã kiểm tra; không theo chuyển hướng; phản hồi tối đa 10 MB kể cả sau giải nén.
+- XML từ chối DOCTYPE (XXE, bom thực thể), giới hạn độ sâu và số phần tử; nguồn tệp chỉ đọc trong `CONNECTOR_FILE_DIR`.
+- Dữ liệu nguồn không đáng tin: qua cùng bước kiểm tra từng dòng với nhập Excel trước khi ghi; nhật ký kết nối không lưu
+  thân phản hồi. Chi tiết: [kết nối dữ liệu ngoài](ket-noi-du-lieu.md).
 
 ## 7. An toàn nền tảng kế thừa
 

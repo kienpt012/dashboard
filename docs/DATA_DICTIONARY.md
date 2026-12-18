@@ -151,3 +151,50 @@ Nguyên tắc: **tránh phình bảng rỗng** — thực thể khái niệm ch�
 | ModelRegistry / ModelExperiment | Trường `model` + `promptVersion` trên job/candidate; [nhật ký thí nghiệm](experiments/README.md) | Chỉ cần registry dạng bảng khi vận hành đồng thời nhiều model. |
 | EvaluationDataset | Artifact `eval/dataset-v1/` | Dataset được version hóa bằng Git thay vì lưu trong cơ sở dữ liệu. |
 | EvaluationResult | CSV/JSON trong `docs/experiments/results/` | Gắn dataset version, model và prompt version để tái lập. |
+
+## 8. Kết nối dữ liệu ngoài
+
+Xem [kết nối dữ liệu ngoài](ket-noi-du-lieu.md) và quyết định D-041.
+
+### DatasetConnector — Nguồn kết nối của bảng dữ liệu
+
+| Cột | Ý nghĩa |
+|---|---|
+| `id` | Khóa chính. |
+| `datasetId` | Bảng dữ liệu (unique — mỗi bảng tối đa một nguồn; Cascade khi xoá bảng). |
+| `kind` | LGSP / API / FILE. |
+| `endpoint` | Địa chỉ API đại diện, API, hoặc đường dẫn tệp trong `CONNECTOR_FILE_DIR`; được dùng biến `{{nam}}`, `{{hom_nay}}`… |
+| `format` | auto / json / xml / xlsx. |
+| `request` | JSON: phương thức, tiêu đề không chứa bí mật, khuôn thân yêu cầu, thời gian chờ, phân trang. |
+| `auth` | JSON: cách xác thực (LGSP: địa chỉ cấp token, cách cấp, trường token, thời hạn). Không chứa mật khẩu, token. |
+| `credentialKey` | Mã tài khoản kết nối; bí mật đọc từ biến môi trường `CONNECTOR_<mã>_<trường>`. |
+| `mapping` | JSON: đường dẫn danh sách bản ghi, trường nguồn hoặc giá trị cố định của từng cột, bảng mã, cách ghi (`replace`/`upsert`), cột khoá. |
+| `scheduleEnabled` / `nextRunAt` | Bật lấy theo lịch; lần chạy kế tiếp (null khi tắt hoặc chu kỳ không có lịch cố định). |
+| `leaseUntil` | Khoá thuê của lượt đang chạy (30 phút) — mỗi nguồn một lượt một lúc. |
+| `lastRunAt` / `lastStatus` / `lastSuccessAt` / `failureCount` | Lần chạy gần nhất, kết quả, lần thành công gần nhất, số lần lỗi liên tiếp (tính thời gian thử lại). |
+| `version` | Optimistic locking. |
+| `createdById` / `updatedById` / `createdAt` / `updatedAt` | Người, thời điểm khai báo và sửa. |
+
+### ConnectorRun — Nhật ký kết nối
+
+| Cột | Ý nghĩa |
+|---|---|
+| `id` | Khóa chính. |
+| `connectorId` / `datasetId` | Nguồn (Cascade) và bảng của lượt lấy. |
+| `trigger` | SCHEDULED (theo lịch) / MANUAL (chạy tay) / PREVIEW (chạy thử, không ghi). |
+| `status` | RUNNING → SUCCEEDED / FAILED. |
+| `source` | Nhãn nguồn: loại, máy chủ, đường dẫn (bỏ tham số truy vấn). |
+| `actorId` / `actorName` | Người chạy; null khi chạy theo lịch. |
+| `startedAt` / `finishedAt` | Thời điểm bắt đầu, kết thúc. |
+| `receivedCount` / `writtenCount` / `errorCount` | Số bản ghi nhận, số dòng thêm hoặc đổi, số bản ghi lỗi. |
+| `errorCode` / `errorMessage` / `httpStatus` | Mã lỗi (`TOKEN_FAILED`, `RATE_LIMITED`, `ROW_ERRORS`…), thông báo ngắn tiếng Việt, mã HTTP cuối. Không lưu thân phản hồi, token, mật khẩu. |
+| `detail` | JSON: cách ghi, số dòng thêm, cập nhật, giữ nguyên, thay thế, số dòng nhập tay nhận về nguồn, số chỉ tiêu tính lại, lỗi của 20 bản ghi đầu, có chữ ký số. |
+
+Giữ 300 lượt gần nhất của mỗi nguồn, cộng các lượt còn dòng dữ liệu tham chiếu.
+
+### Cột nguồn gốc bổ sung cho DatasetRow (bảng hiện có)
+
+| Cột | Ý nghĩa |
+|---|---|
+| `sourceRunId` | Lượt lấy đã ghi dòng (SetNull khi gỡ nguồn — dòng trở thành dòng nhập tay). Có giá trị thì dòng chỉ đọc. |
+| `sourceKey` | Giá trị cột khoá của dòng ở nguồn (unique cùng `datasetId`) — cập nhật đúng dòng khi lấy lại theo khoá. Dòng nhập tay trùng khoá với bản ghi nguồn được gán `sourceRunId`, `sourceKey` (nguồn nhận về). |

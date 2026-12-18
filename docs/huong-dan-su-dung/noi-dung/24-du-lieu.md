@@ -1,6 +1,6 @@
 ## 2.3 Nhóm Dữ liệu
 
-Nhóm `Dữ liệu` gồm kho số liệu nghiệp vụ để chỉ tiêu tự tính, kho văn bản (văn bản giao, chỉ đạo, minh chứng) có AI đọc và đề xuất chỉ tiêu, và màn hình nhập số liệu hàng loạt bằng Excel.
+Nhóm `Dữ liệu` gồm kho số liệu nghiệp vụ để chỉ tiêu tự tính, kho văn bản (văn bản giao, chỉ đạo, minh chứng) có AI đọc và đề xuất chỉ tiêu, màn hình nhập số liệu hàng loạt bằng Excel, và kết nối dữ liệu ngoài để bảng dữ liệu tự lấy số liệu từ LGSP, API của hệ thống chuyên ngành hoặc tệp.
 
 ### DL-01 · Kho dữ liệu
 
@@ -16,7 +16,7 @@ Kho dữ liệu lưu số liệu nghiệp vụ theo dòng — ví dụ số hồ
 4. **Tên và mã bảng** — bấm để mở **Bảng dữ liệu** (DL-05).
 5. **`Số dòng, Dữ liệu mới nhất, Chu kỳ`** — kiểm tra bảng có được cập nhật đúng chu kỳ không.
 6. **`Chỉ tiêu dùng`** — số chỉ tiêu tự tính từ bảng; rê chuột để xem danh sách.
-7. **`Loại`** — `Hệ thống` hoặc `Tự khai báo`.
+7. **`Loại`** — `Hệ thống`, `Tự khai báo`, hoặc loại nguồn kết nối (`LGSP`, `API trực tiếp`, `Tệp`) khi bảng lấy dữ liệu từ nguồn ngoài.
 
 ### DL-05 · Bảng dữ liệu
 
@@ -24,13 +24,13 @@ Kho dữ liệu lưu số liệu nghiệp vụ theo dòng — ví dụ số hồ
 
 ![Bảng dữ liệu](anh/dl-05.png)
 
-1. **Tên bảng và loại** — `Tự khai báo` hoặc `Dữ liệu hệ thống`.
+1. **Tên bảng và loại** — `Tự khai báo` hoặc `Dữ liệu hệ thống`; bảng có nguồn kết nối có thêm nhãn loại nguồn (`LGSP`, `API trực tiếp`, `Tệp`).
 2. **Mã bảng, phòng quản lý, số dòng, thời điểm có dữ liệu mới nhất.**
 3. **`Sửa cấu trúc`** — đổi thông tin bảng, thêm, sửa cột (quản trị, lãnh đạo, văn thư).
 4. **`Tải mẫu Excel, Nhập Excel`** — tải tệp mẫu đúng cột của bảng, điền nhiều dòng rồi nhập một lần.
 5. **`Thêm dòng`** — nhập một dòng dữ liệu.
-6. **Các thẻ** — `Dữ liệu`, `Cấu trúc` (mã cột, nhãn, kiểu, bắt buộc, giá trị danh mục), `Chỉ tiêu dùng` (chỉ tiêu tự tính từ bảng, bấm để mở CT-06), `Thông tin` (hệ thống nguồn, chu kỳ cập nhật, cách thu thập, mô tả).
-7. **Sửa, xoá dòng** — biểu tượng bút và thùng rác ở cuối dòng; xoá có hỏi xác nhận.
+6. **Các thẻ** — `Dữ liệu`, `Cấu trúc` (mã cột, nhãn, kiểu, bắt buộc, giá trị danh mục), `Chỉ tiêu dùng` (chỉ tiêu tự tính từ bảng, bấm để mở CT-06), `Kết nối` (nguồn kết nối của bảng, chỉ quản trị thấy), `Thông tin` (hệ thống nguồn, chu kỳ cập nhật, cách thu thập, mô tả).
+7. **Sửa, xoá dòng** — biểu tượng bút và thùng rác ở cuối dòng; xoá có hỏi xác nhận. Dòng lấy từ nguồn kết nối không sửa, xoá được: sửa tại hệ thống nguồn rồi lấy lại.
 
 #### Cập nhật số liệu cho chỉ tiêu tự tính
 
@@ -40,6 +40,45 @@ Kho dữ liệu lưu số liệu nghiệp vụ theo dòng — ví dụ số hồ
 4. Hệ thống tính lại ngay các chỉ tiêu dùng bảng này và ghi một báo cáo tự tính vào hồ sơ từng chỉ tiêu, nêu người đã cập nhật dữ liệu.
 
 > Bảng `Dữ liệu hệ thống` do hệ thống tự ghi (ví dụ phản ánh của người dân), không thêm, sửa tay được.
+
+#### Lấy dữ liệu từ nguồn kết nối
+
+Bảng tự khai báo gắn được một nguồn kết nối để hệ thống tự lấy số liệu theo `Chu kỳ cập nhật` của bảng: `LGSP` (dữ liệu chia sẻ của Thành phố, gọi bằng tài khoản kết nối được cấp), `API trực tiếp` (hệ thống chuyên ngành có API riêng) hoặc `Tệp` (tệp JSON, XML, Excel đơn vị gửi, đặt trong thư mục nguồn trên máy chủ). Số liệu lấy về được kiểm tra từng dòng như khi nhập Excel; chỉ cần một bản ghi lỗi là không ghi gì. Quản trị viên khai báo nguồn ở thẻ `Kết nối`. Mật khẩu, khoá của tài khoản kết nối do người quản trị máy chủ đặt trong tệp cấu hình của máy chủ, không nhập trên giao diện (cách đặt xem tài liệu `docs/ket-noi-du-lieu.md`).
+
+![Thẻ Kết nối của bảng dữ liệu](anh/dl-05-ket-noi.png)
+
+1. **Nhãn loại nguồn** — mọi người xem bảng đều thấy bảng lấy dữ liệu từ đâu.
+2. **Thẻ `Kết nối`** — chỉ quản trị thấy; bảng chưa có nguồn thì có nút `Khai báo nguồn`.
+3. **`Chạy thử`, `Lấy và ghi`** — `Chạy thử` đọc nguồn và kiểm tra, không ghi gì vào bảng; `Lấy và ghi` lấy và ghi ngay, có hỏi xác nhận.
+4. **`Sửa nguồn`, `Gỡ nguồn`** — gỡ nguồn có hỏi xác nhận; dữ liệu đã lấy được giữ lại và sửa được như dòng nhập tay.
+5. **Thông tin nguồn** — loại nguồn, định dạng, địa chỉ, cách xác thực, ánh xạ. `Tài khoản kết nối` ghi tên các biến môi trường cần đặt trên máy chủ: màu xanh là đã đặt, màu đỏ là chưa đặt (giá trị không bao giờ hiện).
+6. **`Lấy theo lịch`, `Lần tới`** — bật, tắt lấy dữ liệu tự động; lịch suy từ `Chu kỳ cập nhật` của bảng (ví dụ `Hằng tháng, trước ngày 20` lấy mỗi tháng từ ngày 20). Chu kỳ không có lịch cố định (`Sau mỗi cuộc họp`…) thì chỉ chạy tay.
+7. **`Lần gần nhất`, `Thành công gần nhất`.**
+8. **`Nhật ký kết nối`** — mỗi lượt lấy một dòng: thời điểm, cách chạy (`Theo lịch`, `Chạy tay`, `Chạy thử`), kết quả, số bản ghi nhận, số dòng ghi, số bản ghi lỗi, mã lỗi (rê chuột để xem chi tiết), người chạy. Bấm dấu `+` đầu dòng để xem nguồn, kết quả ghi và lỗi từng bản ghi.
+
+Khai báo nguồn (bấm `Khai báo nguồn` hoặc `Sửa nguồn`):
+
+![Khai báo nguồn kết nối](anh/dl-05-khai-bao-nguon.png)
+
+1. **`Loại nguồn`** — `LGSP`, `API trực tiếp` hoặc `Tệp`.
+2. **`Địa chỉ API đại diện`** (với API là `Địa chỉ API`, với tệp là `Tệp nguồn`) — dùng được các biến ngày tháng như `{{nam}}`, `{{thang}}`, `{{hom_nay}}`, `{{dau_thang}}`, `{{lan_truoc}}`; rê chuột vào dấu `?` để xem.
+3. **Cách lấy token** — `Địa chỉ cấp token`, `Cách lấy token`, `Gửi mã ứng dụng` theo đặc tả dịch vụ LGSP cấp; mục `Tuỳ chỉnh theo đặc tả dịch vụ` dùng khi tên trường token khác mặc định. Với API trực tiếp là `Xác thực`: không, token, khoá hoặc tài khoản.
+4. **`Mã tài khoản kết nối`** — tự đặt, ví dụ `LGSP_HCM`; dòng dưới ghi tên biến môi trường người quản trị máy chủ cần đặt.
+5. **`Yêu cầu gửi đi`** — phương thức, thân yêu cầu, tiêu đề bổ sung, lấy theo trang; chỉ mở khi đặc tả dịch vụ yêu cầu.
+6. **Ánh xạ vào bảng** — `Đường dẫn danh sách bản ghi` (ví dụ `data.items`), `Cách ghi` (`Thay toàn bộ` dữ liệu đã lấy lần trước, hoặc `Cập nhật theo khoá`) và `Cột khoá` (ví dụ tháng).
+7. **Bảng ánh xạ** — mỗi cột của bảng lấy từ `Trường nguồn` nào hoặc một `Giá trị cố định`; `Bảng mã` đổi mã của nguồn ra giá trị của bảng, ví dụ `1=Đúng hạn; 2=Trễ hạn`. Chọn `Tự khớp tên trường với nhãn hoặc mã cột` khi tên trường ở nguồn trùng tên cột.
+
+Bấm `Lưu`, rồi `Chạy thử`:
+
+![Kết quả chạy thử](anh/dl-05-chay-thu.png)
+
+1. **Kết quả kiểm tra** — số bản ghi hợp lệ trên tổng số; có lỗi thì liệt kê lỗi của từng bản ghi. Khi có cột khoá, dòng thông báo cho biết số dòng nhập tay cùng khoá sẽ được thay bằng số liệu nguồn.
+2. **Dòng mẫu** — số liệu sau khi chuẩn hoá, đúng như sẽ ghi vào bảng.
+3. **`Trường của bản ghi đầu tiên`** — tên các trường đọc được ở nguồn, dùng để điền `Trường nguồn` ở bảng ánh xạ.
+
+Không còn lỗi thì bấm `Lấy và ghi` một lần, kiểm tra thẻ `Dữ liệu`, rồi bật `Lấy theo lịch`. Mỗi lần ghi, hệ thống tính lại các chỉ tiêu dùng bảng như khi cập nhật bằng tay.
+
+> Khi có `Cột khoá`, dòng nhập tay trùng khoá với một bản ghi của nguồn (ví dụ cùng tháng) được thay bằng số liệu nguồn và chuyển sang chỉ đọc, để mỗi kỳ chỉ có một dòng. Các dòng nhập tay khác giữ nguyên.
 
 ### DL-02 · Kho văn bản
 
@@ -121,3 +160,24 @@ Dùng khi cần cập nhật số liệu nhiều chỉ tiêu của một phòng 
 3. **Bước 3** `Ghi nhận` (với trưởng phòng, chuyên viên là `Gửi duyệt`) — quản trị bấm `Ghi nhận số liệu` (số liệu chính thức ngay); trưởng phòng, chuyên viên bấm `Gửi số liệu` (mỗi dòng thành một báo cáo chờ duyệt ở CT-04).
 4. **`Kết quả đối soát`** — `Tổng dòng`, `Có thay đổi`, `Không đổi`, `Lỗi` và bảng số cũ → số mới hoặc nội dung lỗi từng dòng.
 5. **`Lịch sử nhập`** — các lượt nhập với tệp, phòng, người nộp, số dòng, trạng thái, thời gian.
+
+### DL-06 · Kết nối dữ liệu
+
+**Đường dẫn:** menu `Dữ liệu` › `Kết nối dữ liệu` (`/admin/ket-noi-du-lieu`) · **Vai trò:** quản trị.
+
+Màn hình gom mọi nguồn kết nối của các bảng dữ liệu và nhật ký lấy dữ liệu chung, để theo dõi nguồn nào đang lấy theo lịch, nguồn nào lỗi.
+
+![Kết nối dữ liệu](anh/dl-06.png)
+
+1. **Số nguồn, số nguồn lấy theo lịch, số nguồn lỗi ở lần gần nhất.**
+2. **`Bảng dữ liệu`** — tên bảng và loại nguồn; bấm để mở thẻ `Kết nối` của bảng (DL-05).
+3. **`Nguồn`** — loại và địa chỉ nguồn (không hiện tham số trên địa chỉ); rê chuột để xem đủ.
+4. **`Lịch`, `Lần tới`** — chu kỳ lấy theo lịch và lần chạy kế tiếp, hoặc `Chạy tay`.
+5. **`Lần gần nhất`** — kết quả và thời điểm của lượt lấy gần nhất.
+6. **`Tài khoản`** — `Đủ` khi máy chủ đã đặt đủ biến môi trường của tài khoản kết nối, `Thiếu` khi chưa (báo người quản trị máy chủ).
+7. **Lọc nhật ký** — theo bảng dữ liệu, kết quả, cách chạy.
+8. **`Nhật ký kết nối`** — các lượt lấy của mọi nguồn, mới nhất trước; bấm dấu `+` để xem chi tiết.
+
+Mã lỗi thường gặp: `Vượt hạn mức gọi` (nguồn báo quá số lần gọi; khi bật `Lấy theo lịch`, hệ thống tự thử lại sau), `Không lấy được token` hoặc `Từ chối xác thực` (tài khoản kết nối sai hoặc hết hiệu lực), `Máy chủ chưa được phép` (người quản trị máy chủ cần thêm máy chủ nguồn vào danh sách cho phép), `Có bản ghi lỗi` (sửa ánh xạ hoặc báo đơn vị quản lý nguồn). Lượt lỗi không làm thay đổi dữ liệu của bảng.
+
+> Hình ở mục này chụp trên máy thử, nguồn là máy chủ giả lập (địa chỉ `localhost`).

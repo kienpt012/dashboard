@@ -253,3 +253,24 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
 - **An toàn**: tệp Word là nội dung không đáng tin — không dựng khối HTML nhúng (altChunk), chỉ giữ liên kết http(s),
   mailto và liên kết nội bộ, mở ở thẻ mới; ảnh nhúng dùng data URL, nằm trong chính sách CSP sẵn có.
 - **Không chọn**: chuyển Word sang PDF ở máy chủ (cần LibreOffice trong image API, nặng thêm vài trăm MB).
+
+## D-041 · 2026-12-18 · Kết nối dữ liệu ngoài: nguồn gắn với bảng của Kho dữ liệu, dùng chung đường nhập Excel, bí mật nằm ngoài CSDL
+
+- **Bối cảnh**: theo QĐ 106/2026/QĐ-UBND, dữ liệu dùng chung của Thành phố đi qua LGSP; đơn vị khai thác dùng tài khoản
+  kết nối được cấp và gọi API đại diện bằng access token. Các nguồn trả JSON hoặc XML (có nguồn kèm chữ ký số). Phường chưa
+  có tài khoản; cần dựng sẵn để khi được cấp chỉ phải khai báo cấu hình. Trước đây số liệu của Kho dữ liệu chỉ vào bằng
+  nhập tay và nhập Excel.
+- **Phương án**: (a) bộ đồng bộ riêng cho từng nguồn, viết mã theo đặc tả; (b) dịch vụ ETL ngoài (Airbyte, NiFi…) ghi
+  thẳng vào CSDL; (c) một nguồn kết nối khai báo được gắn với mỗi bảng, dữ liệu đi qua đúng đường nhập Excel.
+- **Chọn**: (c). Ba loại nguồn LGSP, API trực tiếp, tệp; ánh xạ trường nguồn → cột lưu cùng nguồn (`DatasetConnector`);
+  đọc XML bằng `saxes` (MIT, không phụ thuộc, từ chối DOCTYPE); tách bước kiểm tra, ghi của nhập Excel thành
+  `checkRecords`, `writeRecords` dùng cho cả hai. Lịch suy từ `Chu kỳ cập nhật` của bảng; mỗi lượt ghi `ConnectorRun`.
+  Bí mật đọc từ biến môi trường `CONNECTOR_<MÃ>_<TRƯỜNG>` (bản Docker nạp từ `.env.connectors`), CSDL chỉ giữ mã tài
+  khoản. Máy chủ nội bộ hoặc http phải có trong `CONNECTOR_ALLOWED_HOSTS`. Dòng do nguồn ghi mang `sourceRunId`,
+  `sourceKey` và chỉ đọc; khi nguồn có cột khoá, dòng nhập tay cùng khoá được nguồn nhận về để một kỳ không có hai dòng.
+- **Không chọn**: (a) — mỗi nguồn một đoạn mã, chưa có đặc tả để viết; (b) — thêm một hệ thống phải vận hành, ghi thẳng
+  vào bảng thì bỏ qua kiểm tra từng dòng, khoá `version`, nhật ký hệ thống và tính lại chỉ tiêu.
+- **Căn cứ**: số liệu từ nguồn và từ Excel chịu cùng một quy tắc; cấu hình đổi được trên giao diện khi có đặc tả; lộ CSDL
+  hay bản sao lưu không lộ mật khẩu của tài khoản kết nối. Chi tiết: [kết nối dữ liệu ngoài](ket-noi-du-lieu.md).
+- **Câu hỏi mở**: kiểm tra chữ ký số XML (XML-DSig) khi có chứng thư và quy định của từng dịch vụ; token giữ trong bộ nhớ
+  từng tiến trình API.
