@@ -9,6 +9,7 @@ import { LoadError } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
 import { dateTime, fromNow, num } from '@/lib/format';
 import { can, DATASET_ADMINS } from '@/lib/roles';
+import { KIND_LABEL } from './connector';
 import { DatasetForm, type DatasetDetail } from './shared';
 
 export default function Datasets() {
@@ -112,7 +113,7 @@ export default function Datasets() {
                     <span className="muted">—</span>
                   ),
               },
-              { title: 'Loại', key: 'kind', width: 110, sorter: (a, b) => (a.builtin ? 'Hệ thống' : 'Tự khai báo').localeCompare(b.builtin ? 'Hệ thống' : 'Tự khai báo', 'vi'), render: (_, item) => (item.builtin ? <Tag>Hệ thống</Tag> : <Tag color="blue">Tự khai báo</Tag>) },
+              { title: 'Loại', key: 'kind', width: 110, sorter: (a, b) => (a.builtin ? 'Hệ thống' : 'Tự khai báo').localeCompare(b.builtin ? 'Hệ thống' : 'Tự khai báo', 'vi'), render: (_, item) => (item.builtin ? <Tag>Hệ thống</Tag> : item.connector ? <Tag color="purple">{KIND_LABEL[item.connector.kind]}</Tag> : <Tag color="blue">Tự khai báo</Tag>) },
             ]}
           />
         )}

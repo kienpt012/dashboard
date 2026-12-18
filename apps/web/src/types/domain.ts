@@ -388,6 +388,105 @@ export type Dataset={
   version?:number;
   canEdit:boolean;
   usedBy:{id:string;code:string;title:string;framework?:string|null}[];
+  connector?:ConnectorSummary|null;
+};
+
+export type ConnectorKind='LGSP'|'API'|'FILE';
+export type ConnectorRunStatus='RUNNING'|'SUCCEEDED'|'FAILED';
+export type ConnectorRunTrigger='SCHEDULED'|'MANUAL'|'PREVIEW';
+
+export type ConnectorSummary={
+  kind:ConnectorKind;
+  scheduleEnabled:boolean;
+  nextRunAt?:string|null;
+  lastRunAt?:string|null;
+  lastStatus?:ConnectorRunStatus|null;
+  lastSuccessAt?:string|null;
+};
+
+export type ConnectorRun={
+  id:string;
+  trigger:ConnectorRunTrigger;
+  status:ConnectorRunStatus;
+  source:string;
+  actorName?:string|null;
+  startedAt:string;
+  finishedAt?:string|null;
+  receivedCount:number;
+  writtenCount:number;
+  errorCount:number;
+  errorCode?:string|null;
+  errorMessage?:string|null;
+  httpStatus?:number|null;
+  detail?:{rowErrors?:{line:number;errors:string[]}[];signed?:boolean;mode?:string;created?:number;updated?:number;unchanged?:number;removed?:number;adopted?:number;recomputed?:number}|null;
+  dataset?:{code:string;name:string}|null;
+};
+
+export type ConnectorFieldMapping={column:string;source?:string;value?:string|number|boolean;map?:Record<string,string|number|boolean|null>};
+export type ConnectorMapping={recordsPath?:string;fields:ConnectorFieldMapping[];mode:'replace'|'upsert';keyColumns?:string[];sheet?:string};
+export type ConnectorAuth={
+  type:'none'|'bearer'|'header'|'query'|'basic'|'lgsp';
+  header?:string;
+  param?:string;
+  tokenUrl?:string;
+  grant?:'client_credentials'|'password'|'json';
+  clientAuth?:'basic'|'body';
+  scope?:string;
+  usernameField?:string;
+  passwordField?:string;
+  tokenPath?:string;
+  expiresPath?:string;
+  prefix?:string;
+};
+export type ConnectorRequest={
+  method:'GET'|'POST';
+  headers:Record<string,string>;
+  body?:string;
+  bodyType?:'json'|'xml'|'form';
+  timeoutSeconds:number;
+  pagination?:{param:string;start:number;sizeParam?:string;size?:number;maxPages:number};
+};
+
+export type DatasetConnector=ConnectorSummary&{
+  id:string;
+  endpoint:string;
+  format:'auto'|'json'|'xml'|'xlsx';
+  request?:ConnectorRequest|null;
+  auth?:ConnectorAuth|null;
+  credentialKey?:string|null;
+  mapping:ConnectorMapping;
+  failureCount:number;
+  version:number;
+  updatedAt:string;
+  running:boolean;
+  secrets:{name:string;required:boolean;present:boolean}[];
+};
+
+export type ConnectorDetail={
+  dataset:{code:string;name:string;updateCycle?:string|null;columns:DatasetColumn[]};
+  cycle:string|null;
+  connector:DatasetConnector|null;
+  runs:ConnectorRun[];
+  environment:{allowedHosts:string[];fileDir:boolean};
+};
+
+export type ConnectorPreview={total:number;valid:number;errors:{line:number;errors:string[]}[];sample:Record<string,unknown>[];fields:string[];signed:boolean;manualMatches:number};
+
+export type ConnectorListItem={
+  id:string;
+  dataset:{code:string;name:string};
+  kind:ConnectorKind;
+  source:string;
+  updateCycle?:string|null;
+  cycle:string|null;
+  scheduleEnabled:boolean;
+  nextRunAt?:string|null;
+  lastRunAt?:string|null;
+  lastStatus?:ConnectorRunStatus|null;
+  lastSuccessAt?:string|null;
+  failureCount:number;
+  secretsReady:boolean;
+  lastRun:ConnectorRun|null;
 };
 
 export type Proposal={

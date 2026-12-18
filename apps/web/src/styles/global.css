@@ -920,6 +920,67 @@ a.donut-row:hover {
   }
 }
 
+/* Ánh xạ nguồn kết nối vào cột bảng dữ liệu */
+.mapping-editor {
+  border: 1px solid var(--ioc-color-border-secondary);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.mapping-head,
+.mapping-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.4fr 1.4fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.mapping-head {
+  font-size: 12px;
+  color: var(--ioc-color-text-tertiary);
+}
+
+.mapping-label {
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 12.5px;
+}
+
+/* Thông tin nguồn kết nối: tên biến môi trường, địa chỉ dài xuống dòng thay vì kéo rộng thẻ trên điện thoại. */
+.connector-info {
+  min-width: 0;
+}
+
+.connector-info .ant-descriptions-item-content {
+  overflow-wrap: anywhere;
+}
+
+.connector-info .ant-tag {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .mapping-head {
+    display: none;
+  }
+  .mapping-row {
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--ioc-color-border-secondary);
+    padding-bottom: 8px;
+  }
+  .mapping-label {
+    grid-column: 1 / -1;
+    font-weight: 500;
+  }
+}
+
 /* Xác minh trích xuất */
 .doc-text {
   padding: 16px 20px;
