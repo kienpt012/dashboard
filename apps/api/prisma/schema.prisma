@@ -245,6 +245,25 @@ enum AgentActionStatus {
   EXPIRED
 }
 
+// Nguồn kết nối của bảng dữ liệu: nền tảng tích hợp LGSP, API trực tiếp của hệ thống khác, hoặc tệp.
+enum ConnectorKind {
+  LGSP
+  API
+  FILE
+}
+
+enum ConnectorRunTrigger {
+  SCHEDULED
+  MANUAL
+  PREVIEW
+}
+
+enum ConnectorRunStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
 model Department {
   id                  String               @id @default(cuid())
   code                String               @unique
@@ -1258,20 +1277,85 @@ model Dataset {
   createdAt         DateTime     @default(now())
   updatedAt         DateTime     @updatedAt
   rows              DatasetRow[]
+  connector         DatasetConnector?
 }
 
 model DatasetRow {
-  id          String   @id @default(cuid())
+  id          String        @id @default(cuid())
   datasetId   String
-  dataset     Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  dataset     Dataset       @relation(fields: [datasetId], references: [id], onDelete: Cascade)
   data        Json
   createdById String
   updatedById String?
-  version     Int      @default(1)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  version     Int           @default(1)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  // Nguồn gốc của dòng lấy từ nguồn kết nối: lượt lấy đã ghi dòng gần nhất và khoá tự nhiên (giá trị các cột khoá).
+  // Dòng nhập tay hoặc nhập Excel để trống hai trường này.
+  sourceRunId String?
+  sourceRun   ConnectorRun? @relation(fields: [sourceRunId], references: [id], onDelete: SetNull)
+  sourceKey   String?
 
+  @@unique([datasetId, sourceKey])
   @@index([datasetId, createdAt])
+  @@index([sourceRunId])
+}
+
+// Mỗi bảng dữ liệu gắn tối đa một nguồn kết nối. Cấu hình không chứa mật khẩu, token: chỉ ghi mã tài khoản kết nối,
+// bí mật đọc từ biến môi trường CONNECTOR_<MÃ>_* lúc chạy (xem connectors/config.ts).
+model DatasetConnector {
+  id              String              @id @default(cuid())
+  datasetId       String              @unique
+  dataset         Dataset             @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  kind            ConnectorKind
+  endpoint        String
+  format          String              @default("auto")
+  request         Json?
+  auth            Json?
+  credentialKey   String?
+  mapping         Json
+  scheduleEnabled Boolean             @default(false)
+  nextRunAt       DateTime?
+  leaseUntil      DateTime?
+  lastRunAt       DateTime?
+  lastStatus      ConnectorRunStatus?
+  lastSuccessAt   DateTime?
+  failureCount    Int                 @default(0)
+  version         Int                 @default(1)
+  createdById     String?
+  updatedById     String?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  runs            ConnectorRun[]
+
+  @@index([scheduleEnabled, nextRunAt])
+}
+
+// Nhật ký kết nối: mỗi lượt lấy (theo lịch, chạy tay, chạy thử) một bản ghi. Không lưu dữ liệu nguồn, token hay mật khẩu.
+model ConnectorRun {
+  id            String              @id @default(cuid())
+  connectorId   String
+  connector     DatasetConnector    @relation(fields: [connectorId], references: [id], onDelete: Cascade)
+  datasetId     String
+  trigger       ConnectorRunTrigger
+  status        ConnectorRunStatus  @default(RUNNING)
+  source        String
+  actorId       String?
+  actorName     String?
+  startedAt     DateTime            @default(now())
+  finishedAt    DateTime?
+  receivedCount Int                 @default(0)
+  writtenCount  Int                 @default(0)
+  errorCount    Int                 @default(0)
+  errorCode     String?
+  errorMessage  String?
+  httpStatus    Int?
+  detail        Json?
+  rows          DatasetRow[]
+
+  @@index([connectorId, startedAt])
+  @@index([datasetId, startedAt])
+  @@index([startedAt])
 }
 
 // Báo lỗi có ngữ cảnh: ghi lại đúng trang, lúc nào, để biết lỗi ở đâu mà sửa.

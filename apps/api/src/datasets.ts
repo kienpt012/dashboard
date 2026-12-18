@@ -6,6 +6,8 @@ import {
   Delete,
   ForbiddenException,
   Get,
+  HttpException,
+  HttpStatus,
   NotFoundException,
   Param,
   Patch,
@@ -48,6 +50,7 @@ import {
 import { evaluateTarget } from './metrics';
 import { periodKeyFor } from './periods';
 import { PrismaService } from './prisma.service';
+import { plannedRunAt } from './connectors/schedule';
 import { BUILTIN_DATASETS } from './templates';
 import { recordWorkEvent } from './work';
 
@@ -61,8 +64,8 @@ const viNumber = (value: number) => new Intl.NumberFormat('vi-VN', { maximumFrac
 const Trim = () => Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value));
 const ValidateIfDefined = () => ValidateIf((_object, value) => value !== undefined);
 const MAX_IMPORT_FILE_SIZE = 5 * 1024 * 1024;
-const MAX_IMPORT_ROWS = 2000;
-const MAX_ROWS_PER_DATASET = 20000;
+export const MAX_IMPORT_ROWS = 2000;
+export const MAX_ROWS_PER_DATASET = 20000;
 
 type PrismaLike = Pick<PrismaService, 'dataset' | 'datasetRow' | 'feedback' | 'target' | '$transaction'>;
 
@@ -70,7 +73,7 @@ export function isBuiltinDataset(code: string): boolean {
   return Object.prototype.hasOwnProperty.call(BUILTIN_DATASETS, code);
 }
 
-function asColumns(value: Prisma.JsonValue): DatasetColumn[] {
+export function asColumns(value: Prisma.JsonValue): DatasetColumn[] {
   return Array.isArray(value) ? (value as unknown as DatasetColumn[]) : [];
 }
 
@@ -342,6 +345,323 @@ export async function rollupParents(prisma: PrismaService, parentIds: string[], 
   if (grandParents.size) await rollupParents(prisma, [...grandParents], actor, depth + 1);
 }
 
+// ─────────────── Đường nhập dữ liệu: dùng chung cho nhập Excel và nguồn kết nối ───────────────
+// Ba bước: tiếp nhận (đọc tệp Excel, phản hồi JSON/XML thành bản ghi gán theo mã cột) → chuẩn hoá và kiểm tra từng dòng
+// (normalizeRow, như khi nhập tay) → ghi trong MỘT giao dịch, dòng lấy từ nguồn kết nối mang nguồn gốc.
+// Còn dòng lỗi thì không ghi dòng nào.
+
+/** Lỗi của đường nhập, có mã để nhật ký kết nối phân loại. Thông báo giữ nguyên như khi nhập Excel. */
+export class DatasetIntakeError extends HttpException {
+  constructor(readonly code: string, message: string, status: number = HttpStatus.BAD_REQUEST) {
+    super({ statusCode: status, message, error: status === HttpStatus.CONFLICT ? 'Conflict' : 'Bad Request', code }, status);
+  }
+}
+
+/** Một bản ghi của nguồn đã gán về mã cột; `line` là số dòng Excel hoặc thứ tự bản ghi, dùng khi báo lỗi. */
+export interface SourceRecord {
+  line: number;
+  values: Record<string, unknown>;
+  /** Lỗi phát hiện ngay khi tiếp nhận (trường có nhiều giá trị…), báo cùng lỗi chuẩn hoá. */
+  errors?: string[];
+}
+
+export interface CheckedRow {
+  line: number;
+  row?: Row;
+  /** Khoá tự nhiên: giá trị các cột khoá đã chuẩn hoá. */
+  key?: string;
+  errors?: string[];
+}
+
+export interface IntakePreview {
+  total: number;
+  valid: number;
+  errors: { line: number; errors: string[] }[];
+  sample: Row[];
+}
+
+export interface IntakeCheck {
+  rows: CheckedRow[];
+  invalid: number;
+  preview: IntakePreview;
+}
+
+export interface WorkbookTable {
+  headers: Map<number, string>;
+  rows: { line: number; cells: Map<number, unknown> }[];
+}
+
+export type WriteMode = 'append' | 'replace' | 'upsert';
+
+export interface WriteOutcome {
+  created: number;
+  updated: number;
+  unchanged: number;
+  removed: number;
+  /** Dòng nhập tay trùng khoá với bản ghi nguồn, được nguồn nhận về (tính trong `updated` hoặc `unchanged`). */
+  adopted: number;
+}
+
+export function fold(value: string) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+function cellValue(cell: ExcelJS.Cell): unknown {
+  const value = cell.value as unknown;
+  if (value === null || value === undefined) return null;
+  if (value instanceof Date) return value;
+  if (typeof value === 'object') {
+    const rich = value as { text?: unknown; result?: unknown; richText?: { text: string }[] };
+    if (Array.isArray(rich.richText)) return rich.richText.map(part => part.text).join('');
+    if (rich.result !== undefined) return rich.result;
+    if (typeof rich.text === 'string') return rich.text;
+    return null;
+  }
+  return value;
+}
+
+/** Gán tiêu đề của nguồn về cột của bảng: khớp nhãn (không phân biệt dấu, hoa thường) hoặc mã cột. */
+export function matchColumn(columns: readonly DatasetColumn[], header: string): DatasetColumn | undefined {
+  const text = fold(header);
+  return columns.find(item => fold(item.label) === text || item.key === text);
+}
+
+/** Đọc trang tính: dòng 1 là tiêu đề, các dòng sau là dữ liệu. */
+export async function readWorkbookTable(buffer: Buffer, sheetName?: string): Promise<WorkbookTable> {
+  const workbook = new ExcelJS.Workbook();
+  try {
+    await workbook.xlsx.load(buffer as any);
+  } catch {
+    throw new DatasetIntakeError('BAD_FORMAT', 'Không đọc được tệp Excel; tệp có thể bị hỏng');
+  }
+  const sheet = sheetName ? workbook.getWorksheet(sheetName) : workbook.worksheets[0];
+  if (!sheet) throw new DatasetIntakeError('BAD_FORMAT', sheetName ? `Tệp Excel không có trang «${sheetName}»` : 'Tệp Excel không có trang dữ liệu');
+  const headers = new Map<number, string>();
+  sheet.getRow(1).eachCell((cell, index) => headers.set(index, String(cellValue(cell) ?? '')));
+  const rows: WorkbookTable['rows'] = [];
+  sheet.eachRow((row, line) => {
+    if (line === 1) return;
+    const cells = new Map<number, unknown>();
+    for (const index of headers.keys()) cells.set(index, cellValue(row.getCell(index)));
+    rows.push({ line, cells });
+  });
+  return { headers, rows };
+}
+
+/** Bản ghi của tệp Excel nhập tay: tiêu đề khớp nhãn hoặc mã cột, thiếu cột bắt buộc thì dừng, bỏ dòng trống. */
+export function workbookRecords(columns: readonly DatasetColumn[], table: WorkbookTable): SourceRecord[] {
+  const mapping = new Map<number, DatasetColumn>();
+  for (const [index, text] of table.headers) {
+    const column = matchColumn(columns, text);
+    if (column) mapping.set(index, column);
+  }
+  const missing = columns.filter(column => column.required && ![...mapping.values()].includes(column));
+  if (missing.length) throw new DatasetIntakeError('MISSING_COLUMNS', `Thiếu cột bắt buộc: ${missing.map(column => column.label).join(', ')}`);
+  const records: SourceRecord[] = [];
+  for (const row of table.rows) {
+    const values: Record<string, unknown> = {};
+    let hasValue = false;
+    for (const [index, column] of mapping) {
+      const value = row.cells.get(index) ?? null;
+      if (value !== null && value !== '') hasValue = true;
+      values[column.key] = value;
+    }
+    if (hasValue) records.push({ line: row.line, values });
+  }
+  return records;
+}
+
+/** Bước chuẩn hoá và kiểm tra từng dòng. Khi có cột khoá: khoá phải đủ giá trị và không trùng trong cùng một lượt. */
+export function checkRecords(
+  columns: readonly DatasetColumn[],
+  records: readonly SourceRecord[],
+  options: { keyColumns?: readonly string[] } = {},
+): IntakeCheck {
+  if (records.length > MAX_IMPORT_ROWS) throw new DatasetIntakeError('TOO_MANY_ROWS', `Mỗi lần nhập tối đa ${MAX_IMPORT_ROWS} dòng`);
+  const keyColumns = (options.keyColumns ?? [])
+    .map(key => columns.find(column => column.key === key))
+    .filter((column): column is DatasetColumn => Boolean(column));
+  const seen = new Map<string, number>();
+  const rows = records.map((record): CheckedRow => {
+    const result = normalizeRow(columns, record.values);
+    const errors = [...(record.errors ?? []), ...(result.ok ? [] : result.errors)];
+    if (!result.ok || errors.length) return { line: record.line, errors };
+    if (!keyColumns.length) return { line: record.line, row: result.row };
+    const missing = keyColumns.filter(column => result.row[column.key] === null || result.row[column.key] === undefined);
+    if (missing.length) return { line: record.line, errors: missing.map(column => `Thiếu giá trị cột khoá «${column.label}».`) };
+    const key = JSON.stringify(keyColumns.map(column => result.row[column.key]));
+    const first = seen.get(key);
+    if (first !== undefined) return { line: record.line, errors: [`Trùng khoá với dòng ${first}.`] };
+    seen.set(key, record.line);
+    return { line: record.line, row: result.row, key };
+  });
+  const errors = rows.filter(item => item.errors).map(item => ({ line: item.line, errors: item.errors! }));
+  return {
+    rows,
+    invalid: errors.length,
+    preview: {
+      total: rows.length,
+      valid: rows.length - errors.length,
+      errors: errors.slice(0, 50),
+      sample: rows.filter(item => item.row).slice(0, 10).map(item => item.row!),
+    },
+  };
+}
+
+function sameRow(current: Prisma.JsonValue, next: Row): boolean {
+  if (!current || typeof current !== 'object' || Array.isArray(current)) return false;
+  const stored = current as Record<string, unknown>;
+  const keys = new Set([...Object.keys(stored), ...Object.keys(next)]);
+  return [...keys].every(key => (stored[key] ?? null) === (next[key] ?? null));
+}
+
+export interface WriteOptions {
+  mode: WriteMode;
+  /** Lượt lấy của nguồn kết nối: bắt buộc với `replace`, `upsert`; ghi vào từng dòng làm nguồn gốc. */
+  sourceRunId?: string;
+  /** Cột khoá của nguồn: dòng nhập tay trùng khoá được nguồn nhận về thay vì thêm một dòng trùng kỳ. */
+  keyColumns?: readonly string[];
+  auditAction: string;
+  auditMetadata: (outcome: WriteOutcome) => Record<string, string | number | boolean>;
+}
+
+/** Khoá của một dòng đã lưu theo các cột khoá, cùng cách tính với `checkRecords`; null khi thiếu giá trị. */
+export function storedRowKey(data: Prisma.JsonValue, keyColumns: readonly string[]): string | null {
+  if (!keyColumns.length || !data || typeof data !== 'object' || Array.isArray(data)) return null;
+  const row = data as Record<string, unknown>;
+  const values = keyColumns.map(key => row[key] ?? null);
+  return values.some(value => value === null) ? null : JSON.stringify(values);
+}
+
+/** Dòng nhập tay (dòng cũ nhất nếu trùng nhau) có khoá nằm trong `keys`. */
+export async function manualRowsByKey(
+  db: Pick<Prisma.TransactionClient, 'datasetRow'>,
+  datasetId: string,
+  keyColumns: readonly string[],
+  keys: ReadonlySet<string>,
+): Promise<Map<string, { id: string; data: Prisma.JsonValue; version: number }>> {
+  const found = new Map<string, { id: string; data: Prisma.JsonValue; version: number }>();
+  if (!keyColumns.length || !keys.size) return found;
+  const rows = await db.datasetRow.findMany({
+    where: { datasetId, sourceRunId: null },
+    select: { id: true, data: true, version: true },
+    orderBy: { createdAt: 'asc' },
+  });
+  for (const row of rows) {
+    const key = storedRowKey(row.data, keyColumns);
+    if (key && keys.has(key) && !found.has(key)) found.set(key, row);
+  }
+  return found;
+}
+
+/**
+ * Bước ghi: mọi thay đổi nằm trong MỘT giao dịch. `append` thêm dòng mới (nhập Excel); `replace` thay toàn bộ dòng do nguồn
+ * kết nối ghi trước đó; `upsert` cập nhật theo khoá tự nhiên, thêm dòng chưa có. Khi nguồn có cột khoá, dòng nhập tay cùng
+ * khoá được nguồn nhận về (cập nhật theo nguồn) để một kỳ không có hai dòng; dòng nhập tay khác giữ nguyên. Lỗi bất kỳ,
+ * kể cả vượt trần số dòng của bảng sau khi ghi, làm hoàn tác cả giao dịch.
+ */
+export async function writeRecords(
+  prisma: Pick<PrismaService, '$transaction'>,
+  dataset: { id: string; code: string; ownerDepartmentId: string | null },
+  actor: Actor,
+  rows: readonly CheckedRow[],
+  options: WriteOptions,
+): Promise<WriteOutcome> {
+  if (rows.some(item => item.errors || !item.row)) throw new DatasetIntakeError('ROW_ERRORS', 'Còn dòng lỗi; sửa xong mới ghi được.');
+  if (options.mode !== 'append' && !options.sourceRunId) throw new Error('Ghi theo nguồn kết nối cần mã lượt lấy');
+  if (options.mode === 'upsert' && rows.some(item => item.key === undefined)) throw new Error('Ghi theo khoá cần khoá của từng dòng');
+  try {
+    return await prisma.$transaction(async tx => {
+      const outcome: WriteOutcome = { created: 0, updated: 0, unchanged: 0, removed: 0, adopted: 0 };
+      if (options.mode === 'replace') {
+        outcome.removed = (await tx.datasetRow.deleteMany({ where: { datasetId: dataset.id, sourceRunId: { not: null } } })).count;
+      }
+      let fresh: readonly CheckedRow[] = rows;
+      if (options.mode === 'upsert' && rows.length) {
+        const existing = await tx.datasetRow.findMany({
+          where: { datasetId: dataset.id, sourceKey: { in: rows.map(item => item.key!) } },
+          select: { id: true, sourceKey: true, data: true, version: true },
+        });
+        const byKey = new Map(existing.map(item => [item.sourceKey!, item]));
+        const pending: CheckedRow[] = [];
+        for (const item of rows) {
+          const current = byKey.get(item.key!);
+          if (!current) {
+            pending.push(item);
+            continue;
+          }
+          if (sameRow(current.data, item.row!)) {
+            outcome.unchanged += 1;
+            continue;
+          }
+          const changed = await tx.datasetRow.updateMany({
+            where: { id: current.id, version: current.version },
+            data: { data: item.row as Prisma.InputJsonValue, updatedById: actor.id, sourceRunId: options.sourceRunId, version: { increment: 1 } },
+          });
+          if (changed.count !== 1) throw new DatasetIntakeError('CONFLICT', 'Dòng dữ liệu vừa được sửa đồng thời. Vui lòng thử lại.', HttpStatus.CONFLICT);
+          outcome.updated += 1;
+        }
+        fresh = pending;
+      }
+      if (options.mode !== 'append' && options.keyColumns?.length && fresh.length) {
+        const keys = new Set(fresh.flatMap(item => (item.key === undefined ? [] : [item.key])));
+        const manual = await manualRowsByKey(tx, dataset.id, options.keyColumns, keys);
+        if (manual.size) {
+          const rest: CheckedRow[] = [];
+          for (const item of fresh) {
+            const current = item.key === undefined ? undefined : manual.get(item.key);
+            if (!current) {
+              rest.push(item);
+              continue;
+            }
+            const changed = await tx.datasetRow.updateMany({
+              where: { id: current.id, version: current.version, sourceRunId: null },
+              data: { data: item.row as Prisma.InputJsonValue, updatedById: actor.id, sourceRunId: options.sourceRunId, sourceKey: item.key, version: { increment: 1 } },
+            });
+            if (changed.count !== 1) throw new DatasetIntakeError('CONFLICT', 'Dòng dữ liệu vừa được sửa đồng thời. Vui lòng thử lại.', HttpStatus.CONFLICT);
+            outcome.adopted += 1;
+            if (sameRow(current.data, item.row!)) outcome.unchanged += 1;
+            else outcome.updated += 1;
+          }
+          fresh = rest;
+        }
+      }
+      if (fresh.length) {
+        const created = await tx.datasetRow.createMany({
+          data: fresh.map(item => ({
+            datasetId: dataset.id,
+            data: item.row as Prisma.InputJsonValue,
+            createdById: actor.id,
+            ...(options.sourceRunId ? { sourceRunId: options.sourceRunId } : {}),
+            ...(options.mode !== 'append' && item.key !== undefined ? { sourceKey: item.key } : {}),
+          })),
+        });
+        outcome.created = created.count;
+      }
+      const total = await tx.datasetRow.count({ where: { datasetId: dataset.id } });
+      if (total > MAX_ROWS_PER_DATASET) {
+        throw new DatasetIntakeError('DATASET_FULL', `Bảng sẽ vượt giới hạn ${viNumber(MAX_ROWS_PER_DATASET)} dòng; không ghi dòng nào.`);
+      }
+      if (options.mode === 'append' || outcome.created || outcome.updated || outcome.removed) {
+        await tx.dataset.update({ where: { id: dataset.id }, data: { lastDataAt: new Date() } });
+      }
+      await audit(tx, actor, {
+        action: options.auditAction,
+        entityType: 'Dataset',
+        entityId: dataset.id,
+        departmentId: dataset.ownerDepartmentId,
+        metadata: options.auditMetadata(outcome),
+      });
+      return outcome;
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 10_000, timeout: 60_000 });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && ['P2002', 'P2025', 'P2034'].includes(error.code)) {
+      throw new DatasetIntakeError('CONFLICT', 'Bảng dữ liệu đang được cập nhật đồng thời. Vui lòng thử lại.', HttpStatus.CONFLICT);
+    }
+    throw error;
+  }
+}
+
 // ───────────────────────────── API ─────────────────────────────
 
 class CreateDatasetDto {
@@ -385,24 +705,6 @@ function validateWorkbook(file?: Express.Multer.File) {
   return file;
 }
 
-function fold(value: string) {
-  return value.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
-}
-
-function cellValue(cell: ExcelJS.Cell): unknown {
-  const value = cell.value as unknown;
-  if (value === null || value === undefined) return null;
-  if (value instanceof Date) return value;
-  if (typeof value === 'object') {
-    const rich = value as { text?: unknown; result?: unknown; richText?: { text: string }[] };
-    if (Array.isArray(rich.richText)) return rich.richText.map(part => part.text).join('');
-    if (rich.result !== undefined) return rich.result;
-    if (typeof rich.text === 'string') return rich.text;
-    return null;
-  }
-  return value;
-}
-
 function canEditDataset(actor: Actor, ownerDepartmentId: string | null): boolean {
   if (actor.role === Role.LEADER) return false;
   if (isGlobalRole(actor.role)) return true;
@@ -435,13 +737,23 @@ export class DatasetsController {
     return dataset;
   }
 
+  /** Dòng lấy từ nguồn kết nối không sửa, xoá tay: sửa ở hệ thống nguồn rồi lấy lại. */
+  private async assertManualRow(datasetId: string, rowId: string) {
+    const row = await this.prisma.datasetRow.findFirst({ where: { id: rowId, datasetId }, select: { sourceRunId: true } });
+    if (row?.sourceRunId) throw new ConflictException('Dòng này lấy từ nguồn kết nối; sửa tại hệ thống nguồn rồi lấy lại dữ liệu.');
+  }
+
   @Get()
   async list(@Req() req: any) {
     const actor = getActor(req);
     const [datasets, usage] = await Promise.all([
       this.prisma.dataset.findMany({
         where: { isActive: true },
-        include: { ownerDepartment: { select: { id: true, name: true } }, _count: { select: { rows: true } } },
+        include: {
+          ownerDepartment: { select: { id: true, name: true } },
+          _count: { select: { rows: true } },
+          connector: { select: { kind: true, scheduleEnabled: true, nextRunAt: true, lastRunAt: true, lastStatus: true, lastSuccessAt: true } },
+        },
         orderBy: { name: 'asc' },
       }),
       this.usage(),
@@ -467,6 +779,7 @@ export class DatasetsController {
         sourceSystem: dataset.sourceSystem,
         collectionGuide: dataset.collectionGuide,
         version: dataset.version,
+        connector: dataset.connector,
         canEdit: canEditDataset(actor, dataset.ownerDepartmentId),
         usedBy: (usage.get(dataset.code) ?? []).map(target => ({ id: target.id, code: target.code, title: target.title, framework: target.framework?.name ?? null })),
       })),
@@ -495,6 +808,8 @@ export class DatasetsController {
       rows: rows.map(row => ({
         id: row.id, data: row.data, version: row.version, createdAt: row.createdAt, updatedAt: row.updatedAt,
         createdBy: names.get(row.createdById) ?? null, updatedBy: row.updatedById ? names.get(row.updatedById) ?? null : null,
+        // Dòng lấy từ nguồn kết nối chỉ sửa ở hệ thống nguồn: nguồn gốc của số liệu phải giữ đúng.
+        ...(row.sourceRunId ? { fromConnector: true, readOnly: true } : {}),
       })),
     };
   }
@@ -562,6 +877,16 @@ export class DatasetsController {
         },
       });
       if (changed.count !== 1) throw new ConflictException('Bảng dữ liệu vừa được cập nhật. Vui lòng tải lại.');
+      if (dto.updateCycle !== undefined && dto.updateCycle !== dataset.updateCycle) {
+        // Lịch của nguồn kết nối đi theo chu kỳ cập nhật của bảng.
+        const connector = await tx.datasetConnector.findUnique({ where: { datasetId: dataset.id }, select: { id: true, scheduleEnabled: true, lastSuccessAt: true } });
+        if (connector) {
+          await tx.datasetConnector.update({
+            where: { id: connector.id },
+            data: { nextRunAt: plannedRunAt(dto.updateCycle, connector.scheduleEnabled, new Date(), connector.lastSuccessAt) },
+          });
+        }
+      }
       await audit(tx, actor, { action: 'DATASET_UPDATED', entityType: 'Dataset', entityId: dataset.id, departmentId: dataset.ownerDepartmentId, metadata: { code } });
       return tx.dataset.findUniqueOrThrow({ where: { id: dataset.id } });
     });
@@ -597,9 +922,10 @@ export class DatasetsController {
     if (!canEditDataset(actor, dataset.ownerDepartmentId)) throw new ForbiddenException('Bạn không có quyền sửa bảng dữ liệu này');
     const normalized = normalizeRow(asColumns(dataset.columns), dto.data);
     if (!normalized.ok) throw new BadRequestException(normalized.errors.join(' '));
+    await this.assertManualRow(dataset.id, rowId);
     await this.prisma.$transaction(async tx => {
       const changed = await tx.datasetRow.updateMany({
-        where: { id: rowId, datasetId: dataset.id, version: dto.expectedVersion },
+        where: { id: rowId, datasetId: dataset.id, version: dto.expectedVersion, sourceRunId: null },
         data: { data: normalized.row as Prisma.InputJsonValue, updatedById: actor.id, version: { increment: 1 } },
       });
       if (changed.count !== 1) throw new ConflictException('Dòng dữ liệu vừa được người khác sửa hoặc đã bị xóa. Vui lòng tải lại.');
@@ -617,8 +943,9 @@ export class DatasetsController {
     const actor = getActor(req);
     const dataset = await this.findDataset(code);
     if (!canEditDataset(actor, dataset.ownerDepartmentId)) throw new ForbiddenException('Bạn không có quyền sửa bảng dữ liệu này');
+    await this.assertManualRow(dataset.id, rowId);
     await this.prisma.$transaction(async tx => {
-      const removed = await tx.datasetRow.deleteMany({ where: { id: rowId, datasetId: dataset.id } });
+      const removed = await tx.datasetRow.deleteMany({ where: { id: rowId, datasetId: dataset.id, sourceRunId: null } });
       if (removed.count !== 1) throw new NotFoundException('Không tìm thấy dòng dữ liệu');
       await tx.dataset.update({ where: { id: dataset.id }, data: { lastDataAt: new Date() } });
       await audit(tx, actor, { action: 'DATASET_ROW_DELETED', entityType: 'DatasetRow', entityId: rowId, departmentId: dataset.ownerDepartmentId, metadata: { code } });
@@ -664,52 +991,17 @@ export class DatasetsController {
     const dataset = await this.findDataset(code);
     if (!canEditDataset(actor, dataset.ownerDepartmentId)) throw new ForbiddenException('Bạn không có quyền nhập dữ liệu cho bảng này');
     const file = validateWorkbook(uploaded);
-    const workbook = new ExcelJS.Workbook();
-    try {
-      await workbook.xlsx.load(file.buffer as any);
-    } catch {
-      throw new BadRequestException('Không đọc được tệp Excel; tệp có thể bị hỏng');
-    }
-    const sheet = workbook.worksheets[0];
-    if (!sheet) throw new BadRequestException('Tệp Excel không có trang dữ liệu');
     const columns = asColumns(dataset.columns);
-    const header = sheet.getRow(1);
-    const mapping = new Map<number, DatasetColumn>();
-    header.eachCell((cell, index) => {
-      const text = fold(String(cellValue(cell) ?? ''));
-      const column = columns.find(item => fold(item.label) === text || item.key === text);
-      if (column) mapping.set(index, column);
-    });
-    const missing = columns.filter(column => column.required && ![...mapping.values()].includes(column));
-    if (missing.length) throw new BadRequestException(`Thiếu cột bắt buộc: ${missing.map(column => column.label).join(', ')}`);
-    const parsed: { line: number; row?: Row; errors?: string[] }[] = [];
-    sheet.eachRow((row, line) => {
-      if (line === 1) return;
-      const input: Record<string, unknown> = {};
-      let hasValue = false;
-      for (const [index, column] of mapping) {
-        const value = cellValue(row.getCell(index));
-        if (value !== null && value !== '') hasValue = true;
-        input[column.key] = value instanceof Date ? value : value;
-      }
-      if (!hasValue) return;
-      const result = normalizeRow(columns, input);
-      parsed.push(result.ok ? { line, row: result.row } : { line, errors: result.errors });
-    });
-    if (parsed.length > MAX_IMPORT_ROWS) throw new BadRequestException(`Mỗi lần nhập tối đa ${MAX_IMPORT_ROWS} dòng`);
-    const errors = parsed.filter(item => item.errors).map(item => ({ line: item.line, errors: item.errors! }));
-    const preview = { total: parsed.length, valid: parsed.length - errors.length, errors: errors.slice(0, 50), sample: parsed.filter(item => item.row).slice(0, 10).map(item => item.row) };
-    if (applyRaw !== 'true') return { applied: false, ...preview };
-    if (errors.length) throw new BadRequestException(`Tệp còn ${errors.length} dòng lỗi; sửa xong mới nhập được.`);
-    await this.prisma.$transaction(async tx => {
-      await tx.datasetRow.createMany({
-        data: parsed.map(item => ({ datasetId: dataset.id, data: item.row as Prisma.InputJsonValue, createdById: actor.id })),
-      });
-      await tx.dataset.update({ where: { id: dataset.id }, data: { lastDataAt: new Date() } });
-      await audit(tx, actor, { action: 'DATASET_IMPORTED', entityType: 'Dataset', entityId: dataset.id, departmentId: dataset.ownerDepartmentId, metadata: { code, totalRows: parsed.length } });
+    const check = checkRecords(columns, workbookRecords(columns, await readWorkbookTable(file.buffer)));
+    if (applyRaw !== 'true') return { applied: false, ...check.preview };
+    if (check.invalid) throw new BadRequestException(`Tệp còn ${check.invalid} dòng lỗi; sửa xong mới nhập được.`);
+    await writeRecords(this.prisma, dataset, actor, check.rows, {
+      mode: 'append',
+      auditAction: 'DATASET_IMPORTED',
+      auditMetadata: () => ({ code, totalRows: check.rows.length }),
     });
     const recomputed = await recomputeTargets(this.prisma, actor, { datasetCode: code });
-    return { applied: true, ...preview, recomputed };
+    return { applied: true, ...check.preview, recomputed };
   }
 }
 
