@@ -154,7 +154,7 @@ Nguyên tắc: **tránh phình bảng rỗng** — thực thể khái niệm ch�
 
 ## 8. Kết nối dữ liệu ngoài
 
-Xem [kết nối dữ liệu ngoài](ket-noi-du-lieu.md) và quyết định D-041.
+Xem [kết nối dữ liệu ngoài](ket-noi-du-lieu.md) và quyết định D-042.
 
 ### DatasetConnector — Nguồn kết nối của bảng dữ liệu
 
