@@ -14,6 +14,7 @@ export class ForecastQueryDto {
   @IsOptional() @IsString() @MaxLength(100) departmentId?: string;
   @IsOptional() @IsIn(['mine', 'all']) scope?: string;
   @IsOptional() @IsIn(['LOW', 'MEDIUM', 'HIGH']) risk?: string;
+  @IsOptional() @IsIn(['MISS', 'WATCH', 'ON_TRACK']) warning?: string;
   @IsOptional() @IsString() @MaxLength(100) frameworkId?: string;
 }
 export class HistoryUploadDto {
@@ -52,10 +53,10 @@ export class ForecastController {
   }
   @Get('export') async export(@Req() req: any, @Query() query: ForecastQueryDto, @Res() res: Response) {
     const result = await this.forecast.list(getActor(req), query), workbook = new ExcelJS.Workbook(), sheet = workbook.addWorksheet('DU_BAO');
-    sheet.addRow(['Tên chỉ tiêu', 'Văn bản giao', 'Phòng chủ trì', 'Mức giao', 'Thực hiện', 'Đơn vị', 'Xác suất không đạt', 'Nguy cơ', 'Dự báo cuối kỳ', 'Cận dưới 95%', 'Cận trên 95%', 'Yếu tố chính', 'Nguồn']);
-    for (const item of result.items) sheet.addRow([item.title, item.documentNumber, item.departmentName, item.targetValue, item.currentValue, item.unit, item.probability, item.riskLabel, item.projectedValue, item.interval?.lower, item.interval?.upper, item.factors.join('; '), item.sourceLabel]);
+    sheet.addRow(['Tên chỉ tiêu', 'Văn bản giao', 'Phòng chủ trì', 'Mức giao', 'Thực hiện', 'Đơn vị', 'Cảnh báo sớm', 'Căn cứ cảnh báo', 'Dự báo cuối kỳ', 'Cận dưới 95%', 'Cận trên 95%', 'Phương pháp', 'Xác suất không đạt', 'Nguy cơ', 'Yếu tố chính', 'Nguồn']);
+    for (const item of result.items) sheet.addRow([item.title, item.documentNumber, item.departmentName, item.targetValue, item.currentValue, item.unit, item.warning.label, item.warning.text, item.projectedValue, item.interval?.lower, item.interval?.upper, `${item.method}. ${item.intervalLabel}`, item.probability, item.riskLabel, item.factors.join('; '), item.sourceLabel]);
     sheet.getRow(1).font = { bold: true }; sheet.views = [{ state: 'frozen', ySplit: 1 }];
-    sheet.columns.forEach((column, index) => { column.width = index === 0 || index >= 11 ? 50 : 22; }); sheet.getColumn(7).numFmt = '0.0%';
+    sheet.columns.forEach((column, index) => { column.width = [0, 7, 11, 14, 15].includes(index) ? 50 : 22; }); sheet.getColumn(13).numFmt = '0.0%';
     return sendWorkbook(res, workbook, 'du-bao-chi-tieu.xlsx');
   }
 }
