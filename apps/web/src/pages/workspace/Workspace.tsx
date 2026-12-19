@@ -2,7 +2,7 @@ import {
   AppstoreAddOutlined, ArrowDownOutlined, ArrowUpOutlined, CheckOutlined, CloudSyncOutlined,
   CopyOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, EllipsisOutlined, ExpandOutlined,
   FullscreenExitOutlined, HolderOutlined, LinkOutlined, PlusOutlined, SearchOutlined,
-  SettingOutlined, DesktopOutlined, RobotOutlined, UploadOutlined,
+  SettingOutlined, UploadOutlined,
 } from '@ant-design/icons';
 import { Alert, App, Button, ConfigProvider, Drawer, Dropdown, Empty, Input, Modal, Select, Slider, Spin, Switch, Tooltip, theme } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
@@ -37,8 +37,6 @@ const WALLPAPERS = [
 ];
 const ACCENTS = ['#7ce6c5', '#9bbcff', '#c4a6ff', '#f2b7cc', '#f4ce8b', '#9ddbe7'];
 const ICONS = Object.keys(APP_ICONS);
-const requestCommand = () => window.dispatchEvent(new Event('ioc:open-command'));
-const requestJarvis = () => window.dispatchEvent(new Event('ioc:open-jarvis'));
 
 function Landscape() {
   return <svg className="ws-landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -90,7 +88,7 @@ function WorkspaceForUser() {
   const [library, setLibrary] = useState(false);
   const [appearance, setAppearance] = useState(false);
   const [help, setHelp] = useState(false);
-  const [category, setCategory] = useState('Tất cả');
+  const [category, setCategory] = useState('Dữ liệu');
   const [search, setSearch] = useState('');
   const [widgetDraft, setWidgetDraft] = useState<WorkspaceWidget | null>(null);
   const [shortcutDraft, setShortcutDraft] = useState<Shortcut | null>(null);
@@ -229,27 +227,51 @@ function WorkspaceForUser() {
       <div className="ws-background" style={visibleWallpaper === 'custom' && config.appearance.customWallpaper ? { backgroundImage: `url("${config.appearance.customWallpaper}")` } : undefined}><Landscape /><WallpaperArtwork preset={visibleWallpaper} /></div>
       <div className="ws-shade" />
       <main className="ws-main">
-        <header className="ws-toolbar">
-          <div className="ws-identity"><span className="ws-logo"><DesktopOutlined /></span><div><strong>Bàn làm việc</strong><small>{me.department?.name || me.position || 'Cá nhân'}</small></div></div>
-          <div className="ws-toolbar-actions">
-            <span className={`ws-save ws-save-${status}`} aria-live="polite">{status === 'saved' ? <CheckOutlined /> : status === 'saving' ? <CloudSyncOutlined spin /> : <span className="ws-status-dot" />}{({ loading: 'Đang tải', saved: 'Đã đồng bộ', pending: 'Chờ lưu', saving: 'Đang lưu', error: 'Chưa lưu', conflict: 'Cần đồng bộ' })[status]}</span>
-            <Tooltip title="Tìm trong IOC · Ctrl K"><button className="ws-icon-btn" aria-label="Tìm trong IOC" onClick={requestCommand}><SearchOutlined /></button></Tooltip>
-            <Tooltip title={focus ? 'Thoát tập trung · Esc' : 'Chế độ tập trung · Ctrl Shift F'}><button className="ws-icon-btn" aria-label={focus ? 'Thoát tập trung' : 'Chế độ tập trung'} onClick={() => setFocus(v => !v)}>{focus ? <FullscreenExitOutlined /> : <ExpandOutlined />}</button></Tooltip>
-            <NoteComposerButton /><button className="ws-button ws-customize" aria-label="Cá nhân hóa" onClick={() => setAppearance(true)} disabled={!ready}><SettingOutlined /> <span className="ws-customize-label">Cá nhân hóa</span></button>
-            <Dropdown trigger={['click']} menu={{ items: [
-              { key: 'export', label: 'Xuất bản sao bàn làm việc', icon: <DownloadOutlined />, disabled: !ready, onClick: exportWorkspace },
-              { key: 'import', label: 'Nhập bản sao JSON', icon: <UploadOutlined />, disabled: !ready, onClick: () => importRef.current?.click() },
-              { key: 'undo', label: 'Hoàn tác thao tác bố cục gần nhất', disabled: !undo, onClick: () => { if (undo) { setConfig(undo); setUndo(null); } } },
-              { type: 'divider' }, { key: 'help', label: 'Phím tắt & hướng dẫn', onClick: () => setHelp(true) },
-            ] }}><button className="ws-icon-btn" aria-label="Menu bàn làm việc"><EllipsisOutlined /></button></Dropdown>
-          </div>
-        </header>
         <div ref={containerRef} className="ws-content">
         {!ready ? <div className="ws-loading">{error ? <><h2>Chưa tải được bàn làm việc</h2><p>{error}</p><Button onClick={() => void reload()}>Thử lại</Button></> : <><Spin size="large" /><p>Đang tải bàn làm việc…</p></>}</div> : <>
           {error && <Alert className="ws-error" type="warning" showIcon title={status === 'conflict' ? 'Bàn làm việc đã được cập nhật ở phiên khác' : 'Thay đổi đang được giữ trong phiên này, chưa lưu lên máy chủ'} description={error} action={<div className="ws-error-actions"><Button onClick={exportWorkspace}>Xuất bản sao</Button>{status === 'conflict' ? <Button onClick={() => void keepLocal()}>Giữ bản của tôi</Button> : <Button onClick={retry}>Lưu lại</Button>}<Button onClick={() => modal.confirm({ title: 'Tải lại bản đã lưu trên máy chủ?', content: 'Hãy xuất bản sao nếu muốn giữ thay đổi chưa lưu ở phiên này.', okText: 'Tải lại', cancelText: 'Hủy', onOk: () => reload() })}>Tải bản đã lưu</Button></div>} />}
           <div className="ws-hero">
-            <div className="ws-hero-copy"><h1>{greeting}, {name}</h1><p className="ws-date-line">{now.toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })}<span> · {lunarLabel(now)} âm lịch</span></p></div>
-            <div className="ws-hero-time"><time>{now.toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' })}</time><button className="ws-jarvis" onClick={requestJarvis}><RobotOutlined /> Jarvis</button></div>
+            <div className="ws-hero-copy">
+              <h1>{greeting}, {name}</h1>
+              <p className="ws-date-line">{now.toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })}<span> · {lunarLabel(now)} âm lịch</span></p>
+            </div>
+            <div className="ws-hero-time">
+              <div className="ws-toolbar-actions">
+                <span className={`ws-save ws-save-${status}`} aria-live="polite">{status === 'saved' ? <CheckOutlined /> : status === 'saving' ? <CloudSyncOutlined spin /> : <span className="ws-status-dot" />}{({ loading: 'Đang tải', saved: 'Đã đồng bộ', pending: 'Chờ lưu', saving: 'Đang lưu', error: 'Chưa lưu', conflict: 'Cần đồng bộ' })[status]}</span>
+                {focus && <Tooltip title="Thoát tập trung · Esc"><button className="ws-icon-btn" aria-label="Thoát tập trung" onClick={() => setFocus(false)}><FullscreenExitOutlined /></button></Tooltip>}
+                <NoteComposerButton />
+                <Dropdown trigger={['click']} menu={{ items: [
+                  { key: 'add-widget', label: 'Thêm tiện ích', icon: <PlusOutlined />, disabled: !ready, onClick: () => setLibrary(true) },
+                  { key: 'edit', label: editing ? 'Xong sắp xếp' : 'Sắp xếp bố cục', icon: editing ? <CheckOutlined /> : <HolderOutlined />, disabled: !ready, onClick: () => setEditing(v => !v) },
+                  { key: 'appearance', label: 'Giao diện & Hình nền', icon: <SettingOutlined />, disabled: !ready, onClick: () => setAppearance(true) },
+                  { key: 'focus', label: focus ? 'Thoát chế độ tập trung' : 'Chế độ tập trung', icon: focus ? <FullscreenExitOutlined /> : <ExpandOutlined />, onClick: () => setFocus(v => !v) },
+                  {
+                    key: 'spaces',
+                    label: `Không gian: ${space.name}`,
+                    icon: <AppstoreAddOutlined />,
+                    children: [
+                      ...config.spaces.map(s => ({
+                        key: `space-${s.id}`,
+                        label: s.name,
+                        icon: s.id === space.id ? <CheckOutlined /> : undefined,
+                        onClick: () => change(c => ({ ...c, activeSpace: s.id })),
+                      })),
+                      { type: 'divider' as const },
+                      { key: 'space-add', label: 'Tạo không gian mới', icon: <PlusOutlined />, disabled: config.spaces.length >= 8, onClick: () => setSpaceDraft({ name: '' }) },
+                    ],
+                  },
+                  { type: 'divider' },
+                  { key: 'export', label: 'Xuất bản sao JSON', icon: <DownloadOutlined />, disabled: !ready, onClick: exportWorkspace },
+                  { key: 'import', label: 'Nhập bản sao JSON', icon: <UploadOutlined />, disabled: !ready, onClick: () => importRef.current?.click() },
+                  { key: 'undo', label: 'Hoàn tác thao tác bố cục gần nhất', disabled: !undo, onClick: () => { if (undo) { setConfig(undo); setUndo(null); } } },
+                  { type: 'divider' },
+                  { key: 'help', label: 'Phím tắt & hướng dẫn', onClick: () => setHelp(true) },
+                ] }}>
+                  <button className="ws-button ws-customize" aria-label="Tùy chỉnh bàn"><SettingOutlined /> <span className="ws-customize-label">Tùy chỉnh bàn</span></button>
+                </Dropdown>
+              </div>
+              <time>{now.toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' })}</time>
+            </div>
           </div>
           <DeskBriefingHeader />
           <DeskSystemNotes />
@@ -268,16 +290,15 @@ function WorkspaceForUser() {
               <button className="ws-shortcut ws-shortcut-add" onClick={() => setShortcutDraft({ id: uid(), title: '', url: '', icon: 'link', color: ACCENTS[0] })}><span className="ws-shortcut-icon"><PlusOutlined /></span><span>Thêm lối tắt</span></button>
             </div>
           </section>}
-          <div className="ws-space-bar">
+          {editing && <div className="ws-space-bar">
             <div className="ws-spaces" role="tablist" aria-label="Không gian làm việc">{config.spaces.map(s => <button key={s.id} role="tab" aria-selected={s.id === space.id} className={`ws-space-tab${s.id === space.id ? ' active' : ''}`} onClick={() => change(c => ({ ...c, activeSpace: s.id }))}>{s.id === space.id && <span className="ws-tab-dot" />}{s.name}</button>)}<button className="ws-icon-btn" onClick={() => setSpaceDraft({ name: '' })} disabled={config.spaces.length >= 8} aria-label="Thêm không gian"><PlusOutlined /></button></div>
-            <div className="ws-space-actions"><button className={`ws-button ws-edit-button${editing ? ' active' : ''}`} onClick={() => setEditing(v => !v)}>{editing ? <CheckOutlined /> : <HolderOutlined />}{editing ? 'Xong' : 'Sắp xếp'}</button><button className="ws-button ws-primary" onClick={() => setLibrary(true)}><PlusOutlined /> Thêm tiện ích</button></div>
-          </div>
+            <div className="ws-space-actions"><button className="ws-button ws-edit-button active" onClick={() => setEditing(false)}><CheckOutlined />Xong</button><button className="ws-button ws-primary" onClick={() => setLibrary(true)}><PlusOutlined /> Thêm tiện ích</button></div>
+          </div>}
           {editing && <div className="ws-edit-hint"><HolderOutlined /><span>{mobile ? 'Dùng menu của tiện ích để đổi thứ tự và kích thước.' : 'Kéo thanh tiêu đề để sắp xếp. Kéo góc dưới để đổi kích thước.'} Mọi thay đổi được tự động lưu.</span><button onClick={() => setSpaceDraft({ id: space.id, name: space.name })}>Đổi tên không gian</button>{config.spaces.length > 1 && <button onClick={() => modal.confirm({ title: `Xóa không gian “${space.name}”?`, content: 'Bạn có thể hoàn tác từ menu bàn làm việc.', okText: 'Xóa không gian', cancelText: 'Hủy', onOk: () => { snapshot(); change(c => { const spaces = c.spaces.filter(s => s.id !== c.activeSpace); return { ...c, spaces, activeSpace: spaces[0].id }; }); } })}>Xóa không gian</button>}</div>}
           <div className="ws-grid-container">
             {!space.widgets.length ? <div className="ws-empty"><span><AppstoreAddOutlined /></span><h2>Chưa có tiện ích</h2><button className="ws-button ws-primary" onClick={() => setLibrary(true)}><AppstoreAddOutlined /> Thêm tiện ích</button></div> : mounted && (mobile ? <div className="ws-mobile-grid">{[...space.widgets].sort((a,b) => a.y - b.y || a.x - b.x).map(widgetCard)}</div> : <GridLayout key={space.id} width={width} layout={space.widgets.map(w => ({ i: w.id, x: w.x, y: w.y, w: w.w, h: w.h, minW: 3, minH: 4, maxH: 24 }))} gridConfig={{ cols: 12, rowHeight: 38, margin: [18,18], containerPadding: [0,0] }} dragConfig={{ enabled: editing, handle: '.ws-drag-handle', cancel: 'button,input,textarea,a' }} resizeConfig={{ enabled: editing, handles: ['se'] }} onLayoutChange={updateLayout}>{space.widgets.map(widgetCard)}</GridLayout>)}
           </div>
           <DeskApps shortcuts={shortcuts} position={config.appearance.dock ?? 'bottom'} editing={editing} onAdd={() => setShortcutDraft({ id: uid(), title: '', url: '', icon: 'link', color: ACCENTS[0] })} onEdit={setShortcutDraft} />
-          <footer className="ws-footer"><span><i/> {me.fullName}</span><button onClick={() => setHelp(true)}>Phím tắt bàn phím</button></footer>
         </>}
         </div>
       </main>
@@ -287,7 +308,7 @@ function WorkspaceForUser() {
 
     <Drawer title={<span className="ws-drawer-title"><AppstoreAddOutlined /> Kho tiện ích</span>} open={library} onClose={() => setLibrary(false)} size={620} className="ws-drawer">
       <Input size="large" prefix={<SearchOutlined />} placeholder="Tìm tiện ích, biểu đồ, ghi chú…" value={search} onChange={e => setSearch(e.target.value)} aria-label="Tìm tiện ích"/>
-      <div className="ws-category-tabs">{['Tất cả','Năng suất','Dữ liệu','Hằng ngày','Kết nối'].map(c => <button key={c} className={category === c ? 'active' : ''} onClick={() => setCategory(c)}>{c}</button>)}</div>
+      <div className="ws-category-tabs">{(['Dữ liệu','Năng suất','Hằng ngày','Kết nối','Tất cả'] as const).map(c => <button key={c} className={category === c ? 'active' : ''} onClick={() => setCategory(c)}>{c === 'Dữ liệu' ? 'Công vụ IOC' : c}</button>)}</div>
       <div className="ws-library-grid">{filtered.map(w => <button key={w.type} className={`ws-library-card ws-library-${w.type}`} onClick={() => addWidget(w.type)}><span className="ws-library-icon"><WidgetIcon type={w.type} /></span><span className="ws-library-plus"><PlusOutlined /></span><Tooltip title={w.description}><h3>{w.title}</h3></Tooltip><small>{w.category}</small></button>)}</div>
       {!filtered.length && <Empty description="Chưa tìm thấy tiện ích phù hợp" />}
     </Drawer>

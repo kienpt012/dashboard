@@ -29,6 +29,7 @@ a.desk-agenda-item:hover strong { text-decoration: underline; }
 .desk-system-paper .desk-agenda-item { border: 0; }
 .desk-system-paper > time { display: block; font-size: 11px; margin-top: 6px; }
 .desk-notes-section { padding: 4px 0 22px; }
+.desk-notes-compact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
 .desk-paper-area { position: relative; min-height: 310px; }
 .desk-paper { --paper-rotation: -1deg; position: absolute; width: 280px; color: #342e1c; background: #fff1b6; padding: 18px 17px 12px; border-radius: 2px 2px 20px 2px; box-shadow: 2px 7px 18px #06152033; transform: rotate(var(--paper-rotation)); overflow-wrap: anywhere; border: 1px solid #c8a74b45; }
 .desk-paper::before { content: ''; display: block; position: absolute; top: -7px; left: 35%; width: 75px; height: 20px; background: #faf4d6a3; transform: rotate(-4deg); pointer-events: none; }

@@ -537,17 +537,28 @@ export default function OpsCenter() {
               </Col>
             </Row>
 
-            <DirectiveOpsCard year={year} />
-            <ForecastTop year={year} scope={readScope.scope} />
-            <Card title="Bộ chỉ tiêu" className="card-flush">
-              <Frameworks data={data} />
+            <Card className="card-flush card-tabs">
+              <Tabs
+                items={[
+                  ...(!departmentScope
+                    ? [{ key: 'phong-ban', label: `Theo phòng ban (${data.departments.length})`, children: <Departments data={data} /> }]
+                    : []),
+                  { key: 'bo-chi-tieu', label: `Bộ chỉ tiêu (${data.frameworks.length})`, children: <Frameworks data={data} /> },
+                  {
+                    key: 'chi-dao-du-bao',
+                    label: 'Văn bản chỉ đạo & Dự báo',
+                    children: (
+                      <div style={{ padding: 16 }}>
+                        <Flex vertical gap={16}>
+                          <DirectiveOpsCard year={year} />
+                          <ForecastTop year={year} scope={readScope.scope} />
+                        </Flex>
+                      </div>
+                    ),
+                  },
+                ]}
+              />
             </Card>
-
-            {!departmentScope && (
-              <Card title="Theo phòng ban" className="card-flush">
-                <Departments data={data} />
-              </Card>
-            )}
           </Flex>
         )}
       </Query>

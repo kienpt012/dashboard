@@ -223,69 +223,95 @@ export default function Targets() {
       ),
     },
     {
-      title: 'Kế hoạch',
-      key: 'plan',
-      width: 130,
-      align: 'right',
-      render: (_, target) => <span className="num">{planText(target)}</span>,
-    },
-    {
-      title: 'Thực hiện',
-      key: 'current',
-      width: 140,
-      align: 'right',
-      render: (_, target) =>
-        target.lastReportedAt ? (
-          <Tooltip title={`Cập nhật ${dateTime(target.lastReportedAt)}`}>
-            <div className="cell-title" style={{ alignItems: 'flex-end' }}>
-              <span className="num" style={{ color: 'var(--ioc-color-text)', fontSize: 14 }}>
-                {num(target.currentValue)} {target.kind !== 'SCORE' ? target.unit : ''}
-              </span>
-              <span>{fromNow(target.lastReportedAt)}</span>
-            </div>
-          </Tooltip>
-        ) : (
-          <span className="muted">Chưa có số liệu</span>
-        ),
-    },
-    {
-      title: 'Tiến độ',
+      title: 'Thực hiện / Kế hoạch',
       key: 'progress',
       className: 'table-group-end',
-      width: 150,
-      render: (_, target) => (target.kind === 'STAT' ? <span className="muted">—</span> : <ProgressCell value={target.progress ?? 0} status={target.status} />),
+      width: 220,
+      render: (_, target) => (
+        <div className="cell-title" style={{ gap: 4 }}>
+          {target.lastReportedAt ? (
+            <Tooltip title={`Cập nhật ${dateTime(target.lastReportedAt)} (${fromNow(target.lastReportedAt)})`}>
+              <span className="num">
+                <b style={{ color: 'var(--ioc-color-text)' }}>
+                  {num(target.currentValue)} {target.kind !== 'SCORE' ? target.unit : ''}
+                </b>
+                <span className="muted"> / {planText(target)}</span>
+              </span>
+            </Tooltip>
+          ) : (
+            <span className="muted">Chưa có số liệu · KH {planText(target)}</span>
+          )}
+          {target.kind !== 'STAT' && <ProgressCell value={target.progress ?? 0} status={target.status} />}
+        </div>
+      ),
     },
     {
       title: 'Tình trạng',
       key: 'status',
-      width: 128,
-      render: (_, target) => (
-        <Space size={4} wrap>
-          <StatusTag status={target.status} />
-          {Boolean(target.pendingUpdates) && (
-            <Tooltip title="Báo cáo chờ duyệt">
-              <Badge count={target.pendingUpdates} size="small" color="gold" />
-            </Tooltip>
-          )}
-        </Space>
-      ),
+      width: 165,
+      render: (_, target) => {
+        const forecast = forecastMap.get(target.id);
+        const showRisk = forecast && (forecast.risk === 'HIGH' || forecast.risk === 'MEDIUM');
+        return (
+          <Space size={4} wrap>
+            <StatusTag status={target.status} />
+            {Boolean(target.pendingUpdates) && (
+              <Tooltip title="Báo cáo chờ duyệt">
+                <Badge count={target.pendingUpdates} size="small" color="gold" />
+              </Tooltip>
+            )}
+            {showRisk && <ForecastRiskTag item={forecast} />}
+          </Space>
+        );
+      },
     },
-    { title: 'Nguy cơ (dự báo)', key: 'forecast', width: 170, render: (_, target) => <ForecastRiskTag item={forecastMap.get(target.id)} /> },
     {
       title: 'Hạn',
       dataIndex: 'dueDate',
-      width: 120,
+      width: 112,
       render: value => date(value),
     },
     {
       key: 'actions',
-      width: 52,
+      width: 120,
       fixed: 'right',
-      render: (_, target) => (
-        <Dropdown menu={{ items: rowMenu(target) }} trigger={['click']} placement="bottomRight">
-          <Button type="text" icon={<MoreOutlined />} aria-label="Thao tác" onClick={event => event.stopPropagation()} />
-        </Dropdown>
-      ),
+      render: (_, target) => {
+        const canQuickReport =
+          can(user, REPORTERS) &&
+          user.departmentId === target.department.id &&
+          (user.role === 'MANAGER' || target.assigneeId === user.id) &&
+          target.valueSource === 'MANUAL' &&
+          !target.isArchived;
+        return (
+          <Space size={4}>
+            {canQuickReport ? (
+              <Button
+                size="small"
+                type="primary"
+                onClick={event => {
+                  event.stopPropagation();
+                  navigate(`/admin/targets/${target.id}?bao-cao=1`);
+                }}
+              >
+                Báo cáo
+              </Button>
+            ) : (
+              <Button
+                size="small"
+                onClick={event => {
+                  event.stopPropagation();
+                  navigate(`/admin/targets/${target.id}`);
+                }}
+              >
+                Chi tiết
+              </Button>
+            )}
+            <Dropdown menu={{ items: rowMenu(target) }} trigger={['click']} placement="bottomRight">
+              <Button type="text" icon={<MoreOutlined />} aria-label="Thao tác" onClick={event => event.stopPropagation()} />
+            </Dropdown>
+          </Space>
+        );
+      },
     },
   ];
 
@@ -503,7 +529,7 @@ export default function Targets() {
             columns={columns}
             dataSource={rows}
             loading={list.isLoading || (list.isFetching && !list.data)}
-            scroll={{ x: 1620 }}
+            scroll={{ x: 1080 }}
             onRow={target => ({ onDoubleClick: () => navigate(`/admin/targets/${target.id}`) })}
             pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, pageSizeOptions: [20, 50, 100], showTotal: total => `${num(total)} chỉ tiêu`, hideOnSinglePage: false }}
             expandable={{

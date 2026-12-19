@@ -1,4 +1,5 @@
 import {
+  BugOutlined,
   DesktopOutlined,
   LogoutOutlined,
   MenuFoldOutlined,
@@ -6,6 +7,7 @@ import {
   MenuUnfoldOutlined,
   MoonOutlined,
   SearchOutlined,
+  SettingOutlined,
   SunOutlined,
   UserOutlined,
 } from '@ant-design/icons';
@@ -20,7 +22,7 @@ import { ErrorBoundary, PageSkeleton } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
 import { session } from '@/lib/api';
 import { dateTime } from '@/lib/format';
-import { APPROVERS, can, initials, isGlobal, roleLabel } from '@/lib/roles';
+import { can, initials, isGlobal, roleLabel } from '@/lib/roles';
 import { navGroups, routeInfo } from '../nav';
 import { BugReport } from './BugReport';
 import { CommandPalette } from './CommandPalette';
@@ -58,12 +60,9 @@ function Brand({ collapsed }: { collapsed?: boolean }) {
 }
 
 function useCounts() {
-  const user = useMe();
-  const approvals = useApi<unknown[]>(can(user, APPROVERS) ? '/targets/pending-updates' : null, { refetchInterval: 120_000 });
   const feedback = useApi<{ received?: number; reopenRequested?: number }>('/feedbacks/stats', { refetchInterval: 120_000 });
   const briefing = useApi<DeskBriefingData>('/workspace/briefing', { refetchInterval: 120_000 });
   return {
-    '/admin/approvals': approvals.data?.length ?? 0,
     '/admin/feedback': (feedback.data?.received ?? 0) + (feedback.data?.reopenRequested ?? 0),
     '/admin/viec-cua-toi': briefing.data?.counts.work ?? 0,
     '/admin/proposals': briefing.data?.counts.proposals ?? 0,
@@ -77,37 +76,72 @@ function NavMenu({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: 
   const counts = useCounts();
   const scoped = !isGlobal(user);
 
-  const items = useMemo<MenuProps['items']>(
-    () =>
-      navGroups
-        .map(group => ({
+  const selected = routeInfo(location.pathname, scoped).path;
+  const selectedKey = navGroups.flatMap(group => group.items).find(item => item.path !== '/admin' && selected.startsWith(item.path))?.path ?? selected;
+
+  const { items, activeSubmenu } = useMemo(() => {
+    let foundSubmenu: string | undefined;
+    const renderItem = (item: (typeof navGroups)[number]['items'][number]) => {
+      const label = (scoped && item.scopedLabel) || item.label;
+      const count = counts[item.path] ?? 0;
+      return {
+        key: item.path,
+        icon: item.icon,
+        label: (
+          <span className="menu-label">
+            <span>{label}</span>
+            {count > 0 && !collapsed && <Badge count={count} size="small" overflowCount={99} />}
+          </span>
+        ),
+        title: label,
+      };
+    };
+
+    const menuItems: MenuProps['items'] = navGroups
+      .map(group => {
+        const visible = group.items.filter(item => !item.hideInSidebar && can(user, item.roles));
+        const children: NonNullable<MenuProps['items']> = [];
+        const submenus = new Map<string, NonNullable<MenuProps['items']>>();
+
+        for (const item of visible) {
+          if (item.submenu) {
+            const subKey = `submenu:${group.label}:${item.submenu}`;
+            if (item.path === selectedKey) foundSubmenu = subKey;
+            let list = submenus.get(item.submenu);
+            if (!list) {
+              list = [];
+              submenus.set(item.submenu, list);
+              children.push({
+                key: subKey,
+                icon: <SettingOutlined />,
+                label: item.submenu,
+                children: list,
+              });
+            }
+            list.push(renderItem(item));
+          } else {
+            children.push(renderItem(item));
+          }
+        }
+
+        return {
           type: 'group' as const,
           key: group.label,
           label: group.label,
-          children: group.items
-            .filter(item => can(user, item.roles))
-            .map(item => {
-              const label = (scoped && item.scopedLabel) || item.label;
-              const count = counts[item.path] ?? 0;
-              return {
-                key: item.path,
-                icon: item.icon,
-                label: (
-                  <span className="menu-label">
-                    <span>{label}</span>
-                    {count > 0 && !collapsed && <Badge count={count} size="small" overflowCount={99} />}
-                  </span>
-                ),
-                title: label,
-              };
-            }),
-        }))
-        .filter(group => group.children.length > 0),
-    [user, scoped, counts, collapsed],
-  );
+          children,
+        };
+      })
+      .filter(group => group.children.length > 0);
 
-  const selected = routeInfo(location.pathname, scoped).path;
-  const selectedKey = navGroups.flatMap(group => group.items).find(item => item.path !== '/admin' && selected.startsWith(item.path))?.path ?? selected;
+    return { items: menuItems, activeSubmenu: foundSubmenu };
+  }, [user, scoped, counts, collapsed, selectedKey]);
+
+  const [openKeys, setOpenKeys] = useState<string[]>(() => (activeSubmenu ? [activeSubmenu] : []));
+  useEffect(() => {
+    if (activeSubmenu) {
+      setOpenKeys(prev => (prev.includes(activeSubmenu) ? prev : [...prev, activeSubmenu]));
+    }
+  }, [activeSubmenu]);
 
   return (
     <Menu
@@ -115,6 +149,10 @@ function NavMenu({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: 
       inlineCollapsed={collapsed}
       items={items}
       selectedKeys={[selectedKey]}
+      openKeys={collapsed ? undefined : openKeys}
+      onOpenChange={keys => {
+        if (!collapsed) setOpenKeys(keys as string[]);
+      }}
       onClick={({ key }) => {
         onNavigate?.();
         if (key === '/trinh-chieu') window.open('/trinh-chieu', '_blank', 'noopener');
@@ -263,6 +301,7 @@ export default function AdminLayout() {
           onClick: () => theme.setChoice(item.key),
         })),
       },
+      { key: 'bug-report', icon: <BugOutlined />, label: 'Góp ý, báo lỗi', onClick: () => window.dispatchEvent(new Event('ioc:open-bug-report')) },
       { type: 'divider' },
       { key: 'logout', icon: <LogoutOutlined />, label: 'Đăng xuất', danger: true, onClick: logout },
     ],
@@ -312,7 +351,7 @@ export default function AdminLayout() {
                 aria-label="Jarvis"
               />
             </Tooltip>
-            <BugReport />
+            <BugReport modalOnly />
             <Notifications />
             <Dropdown menu={userMenu} trigger={['click']} placement="bottomRight">
               <button type="button" className="user-chip" aria-label="Tài khoản">
@@ -337,7 +376,6 @@ export default function AdminLayout() {
           </ErrorBoundary>
         </Layout.Content>
         <footer className="screen-strip" aria-label="Định danh màn hình">
-          <span className="code">{info.screen}</span>
           <span>{locality.brandName}</span>
           <span>{dateTime(loadedAt)}</span>
         </footer>

@@ -114,15 +114,19 @@ export function DeskNotesLayer() {
   const [doc, setDoc] = useState<string | null>(null);
   const received = (notes.data?.received ?? []).filter(n => !n.recalledAt && !n.recipients.find(r => r.userId === me.id)?.hiddenAt);
   const [selected, setSelected] = useState<string | null>(null);
+  const [freeform, setFreeform] = useState(false);
   useEffect(() => { const open = () => setExpanded(true); window.addEventListener('ioc:desk-notes-open', open); return () => window.removeEventListener('ioc:desk-notes-open', open); }, []);
   useEffect(() => { const id = params.get('note'); if (!id) return; setConversation(id); const next = new URLSearchParams(params); next.delete('note'); setParams(next, { replace: true }); }, [params, setParams]);
   const seen = useAction((id: string) => http.patch(`/workspace/notes/${id}/recipient`, { seen: true }), { refresh: REFRESH });
   useEffect(() => { const recipient = detail.data?.recipients.find(r => r.userId === me.id); if (detail.data && recipient && !recipient.seenAt) seen.mutate(detail.data.id); }, [detail.data?.id, detail.data?.recipients.find(r => r.userId === me.id)?.seenAt, me.id]);
   const current = received.find(n => n.id === selected) ?? received[0];
   const visible = received.slice(0, 4);
+  if (!notes.isLoading && !notes.error && !received.length && !conversation && !doc && !expanded) return null;
   return <section className="desk-notes-section" aria-label="Giấy note nhận được">
-    <div className="desk-section-heading"><h2><PushpinOutlined /> Giấy note <Badge count={received.length} showZero color="#64748b" /></h2><Button size="small" onClick={() => setExpanded(true)}>Xem tất cả</Button></div>
-    {notes.error ? <Alert type="warning" title="Chưa tải được note" action={<Button onClick={() => void notes.refetch()}>Thử lại</Button>} /> : notes.isLoading ? <Spin /> : !received.length ? <div className="desk-brief-empty">Chưa có note</div> : <>
+    <div className="desk-section-heading"><h2><PushpinOutlined /> Giấy note <Badge count={received.length} color="#64748b" /></h2><Space size={8}>{received.length > 0 && <Button size="small" type="text" onClick={() => setFreeform(v => !v)}>{freeform ? 'Dạng gọn' : 'Bàn ghim tự do'}</Button>}<Button size="small" onClick={() => setExpanded(true)}>Xem tất cả ({received.length})</Button></Space></div>
+    {notes.error ? <Alert type="warning" title="Chưa tải được note" action={<Button onClick={() => void notes.refetch()}>Thử lại</Button>} /> : notes.isLoading ? <Spin /> : !received.length ? <div className="desk-brief-empty">Chưa có note</div> : !freeform ? (
+      <div className="desk-notes-compact-grid">{received.slice(0, 3).map((n, i) => <Paper staticPaper key={n.id} note={n} index={i} onReply={() => setConversation(n.id)} onDocument={setDoc} />)}</div>
+    ) : <>
       <div className="desk-paper-area" ref={setArea} style={{ minHeight: Math.max(310, ...visible.map(n => (n.recipients.find(r => r.userId === me.id)?.y ?? 0) + 310)) }}><div className="desk-note-picker">{received.map(n => <button key={n.id} className={current?.id === n.id ? 'active' : ''} onClick={() => { setSelected(n.id); setConversation(n.id); }}><span className={`desk-paper-dot ${n.color}`} /><strong>{n.author.fullName}</strong><span>{n.content}</span></button>)}</div>{visible.map((n, i) => <Paper key={n.id} note={n} index={i} area={area} onReply={() => setConversation(n.id)} onDocument={setDoc} />)}</div>
       <button className="desk-mobile-stack" onClick={() => setExpanded(true)}><PushpinOutlined /><span><strong>{received.length} giấy note</strong><small>{current?.author.fullName}: {current?.content}</small></span><Badge count={received.filter(n => !n.recipients.find(r => r.userId === me.id)?.seenAt).length} /></button>
     </>}

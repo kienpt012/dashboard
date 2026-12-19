@@ -1,6 +1,6 @@
 import { docRefText } from '@/components/DocRef';
 import { ReloadOutlined } from '@ant-design/icons';
-import { Badge, Button, Card, Grid, Result, Space, Table, Tabs, Tag, Tooltip } from 'antd';
+import { Badge, Button, Card, Flex, Grid, Result, Segmented, Space, Table, Tabs, Tag, Tooltip } from 'antd';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
@@ -410,33 +410,82 @@ function Content({ data }: { data: MyWorkData }) {
     },
   ].filter(tab => tab.show);
 
-  const workTotal = tabs.filter(tab => tab.work).reduce((sum, tab) => sum + tab.count, 0);
+  const workTabs = tabs.filter(tab => tab.work);
+  const trackTabs = tabs.filter(tab => !tab.work);
+  const workTotal = workTabs.reduce((sum, tab) => sum + tab.count, 0);
   const requested = params.get('tab');
-  const active = tabs.find(tab => tab.key === requested) ?? tabs.find(tab => tab.work && tab.count > 0) ?? tabs.find(tab => tab.count > 0) ?? tabs[0];
+  const requestedInTrack = Boolean(requested && trackTabs.some(tab => tab.key === requested));
+  const requestedInWork = Boolean(requested && workTabs.some(tab => tab.key === requested));
+  const mode: 'work' | 'track' =
+    requestedInTrack || (!requestedInWork && workTabs.length === 0) ? 'track' : 'work';
+  const modeTabs =
+    mode === 'work'
+      ? workTabs.filter(tab => tab.count > 0 || tab.key === requested)
+      : trackTabs;
+  const active =
+    modeTabs.find(tab => tab.key === requested) ??
+    modeTabs.find(tab => tab.count > 0) ??
+    modeTabs[0];
 
   if (!tabs.length) return <Result status="success" title="Không có việc cần xử lý" />;
 
+  function switchMode(next: 'work' | 'track') {
+    const list = next === 'work' ? workTabs : trackTabs;
+    const target = list.find(tab => tab.count > 0) ?? list[0];
+    if (target) setParams({ tab: target.key }, { replace: true });
+  }
+
   return (
-    <>
-      {workTotal === 0 && <Result status="success" title="Đã xử lý hết việc" style={{ padding: '24px 0 8px' }} />}
-      <Card className={`card-flush ${screens.lg ? 'work-tabs' : 'card-tabs'}`}>
-        <Tabs
-          activeKey={active.key}
-          tabPlacement={screens.lg ? 'start' : 'top'}
-          onChange={key => setParams({ tab: key }, { replace: true })}
-          items={tabs.map(tab => ({
-            key: tab.key,
-            label: (
-              <span className="work-tab">
-                <span>{tab.label}</span>
-                <Badge count={tab.count} showZero color={tab.hot ? undefined : tab.count ? '#8a93a2' : '#c5cad3'} size="small" overflowCount={999} />
-              </span>
-            ),
-            children: tab.children,
-          }))}
-        />
-      </Card>
-    </>
+    <Flex vertical gap={16}>
+      {workTabs.length > 0 && trackTabs.length > 0 && (
+        <div>
+          <Segmented
+            value={mode}
+            onChange={value => switchMode(value as 'work' | 'track')}
+            options={[
+              { value: 'work', label: `Cần xử lý (${workTotal})` },
+              { value: 'track', label: 'Theo dõi & Đã gửi' },
+            ]}
+          />
+        </div>
+      )}
+      {mode === 'work' && workTotal === 0 && !requestedInWork ? (
+        <Card>
+          <Result
+            status="success"
+            title="Đã xử lý hết việc cần làm"
+            subTitle="Bạn không còn báo cáo, đề xuất hay giải trình nào đang tồn đọng."
+            extra={
+              trackTabs.length > 0 ? (
+                <Button onClick={() => switchMode('track')}>Xem chỉ tiêu & báo cáo đã gửi</Button>
+              ) : undefined
+            }
+          />
+        </Card>
+      ) : (
+        active && (
+          <Card className={`card-flush ${screens.lg ? 'work-tabs' : 'card-tabs'}`}>
+            <Tabs
+              activeKey={active.key}
+              tabPlacement={screens.lg ? 'start' : 'top'}
+              onChange={key => setParams({ tab: key }, { replace: true })}
+              items={modeTabs.map(tab => ({
+                key: tab.key,
+                label: (
+                  <span className="work-tab">
+                    <span>{tab.label}</span>
+                    {tab.count > 0 && (
+                      <Badge count={tab.count} color={tab.hot ? undefined : '#8a93a2'} size="small" overflowCount={999} />
+                    )}
+                  </span>
+                ),
+                children: tab.children,
+              }))}
+            />
+          </Card>
+        )
+      )}
+    </Flex>
   );
 }
 

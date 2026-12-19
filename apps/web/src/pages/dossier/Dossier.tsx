@@ -1,11 +1,10 @@
-import { BellOutlined, CopyOutlined, DownOutlined, FileSearchOutlined, ReloadOutlined, SendOutlined, SolutionOutlined, SwapOutlined, UndoOutlined, UserAddOutlined } from '@ant-design/icons';
-import { Alert, App, Badge, Button, Card, Col, Dropdown, Flex, Progress, Result, Row, Space, Tabs, Tag, Tooltip, Typography, type MenuProps } from 'antd';
+import { BellOutlined, DownOutlined, FileSearchOutlined, ReloadOutlined, SendOutlined, SolutionOutlined, SwapOutlined, UndoOutlined, UserAddOutlined } from '@ant-design/icons';
+import { Alert, App, Badge, Button, Card, Col, Dropdown, Flex, Progress, Result, Row, Space, Tabs, Tag, Tooltip, type MenuProps } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
 import { Page } from '@/components/Page';
 import { DocRef } from '@/components/DocRef';
-import { TargetSource } from '@/components/TargetSource';
 import { LoadError, PageSkeleton } from '@/components/States';
 import { DeptTag, KindTag, StatusTag, STATUS } from '@/components/Tags';
 import { useApi } from '@/hooks/useApi';
@@ -144,15 +143,10 @@ function DossierView({ d }: { d: DossierData }) {
       title={d.title}
       meta={
         <>
-          {d.kind !== 'TASK' && <Typography.Text copyable={{ text: d.code, icon: <CopyOutlined />, tooltips: ['Chép mã', 'Đã chép'] }} className="num">
-            {d.code}
-          </Typography.Text>}
           {d.kind === 'TASK' && d.dispatchedByName && <span>Phân việc: {d.dispatchedByName}{d.dispatchedAt ? ` · ${dateTime(d.dispatchedAt)}` : ''}</span>}
-          {d.standardCode && <span>Mã {d.standardCode}</span>}
           <DocRef value={d} />
           <DeptTag name={d.department.name} color={d.department.color} />
-          <TargetSource variant="chip" targetId={d.id} targetTitle={d.title} canEdit={d.permissions.canEditSourceCard && !d.isArchived} />
-          <Space size={6}>
+          <Space size={6} wrap>
             {p.readOnly && <Tag>Chỉ xem</Tag>}
             <KindTag kind={d.kind} />
             <StatusTag status={d.status} />
@@ -203,7 +197,6 @@ function DossierView({ d }: { d: DossierData }) {
       )}
       <Figures />
       <RelatedTasks />
-      <Flex vertical gap={16} style={{ marginTop: 16 }}>{d.kind !== 'TASK' && <ResponsiveDetails title="Mức giao theo văn bản"><TargetLinksCard targetId={d.id} /></ResponsiveDetails>}{d.kind !== 'STAT' && d.kind !== 'TASK' && <ResponsiveDetails title="Dự báo"><ForecastCard targetId={d.id} /></ResponsiveDetails>}</Flex>
       <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
         <Col xs={24} xl={16}>
           <Card className="card-tabs dossier-tabs">
@@ -249,6 +242,8 @@ function DossierView({ d }: { d: DossierData }) {
             <ExplanationsCard onRequest={() => setExplaining(true)} />
             <SourceCard />
             <BasisCard />
+            {d.kind !== 'TASK' && <ResponsiveDetails title="Mức giao theo văn bản"><TargetLinksCard targetId={d.id} /></ResponsiveDetails>}
+            {d.kind !== 'STAT' && d.kind !== 'TASK' && <ResponsiveDetails title="Dự báo"><ForecastCard targetId={d.id} /></ResponsiveDetails>}
           </Flex>
         </Col>
       </Row>
