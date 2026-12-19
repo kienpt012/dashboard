@@ -60,7 +60,7 @@ Bảng sau tóm tắt màn hình nào xuất hiện trong menu của từng vai 
 | Nhập số liệu Excel | ✓ | — | — | ✓ | ✓ | — |
 | Phản ánh, Phòng ban, Hồ sơ cá nhân | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Mô hình dự báo | ✓ | ✓ | — | — | — | — |
-| Trang công khai, Thiết lập địa phương, Tài khoản, Cấu hình, Ứng dụng công vụ, Nhật ký hệ thống, Góp ý – báo lỗi | ✓ | — | — | — | — | — |
+| Kết nối dữ liệu, Trang công khai, Thiết lập địa phương, Tài khoản, Cấu hình, Ứng dụng công vụ, Nhật ký hệ thống, Góp ý – báo lỗi | ✓ | — | — | — | — | — |
 
 > Giao diện chỉ ẩn những nút không có quyền; quyền cuối cùng luôn do máy chủ kiểm tra. Một số thao tác còn phụ thuộc
 > vai trò trong từng chỉ tiêu, ví dụ chỉ người đang phụ trách chỉ tiêu mới được chuyển việc hoặc trả việc.

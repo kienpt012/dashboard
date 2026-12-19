@@ -48,3 +48,11 @@
     PostCSS chỉ chạy lúc build; ExcelJS vẫn là dependency runtime cho import/export nhưng bản 4.4.0 hiện
     chưa có bản vá tương thích. Không chạy `npm audit fix --force` vì npm sẽ hạ ExcelJS xuống 3.4.0 và có
     nguy cơ phá vỡ luồng Excel; cần theo dõi upstream và kiểm thử hồi quy trước khi pin/override major.
+
+## Kết nối dữ liệu ngoài
+
+18. Chưa kiểm tra chữ ký số XML (XML-DSig) trong phản hồi của nguồn: hệ thống chỉ nhận biết phản hồi có chữ ký và ghi
+    vào nhật ký kết nối. Cần chứng thư của bên ký và quy định kiểm tra của từng dịch vụ.
+19. Mới kiểm thử với máy chủ giả lập; chưa gọi LGSP thật. Cấu hình từng nguồn phải điền theo đặc tả dịch vụ khi phường
+    được cấp tài khoản kết nối.
+20. Access token LGSP giữ trong bộ nhớ từng tiến trình API; chạy nhiều bản API thì mỗi bản xin token riêng.

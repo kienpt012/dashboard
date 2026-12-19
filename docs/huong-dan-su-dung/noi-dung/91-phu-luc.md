@@ -108,6 +108,10 @@ lưu trước vào thư mục `backups`). Dữ liệu thật của địa phươ
 | Xác minh trích xuất | Màn hình đối chiếu từng đề xuất với bản gốc trước khi trình (DL-04) |
 | Đề xuất chỉ tiêu | Chỉ tiêu chờ được duyệt đưa vào danh mục, do AI trích xuất hoặc cán bộ tạo |
 | Lượt nhập | Một lần tải phiếu Excel số liệu lên, đối soát rồi ghi nhận hoặc gửi duyệt (DL-03) |
+| Nguồn kết nối | Nơi bảng dữ liệu tự lấy số liệu: LGSP, API của hệ thống chuyên ngành hoặc tệp; quản trị viên khai báo ở thẻ `Kết nối` (DL-05) |
+| LGSP | Nền tảng tích hợp, chia sẻ dữ liệu của Thành phố; đơn vị khai thác gọi API đại diện bằng tài khoản kết nối được cấp |
+| Tài khoản kết nối | Tài khoản, mã ứng dụng hoặc khoá do đơn vị quản lý nguồn cấp; người quản trị máy chủ đặt trong tệp cấu hình, giao diện chỉ báo đã đặt hay chưa |
+| Nhật ký kết nối | Danh sách các lượt lấy dữ liệu: thời điểm, nguồn, số bản ghi nhận, ghi, lỗi, mã lỗi (DL-05, DL-06) |
 | Cổng thông tin công khai | Trang web cho người dân, không cần đăng nhập: kết quả thực hiện, gửi và tra cứu phản ánh, văn bản công khai (mục 2.6) |
 | Trang công khai | Bố cục cổng thông tin công khai do quản trị viên biên tập và công bố tại màn hình `Trang công khai` (ND-02) |
 | Phiên bản công khai | Mỗi lần công bố trang công khai được lưu thành một phiên bản, khôi phục được |

@@ -3,6 +3,8 @@
 .gitignore
 .env
 .env*.local
+.env.connectors
+du-lieu-ket-noi
 node_modules
 **/node_modules
 **/dist

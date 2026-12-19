@@ -65,6 +65,16 @@ services:
       EXTRACTION_MAX_OCR_PAGES: ${EXTRACTION_MAX_OCR_PAGES:-20}
       EXTRACTION_MAX_LLM_CHUNKS: ${EXTRACTION_MAX_LLM_CHUNKS:-40}
       DISABLE_EXTRACTION_WORKER: ${DISABLE_EXTRACTION_WORKER:-false}
+      # Kết nối dữ liệu ngoài; bí mật của tài khoản kết nối nạp từ .env.connectors (env_file bên dưới).
+      CONNECTOR_ALLOWED_HOSTS: ${CONNECTOR_ALLOWED_HOSTS:-}
+      CONNECTOR_FILE_DIR: /data/ket-noi
+      CONNECTOR_POLL_MS: ${CONNECTOR_POLL_MS:-60000}
+      DISABLE_CONNECTOR_WORKER: ${DISABLE_CONNECTOR_WORKER:-false}
+    env_file:
+      - path: .env.connectors
+        required: false
+    volumes:
+      - ${CONNECTOR_FILE_HOST_DIR:-./du-lieu-ket-noi}:/data/ket-noi:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

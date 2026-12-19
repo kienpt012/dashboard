@@ -36,6 +36,8 @@ import { LocalityController } from './locality';
 import { SetupController } from './setup';
 import { FrameworksController } from './frameworks';
 import { DatasetsController } from './datasets';
+import { ConnectorsController } from './connectors/controller';
+import { ConnectorWorker } from './connectors/worker';
 import { DossierController } from './dossier';
 import { SourceAnchorController, SourceLocatorService } from './source-anchor';
 import { NotificationsController } from './notifications';
@@ -56,7 +58,8 @@ import {
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
+    // .env.connectors (tuỳ chọn) chứa bí mật của tài khoản kết nối CONNECTOR_<MÃ>_*, tách khỏi .env chính.
+    ConfigModule.forRoot({ isGlobal: true, envFilePath: ['.env', '.env.connectors'] }),
     PassportModule,
     JwtModule.registerAsync({
       global: true,
@@ -91,6 +94,7 @@ import {
     SetupController,
     FrameworksController,
     DatasetsController,
+    ConnectorsController,
     DossierController,
     SourceAnchorController,
     NotificationsController,
@@ -120,6 +124,7 @@ import {
     ExtractionWorker,
     PublicDashboardService,
     AccountabilityWorker,
+    ConnectorWorker,
     SourceLocatorService,
   ],
 })

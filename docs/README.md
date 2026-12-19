@@ -14,6 +14,7 @@ Tài liệu được chia theo mục đích sử dụng để tránh dồn nội
 - [Triển khai bằng Docker](DEPLOYMENT.md)
 - [Triển khai VPS và CI/CD](DEPLOYMENT_VPS.md)
 - [Vận hành Public Dashboard Studio](PUBLIC_DASHBOARD_STUDIO.md)
+- [Kết nối dữ liệu ngoài (LGSP, API, tệp)](ket-noi-du-lieu.md)
 - [Kịch bản demo](DEMO_SCRIPT.md)
 - [Bảo mật](SECURITY.md)
 - [Quản trị dữ liệu](DATA_GOVERNANCE.md)
