@@ -18,10 +18,15 @@
 .wb-forecast { padding: 25px 48px; color: #edf5ff; }
 .wb-forecast h2 { font-size: 44px; margin: 0 0 8px; }
 .wb-forecast > p { font-size: 21px; color: #bac8de; }
-.wb-forecast-row { display: grid; grid-template-columns: minmax(0,1fr) 165px 300px; align-items: center; gap: 32px; padding: 22px 0; border-bottom: 1px solid #ffffff20; }
+.wb-forecast-row { display: grid; grid-template-columns: minmax(0,1fr) 260px 300px; align-items: center; gap: 32px; padding: 22px 0; border-bottom: 1px solid #ffffff20; }
 .wb-forecast-row > div { display: flex; flex-direction: column; gap: 9px; }
 .wb-forecast-row strong { font-size: 27px; }
 .wb-forecast-row b { font-size: 32px; color: #ffcb69; }
 .wb-forecast-row span { font-size: 18px; color: #bac8de; }
 .wb-forecast .wb-forecast-source { font-size: 17px; margin-top: 22px; }
+.forecast-warning { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 18px; padding: 12px 14px; border: 1px solid var(--ioc-color-border); border-radius: 8px; }
+.forecast-warning .ant-tag { margin-inline-end: 0; }
+.forecast-warning > span:last-child { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.wb-forecast-row b.wb-warning-miss, .wb-forecast-row b.wb-warning-watch { font-size: 26px; }
+.wb-forecast-row b.wb-warning-miss { color: #ff8a80; }
 @media(max-width: 600px) { .forecast-figures { grid-template-columns: 1fr; gap: 16px; } .forecast-figures strong { font-size: 22px; } .forecast-top-row { flex-direction: column; gap: 8px; } }

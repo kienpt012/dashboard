@@ -254,6 +254,33 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   mailto và liên kết nội bộ, mở ở thẻ mới; ảnh nhúng dùng data URL, nằm trong chính sách CSP sẵn có.
 - **Không chọn**: chuyển Word sang PDF ở máy chủ (cần LibreOffice trong image API, nặng thêm vài trăm MB).
 
+## D-041 · 2026-12-05 · Cảnh báo sớm theo ngoại suy nhịp độ; xác suất của mô hình phân loại là thông tin bổ sung
+
+- **Bối cảnh**: D-039 xếp chỉ tiêu theo xác suất của hồi quy logistic, nhưng chưa có lịch sử thật để huấn luyện và đánh
+  giá mô hình. Giá trị cuối kỳ ngoại suy theo nhịp bình quân từ đầu năm và coi số liệu là của thời điểm xem dự báo; chỉ
+  tiêu càng thấp càng tốt dạng đếm (số vụ) bị xử lý như tỷ lệ nên không thấy nguy cơ vượt mức trần. Nguyên tắc đánh giá
+  của mô-đun: mô hình phức tạp chỉ được dùng để quyết định khi vượt cả quy tắc ngưỡng cố định và ngoại suy nhịp độ.
+- **Chọn**:
+  - Dạng chuỗi: lũy kế (tiền, số người, số vụ…) hoặc mức (đơn vị tỷ lệ, phần trăm, điểm, bình quân, có dấu "/"; chỉ tiêu
+    chấm điểm). Khi đã có từ hai kỳ, kỳ đầu mới qua ít thời gian mà giá trị đã xấp xỉ kỳ gần nhất thì coi là mức.
+  - Số liệu có hiệu lực đến hết kỳ báo cáo, không muộn hơn lúc gửi.
+  - Lũy kế: ŷ_T = y_t + r(T − t), r là mức tăng bình quân mỗi tháng của 3 tháng gần nhất (một kỳ thì tính từ đầu kỳ giao);
+    khoảng dự báo 95% theo phương pháp trôi (biến động mức tăng các kỳ cộng sai số ước lượng nhịp độ), cần từ 3 kỳ.
+    Mức: xu hướng tuyến tính khi có từ 2 kỳ, khoảng dự báo từ phần dư với giá trị t đúng bậc tự do; một kỳ thì giữ mức
+    hiện tại và không khẳng định xu hướng.
+  - Cảnh báo sớm ba mức `Dự báo không đạt`, `Cần theo dõi`, `Dự báo đạt`: so giá trị dự báo cuối kỳ và khoảng dự báo với
+    mức giao theo chiều đánh giá; chỉ tiêu dạng mức mới có một kỳ mà chưa đạt chỉ ở mức `Cần theo dõi`. Danh sách dự báo,
+    Trung tâm điều hành (khối Cảnh báo sớm), Trình chiếu (trang Chỉ tiêu cần can thiệp), Danh mục chỉ tiêu (cột, bộ lọc),
+    hồ sơ, tệp Excel và Jarvis xếp theo cảnh báo trước, xác suất sau; nơi nào có dự báo cũng ghi phương pháp.
+  - Xác suất của mô hình phân loại (D-039) giữ nguyên cách tính, hiển thị cạnh cảnh báo kèm nguồn mô hình.
+- **Không đổi**: tình trạng chính thức của chỉ tiêu; cảnh báo chỉ để tham khảo.
+- **Công cụ**: `apps/api/src/forecast/trial-cli.ts` chạy thử dự báo trên tệp CSV số liệu thực hiện bằng đúng các hàm của
+  API, không cần cơ sở dữ liệu; tệp số liệu để ngoài repo. Cột thực tế cuối kỳ dùng để đối chiếu dự báo đã chốt.
+- **Câu hỏi mở**: khai báo dạng chuỗi trên từng chỉ tiêu thay cho quy tắc theo đơn vị. Với chỉ tiêu càng thấp càng tốt
+  dạng trần lũy kế, quy tắc tình trạng hiện ghi `Hoàn thành` ngay khi số thực hiện chưa vượt trần, dù kỳ giao chưa kết
+  thúc; chạy thử trên số liệu 9 tháng 2026 có trường hợp như vậy trong khi dự báo cuối năm vượt trần — cần quyết định
+  riêng. Holt/ETS khi chuỗi đủ 6–8 kỳ.
+
 ## D-042 · 2026-12-18 · Kết nối dữ liệu ngoài: nguồn gắn với bảng của Kho dữ liệu, dùng chung đường nhập Excel, bí mật nằm ngoài CSDL
 
 - **Bối cảnh**: theo QĐ 106/2026/QĐ-UBND, dữ liệu dùng chung của Thành phố đi qua LGSP; đơn vị khai thác dùng tài khoản

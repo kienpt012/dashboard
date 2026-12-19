@@ -99,7 +99,7 @@ Bản tháng 11/2026 bổ sung các khối sau trên màn hình này:
 - **`Tình trạng chỉ tiêu, Bộ chỉ tiêu`** chỉ tính chỉ tiêu; nhiệm vụ của văn bản chỉ đạo được tách sang khối riêng.
 - **`Việc cần xử lý`** — các nhóm `Cần duyệt báo cáo`, `Cần duyệt đề xuất` và `Cần gửi báo cáo` có nhãn màu riêng.
 - **`Văn bản chỉ đạo`** — tổng số nhiệm vụ, tỷ lệ hoàn thành, số quá hạn, số đến hạn trong 7 ngày; bấm để mở **Văn bản chỉ đạo** (DH-05) hoặc **Việc theo tháng** (DH-07).
-- **`Dự báo nguy cơ`** — năm chỉ tiêu có khả năng không đạt cao nhất kèm lý do chính; bấm tên để mở hồ sơ. Chỉ tiêu chưa có số liệu được duyệt không được xếp hạng. Cách đọc xem ở CT-06.
+- **`Cảnh báo sớm`** — tối đa năm chỉ tiêu có giá trị dự báo cuối kỳ không đạt mức giao (`Dự báo không đạt`) hoặc `Cần theo dõi`, kèm căn cứ và xác suất không đạt; bấm tên để mở hồ sơ, `Xem danh sách` mở danh mục chỉ tiêu đã lọc. Dòng cuối khối đếm số chỉ tiêu theo từng mức cảnh báo. Chỉ tiêu chưa có số liệu được duyệt không được dự báo. Cách đọc xem ở CT-06.
 - **`Theo phòng ban`** — thêm cột `Nhiệm vụ` (số đã xong trên tổng số, số quá hạn).
 - **`Cảnh báo`** — mỗi dòng có nhãn `Chỉ tiêu` hoặc `Nhiệm vụ`; tên đứng trước rồi tới tình trạng ngắn (`quá hạn 3 ngày`, `thiếu báo cáo Tháng 10/2026`, `có nguy cơ không đạt`…); dòng phụ ghi phòng chủ trì và văn bản giao.
 - **`Hoạt động gần đây`** — mỗi loại thao tác một nhãn màu, có ngày giờ; lọc được theo loại hoạt động.
