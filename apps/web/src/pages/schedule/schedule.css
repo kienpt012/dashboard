@@ -68,7 +68,7 @@
 }
 
 .sched-row.internal {
-  background: repeating-linear-gradient(135deg, transparent, transparent 8px, var(--ioc-color-fill-quaternary) 8px, var(--ioc-color-fill-quaternary) 16px);
+  background: var(--ioc-color-fill-quaternary);
 }
 
 .sched-time {
@@ -230,4 +230,44 @@
   .sched-row-extra {
     flex-direction: column;
   }
+}
+
+/* Lịch nội bộ: các ngày chung một danh sách. */
+.sched-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.shell .sched-week, .sched-empty-week {
+  border-radius: 14px;
+  border: 1px solid var(--ioc-color-border-secondary);
+  background: var(--ioc-color-bg-container);
+  gap: 0;
+  overflow: hidden;
+}
+.sched-empty-week { text-align: center; color: var(--ioc-color-text-secondary); padding: 42px 16px; }
+.shell .sched-day {
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  grid-template-columns: 194px minmax(0, 1fr);
+  min-height: 72px;
+  align-items: center;
+}
+.shell .sched-day + .sched-day { border-top: 1px solid var(--ioc-color-border-secondary); }
+.shell .sched-day.today { background: color-mix(in srgb, var(--ioc-color-primary-bg) 60%, var(--ioc-color-bg-container)); }
+.shell .sched-day-head { flex-wrap: wrap; padding: 15px 22px; background: none; border: 0; gap: 4px 10px; }
+.shell .sched-day.is-empty .sched-day-head { grid-column: 1 / -1; }
+.shell .sched-day-name { font-weight: 620; min-width: 68px; }
+.shell .sched-day-extra .ant-btn { font-size: 13px; color: var(--ioc-color-primary); font-weight: 520; }
+.shell .sched-day:not(.is-empty) .sched-day-extra { margin-left: 0; }
+.shell .sched-today { background: none; color: var(--ioc-color-primary); padding: 0; font-weight: 630; }
+.shell .sched-list { padding-right: 12px; }
+.shell .sched-row { padding-block: 16px; }
+.shell .sched-content { font-weight: 570; }
+.shell .sched-meta strong { font-weight: 500; color: var(--ioc-color-text-secondary); }
+@media (max-width: 767px) {
+  .shell .sched-day { display: block; min-height: 54px; }
+  .shell .sched-day-head { padding: 13px 14px; }
+  .shell .sched-day:not(.is-empty) .sched-day-extra { margin-left: auto; }
+  .shell .sched-list { padding-right: 0; }
+  .shell .sched-nav-range { min-width: 0; flex: 1; font-size: 13px; }
+  .shell .sched-nav { width: 100%; gap: 4px; }
+  .sched-tools .ant-btn { font-size: 13px; padding-inline: 10px; }
 }

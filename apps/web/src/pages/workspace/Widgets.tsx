@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Tooltip } from 'antd';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { STATUS, STATUS_ORDER } from '@/components/Tags';
 import { ArrowRightOutlined, CheckOutlined, CloudOutlined, DeleteOutlined, LeftOutlined, PauseOutlined, PlayCircleOutlined, PlusOutlined, ReloadOutlined, RightOutlined, ThunderboltOutlined } from '@ant-design/icons';
 import { useMe } from '@/app/session';
 import { Chart, type ChartOption } from '@/components/Chart';
@@ -10,7 +11,8 @@ import { errorText, http } from '@/lib/api';
 import { holidaysOn } from '@/lib/holidays';
 import { lunarLabel, solarToLunar, vietnamDateParts } from '@/lib/lunar';
 import { toggleCheck } from '@/lib/markdown';
-import type { MyWork, Overview } from '@/types/domain';
+import { useDeskOverview } from './useDeskOverview';
+import type { MyWork, TargetStatusKey } from '@/types/domain';
 import type { WorkspaceWidget } from './model';
 import { apiRows, calculateExpression, readJsonPath } from './widget-utils';
 import './widgets.css';
@@ -121,7 +123,7 @@ function NotesWidget({ widget, onChange }: Props) {
       ) : (
         <textarea aria-label="Nội dung ghi chú" placeholder="Nhập ghi chú…" value={value} maxLength={20_000} onChange={event => onChange({ ...widget.settings, text: event.target.value })} />
       )}
-      <div className="ws-widget-note-footer"><span>Ghi chú riêng · hỗ trợ Markdown</span><span>{value.length.toLocaleString('vi-VN')} ký tự</span></div>
+      <div className="ws-widget-note-footer"><span>Ghi chú riêng</span><span>{value.length.toLocaleString('vi-VN')} ký tự</span></div>
     </div>
   );
 }
@@ -195,19 +197,56 @@ function CalendarWidget({ widget }: Props) {
         <span>{selected}/{monthIndex + 1}{showLunar ? ` · Âm lịch ${lunarLabel(selectedDate)}` : ''}</span>
         {selectedHolidays.length > 0 && <strong>{selectedHolidays.map(item => item.name).join(' · ')}</strong>}
       </div>
-      <button type="button" className="ws-widget-text-btn" onClick={() => { setOffset(0); setSelectedDay(null); }}>Hôm nay · {today.day}/{today.month}/{today.year} · Giờ Việt Nam</button>
+      <button type="button" className="ws-widget-text-btn" onClick={() => { setOffset(0); setSelectedDay(null); }}>Hôm nay</button>
     </div>
   );
 }
 
 function IocWidget({ widget }: Props) {
-  const user = useMe();
   const year = bounded(widget.settings.year, new Date().getFullYear(), 2000, 2200);
-  const data = useQuery({ queryKey: ['workspace-ioc', user.id, year], queryFn: ({ signal }) => http.get<Overview>(`/ioc/overview?year=${year}`, signal), refetchInterval: 120_000 });
+  const data = useDeskOverview(year);
   const totals = data.data?.totals;
-  const chart = useMemo<ChartOption>(() => ({ tooltip: { trigger: 'item', renderMode: 'richText' }, series: [{ type: 'pie', stillShowZeroSum: false, radius: ['72%', '90%'], center: ['50%', '50%'], label: { show: false }, padAngle: 3, itemStyle: { borderRadius: 5 }, data: totals ? [{ name: 'Hoàn thành', value: totals.completed, itemStyle: { color: '#7bddae' } }, { name: 'Đúng tiến độ', value: totals.onTrack, itemStyle: { color: '#7ebaff' } }, { name: 'Có rủi ro', value: totals.atRisk, itemStyle: { color: '#f6cd79' } }, { name: 'Quá hạn', value: totals.overdue, itemStyle: { color: '#f28ea6' } }, { name: 'Chưa bắt đầu', value: totals.notStarted, itemStyle: { color: '#6a728c' } }] : [] }] }), [totals]);
+  const navigate = useNavigate();
+  const counts = useMemo<Record<TargetStatusKey, number>>(() => ({
+    COMPLETED: totals?.completed ?? 0, ON_TRACK: totals?.onTrack ?? 0, AT_RISK: totals?.atRisk ?? 0,
+    OVERDUE: totals?.overdue ?? 0, NOT_STARTED: totals?.notStarted ?? 0,
+  }), [totals]);
+  const chart = useMemo<ChartOption>(() => ({
+    animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    animationDuration: 450,
+    tooltip: { trigger: 'item', renderMode: 'richText', confine: true },
+    series: [{
+      type: 'pie', stillShowZeroSum: false, radius: ['74%', '92%'], label: { show: false },
+      padAngle: 2, itemStyle: { borderRadius: 3 }, emphasis: { scaleSize: 3 },
+      data: STATUS_ORDER.filter(key => counts[key]).map(key => ({
+        name: STATUS[key].label, value: counts[key], itemStyle: { color: STATUS[key].hex },
+      })),
+    }],
+  }), [counts]);
+  const destination = (key: TargetStatusKey) => `/admin/targets?group=performance&status=${key}&year=${year}`;
   if (!totals) return <State error={Boolean(data.error)}>{data.error ? <>{errorText(data.error)}<button type="button" className="ws-widget-text-btn" onClick={() => void data.refetch()}>Thử lại</button></> : 'Đang tải số liệu điều hành…'}</State>;
-  return <div className="ws-widget-ioc"><div className="ws-widget-line"><span className="ws-widget-live"><i />{data.data?.scope === 'department' ? 'Phạm vi phòng ban' : 'Dữ liệu điều hành'} · {year}</span><Refresh loading={data.isFetching} onClick={() => void data.refetch()} /></div><div className="ws-widget-ioc-main"><div className="ws-widget-ioc-donut"><Chart option={chart} height={158} /><div><strong>{Math.round(totals.progress)}<small>%</small></strong><span>tiến độ chung</span></div></div><div className="ws-widget-ioc-stats"><div><i style={{ background: '#7bddae' }} /><span>Hoàn thành</span><b>{totals.completed}</b></div><div><i style={{ background: '#7ebaff' }} /><span>Đúng tiến độ</span><b>{totals.onTrack}</b></div><div><i style={{ background: '#f6cd79' }} /><span>Có rủi ro</span><b>{totals.atRisk}</b></div><div><i style={{ background: '#f28ea6' }} /><span>Quá hạn</span><b>{totals.overdue}</b></div></div></div><div className="ws-widget-ioc-bottom"><span><b>{totals.targets}</b> chỉ tiêu theo dõi</span><Link to="/admin/dieu-hanh">Mở điều hành <ArrowRightOutlined /></Link></div>{data.error && <small className="ws-widget-error">Làm mới thất bại: {errorText(data.error)}</small>}</div>;
+  return <div className="ws-widget-ioc">
+    {totals.targets ? <div className="ws-widget-ioc-main">
+      <div className="ws-widget-ioc-donut">
+        <Chart option={chart} height={178} onClick={({ name }) => {
+          const key = STATUS_ORDER.find(status => STATUS[status].label === name);
+          if (key) navigate(destination(key));
+        }} />
+        <div><strong>{Math.round(totals.progress)}%</strong><span>Tiến độ chung</span></div>
+      </div>
+      <div className="ws-widget-ioc-stats">
+        {STATUS_ORDER.map(key => <Link key={key} to={destination(key)}>
+          <i style={{ background: STATUS[key].hex }} /><span>{STATUS[key].label}</span><b>{format(counts[key])}</b>
+        </Link>)}
+      </div>
+    </div> : <State>Chưa có chỉ tiêu</State>}
+    <div className="ws-widget-ioc-bottom">
+      <Refresh loading={data.isFetching} onClick={() => void data.refetch()} />
+      <span>{format(totals.targets)} chỉ tiêu{data.data?.scope === 'department' ? ' của phòng' : ''} · {year}</span>
+      <Link to={`/admin/dieu-hanh?year=${year}`}>Chi tiết <ArrowRightOutlined /></Link>
+    </div>
+    {data.error && <small className="ws-widget-error">Làm mới thất bại: {errorText(data.error)}</small>}
+  </div>;
 }
 
 function WorkWidget({ widget }: Props) {

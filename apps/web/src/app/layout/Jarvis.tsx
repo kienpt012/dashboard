@@ -1,4 +1,3 @@
-import { DocRef } from '@/components/DocRef';
 import { AudioOutlined, ClearOutlined, SendOutlined, SettingOutlined } from '@ant-design/icons';
 import { App, Button, Drawer, Flex, Input, Popover, Select, Space, Switch, Table, Tag, Tooltip, Typography } from 'antd';
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
@@ -72,7 +71,7 @@ function Rows({ answer }: { answer: CopilotResponse }) {
               dataIndex: 'title',
               render: (value, row) => (
                 <>
-                  <Typography.Text type="secondary"><DocRef value={row} /></Typography.Text> {row.id ? <Link to={`/admin/targets/${row.id}`}>{value}</Link> : value}
+                  {row.id ? <Link to={`/admin/targets/${row.id}`}>{value}</Link> : value}
                 </>
               ),
             },

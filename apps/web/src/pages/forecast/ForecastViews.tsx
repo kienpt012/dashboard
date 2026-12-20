@@ -8,7 +8,6 @@ import { useApi } from '@/hooks/useApi';
 import { query } from '@/lib/api';
 import { date, num } from '@/lib/format';
 import type { ReadScope } from '@/components/ReadScope';
-import { DocRef } from '@/components/DocRef';
 import type { Forecast, ForecastList, WarningLevel } from './types';
 import './forecast.css';
 
@@ -63,17 +62,23 @@ function ForecastChart({ data }: { data: Forecast }) {
 export function ForecastCard({ targetId }: { targetId: string }) {
   const forecast = useApi<Forecast>(`/forecast/targets/${targetId}`);
   const data = forecast.data;
-  return <Card title="Dự báo" className="forecast-card">
+  return <Card title="Dự báo cuối kỳ" className="forecast-card" extra={data && data.applicable !== false && <ForecastWarningTag item={data} />}>
     {forecast.error ? <LoadError error={forecast.error} retry={() => void forecast.refetch()} /> : !data ? <Skeleton active paragraph={{ rows: 3 }} /> : data.applicable === false ? <NoData text={data.reason || 'Chỉ tiêu không thuộc kỳ dự báo'} /> : <>
-      <div className={`forecast-warning forecast-warning-${data.warning.level.toLowerCase()}`}><span className="muted">Cảnh báo sớm</span><ForecastWarningTag item={data} /><span>{data.warning.text}</span></div>
       <div className="forecast-figures">
-        <div><span className="muted">Giá trị dự báo cuối kỳ</span><strong>{num(data.projectedValue)} <small>{data.unit}</small></strong><span>Mức giao {num(data.targetValue)} {data.unit}</span></div>
-        <div><span className="muted">Khoảng dự báo 95%</span><strong>{data.interval ? `${num(data.interval.lower)} – ${num(data.interval.upper)}` : 'Chưa đủ kỳ'}</strong><span>Hạn {date(data.dueDate)}</span></div>
-        <div><span className="muted">Xác suất không đạt đúng hạn</span><strong>{probabilityText(data.probability)}</strong><ForecastRiskTag item={data} /></div>
+        <div><span className="muted">Giá trị dự báo</span><strong>{num(data.projectedValue)} <small>{data.unit}</small></strong></div>
+        <div><span className="muted">Khoảng dự báo 95%</span><strong>{data.interval ? `${num(data.interval.lower)} – ${num(data.interval.upper)}` : 'Chưa đủ kỳ'}</strong></div>
+        <div><span className="muted">Xác suất không đạt đúng hạn</span>
+          <Flex align="center" gap={8} wrap><strong>{probabilityText(data.probability)}</strong><Tag color={RISK[data.risk].color}>{RISK[data.risk].label}</Tag></Flex>
+        </div>
       </div>
-      {data.factors.length > 0 && <ul className="forecast-factors">{data.factors.map(factor => <li key={factor}>{factor}</li>)}</ul>}
       <ForecastChart data={data} />
-      <Typography.Paragraph type="secondary" className="forecast-source">Phương pháp: {data.method}. {data.intervalLabel}. Xác suất: {data.sourceLabel}. Dự báo để tham khảo, không thay đổi tình trạng chính thức của chỉ tiêu.</Typography.Paragraph>
+      <details className="forecast-method">
+        <summary>Cơ sở dự báo</summary>
+        <p>{data.warning.text}</p>
+        {data.factors.length > 0 && <ul className="forecast-factors">{data.factors.map(factor => <li key={factor}>{factor}</li>)}</ul>}
+        <Typography.Paragraph type="secondary" className="forecast-source">{data.method}. {data.intervalLabel}. {data.sourceLabel}.</Typography.Paragraph>
+      </details>
+      <Typography.Paragraph type="secondary" className="forecast-source">Kết quả dự báo chỉ dùng để tham khảo.</Typography.Paragraph>
     </>}
   </Card>;
 }
@@ -83,14 +88,14 @@ export function ForecastTop({ year, scope }: { year: number; scope: ReadScope })
   const items = forecast.data?.items ?? [], rows = flagged(items).slice(0, 5);
   const count = (level: WarningLevel) => items.filter(item => item.warning.level === level).length;
   return <Card title="Cảnh báo sớm" className="forecast-card" extra={items.length ? <Link to={`/admin/targets?year=${year}&warning=MISS`}>Xem danh sách</Link> : null}>
-    {forecast.error ? <LoadError error={forecast.error} retry={() => void forecast.refetch()} /> : forecast.isLoading ? <Skeleton active paragraph={{ rows: 3 }} /> : !items.length ? <NoData text="Không có chỉ tiêu còn hạn trong phạm vi này" /> : !rows.length ? <NoData text="Chưa có chỉ tiêu nào bị cảnh báo theo dự báo cuối kỳ" /> : <div className="forecast-top">{rows.map(item => <div key={item.targetId} className="forecast-top-row"><div><Link to={`/admin/targets/${item.targetId}`}>{item.title}</Link><DocRef value={item} /><span className="muted">{item.departmentName}</span><span>{item.warning.text}</span></div><Flex vertical gap={6} align="flex-end"><ForecastWarningTag item={item} /><ForecastRiskTag item={item} /></Flex></div>)}</div>}
+    {forecast.error ? <LoadError error={forecast.error} retry={() => void forecast.refetch()} /> : forecast.isLoading ? <Skeleton active paragraph={{ rows: 3 }} /> : !items.length ? <NoData text="Không có chỉ tiêu còn hạn trong phạm vi này" /> : !rows.length ? <NoData text="Chưa có chỉ tiêu nào bị cảnh báo theo dự báo cuối kỳ" /> : <div className="forecast-top">{rows.map(item => <div key={item.targetId} className="forecast-top-row"><div><Link to={`/admin/targets/${item.targetId}`}>{item.title}</Link><span className="muted">{item.departmentName}</span><span>{item.warning.text}</span></div><Flex vertical gap={6} align="flex-end"><ForecastWarningTag item={item} /><ForecastRiskTag item={item} /></Flex></div>)}</div>}
     {forecast.data && <Typography.Paragraph type="secondary" className="forecast-source">{items.length ? `${count('MISS')} dự báo không đạt · ${count('WATCH')} cần theo dõi · ${count('ON_TRACK')} dự báo đạt. ` : ''}Dự báo theo nhịp độ, xu hướng các kỳ; xác suất: {forecast.data.model.sourceLabel}{forecast.data.withoutData ? ` · ${forecast.data.withoutData} chỉ tiêu chưa có số liệu được duyệt nên chưa dự báo` : ''}</Typography.Paragraph>}
   </Card>;
 }
 
 export function forecastColumns(): TableColumnsType<Forecast> {
   return [
-    { title: 'Chỉ tiêu', key: 'title', render: (_, item) => <div className="cell-title"><Link to={`/admin/targets/${item.targetId}`}>{item.title}</Link><DocRef value={item} /><span>{item.departmentName}</span></div> },
+    { title: 'Chỉ tiêu', key: 'title', render: (_, item) => <div className="cell-title"><Link to={`/admin/targets/${item.targetId}`}>{item.title}</Link><span>{item.departmentName}</span></div> },
     { title: 'Cảnh báo sớm', key: 'warning', width: 160, sorter: (a, b) => byWarning(b, a), defaultSortOrder: 'descend', render: (_, item) => <ForecastWarningTag item={item} /> },
     { title: 'Mức giao', dataIndex: 'targetValue', width: 130, align: 'right', render: (value, item) => `${num(value)} ${item.unit}` },
     { title: 'Dự báo cuối kỳ', dataIndex: 'projectedValue', width: 145, align: 'right', render: (value, item) => <Tooltip title={item.interval ? `Khoảng dự báo 95%: ${num(item.interval.lower)} – ${num(item.interval.upper)}` : 'Chưa đủ kỳ để tính khoảng dự báo'}>{num(value)} {item.unit}</Tooltip> },
@@ -101,5 +106,31 @@ export function forecastColumns(): TableColumnsType<Forecast> {
 
 export function ForecastWall({ items, sourceLabel }: { items: Forecast[]; sourceLabel?: string }) {
   const rows = flagged(items).slice(0, 5);
-  return <section className="wb-forecast"><h2>Chỉ tiêu cần can thiệp</h2><p>Cảnh báo sớm theo giá trị dự báo cuối kỳ so với mức giao</p>{!items.length ? <p>Không có chỉ tiêu còn hạn trong phạm vi này</p> : !rows.length ? <p>Chưa có chỉ tiêu nào bị cảnh báo theo dự báo cuối kỳ</p> : rows.map(item => <div className="wb-forecast-row" key={item.targetId}><div><strong>{item.title}</strong><DocRef value={item} /><span>{item.departmentName} · {item.warning.text}</span></div><div><b className={`wb-warning-${item.warning.level.toLowerCase()}`}>{WARNING[item.warning.level].label}</b><span>Xác suất không đạt {probabilityText(item.probability)}</span></div><div><b>{num(item.projectedValue)} {item.unit}</b><span>Dự báo / Mức giao {num(item.targetValue)}</span></div></div>)}<p className="wb-forecast-source">Dự báo để tham khảo, không thay đổi tình trạng chính thức. Xác suất: {sourceLabel}</p></section>;
+  return (
+    <section className="wb-main wb-forecast">
+      <h2>Chỉ tiêu cần can thiệp</h2>
+      {!rows.length ? <p>{!items.length ? 'Không có chỉ tiêu còn hạn trong phạm vi này' : 'Chưa có chỉ tiêu nào bị cảnh báo theo dự báo cuối kỳ'}</p> :
+        <div className="wb-table">
+          <div className="wb-thead">
+            <span>Chỉ tiêu</span><span className="right">Mức giao</span><span className="right">Dự báo cuối kỳ</span><span>Cảnh báo</span>
+          </div>
+          {rows.map(item => (
+            <div className="wb-row wb-forecast-row" key={item.targetId}>
+              <div className="wb-row-main">
+                <strong className="wb-row-title">{item.title}</strong>
+                <span className="wb-row-sub">{item.departmentName}</span>
+              </div>
+              <div className="wb-row-plan-value">{num(item.targetValue)} <small>{item.unit}</small></div>
+              <div className="wb-row-value">{num(item.projectedValue)} <small>{item.unit}</small></div>
+              <div className="wb-row-main">
+                <b className={`wb-warning-${item.warning.level.toLowerCase()}`}>{WARNING[item.warning.level].label}</b>
+                <span className="wb-row-sub">Xác suất không đạt {probabilityText(item.probability)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      }
+      <p className="wb-forecast-source">Dự báo chỉ dùng để tham khảo.{sourceLabel && ` ${sourceLabel}`}</p>
+    </section>
+  );
 }

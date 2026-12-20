@@ -335,7 +335,7 @@ export default function AuditLogs() {
     <Page title="Nhật ký hệ thống" meta={list.data && <span>{num(list.data.total)} bản ghi</span>} wide>
       <Card className="card-flush">
         <div className="table-filters">
-          <FilterBar
+          <FilterBar compact
             active={[action, entityType, departmentId, range].filter(Boolean).length}
             search={
               <Input

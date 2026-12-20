@@ -31,7 +31,7 @@ function EntryModal({ open, initial, weekStart, leaders, onClose, onSubmit }: {
     if (open) form.setFieldsValue({ session: 'AM', isPublic: true, startTime: undefined, location: undefined, participants: undefined, ...initial });
   }, [open, initial, form]);
   return (
-    <Modal title={initial.content ? 'Sửa dòng lịch' : 'Thêm dòng lịch'} open={open} onCancel={onClose} onOk={() => form.submit()} okText="Xong" cancelText="Huỷ" width={560} destroyOnHidden>
+    <Modal title={initial.content ? 'Sửa dòng lịch' : 'Thêm lịch'} open={open} onCancel={onClose} onOk={() => form.submit()} okText="Xong" cancelText="Huỷ" width={560} destroyOnHidden>
       <Form form={form} layout="vertical" onFinish={onSubmit} requiredMark="optional">
         <div className="form-grid">
           <Form.Item name="date" label="Ngày" rules={[{ required: true, message: 'Chọn ngày' }]}>
@@ -156,7 +156,7 @@ export default function SchedulePage() {
       title="Lịch làm việc"
       tags={
         <>
-          {schedule?.isPublic ? <Tag color="green">Đã công khai</Tag> : <Tag>Chưa công khai</Tag>}
+          {!canEdit && (schedule?.isPublic ? <Tag color="green">Đã công khai</Tag> : <Tag>Nội bộ</Tag>)}
           {dirty && <Tag color="orange">Chưa lưu</Tag>}
         </>
       }
@@ -171,7 +171,7 @@ export default function SchedulePage() {
               Tuần này
             </Button>
           </div>
-          {canEdit && (
+          {canEdit && dirty && (
             <Button type="primary" icon={<SaveOutlined />} disabled={!dirty} loading={save.isPending} onClick={() => save.mutate()}>
               Lưu lịch
             </Button>
@@ -181,13 +181,13 @@ export default function SchedulePage() {
     >
       {canEdit && (
         <div className="toolbar" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', minWidth: 0 }}>
-            <Button icon={<PlusOutlined />} onClick={() => setEditing({ initial: { date: data.today >= data.weekStart && data.today <= data.weekEnd ? data.today : data.weekStart } })}>
-              Thêm dòng lịch
+          <div className="sched-tools">
+            <Button type={dirty ? 'default' : 'primary'} icon={<PlusOutlined />} onClick={() => setEditing({ initial: { date: data.today >= data.weekStart && data.today <= data.weekEnd ? data.today : data.weekStart } })}>
+              Thêm lịch
             </Button>
             {empty && !dirty && (
               <Button icon={<CopyOutlined />} loading={copy.isPending} onClick={() => copy.mutate()}>
-                Chép từ tuần gần nhất
+                Chép tuần gần nhất
               </Button>
             )}
             {schedule?.file ? (
@@ -203,7 +203,7 @@ export default function SchedulePage() {
             ) : (
               <Upload accept="application/pdf,.pdf" showUploadList={false} beforeUpload={file => { void upload(file); return false; }}>
                 <Button icon={<UploadOutlined />} loading={busyFile}>
-                  Đính kèm lịch đã ký (PDF)
+                  Đính kèm lịch đã ký
                 </Button>
               </Upload>
             )}
@@ -223,7 +223,9 @@ export default function SchedulePage() {
           </Button>
         </div>
       )}
-      <ScheduleWeek
+      {!canEdit && empty ? (
+        <div className="sched-empty-week">Tuần này chưa có lịch làm việc.</div>
+      ) : <ScheduleWeek
         weekStart={data.weekStart}
         entries={draft}
         today={data.today}
@@ -242,7 +244,7 @@ export default function SchedulePage() {
             </Popconfirm>
           </>
         ) : undefined}
-      />
+      />}
       <EntryModal open={Boolean(editing)} initial={editing?.initial ?? {}} weekStart={data.weekStart} leaders={leaders} onClose={() => setEditing(null)} onSubmit={submitEntry} />
     </Page>
   );

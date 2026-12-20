@@ -1,5 +1,5 @@
-import { FilterOutlined } from '@ant-design/icons';
-import { Badge, Breadcrumb, Button, Drawer, Flex, Grid, Typography } from 'antd';
+import { SlidersHorizontal } from 'lucide-react';
+import { Breadcrumb, Button, Drawer, Flex, Grid, Typography } from 'antd';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -63,32 +63,57 @@ export function Toolbar({ children, extra }: { children: ReactNode; extra?: Reac
   );
 }
 
-/** Thanh lọc co giãn: màn hình rộng hiện hết; màn hình hẹp chỉ còn ô tìm kiếm và nút mở ngăn bộ lọc. */
-export function FilterBar({ search, filters, extra, active = 0 }: { search?: ReactNode; filters: ReactNode; extra?: ReactNode; active?: number }) {
+type FilterProps = {
+  search?: ReactNode;
+  filters: ReactNode;
+  /** Bộ lọc thường dùng đặt cạnh ô tìm kiếm. */
+  quick?: ReactNode;
+  extra?: ReactNode;
+  active?: number;
+  compact?: boolean;
+  onClear?: () => void;
+};
+
+export function FilterBar({ search, filters, quick, extra, active = 0, compact, onClear }: FilterProps) {
   const screens = Grid.useBreakpoint();
   const [open, setOpen] = useState(false);
-  if (screens.md) {
-    return (
-      <Toolbar extra={extra}>
-        {search}
-        {filters}
-      </Toolbar>
-    );
+  const inline = !compact && (screens.xl || (!search && screens.md));
+  const showQuick = screens.lg;
+  const hasPanel = !!filters || (!showQuick && !!quick) || (!screens.md && !!extra);
+  if (inline) {
+    return <Toolbar extra={extra}>{search}{quick}{filters}</Toolbar>;
   }
   return (
     <>
-      <Flex className="toolbar" gap={8} align="center">
-        <div style={{ flex: 1, minWidth: 0 }}>{search}</div>
-        <Badge count={active} size="small">
-          <Button icon={<FilterOutlined />} onClick={() => setOpen(true)}>
-            Lọc
+      <Flex className="toolbar" gap={10} align="center" wrap>
+        {search && <div className="filter-search">{search}</div>}
+        {showQuick && quick}
+        {hasPanel && (
+          <Button
+            icon={<SlidersHorizontal size={16} />}
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
+            className={active ? 'filter-active' : ''}
+          >
+            {screens.md ? 'Bộ lọc' : 'Lọc'}{active > 0 && <span className="filter-count">{active}</span>}
           </Button>
-        </Badge>
+        )}
+        {screens.md && extra && <Flex gap={8} wrap align="center" style={{ marginInlineStart: 'auto' }}>{extra}</Flex>}
       </Flex>
-      <Drawer title="Bộ lọc" placement="bottom" open={open} onClose={() => setOpen(false)} size="auto" styles={{ body: { paddingBottom: 24 } }}>
-        <Flex vertical gap={12} className="filter-stack">
+      <Drawer
+        title="Bộ lọc" placement="right" open={open} onClose={() => setOpen(false)}
+        size="min(396px, 100vw)"
+        footer={
+          <Flex justify="flex-end" gap={10}>
+            {onClear && <Button disabled={!active} onClick={onClear}>Xóa bộ lọc</Button>}
+            <Button type="primary" onClick={() => setOpen(false)}>Xem kết quả</Button>
+          </Flex>
+        }
+      >
+        <Flex vertical gap={16} className="filter-stack">
+          {!screens.md && extra}
+          {!showQuick && quick}
           {filters}
-          {extra}
         </Flex>
       </Drawer>
     </>

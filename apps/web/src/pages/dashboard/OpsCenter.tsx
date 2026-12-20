@@ -1,13 +1,16 @@
-import { docRefText } from '@/components/DocRef';
-import { FundProjectionScreenOutlined, ReloadOutlined } from '@ant-design/icons';
-import { Alert, Button, Card, Col, Descriptions, Flex, Row, Select, Table, Tabs, Tag, Tooltip } from 'antd';
+import {
+  ArrowRightOutlined, AuditOutlined, BarChartOutlined, ClockCircleOutlined, FileDoneOutlined,
+  FileTextOutlined, FundProjectionScreenOutlined, MessageOutlined, PauseCircleOutlined,
+  ReloadOutlined, SolutionOutlined, UserAddOutlined,
+} from '@ant-design/icons';
+import { Alert, Button, Card, Descriptions, Grid, Select, Table, Tabs, Tag, Tooltip } from 'antd';
 import { activityColor } from '@/lib/activity';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLocality } from '@/app/locality';
 import { useMe } from '@/app/session';
 import { Chart, type ChartOption } from '@/components/Chart';
-import { DistBar, Metric, ProgressCell, TitleCell, YearSelect } from '@/components/Data';
+import { DistBar, ProgressCell, TitleCell, YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { ScrollBox } from '@/components/Scroll';
 import { NoData, PageSkeleton, Query } from '@/components/States';
@@ -20,6 +23,7 @@ import { currentYear, date, dateTime, fromNow, num, pct } from '@/lib/format';
 import { APPROVERS, can, FRAMEWORK_EDITORS, SUPERVISORS } from '@/lib/roles';
 import type { AlertItem, Overview, OverviewDepartment, TargetStatusKey } from '@/types/domain';
 import { DirectiveOpsCard } from '@/pages/directives/DirectiveOpsCard';
+import './ops.css';
 
 const ALERT_KINDS: Record<string, string> = {
   STALLED: 'Bị treo',
@@ -48,67 +52,115 @@ function alertWhen(alert: AlertItem) {
   return alert.kind === 'OVERDUE' || alert.kind === 'EXPLANATION_OVERDUE' ? `Hạn ${date(alert.at)}` : fromNow(alert.at);
 }
 
-function StatusDonut({ data }: { data: Overview }) {
+function StatusDonut({ data, onDetails }: { data: Overview; onDetails: () => void }) {
   const navigate = useNavigate();
   const t = data.totals;
-  const counts: Record<TargetStatusKey, number> = { COMPLETED: t.completed, ON_TRACK: t.onTrack, AT_RISK: t.atRisk, OVERDUE: t.overdue, NOT_STARTED: t.notStarted };
+  const counts = useMemo<Record<TargetStatusKey, number>>(
+    () => ({ COMPLETED: t.completed, ON_TRACK: t.onTrack, AT_RISK: t.atRisk, OVERDUE: t.overdue, NOT_STARTED: t.notStarted }),
+    [t.completed, t.onTrack, t.atRisk, t.overdue, t.notStarted],
+  );
   const option = useMemo<ChartOption>(
     () => ({
-      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      tooltip: { trigger: 'item', formatter: '{b} · {c} ({d}%)', confine: true },
+      animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      animationDuration: 520,
+      animationEasing: 'cubicOut',
       series: [
         {
           type: 'pie',
-          radius: ['62%', '86%'],
+          radius: ['73%', '92%'],
           center: ['50%', '50%'],
           avoidLabelOverlap: false,
-          padAngle: 1,
+          padAngle: 2,
           itemStyle: { borderRadius: 3 },
           label: { show: false },
           emphasis: { scale: true, scaleSize: 4 },
-          data: STATUS_ORDER.map(key => ({ name: STATUS[key].label, value: counts[key], itemStyle: { color: STATUS[key].hex }, key })),
+          data: STATUS_ORDER.filter(key => counts[key]).map(key => ({ name: STATUS[key].label, value: counts[key], itemStyle: { color: STATUS[key].hex }, key })),
         },
       ],
     }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t.completed, t.onTrack, t.atRisk, t.overdue, t.notStarted],
+    [counts],
   );
   return (
-    <Flex gap={20} align="center" wrap className="donut-wrap">
-      <div className="donut">
-        <Chart
-          option={option}
-          height={188}
-          onClick={params => {
-            const key = STATUS_ORDER.find(item => STATUS[item].label === params.name);
-            if (key) navigate(`/admin/targets?status=${key}&year=${data.year}`);
-          }}
-        />
-        <div className="donut-center">
-          <strong>{pct(t.progress)}</strong>
-          <span>tiến độ chung</span>
+    <section className="ops-panel">
+      <header>
+        <h2>Tình hình chỉ tiêu</h2>
+        <button type="button" onClick={onDetails}>Bộ chỉ tiêu <ArrowRightOutlined /></button>
+      </header>
+      {t.targets ? (
+        <div className="ops-status">
+          <div className="ops-ring">
+            <Chart
+              option={option}
+              height={204}
+              onClick={params => {
+                const key = STATUS_ORDER.find(item => STATUS[item].label === params.name);
+                if (key) navigate(`/admin/targets?group=performance&status=${key}&year=${data.year}`);
+              }}
+            />
+            <div className="ops-center">
+              <strong>{pct(t.progress)}</strong>
+              <span>Tiến độ chung</span>
+            </div>
+          </div>
+          <div className="ops-legend">
+            {STATUS_ORDER.map(key => (
+              <Link key={key} to={`/admin/targets?group=performance&status=${key}&year=${data.year}`}>
+                <i style={{ background: STATUS[key].hex }} />
+                {STATUS[key].label}
+                <b>{num(counts[key])}</b>
+              </Link>
+            ))}
+            <div>Tổng chỉ tiêu <b>{num(t.targets)}</b></div>
+          </div>
         </div>
-      </div>
-      <div className="donut-legend">
-        {STATUS_ORDER.map(key => (
-          <Link key={key} to={`/admin/targets?status=${key}&year=${data.year}`} className="donut-row">
-            <span>
-              <i style={{ background: STATUS[key].hex }} />
-              {STATUS[key].label}
-            </span>
-            <b>{num(counts[key])}</b>
-          </Link>
-        ))}
-        <div className="donut-row total">
-          <span>Tổng số chỉ tiêu</span>
-          <b>{num(t.targets)}</b>
+      ) : <NoData text={`Chưa có chỉ tiêu đánh giá năm ${data.year}`} />}
+    </section>
+  );
+}
+
+/** Chỉ so sánh những đơn vị có chỉ tiêu. Khi xem một phòng, chuyển sang so sánh các bộ của phòng đó. */
+function ProgressRanking({ data, onDetails }: { data: Overview; onDetails: () => void }) {
+  const scoped = data.scope === 'department';
+  const rows = scoped
+    ? data.frameworks.map(({ id, name, kind, summary: s }) => {
+        const value = kind === 'STAT' ? s.reported / Math.max(1, s.total) * 100
+          : kind === 'SCORE' && s.score != null ? s.score / (s.maxScore || 100) * 100 : s.progress ?? 0;
+        const hint = kind === 'STAT' ? `${num(s.reported)}/${num(s.total)} có số liệu`
+          : kind === 'SCORE' && s.score != null ? `${num(s.score)}/${num(s.maxScore ?? 100)} điểm` : `${num(s.total)} chỉ tiêu`;
+        return { id, name, value, hint, to: `/admin/targets?frameworkId=${id}&year=${data.year}` };
+      })
+    : data.departments.filter(item => item.total > 0).map(item => ({
+        id: item.id, name: item.name, value: item.progress, hint: `${num(item.completed)}/${num(item.total)} chỉ tiêu hoàn thành`,
+        to: `/admin/targets?group=performance&departmentId=${item.id}&year=${data.year}`,
+      }));
+  rows.sort((a, b) => b.value - a.value);
+  return (
+    <section className="ops-panel">
+      <header>
+        <h2>{scoped ? 'Kết quả theo bộ chỉ tiêu' : 'Tiến độ theo phòng'}</h2>
+        <button type="button" onClick={onDetails}>Chi tiết <ArrowRightOutlined /></button>
+      </header>
+      {rows.length ? (
+        <div className="ops-ranking">
+          {rows.map(row => (
+            <Tooltip key={row.id} title={`${row.name} · ${row.hint}`} placement="topLeft">
+              <Link to={row.to} className="ops-rank">
+                <span className="ellipsis">{row.name}</span>
+                <div className="ops-track" aria-hidden><i style={{ width: `${Math.min(100, Math.max(0, row.value))}%` }} /></div>
+                <b>{pct(row.value)}</b>
+              </Link>
+            </Tooltip>
+          ))}
         </div>
-      </div>
-    </Flex>
+      ) : <NoData text="Chưa có số liệu" />}
+    </section>
   );
 }
 
 function Frameworks({ data }: { data: Overview }) {
   const user = useMe();
+  const compact = !Grid.useBreakpoint().md;
   if (!data.frameworks.length) {
     return (
       <NoData text={`Chưa có bộ chỉ tiêu năm ${data.year}`}>
@@ -126,7 +178,7 @@ function Frameworks({ data }: { data: Overview }) {
       size="middle"
       pagination={false}
       dataSource={data.frameworks}
-      scroll={{ x: 1060 }}
+      scroll={compact ? undefined : { x: 930 }}
       expandable={{
         expandedRowRender: framework => (
           <Descriptions
@@ -134,6 +186,10 @@ function Frameworks({ data }: { data: Overview }) {
             column={{ xs: 1, md: 2, xl: 3 }}
             items={[
               { label: 'Căn cứ', children: framework.legalBasis ? <LegalBasis text={framework.legalBasis} /> : '—', span: { xs: 1, md: 2, xl: 3 } },
+              ...(compact ? [
+                { label: 'Loại', children: framework.kindLabel },
+                { label: 'Thiếu báo cáo', children: num(framework.missingReports) },
+              ] : []),
               { label: 'Cấp giao', children: framework.issuingLevelLabel },
               { label: 'Đã có số liệu', children: `${num(framework.summary.reported)}/${num(framework.summary.total)}` },
               { label: 'Có văn bản chỉ đạo', children: `${num(framework.summary.withDirective)}/${num(framework.summary.total)}` },
@@ -148,14 +204,14 @@ function Frameworks({ data }: { data: Overview }) {
           title: 'Bộ chỉ tiêu',
           key: 'name',
           sorter: (a, b) => a.name.localeCompare(b.name, 'vi'),
-          render: (_, framework) => <TitleCell title={framework.name} sub={framework.issuingLevelLabel} to={`/admin/targets?frameworkId=${framework.id}&year=${data.year}`} />,
+          render: (_, framework) => <TitleCell title={framework.name} to={`/admin/targets?frameworkId=${framework.id}&year=${data.year}`} />,
         },
-        { title: 'Loại', key: 'kind', width: 120, sorter: (a, b) => a.kind.localeCompare(b.kind), render: (_, framework) => <KindTag kind={framework.kind} /> },
-        { title: 'Chỉ tiêu', key: 'total', width: 96, align: 'center', sorter: (a, b) => a.summary.total - b.summary.total, render: (_, framework) => <span className="num">{num(framework.summary.total)}</span> },
+        { title: 'Loại', key: 'kind', responsive: ['md'], width: 120, sorter: (a, b) => a.kind.localeCompare(b.kind), render: (_, framework) => <KindTag kind={framework.kind} /> },
+        { title: 'Chỉ tiêu', key: 'total', responsive: ['md'], width: 96, align: 'center', sorter: (a, b) => a.summary.total - b.summary.total, render: (_, framework) => <span className="num">{num(framework.summary.total)}</span> },
         {
           title: 'Kết quả',
           key: 'result',
-          width: 200,
+          width: compact ? 106 : 164,
           render: (_, framework) => {
             const s = framework.summary;
             if (framework.kind === 'SCORE' && s.score !== null) {
@@ -167,14 +223,15 @@ function Frameworks({ data }: { data: Overview }) {
                 </Tooltip>
               );
             }
-            if (framework.kind === 'STAT') return <ProgressCell value={(s.reported / Math.max(1, s.total)) * 100} />;
-            return <ProgressCell value={s.progress ?? 0} />;
+            const progress = framework.kind === 'STAT' ? s.reported / Math.max(1, s.total) * 100 : s.progress ?? 0;
+            return compact ? pct(progress) : <ProgressCell value={progress} />;
           },
         },
-        { title: 'Tình trạng', key: 'dist', width: 180, render: (_, framework) => <DistBar counts={framework.summary.counts} total={framework.summary.total} /> },
+        { title: 'Tình trạng', key: 'dist', responsive: ['md'], width: 142, render: (_, framework) => <DistBar counts={framework.summary.counts} total={framework.summary.total} /> },
         {
           title: 'Thiếu báo cáo',
           key: 'missing',
+          responsive: ['md'],
           width: 144,
           align: 'center',
           sorter: (a, b) => a.missingReports - b.missingReports,
@@ -188,13 +245,25 @@ function Frameworks({ data }: { data: Overview }) {
 function Departments({ data }: { data: Overview }) {
   const user = useMe();
   const supervise = can(user, SUPERVISORS);
+  const compact = !Grid.useBreakpoint().md;
+  const tasks = (department: OverviewDepartment) => (
+    <Link to={`/admin/van-ban-chi-dao?departmentId=${department.id}&year=${data.year}`}>
+      {num(department.tasks.completed)}/{num(department.tasks.total)} xong
+      {department.tasks.overdue > 0 && <div className="tone-bad">{num(department.tasks.overdue)} quá hạn</div>}
+    </Link>
+  );
+  const unassigned = (department: OverviewDepartment) => department.unassigned ? (
+    <Link to={`/admin/targets?assignee=none&departmentId=${department.id}&year=${data.year}`} className="num tone-warn">
+      {num(department.unassigned)}
+    </Link>
+  ) : <span className="num muted">0</span>;
   return (
     <Table
       rowKey="id"
       size="middle"
       pagination={false}
       dataSource={data.departments}
-      scroll={{ x: 1200 }}
+      scroll={compact ? undefined : { x: 1080 }}
       expandable={{
         expandedRowRender: department => (
           <Descriptions
@@ -208,11 +277,22 @@ function Departments({ data }: { data: Overview }) {
                   : 'Chưa có',
                 span: { xs: 1, md: 2, xl: 2 },
               },
+              ...(compact ? [
+                { label: 'Chỉ tiêu', children: num(department.total) },
+                { label: 'Nhiệm vụ', children: tasks(department) },
+                { label: 'Thiếu báo cáo', children: num(department.missingReports) },
+                { label: 'Chưa giao', children: unassigned(department) },
+                { label: 'Chờ duyệt', children: num(department.pendingReports) },
+              ] : []),
               { label: 'Chờ duyệt lâu nhất', children: department.pendingReports ? `${num(department.oldestPendingDays)} ngày` : '—' },
               { label: 'Giải trình đang mở', children: num(department.openExplanations) },
               { label: 'Thống kê có số liệu', children: department.statTotal ? `${num(department.statReported)}/${num(department.statTotal)}` : '—' },
               { label: 'Có văn bản chỉ đạo', children: num(department.withDirective) },
               { label: 'Đã đánh giá', children: num(department.withEvaluation) },
+              { label: 'Hoàn thành', children: num(department.completed) },
+              { label: 'Đúng tiến độ', children: num(department.onTrack) },
+              { label: 'Có nguy cơ', children: num(department.atRisk) },
+              { label: 'Quá hạn', children: num(department.overdue) },
               { label: 'Chưa bắt đầu', children: num(department.notStarted) },
             ]}
           />
@@ -223,39 +303,17 @@ function Departments({ data }: { data: Overview }) {
           title: 'Phòng ban',
           key: 'name',
           sorter: (a, b) => a.name.localeCompare(b.name, 'vi'),
-          render: (_, department) => {
-            const manager = department.managers[0];
-            return (
-              <TitleCell
-                title={
-                  <span className="dept-tag">
-                    <i style={{ background: department.color }} />
-                    {department.name}
-                  </span>
-                }
-                sub={manager ? manager.fullName : 'Chưa có trưởng phòng'}
-                to={`/admin/targets?departmentId=${department.id}&year=${data.year}`}
-              />
-            );
-          },
-        },
-        { title: 'Chỉ tiêu', dataIndex: 'total', width: 96, align: 'center', sorter: (a, b) => a.total - b.total, render: value => <span className="num">{num(value)}</span> },
-        { title: 'Nhiệm vụ', key: 'tasks', width: 145, render: (_, department) => <Link to={`/admin/van-ban-chi-dao?departmentId=${department.id}&year=${data.year}`}><span>{num(department.tasks.completed)}/{num(department.tasks.total)} xong</span>{department.tasks.overdue > 0 && <div className="tone-bad">{num(department.tasks.overdue)} quá hạn</div>}</Link> },
-        {
-          title: 'Tình trạng',
-          key: 'dist',
-          width: 160,
           render: (_, department) => (
-            <DistBar
-              counts={{ COMPLETED: department.completed, ON_TRACK: department.onTrack, AT_RISK: department.atRisk, OVERDUE: department.overdue, NOT_STARTED: department.notStarted }}
-              total={department.total}
-            />
+            <TitleCell title={department.name} to={`/admin/targets?departmentId=${department.id}&year=${data.year}`} />
           ),
         },
-        { title: 'Tiến độ', dataIndex: 'progress', width: 170, render: value => <ProgressCell value={value} />, sorter: (a, b) => a.progress - b.progress },
+        { title: 'Chỉ tiêu', dataIndex: 'total', responsive: ['md'], width: 90, align: 'center', sorter: (a, b) => a.total - b.total, render: value => <span className="num">{num(value)}</span> },
+        { title: 'Nhiệm vụ', key: 'tasks', responsive: ['md'], width: 115, render: (_, department) => tasks(department) },
+        { title: 'Tiến độ', dataIndex: 'progress', width: compact ? 100 : 145, render: value => compact ? pct(value) : <ProgressCell value={value} />, sorter: (a, b) => a.progress - b.progress },
         {
           title: 'Thiếu báo cáo',
           dataIndex: 'missingReports',
+          responsive: ['md'],
           width: 136,
           align: 'center',
           sorter: (a, b) => a.missingReports - b.missingReports,
@@ -264,21 +322,16 @@ function Departments({ data }: { data: Overview }) {
         {
           title: 'Chưa giao',
           dataIndex: 'unassigned',
-          width: 116,
+          responsive: ['md'],
+          width: 112,
           align: 'center',
           sorter: (a, b) => a.unassigned - b.unassigned,
-          render: (value, department) =>
-            value ? (
-              <Link to={`/admin/targets?assignee=none&departmentId=${department.id}&year=${data.year}`} className="num tone-warn">
-                {num(value)}
-              </Link>
-            ) : (
-              <span className="num muted">0</span>
-            ),
+          render: (_, department) => unassigned(department),
         },
         {
           title: 'Chờ duyệt',
           dataIndex: 'pendingReports',
+          responsive: ['md'],
           width: 112,
           align: 'center',
           sorter: (a, b) => a.pendingReports - b.pendingReports || a.oldestPendingDays - b.oldestPendingDays,
@@ -288,7 +341,7 @@ function Departments({ data }: { data: Overview }) {
             </Tooltip>
           ),
         },
-        ...(supervise
+        ...(supervise && !compact
           ? [
               {
                 title: 'Giải trình',
@@ -308,33 +361,40 @@ function Departments({ data }: { data: Overview }) {
 function Alerts({ data }: { data: Overview }) {
   const [kind, setKind] = useState('ALL');
   const kinds = [...new Set(data.alerts.map(alert => alert.kind))];
-  const list = kind === 'ALL' ? data.alerts : data.alerts.filter(alert => alert.kind === kind);
+  const active = kinds.includes(kind) ? kind : 'ALL';
+  const list = active === 'ALL' ? data.alerts : data.alerts.filter(alert => alert.kind === active);
   return (
     <>
       {kinds.length > 1 && (
         <div className="card-filter">
-          <Flex gap={6} wrap>
-            {['ALL', ...kinds].map(item => {
-              const count = item === 'ALL' ? data.alerts.length : data.alerts.filter(alert => alert.kind === item).length;
-              return (
-                <Tag.CheckableTag key={item} checked={kind === item} onChange={() => setKind(item)} className="filter-chip">
-                  {item === 'ALL' ? 'Tất cả' : ALERT_KINDS[item] ?? item} <b>{count}</b>
-                </Tag.CheckableTag>
-              );
-            })}
-          </Flex>
+          <Select
+            aria-label="Loại cảnh báo"
+            value={active}
+            onChange={setKind}
+            style={{ width: 235, maxWidth: '100%' }}
+            options={['ALL', ...kinds].map(item => ({
+              value: item,
+              label: item === 'ALL' ? 'Tất cả cảnh báo' : `${ALERT_KINDS[item] ?? item} (${data.alerts.filter(alert => alert.kind === item).length})`,
+            }))}
+          />
         </div>
       )}
       {list.length ? (
-        <ScrollBox className="fill" bodyClassName="feed">
+        <ScrollBox key={active} maxHeight={500} bodyClassName="feed">
           {list.map((alert, index) => {
             const to = alertLink(alert, data.departments);
             return (
-              <div className="feed-item" key={`${alert.kind}-${alert.targetId ?? alert.candidateId ?? index}`}>
+              <div className="feed-item" key={`${alert.kind}-${alert.targetId ?? alert.candidateId}-${index}`}>
                 <i className={`sev ${alert.severity}`} />
                 <div className="feed-body">
-                  {alert.targetKind && <Tag color={alert.targetKind === 'TASK' ? 'purple' : 'blue'}>{alert.targetKind === 'TASK' ? 'Nhiệm vụ' : 'Chỉ tiêu'}</Tag>}{to ? <Link to={to}>{alert.title}</Link> : <span>{alert.title}</span>}
-                  <span className="feed-meta">{[alert.departmentName, docRefText(alert), alertWhen(alert)].filter(Boolean).join(' · ')}</span>
+                  {to ? <Link to={to}>{alert.title}</Link> : <span>{alert.title}</span>}
+                  <span className="feed-meta">
+                    {[
+                      alert.targetKind && (alert.targetKind === 'TASK' ? 'Nhiệm vụ' : 'Chỉ tiêu'),
+                      data.scope !== 'department' && alert.departmentName,
+                      alertWhen(alert),
+                    ].filter(Boolean).join(' · ')}
+                  </span>
                 </div>
               </div>
             );
@@ -350,14 +410,14 @@ function Alerts({ data }: { data: Overview }) {
 function Stalled({ data }: { data: Overview }) {
   if (!data.stalled.length) return <NoData text="Không có việc bị treo" />;
   return (
-    <ScrollBox className="fill" bodyClassName="feed">
+    <ScrollBox maxHeight={500} bodyClassName="feed">
       {data.stalled.map(item => (
         <div className="feed-item" key={item.id}>
           <i className="sev critical" />
           <div className="feed-body">
             <Link to={`/admin/targets/${item.id}`}>{item.title}</Link>
             <span className="feed-meta">
-              {[docRefText(item), item.departmentName, item.reason].filter(Boolean).join(' · ')}
+              {[item.reason, data.scope !== 'department' && item.departmentName].filter(Boolean).join(' · ')}
             </span>
           </div>
         </div>
@@ -370,11 +430,12 @@ function Recent({ data }: { data: Overview }) {
   const [all, setAll] = useState(false);
   const [action, setAction] = useState<string>();
   if (!data.recent.length) return <NoData text="Chưa có hoạt động" />;
-  const filtered = data.recent.filter(item => !action || item.action === action).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const active = data.recent.some(item => item.action === action) ? action : undefined;
+  const filtered = data.recent.filter(item => !active || item.action === active).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const list = all ? filtered : filtered.slice(0, 8);
   return (
     <>
-      <Select allowClear aria-label="Loại hoạt động" placeholder="Loại hoạt động" value={action} onChange={setAction} options={[...new Map(data.recent.map(item => [item.action, { value: item.action, label: item.label }])).values()]} style={{ margin: 16, width: 250, maxWidth: 'calc(100% - 32px)' }} />
+      <Select allowClear aria-label="Loại hoạt động" placeholder="Loại hoạt động" value={active} onChange={setAction} options={[...new Map(data.recent.map(item => [item.action, { value: item.action, label: item.label }])).values()]} style={{ margin: 16, width: 250, maxWidth: 'calc(100% - 32px)' }} />
       <div className="feed free">
         {list.map(event => {
           const to = event.target ? `/admin/targets/${event.target.id}` : event.candidate ? `/admin/proposals?id=${event.candidate.id}` : undefined;
@@ -397,7 +458,7 @@ function Recent({ data }: { data: Overview }) {
                   ))}
                 <Tooltip title={dateTime(event.createdAt)}>
                   <span className="feed-meta">
-                    {dateTime(event.createdAt)}
+                    {fromNow(event.createdAt)}
                     {event.note ? ` · ${event.note}` : ''}
                   </span>
                 </Tooltip>
@@ -417,29 +478,39 @@ function Recent({ data }: { data: Overview }) {
   );
 }
 
-function Workload({ data }: { data: Overview }) {
+function Workload({ data, onDetails }: { data: Overview; onDetails: (tab: string) => void }) {
   const user = useMe();
   const t = data.totals;
+  const canSupervise = can(user, SUPERVISORS);
+  const links: { label: string; value: ReactNode; icon: ReactNode; to?: string; tab?: string; urgent?: boolean; title?: string }[] = [
+    { label: 'Việc bị treo', value: num(t.stalled), icon: <PauseCircleOutlined />, urgent: t.stalled > 0, tab: 'stalled' },
+    { label: 'Thiếu báo cáo', value: num(t.missingReports), icon: <FileTextOutlined />, tab: data.scope === 'department' ? 'frameworks' : user.departmentId ? undefined : 'departments' },
+    { label: 'Phản ánh trễ xử lý', value: num(t.feedbackOverdue), icon: <MessageOutlined />, urgent: t.feedbackOverdue > 0, title: `${num(t.feedbackOpen)} phản ánh đang mở · Chỉ tính quá hạn xử lý`, to: '/admin/feedback' },
+    { label: 'Chưa phân công', value: num(t.unassigned), icon: <UserAddOutlined />, to: canSupervise && data.year === currentYear() ? '/admin/viec-cua-toi?tab=chua-giao' : undefined },
+    { label: 'Báo cáo chờ duyệt', value: num(t.pendingReports), icon: <FileDoneOutlined />, to: can(user, APPROVERS) ? '/admin/approvals' : undefined },
+    { label: 'Đề xuất chờ duyệt', value: num(t.pendingProposals), icon: <AuditOutlined />, to: '/admin/proposals?status=SUBMITTED' },
+    { label: 'Đang giải trình', value: num(t.openExplanations), icon: <SolutionOutlined />, to: canSupervise ? '/admin/trach-nhiem' : undefined },
+    { label: 'Thống kê có số liệu', value: <>{num(t.statReported)}<small> / {num(t.statTotal)}</small></>, icon: <BarChartOutlined />, to: `/admin/targets?kind=STAT&year=${data.year}` },
+  ];
   return (
-    <div className="metric-grid">
-      <Metric label="Việc bị treo" value={num(t.stalled)} tone={t.stalled ? 'bad' : undefined} to="/admin/trach-nhiem" />
-      <Metric label="Phản ánh quá hạn" value={num(t.feedbackOverdue)} foot={`${num(t.feedbackOpen)} đang xử lý`} tone={t.feedbackOverdue ? 'bad' : undefined} to="/admin/feedback" />
-      <Metric label={<Tag color="purple">Cần duyệt báo cáo</Tag>} value={num(t.pendingReports)} tone={t.pendingReports ? 'info' : undefined} to={can(user, APPROVERS) ? '/admin/approvals' : undefined} />
-      <Metric label={<Tag color="purple">Cần duyệt đề xuất</Tag>} value={num(t.pendingProposals)} tone={t.pendingProposals ? 'info' : undefined} to="/admin/proposals?status=SUBMITTED" />
-      <Metric label={<Tag color="orange">Cần gửi báo cáo</Tag>} value={num(t.missingReports)} tone={t.missingReports ? 'warn' : undefined} to="/admin/viec-cua-toi" />
-      <Metric label="Giải trình đang mở" value={num(t.openExplanations)} tone={t.openExplanations ? 'warn' : undefined} to={can(user, SUPERVISORS) ? '/admin/trach-nhiem' : undefined} />
-      <Metric label="Chưa giao người" value={num(t.unassigned)} tone={t.unassigned ? 'warn' : undefined} to={`/admin/viec-cua-toi?year=${data.year}`} />
-      <Metric
-        label="Thống kê có số liệu"
-        value={
-          <>
-            {num(t.statReported)}
-            <small> / {num(t.statTotal)}</small>
-          </>
-        }
-        to={`/admin/targets?kind=STAT&year=${data.year}`}
-      />
-    </div>
+    <section className="ops-panel">
+      <header>
+        <h2>Việc cần xử lý</h2>
+        <Link to="/admin/viec-cua-toi">Việc của tôi <ArrowRightOutlined /></Link>
+      </header>
+      <div className="ops-queue">
+        {links.map(item => {
+          const content = <>{item.icon}<span>{item.label}</span><b>{item.value}</b></>;
+          return (
+            <Tooltip key={item.label} title={item.title}>
+              {item.tab ? <button type="button" className={item.urgent ? 'urgent' : undefined} onClick={() => onDetails(item.tab!)}>{content}</button>
+                : item.to ? <Link to={item.to} className={item.urgent ? 'urgent' : undefined}>{content}</Link>
+                : <div className={item.urgent ? 'urgent' : undefined}>{content}</div>}
+            </Tooltip>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -452,18 +523,31 @@ export default function OpsCenter() {
   const readScope = useReadScope();
   const overview = useApi<Overview>(`/ioc/overview?year=${year}&scope=${readScope.scope}`, { refetchInterval: 120_000, keepPrevious: true });
   const data = overview.data;
+  const details = useRef<HTMLDivElement>(null);
+  const requestedTab = params.get('tab');
+  const [tab, setTab] = useState('alerts');
+  const openDetails = (key: string) => {
+    setTab(key);
+    details.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+  const ready = Boolean(data);
+  useEffect(() => {
+    if (ready && (requestedTab === 'stalled' || requestedTab === 'departments' || requestedTab === 'frameworks')) {
+      openDetails(requestedTab);
+    }
+  }, [requestedTab, ready]);
   const departmentScope = data?.scope === 'department';
   const title = departmentScope && data?.departments[0] ? data.departments[0].name : 'Trung tâm điều hành';
 
   return (
     <Page
       title={title}
-      meta={data && <span>Số liệu lúc {dateTime(data.dataAsOf ?? data.generatedAt)}</span>}
+      meta={data && <span className="ops-updated"><ClockCircleOutlined /> Số liệu lúc {dateTime(data.dataAsOf ?? data.generatedAt)}</span>}
       extra={
         <>
           <ReadScopeSwitch value={readScope} />
           <YearSelect value={year} onChange={value => setParams({ year: String(value) }, { replace: true })} />
-          <Button icon={<FundProjectionScreenOutlined />} href="/trinh-chieu" target="_blank">
+          <Button type="primary" icon={<FundProjectionScreenOutlined />} href={`/trinh-chieu?year=${year}`} target="_blank" rel="noopener">
             Trình chiếu
           </Button>
           <Tooltip title="Tải lại">
@@ -477,50 +561,30 @@ export default function OpsCenter() {
       )}
       <Query query={overview} skeleton={<PageSkeleton />}>
         {data => (
-          <Flex vertical gap={16}>
-            <Row gutter={[16, 16]}>
-              <Col xs={24} xl={10}>
-                <Card title="Tình trạng chỉ tiêu" className="card-fill" style={{ height: '100%' }}>
-                  <StatusDonut data={data} />
-                </Card>
-              </Col>
-              <Col xs={24} xl={14}>
-                <Card title="Việc cần xử lý" className="card-flush card-fill" style={{ height: '100%' }}>
-                  <Workload data={data} />
-                </Card>
-              </Col>
-            </Row>
-
-            <DirectiveOpsCard year={year} />
-            <ForecastTop year={year} scope={readScope.scope} />
-            <Card title="Bộ chỉ tiêu" className="card-flush">
-              <Frameworks data={data} />
-            </Card>
-
-            {!departmentScope && (
-              <Card title="Theo phòng ban" className="card-flush">
-                <Departments data={data} />
+          <div className="ops-board">
+            <div className="ops-grid">
+              <StatusDonut data={data} onDetails={() => openDetails('frameworks')} />
+              <ProgressRanking data={data} onDetails={() => openDetails(departmentScope ? 'frameworks' : 'departments')} />
+              <Workload data={data} onDetails={openDetails} />
+              <DirectiveOpsCard year={year} />
+            </div>
+            <div className="ops-details" ref={details}>
+              <Card className="card-flush card-tabs">
+                <Tabs
+                  activeKey={departmentScope && tab === 'departments' ? 'frameworks' : tab}
+                  onChange={setTab}
+                  items={[
+                    { key: 'alerts', label: `Cảnh báo (${data.alerts.length})`, children: <Alerts data={data} /> },
+                    { key: 'forecast', label: 'Dự báo cuối kỳ', children: <ForecastTop year={year} scope={readScope.scope} /> },
+                    { key: 'stalled', label: `Việc bị treo (${data.stalled.length})`, children: <Stalled data={data} /> },
+                    { key: 'frameworks', label: 'Bộ chỉ tiêu', children: <Frameworks data={data} /> },
+                    ...(!departmentScope ? [{ key: 'departments', label: 'Phòng ban', children: <Departments data={data} /> }] : []),
+                    { key: 'recent', label: 'Hoạt động gần đây', children: <Recent data={data} /> },
+                  ]}
+                />
               </Card>
-            )}
-
-            <Row gutter={[16, 16]}>
-              <Col xs={24} xl={14} className="col-fill">
-                <Card className="card-flush card-tabs card-stretch">
-                  <Tabs
-                    items={[
-                      { key: 'alerts', label: `Cảnh báo (${data.alerts.length})`, children: <Alerts data={data} /> },
-                      { key: 'stalled', label: `Việc bị treo (${data.stalled.length})`, children: <Stalled data={data} /> },
-                    ]}
-                  />
-                </Card>
-              </Col>
-              <Col xs={24} xl={10}>
-                <Card title="Hoạt động gần đây" className="card-flush" style={{ height: '100%' }}>
-                  <Recent data={data} />
-                </Card>
-              </Col>
-            </Row>
-          </Flex>
+            </div>
+          </div>
         )}
       </Query>
     </Page>

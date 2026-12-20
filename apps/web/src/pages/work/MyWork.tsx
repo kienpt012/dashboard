@@ -1,7 +1,6 @@
-import { docRefText } from '@/components/DocRef';
 import { ReloadOutlined } from '@ant-design/icons';
-import { Badge, Button, Card, Grid, Result, Space, Table, Tabs, Tag, Tooltip } from 'antd';
-import { useMemo } from 'react';
+import { Button, Card, Grid, Result, Select, Space, Table, Tabs, Tag, Tooltip } from 'antd';
+import { useMemo, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
 import { ProgressCell, TitleCell } from '@/components/Data';
@@ -47,8 +46,15 @@ function plan(target: TargetBrief) {
   return `${num(target.currentValue)} / ${target.targetText || `${num(target.targetValue)} ${target.unit}`}`;
 }
 
-function targetTitle(target: { id: string; code: string; title: string; kind?: string }, extra?: string) {
-  return <TitleCell title={<>{target.kind && <Tag color={target.kind === 'TASK' ? 'purple' : 'blue'}>{target.kind === 'TASK' ? 'Nhiệm vụ' : 'Chỉ tiêu'}</Tag>}{target.title}</>} sub={[docRefText(target), extra].filter(Boolean).join(' · ')} to={`/admin/targets/${target.id}`} />;
+function targetTitle(target: { id: string; code: string; title: string; kind?: string }, extra?: ReactNode) {
+  return <TitleCell title={target.title} sub={extra} to={`/admin/targets/${target.id}`} />;
+}
+
+function ProposalResult({ item, fallback = null }: { item: MyWorkData['myProposals'][number]; fallback?: ReactNode }) {
+  if (item.createdTarget) return <Link to={`/admin/targets/${item.createdTarget.id}`}>Đã tạo chỉ tiêu</Link>;
+  if (item.reviewNote) return <span className="tone-bad">{item.reviewNote}</span>;
+  if (item.autoApproveAt) return <Countdown at={item.autoApproveAt} />;
+  return fallback;
 }
 
 function Countdown({ at, soon = 2 * DAY }: { at?: string | null; soon?: number }) {
@@ -63,7 +69,7 @@ function Countdown({ at, soon = 2 * DAY }: { at?: string | null; soon?: number }
 
 function Content({ data }: { data: MyWorkData }) {
   const user = useMe();
-  const screens = Grid.useBreakpoint();
+  const mobile = !Grid.useBreakpoint().md;
   const [params, setParams] = useSearchParams();
   const role = user.role;
   const reporter = role === 'STAFF' || role === 'MANAGER';
@@ -93,13 +99,27 @@ function Content({ data }: { data: MyWorkData }) {
           rowKey="id"
           dataSource={data.needReport}
           pagination={data.needReport.length > 20 ? { pageSize: 20 } : false}
-          scroll={{ x: 900 }}
+          scroll={mobile ? undefined : { x: 900 }}
           locale={{ emptyText: 'Không có chỉ tiêu cần báo cáo' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(target => target.code), render: (_, target) => targetTitle(target) },
+            {
+              title: 'Chỉ tiêu', key: 'title', sorter: byText(target => target.title),
+              render: (_, target) => targetTitle(target, mobile && (
+                <span className="target-mobile-summary">
+                  {target.pendingReport && <span className="tone-warn">Chờ duyệt</span>}
+                  {target.missingPeriods.length > 0 ? (
+                    <span className="tone-bad">
+                      {target.missingPeriods[0]}
+                      {target.missingPeriods.length > 1 && ` và ${target.missingPeriods.length - 1} kỳ khác`}
+                    </span>
+                  ) : !target.pendingReport && target.currentPeriod}
+                </span>
+              )),
+            },
             {
               title: 'Kỳ cần báo cáo',
               key: 'periods',
+              hidden: mobile,
               width: 280,
               sorter: byNumber(target => target.missingPeriods.length),
               sortDirections: NUMBER_FIRST,
@@ -116,12 +136,12 @@ function Content({ data }: { data: MyWorkData }) {
                 </Space>
               ),
             },
-            { title: 'Hiện tại', key: 'value', width: 170, align: 'right', sorter: byNumber(target => target.currentValue), sortDirections: NUMBER_FIRST, render: (_, target) => <span className="num">{plan(target)}</span> },
-            { title: 'Tình trạng', key: 'status', width: 130, sorter: byRank(TARGET_STATUS_RANK, target => target.status), render: (_, target) => <StatusTag status={target.status} /> },
+            { title: 'Hiện tại', key: 'value', hidden: mobile, width: 170, align: 'right', sorter: byNumber(target => target.currentValue), sortDirections: NUMBER_FIRST, render: (_, target) => <span className="num">{plan(target)}</span> },
+            { title: 'Tình trạng', key: 'status', hidden: mobile, width: 130, sorter: byRank(TARGET_STATUS_RANK, target => target.status), render: (_, target) => <StatusTag status={target.status} /> },
             {
               key: 'action',
               width: 110,
-              fixed: 'right',
+              fixed: mobile ? undefined : 'right',
               render: (_, target) =>
                 target.pendingReport ? (
                   <Link to={`/admin/targets/${target.id}`}>
@@ -151,17 +171,26 @@ function Content({ data }: { data: MyWorkData }) {
           rowKey="id"
           dataSource={openRejected}
           pagination={false}
-          scroll={{ x: 760 }}
+          scroll={mobile ? undefined : { x: 760 }}
           locale={{ emptyText: 'Không có báo cáo bị trả lại' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(report => report.target.code), render: (_, report) => targetTitle(report.target) },
-            { title: 'Giá trị đã gửi', dataIndex: 'value', width: 130, align: 'right', sorter: byNumber(report => report.value), sortDirections: NUMBER_FIRST, render: value => <span className="num">{num(value)}</span> },
-            { title: 'Lý do trả lại', dataIndex: 'reviewNote', render: value => <span className="tone-bad">{value || '—'}</span> },
-            { title: 'Lúc', dataIndex: 'reviewedAt', width: 130, sorter: byDate(report => report.reviewedAt), defaultSortOrder: 'descend', render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
+            {
+              title: 'Chỉ tiêu', key: 'title', sorter: byText(report => report.target.title),
+              render: (_, report) => targetTitle(report.target, mobile && (
+                <span className="target-mobile-summary">
+                  <span>Đã gửi {num(report.value)}</span>
+                  {report.reviewedAt && <span>{fromNow(report.reviewedAt)}</span>}
+                  {report.reviewNote && <span className="tone-bad">{report.reviewNote}</span>}
+                </span>
+              )),
+            },
+            { title: 'Giá trị đã gửi', dataIndex: 'value', hidden: mobile, width: 130, align: 'right', sorter: byNumber(report => report.value), sortDirections: NUMBER_FIRST, render: value => <span className="num">{num(value)}</span> },
+            { title: 'Lý do trả lại', dataIndex: 'reviewNote', hidden: mobile, render: value => <span className="tone-bad">{value || '—'}</span> },
+            { title: 'Lúc', dataIndex: 'reviewedAt', hidden: mobile, width: 130, sorter: byDate(report => report.reviewedAt), defaultSortOrder: 'descend', render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
             {
               key: 'action',
               width: 120,
-              fixed: 'right',
+              fixed: mobile ? undefined : 'right',
               render: (_, report) => (
                 <Link to={`/admin/targets/${report.target.id}?bao-cao=1`}>
                   <Button size="small" type="primary">
@@ -195,7 +224,7 @@ function Content({ data }: { data: MyWorkData }) {
           rowKey="id"
           dataSource={data.proposals}
           pagination={false}
-          scroll={{ x: 820 }}
+          scroll={mobile ? undefined : { x: 680 }}
           locale={{ emptyText: 'Không có đề xuất chờ xử lý' }}
           columns={[
             {
@@ -205,14 +234,21 @@ function Content({ data }: { data: MyWorkData }) {
               render: (_, item) => (
                 <TitleCell
                   title={item.name}
-                  sub={[item.origin === 'AI' ? 'AI trích xuất' : 'Cán bộ đề xuất', item.document?.docNumber, item.responsibleDepartment?.name].filter(Boolean).join(' · ')}
                   to={`/admin/proposals?id=${item.id}`}
+                  sub={mobile && (
+                    <span className="target-mobile-summary">
+                      <span>{PROPOSAL_STATUS[item.status]?.label ?? item.status}</span>
+                      {item.responsibleDepartment?.name && <span>{item.responsibleDepartment.name}</span>}
+                      {item.autoApproveAt && <Countdown at={item.autoApproveAt} />}
+                    </span>
+                  )}
                 />
               ),
             },
-            { title: 'Trạng thái', dataIndex: 'status', width: 130, sorter: byRank(PROPOSAL_RANK, item => item.status), render: value => <Tag color={PROPOSAL_STATUS[value]?.color}>{PROPOSAL_STATUS[value]?.label ?? value}</Tag> },
-            { title: 'Tự thông qua', key: 'auto', width: 140, sorter: byDateNullsLast(item => item.autoApproveAt), defaultSortOrder: 'ascend', render: (_, item) => <Countdown at={item.autoApproveAt} /> },
-            { title: 'Tạo lúc', dataIndex: 'createdAt', width: 140, sorter: byDate(item => item.createdAt), render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
+            { title: 'Phòng chủ trì', key: 'dept', hidden: mobile, width: 176, sorter: byText(item => item.responsibleDepartment?.name), render: (_, item) => item.responsibleDepartment?.name ?? '—' },
+            { title: 'Trạng thái', dataIndex: 'status', hidden: mobile, width: 130, sorter: byRank(PROPOSAL_RANK, item => item.status), render: value => <Tag color={PROPOSAL_STATUS[value]?.color}>{PROPOSAL_STATUS[value]?.label ?? value}</Tag> },
+            { title: 'Tự thông qua', key: 'auto', hidden: mobile || !data.proposals.some(item => item.autoApproveAt), width: 140, sorter: byDateNullsLast(item => item.autoApproveAt), defaultSortOrder: 'ascend', render: (_, item) => <Countdown at={item.autoApproveAt} /> },
+            { title: 'Tạo lúc', dataIndex: 'createdAt', hidden: mobile, width: 140, sorter: byDate(item => item.createdAt), render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
           ]}
         />
       ),
@@ -229,16 +265,21 @@ function Content({ data }: { data: MyWorkData }) {
           rowKey={target => target.request.id}
           dataSource={data.explanations}
           pagination={false}
-          scroll={{ x: 760 }}
+          scroll={mobile ? undefined : { x: 760 }}
           locale={{ emptyText: 'Không có yêu cầu giải trình' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', width: 320, sorter: byText(target => target.code), render: (_, target) => targetTitle(target) },
-            { title: 'Nội dung yêu cầu', key: 'message', render: (_, target) => target.request.message },
-            { title: 'Hạn trả lời', key: 'due', width: 140, sorter: byDate(target => target.request.dueAt), defaultSortOrder: 'ascend', render: (_, target) => <Countdown at={target.request.dueAt} soon={DAY} /> },
+            { title: 'Chỉ tiêu', key: 'title', width: mobile ? undefined : 320, sorter: byText(target => target.title), render: (_, target) => targetTitle(target, mobile && (
+              <span className="target-mobile-summary">
+                <Countdown at={target.request.dueAt} soon={DAY} />
+                <span>{target.request.message}</span>
+              </span>
+            )) },
+            { title: 'Nội dung yêu cầu', hidden: mobile, key: 'message', render: (_, target) => target.request.message },
+            { title: 'Hạn trả lời', hidden: mobile, key: 'due', width: 140, sorter: byDate(target => target.request.dueAt), defaultSortOrder: 'ascend', render: (_, target) => <Countdown at={target.request.dueAt} soon={DAY} /> },
             {
               key: 'action',
               width: 110,
-              fixed: 'right',
+              fixed: mobile ? undefined : 'right',
               render: (_, target) => (
                 <Link to={`/admin/targets/${target.id}`}>
                   <Button size="small" type="primary">
@@ -263,16 +304,21 @@ function Content({ data }: { data: MyWorkData }) {
           rowKey="id"
           dataSource={data.unassigned}
           pagination={data.unassigned.length > 20 ? { pageSize: 20 } : false}
-          scroll={{ x: 760 }}
+          scroll={mobile ? undefined : { x: 760 }}
           locale={{ emptyText: 'Mọi chỉ tiêu đã có người phụ trách' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(target => target.code), render: (_, target) => targetTitle(target) },
-            ...(isGlobal(user) ? [{ title: 'Phòng', key: 'dept', width: 220, sorter: byText<TargetBrief>(target => target.departmentName), render: (_: unknown, target: TargetBrief) => <DeptTag name={target.departmentName} color={target.departmentColor} /> }] : []),
-            { title: 'Hạn', dataIndex: 'dueDate', width: 120, sorter: byDate(target => target.dueDate), defaultSortOrder: 'ascend', render: value => date(value) },
+            { title: 'Chỉ tiêu', key: 'title', sorter: byText(target => target.title), render: (_, target) => targetTitle(target, mobile && (
+              <span className="target-mobile-summary">
+                {isGlobal(user) && <span>{target.departmentName}</span>}
+                <span>Hạn {date(target.dueDate)}</span>
+              </span>
+            )) },
+            ...(isGlobal(user) ? [{ title: 'Phòng', hidden: mobile, key: 'dept', width: 220, sorter: byText<TargetBrief>(target => target.departmentName), render: (_: unknown, target: TargetBrief) => <DeptTag name={target.departmentName} color={target.departmentColor} /> }] : []),
+            { title: 'Hạn', hidden: mobile, dataIndex: 'dueDate', width: 120, sorter: byDate(target => target.dueDate), defaultSortOrder: 'ascend', render: value => date(value) },
             {
               key: 'action',
               width: 100,
-              fixed: 'right',
+              fixed: mobile ? undefined : 'right',
               render: (_, target) => (
                 <Link to={`/admin/targets/${target.id}`}>
                   <Button size="small">Giao việc</Button>
@@ -295,14 +341,20 @@ function Content({ data }: { data: MyWorkData }) {
           rowKey="id"
           dataSource={data.myTargets}
           pagination={data.myTargets.length > 20 ? { pageSize: 20 } : false}
-          scroll={{ x: 860 }}
+          scroll={mobile ? undefined : { x: 860 }}
           locale={{ emptyText: 'Chưa được giao chỉ tiêu nào' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(target => target.code), render: (_, target) => targetTitle(target) },
-            { title: 'Hiện tại', key: 'value', width: 170, align: 'right', sorter: byNumber(target => target.currentValue), sortDirections: NUMBER_FIRST, render: (_, target) => <span className="num">{plan(target)}</span> },
-            { title: 'Tiến độ', key: 'progress', width: 150, sorter: byNumber(target => (target.kind === 'STAT' ? null : target.progress)), sortDirections: NUMBER_FIRST, render: (_, target) => (target.kind === 'STAT' ? <span className="muted">—</span> : <ProgressCell value={target.progress} status={target.status} />) },
-            { title: 'Tình trạng', key: 'status', width: 130, sorter: byRank(TARGET_STATUS_RANK, target => target.status), defaultSortOrder: 'ascend', render: (_, target) => <StatusTag status={target.status} /> },
-            { title: 'Báo cáo gần nhất', dataIndex: 'lastReportedAt', width: 150, sorter: byDate(target => target.lastReportedAt), render: value => (value ? <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> : <span className="muted">Chưa có</span>) },
+            { title: 'Chỉ tiêu', key: 'title', sorter: byText(target => target.title), render: (_, target) => targetTitle(target, mobile && (
+              <span className="target-mobile-summary">
+                <StatusTag status={target.status} />
+                {target.lastReportedAt && <span className="num">{plan(target)}</span>}
+                {target.kind !== 'STAT' && <span>{num(target.progress)}%</span>}
+              </span>
+            )) },
+            { title: 'Hiện tại', hidden: mobile, key: 'value', width: 170, align: 'right', sorter: byNumber(target => target.currentValue), sortDirections: NUMBER_FIRST, render: (_, target) => <span className="num">{plan(target)}</span> },
+            { title: 'Tiến độ', hidden: mobile, key: 'progress', width: 150, sorter: byNumber(target => (target.kind === 'STAT' ? null : target.progress)), sortDirections: NUMBER_FIRST, render: (_, target) => (target.kind === 'STAT' ? <span className="muted">—</span> : <ProgressCell value={target.progress} status={target.status} />) },
+            { title: 'Tình trạng', hidden: mobile, key: 'status', width: 130, sorter: byRank(TARGET_STATUS_RANK, target => target.status), defaultSortOrder: 'ascend', render: (_, target) => <StatusTag status={target.status} /> },
+            { title: 'Báo cáo gần nhất', hidden: mobile, dataIndex: 'lastReportedAt', width: 150, sorter: byDate(target => target.lastReportedAt), render: value => (value ? <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> : <span className="muted">Chưa có</span>) },
           ]}
         />
       ),
@@ -320,14 +372,22 @@ function Content({ data }: { data: MyWorkData }) {
           loading={submissions.isLoading}
           dataSource={submissions.data ?? []}
           pagination={(submissions.data?.length ?? 0) > 20 ? { pageSize: 20 } : false}
-          scroll={{ x: 860 }}
+          scroll={mobile ? undefined : { x: 860 }}
           locale={{ emptyText: 'Chưa gửi báo cáo nào' }}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(row => row.target.code), render: (_, row) => targetTitle(row.target, row.periodKey ? periodLabel(row.periodKey) : undefined) },
-            { title: 'Giá trị', key: 'value', width: 140, align: 'right', sorter: byNumber(row => row.value), sortDirections: NUMBER_FIRST, render: (_, row) => <span className="num">{row.valueText || `${num(row.value)} ${row.target.unit}`}</span> },
-            { title: 'Kết quả', key: 'status', width: 130, sorter: byRank(REVIEW_RANK, row => row.reviewStatus), render: (_, row) => <ReviewTag status={row.reviewStatus} auto={row.autoApproved} /> },
-            { title: 'Ghi chú duyệt', dataIndex: 'reviewNote', render: (value, row) => value || (row.reviewer ? row.reviewer.fullName : <span className="muted">—</span>) },
-            { title: 'Gửi lúc', dataIndex: 'createdAt', width: 150, sorter: byDate(row => row.createdAt), defaultSortOrder: 'descend', render: value => dateTime(value) },
+            { title: 'Chỉ tiêu', key: 'title', sorter: byText(row => row.target.title), render: (_, row) => targetTitle(row.target, mobile ? (
+              <span className="target-mobile-summary">
+                <ReviewTag status={row.reviewStatus} auto={row.autoApproved} />
+                {row.periodKey && <span>{periodLabel(row.periodKey)}</span>}
+                <span className="num">{row.valueText || `${num(row.value)} ${row.target.unit}`}</span>
+                <span>{fromNow(row.createdAt)}</span>
+                {row.reviewNote && <span>{row.reviewNote}</span>}
+              </span>
+            ) : row.periodKey ? periodLabel(row.periodKey) : undefined) },
+            { title: 'Giá trị', hidden: mobile, key: 'value', width: 140, align: 'right', sorter: byNumber(row => row.value), sortDirections: NUMBER_FIRST, render: (_, row) => <span className="num">{row.valueText || `${num(row.value)} ${row.target.unit}`}</span> },
+            { title: 'Kết quả', hidden: mobile, key: 'status', width: 130, sorter: byRank(REVIEW_RANK, row => row.reviewStatus), render: (_, row) => <ReviewTag status={row.reviewStatus} auto={row.autoApproved} /> },
+            { title: 'Ghi chú duyệt', hidden: mobile, dataIndex: 'reviewNote', render: (value, row) => value || (row.reviewer ? row.reviewer.fullName : <span className="muted">—</span>) },
+            { title: 'Gửi lúc', hidden: mobile, dataIndex: 'createdAt', width: 150, sorter: byDate(row => row.createdAt), defaultSortOrder: 'descend', render: value => dateTime(value) },
           ]}
         />
       ),
@@ -344,24 +404,22 @@ function Content({ data }: { data: MyWorkData }) {
           rowKey="id"
           dataSource={data.myProposals}
           pagination={false}
-          scroll={{ x: 760 }}
+          scroll={mobile ? undefined : { x: 760 }}
           locale={{ emptyText: 'Chưa có đề xuất' }}
           columns={[
-            { title: 'Đề xuất', key: 'name', sorter: byText(item => item.name), render: (_, item) => <TitleCell title={item.name} sub={fromNow(item.createdAt)} to={`/admin/proposals?id=${item.id}`} /> },
-            { title: 'Trạng thái', dataIndex: 'status', width: 130, sorter: byRank(PROPOSAL_RANK, item => item.status), defaultSortOrder: 'ascend', render: value => <Tag color={PROPOSAL_STATUS[value]?.color}>{PROPOSAL_STATUS[value]?.label ?? value}</Tag> },
+            { title: 'Đề xuất', key: 'name', sorter: byText(item => item.name), render: (_, item) => <TitleCell title={item.name} sub={mobile ? (
+              <span className="target-mobile-summary">
+                <span>{PROPOSAL_STATUS[item.status]?.label ?? item.status}</span>
+                <span>{fromNow(item.createdAt)}</span>
+                <ProposalResult item={item} />
+              </span>
+            ) : fromNow(item.createdAt)} to={`/admin/proposals?id=${item.id}`} /> },
+            { title: 'Trạng thái', hidden: mobile, dataIndex: 'status', width: 130, sorter: byRank(PROPOSAL_RANK, item => item.status), defaultSortOrder: 'ascend', render: value => <Tag color={PROPOSAL_STATUS[value]?.color}>{PROPOSAL_STATUS[value]?.label ?? value}</Tag> },
             {
               title: 'Kết quả',
               key: 'result',
-              render: (_, item) =>
-                item.createdTarget ? (
-                  <Link to={`/admin/targets/${item.createdTarget.id}`}>Đã tạo chỉ tiêu</Link>
-                ) : item.reviewNote ? (
-                  <span className="tone-bad">{item.reviewNote}</span>
-                ) : item.autoApproveAt ? (
-                  <Countdown at={item.autoApproveAt} />
-                ) : (
-                  <span className="muted">—</span>
-                ),
+              hidden: mobile,
+              render: (_, item) => <ProposalResult item={item} fallback={<span className="muted">—</span>} />,
             },
           ]}
         />
@@ -373,27 +431,31 @@ function Content({ data }: { data: MyWorkData }) {
   const requested = params.get('tab');
   const active = tabs.find(tab => tab.key === requested) ?? tabs.find(tab => tab.work && tab.count > 0) ?? tabs.find(tab => tab.count > 0) ?? tabs[0];
 
+  const changeTab = (tab: string) => setParams({ tab }, { replace: true });
+  const items = tabs.map(tab => ({
+    key: tab.key,
+    label: (
+      <span className="work-tab">
+        <span>{tab.label}</span>
+        {tab.count > 0 && <span className={tab.hot ? 'work-count hot' : 'work-count'}>{num(tab.count)}</span>}
+      </span>
+    ),
+    children: tab.children,
+  }));
+
   if (!tabs.length) return <Result status="success" title="Không có việc cần xử lý" />;
 
   return (
     <>
       {workTotal === 0 && <Result status="success" title="Đã xử lý hết việc" style={{ padding: '24px 0 8px' }} />}
-      <Card className={`card-flush ${screens.lg ? 'work-tabs' : 'card-tabs'}`}>
-        <Tabs
-          activeKey={active.key}
-          tabPlacement={screens.lg ? 'start' : 'top'}
-          onChange={key => setParams({ tab: key }, { replace: true })}
-          items={tabs.map(tab => ({
-            key: tab.key,
-            label: (
-              <span className="work-tab">
-                <span>{tab.label}</span>
-                <Badge count={tab.count} showZero color={tab.hot ? undefined : tab.count ? '#8a93a2' : '#c5cad3'} size="small" overflowCount={999} />
-              </span>
-            ),
-            children: tab.children,
-          }))}
-        />
+      <Card className="card-flush card-tabs">
+        {mobile ? <>
+          <div style={{ padding: 12 }}>
+            <Select aria-label="Nhóm công việc" style={{ width: '100%' }} value={active.key} onChange={changeTab}
+              options={items.map(item => ({ value: item.key, label: item.label }))} />
+          </div>
+          {active.children}
+        </> : <Tabs activeKey={active.key} tabPlacement="top" onChange={changeTab} items={items} />}
       </Card>
     </>
   );
@@ -404,9 +466,8 @@ export default function MyWork() {
   return (
     <Page
       title="Việc của tôi"
-      meta={work.data && <span>Cập nhật {dateTime(work.data.generatedAt)}</span>}
       extra={
-        <Tooltip title="Tải lại">
+        <Tooltip title={work.data ? 'Cập nhật ' + dateTime(work.data.generatedAt) : 'Tải lại'}>
           <Button icon={<ReloadOutlined spin={work.isFetching} />} onClick={() => void work.refetch()} aria-label="Tải lại" />
         </Tooltip>
       }

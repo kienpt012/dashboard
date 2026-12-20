@@ -22,13 +22,26 @@
   border: 1px solid var(--ioc-color-border-secondary);
   border-radius: 12px;
   background: var(--pd-bg);
-  overflow: hidden;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.st-canvas {
+  background-image: radial-gradient(var(--ioc-color-border) .85px, transparent .85px);
+  background-size: 16px 16px;
 }
 
 .st-frame {
   margin: 0 auto;
   min-width: 0;
 }
+
+/* Giữ đúng số cột khi xem một thiết bị lớn trên màn hình hẹp. */
+[data-device="desktop"] > .st-frame { min-width: 650px; }
+[data-device="tablet"] > .st-frame { min-width: 560px; }
+
+.st-canvas .pd-card { box-shadow: 0 2px 6px rgba(28, 43, 71, .04); }
+.st-preview .pd-grid { gap: var(--pd-gap); }
 
 /* Khối trong lưới kéo thả */
 .st-item {
@@ -62,7 +75,7 @@
   height: 32px;
   padding: 0 6px 0 4px;
   border-bottom: 1px solid var(--pd-line);
-  background: color-mix(in srgb, var(--pd-surface) 92%, var(--pd-text));
+  background: color-mix(in srgb, var(--pd-surface) 96%, var(--pd-text));
   font-size: 12px;
   color: var(--pd-muted);
   flex-shrink: 0;
@@ -76,9 +89,16 @@
   padding: 0 6px;
   border-radius: 6px;
   font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
   cursor: grab;
   user-select: none;
 }
+
+.st-handle .anticon { flex-shrink: 0; }
+.st-handle .st-label { overflow: hidden; text-overflow: ellipsis; }
+.st-item.active .st-bar { background: var(--ioc-color-primary-bg); color: var(--ioc-color-primary-text); }
 
 .st-handle:active {
   cursor: grabbing;
@@ -151,7 +171,7 @@
 /* Bảng thuộc tính */
 .st-panel {
   position: sticky;
-  top: 72px;
+  top: 80px;
   max-height: calc(100vh - 92px);
   display: flex;
   flex-direction: column;
@@ -213,15 +233,12 @@ textarea.st-code {
   .st-body {
     grid-template-columns: minmax(0, 1fr);
   }
-  .st-panel {
-    position: static;
-    max-height: none;
-  }
 }
 
 @media (max-width: 575px) {
-  .st-canvas,
-  .st-preview {
-    padding: 12px;
-  }
+  .st-canvas, .st-preview { padding: 10px; }
+  .st-toolbar .ant-segmented { max-width: 100%; font-size: 13px; }
+  .st-toolbar .ant-segmented-item-label { padding-inline: 8px; }
+  .st-bar-actions button { width: 32px; height: 30px; }
+  .st-form .ant-color-picker-trigger-text { font-size: 12px; }
 }

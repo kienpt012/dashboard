@@ -205,21 +205,14 @@ export default function Reports() {
   }
 
   const statOnly = rows.length > 0 && rows.every(row => row.kind === 'STAT');
-  const order = new Map(rows.map((row, index) => [row.id, index + 1]));
-  const numbered = rows.some(row => row.ordinal);
   const allColumns: (TableColumnsType<Target>[number] & { hideForStat?: boolean })[] = [
-    { title: 'STT', key: 'stt', width: 72, align: 'center', sorter: byNumber(row => order.get(row.id)), defaultSortOrder: 'ascend', render: (_, row) => <span className="muted">{row.ordinal || (numbered ? '—' : order.get(row.id))}</span> },
     {
       title: 'Chỉ tiêu',
       key: 'title',
       sorter: byText(row => row.title),
       render: (_, row) => (
-        <div className="cell-title">
+        <div className="cell-title" title={row.groupName || undefined}>
           <Link to={`/admin/targets/${row.id}`}>{row.title}</Link>
-          <span>
-            <DocRef value={row} />
-            {row.groupName ? ` · ${row.groupName}` : ''}
-          </span>
         </div>
       ),
     },

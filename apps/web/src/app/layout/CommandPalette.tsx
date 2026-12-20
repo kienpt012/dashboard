@@ -1,4 +1,3 @@
-import { docRefText } from '@/components/DocRef';
 import { AimOutlined, BgColorsOutlined, EnterOutlined, LogoutOutlined, SearchOutlined } from '@ant-design/icons';
 import { Empty, Input, Modal, Spin, Tag } from 'antd';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -52,7 +51,7 @@ export function CommandPalette({ open, onClose, onCopilot, onTheme, onLogout }: 
             key: target.id,
             icon: <AimOutlined />,
             label: target.title,
-            hint: docRefText(target),
+            hint: target.department?.name,
             to: `/admin/targets/${target.id}`,
             group: 'target',
           }))
@@ -75,6 +74,7 @@ export function CommandPalette({ open, onClose, onCopilot, onTheme, onLogout }: 
     if (!entry) return;
     onClose();
     if (entry.run) entry.run();
+    else if (entry.to === '/trinh-chieu') window.open(entry.to, '_blank', 'noopener');
     else if (entry.to) navigate(entry.to);
   }
 

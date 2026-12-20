@@ -1,4 +1,4 @@
-import { LockOutlined, UserOutlined } from '@ant-design/icons';
+import { ArrowRightOutlined, LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Alert, Button, Flex, Form, Input } from 'antd';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
@@ -49,7 +49,7 @@ export default function Login() {
         <Flex justify="flex-end" style={{ marginTop: -8, marginBottom: 20 }}>
           <Link to="/admin/forgot-password">Quên mật khẩu?</Link>
         </Flex>
-        <Button type="primary" htmlType="submit" block loading={loading}>
+        <Button type="primary" htmlType="submit" icon={<ArrowRightOutlined />} iconPlacement="end" block loading={loading}>
           Đăng nhập
         </Button>
       </Form>

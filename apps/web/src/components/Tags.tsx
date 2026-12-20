@@ -5,10 +5,10 @@ import type { EvaluationResult, FrameworkKind, TargetStatusKey } from '@/types/d
 
 export const STATUS: Record<TargetStatusKey, { label: string; color: string; badge: 'default' | 'processing' | 'warning' | 'error' | 'success'; hex: string }> = {
   NOT_STARTED: { label: 'Chưa bắt đầu', color: 'default', badge: 'default', hex: '#9aa3b2' },
-  ON_TRACK: { label: 'Đúng tiến độ', color: 'blue', badge: 'processing', hex: '#2f6fed' },
-  AT_RISK: { label: 'Có nguy cơ', color: 'orange', badge: 'warning', hex: '#e08a00' },
-  OVERDUE: { label: 'Quá hạn', color: 'red', badge: 'error', hex: '#dc2626' },
-  COMPLETED: { label: 'Hoàn thành', color: 'green', badge: 'success', hex: '#16a34a' },
+  ON_TRACK: { label: 'Đúng tiến độ', color: 'blue', badge: 'processing', hex: '#376be6' },
+  AT_RISK: { label: 'Có nguy cơ', color: 'orange', badge: 'warning', hex: '#e49a28' },
+  OVERDUE: { label: 'Quá hạn', color: 'red', badge: 'error', hex: '#df5060' },
+  COMPLETED: { label: 'Hoàn thành', color: 'green', badge: 'success', hex: '#0c9b83' },
 };
 
 export const STATUS_ORDER: TargetStatusKey[] = ['COMPLETED', 'ON_TRACK', 'AT_RISK', 'OVERDUE', 'NOT_STARTED'];
@@ -16,9 +16,7 @@ export const STATUS_ORDER: TargetStatusKey[] = ['COMPLETED', 'ON_TRACK', 'AT_RIS
 export function StatusTag({ status }: { status: TargetStatusKey | string }) {
   const meta = STATUS[status as TargetStatusKey] ?? STATUS.NOT_STARTED;
   return (
-    <Tag color={meta.color} variant="filled" style={{ marginInlineEnd: 0 }}>
-      {meta.label}
-    </Tag>
+    <span className={`status-label state-${status}`}><i style={{ background: meta.hex }} />{meta.label}</span>
   );
 }
 

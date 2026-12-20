@@ -1,5 +1,5 @@
 import { EyeOutlined, LockOutlined, PaperClipOutlined, ReloadOutlined, SearchOutlined } from '@ant-design/icons';
-import { Alert, App, Button, Card, Checkbox, DatePicker, Descriptions, Drawer, Empty, Flex, Form, Input, Modal, Segmented, Select, Space, Table, Tabs, Tag, Timeline, Tooltip, Typography } from 'antd';
+import { Alert, App, Button, Card, Checkbox, DatePicker, Descriptions, Drawer, Empty, Flex, Form, Grid, Input, Modal, Segmented, Select, Space, Table, Tabs, Tag, Timeline, Tooltip, Typography } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -442,6 +442,7 @@ function FeedbackDrawer({ id, onClose }: { id: string | null; onClose: () => voi
 }
 
 export default function FeedbackAdmin() {
+  const mobile = !Grid.useBreakpoint().md;
   const user = useMe();
   const global = isGlobal(user);
   const [params, setParams] = useSearchParams();
@@ -483,7 +484,6 @@ export default function FeedbackAdmin() {
   return (
     <Page
       title={global ? 'Phản ánh người dân' : 'Phản ánh của phòng'}
-      meta={list.data && <span>{num(list.data.total)} hồ sơ</span>}
       extra={
         <Tooltip title="Tải lại">
           <Button
@@ -504,14 +504,15 @@ export default function FeedbackAdmin() {
           <Metric label="Đang xử lý" value={num(s?.inProgress)} foot={`${num(s?.dueSoon ?? 0)} sắp đến hạn · ${num(s?.awaitingCitizen ?? 0)} chờ dân`} />
           <Metric label="Chờ duyệt kết quả" value={num(s?.pendingReview)} tone={s?.pendingReview ? 'warn' : undefined} />
           <Metric label="Đề nghị xem xét lại" value={num(s?.reopenRequested)} tone={s?.reopenRequested ? 'warn' : undefined} />
-          <Metric label="Quá hạn" value={num(s?.overdue)} tone={s?.overdue ? 'bad' : undefined} foot={`${num(s?.waitingCitizenExpired ?? 0)} quá hạn bổ sung`} />
+          <Metric label="Trễ phản hồi hoặc xử lý" value={num(s?.overdue)} tone={s?.overdue ? 'bad' : undefined} foot={`${num(s?.waitingCitizenExpired ?? 0)} quá hạn bổ sung`} />
           <Metric label="Hài lòng" value={s?.averageRating ? `${s.averageRating.toFixed(1).replace('.', ',')}/5` : '—'} foot={`${num(s?.ratingCount ?? 0)} lượt đánh giá`} />
         </div>
       </Card>
       <Card className="card-flush">
         <div className="table-filters">
           <FilterBar
-            active={[status, priority, category, departmentId].filter(Boolean).length + (scope === 'all' ? 0 : 1)}
+            compact
+            active={[status, priority, category, departmentId].filter(Boolean).length}
             search={
               <Input
                 allowClear
@@ -532,9 +533,8 @@ export default function FeedbackAdmin() {
                 style={{ width: '100%', maxWidth: 280 }}
               />
             }
-            filters={
-              <>
-                <div style={{ minWidth: 0, maxWidth: '100%', overflowX: 'auto' }}><Segmented
+            quick={
+              <div style={{ minWidth: 0, maxWidth: '100%', overflowX: 'auto' }}><Segmented
                   value={scope}
                   onChange={value => {
                     setScope(value as typeof scope);
@@ -547,6 +547,9 @@ export default function FeedbackAdmin() {
                     { value: 'expired', label: 'Quá hạn bổ sung' },
                   ]}
                 /></div>
+            }
+            filters={
+              <>
                 <Select allowClear placeholder="Trạng thái" value={status} onChange={value => { setStatus(value); reset(); }} options={options(FEEDBACK_STATUS)} style={{ width: 190 }} popupMatchSelectWidth={false} />
                 <Select allowClear placeholder="Ưu tiên" value={priority} onChange={value => { setPriority(value); reset(); }} options={options(FEEDBACK_PRIORITY)} style={{ width: 130 }} />
                 <Select allowClear placeholder="Nhóm vấn đề" value={category} onChange={value => { setCategory(value); reset(); }} options={options(FEEDBACK_CATEGORY)} style={{ width: 180 }} popupMatchSelectWidth={false} />
@@ -562,7 +565,7 @@ export default function FeedbackAdmin() {
             rowKey="id"
             loading={list.isLoading || list.isPlaceholderData}
             dataSource={list.data?.items ?? []}
-            scroll={{ x: 1120 }}
+            scroll={mobile ? undefined : { x: 1090 }}
             pagination={{ current: page, pageSize: 20, total: list.data?.total ?? 0, onChange: setPage, showSizeChanger: false, showTotal: total => `${num(total)} hồ sơ` }}
             onRow={item => ({ onClick: () => setParams({ id: item.id }, { replace: true }), className: 'link-row' })}
             locale={{ emptyText: 'Không có phản ánh' }}
@@ -573,13 +576,13 @@ export default function FeedbackAdmin() {
               setPage(1);
             }}
             columns={[
-              { title: 'Phản ánh', key: 'title', sorter: true, sortOrder: sortOrder('title'), render: (_, item) => <TitleCell title={item.title} sub={item.code} /> },
-              { title: 'Lĩnh vực', key: 'category', dataIndex: 'category', width: 170, render: (value: Feedback['category']) => <Tag color={FEEDBACK_CATEGORY_COLOR[value]}>{FEEDBACK_CATEGORY[value]}</Tag> },
-              { title: 'Ưu tiên', key: 'priority', dataIndex: 'priority', width: 110, sorter: true, sortOrder: sortOrder('priority'), sortDirections: ['descend', 'ascend'], render: (value: Feedback['priority']) => <Tag color={FEEDBACK_PRIORITY[value].color}>{FEEDBACK_PRIORITY[value].label}</Tag> },
-              { title: 'Trạng thái', key: 'status', dataIndex: 'status', width: 190, sorter: true, sortOrder: sortOrder('status'), render: (value: Feedback['status'], item) => <Flex vertical align="start" gap={4}><Tag color={FEEDBACK_STATUS[value].color}>{FEEDBACK_STATUS[value].label}</Tag>{item.reopenRequestedAt && <Tag color="orange">Đề nghị xem xét lại</Tag>}</Flex> },
+              { title: 'Phản ánh', key: 'title', sorter: true, sortOrder: sortOrder('title'), render: (_, item) => <TitleCell title={item.title} sub={mobile ? FEEDBACK_STATUS[item.status].label : undefined} /> },
+              { title: 'Lĩnh vực', hidden: mobile, key: 'category', dataIndex: 'category', width: 170, render: (value: Feedback['category']) => <span className="secondary">{FEEDBACK_CATEGORY[value]}</span> },
+              { title: 'Ưu tiên', key: 'priority', hidden: mobile, dataIndex: 'priority', width: 110, sorter: true, sortOrder: sortOrder('priority'), sortDirections: ['descend', 'ascend'], render: (value: Feedback['priority']) => FEEDBACK_PRIORITY[value].color === 'default' ? <span className="secondary">{FEEDBACK_PRIORITY[value].label}</span> : <Tag color={FEEDBACK_PRIORITY[value].color}>{FEEDBACK_PRIORITY[value].label}</Tag> },
+              { title: 'Trạng thái', key: 'status', hidden: mobile, dataIndex: 'status', width: 190, sorter: true, sortOrder: sortOrder('status'), render: (value: Feedback['status'], item) => <Flex vertical align="start" gap={4}><Tag color={FEEDBACK_STATUS[value].color}>{FEEDBACK_STATUS[value].label}</Tag>{item.reopenRequestedAt && <Tag color="orange">Đề nghị xem xét lại</Tag>}</Flex> },
               {
                 title: 'Đơn vị xử lý',
-                key: 'dept',
+                key: 'dept', hidden: mobile,
                 width: 190,
                 render: (_, item) => (
                   <div className="cell-title">
@@ -591,7 +594,7 @@ export default function FeedbackAdmin() {
               {
                 title: 'Hạn',
                 key: 'due',
-                width: 120,
+                width: mobile ? 108 : 120,
                 render: (_, item) => {
                   const at = deadline(item);
                   if (!at || DONE.includes(item.status)) return <span className="muted">—</span>;
@@ -602,7 +605,7 @@ export default function FeedbackAdmin() {
                   );
                 },
               },
-              { title: 'Tiếp nhận', key: 'createdAt', dataIndex: 'createdAt', width: 120, sorter: true, sortOrder: sortOrder('createdAt'), sortDirections: ['descend', 'ascend'], render: value => <Tooltip title={`${dateTime(value)} · ${fromNow(value)}`}>{date(value)}</Tooltip> },
+              { title: 'Tiếp nhận', key: 'createdAt', hidden: mobile, dataIndex: 'createdAt', width: 120, sorter: true, sortOrder: sortOrder('createdAt'), sortDirections: ['descend', 'ascend'], render: value => <Tooltip title={`${dateTime(value)} · ${fromNow(value)}`}>{date(value)}</Tooltip> },
             ]}
           />
         )}

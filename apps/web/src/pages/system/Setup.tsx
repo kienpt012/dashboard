@@ -247,7 +247,7 @@ function Wizard({ templates, current }: { templates: Templates; current: Localit
 
   return (
     <Card>
-      <Steps
+      <Steps size="small"
         current={step}
         onChange={value => !busy && value < step && setStep(value)}
         items={[{ title: 'Địa phương' }, { title: 'Cơ cấu tổ chức' }, { title: 'Bộ chỉ tiêu' }, { title: 'Thời hạn' }, { title: 'Áp dụng' }]}
@@ -284,7 +284,7 @@ function Wizard({ templates, current }: { templates: Templates; current: Localit
             <Input />
           </Form.Item>
           <Form.Item name="primaryColor" label="Màu chủ đạo">
-            <ColorPicker showText format="hex" disabledAlpha />
+            <ColorPicker showText format="hex" defaultValue="#1d4ed8" disabledAlpha />
           </Form.Item>
           <Form.Item name="address" label="Địa chỉ" className="span-2">
             <Input />

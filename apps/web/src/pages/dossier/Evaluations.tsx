@@ -1,4 +1,4 @@
-import { EditOutlined, PlusOutlined } from '@ant-design/icons';
+import { EditOutlined } from '@ant-design/icons';
 import { Button, Flex, Form, Input, InputNumber, Modal, Radio, Select, Space, Typography } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import { NoData } from '@/components/States';
@@ -94,14 +94,6 @@ export function EvaluationsTab({ onEvaluate }: { onEvaluate: (periodKey?: string
   const { d } = useDossier();
   return (
     <div className="tab-body">
-      <Flex justify="space-between" align="center" className="tab-section-head">
-        <Typography.Text strong>Đánh giá theo kỳ ({d.evaluations.length})</Typography.Text>
-        {d.permissions.canEvaluate && !d.isArchived && (
-          <Button size="small" icon={<PlusOutlined />} onClick={() => onEvaluate()}>
-            Đánh giá
-          </Button>
-        )}
-      </Flex>
       {d.evaluations.length ? (
         d.evaluations.map(item => (
           <div key={item.id} className="entry">

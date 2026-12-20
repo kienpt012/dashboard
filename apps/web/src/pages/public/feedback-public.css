@@ -1,19 +1,14 @@
 /* Phản ánh của người dân: gửi, tra cứu, kết quả công khai. */
 
-.fbp-band {
-  background: var(--ioc-color-bg-container);
-  border-bottom: 1px solid var(--ioc-color-border-secondary);
+.fbp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding-top: 32px;
 }
 
-.fbp-band h1 {
-  margin: 0;
-  padding-top: 28px;
-  font-size: clamp(22px, 2.6vw, 28px);
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.fbp-band-description { margin: 8px 0 0; color: var(--pub-muted); }
 .fbp-intro { margin: 0 0 20px; color: var(--pub-muted); line-height: 1.6; }
 .fbp-history summary { cursor: pointer; color: var(--ioc-color-primary); font-weight: 600; padding-block: 8px; }
 .fbp-history[open] summary { margin-bottom: 20px; }
@@ -25,32 +20,33 @@
   width: 28px;
   height: 28px;
   flex-shrink: 0;
-  border-radius: 50%;
-  color: #fff;
-  background: var(--ioc-color-primary);
+  border-radius: 9px;
+  background: var(--ioc-color-primary-bg);
+  color: var(--ioc-color-primary-text);
   font-size: 14px;
 }
+
 .fbp-filters { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; margin-bottom: 16px; }
-.fbp-result-label { display: block; font-size: 13px; font-weight: 600; color: var(--pub-heading); margin-bottom: 4px; }
-.fbp-read-result { color: var(--ioc-color-primary); font-weight: 600; margin-block: 8px; }
-
-.fbp-tabs.ant-tabs {
-  margin-top: 8px;
+.fbp-tabs.ant-tabs { max-width: 100%; }
+.fbp-tabs > .ant-tabs-nav { margin: 0 !important; }
+.fbp-tabs .ant-tabs-nav-wrap {
+  background: var(--ioc-color-bg-container);
+  border-radius: 11px;
+  padding: 4px;
+  border: 1px solid var(--ioc-color-border-secondary);
 }
-
-.fbp-tabs > .ant-tabs-nav {
-  margin: 0 !important;
-}
-
-.fbp-tabs > .ant-tabs-nav::before {
-  border-bottom: 0 !important;
-}
-
+.fbp-tabs .ant-tabs-nav::before, .fbp-tabs .ant-tabs-ink-bar { display: none; }
 .fbp-tabs .ant-tabs-tab {
-  padding: 14px 0 !important;
-  font-size: 15px;
-  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--pub-muted);
+  transition: color .16s, background .16s;
 }
+.fbp-tabs .ant-tabs-tab + .ant-tabs-tab { margin-inline-start: 2px; }
+.fbp-tabs .ant-tabs-tab-active { background: var(--ioc-color-primary-bg); }
+.fbp-tabs .ant-tabs-tab-active .ant-tabs-tab-btn { color: var(--ioc-color-primary-text); }
 
 .fbp-body {
   padding-block: 24px 40px;
@@ -77,8 +73,24 @@
 
 .fbp-aside {
   position: sticky;
-  top: 80px;
+  top: 92px;
 }
+
+.fbp-process {
+  overflow: hidden;
+  padding: 14px 20px;
+  background: var(--ioc-color-bg-container);
+  border: 1px solid var(--ioc-color-border-secondary);
+  border-radius: 14px;
+}
+.fbp-process summary { cursor: pointer; font-weight: 600; }
+.fbp-process[open] summary { margin-bottom: 18px; }
+.fbp-body .ant-form-item-label label { font-weight: 540; }
+.fbp-body .ant-form-item { margin-bottom: 20px; }
+.fbp-lookup .ant-card-body { padding: 28px; }
+.fbp-lookup .ant-input-affix-wrapper,
+.fbp-lookup .ant-input:not(.ant-input-affix-wrapper > *) { min-height: 44px; }
+.fbp-lookup .fbp-intro { color: var(--pub-heading); font-size: 15px; }
 
 .fbp-gap {
   margin-bottom: 16px !important;
@@ -285,8 +297,13 @@
 }
 
 .fbp-drop.ant-upload-wrapper .ant-upload-drag {
-  padding: 4px 0;
+  padding: 2px 6px;
 }
+
+.fbp-drop .ant-upload-drag .ant-upload-drag-icon { margin-bottom: 4px; }
+.fbp-drop .ant-upload-drag .ant-upload-drag-icon .anticon { font-size: 32px; }
+.fbp-drop .ant-upload-drag p.ant-upload-text { font-size: 14px; font-weight: 540; }
+.fbp-drop .ant-upload-drag p.ant-upload-hint { font-size: 13px; color: var(--pub-muted); }
 
 .fbp-notes {
   display: flex;
@@ -364,51 +381,47 @@
 /* Kết quả đã công khai */
 .fbp-published {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .fbp-pub-card {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 24px;
   border: 1px solid var(--ioc-color-border-secondary);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--ioc-color-bg-container);
   color: var(--ioc-color-text);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color .2s, box-shadow .2s;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
+.fbp-pub-card > div { display: grid; gap: 5px; }
+.fbp-pub-card > .anticon { color: var(--ioc-color-primary-text); font-size: 18px; transition: transform .2s; }
+.fbp-pub-card:hover > .anticon { transform: translateX(3px); }
 .fbp-pub-card:hover {
-  color: var(--ioc-color-text);
+  color: var(--ioc-color-primary-text);
   border-color: var(--ioc-color-primary-border);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .05);
 }
 
 .fbp-pub-card strong {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.45;
 }
 
 .fbp-clamp {
+  margin-top: 5px;
   color: var(--ioc-color-text-secondary);
   overflow-wrap: anywhere;
-  border-top: 1px solid var(--ioc-color-border-secondary);
-  padding-top: 12px;
-  margin-top: 6px;
-}
-
-.fbp-pub-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: auto;
-  padding-top: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 @media (max-width: 991px) {
@@ -430,12 +443,11 @@
   .fbp-msg {
     max-width: 100%;
   }
-  .fbp-tabs .ant-tabs-tab {
-    font-size: 14px;
-  }
-  .fbp-tabs .ant-tabs-tab + .ant-tabs-tab {
-    margin-inline-start: 20px !important;
-  }
+  .fbp-head { padding-top: 22px; }
+  .fbp-body { padding-block: 16px 28px; }
+  .fbp-lookup .ant-card-body, .fbp-pub-card { padding: 18px; }
+  .fbp-tabs.ant-tabs, .fbp-tabs .ant-tabs-nav-list { width: 100%; }
+  .fbp-tabs .ant-tabs-tab { flex: 1 0 auto; justify-content: center; padding: 8px; }
 }
 
 .pub :is(.fbp-sub, .fbp-meta dt, .fbp-event time, .fbp-msg-head time, .fbp-codes span) {

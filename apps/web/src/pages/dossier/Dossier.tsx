@@ -1,13 +1,13 @@
-import { BellOutlined, CopyOutlined, DownOutlined, FileSearchOutlined, ReloadOutlined, SendOutlined, SolutionOutlined, SwapOutlined, UndoOutlined, UserAddOutlined } from '@ant-design/icons';
-import { Alert, App, Badge, Button, Card, Col, Dropdown, Flex, Progress, Result, Row, Space, Tabs, Tag, Tooltip, Typography, type MenuProps } from 'antd';
+import { BellOutlined, DownOutlined, FileSearchOutlined, ReloadOutlined, SendOutlined, SolutionOutlined, SwapOutlined, UndoOutlined, UserAddOutlined } from '@ant-design/icons';
+import { Alert, App, Button, Card, Dropdown, Grid, Progress, Result, Select, Tabs, Tag, Tooltip, type MenuProps } from 'antd';
+import { Building2, CalendarDays, Ellipsis } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
 import { Page } from '@/components/Page';
-import { DocRef } from '@/components/DocRef';
 import { TargetSource } from '@/components/TargetSource';
 import { LoadError, PageSkeleton } from '@/components/States';
-import { DeptTag, KindTag, StatusTag, STATUS } from '@/components/Tags';
+import { StatusTag, STATUS } from '@/components/Tags';
 import { useApi } from '@/hooks/useApi';
 import { ApiError, http } from '@/lib/api';
 import { can, LEADERSHIP, REPORTERS } from '@/lib/roles';
@@ -32,6 +32,7 @@ type TabKey = (typeof TABS)[number];
 
 function Figures() {
   const { d } = useDossier();
+  if (d.kind === 'TASK') return null;
   const stat = d.kind === 'STAT';
   const reported = Boolean(d.lastReportedAt);
   const manual = d.valueSource === 'MANUAL';
@@ -39,45 +40,33 @@ function Figures() {
   return (
     <Card className="figures">
       <div className="figure-row">
-        <div className="figure">
-          <span className="figure-label">{d.kind === 'TASK' ? 'Mức hoàn thành' : 'Chỉ tiêu giao'}</span>
-          <span className="figure-value">{stat ? 'Theo dõi số liệu' : d.targetText || valueText(d.targetValue, d.unit)}</span>
-          <span className="figure-foot">
-            {d.kind === 'TASK' ? 'Hoàn thành nhiệm vụ' : stat ? 'Chỉ tiêu thống kê' : `${d.targetText ? `Quy đổi ${valueText(d.targetValue, d.unit)} · ` : ''}${d.direction === 'LOWER_IS_BETTER' ? 'Càng thấp càng tốt' : 'Càng cao càng tốt'}`}
-          </span>
-        </div>
+        {!stat && <div className="figure">
+          <span className="figure-label">{d.direction === 'LOWER_IS_BETTER' ? 'Mức tối đa' : 'Chỉ tiêu giao'}</span>
+          <span className="figure-value">{d.targetText || valueText(d.targetValue, d.unit)}</span>
+          {d.targetText && <span className="figure-foot">Quy đổi {valueText(d.targetValue, d.unit)}</span>}
+        </div>}
         <div className="figure">
           <span className="figure-label">Thực hiện</span>
-          <span className="figure-value">{reported ? valueText(d.currentValue, d.unit) : <span className="muted">Chưa có số liệu</span>}</span>
-          <span className="figure-foot">{reported ? `${manual ? 'Cập nhật' : 'Tự tính'} ${dateTime(!manual && d.computedAt ? d.computedAt : d.lastReportedAt)}` : manual ? 'Chưa có báo cáo được duyệt' : 'Chưa tính được'}</span>
+          <span className="figure-value">{!reported ? <span className="muted">Chưa có số liệu</span> : d.kind === 'SCORE' ? <>{num(d.currentValue)}<small> / {num(d.maxScore ?? d.targetValue)} điểm</small></> : valueText(d.currentValue, d.unit)}</span>
+          <span className="figure-foot">{reported ? `${manual ? 'Cập nhật' : 'Tự tính'} ${dateTime(!manual && d.computedAt ? d.computedAt : d.lastReportedAt)}` : null}</span>
         </div>
-        {!stat && (
+        {!stat && reported && (
           <div className="figure">
             <span className="figure-label">Tiến độ</span>
-            <span className="figure-value">{reported ? `${num(d.progress)}%` : '—'}</span>
+            <span className="figure-value">{num(d.progress)}%</span>
             <Progress percent={Math.max(0, Math.min(100, d.progress))} showInfo={false} size="small" strokeColor={color} />
-          </div>
-        )}
-        {d.kind === 'SCORE' && (
-          <div className="figure">
-            <span className="figure-label">Điểm</span>
-            <span className="figure-value">
-              {reported ? num(d.currentValue) : '—'}
-              <small> / {num(d.maxScore ?? d.targetValue)}</small>
-            </span>
-            <span className="figure-foot">{d.framework?.maxScore ? `Bộ chỉ tiêu tối đa ${num(d.framework.maxScore)} điểm` : 'điểm'}</span>
           </div>
         )}
         <div className="figure">
           <span className="figure-label">Hạn hoàn thành</span>
           <span className="figure-value">{date(d.dueDate)}</span>
-          <span className="figure-foot">{d.status === 'COMPLETED' ? 'Đã hoàn thành' : until(d.dueDate)}</span>
+          {d.status !== 'COMPLETED' && <span className="figure-foot">{until(d.dueDate)}</span>}
         </div>
-        {d.kind !== 'TASK' && <div className="figure">
+        <div className="figure">
           <span className="figure-label">Kỳ báo cáo</span>
           <span className="figure-value">{frequencyLabel[d.frequency]}</span>
-          <span className="figure-foot">{manual ? `Kỳ hiện tại: ${periodLabel(d.currentPeriodKey)}` : 'Hệ thống tự cập nhật'}</span>
-        </div>}
+          <span className="figure-foot">{manual ? periodLabel(d.currentPeriodKey) : 'Hệ thống tự cập nhật'}</span>
+        </div>
       </div>
     </Card>
   );
@@ -95,6 +84,8 @@ function DossierView({ d }: { d: DossierData }) {
   const [people, setPeople] = useState<PeopleAction | null>(null);
   const [explaining, setExplaining] = useState(false);
   const p = d.permissions;
+  const mobile = !Grid.useBreakpoint().md;
+  const task = d.kind === 'TASK';
   const deskNote = useDeskNoteAction(d.id, d.title);
   const { me } = useDossier();
   const myPending = !can(me, LEADERSHIP) && d.reports.some(report => report.user.id === me.id && report.reviewStatus === 'PENDING');
@@ -133,33 +124,38 @@ function DossierView({ d }: { d: DossierData }) {
     ...(d.framework ? [{ label: d.framework.name, to: d.kind === 'TASK' ? `/admin/van-ban-chi-dao/${d.framework.id}` : `/admin/targets?frameworkId=${d.framework.id}&year=${d.year}` }] : []),
     ...(d.groupName ? [{ label: d.groupName }] : []),
     ...(d.parent ? [{ label: d.parent.title, to: `/admin/targets/${d.parent.id}` }] : []),
-    { label: d.kind === 'TASK' ? 'Hồ sơ nhiệm vụ' : 'Hồ sơ chỉ tiêu' },
   ];
 
-  const done = (value: boolean) => <Badge status={value ? 'success' : 'default'} />;
+  const items = [
+    { key: 'thuc-hien', label: 'Thực hiện', children: <ExecutionTab canReport={canReport && !myPending} onReport={period => setReporting({ period })} /> },
+    { key: 'chi-dao', label: 'Chỉ đạo', children: <DirectivesTab /> },
+    { key: 'danh-gia', label: 'Đánh giá', children: <EvaluationsTab onEvaluate={period => setEvaluating({ period })} /> },
+    { key: 'lich-su', label: 'Lịch sử', children: <TimelineTab /> },
+  ];
+  const changeTab = (key: string) => navigate({ search: location.search, hash: key }, { replace: true });
 
   return (
+    <div className="dossier-page">
     <Page
-      breadcrumb={crumbs}
+      breadcrumb={crumbs.map(item => ({ ...item, label: <span title={item.label}>{item.label}</span> }))}
       title={d.title}
       meta={
         <>
-          {d.kind !== 'TASK' && <Typography.Text copyable={{ text: d.code, icon: <CopyOutlined />, tooltips: ['Chép mã', 'Đã chép'] }} className="num">
-            {d.code}
-          </Typography.Text>}
-          {d.kind === 'TASK' && d.dispatchedByName && <span>Phân việc: {d.dispatchedByName}{d.dispatchedAt ? ` · ${dateTime(d.dispatchedAt)}` : ''}</span>}
-          {d.standardCode && <span>Mã {d.standardCode}</span>}
-          <DocRef value={d} />
-          <DeptTag name={d.department.name} color={d.department.color} />
-          <TargetSource variant="chip" targetId={d.id} targetTitle={d.title} canEdit={d.permissions.canEditSourceCard && !d.isArchived} />
-          <Space size={6}>
-            {p.readOnly && <Tag>Chỉ xem</Tag>}
-            <KindTag kind={d.kind} />
-            <StatusTag status={d.status} />
-            {d.valueSource === 'COMPUTED' && <Tag color="cyan">Tự tính</Tag>}
-            {d.valueSource === 'CHILDREN' && <Tag color="blue">Tổng hợp từ chỉ tiêu con</Tag>}
-            {d.isArchived && <Tag color="orange">Đã lưu trữ</Tag>}
-          </Space>
+          <StatusTag status={d.status} />
+          {task && d.lastReportedAt && (
+            <Tooltip title={`Cập nhật ${dateTime(d.lastReportedAt)}`}>
+              <span className="dossier-task-progress">
+                <Progress size="small" percent={Math.max(0, Math.min(100, d.progress))} showInfo={false} strokeColor={STATUS[d.status]?.hex} />
+                {num(d.progress)}%
+              </span>
+            </Tooltip>
+          )}
+          {task && <span className="dossier-deadline"><CalendarDays size={15} />Hạn {date(d.dueDate)}{d.status !== 'COMPLETED' && ` · ${until(d.dueDate)}`}</span>}
+          <span className="dossier-department"><Building2 size={15} />{d.department.name}</span>
+          <TargetSource variant="chip" targetId={d.id} targetTitle={d.title} canEdit={p.canEditSourceCard && !d.isArchived} />
+          {p.readOnly && <Tag>Chỉ xem</Tag>}
+          {d.valueSource === 'COMPUTED' && <Tag color="cyan">Tự tính</Tag>}
+          {d.valueSource === 'CHILDREN' && <Tag color="blue">Tổng hợp từ chỉ tiêu con</Tag>}
         </>
       }
       extra={
@@ -168,13 +164,11 @@ function DossierView({ d }: { d: DossierData }) {
           {deskNote.modal}
           {more.length > 0 && !d.isArchived && (
             <Dropdown menu={{ items: more }} trigger={['click']} placement="bottomRight">
-              <Button>
-                Thao tác <DownOutlined />
-              </Button>
+              <Button aria-label="Thao tác">{mobile ? <Ellipsis size={18} /> : <>Thao tác <DownOutlined /></>}</Button>
             </Dropdown>
           )}
           {p.canEvaluate && !d.isArchived && (
-            <Button icon={<SolutionOutlined />} onClick={() => setEvaluating({})}>
+            <Button icon={mobile ? undefined : <SolutionOutlined />} onClick={() => setEvaluating({})}>
               Đánh giá
             </Button>
           )}
@@ -187,7 +181,7 @@ function DossierView({ d }: { d: DossierData }) {
               </Tooltip>
             ) : (
               <Button type="primary" icon={<SendOutlined />} onClick={() => setReporting({})}>
-                {d.kind === 'TASK' ? 'Báo cáo kết quả' : me.role === 'ADMIN' ? 'Quản trị ghi nhận' : 'Báo cáo số liệu'}
+                {mobile ? 'Báo cáo' : task ? 'Báo cáo kết quả' : me.role === 'ADMIN' ? 'Quản trị ghi nhận' : 'Báo cáo số liệu'}
               </Button>
             ))}
         </>
@@ -201,63 +195,35 @@ function DossierView({ d }: { d: DossierData }) {
           title={`Đã lưu trữ${d.archivedAt ? ` ngày ${date(d.archivedAt)}` : ''}${d.archiveReason ? `: ${d.archiveReason}` : ''}`}
         />
       )}
-      <Figures />
-      <RelatedTasks />
-      <Flex vertical gap={16} style={{ marginTop: 16 }}>{d.kind !== 'TASK' && <ResponsiveDetails title="Mức giao theo văn bản"><TargetLinksCard targetId={d.id} /></ResponsiveDetails>}{d.kind !== 'STAT' && d.kind !== 'TASK' && <ResponsiveDetails title="Dự báo"><ForecastCard targetId={d.id} /></ResponsiveDetails>}</Flex>
-      <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
-        <Col xs={24} xl={16}>
+      <div className="dossier-content">
+        {!task && <>
+          <Figures />
+          <RelatedTasks />
+          <ResponsiveDetails title="Mức giao theo văn bản"><TargetLinksCard targetId={d.id} /></ResponsiveDetails>
+          {d.kind !== 'STAT' && <ResponsiveDetails title="Dự báo"><ForecastCard targetId={d.id} /></ResponsiveDetails>}
+        </>}
+        <div className="dossier-columns">
           <Card className="card-tabs dossier-tabs">
-            <Tabs
-              activeKey={tab}
-              onChange={key => navigate({ hash: key }, { replace: true })}
-              items={[
-                {
-                  key: 'thuc-hien',
-                  label: (
-                    <Space size={6}>
-                      {done(d.completeness.execution)}Thực hiện
-                    </Space>
-                  ),
-                  children: <ExecutionTab canReport={canReport && !myPending} onReport={period => setReporting({ period })} />,
-                },
-                {
-                  key: 'chi-dao',
-                  label: (
-                    <Space size={6}>
-                      {done(d.completeness.directive)}Chỉ đạo điều hành
-                    </Space>
-                  ),
-                  children: <DirectivesTab />,
-                },
-                {
-                  key: 'danh-gia',
-                  label: (
-                    <Space size={6}>
-                      {done(d.completeness.evaluation)}Đánh giá
-                    </Space>
-                  ),
-                  children: <EvaluationsTab onEvaluate={period => setEvaluating({ period })} />,
-                },
-                { key: 'lich-su', label: `Dòng thời gian (${d.workEvents.length})`, children: <TimelineTab /> },
-              ]}
-            />
+            {mobile ? <>
+              <Select aria-label="Nội dung hồ sơ" className="dossier-tab-picker" options={items.map(({ key, label }) => ({ value: key, label }))} value={tab} onChange={changeTab} />
+              {items.find(item => item.key === tab)?.children}
+            </> : <Tabs activeKey={tab} onChange={changeTab} items={items} />}
           </Card>
-        </Col>
-        <Col xs={24} xl={8}>
-          <Flex vertical gap={16}>
+          <aside className="dossier-aside" aria-label="Thông tin hồ sơ">
             <ResponsibilityCard onAction={setPeople} />
             <ExplanationsCard onRequest={() => setExplaining(true)} />
             <SourceCard />
             <BasisCard />
-          </Flex>
-        </Col>
-      </Row>
+          </aside>
+        </div>
+      </div>
 
       <ReportModal open={Boolean(reporting)} presetPeriod={reporting?.period} onClose={() => setReporting(null)} />
       <EvaluationModal open={Boolean(evaluating)} presetPeriod={evaluating?.period} onClose={() => setEvaluating(null)} />
       <PeopleModal action={people} onClose={() => setPeople(null)} />
       <ExplanationRequestModal open={explaining} onClose={() => setExplaining(false)} />
     </Page>
+    </div>
   );
 }
 

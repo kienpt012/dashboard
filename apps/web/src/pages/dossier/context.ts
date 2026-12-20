@@ -20,6 +20,18 @@ export type DossierData = Omit<Dossier, 'reports' | 'directives'> & {
   dispatchedAt?: string | null;
 };
 
+const taskEvents: Record<string, string> = {
+  TARGET_CREATED: 'Tạo nhiệm vụ',
+  TARGET_UPDATED: 'Cập nhật nhiệm vụ',
+  REPORT_SUBMITTED: 'Gửi báo cáo kết quả',
+  REPORT_APPROVED: 'Duyệt báo cáo kết quả',
+  REPORT_REJECTED: 'Trả lại báo cáo kết quả',
+};
+
+export function eventLabel(d: DossierData, event: DossierData['workEvents'][number]) {
+  return d.kind === 'TASK' ? taskEvents[event.action] ?? event.label : event.label;
+}
+
 type Ctx = { d: DossierData; me: CurrentUser; refresh: () => Promise<void> };
 
 export const DossierContext = createContext<Ctx | null>(null);

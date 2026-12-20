@@ -29,12 +29,11 @@ export default function ForecastModel() {
     catch (error) { message.error(errorText(error)); }
     finally { setDownloading(false); }
   }
-  return <Page title="Mô hình dự báo" meta="HT-09" extra={<Button type="primary" icon={<ReloadOutlined />} loading={train.isPending} onClick={() => train.mutate()}>Huấn luyện lại</Button>} wide>
+  return <Page title="Mô hình dự báo" extra={<Button type="primary" icon={<ReloadOutlined />} loading={train.isPending} onClick={() => train.mutate()}>Huấn luyện lại</Button>} wide>
     <div className="forecast-model">
       <Query query={model}>{data => <>
         <Card title="Thông tin mô hình">
-          <Alert type={data.trained ? 'info' : 'warning'} showIcon title={data.sourceLabel} description={data.fallbackReason || undefined} style={{ marginBottom: 16 }} />
-          {data.simulatedSamples > 0 && <Alert type="warning" showIcon title={`${num(data.simulatedSamples)} mẫu mô phỏng trong dữ liệu mô hình`} style={{ marginBottom: 16 }} />}
+          <Alert type={data.trained && !data.simulatedSamples ? 'info' : 'warning'} showIcon title={data.sourceLabel} description={data.fallbackReason || (data.simulatedSamples && !data.sourceLabel.includes('mô phỏng') ? num(data.simulatedSamples) + ' mẫu mô phỏng' : undefined)} style={{ marginBottom: 16 }} />
           <Descriptions column={{ xs: 1, md: 2, xl: 4 }} items={[
             { label: 'Huấn luyện', children: data.trainedAt ? dateTime(data.trainedAt) : 'Chưa có' },
             { label: 'Phiên bản đặc trưng', children: data.featureVersion },

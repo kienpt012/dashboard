@@ -109,7 +109,7 @@ export function DirectivesTab() {
         />
       )}
       <Flex justify="space-between" align="center" className="tab-section-head">
-        <Typography.Text strong>Văn bản chỉ đạo ({d.directives.length})</Typography.Text>
+        <Typography.Text strong>Văn bản chỉ đạo</Typography.Text>
         {d.permissions.canContribute && !d.isArchived && (
           <Button size="small" icon={<PlusOutlined />} onClick={() => setAdding(true)}>
             Thêm văn bản

@@ -5,14 +5,14 @@ import { useLocality } from './locality';
 
 export type ThemeChoice = 'light' | 'dark' | 'system';
 const KEY = 'ioc_theme';
-const FONT = "'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+const FONT = "'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 
 function readChoice(): ThemeChoice {
   try {
     const value = localStorage.getItem(KEY);
-    return value === 'light' || value === 'dark' ? value : 'system';
+    return value === 'system' || value === 'dark' ? value : 'light';
   } catch {
-    return 'system';
+    return 'light';
   }
 }
 
@@ -63,72 +63,70 @@ function lighten(hex: string, amount: number) {
 }
 
 function tokens(dark: boolean, seed: string): ThemeConfig {
-  const primary = dark ? lighten(seed, 0.28) : seed;
+  const brand = seed.toLowerCase() === '#1d4ed8' ? '#265de5' : seed;
+  const primary = dark ? lighten(brand, .38) : brand;
+  const layout = dark ? '#0e1522' : '#f5f7fb';
+  const surface = dark ? '#172133' : '#ffffff';
+  const subtle = dark ? '#1d2a40' : '#f7f9fc';
+  const line = dark ? '#2a394e' : '#e3e9f1';
+  const secondary = dark ? '#b7c4da' : '#52637a';
   return {
     algorithm: dark ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm,
     token: {
-      colorPrimary: primary,
+      colorPrimary: dark ? brand : primary,
       colorInfo: primary,
-      colorSuccess: '#16a34a',
-      colorWarning: '#d97706',
-      colorError: '#dc2626',
+      colorLink: primary,
+      colorPrimaryText: primary,
+      colorPrimaryBg: dark ? '#1e3457' : '#edf3ff',
+      colorSuccess: dark ? '#40c7ae' : '#0b927d',
+      colorWarning: dark ? '#ffbf60' : '#c07505',
+      colorError: dark ? '#fb858e' : '#d33e4c',
       fontFamily: FONT,
       fontSize: 14,
-      borderRadius: 6,
-      borderRadiusLG: 8,
-      colorBgLayout: dark ? '#0d0f13' : '#f3f5f8',
-      colorBgContainer: dark ? '#15181e' : '#ffffff',
-      colorBgElevated: dark ? '#1c2028' : '#ffffff',
-      colorBorderSecondary: dark ? '#262a33' : '#e9ecf1',
-      colorBorder: dark ? '#353a45' : '#d6dbe3',
-      colorText: dark ? 'rgba(255,255,255,0.88)' : '#1b2330',
-      colorTextSecondary: dark ? 'rgba(255,255,255,0.62)' : '#5b6575',
-      colorTextTertiary: dark ? 'rgba(255,255,255,0.45)' : '#8a93a2',
-      boxShadowTertiary: dark ? '0 1px 2px rgba(0,0,0,0.4)' : '0 1px 2px rgba(16,24,40,0.04)',
+      fontWeightStrong: 620,
+      borderRadius: 9,
+      borderRadiusSM: 6,
+      borderRadiusLG: 14,
+      controlHeight: 36,
+      controlHeightSM: 28,
+      controlHeightLG: 44,
+      colorBgLayout: layout,
+      colorBgContainer: surface,
+      colorBgElevated: dark ? '#1c293e' : '#ffffff',
+      colorBorderSecondary: line,
+      colorBorder: dark ? '#3c4c63' : '#d6deea',
+      colorText: dark ? '#eef4ff' : '#17243b',
+      colorTextSecondary: secondary,
+      colorTextTertiary: dark ? '#a2b1cb' : '#687991',
+      colorTextPlaceholder: dark ? '#9aaac4' : '#728096',
+      boxShadowTertiary: dark ? '0 2px 4px #0001' : '0 2px 5px #1b3e7106',
+      boxShadowSecondary: '0 12px 42px #1229571a, 0 2px 6px #1229570a',
       motionDurationMid: '0.16s',
       motionDurationSlow: '0.2s',
     },
     components: {
       Layout: {
-        siderBg: dark ? '#15181e' : '#ffffff',
-        headerBg: dark ? '#15181e' : '#ffffff',
-        headerHeight: 56,
-        headerPadding: '0 20px',
-        bodyBg: dark ? '#0d0f13' : '#f3f5f8',
-        triggerBg: dark ? '#15181e' : '#ffffff',
+        siderBg: surface, headerBg: surface, headerHeight: 64, headerPadding: '0 28px',
+        bodyBg: layout, triggerBg: surface,
       },
-      Menu: {
-        itemBorderRadius: 6,
-        itemHeight: 36,
-        itemMarginInline: 8,
-        itemMarginBlock: 1,
-        groupTitleFontSize: 12,
-        groupTitleColor: dark ? 'rgba(255,255,255,0.4)' : '#8a93a2',
-        itemBg: 'transparent',
-        subMenuItemBg: 'transparent',
-        activeBarBorderWidth: 0,
-        iconSize: 16,
-        collapsedIconSize: 17,
+      Button: {
+        fontWeight: 550, defaultShadow: '0 1px 2px #12305b08',
+        primaryShadow: '0 2px 4px #163b8c18', paddingInline: 14,
       },
-      Card: { headerFontSize: 15, headerHeight: 52, paddingLG: 20 },
+      Card: { headerFontSize: 16, headerHeight: 54, paddingLG: 20 },
       Table: {
-        headerBg: dark ? '#1d293a' : '#e8eff8',
-        headerColor: dark ? '#eaf2ff' : '#16324f',
-        headerSplitColor: dark ? '#34465e' : '#cfdae8',
-        headerSortActiveBg: dark ? '#26374f' : '#dce8f8',
-        headerSortHoverBg: dark ? '#26374f' : '#dce8f8',
-        headerFilterHoverBg: dark ? '#2d405b' : '#d2e2f6',
-        bodySortBg: dark ? '#1a2432' : '#f6f9fe',
-        rowHoverBg: dark ? '#233249' : '#edf4ff',
-        cellPaddingBlock: 11,
-        cellPaddingBlockSM: 7,
+        headerBg: subtle, headerColor: secondary, headerSplitColor: 'transparent',
+        headerSortActiveBg: subtle, headerSortHoverBg: dark ? '#25334a' : '#eef2f7',
+        headerFilterHoverBg: line, bodySortBg: surface, rowHoverBg: dark ? '#20314c' : '#f5f8ff',
+        cellPaddingBlock: 14, cellPaddingInline: 16, cellPaddingBlockSM: 10,
+        cellPaddingInlineSM: 12, borderColor: line, headerBorderRadius: 0,
       },
-      Tabs: { horizontalItemGutter: 28 },
-      Descriptions: { labelBg: dark ? '#1a1e25' : '#f7f8fa' },
+      Tabs: { horizontalItemGutter: 28, itemSelectedColor: primary, itemHoverColor: primary, inkBarColor: primary },
+      Descriptions: { labelBg: subtle },
       Statistic: { contentFontSize: 26, titleFontSize: 13 },
       Modal: { titleFontSize: 16 },
       Drawer: { footerPaddingBlock: 12 },
-      Segmented: { itemSelectedBg: dark ? '#2a2f3a' : '#ffffff' },
+      Segmented: { itemSelectedBg: surface },
     },
   };
 }
@@ -151,7 +149,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.dataset.theme = dark ? 'dark' : 'light';
     root.style.colorScheme = dark ? 'dark' : 'light';
-    root.style.background = dark ? '#0d0f13' : '#f3f5f8';
+    root.style.background = dark ? '#0e1522' : '#f5f7fb';
   }, [dark]);
 
   const value = useMemo<ThemeState>(
@@ -160,8 +158,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       dark,
       setChoice(next) {
         try {
-          if (next === 'system') localStorage.removeItem(KEY);
-          else localStorage.setItem(KEY, next);
+          localStorage.setItem(KEY, next);
         } catch {
           /* trình duyệt chặn lưu trữ */
         }
@@ -179,7 +176,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const style = document.documentElement.style;
     for (const key of EXPOSED) {
       const name = `--ioc-${key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}`;
-      style.setProperty(name, String(token[key]));
+      style.setProperty(name, String(dark && key === 'colorPrimary' ? token.colorPrimaryText : token[key]));
     }
   }, [config]);
 

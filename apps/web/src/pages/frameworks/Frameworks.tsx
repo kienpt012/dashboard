@@ -6,7 +6,6 @@ import { useLocality, type PublicLocality } from '@/app/locality';
 import { useMe } from '@/app/session';
 import { DistBar, Metric, YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
-import { DocRef } from '@/components/DocRef';
 import { LoadError, PageSkeleton } from '@/components/States';
 import { DocumentLink, LegalBasis } from '@/components/LegalBasis';
 import { KindTag, STATUS, STATUS_ORDER } from '@/components/Tags';
@@ -64,7 +63,7 @@ function fits(template: FrameworkTemplate, locality: PublicLocality) {
 
 function result(framework: Framework) {
   const s = framework.summary;
-  if (framework.kind === 'SCORE') return { label: 'Điểm', value: s.score === null ? '—' : `${num(s.score)} / ${num(s.maxScore ?? framework.maxScore ?? 100)}` };
+  if (framework.kind === 'SCORE') return { label: 'Điểm', value: s.score === null ? '—' : <>{num(s.score)}<small>/{num(s.maxScore ?? framework.maxScore ?? 100)}</small></> };
   if (framework.kind === 'STAT') return { label: 'Có số liệu', value: `${num(s.reported)} / ${num(s.total)}` };
   return { label: 'Tiến độ', value: s.progress === null ? '—' : pct(s.progress) };
 }
@@ -312,7 +311,7 @@ function RecomputeResult({ data, onClose }: { data: { framework: Framework; outc
           pagination={false}
           dataSource={data?.outcomes ?? []}
           columns={[
-            { title: 'Chỉ tiêu', key: 'title', sorter: byText(row => row.title), render: (_, row) => <div><Link to={`/admin/targets/${row.targetId}`}>{row.title}</Link><DocRef value={row} /></div> },
+            { title: 'Chỉ tiêu', key: 'title', sorter: byText(row => row.title), render: (_, row) => <div><Link to={`/admin/targets/${row.targetId}`}>{row.title}</Link></div> },
             { title: 'Trước', dataIndex: 'previousValue', width: 90, align: 'right', sorter: byNumber(row => row.previousValue), sortDirections: NUMBER_FIRST, render: value => num(value) },
             { title: 'Sau', dataIndex: 'value', width: 90, align: 'right', sorter: byNumber(row => row.value), sortDirections: NUMBER_FIRST, render: (value, row) => <b className={row.changed ? 'tone-info' : undefined}>{num(value)}</b> },
             { title: 'Lưu ý', dataIndex: 'warnings', width: 220, sorter: byNumber(row => row.warnings.length), sortDirections: NUMBER_FIRST, render: (warnings: string[]) => (warnings.length ? <span className="tone-warn">{warnings.join('; ')}</span> : '') },
@@ -381,20 +380,17 @@ function FrameworkCard({ framework, onEdit, onRecompute, recomputing }: { framew
         {!framework.isActive && <Tag color="default">Ngừng sử dụng</Tag>}
         {!framework.showOnWallboard && <Tag>Không trình chiếu</Tag>}
       </Space>
-      {framework.legalBasis && (
-        <div className="fw-basis">
-          <LegalBasis text={framework.legalBasis} />
-        </div>
-      )}
-      {framework.sourceDocument && (
-        <div className="fw-basis">
-          Văn bản giao: <DocumentLink id={framework.sourceDocument.id}>{framework.sourceDocument.docNumber || framework.sourceDocument.title}</DocumentLink>
-        </div>
-      )}
-      {framework.description && (
-        <Typography.Paragraph type="secondary" ellipsis={{ rows: 2, expandable: 'collapsible', symbol: expanded => (expanded ? 'Thu gọn' : 'Xem thêm') }} className="fw-desc">
-          {framework.description}
-        </Typography.Paragraph>
+      {(framework.legalBasis || framework.sourceDocument || framework.description) && (
+        <details className="fw-info">
+          <summary>Căn cứ và thông tin bộ chỉ tiêu</summary>
+          {framework.legalBasis && <div className="fw-basis"><LegalBasis text={framework.legalBasis} /></div>}
+          {framework.sourceDocument && (
+            <div className="fw-basis">
+              <DocumentLink id={framework.sourceDocument.id}>{framework.sourceDocument.docNumber || framework.sourceDocument.title}</DocumentLink>
+            </div>
+          )}
+          {framework.description && <Typography.Paragraph type="secondary" className="fw-desc">{framework.description}</Typography.Paragraph>}
+        </details>
       )}
       <div className="fw-foot">
       <div className="fw-stats">
@@ -466,7 +462,6 @@ export default function Frameworks() {
   return (
     <Page
       title="Bộ chỉ tiêu"
-      meta={list.data && <span>{num(rows.length)} bộ · Năm {year}</span>}
       extra={
         <>
           <YearSelect value={year} onChange={value => setParams({ year: String(value) }, { replace: true })} />

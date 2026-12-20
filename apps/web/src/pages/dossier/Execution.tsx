@@ -1,20 +1,20 @@
-import { CalculatorOutlined, CheckOutlined, CloseOutlined, DatabaseOutlined, LinkOutlined, PlusOutlined, SendOutlined } from '@ant-design/icons';
+import { CalculatorOutlined, CheckOutlined, CloseOutlined, DatabaseOutlined, LinkOutlined, SendOutlined } from '@ant-design/icons';
 import { Alert, App, Button, Flex, Form, Input, InputNumber, Modal, Select, Space, Table, Tag, Tooltip, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ReasonModal } from '@/components/ReasonModal';
-import { NoData } from '@/components/States';
+import { FileClock, Paperclip } from 'lucide-react';
 import { DeptTag, ReviewTag } from '@/components/Tags';
 import { http } from '@/lib/api';
 import { date, dateTime, num } from '@/lib/format';
 import { APPROVERS, can, isGlobal } from '@/lib/roles';
-import { useDossier, useDossierRun, type DossierData, type DossierReport } from './context';
+import { eventLabel, useDossier, useDossierRun, type DossierData, type DossierReport } from './context';
 import { EvidenceList, EvidencePicker, uploadEvidenceFiles } from './evidence';
 import { RevisionRequest } from './RevisionRequest';
 import { byNumber, byText, NUMBER_FIRST } from '@/lib/sort';
 
 export function valueText(value: number | null | undefined, unit: string) {
-  return `${num(value)}${unit ? ` ${unit}` : ''}`;
+  return `${num(value)}${unit === '%' ? '%' : unit ? ` ${unit}` : ''}`;
 }
 
 /** Kỳ mặc định: kỳ hiện tại nếu chưa báo cáo, nếu không thì kỳ thiếu gần nhất. */
@@ -352,6 +352,9 @@ function ReportItem({ report }: { report: DossierReport }) {
   const sameScope = isGlobal(me) || me.departmentId === d.department.id;
   const canReview = report.reviewStatus === 'PENDING' && can(me, APPROVERS) && sameScope && report.user.id !== me.id && !d.isArchived;
 
+  const numericValue = valueText(report.value, d.unit);
+  const hasText = report.valueText && report.valueText.replace(/\s/g, '') !== numericValue.replace(/\s/g, '');
+
   async function review(decision: 'APPROVE' | 'REJECT', reviewNote?: string) {
     setBusy(true);
     const done = await run(() => http.patch(`/targets/updates/${report.id}/review`, { decision, reviewNote }), decision === 'APPROVE' ? 'Đã duyệt báo cáo' : 'Đã trả lại báo cáo');
@@ -364,10 +367,10 @@ function ReportItem({ report }: { report: DossierReport }) {
       <Flex justify="space-between" align="flex-start" gap={12} wrap>
         <div>
           <Space size={10} wrap align="baseline">
-            <span className="entry-value">{report.valueText || valueText(report.value, d.unit)}</span>
+            <span className="entry-value">{hasText ? report.valueText : numericValue}</span>
             {report.periodLabel && <Tag>{report.periodLabel}</Tag>}
           </Space>
-          {report.valueText && <div className="entry-meta">Giá trị số: {valueText(report.value, d.unit)}</div>}
+          {hasText && <div className="entry-meta">Giá trị số {numericValue}</div>}
         </div>
         <ReviewTag status={report.reviewStatus} auto={report.autoApproved} />
       </Flex>
@@ -469,6 +472,9 @@ export function ExecutionTab({ onReport, canReport }: { onReport: (periodKey?: s
   const { d } = useDossier();
   const [linking, setLinking] = useState(false);
   const manual = d.valueSource === 'MANUAL';
+  const recent = d.kind === 'TASK' && !d.reports.length
+    ? [...d.workEvents].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3)
+    : [];
   return (
     <div className="tab-body">
       {manual && d.periods.length > 0 && <PeriodStrip onPick={onReport} canReport={canReport} />}
@@ -478,29 +484,34 @@ export function ExecutionTab({ onReport, canReport }: { onReport: (periodKey?: s
       )}
       {d.children.length > 0 && <Children />}
 
-      <Flex justify="space-between" align="center" className="tab-section-head">
-        <Typography.Text strong>{d.kind === 'TASK' ? 'Báo cáo kết quả' : 'Báo cáo số liệu'} ({d.reports.length})</Typography.Text>
-        {canReport && (
-          <Button size="small" icon={<PlusOutlined />} onClick={() => onReport()}>
-            Báo cáo
-          </Button>
-        )}
-      </Flex>
-      {d.reports.length ? d.reports.map(report => <ReportItem key={report.id} report={report} />) : <NoData text="Chưa có báo cáo" />}
+      {d.reports.length ? <>
+        <h2 className="dossier-heading">{d.kind === 'TASK' ? 'Báo cáo kết quả' : 'Báo cáo số liệu'}</h2>
+        {d.reports.map(report => <ReportItem key={report.id} report={report} />)}
+      </> : manual && (
+        <div className="dossier-awaiting">
+          <span><FileClock size={22} strokeWidth={1.7} /></span>
+          <strong>{d.kind === 'TASK' ? 'Chưa có báo cáo kết quả' : 'Chưa có báo cáo số liệu'}</strong>
+        </div>
+      )}
 
-      {(d.evidences.length > 0 || d.permissions.canContribute) && (
-        <>
-          <Flex justify="space-between" align="center" className="tab-section-head" style={{ marginTop: 24 }}>
-            <Typography.Text strong>Minh chứng chung ({d.evidences.length})</Typography.Text>
+      {(d.evidences.length > 0 || (d.permissions.canContribute && !d.isArchived)) && (
+        <section className="dossier-evidence">
+          <Flex justify="space-between" align="center" gap={8} wrap>
+            <Typography.Text><Paperclip size={15} />Minh chứng{d.evidences.length ? ` (${d.evidences.length})` : ''}</Typography.Text>
             {d.permissions.canContribute && !d.isArchived && (
-              <Button size="small" icon={<LinkOutlined />} onClick={() => setLinking(true)}>
-                Thêm liên kết
-              </Button>
+              <Button type="link" size="small" icon={<LinkOutlined />} onClick={() => setLinking(true)}>Thêm liên kết</Button>
             )}
           </Flex>
-          {d.evidences.length ? <EvidenceList targetId={d.id} items={d.evidences} /> : <Typography.Text type="secondary">Chưa có minh chứng chung</Typography.Text>}
-        </>
+          {d.evidences.length > 0 && <EvidenceList targetId={d.id} items={d.evidences} />}
+        </section>
       )}
+      {recent.length > 0 && <section className="dossier-recent">
+        <h2 className="dossier-heading">Hoạt động gần đây</h2>
+        {recent.map(item => <div key={item.id} className="dossier-recent-event">
+          <div><span>{eventLabel(d, item)}</span><span className="muted">{item.actorName}</span></div>
+          <time dateTime={item.createdAt}>{dateTime(item.createdAt)}</time>
+        </div>)}
+      </section>}
       <LinkEvidenceModal open={linking} onClose={() => setLinking(false)} />
     </div>
   );

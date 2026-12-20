@@ -1,4 +1,5 @@
-import { BugOutlined, PictureOutlined } from '@ant-design/icons';
+import { MessageCircleQuestionMark } from 'lucide-react';
+import { PictureOutlined } from '@ant-design/icons';
 import { App, Button, Descriptions, Form, Input, Modal, Tooltip, Upload } from 'antd';
 import { useState, type ClipboardEvent } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -8,7 +9,7 @@ import { dateTime } from '@/lib/format';
 import { routeInfo } from '../nav';
 
 /** Báo lỗi màn hình đang xem: tự gửi kèm địa chỉ, mã màn hình, khung nhìn, thời điểm và ảnh (dán bằng Ctrl+V). */
-export function BugReport() {
+export function BugReport({ collapsed }: { collapsed?: boolean }) {
   const location = useLocation();
   const user = useUser();
   const { message } = App.useApp();
@@ -60,7 +61,7 @@ export function BugReport() {
   return (
     <>
       <Tooltip title="Góp ý, báo lỗi về màn hình này">
-        <Button type="text" icon={<BugOutlined />} onClick={start} aria-label="Góp ý, báo lỗi" className="head-btn" />
+        <button type="button" onClick={start} aria-label="Góp ý, báo lỗi" className="nav-link"><MessageCircleQuestionMark size={18} />{!collapsed && <span>Góp ý, báo lỗi</span>}</button>
       </Tooltip>
       <Modal title="Góp ý, báo lỗi" open={open} onCancel={() => setOpen(false)} onOk={() => void submit()} okText="Gửi" confirmLoading={sending} width={560} destroyOnHidden>
         <Descriptions

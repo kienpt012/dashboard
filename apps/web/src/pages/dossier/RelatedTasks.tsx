@@ -26,7 +26,7 @@ export function RelatedTasks() {
   const query = useApi<{ items: RelatedTask[] }>(d.kind === 'TASK' ? null : `/directives/related/${d.id}`);
   if (d.kind === 'TASK' || (!query.error && !query.data?.items.length)) return null;
   return (
-    <Card title="Nhiệm vụ liên quan" size="small" style={{ marginTop: 16 }}>
+    <Card title="Nhiệm vụ liên quan" size="small">
       {query.error ? <LoadError error={query.error} retry={() => void query.refetch()} /> : (
         <Table<RelatedTask>
           rowKey="id"

@@ -1,5 +1,5 @@
 import { CloudUploadOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileSearchOutlined, InboxOutlined, MoreOutlined, SearchOutlined } from '@ant-design/icons';
-import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Input, InputNumber, Modal, Select, Switch, Table, Tag, Tooltip, Upload, type UploadFile } from 'antd';
+import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Grid, Input, InputNumber, Modal, Select, Switch, Table, Tag, Tooltip, Upload, type UploadFile } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -215,6 +215,7 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
 }
 
 export default function Documents() {
+  const mobile = !Grid.useBreakpoint().md;
   const user = useMe();
   const navigate = useNavigate();
   const { message, modal } = App.useApp();
@@ -251,7 +252,7 @@ export default function Documents() {
   return (
     <Page
       title="Kho văn bản"
-      meta={list.data && <span>{num(list.data.length)} văn bản</span>}
+      tags={list.data && <span className="page-count">{num(list.data.length)}</span>}
       extra={
         can(user, WORKING) && (
           <Button type="primary" icon={<CloudUploadOutlined />} onClick={() => setUploading(true)}>
@@ -265,7 +266,7 @@ export default function Documents() {
         <div className="table-filters">
           <FilterBar
             active={[status, departmentId].filter(Boolean).length}
-            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Trích yếu, số hiệu, mã, tên tệp" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
+            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Tìm văn bản…" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
             filters={
               <>
                 <Select allowClear placeholder="Trạng thái" value={status} onChange={setStatus} options={(Object.keys(DOC_STATUS) as DocumentStatus[]).map(key => ({ value: key, label: DOC_STATUS[key].label }))} style={{ width: 160 }} />
@@ -281,7 +282,7 @@ export default function Documents() {
             rowKey="id"
             loading={list.isLoading}
             dataSource={rows}
-            scroll={{ x: 1100 }}
+            scroll={mobile ? undefined : { x: 1060 }}
             pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal: total => `${num(total)} văn bản` }}
             onRow={item => ({ onClick: () => navigate(`/admin/documents/${item.id}`), className: 'link-row' })}
             locale={{ emptyText: 'Chưa có văn bản' }}
@@ -290,14 +291,14 @@ export default function Documents() {
                 title: 'Văn bản',
                 key: 'title',
                 sorter: (a, b) => a.title.localeCompare(b.title, 'vi'),
-                render: (_, item) => <TitleCell title={item.title} sub={[item.code, item.docNumber, item.originalName].filter(Boolean).join(' · ')} to={`/admin/documents/${item.id}`} />,
+                render: (_, item) => <TitleCell title={item.title} sub={mobile ? <Badge status={DOC_STATUS[item.status].badge} text={DOC_STATUS[item.status].label} /> : item.docNumber && !item.title.includes(item.docNumber) ? item.docNumber : undefined} to={`/admin/documents/${item.id}`} />,
               },
-              { title: 'Loại', dataIndex: 'docType', width: 120, sorter: (a, b) => (documentTypeLabels[a.docType] ?? '').localeCompare(documentTypeLabels[b.docType] ?? '', 'vi'), render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
+              { title: 'Loại', hidden: mobile, dataIndex: 'docType', width: 120, sorter: (a, b) => (documentTypeLabels[a.docType] ?? '').localeCompare(documentTypeLabels[b.docType] ?? '', 'vi'), render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
               {
-                title: 'Ban hành',
+                title: 'Ban hành', hidden: mobile,
                 key: 'issued',
                 sorter: (a, b) => (a.issuedDate ?? '').localeCompare(b.issuedDate ?? '') || (a.issuedBy ?? '').localeCompare(b.issuedBy ?? '', 'vi'),
-                width: 190,
+                width: 172,
                 render: (_, item) => (
                   <div className="cell-title">
                     <span style={{ color: 'var(--ioc-color-text)', fontSize: 13 }}>{item.issuedBy || '—'}</span>
@@ -306,7 +307,7 @@ export default function Documents() {
                 ),
               },
               {
-                title: 'Trạng thái',
+                title: 'Trạng thái', hidden: mobile,
                 dataIndex: 'status',
                 sorter: (a, b) => ['FAILED', 'UPLOADED', 'PROCESSING', 'PROCESSED'].indexOf(a.status) - ['FAILED', 'UPLOADED', 'PROCESSING', 'PROCESSED'].indexOf(b.status),
                 width: 150,
@@ -316,15 +317,15 @@ export default function Documents() {
                   </Tooltip>
                 ),
               },
-              { title: 'Đề xuất', dataIndex: 'candidateCount', width: 108, align: 'center', sorter: (a, b) => a.candidateCount - b.candidateCount, sortDirections: ['descend', 'ascend'], render: value => (value ? <Tag color="purple">{value}</Tag> : <span className="muted">0</span>) },
+              { title: 'Đề xuất', hidden: mobile, dataIndex: 'candidateCount', width: 108, align: 'center', sorter: (a, b) => a.candidateCount - b.candidateCount, sortDirections: ['descend', 'ascend'], render: value => (value ? <strong className="num">{value}</strong> : <span className="muted">0</span>) },
               {
-                title: 'Tải lên',
+                title: 'Tải lên', hidden: mobile,
                 key: 'uploaded',
                 sorter: (a, b) => a.createdAt.localeCompare(b.createdAt) || a.uploadedBy.fullName.localeCompare(b.uploadedBy.fullName, 'vi'),
                 defaultSortOrder: 'descend',
-                width: 170,
+                width: 142,
                 render: (_, item) => (
-                  <Tooltip title={`${dateTime(item.createdAt)} · ${fileSize(item.size)}`}>
+                  <Tooltip title={`${item.originalName} · ${item.code} · ${dateTime(item.createdAt)} · ${fileSize(item.size)}`}>
                     <div className="cell-title">
                       <span style={{ color: 'var(--ioc-color-text)', fontSize: 13 }}>{item.uploadedBy.fullName}</span>
                       <span>{fromNow(item.createdAt)}</span>
@@ -334,7 +335,7 @@ export default function Documents() {
               },
               {
                 key: 'actions',
-                width: 52,
+                width: 64,
                 fixed: 'right',
                 render: (_, item) => (
                   <Dropdown

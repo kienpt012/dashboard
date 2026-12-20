@@ -149,11 +149,11 @@ try {
   await a.send('Page.navigate', { url: `${web}/admin/targets/${target.id}` });
   await a.until(`document.body.innerText.includes('Thao tác')`, 'mở hồ sơ chỉ tiêu');
   await a.evaluate(clickText('Thao tác'));
-  await a.until(`!![...document.querySelectorAll('.ant-dropdown-menu-item')].find(e=>e.textContent.includes('Dán note nhắc việc'))`, 'menu dán note');
-  await a.evaluate(`[...document.querySelectorAll('.ant-dropdown-menu-item')].find(e=>e.textContent.includes('Dán note nhắc việc')).click()`);
+  await a.until(`!![...document.querySelectorAll('.ant-dropdown-menu-item')].find(e=>e.textContent.includes('Gửi ghi chú'))`, 'menu dán note');
+  await a.evaluate(`[...document.querySelectorAll('.ant-dropdown-menu-item')].find(e=>e.textContent.includes('Gửi ghi chú')).click()`);
   await a.until(`!!document.querySelector('.desk-compose-form textarea') && !!document.querySelector('.desk-compose-form .ant-select-selection-item')`, 'người nhận mặc định theo hồ sơ');
   await a.evaluate(`(()=>{const e=document.querySelector('.desk-compose-form textarea');Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,'Note kiểm thử từ giao diện hồ sơ');e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
-  await a.evaluate(clickText('Dán note', "document.querySelector('.ant-modal-footer')"));
+  await a.evaluate(clickText('Gửi ghi chú', "document.querySelector('.ant-modal-footer')"));
   await a.until(`!document.querySelector('.desk-compose-form')`, 'gửi note từ biểu mẫu');
   const created = (await request('/workspace/notes', token)).sent.find(n => n.content === 'Note kiểm thử từ giao diện hồ sơ');
   assert.ok(created); deskNoteIds.push(created.id);

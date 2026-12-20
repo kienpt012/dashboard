@@ -8,6 +8,7 @@ import {
   HistoryOutlined,
   HolderOutlined,
   LayoutOutlined,
+  MoreOutlined,
   PlusOutlined,
   SaveOutlined,
   SettingOutlined,
@@ -25,6 +26,7 @@ import {
   Empty,
   Flex,
   Form,
+  Grid,
   Input,
   InputNumber,
   Modal,
@@ -400,7 +402,7 @@ function Canvas({
   const { width, containerRef, mounted } = useContainerWidth({ initialWidth: 1000 });
   const byId = new Map(config.widgets.map(widget => [widget.id, widget]));
   return (
-    <div className="st-canvas pd" style={themeStyle(config, dark)} onClick={() => onSelect(null)}>
+    <div className="st-canvas pd" data-device={device} style={themeStyle(config, dark)} onClick={() => onSelect(null)}>
       <div className="st-frame" style={{ maxWidth: CANVAS_WIDTH[device] ?? config.theme.contentWidth }} ref={containerRef}>
         {mounted && (
           <GridLayout
@@ -428,7 +430,7 @@ function Canvas({
                   <div className="st-bar">
                     <span
                       className="st-handle"
-                      title="Kéo để di chuyển"
+                      title="Kéo để di chuyển. Khối dữ liệu tự co theo nội dung ở kích thước mẫu, kéo cao hơn để tăng chiều cao tối thiểu."
                       role="button"
                       tabIndex={0}
                       aria-pressed={active}
@@ -442,7 +444,7 @@ function Canvas({
                       }}
                     >
                       <HolderOutlined />
-                      {WIDGETS[widget.type].label}
+                      <span className="st-label">{WIDGETS[widget.type].label}</span>
                     </span>
                     <span className="st-bar-actions">
                       <Tooltip title="Nhân bản">
@@ -457,7 +459,7 @@ function Canvas({
                       </Popconfirm>
                     </span>
                   </div>
-                  <div className="st-content">
+                  <div className="st-content" inert>
                     <WidgetView widget={widget} data={data} colors={colors} />
                   </div>
                 </div>
@@ -650,7 +652,11 @@ function Studio({ editor, reload }: { editor: EditorResponse; reload: () => Prom
   const [draft, setDraft] = useState<Draft>(base);
   const [saved, setSaved] = useState(() => snapshot(base));
   const [version, setVersion] = useState(editor.dashboard.draftVersion);
-  const [device, setDevice] = useState<PublicDashboardBreakpoint>('desktop');
+  const screens = Grid.useBreakpoint();
+  const [device, setDevice] = useState<PublicDashboardBreakpoint>(() =>
+    window.innerWidth < 640 ? 'mobile' : window.innerWidth < 1000 ? 'tablet' : 'desktop',
+  );
+  const [panelOpen, setPanelOpen] = useState(false);
   const [mode, setMode] = useState<'layout' | 'preview'>('layout');
   const [selected, setSelected] = useState<string | null>(null);
   const [busy, setBusy] = useState<'save' | 'publish' | 'restore' | null>(null);
@@ -857,38 +863,79 @@ function Studio({ editor, reload }: { editor: EditorResponse; reload: () => Prom
     });
   }
 
+  const showSettings = (id: string | null) => {
+    setSelected(id);
+    setPanelOpen(!screens.xl);
+  };
+
   const status = editor.dashboard.publishedRevision ? `Đã công bố lần ${editor.dashboard.publishedRevision}` : 'Chưa công bố';
+  const lastEdit = editor.dashboard.updatedAt ? `Bản nháp sửa ${fromNow(editor.dashboard.updatedAt)}${editor.dashboard.updatedBy ? ` bởi ${editor.dashboard.updatedBy}` : ''}` : null;
+
+  const panelTitle = selectedWidget ? (
+    <Flex align="center" gap={8}>
+      <Button size="small" type="text" icon={<SettingOutlined />} onClick={() => setSelected(null)} aria-label="Thiết lập trang" />
+      <span>{WIDGETS[selectedWidget.type].label}</span>
+    </Flex>
+  ) : 'Thiết lập trang';
+  const settings = (
+    <>
+      {selectedWidget ? (
+        <WidgetSettings
+          key={selectedWidget.id}
+          widget={selectedWidget}
+          editor={editor}
+          onChange={patch => setConfig(updateWidget(draft.config, selectedWidget.id, patch))}
+          onDuplicate={() =>
+            withRoom(() => {
+              const result = duplicateWidget(draft.config, selectedWidget.id);
+              setConfig(result.config);
+              setSelected(result.id);
+            })
+          }
+          onRemove={() => {
+            setConfig(removeWidget(draft.config, selectedWidget.id));
+            setSelected(null);
+          }}
+          onOpenDocuments={() => setDocuments(true)}
+        />
+      ) : (
+        <PageSettings draft={draft} onChange={setDraft} />
+      )}
+      {problems.length > 0 && !selectedWidget && issues.length === 0 && (
+        <Alert type="warning" showIcon title="Cần hoàn thiện trước khi công bố" description={<ul className="plain-list">{problems.map(problem => <li key={problem}>{problem}</li>)}</ul>} />
+      )}
+    </>
+  );
 
   return (
     <Page
       title="Trang công khai"
       wide
-      tags={dirty ? <Tag color="gold">Chưa lưu</Tag> : <Tag>Bản nháp đã lưu</Tag>}
-      meta={
-        <span>
-          {status}
-          {editor.dashboard.updatedAt ? ` · nháp sửa ${fromNow(editor.dashboard.updatedAt)}${editor.dashboard.updatedBy ? ` bởi ${editor.dashboard.updatedBy}` : ''}` : ''}
-        </span>
-      }
+      tags={dirty && <Tag color="gold">Chưa lưu</Tag>}
       extra={
         <>
-          <Button icon={<ExportOutlined />} href="/" target="_blank">
-            Mở trang
-          </Button>
-          <Button icon={<HistoryOutlined />} onClick={() => setHistory(true)}>
-            Lịch sử
-          </Button>
-          <Button icon={<FileTextOutlined />} onClick={() => setDocuments(true)}>
-            Văn bản
-          </Button>
-          <Tooltip title="Ctrl S">
+          <Dropdown
+            trigger={['click']}
+            menu={{
+              items: [
+                { key: 'open', icon: <ExportOutlined />, label: <a href="/" target="_blank" rel="noopener noreferrer">Mở trang công khai</a> },
+                { key: 'history', icon: <HistoryOutlined />, label: 'Lịch sử công bố', onClick: () => setHistory(true) },
+                { key: 'documents', icon: <FileTextOutlined />, label: 'Văn bản công khai', onClick: () => setDocuments(true) },
+              ],
+            }}
+          >
+            <Button icon={<MoreOutlined />} aria-label="Thao tác khác" />
+          </Dropdown>
+          <Tooltip title={dirty ? 'Ctrl S' : lastEdit}>
             <Button icon={<SaveOutlined />} disabled={!dirty} loading={busy === 'save'} onClick={() => void saveDraft()}>
               Lưu nháp
             </Button>
           </Tooltip>
-          <Button type="primary" icon={<CloudUploadOutlined />} onClick={() => setPublishing(true)} disabled={problems.length > 0}>
-            Công bố
-          </Button>
+          <Tooltip title={problems[0] ?? status}>
+            <Button type="primary" icon={<CloudUploadOutlined />} onClick={() => setPublishing(true)} disabled={problems.length > 0}>
+              Công bố
+            </Button>
+          </Tooltip>
         </>
       }
     >
@@ -906,6 +953,9 @@ function Studio({ editor, reload }: { editor: EditorResponse; reload: () => Prom
             />
           </Flex>
           <Flex gap={8} wrap>
+            {!screens.xl && (
+              <Button icon={<SettingOutlined />} onClick={() => showSettings(null)} aria-label="Thiết lập trang" />
+            )}
             <Dropdown
               trigger={['click']}
               menu={{
@@ -914,7 +964,7 @@ function Studio({ editor, reload }: { editor: EditorResponse; reload: () => Prom
                   withRoom(() => {
                     const result = addWidget(draft.config, key as PublicDashboardWidget['type']);
                     setConfig(result.config);
-                    setSelected(result.id);
+                    showSettings(result.id);
                     setMode('layout');
                   }),
               }}
@@ -936,7 +986,7 @@ function Studio({ editor, reload }: { editor: EditorResponse; reload: () => Prom
               device={device}
               data={editor.previewData}
               selected={selected}
-              onSelect={setSelected}
+              onSelect={id => id ? showSettings(id) : setSelected(null)}
               onLayout={layout => setDraft(current => ({ ...current, config: { ...current.config, layouts: { ...current.config.layouts, [device]: layout } } }))}
               onRemove={id => {
                 setConfig(removeWidget(draft.config, id));
@@ -946,12 +996,12 @@ function Studio({ editor, reload }: { editor: EditorResponse; reload: () => Prom
                 withRoom(() => {
                   const result = duplicateWidget(draft.config, id);
                   setConfig(result.config);
-                  setSelected(result.id);
+                  showSettings(result.id);
                 })
               }
             />
           ) : (
-            <div className="st-preview pd" style={themeStyle(draft.config, dark)}>
+            <div className="st-preview pd" data-device={device} style={themeStyle(draft.config, dark)}>
               <div className="st-frame" style={{ maxWidth: CANVAS_WIDTH[device] ?? draft.config.theme.contentWidth }}>
                 <PublicRenderer config={draft.config} data={editor.previewData} breakpoint={device} />
               </div>
@@ -959,46 +1009,15 @@ function Studio({ editor, reload }: { editor: EditorResponse; reload: () => Prom
           )}
         </div>
 
-        <Card
-          className="st-panel"
-          size="small"
-          title={
-            selectedWidget ? (
-              <Flex align="center" gap={8}>
-                <Button size="small" type="text" icon={<SettingOutlined />} onClick={() => setSelected(null)} aria-label="Thiết lập trang" />
-                <span>{WIDGETS[selectedWidget.type].label}</span>
-              </Flex>
-            ) : (
-              'Thiết lập trang'
-            )
-          }
-        >
-          {selectedWidget ? (
-            <WidgetSettings
-              key={selectedWidget.id}
-              widget={selectedWidget}
-              editor={editor}
-              onChange={patch => setConfig(updateWidget(draft.config, selectedWidget.id, patch))}
-              onDuplicate={() =>
-                withRoom(() => {
-                  const result = duplicateWidget(draft.config, selectedWidget.id);
-                  setConfig(result.config);
-                  setSelected(result.id);
-                })
-              }
-              onRemove={() => {
-                setConfig(removeWidget(draft.config, selectedWidget.id));
-                setSelected(null);
-              }}
-              onOpenDocuments={() => setDocuments(true)}
-            />
-          ) : (
-            <PageSettings draft={draft} onChange={setDraft} />
-          )}
-          {problems.length > 0 && !selectedWidget && issues.length === 0 && (
-            <Alert type="warning" showIcon title="Cần hoàn thiện trước khi công bố" description={<ul className="plain-list">{problems.map(problem => <li key={problem}>{problem}</li>)}</ul>} />
-          )}
-        </Card>
+        {screens.xl ? (
+          <Card className="st-panel" size="small" title={panelTitle}>
+            {settings}
+          </Card>
+        ) : (
+          <Drawer title={panelTitle} size={380} open={panelOpen} onClose={() => setPanelOpen(false)}>
+            {settings}
+          </Drawer>
+        )}
       </div>
 
       <Modal

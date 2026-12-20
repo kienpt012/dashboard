@@ -1,4 +1,5 @@
-import { BellOutlined, CheckOutlined } from '@ant-design/icons';
+import { Bell } from 'lucide-react';
+import { CheckOutlined } from '@ant-design/icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { Badge, Button, Empty, Flex, Popover, Spin, Typography } from 'antd';
 import { useState } from 'react';
@@ -64,7 +65,7 @@ export function Notifications() {
   return (
     <Popover content={content} trigger="click" open={open} onOpenChange={setOpen} placement="bottomRight" arrow={false} styles={{ container: { padding: 0 } }}>
       <Badge count={unread} size="small" overflowCount={99} offset={[-4, 4]}>
-        <Button type="text" icon={<BellOutlined />} aria-label="Thông báo" className="head-btn" />
+        <Button type="text" icon={<Bell size={19} />} aria-label="Thông báo" className="head-btn" />
       </Badge>
     </Popover>
   );

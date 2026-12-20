@@ -23,7 +23,7 @@ export function ScheduleWeek<T extends ScheduleEntry>({ weekStart, entries, toda
   return (
     <div className="sched-week">
       {days.map(group => (
-        <section key={group.day} className={`sched-day${group.day === today ? ' today' : ''}`}>
+        <section key={group.day} className={`sched-day${group.day === today ? ' today' : ''}${!group.entries.length ? ' is-empty' : ''}`}>
           <header className="sched-day-head">
             <span className="sched-day-name">{weekdayName(group.day)}</span>
             <span className="sched-day-date">{shortDate(group.day)}</span>
@@ -63,7 +63,7 @@ export function ScheduleWeek<T extends ScheduleEntry>({ weekStart, entries, toda
               ))}
             </ul>
           ) : (
-            <p className="sched-none">Không có lịch</p>
+            !dayExtra && <p className="sched-none">Không có lịch</p>
           )}
         </section>
       ))}

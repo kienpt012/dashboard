@@ -32,7 +32,7 @@ export default function Datasets() {
   return (
     <Page
       title="Kho dữ liệu"
-      meta={list.data && <span>{num(list.data.length)} bảng dữ liệu</span>}
+      tags={list.data && <span className="page-count">{num(list.data.length)}</span>}
       extra={
         can(user, DATASET_ADMINS) && (
           <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreating(true)}>
@@ -66,17 +66,17 @@ export default function Datasets() {
             rowKey="code"
             loading={list.isLoading}
             dataSource={rows}
-            scroll={{ x: 1180 }}
+            scroll={{ x: 1110 }}
             pagination={false}
             onRow={item => ({ onClick: () => navigate(`/admin/kho-du-lieu/${item.code}`), className: 'link-row' })}
             columns={[
-              { title: 'Bảng dữ liệu', key: 'name', sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), defaultSortOrder: 'ascend', render: (_, item) => <TitleCell title={item.name} sub={item.code} to={`/admin/kho-du-lieu/${item.code}`} /> },
-              { title: 'Phòng quản lý', key: 'owner', width: 220, sorter: (a, b) => (a.ownerDepartment?.name ?? '').localeCompare(b.ownerDepartment?.name ?? '', 'vi'), render: (_, item) => item.ownerDepartment?.name ?? <span className="muted">—</span> },
+              { title: 'Bảng dữ liệu', key: 'name', sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), defaultSortOrder: 'ascend', render: (_, item) => <TitleCell title={item.name} to={`/admin/kho-du-lieu/${item.code}`} /> },
+              { title: 'Phòng quản lý', key: 'owner', width: 185, sorter: (a, b) => (a.ownerDepartment?.name ?? '').localeCompare(b.ownerDepartment?.name ?? '', 'vi'), render: (_, item) => item.ownerDepartment?.name ?? <span className="muted">—</span> },
               { title: 'Số dòng', dataIndex: 'rowCount', width: 112, align: 'center', sorter: (a, b) => (a.rowCount ?? -1) - (b.rowCount ?? -1), sortDirections: ['descend', 'ascend'], render: value => (value === null ? <span className="muted">—</span> : <span className="num">{num(value)}</span>) },
               {
                 title: 'Dữ liệu mới nhất',
                 dataIndex: 'lastDataAt',
-                width: 176,
+                width: 155,
                 sorter: (a, b) => (a.lastDataAt ?? '').localeCompare(b.lastDataAt ?? ''),
                 render: value => (value ? <span title={dateTime(value)}>{fromNow(value)}</span> : <span className="muted">Chưa có</span>),
               },
@@ -98,8 +98,7 @@ export default function Datasets() {
                             <li key={target.id}>
                               <Link to={`/admin/targets/${target.id}`} onClick={event => event.stopPropagation()}>
                                 {target.title}
-                              </Link>{' '}
-                              {target.title}
+                              </Link>
                             </li>
                           ))}
                         </ul>

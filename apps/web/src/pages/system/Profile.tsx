@@ -60,7 +60,7 @@ export default function Profile() {
               column={1}
               items={[
                 { label: 'Vai trò', children: roleLabel[user.role] },
-                { label: 'Chức vụ', children: user.position || '—' },
+                ...(user.position && user.position !== roleLabel[user.role] ? [{ label: 'Chức vụ', children: user.position }] : []),
                 { label: 'Phạm vi', children: scope },
                 { label: 'Email công vụ', children: user.email || '—' },
                 { label: 'Số điện thoại', children: user.phone ? user.phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') : '—' },

@@ -3,7 +3,6 @@ import { Button, Result, Skeleton } from 'antd';
 import { useSearchParams } from 'react-router-dom';
 import { useApi } from '@/hooks/useApi';
 import { apiBaseUrl, errorText } from '@/lib/api';
-import { date } from '@/lib/format';
 import { ScheduleWeek } from '@/pages/schedule/ScheduleWeek';
 import { weekRange, type PublicScheduleResponse } from '@/pages/schedule/model';
 import { PublicShell } from './PublicShell';
@@ -18,27 +17,28 @@ export default function SchedulePublic() {
   const isCurrentWeek = data ? data.today >= data.weekStart && data.today <= data.weekEnd : true;
 
   return (
-    <PublicShell title="Lịch làm việc của lãnh đạo" width={960}>
-      <div className="pub-container" style={{ paddingTop: 28, paddingBottom: 40 }}>
+    <PublicShell title="Lịch làm việc của lãnh đạo" width={1200}>
+      <div className="pub-container pub-schedule">
         <div className="sched-public-head">
-          <div>
-            <h1>Lịch làm việc của lãnh đạo</h1>
-            {data && (
-              <p className="sched-public-sub">
-                Tuần {weekRange(data.weekStart)}
-                {data.schedule?.publishedAt ? ` · công bố ${date(data.schedule.publishedAt)}` : ''}
-              </p>
-            )}
-          </div>
+          <h1>Lịch làm việc của lãnh đạo</h1>
           {data && (
             <div className="sched-nav">
-              <Button icon={<LeftOutlined />} disabled={!data.previousWeek} onClick={() => go(data.previousWeek)}>
-                Tuần trước
-              </Button>
+              <Button
+                icon={<LeftOutlined />}
+                aria-label="Lịch trước"
+                title={data.previousWeek ? weekRange(data.previousWeek) : 'Lịch trước'}
+                disabled={!data.previousWeek}
+                onClick={() => go(data.previousWeek)}
+              />
+              <span className="sched-nav-range" aria-live="polite">{weekRange(data.weekStart)}</span>
+              <Button
+                icon={<RightOutlined />}
+                aria-label="Lịch tiếp theo"
+                title={data.nextWeek ? weekRange(data.nextWeek) : 'Lịch tiếp theo'}
+                disabled={!data.nextWeek}
+                onClick={() => go(data.nextWeek)}
+              />
               {!isCurrentWeek && <Button onClick={() => go(null)}>Tuần này</Button>}
-              <Button icon={<RightOutlined />} iconPlacement="end" disabled={!data.nextWeek} onClick={() => go(data.nextWeek)}>
-                Tuần sau
-              </Button>
             </div>
           )}
         </div>
@@ -56,7 +56,13 @@ export default function SchedulePublic() {
         ) : !data ? (
           <Skeleton active paragraph={{ rows: 8 }} />
         ) : !data.schedule ? (
-          <Result icon={<CalendarOutlined />} title="Tuần này chưa công bố lịch làm việc" />
+          <div className="pub-schedule-empty">
+            <CalendarOutlined />
+            <strong>Tuần này chưa công bố lịch làm việc</strong>
+            {data.previousWeek && (
+              <Button onClick={() => go(data.previousWeek)}>Xem lịch tuần {weekRange(data.previousWeek)}</Button>
+            )}
+          </div>
         ) : (
           <>
             {data.schedule.file && (
@@ -69,7 +75,7 @@ export default function SchedulePublic() {
             {data.schedule.entries.length ? (
               <ScheduleWeek weekStart={data.schedule.weekStart} entries={data.schedule.entries} today={data.today} hideEmptyDays />
             ) : (
-              <Result icon={<CalendarOutlined />} title="Lịch tuần chỉ có bản PDF" />
+              <span className="secondary">Lịch tuần chỉ có bản PDF</span>
             )}
           </>
         )}

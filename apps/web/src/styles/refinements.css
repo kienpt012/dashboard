@@ -4,8 +4,121 @@
 .responsive-details > summary:focus-visible { outline: 2px solid var(--ioc-color-primary); outline-offset: -3px; }
 .ant-table-sticky-holder { z-index: 3; }
 .feed .ant-tag, .timeline-item .ant-tag { white-space: normal; }
-.wb-row-title > .doc-ref { display: block; font-size: 11px; line-height: 1.3; }
 @media (max-width: 767px) {
   .table-filters { position: static; }
   .doc-ref { line-height: 1.5; }
+}
+
+/* Các trang nghiệp vụ */
+.page .ant-card {
+  box-shadow: 0 2px 5px #16346105;
+}
+.page .ant-card-head-title { font-weight: 640; letter-spacing: -.015em; }
+.page .ant-card-head { padding-inline: 20px; }
+.page .ant-table-thead > tr > th.ant-table-cell {
+  padding-block: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 590;
+}
+.page .ant-table-tbody > tr > td.ant-table-cell { line-height: 1.52; }
+.page .ant-table-tbody .cell-title > :is(a,strong) { font-weight: 550; overflow-wrap: anywhere; }
+.page .ant-table-tbody .cell-title > .dept-tag { color: var(--ioc-color-text-secondary); font-size: 13px; }
+.page .ant-table-tbody .ant-btn-text { color: var(--ioc-color-text-secondary); }
+.page .ant-table-tbody .ant-btn-text:not(:disabled):hover { color: var(--ioc-color-primary); }
+.page .ant-table-wrapper .ant-table-pagination { align-items: center; margin: 12px 16px; row-gap: 8px; }
+.page .ant-pagination-total-text { margin-right: auto; color: var(--ioc-color-text-secondary); font-size: 13px; }
+.card-flush > .ant-card-body { border-radius: inherit; }
+.card-flush > .ant-card-body > .ant-table-wrapper:first-child .ant-table-thead > tr:first-child > th:first-child { border-start-start-radius: 14px; }
+.card-flush > .ant-card-body > .ant-table-wrapper:first-child .ant-table-thead > tr:first-child > th:last-child { border-start-end-radius: 14px; }
+.page .ant-tag { font-weight: 520; font-size: 12px; padding-inline: 8px; line-height: 22px; }
+.page .ant-segmented { padding: 3px; font-weight: 510; }
+.page .ant-segmented .ant-segmented-item-selected { color: var(--ioc-color-primary); }
+.page .ant-tabs-tab { font-weight: 530; }
+.page .ant-table-tbody .ant-badge-status-text { font-size: 13px; }
+.page .ant-input-prefix { color: var(--ioc-color-text-tertiary); margin-inline-end: 8px; }
+.page .metric-grid { border-radius: inherit; overflow: hidden; }
+.filter-search { flex: 1 1 160px; min-width: 0; max-width: 360px; }
+.filter-search > :first-child { width: 100% !important; max-width: 100% !important; }
+.filter-stack .ant-picker { max-width: 100%; }
+.filter-stack .ant-segmented-group { flex-wrap: wrap; }
+.filter-stack .ant-segmented-item { min-width: fit-content; }
+.toolbar .filter-active { color: var(--ioc-color-primary); border-color: var(--ioc-color-primary-border); }
+.filter-count { background: var(--ioc-color-primary-bg); color: var(--ioc-color-primary); border-radius: 5px; padding: 1px 6px; font-size: 12px; }
+:where(a,button,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--ioc-color-primary);
+  outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .page-head { margin-bottom: 16px; }
+  .page-extra:has(> :only-child) { max-width: 100%; }
+  .page-title { flex-basis: auto; }
+  .page-extra .ant-btn { padding-inline: 10px; font-size: 13px; }
+  .page .ant-card-head { padding-inline: 14px; }
+  .table-filters { padding: 12px 12px 0; }
+  .filter-search { max-width: none; }
+  .page .ant-table-wrapper .ant-table-pagination { margin: 10px; justify-content: center; }
+  .page .ant-pagination-total-text { display: none; }
+  .page .metric { padding: 14px; }
+  .metric-value { font-size: 23px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell-content .page { animation: ioc-reveal .24s ease-out; }
+  @keyframes ioc-reveal { from { opacity: .5; transform: translateY(4px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell *, .shell *::before, .shell *::after { transition-duration: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ioc-color-text-secondary);
+  font-weight: 550;
+  white-space: nowrap;
+}
+.status-label i { width: 7px; height: 7px; border-radius: 50%; }
+.status-label.state-COMPLETED { color: var(--ioc-color-success); }
+.status-label.state-OVERDUE { color: var(--ioc-color-error); }
+.status-label.state-AT_RISK { color: var(--ioc-color-warning); }
+
+.page-count, .work-count {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ioc-color-text-secondary);
+  background: var(--ioc-color-fill-tertiary);
+  padding: 2px 8px;
+  border-radius: 7px;
+}
+.work-count { font-size: 12px; padding: 1px 6px; }
+.work-count.hot { color: var(--ioc-color-error); background: var(--ioc-color-error-bg); }
+.fw-info { margin-bottom: 16px; }
+.fw-info > summary { font-size: 13px; color: var(--ioc-color-text-secondary); cursor: pointer; }
+.fw-info > summary:hover { color: var(--ioc-color-primary); }
+.fw-info[open] > summary { margin-bottom: 10px; }
+.fw-card.ant-card > .ant-card-head { border-bottom: 0; padding-top: 6px; }
+.fw-card.ant-card > .ant-card-body { padding-top: 6px; }
+.fw-stats { border: 0; border-radius: 0; }
+.fw-stats > div { padding-block: 1px; }
+.fw-stats > div:first-child { padding-left: 0; }
+.fw-stats b { font-size: 19px; letter-spacing: -.02em; }
+
+.targets-card .ant-table-cell:has(> .ant-dropdown-trigger) { padding-inline: 8px; }
+.target-mobile-summary { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; margin-top: 5px; }
+.targets-card .ant-table-tbody .dept-tag { font-size: 13px; color: var(--ioc-color-text-secondary); }
+@media (max-width: 767px) {
+  .targets-card .ant-table-tbody .ant-table-cell { padding-inline: 8px; }
+  .targets-card .expand-panel { padding-inline: 2px; }
+}
+
+.card-flush > .ant-card-body > .toolbar { margin: 16px; }
+.ant-table-cell > .ant-dropdown-trigger.ant-btn { max-width: 100%; }
+@media (max-width: 767px) {
+  .fw-stats > div { padding: 7px 10px; }
+  .fw-stats > div:nth-child(odd) { padding-left: 0; }
+  .page .metric-grid.metric-grid-5 > .metric:last-child { border-top: 1px solid var(--ioc-color-border-secondary); margin-top: -1px; }
+  .shell .page-extra:has(> .ant-btn:only-child) { margin-left: auto; }
 }

@@ -1,21 +1,24 @@
-import { LoginOutlined, MenuOutlined } from '@ant-design/icons';
+import { LoginOutlined, MenuOutlined, MoonOutlined, SunOutlined } from '@ant-design/icons';
 import { Button, Drawer, Grid } from 'antd';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { agencyLines, localityInitials, localityTitle, useLocality } from '@/app/locality';
+import { localityTitle, useLocality } from '@/app/locality';
+import { useThemeMode } from '@/app/theme';
+import { BrandMark } from '@/components/BrandMark';
 import { BackToTop } from '@/components/Scroll';
 import { currentYear } from '@/lib/format';
 import './public.css';
 
 const LINKS = [
   { to: '/', label: 'Trang chủ', end: true },
-  { to: '/phan-anh', label: 'Gửi và tra cứu phản ánh', end: false },
+  { to: '/phan-anh', label: 'Phản ánh, kiến nghị', end: false },
   { to: '/lich-lam-viec', label: 'Lịch làm việc', end: false },
 ];
 
 /** Khung chung của khu vực dành cho người dân: đầu trang, điều hướng, chân trang. */
 export function PublicShell({ children, title, width, footer = true }: { children: ReactNode; title?: string; width?: number; footer?: boolean }) {
   const locality = useLocality();
+  const { dark, setChoice } = useThemeMode();
   const screens = Grid.useBreakpoint();
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -37,21 +40,24 @@ export function PublicShell({ children, title, width, footer = true }: { childre
       <header className="pub-header">
         <div className="pub-container pub-header-inner">
           <Link to="/" className="pub-brand">
-            <span className="pub-mark">{localityInitials(locality)}</span>
-            <span className="pub-brand-text">
-              <strong>{unit}</strong>
-              <span>{locality.brandName}</span>
-            </span>
+            <BrandMark size={38} />
+            <strong>{unit}</strong>
           </Link>
-          {screens.md ? (
+          {screens.lg ? (
             <nav className="pub-nav" aria-label="Điều hướng">
               {nav}
             </nav>
           ) : null}
           <div className="pub-actions">
-            {screens.md ? (
-              <Link reloadDocument to="/admin/login">
-                <Button icon={<LoginOutlined />}>Cán bộ đăng nhập</Button>
+            <Button
+              type="text"
+              icon={dark ? <SunOutlined /> : <MoonOutlined />}
+              aria-label={dark ? 'Dùng giao diện sáng' : 'Dùng giao diện tối'}
+              onClick={() => setChoice(dark ? 'light' : 'dark')}
+            />
+            {screens.lg ? (
+              <Link reloadDocument to="/admin/login" className="pub-login">
+                <LoginOutlined /> Cán bộ đăng nhập
               </Link>
             ) : (
               <Button type="text" icon={<MenuOutlined />} onClick={() => setOpen(true)} aria-label="Mở menu" />
@@ -61,37 +67,28 @@ export function PublicShell({ children, title, width, footer = true }: { childre
       </header>
       <Drawer open={open} onClose={() => setOpen(false)} placement="right" size={280} title={unit}>
         <nav className="pub-nav vertical">{nav}</nav>
-        <Link reloadDocument to="/admin/login" style={{ display: 'block', marginTop: 16 }}>
-          <Button block icon={<LoginOutlined />}>
-            Cán bộ đăng nhập
-          </Button>
+        <Link reloadDocument to="/admin/login" className="pub-login">
+          <LoginOutlined /> Cán bộ đăng nhập
         </Link>
       </Drawer>
       <main className="pub-main">{children}</main>
       {footer && (
-      <footer className="pub-footer">
-        <div className="pub-container pub-footer-inner">
-          <div>
-            {agencyLines(locality).map(line => (
-              <strong key={line}>{line}</strong>
-            ))}
-            {locality.address && <span>Địa chỉ: {locality.address}</span>}
-            {locality.phone && <span>Điện thoại: {locality.phone}</span>}
-            {locality.email && <span>Email: {locality.email}</span>}
-            {locality.website && (
-              <a href={locality.website} target="_blank" rel="noopener noreferrer">
-                {locality.website}
-              </a>
-            )}
+        <footer className="pub-footer">
+          <div className="pub-container pub-footer-inner">
+            <div>
+              <strong>{locality.agencyName}</strong>
+              {locality.address && <span>{locality.address}</span>}
+              {locality.phone && <span>Điện thoại {locality.phone}</span>}
+              {locality.email && <span>{locality.email}</span>}
+              {locality.website && (
+                <a href={locality.website} target="_blank" rel="noopener noreferrer">
+                  {locality.website}
+                </a>
+              )}
+            </div>
+            <span>© {currentYear()} {locality.brandName}</span>
           </div>
-          <div className="pub-footer-meta">
-            <span>
-              © {currentYear()} {locality.agencyName}
-            </span>
-            <span>{locality.brandName}</span>
-          </div>
-        </div>
-      </footer>
+        </footer>
       )}
       <BackToTop />
     </div>

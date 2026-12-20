@@ -1,4 +1,4 @@
-import { PlusOutlined, ReloadOutlined, SearchOutlined } from '@ant-design/icons';
+import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
 import { Button, Card, Checkbox, Grid, Input, Select, Table, Tabs, Tag, Tooltip } from 'antd';
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -39,8 +39,7 @@ export default function Directives() {
     <Tooltip title="Tải lại"><Button icon={<ReloadOutlined spin={list.isFetching} />} aria-label="Tải lại" onClick={() => void list.refetch()} /></Tooltip>
   </>}>
     {tab !== 'month' && <Card className="card-flush" style={{ marginBottom: 16 }}>
-      <div className="table-filters"><FilterBar active={[filters.kind, filters.departmentId, filters.status, filters.includeArchived].filter(Boolean).length} search={<Input.Search prefix={<SearchOutlined />} allowClear defaultValue={filters.q} placeholder="Số ký hiệu, trích yếu" aria-label="Tìm văn bản chỉ đạo" onSearch={value => update('q', value.trim())} style={{ width: 300, maxWidth: '100%' }} />} filters={<>
-        <YearSelect value={year} onChange={value => update('year', String(value))} />
+      <div className="table-filters"><FilterBar compact quick={<YearSelect value={year} onChange={value => update('year', String(value))} />} active={[filters.kind, filters.departmentId, filters.status, filters.includeArchived].filter(Boolean).length} search={<Input.Search allowClear defaultValue={filters.q} placeholder="Số ký hiệu, trích yếu" aria-label="Tìm văn bản chỉ đạo" onSearch={value => update('q', value.trim())} style={{ width: 300, maxWidth: '100%' }} />} filters={<>
         <Select allowClear placeholder="Loại văn bản" aria-label="Loại văn bản" value={filters.kind} onChange={value => update('kind', value)} options={kinds} style={{ width: 220 }} />
         <Select allowClear showSearch={{ optionFilterProp: 'label' }} placeholder="Phòng chủ trì" aria-label="Phòng chủ trì" value={filters.departmentId} onChange={value => update('departmentId', value)} options={options.data?.departments.map(item => ({ value: item.id, label: item.name }))} style={{ width: 230 }} />
         <Select allowClear placeholder="Trạng thái nhiệm vụ" aria-label="Trạng thái nhiệm vụ" value={filters.status} onChange={value => update('status', value)} options={STATUS_OPTIONS} style={{ width: 200 }} />
@@ -52,12 +51,12 @@ export default function Directives() {
       { key: 'list', label: 'Danh sách văn bản', children: <Query query={list}>{data => <Card className="card-flush">
         <TaskLegend />
         <Table rowKey="id" dataSource={data.items} sticky scroll={{ x: 1080 }} pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal: total => `${num(total)} văn bản` }} columns={[
-          { title: 'Số ký hiệu · Trích yếu', key: 'name', width: screens.md ? 400 : 280, sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), render: (_, item) => <div className="directive-name"><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.docNumber || 'Chưa có số ký hiệu'}</Link><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.name}</Link>{!item.isActive && <span><Tag>Đã lưu trữ</Tag></span>}</div> },
-          { title: 'Loại', dataIndex: 'directiveKind', width: 170, render: value => kinds.find(item => item.value === value)?.label || 'Nhiệm vụ' },
-          { title: 'Ngày ban hành', dataIndex: 'issuedDate', width: 130, sorter: (a, b) => (a.issuedDate || '').localeCompare(b.issuedDate || ''), render: value => date(value) },
-          { title: 'Nhiệm vụ', key: 'total', width: 100, align: 'center', sorter: (a, b) => a.summary.total - b.summary.total, render: (_, item) => num(item.summary.total) },
+          { title: 'Văn bản', key: 'name', width: screens.md ? 400 : 280, sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), render: (_, item) => <div className="directive-name"><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.docNumber || 'Chưa có số ký hiệu'}</Link><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.name}</Link>{!item.isActive && <span><Tag>Đã lưu trữ</Tag></span>}</div> },
+          { title: 'Loại', dataIndex: 'directiveKind', width: 145, render: value => kinds.find(item => item.value === value)?.label || 'Nhiệm vụ' },
+          { title: 'Ngày ban hành', dataIndex: 'issuedDate', width: 148, sorter: (a, b) => (a.issuedDate || '').localeCompare(b.issuedDate || ''), render: value => date(value) },
+          { title: 'Nhiệm vụ', key: 'total', width: 116, align: 'center', sorter: (a, b) => a.summary.total - b.summary.total, render: (_, item) => num(item.summary.total) },
           { title: 'Tiến độ thực hiện', key: 'progress', width: 190, render: (_, item) => <div className="directive-name"><StatusProgress summary={item.summary} /><span className="directive-cell-meta">Hoàn thành {num(item.summary.completed)}/{num(item.summary.total)}</span></div> },
-          { title: 'Quá hạn', key: 'overdue', width: 90, align: 'center', sorter: (a, b) => a.summary.overdue - b.summary.overdue, render: (_, item) => <span className={item.summary.overdue ? 'tone-bad' : 'muted'}>{num(item.summary.overdue)}</span> },
+          { title: 'Quá hạn', key: 'overdue', width: 105, align: 'center', sorter: (a, b) => a.summary.overdue - b.summary.overdue, render: (_, item) => <span className={item.summary.overdue ? 'tone-bad' : 'muted'}>{num(item.summary.overdue)}</span> },
         ]} />
       </Card>}</Query> },
       { key: 'month', label: 'Việc theo tháng', children: <Query query={options}>{data => <MonthlyWorkPanel options={data} />}</Query> },
