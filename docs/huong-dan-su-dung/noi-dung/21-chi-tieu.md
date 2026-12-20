@@ -107,7 +107,7 @@ Quản trị, lãnh đạo chọn `Hiển thị trên trang công khai` ở menu
 - **Lọc theo** `Văn bản giao`. Chọn một văn bản để chỉ xem các chỉ tiêu do văn bản đó giao.
 - **Xem chỉ tiêu của phòng khác.** Tài khoản thuộc một phòng có công tắc `Phòng tôi` / `Toàn địa phương` ở đầu trang. Chọn `Toàn địa phương` để xem chỉ tiêu của mọi phòng; hồ sơ của phòng khác mở được nhưng chỉ xem. Lựa chọn được nhớ cho các màn hình điều hành, báo cáo.
 - **Nhiệm vụ không lẫn với chỉ tiêu.** Danh mục mặc định chỉ liệt kê chỉ tiêu. Muốn xem nhiệm vụ của văn bản chỉ đạo tại đây, chọn `Loại` là `Nhiệm vụ`; thông thường nên xem ở **Văn bản chỉ đạo** (DH-05).
-- **Lọc theo** `Nguy cơ (dự báo)`. Chọn `Cao`, `Trung bình` hoặc `Thấp` để xem các chỉ tiêu theo mức dự báo; cách đọc dự báo xem ở CT-06.
+- **Lọc theo** `Cảnh báo sớm` (`Dự báo không đạt`, `Cần theo dõi`, `Dự báo đạt`) hoặc `Nguy cơ (dự báo)` (`Cao`, `Trung bình`, `Thấp`). Cột `Dự báo` hiện cả hai nhãn; rê chuột lên nhãn cảnh báo để xem căn cứ. Cách đọc dự báo xem ở CT-06.
 - **Lọc theo** `Liên kết văn bản`. Xem các chỉ tiêu đang liên kết với chỉ tiêu cùng nội dung ở văn bản khác.
 
 #### Liên kết chỉ tiêu do hai văn bản giao

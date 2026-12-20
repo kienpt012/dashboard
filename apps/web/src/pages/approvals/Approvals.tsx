@@ -27,7 +27,7 @@ export default function Approvals() {
   return (
     <Page
       title="Duyệt báo cáo"
-      meta={list.data && <span>{num(list.data.length)} báo cáo chờ duyệt</span>}
+      tags={!!list.data?.length && <span className="page-count">{num(list.data.length)}</span>}
       extra={
         <Tooltip title="Tải lại">
           <Button icon={<ReloadOutlined spin={list.isFetching} />} onClick={() => void list.refetch()} aria-label="Tải lại" />

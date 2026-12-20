@@ -8,9 +8,9 @@ import type { DirectiveStatus, DirectiveSummary } from './types';
 
 export const TASK_STATUS: Record<DirectiveStatus, { label: string; color: string; hex: string }> = {
   NOT_STARTED: { label: 'Chưa bắt đầu', color: 'default', hex: '#8c96a4' },
-  IN_PROGRESS: { label: 'Đang thực hiện', color: 'processing', hex: '#1677ff' },
-  COMPLETED: { label: 'Hoàn thành', color: 'success', hex: '#389e0d' },
-  OVERDUE: { label: 'Quá hạn', color: 'error', hex: '#cf1322' },
+  IN_PROGRESS: { label: 'Đang thực hiện', color: 'processing', hex: '#376be6' },
+  COMPLETED: { label: 'Hoàn thành', color: 'success', hex: '#0c9b83' },
+  OVERDUE: { label: 'Quá hạn', color: 'error', hex: '#df5060' },
 };
 export const STATUS_OPTIONS = [...Object.entries(TASK_STATUS).map(([value, item]) => ({ value, label: item.label })), { value: 'DUE_SOON', label: 'Đến hạn trong 7 ngày' }];
 export const DIRECTIVE_REFRESH = ['/directives', '/targets', '/frameworks', '/ioc', '/my-work', '/notifications'];

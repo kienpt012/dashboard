@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import { useMe } from '@/app/session';
 import { Metric, serialColumn, useTablePagination, YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
-import { DocRef } from '@/components/DocRef';
 import { LoadError, NoData } from '@/components/States';
 import { ReviewTag } from '@/components/Tags';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -63,7 +62,7 @@ function BatchUpdates({ id }: { id: string }) {
       locale={{ emptyText: 'Không có dòng cập nhật' }}
       columns={[
         serialColumn<BatchDetail['updates'][number]>(),
-        { title: 'Chỉ tiêu', key: 'target', render: (_, row) => <div><Link to={`/admin/targets/${row.target.id}`}>{row.target.title}</Link><DocRef value={row.target} /></div> },
+        { title: 'Chỉ tiêu', key: 'target', render: (_, row) => <div><Link to={`/admin/targets/${row.target.id}`}>{row.target.title}</Link></div> },
         { title: 'Giá trị', key: 'value', width: 140, align: 'right', render: (_, row) => `${num(row.value)} ${row.target.unit}` },
         { title: 'Kết quả', key: 'status', width: 120, render: (_, row) => <ReviewTag status={row.reviewStatus} /> },
         { title: 'Người duyệt', key: 'reviewer', width: 200, render: (_, row) => (row.reviewer ? `${row.reviewer.fullName}${row.reviewedAt ? ` · ${fromNow(row.reviewedAt)}` : ''}` : '—') },
@@ -237,7 +236,7 @@ export default function Imports() {
                     {
                       title: 'Chỉ tiêu',
                       key: 'code',
-                      render: (_, item) => (item.kind === 'change' ? <div><Link to={`/admin/targets/${item.change.targetId}`}>{item.change.title || 'Xem chỉ tiêu'}</Link><DocRef value={item.change} /></div> : `Dòng ${item.error.row}`),
+                      render: (_, item) => (item.kind === 'change' ? <div><Link to={`/admin/targets/${item.change.targetId}`}>{item.change.title || 'Xem chỉ tiêu'}</Link></div> : `Dòng ${item.error.row}`),
                     },
                     {
                       title: 'Thay đổi',

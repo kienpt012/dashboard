@@ -6,7 +6,10 @@
 .directive-dist-empty { flex: 1; background: var(--ioc-color-border-secondary); }
 .directive-legend { font-size: 12px; padding: 12px 16px; }
 .directive-name { display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
-.directive-name > a { font-weight: 600; }
+.directive-name > a { font-weight: 550; color: var(--ioc-color-text); }
+.directive-name > a:hover { color: var(--ioc-color-primary); }
+.directive-name:has(> a + a) > a:first-child { order: 1; color: var(--ioc-color-text-tertiary); font-size: 12px; font-weight: 460; }
+.directive-name:has(> a + a) { gap: 3px; }
 .directive-cell-meta { color: var(--ioc-color-text-secondary); font-size: 12px; white-space: normal; }
 .directive-meta { margin-bottom: 16px; }
 .directive-toolbar { padding: 12px 16px; border-bottom: 1px solid var(--ioc-color-border-secondary); }

@@ -9,6 +9,7 @@ import { LoadError } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
 import { dateTime, fromNow, num } from '@/lib/format';
 import { can, DATASET_ADMINS } from '@/lib/roles';
+import { KIND_LABEL } from './connector';
 import { DatasetForm, type DatasetDetail } from './shared';
 
 export default function Datasets() {
@@ -33,7 +34,7 @@ export default function Datasets() {
   return (
     <Page
       title="Kho dữ liệu"
-      meta={list.data && <span>{num(list.data.length)} bảng dữ liệu</span>}
+      tags={list.data && <span className="page-count">{num(list.data.length)}</span>}
       extra={
         can(user, DATASET_ADMINS) && (
           <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreating(true)}>
@@ -67,18 +68,18 @@ export default function Datasets() {
             rowKey="code"
             loading={list.isLoading}
             dataSource={rows}
-            scroll={{ x: 1180 }}
+            scroll={{ x: 1110 }}
             pagination={false}
             onRow={item => ({ onClick: () => navigate(`/admin/kho-du-lieu/${item.code}`), className: 'link-row' })}
             columns={[
               serialColumn<DatasetDetail>(),
               { title: 'Bảng dữ liệu', key: 'name', render: (_, item) => <TitleCell title={item.name} to={`/admin/kho-du-lieu/${item.code}`} /> },
-              { title: 'Phòng quản lý', key: 'owner', width: 220, render: (_, item) => item.ownerDepartment?.name ?? <span className="muted">—</span> },
+              { title: 'Phòng quản lý', key: 'owner', width: 185, render: (_, item) => item.ownerDepartment?.name ?? <span className="muted">—</span> },
               { title: 'Số dòng', dataIndex: 'rowCount', width: 112, align: 'center', render: value => (value === null ? <span className="muted">—</span> : <span className="num">{num(value)}</span>) },
               {
                 title: 'Dữ liệu mới nhất',
                 dataIndex: 'lastDataAt',
-                width: 176,
+                width: 155,
                 render: value => (value ? <span title={dateTime(value)}>{fromNow(value)}</span> : <span className="muted">Chưa có</span>),
               },
               { title: 'Chu kỳ', dataIndex: 'updateCycle', width: 130, render: value => value || <span className="muted">—</span> },
@@ -97,8 +98,7 @@ export default function Datasets() {
                             <li key={target.id}>
                               <Link to={`/admin/targets/${target.id}`} onClick={event => event.stopPropagation()}>
                                 {target.title}
-                              </Link>{' '}
-                              {target.title}
+                              </Link>
                             </li>
                           ))}
                         </ul>
@@ -112,7 +112,7 @@ export default function Datasets() {
                     <span className="muted">—</span>
                   ),
               },
-              { title: 'Loại', key: 'kind', width: 110, render: (_, item) => (item.builtin ? <Tag>Hệ thống</Tag> : <Tag color="blue">Tự khai báo</Tag>) },
+              { title: 'Loại', key: 'kind', width: 110, render: (_, item) => (item.builtin ? <Tag>Hệ thống</Tag> : item.connector ? <Tag color="purple">{KIND_LABEL[item.connector.kind]}</Tag> : <Tag color="blue">Tự khai báo</Tag>) },
             ]}
           />
         )}

@@ -45,15 +45,6 @@ function compareStatus(a: Proposal, b: Proposal) {
     || b.createdAt.localeCompare(a.createdAt);
 }
 
-/** Nguồn đề xuất: số văn bản (bỏ nếu căn cứ đã nêu), căn cứ, bộ chỉ tiêu. */
-function sourceLine(item: Proposal) {
-  const doc = item.document ? item.document.docNumber || item.document.code : null;
-  const basis = item.legalBasis?.trim() || null;
-  const parts = [doc && basis?.includes(doc) ? null : doc, basis, item.framework?.name];
-  return parts.filter(Boolean).join(' · ') || undefined;
-}
-
-
 type FormValues = {
   name: string;
   description?: string;
@@ -568,7 +559,6 @@ export default function Proposals() {
                         )}
                       </Space>
                     }
-                    sub={sourceLine(item)}
                   />
                 ),
               },
@@ -596,7 +586,6 @@ export default function Proposals() {
                 render: (_, item) => (
                   <Flex vertical gap={2} align="flex-start">
                     <Tag color={STATUS[item.status].color}>{item.autoApproved ? 'Tự thông qua' : STATUS[item.status].label}</Tag>
-                    {item.reviewedAt && <span className="entry-meta">{item.status === 'REJECTED' ? 'Từ chối' : 'Duyệt'}: {item.autoApproved ? 'Hệ thống' : item.reviewedBy?.fullName ?? '—'} · {dateTime(item.reviewedAt)}</span>}
                     {item.status === 'SUBMITTED' && item.autoApproveAt && (
                       <span className={`entry-meta${msUntil(item.autoApproveAt) <= DAY ? ' tone-bad' : ''}`}>Tự thông qua {until(item.autoApproveAt)}</span>
                     )}

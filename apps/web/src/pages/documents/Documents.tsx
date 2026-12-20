@@ -1,6 +1,6 @@
 import { VerificationInbox } from './Verification';
 import { CloudUploadOutlined, DashboardOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileSearchOutlined, InboxOutlined, MoreOutlined, SearchOutlined } from '@ant-design/icons';
-import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Input, InputNumber, Modal, Select, Switch, Table, Tag, Tooltip, Upload, type UploadFile } from 'antd';
+import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Grid, Input, InputNumber, Modal, Select, Switch, Table, Tag, Tooltip, Upload, type UploadFile } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -211,12 +211,12 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
         )}
         <Form.Item
           name="autoExtract"
-          label="AI tự đề xuất chỉ tiêu từ văn bản này"
+          label="Đề xuất chỉ tiêu từ văn bản"
+          tooltip="Tắt nếu chỉ lưu để tra cứu; có thể trích xuất sau"
           valuePropName="checked"
           className="span-2"
-          extra="Tải quyết định giao chỉ tiêu của phường và phụ lục kèm theo nếu có. Tắt tùy chọn này khi chỉ cần lưu và tra cứu văn bản."
         >
-          <Switch />
+          <Switch checkedChildren="Có" unCheckedChildren="Không" />
         </Form.Item>
       </Form>
     </Modal>
@@ -224,6 +224,7 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
 }
 
 export default function Documents() {
+  const mobile = !Grid.useBreakpoint().md;
   const user = useMe();
   const navigate = useNavigate();
   const { message, modal } = App.useApp();
@@ -264,7 +265,7 @@ export default function Documents() {
   return (
     <Page
       title="Kho văn bản"
-      meta={list.data && <span>{num(list.data.length)} văn bản</span>}
+      tags={list.data && <span className="page-count">{num(list.data.length)}</span>}
       extra={
         <>
           <Button icon={<DashboardOutlined />} onClick={() => setQualityOpen(true)}>
@@ -285,7 +286,7 @@ export default function Documents() {
         <div className="table-filters">
           <FilterBar
             active={[status, departmentId].filter(Boolean).length}
-            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Trích yếu, số hiệu, tên tệp" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
+            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Tìm văn bản…" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
             filters={
               <>
                 <Select allowClear placeholder="Trạng thái" value={status} onChange={setStatus} options={(Object.keys(DOC_STATUS) as DocumentStatus[]).map(key => ({ value: key, label: DOC_STATUS[key].label }))} style={{ width: 160 }} />
@@ -301,7 +302,7 @@ export default function Documents() {
             rowKey="id"
             loading={list.isLoading}
             dataSource={rows}
-            scroll={{ x: 1100 }}
+            scroll={mobile ? undefined : { x: 1060 }}
             pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal: total => `${num(total)} văn bản` }}
             onRow={item => ({ onClick: () => navigate(`/admin/documents/${item.id}`), className: 'link-row' })}
             locale={{ emptyText: 'Chưa có văn bản' }}
@@ -309,13 +310,14 @@ export default function Documents() {
               {
                 title: 'Văn bản',
                 key: 'title',
-                render: (_, item) => <TitleCell title={item.title} sub={[item.docNumber, item.originalName].filter(Boolean).join(' · ')} to={`/admin/documents/${item.id}`} />,
+                sorter: (a, b) => a.title.localeCompare(b.title, 'vi'),
+                render: (_, item) => <TitleCell title={item.title} sub={mobile ? <Badge status={DOC_STATUS[item.status].badge} text={DOC_STATUS[item.status].label} /> : item.docNumber && !item.title.includes(item.docNumber) ? item.docNumber : undefined} to={`/admin/documents/${item.id}`} />,
               },
-              { title: 'Loại', dataIndex: 'docType', width: 120, render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
+              { title: 'Loại', hidden: mobile, dataIndex: 'docType', width: 120, render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
               {
-                title: 'Ban hành',
+                title: 'Ban hành', hidden: mobile,
                 key: 'issued',
-                width: 190,
+                width: 172,
                 render: (_, item) => (
                   <div className="cell-title">
                     <span style={{ color: 'var(--ioc-color-text)', fontSize: 13 }}>{item.issuedBy || '—'}</span>
@@ -324,7 +326,7 @@ export default function Documents() {
                 ),
               },
               {
-                title: 'Trạng thái',
+                title: 'Trạng thái', hidden: mobile,
                 dataIndex: 'status',
                 width: 150,
                 render: (value: DocumentStatus, item) => (
@@ -333,13 +335,13 @@ export default function Documents() {
                   </Tooltip>
                 ),
               },
-              { title: 'Đề xuất', dataIndex: 'candidateCount', width: 108, align: 'center', render: value => (value ? <Tag color="purple">{value}</Tag> : <span className="muted">0</span>) },
+              { title: 'Đề xuất', hidden: mobile, dataIndex: 'candidateCount', width: 108, align: 'center', render: value => (value ? <strong className="num">{value}</strong> : <span className="muted">0</span>) },
               {
-                title: 'Tải lên',
+                title: 'Tải lên', hidden: mobile,
                 key: 'uploaded',
-                width: 170,
+                width: 142,
                 render: (_, item) => (
-                  <Tooltip title={`${dateTime(item.createdAt)} · ${fileSize(item.size)}`}>
+                  <Tooltip title={`${item.originalName} · ${item.code} · ${dateTime(item.createdAt)} · ${fileSize(item.size)}`}>
                     <div className="cell-title">
                       <span style={{ color: 'var(--ioc-color-text)', fontSize: 13 }}>{item.uploadedBy.fullName}</span>
                       <span>{fromNow(item.createdAt)}</span>
@@ -349,7 +351,7 @@ export default function Documents() {
               },
               {
                 key: 'actions',
-                width: 52,
+                width: 64,
                 fixed: 'right',
                 render: (_, item) => (
                   <Dropdown

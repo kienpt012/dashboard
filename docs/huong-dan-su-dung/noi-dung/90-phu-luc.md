@@ -180,3 +180,11 @@ Lượt đọc, lượt trích xuất có trạng thái đang chờ, đang chạ
 | `Bị trả lại` | Mọi dòng bị trả lại |
 | `Đã ghi nhận` | Lãnh đạo UBND hoặc quản trị viên đã ghi nhận trực tiếp; số liệu đã ghi vào chỉ tiêu |
 | `Lỗi` | Lượt nhập không áp dụng được; tải phiếu mới và đối soát lại |
+
+#### Lượt lấy dữ liệu từ nguồn kết nối (DL-05, DL-06)
+
+| Kết quả | Ý nghĩa |
+|---|---|
+| `Đang chạy` | Hệ thống đang lấy dữ liệu; nguồn không nhận lượt khác cho tới khi xong |
+| `Thành công` | Đã lấy và kiểm tra xong; với `Chạy tay`, `Theo lịch` thì dữ liệu đã ghi vào bảng, với `Chạy thử` thì không ghi gì |
+| `Lỗi` | Không lấy được hoặc có bản ghi lỗi; bảng giữ nguyên. Khi bật `Lấy theo lịch`, hệ thống tự thử lại sau 15 phút, 30 phút, 1 giờ… (tối đa 6 giờ), hoặc muộn hơn nếu nguồn báo thời điểm gọi lại |

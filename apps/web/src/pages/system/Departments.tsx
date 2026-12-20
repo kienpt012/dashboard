@@ -119,7 +119,7 @@ export default function Departments() {
   return (
     <Page
       title={isGlobal(user) ? 'Phòng ban' : 'Thông tin phòng'}
-      meta={list.data && <span>{num(list.data.length)} đơn vị</span>}
+      tags={list.data && <span className="page-count">{num(list.data.length)}</span>}
       extra={
         admin && (
           <Button type="primary" icon={<PlusOutlined />} onClick={() => setEditing(null)}>
@@ -160,12 +160,11 @@ export default function Departments() {
                 render: (_, item) => (
                   <TitleCell
                     title={
-                      <span className="dept-tag">
+                      <span className="dept-tag" title={[item.code, item.shortName].filter(Boolean).join(' · ')}>
                         <i style={{ background: item.color }} />
                         <span className="dept-name">{item.name}</span>
                       </span>
                     }
-                    sub={[item.code, item.shortName].filter(Boolean).join(' · ')}
                   />
                 ),
               },

@@ -3,14 +3,15 @@ import { EditOutlined } from '@ant-design/icons';
 import { Avatar, Button, Card, Descriptions, Flex, Form, Input, InputNumber, Modal, Select, Space, Tag, Timeline, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { NoData } from '@/components/States';
+import { docRefText } from '@/components/DocRef';
 import { LegalBasis } from '@/components/LegalBasis';
 import { TargetSource } from '@/components/TargetSource';
-import { DeptTag } from '@/components/Tags';
+import { ChevronDown, Database, Files, UserRound, UserRoundPlus } from 'lucide-react';
 import { http } from '@/lib/api';
 import { dateTime, fromNow, msUntil, until } from '@/lib/format';
 import { initials } from '@/lib/roles';
 import type { ExplanationRequest } from '@/types/domain';
-import { useDossier, useDossierRun } from './context';
+import { eventLabel, useDossier, useDossierRun } from './context';
 
 export type PeopleAction = 'assign' | 'transfer' | 'return';
 
@@ -184,7 +185,8 @@ export function ResponsibilityCard({ onAction }: { onAction: (action: PeopleActi
   const { d, me } = useDossier();
   const p = d.permissions;
   return (
-    <Card title="Trách nhiệm" size="small" className="side-card">
+    <section className="dossier-people">
+      <h2>Phân công</h2>
       <Flex gap={12} align="center" className="person">
         {d.assignee ? (
           <>
@@ -203,9 +205,10 @@ export function ResponsibilityCard({ onAction }: { onAction: (action: PeopleActi
             </div>
           </>
         ) : (
-          <Typography.Text type="warning" strong>
-            Chưa giao người phụ trách
-          </Typography.Text>
+          <>
+            <span className="dossier-missing-person"><UserRound size={20} /></span>
+            <Typography.Text>Chưa có người phụ trách</Typography.Text>
+          </>
         )}
       </Flex>
       <Descriptions
@@ -213,7 +216,6 @@ export function ResponsibilityCard({ onAction }: { onAction: (action: PeopleActi
         column={1}
         className="side-desc" colon={false}
         items={[
-          { label: 'Phòng chủ trì', children: <DeptTag name={d.department.name} color={d.department.color} /> },
           ...(d.managers.length
             ? [
                 {
@@ -243,7 +245,7 @@ export function ResponsibilityCard({ onAction }: { onAction: (action: PeopleActi
       {(p.canAssign || p.canTransfer || p.canReturn) && !d.isArchived && (
         <Flex gap={8} wrap style={{ marginTop: 12 }}>
           {p.canAssign && (
-            <Button size="small" type="primary" onClick={() => onAction('assign')}>
+            <Button type="default" block icon={<UserRoundPlus size={16} />} onClick={() => onAction('assign')}>
               {d.assignee ? 'Giao lại' : 'Giao chuyên viên'}
             </Button>
           )}
@@ -259,7 +261,7 @@ export function ResponsibilityCard({ onAction }: { onAction: (action: PeopleActi
           )}
         </Flex>
       )}
-    </Card>
+    </section>
   );
 }
 
@@ -267,7 +269,7 @@ export function ExplanationsCard({ onRequest }: { onRequest: () => void }) {
   const { d } = useDossier();
   const [responding, setResponding] = useState<ExplanationRequest | null>(null);
   const open = d.explanationRequests.find(item => item.status === 'OPEN');
-  if (!d.explanationRequests.length && !d.permissions.canRequestExplanation) return null;
+  if (!d.explanationRequests.length) return null;
   return (
     <Card
       title="Giải trình"
@@ -283,7 +285,6 @@ export function ExplanationsCard({ onRequest }: { onRequest: () => void }) {
         )
       }
     >
-      {d.explanationRequests.length ? (
         <Flex vertical gap={12}>
           {d.explanationRequests.map(item => {
             const late = item.status === 'OPEN' && msUntil(item.dueAt) < 0;
@@ -317,9 +318,6 @@ export function ExplanationsCard({ onRequest }: { onRequest: () => void }) {
             );
           })}
         </Flex>
-      ) : (
-        <Typography.Text type="secondary">Chưa có yêu cầu giải trình</Typography.Text>
-      )}
       <RespondModal request={responding} onClose={() => setResponding(null)} />
     </Card>
   );
@@ -348,22 +346,16 @@ export function SourceCard() {
     { label: d.kind === 'TASK' ? 'Báo cáo kết quả' : 'Hạn báo cáo', value: d.kind === 'TASK' ? 'Khi có tiến triển' : `Ngày ${d.reportDueDay ?? 20} tháng cuối kỳ` },
   ].filter(row => row.value);
   return (
-    <Card
-      title="Nguồn số liệu"
-      size="small"
-      className="side-card"
-      extra={
-        d.permissions.canEditSourceCard &&
-        !d.isArchived && (
-          <Button size="small" type="link" icon={<EditOutlined />} onClick={() => setEditing(true)}>
-            Sửa
-          </Button>
-        )
-      }
-    >
-      <Descriptions size="small" column={1} className="side-desc" colon={false} items={rows.map(row => ({ label: row.label, children: <span className="pre-line">{row.value}</span> }))} />
-      <SourceModal open={editing} onClose={() => setEditing(false)} />
-    </Card>
+    <details className="dossier-detail">
+      <summary><Database size={16} />Nguồn số liệu<ChevronDown size={15} /></summary>
+      <div>
+        <Descriptions size="small" column={1} className="side-desc" colon={false} items={rows.map(row => ({ label: row.label, children: <span className="pre-line">{row.value}</span> }))} />
+        {d.permissions.canEditSourceCard && !d.isArchived && (
+          <Button size="small" type="link" icon={<EditOutlined />} onClick={() => setEditing(true)}>Sửa nguồn số liệu</Button>
+        )}
+        <SourceModal open={editing} onClose={() => setEditing(false)} />
+      </div>
+    </details>
   );
 }
 
@@ -371,19 +363,27 @@ export function BasisCard() {
   const { d } = useDossier();
   const legal = d.legalBasis || d.framework?.legalBasis;
   return (
-    <Card title="Căn cứ" size="small" className="side-card">
+    <details className="dossier-detail">
+      <summary><Files size={16} />Căn cứ và văn bản<ChevronDown size={15} /></summary>
+      <div>
       <Descriptions
         size="small"
         column={1}
         className="side-desc" colon={false}
         items={[
+          ...(d.kind !== 'TASK' ? [{ label: 'Mã chỉ tiêu', children: <Typography.Text copyable={{ text: d.code, tooltips: ['Chép mã', 'Đã chép'] }}>{d.code}</Typography.Text> }] : []),
+          ...(d.standardCode ? [{ label: 'Mã chuẩn', children: d.standardCode }] : []),
+          ...(d.kind === 'TASK' && d.dispatchedByName ? [{ label: 'Phân việc', children: [d.dispatchedByName, d.dispatchedAt && dateTime(d.dispatchedAt)].filter(Boolean).join(' · ') }] : []),
+          ...(docRefText(d) ? [{ label: 'Đối chiếu', children: docRefText(d) }] : []),
           { label: 'Văn bản giao', children: <TargetSource targetId={d.id} targetTitle={d.title} canEdit={d.permissions.canEditSourceCard && !d.isArchived} /> },
           ...(legal ? [{ label: 'Căn cứ pháp lý', children: <LegalBasis text={legal} /> }] : []),
+          ...(d.framework?.maxScore ? [{ label: 'Điểm tối đa của bộ', children: d.framework.maxScore }] : []),
           ...(d.scoringRule ? [{ label: 'Thang chấm', children: <span className="pre-line">{d.scoringRule}</span> }] : []),
           ...(d.description ? [{ label: 'Mô tả', children: <span className="pre-line">{d.description}</span> }] : []),
         ]}
       />
-    </Card>
+      </div>
+    </details>
   );
 }
 
@@ -393,14 +393,14 @@ export function TimelineTab() {
   if (!d.workEvents.length) return <NoData text="Chưa có hoạt động" />;
   return (
     <div className="tab-body">
-      <Select allowClear aria-label="Loại hoạt động" placeholder="Loại hoạt động" value={action} onChange={setAction} options={[...new Map(d.workEvents.map(item => [item.action, { value: item.action, label: item.label }])).values()]} style={{ width: 280, maxWidth: '100%', marginBottom: 16 }} />
+      <Select allowClear aria-label="Loại hoạt động" placeholder="Loại hoạt động" value={action} onChange={setAction} options={[...new Map(d.workEvents.map(item => [item.action, { value: item.action, label: eventLabel(d, item) }])).values()]} style={{ width: 280, maxWidth: '100%', marginBottom: 16 }} />
       <Timeline
         items={d.workEvents.filter(item => !action || item.action === action).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(event => ({
           key: event.id,
           content: (
             <div className="timeline-item">
               <span>
-                <Tag color={activityColor(event.action)}>{event.label}</Tag><b>{event.actorName}</b>
+                <Tag color={activityColor(event.action)}>{eventLabel(d, event)}</Tag><b>{event.actorName}</b>
               </span>
               {event.note && <div className="secondary pre-line">{event.note}</div>}
               <div className="entry-meta">{dateTime(event.createdAt)}</div>

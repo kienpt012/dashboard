@@ -36,14 +36,14 @@ số epoch, learning rate và cách chia tập của bản v2 **chưa được l
 [experiments/README.md](experiments/README.md) để kết quả tái lập được.
 
 **Đo.** So model gốc `qwen3:4b-instruct-2507-q4_K_M` với bản v2 trên cùng đoạn, cùng prompt, cùng schema
-(`scripts/eval-extraction-model.ts`, D-041): văn bản thật có đáp án (`eval/sets/model-real-v1.json`) và tập tổng hợp giữ
+(`scripts/eval-extraction-model.ts`, D-044): văn bản thật có đáp án (`eval/sets/model-real-v1.json`) và tập tổng hợp giữ
 riêng (`eval/sets/model-synth-v1.json`). Kết quả: E-006 trong [experiments/README.md](experiments/README.md).
 
-**Dữ liệu cho lần huấn luyện tiếp.** Dữ liệu tổng hợp theo bố cục QĐ 333 dựng qua bộ chia đoạn production (D-042,
+**Dữ liệu cho lần huấn luyện tiếp.** Dữ liệu tổng hợp theo bố cục QĐ 333 dựng qua bộ chia đoạn production (D-045,
 [training/README.md](../training/README.md)) và dữ liệu thật xuất từ kết quả người duyệt (`scripts/export-training-data.ts`).
 Điều kiện chấp nhận bản mới giữ như §2: tách train/validation/test theo văn bản, F1 và độ đúng từng trường trên văn bản thật
 không giảm và tốt hơn rõ ở ít nhất một chỉ số; sau khi chạy thật thì theo dõi thêm tỷ lệ người duyệt phải sửa từng trường
-(D-044).
+(D-047).
 
 **Lưu ý khi đóng gói.** Khuôn hội thoại trong `Modelfile` phải khớp khuôn lúc huấn luyện: bản v2 được huấn luyện với lượt
 trả lời mở bằng `<|im_start|>assistant

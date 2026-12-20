@@ -1,19 +1,9 @@
-import {
-  BugOutlined,
-  DesktopOutlined,
-  LogoutOutlined,
-  MenuFoldOutlined,
-  MenuOutlined,
-  MenuUnfoldOutlined,
-  MoonOutlined,
-  SearchOutlined,
-  SettingOutlined,
-  SunOutlined,
-  UserOutlined,
-} from '@ant-design/icons';
-import { Avatar, Badge, Button, Drawer, Dropdown, Grid, Layout, Menu, Tooltip, type MenuProps } from 'antd';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { DesktopOutlined, LogoutOutlined, MoonOutlined, SunOutlined, UserOutlined } from '@ant-design/icons';
+import { ArrowUpRight, ChartColumn, ChevronDown, ClipboardList, Database, Menu, MessagesSquare, Moon, PanelLeft, Search, Settings, Sun } from 'lucide-react';
+import { Avatar, Button, Drawer, Dropdown, Grid, Layout, Tooltip, type MenuProps } from 'antd';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Link, Outlet, useLocation, useMatch, useNavigate } from 'react-router-dom';
+import { BrandMark } from '@/components/BrandMark';
 import { useLocality } from '@/app/locality';
 import { useMe } from '@/app/session';
 import { useThemeMode, type ThemeChoice } from '@/app/theme';
@@ -21,15 +11,14 @@ import { BackToTop } from '@/components/Scroll';
 import { ErrorBoundary, PageSkeleton } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
 import { session } from '@/lib/api';
-import { dateTime } from '@/lib/format';
-import { can, initials, isGlobal, roleLabel } from '@/lib/roles';
-import { navGroups, routeInfo } from '../nav';
+import type { Dossier } from '@/types/domain';
+import { APPROVERS, can, initials, isGlobal, roleLabel } from '@/lib/roles';
+import { navGroups, navItems, routeInfo, type NavItem } from '../nav';
 import { BugReport } from './BugReport';
 import { CommandPalette } from './CommandPalette';
 import { Jarvis, JarvisMark, type JarvisHandle, type JarvisVoiceState } from './Jarvis';
 import { Notifications } from './Notifications';
 import { PinToWorkspace } from '@/pages/workspace/PinToWorkspace';
-import type { DeskBriefingData } from '@/pages/workspace/desk-api';
 import './layout.css';
 
 const COLLAPSE_KEY = 'ioc_nav_collapsed';
@@ -45,10 +34,8 @@ function readCollapsed() {
 function Brand({ collapsed }: { collapsed?: boolean }) {
   const locality = useLocality();
   return (
-    <Link to="/admin" className={`brand${collapsed ? ' collapsed' : ''}`}>
-      <span className="brand-mark brand-mark-logo">
-        <img src="/logo.jpg" alt={locality.brandName} className="brand-logo-img" />
-      </span>
+    <Link to="/admin" aria-label={locality.brandName} className={`brand${collapsed ? ' collapsed' : ''}`}>
+      <BrandMark size={38} />
       {!collapsed && (
         <span className="brand-text">
           <strong>{locality.brandName}</strong>
@@ -60,106 +47,100 @@ function Brand({ collapsed }: { collapsed?: boolean }) {
 }
 
 function useCounts() {
+  const user = useMe();
+  const approvals = useApi<unknown[]>(can(user, APPROVERS) ? '/targets/pending-updates' : null, { refetchInterval: 120_000 });
   const feedback = useApi<{ received?: number; reopenRequested?: number }>('/feedbacks/stats', { refetchInterval: 120_000 });
-  const briefing = useApi<DeskBriefingData>('/workspace/briefing', { refetchInterval: 120_000 });
   return {
+    '/admin/approvals': approvals.data?.length ?? 0,
     '/admin/feedback': (feedback.data?.received ?? 0) + (feedback.data?.reopenRequested ?? 0),
-    '/admin/viec-cua-toi': briefing.data?.counts.work ?? 0,
-    '/admin/proposals': briefing.data?.counts.proposals ?? 0,
   } as Record<string, number>;
 }
 
-function NavMenu({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: () => void }) {
+const mainPaths = ['/admin', '/admin/dieu-hanh', '/admin/viec-cua-toi', '/admin/lich-lam-viec'];
+const sections = [
+  { name: 'Công tác', icon: ClipboardList },
+  { name: 'Chỉ tiêu', icon: ChartColumn },
+  { name: 'Dữ liệu', icon: Database },
+  { name: 'Người dân', icon: MessagesSquare },
+  { name: 'Hệ thống', icon: Settings },
+];
+
+function NavMenu({ collapsed, onNavigate, task }: { collapsed?: boolean; onNavigate?: () => void; task: boolean }) {
   const user = useMe();
-  const location = useLocation();
-  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const counts = useCounts();
   const scoped = !isGlobal(user);
+  const allowed = (item: NavItem) => can(user, item.roles);
+  const label = (item: NavItem) => (scoped && item.scopedLabel) || item.label;
+  const sectionPath = task ? '/admin/van-ban-chi-dao' : pathname;
+  const active = navItems.find(item => item.path === sectionPath || (item.path !== '/admin' && sectionPath.startsWith(item.path + '/')));
+  const groups = navGroups.map(({ items }, i) => ({
+    ...sections[i],
+    items: items.filter(item => allowed(item) && !item.hideInSidebar && !mainPaths.includes(item.path) && !item.standalone),
+  })).filter(group => group.items.length);
+  const current = groups.find(group => group.items.some(item => item === active))?.name;
+  const [expanded, setExpanded] = useState<string | undefined>(current ?? 'Chỉ tiêu');
+  useEffect(() => { if (current) setExpanded(current); }, [current, pathname]);
 
-  const selected = routeInfo(location.pathname, scoped).path;
-  const selectedKey = navGroups.flatMap(group => group.items).find(item => item.path !== '/admin' && selected.startsWith(item.path))?.path ?? selected;
-
-  const { items, activeSubmenu } = useMemo(() => {
-    let foundSubmenu: string | undefined;
-    const renderItem = (item: (typeof navGroups)[number]['items'][number]) => {
-      const label = (scoped && item.scopedLabel) || item.label;
-      const count = counts[item.path] ?? 0;
-      return {
-        key: item.path,
-        icon: item.icon,
-        label: (
-          <span className="menu-label">
-            <span>{label}</span>
-            {count > 0 && !collapsed && <Badge count={count} size="small" overflowCount={99} />}
-          </span>
-        ),
-        title: label,
-      };
-    };
-
-    const menuItems: MenuProps['items'] = navGroups
-      .map(group => {
-        const visible = group.items.filter(item => !item.hideInSidebar && can(user, item.roles));
-        const children: NonNullable<MenuProps['items']> = [];
-        const submenus = new Map<string, NonNullable<MenuProps['items']>>();
-
-        for (const item of visible) {
-          if (item.submenu) {
-            const subKey = `submenu:${group.label}:${item.submenu}`;
-            if (item.path === selectedKey) foundSubmenu = subKey;
-            let list = submenus.get(item.submenu);
-            if (!list) {
-              list = [];
-              submenus.set(item.submenu, list);
-              children.push({
-                key: subKey,
-                icon: <SettingOutlined />,
-                label: item.submenu,
-                children: list,
-              });
-            }
-            list.push(renderItem(item));
-          } else {
-            children.push(renderItem(item));
-          }
-        }
-
-        return {
-          type: 'group' as const,
-          key: group.label,
-          label: group.label,
-          children,
-        };
-      })
-      .filter(group => group.children.length > 0);
-
-    return { items: menuItems, activeSubmenu: foundSubmenu };
-  }, [user, scoped, counts, collapsed, selectedKey]);
-
-  const [openKeys, setOpenKeys] = useState<string[]>(() => (activeSubmenu ? [activeSubmenu] : []));
-  useEffect(() => {
-    if (activeSubmenu) {
-      setOpenKeys(prev => (prev.includes(activeSubmenu) ? prev : [...prev, activeSubmenu]));
-    }
-  }, [activeSubmenu]);
+  function link(item: NavItem, nested = false) {
+    const name = label(item);
+    const anchor = (
+      <Link
+        key={item.path}
+        className="nav-link"
+        aria-label={name}
+        aria-current={item === active ? 'page' : undefined}
+        to={item.path}
+        target={item.standalone ? '_blank' : undefined}
+        rel={item.standalone ? 'noopener' : undefined}
+        onClick={onNavigate}
+      >
+        {!nested && item.icon}
+        {!collapsed && <span>{name}</span>}
+        {!collapsed && counts[item.path] > 0 && <b className="nav-count">{counts[item.path]}</b>}
+        {!collapsed && item.standalone && <ArrowUpRight size={15} />}
+      </Link>
+    );
+    return collapsed ? <Tooltip key={item.path} title={name} placement="right">{anchor}</Tooltip> : anchor;
+  }
 
   return (
-    <Menu
-      mode="inline"
-      inlineCollapsed={collapsed}
-      items={items}
-      selectedKeys={[selectedKey]}
-      openKeys={collapsed ? undefined : openKeys}
-      onOpenChange={keys => {
-        if (!collapsed) setOpenKeys(keys as string[]);
-      }}
-      onClick={({ key }) => {
-        onNavigate?.();
-        if (key === '/trinh-chieu') window.open('/trinh-chieu', '_blank', 'noopener');
-        else navigate(key);
-      }}
-      className="side-menu"
-    />
+    <nav className={collapsed ? 'side-nav is-compact' : 'side-nav'} aria-label="Điều hướng chính">
+      <div className="sider-scroll">
+        {navItems.filter(item => allowed(item) && mainPaths.includes(item.path)).map(item => link(item))}
+        <div className="nav-divider" />
+        {groups.map(({ name, icon: Icon, items }) => {
+          const open = expanded === name;
+          const count = items.reduce((sum, item) => sum + (counts[item.path] || 0), 0);
+          const style = 'nav-link nav-heading' + (name === current ? ' current' : '');
+          if (collapsed) {
+            const menu = items.map(item => ({ key: item.path, icon: item.icon, label: <Link to={item.path}>{label(item)}</Link> }));
+            return (
+              <Dropdown key={name} placement="bottomLeft" trigger={['click', 'hover']} menu={{ items: menu, selectedKeys: [active?.path ?? ''] }}>
+                <button type="button" className={style} aria-label={name}><Icon size={19} /></button>
+              </Dropdown>
+            );
+          }
+          return (
+            <div key={name} className="nav-section">
+              <button type="button" className={style} aria-expanded={open} onClick={() => setExpanded(open ? undefined : name)}>
+                <Icon size={18} />
+                <span>{name}</span>
+                {!open && count > 0 && <b className="nav-count">{count}</b>}
+                <ChevronDown size={15} className="nav-chevron" />
+              </button>
+              <div className="nav-children" inert={!open}>
+                <div>{items.map(item => link(item, true))}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="nav-footer">
+        {navItems.filter(item => item.standalone && allowed(item)).map(item => link(item))}
+        <BugReport collapsed={collapsed} />
+      </div>
+    </nav>
   );
 }
 
@@ -195,12 +176,14 @@ export default function AdminLayout() {
   }, []);
   const copilotRef = useRef(copilot);
   copilotRef.current = copilot;
-  const [loadedAt, setLoadedAt] = useState(() => new Date());
-  const info = routeInfo(location.pathname, !isGlobal(user));
+  // Dùng kết quả của trang hồ sơ để chọn đúng nhóm điều hướng, không gọi thêm API.
+  const target = useMatch('/admin/targets/:id');
+  const record = useApi<Dossier>(target && `/targets/${target.params.id}/dossier`, { enabled: false });
+  const task = record.data?.kind === 'TASK';
+  const pageName = task ? 'Hồ sơ nhiệm vụ' : routeInfo(location.pathname, !isGlobal(user)).label;
 
   useEffect(() => {
     setDrawer(false);
-    setLoadedAt(new Date());
     window.scrollTo({ top: 0 });
   }, [location.pathname]);
 
@@ -237,8 +220,8 @@ export default function AdminLayout() {
   }, [location.state]);
 
   useEffect(() => {
-    document.title = `${info.label} · ${locality.brandName}`;
-  }, [info.label, locality.brandName]);
+    document.title = `${pageName} · ${locality.brandName}`;
+  }, [pageName, locality.brandName]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -301,29 +284,26 @@ export default function AdminLayout() {
           onClick: () => theme.setChoice(item.key),
         })),
       },
-      { key: 'bug-report', icon: <BugOutlined />, label: 'Góp ý, báo lỗi', onClick: () => window.dispatchEvent(new Event('ioc:open-bug-report')) },
       { type: 'divider' },
       { key: 'logout', icon: <LogoutOutlined />, label: 'Đăng xuất', danger: true, onClick: logout },
     ],
     selectedKeys: [`theme-${theme.choice}`],
   };
 
-  const siderWidth = collapsed ? 64 : 240;
+  const siderWidth = collapsed ? 72 : 248;
 
   return (
     <Layout className={`shell${isWorkspace ? ' shell-workspace' : ''}${isWorkspace && workspaceFocus ? ' shell-workspace-focus' : ''}`} hasSider>
       {!mobile && !(isWorkspace && workspaceFocus) && (
-        <Layout.Sider width={240} collapsedWidth={64} collapsed={collapsed} trigger={null} className="shell-sider" style={{ position: 'fixed', insetBlock: 0, insetInlineStart: 0 }}>
+        <Layout.Sider width={248} collapsedWidth={72} collapsed={collapsed} trigger={null} className="shell-sider" style={{ position: 'fixed', insetBlock: 0, insetInlineStart: 0 }}>
           <Brand collapsed={collapsed} />
-          <div className="sider-scroll">
-            <NavMenu collapsed={collapsed} />
-          </div>
+          <NavMenu task={task} collapsed={collapsed} />
         </Layout.Sider>
       )}
       {mobile && (
-        <Drawer placement="left" open={drawer} onClose={() => setDrawer(false)} size={272} closable={false} styles={{ body: { padding: 0 } }} className="shell-drawer">
+        <Drawer placement="left" open={drawer} onClose={() => setDrawer(false)} size={272} closable={false} styles={{ body: { padding: 0, display: 'flex', flexDirection: 'column' } }} className="shell-drawer">
           <Brand />
-          <NavMenu onNavigate={() => setDrawer(false)} />
+          <NavMenu task={task} onNavigate={() => setDrawer(false)} />
         </Drawer>
       )}
       <Layout style={{ marginInlineStart: mobile || (isWorkspace && workspaceFocus) ? 0 : siderWidth, transition: 'margin-inline-start 0.2s' }}>
@@ -331,39 +311,44 @@ export default function AdminLayout() {
           <Button
             type="text"
             className="head-btn"
-            icon={mobile ? <MenuOutlined /> : collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+            icon={mobile ? <Menu size={21} /> : <PanelLeft size={19} />}
             onClick={toggle}
             aria-label="Thu gọn hoặc mở rộng điều hướng"
           />
-          <button type="button" className="search-trigger" onClick={() => setPalette(true)}>
-            <SearchOutlined />
-            <span className="search-label">Tìm kiếm</span>
+          <button type="button" aria-label="Tìm kiếm" className="search-trigger" onClick={() => setPalette(true)}>
+            <Search size={17} />
+            <span className="search-label">Tìm trang, chỉ tiêu…</span>
             <kbd>Ctrl K</kbd>
           </button>
           <div className="head-actions">
-            {!isWorkspace && <PinToWorkspace key={user.id} title={info.label} />}
+            {!isWorkspace && <PinToWorkspace key={user.id} title={record.data?.title || pageName} />}
             <Tooltip title={voice === 'idle' ? 'Jarvis đang nghe — nói “Jarvis” để gọi (Ctrl J)' : 'Jarvis (Ctrl J)'}>
               <Button
                 type="text"
                 className={`head-btn jarvis-btn voice-${voice}${copilot ? ' on' : ''}`}
-                icon={<JarvisMark size={20} state={voice} />}
+                icon={<JarvisMark size={19} state={voice} />}
                 onClick={toggleJarvis}
                 aria-label="Jarvis"
-              />
+              >{screens.lg && 'Trợ lý'}</Button>
             </Tooltip>
-            <BugReport modalOnly />
+            <Tooltip title={theme.dark ? 'Giao diện sáng' : 'Giao diện tối'}>
+              <Button type="text" className="head-btn" aria-label="Đổi giao diện sáng tối"
+                icon={theme.dark ? <Sun size={19} /> : <Moon size={18} />}
+                onClick={() => theme.setChoice(theme.dark ? 'light' : 'dark')} />
+            </Tooltip>
             <Notifications />
             <Dropdown menu={userMenu} trigger={['click']} placement="bottomRight">
               <button type="button" className="user-chip" aria-label="Tài khoản">
-                <Avatar size={30} className="user-avatar">
+                <Avatar size={34} className="user-avatar">
                   {initials(user.fullName)}
                 </Avatar>
                 {screens.md && (
                   <span className="user-chip-text">
                     <strong>{user.fullName}</strong>
-                    <span>{roleLabel[user.role]}</span>
+                    {user.fullName !== roleLabel[user.role] && <span>{roleLabel[user.role]}</span>}
                   </span>
                 )}
+                {screens.md && <ChevronDown size={14} />}
               </button>
             </Dropdown>
           </div>
@@ -375,10 +360,6 @@ export default function AdminLayout() {
             </Suspense>
           </ErrorBoundary>
         </Layout.Content>
-        <footer className="screen-strip" aria-label="Định danh màn hình">
-          <span>{locality.brandName}</span>
-          <span>{dateTime(loadedAt)}</span>
-        </footer>
       </Layout>
       <CommandPalette
         open={palette}

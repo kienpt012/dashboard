@@ -129,13 +129,13 @@ liệu ra ngoài; nội dung văn bản là dữ liệu, không phải lệnh (c
 
 | Mục ở §2 | Đã làm | Còn lại |
 |---|---|---|
-| 1. Bộ đề, 3. ablation (phần model) | `scripts/eval-extraction-model.ts`: đo nhiều model trên cùng đoạn, cùng prompt, cùng cổng lọc; báo cáo recall/precision/F1, độ đúng đơn vị, số thứ tự, ký hiệu kế hoạch, chiều đánh giá, JSON hỏng, câu trích không khớp, giây/đoạn (D-041). Bộ đề `model-real-v1` (QĐ 015 + Điều 3 dự thảo 01, đáp án `eval/gold-v2/qd333-du-thao-01.json` do Claude soạn, **cần người rà**) và `model-synth-v1` (8 văn bản tổng hợp giữ riêng). | Thêm văn bản thật chưa dùng để train (Excel, scan, kế hoạch có nhiệm vụ); ablation cả quy trình (bỏ bộ đọc bảng, kiểm tra đủ mục, B10). |
+| 1. Bộ đề, 3. ablation (phần model) | `scripts/eval-extraction-model.ts`: đo nhiều model trên cùng đoạn, cùng prompt, cùng cổng lọc; báo cáo recall/precision/F1, độ đúng đơn vị, số thứ tự, ký hiệu kế hoạch, chiều đánh giá, JSON hỏng, câu trích không khớp, giây/đoạn (D-044). Bộ đề `model-real-v1` (QĐ 015 + Điều 3 dự thảo 01, đáp án `eval/gold-v2/qd333-du-thao-01.json` do Claude soạn, **cần người rà**) và `model-synth-v1` (8 văn bản tổng hợp giữ riêng). | Thêm văn bản thật chưa dùng để train (Excel, scan, kế hoạch có nhiệm vụ); ablation cả quy trình (bỏ bộ đọc bảng, kiểm tra đủ mục, B10). |
 | 2. Mâu thuẫn tài liệu fine-tune | Sửa `AI_MODEL_STRATEGY.md` §3, `THESIS_CONTRIBUTION.md`; cấu hình LoRA v2 ghi theo `adapter_config.json`. Kết quả trước/sau: E-006 trong `docs/experiments/README.md`. | Ghi dữ liệu, số epoch, learning rate, cách chia tập của bản v2 (không có trong kho mã). |
-| 5. Tỷ lệ sửa theo trường (RQ4) | `GET /documents/quality` trả `corrections`; trang Chất lượng hiện bảng "Người duyệt phải sửa" theo trường và nguồn (D-044). | Cần dữ liệu duyệt thật để có số. |
+| 5. Tỷ lệ sửa theo trường (RQ4) | `GET /documents/quality` trả `corrections`; trang Chất lượng hiện bảng "Người duyệt phải sửa" theo trường và nguồn (D-047). | Cần dữ liệu duyệt thật để có số. |
 | 9. Qwen hỏng mọi đoạn vì lỗi khác | Quá nửa số đoạn hỏng thì ghi chú mở đầu "Kết quả chưa đáng tin…", `stats.degraded`, chữ đỏ ở Lượt xử lý. | — |
-| 13. Vòng phản hồi dữ liệu huấn luyện | `scripts/export-training-data.ts` xuất mẫu từ đoạn đã duyệt hết (giá trị sau khi sửa, bỏ đề xuất bị loại), tách train/test theo văn bản (D-042). | Dòng OCR đã sửa chưa gom thành đáp án OCR. |
-| (mới) Dữ liệu huấn luyện | `scripts/generate-training-data.ts`: 832 mẫu train, 101 mẫu val theo bố cục QĐ 333, qua bộ chia đoạn production; hướng dẫn huấn luyện ở `training/README.md` (D-042). | Huấn luyện bản v3 trên máy có GPU rồi đo lại bằng hai bộ đề. |
-| (mới) Câu đầu mục lặp phần căn cứ | Bộ chia đoạn không nhận đoạn "Căn cứ…", "Theo đề nghị…" làm câu đầu mục (D-043). | — |
+| 13. Vòng phản hồi dữ liệu huấn luyện | `scripts/export-training-data.ts` xuất mẫu từ đoạn đã duyệt hết (giá trị sau khi sửa, bỏ đề xuất bị loại), tách train/test theo văn bản (D-045). | Dòng OCR đã sửa chưa gom thành đáp án OCR. |
+| (mới) Dữ liệu huấn luyện | `scripts/generate-training-data.ts`: 832 mẫu train, 101 mẫu val theo bố cục QĐ 333, qua bộ chia đoạn production; hướng dẫn huấn luyện ở `training/README.md` (D-045). | Huấn luyện bản v3 trên máy có GPU rồi đo lại bằng hai bộ đề. |
+| (mới) Câu đầu mục lặp phần căn cứ | Bộ chia đoạn không nhận đoạn "Căn cứ…", "Theo đề nghị…" làm câu đầu mục (D-046). | — |
 | (mới) Khuôn hội thoại khác lúc huấn luyện | `Modelfile` chèn khối `<think>` rỗng mà lúc huấn luyện không có; tạo `qwen3-chitieu:v2-tmpl` để đo. | Đổi `Modelfile` nếu E-006 cho thấy khuôn khớp tốt hơn. |
 
 Chưa làm: đọc số thực hiện từ báo cáo (7), đo bóc nhiệm vụ (8), tự nối chỉ tiêu cha (10), đánh giá theo ký hiệu ngưỡng (11),

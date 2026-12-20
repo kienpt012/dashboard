@@ -4,9 +4,8 @@ import './background.css';
 
 export { EXTRA_WALLPAPERS } from './catalog';
 
-// Adapted from claude/ioc-system-redesign-54cca5-qubd0m (0b86aa8), desk/background/presets.tsx.
 // Hình nền CSS/SVG: nhẹ, nét ở mọi độ phân giải và không cần mạng.
-// Colours and composition are tuned for the workspace's dark glass panels.
+// Màu và bố cục chỉnh cho các tấm kính tối của bàn làm việc.
 function seeded(seed: number) {
   let state = seed >>> 0;
   return () => {

@@ -1,10 +1,9 @@
-import { ReloadOutlined } from '@ant-design/icons';
+import { CheckCircleOutlined, FileSearchOutlined, FormOutlined, ReloadOutlined } from '@ant-design/icons';
 import { Button, Result, Skeleton } from 'antd';
-import { localityTitle, useLocality } from '@/app/locality';
+import { Link } from 'react-router-dom';
 import { useThemeMode } from '@/app/theme';
 import { useApi } from '@/hooks/useApi';
 import { errorText } from '@/lib/api';
-import { date } from '@/lib/format';
 import { PublicRenderer, themeStyle } from '../public-site/Renderer';
 import type { PublicDashboardResponse } from '../public-site/types';
 import { PublicShell } from './PublicShell';
@@ -25,27 +24,32 @@ function HomeSkeleton() {
 
 /** Trang chủ dành cho người dân: dựng theo bản trang công khai đã công bố (hoặc bố cục mặc định). */
 export default function PublicHome() {
-  const locality = useLocality();
   const { dark } = useThemeMode();
   const page = useApi<PublicDashboardResponse>('/public/dashboard', { staleTime: 60_000 });
   const config = page.data?.config;
   const overview = page.data?.data.overview;
-  const unit = locality.configured ? localityTitle(locality) : locality.brandName;
+  const hasHeader = config?.settings.showHeader ?? true;
+  const services = (
+    <nav className="pub-services" aria-label="Dịch vụ dành cho người dân">
+      <Link to="/phan-anh"><FormOutlined /> Gửi phản ánh</Link>
+      <Link to="/phan-anh?tab=tra-cuu"><FileSearchOutlined /> <span>Tra cứu<span className="pub-service-detail"> phản ánh</span></span></Link>
+      <Link to="/phan-anh?tab=cong-khai"><CheckCircleOutlined /> <span>Kết quả<span className="pub-service-detail"> công khai</span></span></Link>
+    </nav>
+  );
 
   return (
     <PublicShell width={config?.theme.contentWidth} footer={config?.settings.showFooter ?? true}>
       <div className="pd-page" style={config ? themeStyle(config, dark) : undefined}>
-        {(config?.settings.showHeader ?? true) && (
+        {hasHeader ? (
           <section className="pd-hero">
             <div className="pub-container pd-hero-inner">
-              <div className="pd-hero-text">
-                <span className="pd-hero-unit">{unit}</span>
-                <h1>Công khai kết quả điều hành</h1>
-                {overview && <span className="pd-hero-year">Năm {overview.year}</span>}
-                {overview?.updatedAt && <span className="pd-hero-meta">Số liệu cập nhật ngày {date(overview.updatedAt)}</span>}
-              </div>
+              <span className="pd-hero-unit">Thông tin công khai</span>
+              <h1>Kết quả điều hành{overview && ` năm ${overview.year}`}</h1>
+              {services}
             </div>
           </section>
+        ) : (
+          <div className="pub-container pub-shortcuts">{services}</div>
         )}
         {page.error && !page.data ? (
           <div className="pub-container pd-page-body">

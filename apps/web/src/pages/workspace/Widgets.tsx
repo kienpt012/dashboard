@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Tooltip } from 'antd';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { STATUS, STATUS_ORDER } from '@/components/Tags';
 import { ArrowRightOutlined, CheckOutlined, CloudOutlined, DeleteOutlined, LeftOutlined, PauseOutlined, PlayCircleOutlined, PlusOutlined, ReloadOutlined, RightOutlined, ThunderboltOutlined } from '@ant-design/icons';
 import { useMe } from '@/app/session';
 import { Chart, type ChartOption } from '@/components/Chart';
@@ -10,7 +11,8 @@ import { errorText, http } from '@/lib/api';
 import { holidaysOn } from '@/lib/holidays';
 import { lunarLabel, solarToLunar, vietnamDateParts } from '@/lib/lunar';
 import { toggleCheck } from '@/lib/markdown';
-import type { MyWork, Overview } from '@/types/domain';
+import { useDeskOverview } from './useDeskOverview';
+import type { MyWork, TargetStatusKey } from '@/types/domain';
 import type { WorkspaceWidget } from './model';
 import { apiRows, calculateExpression, readJsonPath } from './widget-utils';
 import './widgets.css';
@@ -121,7 +123,7 @@ function NotesWidget({ widget, onChange }: Props) {
       ) : (
         <textarea aria-label="Nội dung ghi chú" placeholder="Nhập ghi chú…" value={value} maxLength={20_000} onChange={event => onChange({ ...widget.settings, text: event.target.value })} />
       )}
-      <div className="ws-widget-note-footer"><span>Ghi chú riêng · hỗ trợ Markdown</span><span>{value.length.toLocaleString('vi-VN')} ký tự</span></div>
+      <div className="ws-widget-note-footer"><span>Ghi chú riêng</span><span>{value.length.toLocaleString('vi-VN')} ký tự</span></div>
     </div>
   );
 }
@@ -195,19 +197,56 @@ function CalendarWidget({ widget }: Props) {
         <span>{selected}/{monthIndex + 1}{showLunar ? ` · Âm lịch ${lunarLabel(selectedDate)}` : ''}</span>
         {selectedHolidays.length > 0 && <strong>{selectedHolidays.map(item => item.name).join(' · ')}</strong>}
       </div>
-      <button type="button" className="ws-widget-text-btn" onClick={() => { setOffset(0); setSelectedDay(null); }}>Hôm nay · {today.day}/{today.month}/{today.year} · Giờ Việt Nam</button>
+      <button type="button" className="ws-widget-text-btn" onClick={() => { setOffset(0); setSelectedDay(null); }}>Hôm nay</button>
     </div>
   );
 }
 
 function IocWidget({ widget }: Props) {
-  const user = useMe();
   const year = bounded(widget.settings.year, new Date().getFullYear(), 2000, 2200);
-  const data = useQuery({ queryKey: ['workspace-ioc', user.id, year], queryFn: ({ signal }) => http.get<Overview>(`/ioc/overview?year=${year}`, signal), refetchInterval: 120_000 });
+  const data = useDeskOverview(year);
   const totals = data.data?.totals;
-  const chart = useMemo<ChartOption>(() => ({ tooltip: { trigger: 'item', renderMode: 'richText' }, series: [{ type: 'pie', stillShowZeroSum: false, radius: ['72%', '90%'], center: ['50%', '50%'], label: { show: false }, padAngle: 3, itemStyle: { borderRadius: 5 }, data: totals ? [{ name: 'Hoàn thành', value: totals.completed, itemStyle: { color: '#7bddae' } }, { name: 'Đúng tiến độ', value: totals.onTrack, itemStyle: { color: '#7ebaff' } }, { name: 'Có rủi ro', value: totals.atRisk, itemStyle: { color: '#f6cd79' } }, { name: 'Quá hạn', value: totals.overdue, itemStyle: { color: '#f28ea6' } }, { name: 'Chưa bắt đầu', value: totals.notStarted, itemStyle: { color: '#6a728c' } }] : [] }] }), [totals]);
+  const navigate = useNavigate();
+  const counts = useMemo<Record<TargetStatusKey, number>>(() => ({
+    COMPLETED: totals?.completed ?? 0, ON_TRACK: totals?.onTrack ?? 0, AT_RISK: totals?.atRisk ?? 0,
+    OVERDUE: totals?.overdue ?? 0, NOT_STARTED: totals?.notStarted ?? 0,
+  }), [totals]);
+  const chart = useMemo<ChartOption>(() => ({
+    animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    animationDuration: 450,
+    tooltip: { trigger: 'item', renderMode: 'richText', confine: true },
+    series: [{
+      type: 'pie', stillShowZeroSum: false, radius: ['74%', '92%'], label: { show: false },
+      padAngle: 2, itemStyle: { borderRadius: 3 }, emphasis: { scaleSize: 3 },
+      data: STATUS_ORDER.filter(key => counts[key]).map(key => ({
+        name: STATUS[key].label, value: counts[key], itemStyle: { color: STATUS[key].hex },
+      })),
+    }],
+  }), [counts]);
+  const destination = (key: TargetStatusKey) => `/admin/targets?group=performance&status=${key}&year=${year}`;
   if (!totals) return <State error={Boolean(data.error)}>{data.error ? <>{errorText(data.error)}<button type="button" className="ws-widget-text-btn" onClick={() => void data.refetch()}>Thử lại</button></> : 'Đang tải số liệu điều hành…'}</State>;
-  return <div className="ws-widget-ioc"><div className="ws-widget-line"><span className="ws-widget-live"><i />{data.data?.scope === 'department' ? 'Phạm vi phòng ban' : 'Dữ liệu điều hành'} · {year}</span><Refresh loading={data.isFetching} onClick={() => void data.refetch()} /></div><div className="ws-widget-ioc-main"><div className="ws-widget-ioc-donut"><Chart option={chart} height={158} /><div><strong>{Math.round(totals.progress)}<small>%</small></strong><span>tiến độ chung</span></div></div><div className="ws-widget-ioc-stats"><div><i style={{ background: '#7bddae' }} /><span>Hoàn thành</span><b>{totals.completed}</b></div><div><i style={{ background: '#7ebaff' }} /><span>Đúng tiến độ</span><b>{totals.onTrack}</b></div><div><i style={{ background: '#f6cd79' }} /><span>Có rủi ro</span><b>{totals.atRisk}</b></div><div><i style={{ background: '#f28ea6' }} /><span>Quá hạn</span><b>{totals.overdue}</b></div></div></div><div className="ws-widget-ioc-bottom"><span><b>{totals.targets}</b> chỉ tiêu theo dõi</span><Link to="/admin/dieu-hanh">Mở điều hành <ArrowRightOutlined /></Link></div>{data.error && <small className="ws-widget-error">Làm mới thất bại: {errorText(data.error)}</small>}</div>;
+  return <div className="ws-widget-ioc">
+    {totals.targets ? <div className="ws-widget-ioc-main">
+      <div className="ws-widget-ioc-donut">
+        <Chart option={chart} height={178} onClick={({ name }) => {
+          const key = STATUS_ORDER.find(status => STATUS[status].label === name);
+          if (key) navigate(destination(key));
+        }} />
+        <div><strong>{Math.round(totals.progress)}%</strong><span>Tiến độ chung</span></div>
+      </div>
+      <div className="ws-widget-ioc-stats">
+        {STATUS_ORDER.map(key => <Link key={key} to={destination(key)}>
+          <i style={{ background: STATUS[key].hex }} /><span>{STATUS[key].label}</span><b>{format(counts[key])}</b>
+        </Link>)}
+      </div>
+    </div> : <State>Chưa có chỉ tiêu</State>}
+    <div className="ws-widget-ioc-bottom">
+      <Refresh loading={data.isFetching} onClick={() => void data.refetch()} />
+      <span>{format(totals.targets)} chỉ tiêu{data.data?.scope === 'department' ? ' của phòng' : ''} · {year}</span>
+      <Link to={`/admin/dieu-hanh?year=${year}`}>Chi tiết <ArrowRightOutlined /></Link>
+    </div>
+    {data.error && <small className="ws-widget-error">Làm mới thất bại: {errorText(data.error)}</small>}
+  </div>;
 }
 
 function WorkWidget({ widget }: Props) {
@@ -313,15 +352,15 @@ export function WidgetSettings({ widget, onChange }: Props) {
     case 'clock': fields = <><Field label="Múi giờ"><select value={text(settings.timezone, 'Asia/Ho_Chi_Minh')} onChange={event => patch({ timezone: event.target.value })}>{[['Asia/Ho_Chi_Minh', 'Việt Nam'], ['Asia/Tokyo', 'Tokyo'], ['Asia/Singapore', 'Singapore'], ['Asia/Shanghai', 'Bắc Kinh'], ['Europe/London', 'London'], ['Europe/Paris', 'Paris'], ['America/New_York', 'New York'], ['America/Los_Angeles', 'Los Angeles'], ['Australia/Sydney', 'Sydney'], ['UTC', 'UTC']].map(([value, label]) => <option value={value} key={value}>{label}</option>)}</select></Field><label className="ws-settings-check"><input type="checkbox" checked={Boolean(settings.hour12)} onChange={event => patch({ hour12: event.target.checked })} />Định dạng 12 giờ</label></>; break;
     case 'weather': fields = <><Field label="Tên địa điểm">{input('city', 'Lái Thiêu')}</Field><div className="ws-settings-two"><Field label="Vĩ độ">{numericInput('latitude', 10.905, -90, 90, 0.001)}</Field><Field label="Kinh độ">{numericInput('longitude', 106.699, -180, 180, 0.001)}</Field></div><p className="ws-settings-hint">Dự báo thực tế từ Open-Meteo, làm mới mỗi 15 phút.</p><div className="ws-settings-presets">{[{ city: 'Lái Thiêu', latitude: 10.905, longitude: 106.699 }, { city: 'TP. Hồ Chí Minh', latitude: 10.823, longitude: 106.63 }, { city: 'Hà Nội', latitude: 21.028, longitude: 105.834 }, { city: 'Đà Nẵng', latitude: 16.054, longitude: 108.202 }].map(city => <button type="button" key={city.city} onClick={() => patch(city)}>{city.city}</button>)}</div></>; break;
     case 'focus': fields = <div className="ws-settings-two"><Field label="Thời gian tập trung (phút)">{numericInput('minutes', 25, 1, 180)}</Field><Field label="Nghỉ ngắn (phút)">{numericInput('breakMinutes', 5, 1, 60)}</Field></div>; break;
-    case 'ioc': case 'work': fields = <><Field label="Năm theo dõi">{numericInput('year', new Date().getFullYear(), 2000, 2200)}</Field><p className="ws-settings-hint">Số liệu được lấy từ IOC theo đúng quyền truy cập của tài khoản và làm mới mỗi 2 phút.</p></>; break;
-    case 'api': fields = <><button type="button" className="ws-settings-preset-button" onClick={() => patch({ url: PUBLIC_FORECAST, path: 'hourly', xKey: 'time', yKey: 'temperature_2m', display: 'line', unit: '°C', interval: 900 })}><PlusOutlined /> Dùng mẫu: Nhiệt độ Lái Thiêu trong ngày</button><Field label="Địa chỉ API JSON (HTTPS)" help="API công khai, phương thức GET. Không nhập khóa bí mật hoặc mã truy cập vào URL.">{input('url', '', 'https://api.example.com/data')}</Field><Field label="Kiểu hiển thị"><select value={text(settings.display, 'line')} onChange={event => patch({ display: event.target.value })}>{[['line', 'Biểu đồ đường'], ['bar', 'Biểu đồ cột'], ['pie', 'Biểu đồ tròn'], ['metric', 'Một chỉ số'], ['table', 'Bảng số liệu']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Field label="Đường dẫn dữ liệu" help="Ví dụ: data.items, hourly hoặc current.temperature_2m. Để trống để lấy toàn bộ JSON.">{input('path', '', 'data.items')}</Field>{settings.display !== 'metric' && <div className="ws-settings-two"><Field label="Khóa nhãn / trục X" help="Tên trường của từng dòng hoặc mảng nhãn.">{input('xKey', 'name')}</Field><Field label="Khóa số / trục Y" help="Tên trường số của từng dòng hoặc mảng số.">{input('yKey', 'value')}</Field></div>}<div className="ws-settings-two"><Field label="Đơn vị">{input('unit', '', '%, người, °C…')}</Field><Field label="Làm mới sau (giây)">{numericInput('interval', 300, 60, 86400)}</Field></div><p className="ws-settings-hint">Hỗ trợ mảng đối tượng, hai mảng song song hoặc đối tượng chứa số. Biểu đồ dùng tối đa 240 điểm; bảng hiển thị 50 dòng. Dữ liệu chỉ làm mới khi mở không gian này.</p></>; break;
-    case 'embed': fields = <><Field label="Địa chỉ trang web (HTTPS)">{input('url', '', 'https://example.com')}</Field><p className="ws-settings-hint">Trang được nhúng trong khung cô lập, hỗ trợ tiện ích tương tác. Một số website chặn nhúng hoặc yêu cầu đăng nhập; bạn có thể mở bằng liên kết bên dưới tiện ích.</p></>; break;
+    case 'ioc': case 'work': fields = <><Field label="Năm theo dõi">{numericInput('year', new Date().getFullYear(), 2000, 2200)}</Field><p className="ws-settings-hint">Theo quyền tài khoản · làm mới mỗi 2 phút</p></>; break;
+    case 'api': fields = <><button type="button" className="ws-settings-preset-button" onClick={() => patch({ url: PUBLIC_FORECAST, path: 'hourly', xKey: 'time', yKey: 'temperature_2m', display: 'line', unit: '°C', interval: 900 })}><PlusOutlined /> Dùng mẫu: Nhiệt độ Lái Thiêu trong ngày</button><Field label="Địa chỉ API JSON (HTTPS)" help="API công khai (GET), không chứa khóa bí mật">{input('url', '', 'https://api.example.com/data')}</Field><Field label="Kiểu hiển thị"><select value={text(settings.display, 'line')} onChange={event => patch({ display: event.target.value })}>{[['line', 'Biểu đồ đường'], ['bar', 'Biểu đồ cột'], ['pie', 'Biểu đồ tròn'], ['metric', 'Một chỉ số'], ['table', 'Bảng số liệu']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Field label="Đường dẫn dữ liệu" help="Ví dụ: data.items, hourly hoặc current.temperature_2m. Để trống để lấy toàn bộ JSON.">{input('path', '', 'data.items')}</Field>{settings.display !== 'metric' && <div className="ws-settings-two"><Field label="Khóa nhãn / trục X" help="Tên trường của từng dòng hoặc mảng nhãn.">{input('xKey', 'name')}</Field><Field label="Khóa số / trục Y" help="Tên trường số của từng dòng hoặc mảng số.">{input('yKey', 'value')}</Field></div>}<div className="ws-settings-two"><Field label="Đơn vị">{input('unit', '', '%, người, °C…')}</Field><Field label="Làm mới sau (giây)">{numericInput('interval', 300, 60, 86400)}</Field></div><p className="ws-settings-hint">Biểu đồ tối đa 240 điểm · bảng 50 dòng · làm mới khi mở không gian</p></>; break;
+    case 'embed': fields = <><Field label="Địa chỉ trang web (HTTPS)">{input('url', '', 'https://example.com')}</Field><p className="ws-settings-hint">Trang chặn nhúng: mở bằng liên kết dưới tiện ích</p></>; break;
     case 'countdown': fields = <><Field label="Tên sự kiện">{input('label', '', 'Một cột mốc đáng chờ đợi')}</Field><Field label="Ngày và giờ"><input type="datetime-local" value={text(settings.date).slice(0, 16)} onChange={event => patch({ date: event.target.value })} /></Field><p className="ws-settings-hint">Thời gian sử dụng múi giờ trên thiết bị của bạn.</p></>; break;
-    case 'notes': fields = <p className="ws-settings-hint">Viết trực tiếp rồi chọn Xem trước để đọc ghi chú đã định dạng. Dùng # cho tiêu đề, **chữ đậm**, _chữ nghiêng_, - [ ] cho việc cần làm và [tên](https://...) cho liên kết. Có thể đánh dấu việc ngay trong bản xem trước. Nội dung được lưu riêng theo tài khoản.</p>; break;
-    case 'tasks': fields = <p className="ws-settings-hint">Thêm, đánh dấu hoàn tất và dọn việc ngay trên tiện ích. Đây là danh sách riêng của bạn, tối đa 100 việc.</p>; break;
-    case 'calendar': fields = <><label className="ws-settings-check"><input type="checkbox" checked={settings.showLunar !== false} onChange={event => patch({ showLunar: event.target.checked })} />Hiện âm lịch Việt Nam</label><label className="ws-settings-check"><input type="checkbox" checked={settings.showHolidays !== false} onChange={event => patch({ showHolidays: event.target.checked })} />Đánh dấu ngày lễ, ngày kỷ niệm</label><p className="ws-settings-hint">Chọn một ngày để xem âm lịch và ngày lễ. Lịch dùng múi giờ Việt Nam (UTC+7); dấu ⁺ chỉ tháng âm lịch nhuận. Các mốc kỷ niệm không thay thế lịch nghỉ và nghỉ bù được công bố hằng năm.</p></>; break;
+    case 'notes': fields = <div className="ws-settings-syntax" aria-label="Định dạng ghi chú">{[['# ', 'Tiêu đề'], ['**…**', 'Đậm'], ['_…_', 'Nghiêng'], ['- [ ] ', 'Việc cần làm'], ['[tên](https://…)', 'Liên kết']].map(([code, label]) => <span key={label}><kbd>{code}</kbd>{label}</span>)}</div>; break;
+    case 'tasks': fields = <p className="ws-settings-hint">Danh sách riêng · tối đa 100 việc</p>; break;
+    case 'calendar': fields = <><label className="ws-settings-check"><input type="checkbox" checked={settings.showLunar !== false} onChange={event => patch({ showLunar: event.target.checked })} />Hiện âm lịch Việt Nam</label><label className="ws-settings-check"><input type="checkbox" checked={settings.showHolidays !== false} onChange={event => patch({ showHolidays: event.target.checked })} />Đánh dấu ngày lễ, ngày kỷ niệm</label><p className="ws-settings-hint">Giờ Việt Nam (UTC+7) · dấu ⁺ là tháng nhuận âm lịch</p></>; break;
     case 'my-targets': case 'target-chart': case 'alerts': case 'approvals': case 'departments': case 'feedback': case 'documents': case 'activity': case 'sent-notes': case 'agenda': case 'pins': case 'proposals': fields = <p className="ws-settings-hint">Dữ liệu theo quyền tài khoản, tự làm mới mỗi phút.</p>; break;
-    case 'calculator': fields = <p className="ws-settings-hint">Hỗ trợ cộng, trừ, nhân, chia, ngoặc và phần trăm. Có thể nhập bằng bàn phím và nhấn Enter để tính.</p>; break;
+    case 'calculator': fields = <div className="ws-settings-syntax" aria-label="Phép tính hỗ trợ">{['+', '−', '×', '÷', '( )', '%', 'Enter'].map(key => <span key={key}><kbd>{key}</kbd></span>)}</div>; break;
   }
   return <div className="ws-widget-settings">{fields}</div>;
 }

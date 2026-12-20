@@ -2,7 +2,7 @@ import { DeleteOutlined, DownloadOutlined, EditOutlined, FileExcelOutlined, Plus
 import { App, Button, Card, Checkbox, DatePicker, Descriptions, Form, Input, InputNumber, Modal, Popconfirm, Result, Select, Space, Table, Tabs, Tag, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
 import { serialColumn } from '@/components/Data';
 import { Page } from '@/components/Page';
@@ -10,8 +10,9 @@ import { LoadError, PageSkeleton } from '@/components/States';
 import { useAction, useApi } from '@/hooks/useApi';
 import { http } from '@/lib/api';
 import { dateTime, fromNow, num } from '@/lib/format';
-import { can, DATASET_ADMINS } from '@/lib/roles';
+import { ADMINS, can, DATASET_ADMINS } from '@/lib/roles';
 import type { DatasetColumn } from '@/types/domain';
+import { ConnectorTab, KIND_LABEL } from './connector';
 import { cellText, DatasetForm, downloadTemplate, ImportModal, TYPE_LABEL, useRecomputedNotice, type DatasetDetail as Detail, type Recomputed } from './shared';
 
 type Row = { id: string; data: Record<string, unknown>; version: number; createdAt?: string; updatedAt?: string; createdBy?: string | null; updatedBy?: string | null; readOnly?: boolean };
@@ -90,6 +91,7 @@ function RowModal({ dataset, row, open, onClose }: { dataset: Detail; row: Row |
 
 export default function DatasetDetail() {
   const { code = '' } = useParams();
+  const [search, setSearch] = useSearchParams();
   const user = useMe();
   const { message } = App.useApp();
   const notify = useRecomputedNotice();
@@ -122,6 +124,7 @@ export default function DatasetDetail() {
     );
 
   const editable = dataset.canEdit && !dataset.builtin;
+  const showConnector = !dataset.builtin && can(user, ADMINS);
   const columns = [
     serialColumn<Row>(page, PAGE),
     ...dataset.columns.map(column => ({
@@ -169,7 +172,16 @@ export default function DatasetDetail() {
     <Page
       breadcrumb={[{ label: 'Kho dữ liệu', to: '/admin/kho-du-lieu' }, { label: dataset.name }]}
       title={dataset.name}
-      tags={dataset.builtin ? <Tag>Dữ liệu hệ thống</Tag> : <Tag color="blue">Tự khai báo</Tag>}
+      tags={
+        <>
+          {dataset.builtin ? <Tag>Dữ liệu hệ thống</Tag> : <Tag color="blue">Tự khai báo</Tag>}
+          {dataset.connector && (
+            <Tooltip title={dataset.connector.scheduleEnabled ? 'Lấy dữ liệu theo lịch từ nguồn kết nối' : 'Lấy dữ liệu từ nguồn kết nối'}>
+              <Tag color="purple">{KIND_LABEL[dataset.connector.kind]}</Tag>
+            </Tooltip>
+          )}
+        </>
+      }
       meta={
         <>
           <span>{dataset.code}</span>
@@ -206,6 +218,8 @@ export default function DatasetDetail() {
     >
       <Card className="card-flush card-tabs">
         <Tabs
+          activeKey={search.get('tab') ?? 'rows'}
+          onChange={key => setSearch(key === 'rows' ? {} : { tab: key }, { replace: true })}
           items={[
             {
               key: 'rows',
@@ -264,6 +278,15 @@ export default function DatasetDetail() {
                 />
               ),
             },
+            ...(showConnector
+              ? [
+                  {
+                    key: 'ket-noi',
+                    label: 'Kết nối',
+                    children: <ConnectorTab code={dataset.code} />,
+                  },
+                ]
+              : []),
             {
               key: 'info',
               label: 'Thông tin',

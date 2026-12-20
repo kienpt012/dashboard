@@ -7,6 +7,7 @@ import { currentVietnamYear } from '../planning-date';
 import { explain, extractFeatures, type ForecastInput, historicalSamples, observationFromHistory } from './features';
 import { FEATURES, FEATURE_VERSION, fallbackModel, type LogisticModel, type Metrics, predict, trainLogistic } from './model';
 import { projectValue } from './projection';
+import { compareWarning, earlyWarning } from './warning';
 import type { HistoricalRow } from './history';
 
 export function assertForecastAdmin(actor: Pick<Actor, 'role'>) {
@@ -93,25 +94,29 @@ export class ForecastService {
   }
   private forecast(target: LoadedTarget, row: StoredModel, now: Date) {
     const input = inputFromTarget(target), model = deserialize(row), features = extractFeatures(input, now), probability = predict(model, features.x);
-    const risk = probability >= 0.7 ? 'HIGH' : probability >= 0.4 ? 'MEDIUM' : 'LOW';
+    const risk = probability >= 0.7 ? 'HIGH' : probability >= 0.4 ? 'MEDIUM' : 'LOW', projection = projectValue(input, now);
+    // Cảnh báo sớm dựa trên giá trị dự báo cuối kỳ; chỉ để tham khảo, không đổi tình trạng chính thức của chỉ tiêu.
+    const warning = earlyWarning(target, { ...projection, currentValue: features.currentValue });
     return { applicable: true, targetId: target.id, title: target.title, departmentId: target.departmentId, departmentName: target.department.name,
       ...docRef(target), documentNumber: docRef(target).docRef,
       unit: target.unit, targetValue: target.targetValue, currentValue: features.currentValue, direction: target.direction, dueDate: target.dueDate, probability, risk,
       observationCount: features.observations.length,
       riskLabel: risk === 'HIGH' ? 'Cao' : risk === 'MEDIUM' ? 'Trung bình' : 'Thấp',
-      ...projectValue(input, now), factors: explain(input, now, model), sourceLabel: sourceLabel(model, row?.trainedAt), model: modelInfo(row), generatedAt: now,
+      ...projection, warning, factors: explain(input, now, model), sourceLabel: sourceLabel(model, row?.trainedAt), model: modelInfo(row), generatedAt: now,
     };
   }
-  async list(actor: Actor, query: { year?: string; departmentId?: string; scope?: string; risk?: string; frameworkId?: string }, now = new Date()) {
+  async list(actor: Actor, query: { year?: string; departmentId?: string; scope?: string; risk?: string; warning?: string; frameworkId?: string }, now = new Date()) {
     const departmentId = await resolveReadDepartmentScope(this.prisma, actor, query.departmentId, query.scope), year = forecastYear(query.year);
     if (query.risk && !['LOW', 'MEDIUM', 'HIGH'].includes(query.risk)) throw new BadRequestException('Mức nguy cơ không hợp lệ');
+    if (query.warning && !['MISS', 'WATCH', 'ON_TRACK'].includes(query.warning)) throw new BadRequestException('Mức cảnh báo không hợp lệ');
     const [targets, model] = await Promise.all([
       this.prisma.target.findMany({ where: { year, isArchived: false, kind: { in: FORECAST_KINDS }, dueDate: { gt: now }, ...(departmentId ? { departmentId } : {}), ...(query.frameworkId ? { frameworkId: query.frameworkId } : {}) }, include: targetInclude }),
       this.prisma.forecastModel.findFirst({ orderBy: { trainedAt: 'desc' } }),
     ]);
     // Chưa có kỳ số liệu nào được duyệt thì không có gì để ngoại suy: không xếp hạng nguy cơ, chỉ báo số lượng.
     const all = targets.map(target => this.forecast(target, model, now));
-    const items = all.filter(row => row.observationCount > 0 && (!query.risk || row.risk === query.risk)).sort((a, b) => b.probability - a.probability || a.title.localeCompare(b.title, 'vi'));
+    const items = all.filter(row => row.observationCount > 0 && (!query.risk || row.risk === query.risk) && (!query.warning || row.warning.level === query.warning))
+      .sort((a, b) => compareWarning(a, b) || a.title.localeCompare(b.title, 'vi'));
     return { items, withoutData: all.filter(row => row.observationCount === 0).length, model: modelInfo(model), generatedAt: now };
   }
   async target(actor: Actor, id: string, now = new Date()) {

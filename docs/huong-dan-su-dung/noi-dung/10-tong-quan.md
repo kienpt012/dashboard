@@ -60,7 +60,7 @@ Bảng sau tóm tắt màn hình nào xuất hiện trong menu của từng vai 
 | Nhập số liệu Excel | ✓ | — | — | ✓ | ✓ | — |
 | Phản ánh, Phòng ban, Hồ sơ cá nhân | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Mô hình dự báo | ✓ | ✓ | — | — | — | — |
-| Trang công khai, Thiết lập địa phương, Tài khoản, Cấu hình, Ứng dụng công vụ, Nhật ký hệ thống, Góp ý – báo lỗi | ✓ | — | — | — | — | — |
+| Kết nối dữ liệu, Trang công khai, Thiết lập địa phương, Tài khoản, Cấu hình, Ứng dụng công vụ, Nhật ký hệ thống, Góp ý – báo lỗi | ✓ | — | — | — | — | — |
 
 > Giao diện chỉ ẩn những nút không có quyền; quyền cuối cùng luôn do máy chủ kiểm tra. Một số thao tác còn phụ thuộc
 > vai trò trong từng chỉ tiêu, ví dụ chỉ người đang phụ trách chỉ tiêu mới được chuyển việc hoặc trả việc.
@@ -72,7 +72,7 @@ Bảng sau tóm tắt màn hình nào xuất hiện trong menu của từng vai 
 #### Đăng nhập
 1. Mở địa chỉ khu vực quản trị, hoặc bấm `Cán bộ đăng nhập` ở góc phải cổng thông tin công khai.
 2. Nhập `Tên đăng nhập` và `Mật khẩu` do quản trị viên cấp.
-3. Bấm `Đăng nhập`. Hệ thống mở **Bàn làm việc** (DH-00, mục 2.1).
+3. Bấm `Đăng nhập`. Hệ thống mở **Bàn làm việc** (BLV-01, mục 2.1).
 
 Lần đăng nhập đầu tiên, hãy đổi mật khẩu tại **Hồ sơ cá nhân** (HT-07, mục 2.5). Mật khẩu phải có tối thiểu 10 ký tự, gồm chữ
 hoa, chữ thường, chữ số và ký tự đặc biệt.

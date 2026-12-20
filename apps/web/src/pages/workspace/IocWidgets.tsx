@@ -1,8 +1,8 @@
 import { activityColor } from '@/lib/activity';
-import { DocRef } from '@/components/DocRef';
+import { ArrowRight, CheckCheck, ChevronRight } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Button, Empty, Progress, Select, Tag } from 'antd';
+import { Button, Empty, Progress, Select, Tag, Tooltip } from 'antd';
 import { DeleteOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import { useMe } from '@/app/session';
@@ -12,7 +12,10 @@ import { StatusTag } from '@/components/Tags';
 import { errorText, http } from '@/lib/api';
 import { date, dateTime, num } from '@/lib/format';
 import { periodLabel } from '@/lib/periods';
-import type { Dossier, MyWork, Overview, TargetBrief } from '@/types/domain';
+import { useApi } from '@/hooks/useApi';
+import type { PendingUpdate } from '../approvals/PendingReviews';
+import { useDeskOverview } from './useDeskOverview';
+import type { Dossier, MyWork, TargetBrief } from '@/types/domain';
 import type { WorkspaceWidget } from './model';
 import type { DeskBriefingData } from './desk-api';
 import './ioc-widgets.css';
@@ -33,7 +36,7 @@ const noWork = <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa c�
 
 export function DepartmentWorkWidget() {
   const query = useData<DeskBriefingData>('/workspace/briefing');
-  return <Frame query={query}>{query.data?.systemNotes.length ? query.data.systemNotes.map(item => <Link className="ws-ioc-row" key={item.id} to={item.href ?? '/admin/viec-cua-toi'}><strong>{item.title}</strong><span>{item.status}</span><small>{item.assignee ? `${item.assignee.fullName} · ${item.assignee.username}` : 'Chưa giao người phụ trách'}</small></Link>) : noWork}</Frame>;
+  return <Frame query={query}>{query.data?.systemNotes.length ? query.data.systemNotes.map(item => <Link className="ws-ioc-row" key={item.id} to={item.href ?? '/admin/viec-cua-toi'}><strong>{item.title}</strong><span>{item.status}</span><small>{item.assignee ? item.assignee.fullName : 'Chưa giao người phụ trách'}</small></Link>) : noWork}</Frame>;
 }
 
 function TargetFigures({ item }: { item: TargetBrief }) {
@@ -43,7 +46,7 @@ function TargetFigures({ item }: { item: TargetBrief }) {
 
 export function MyTargetsWidget() {
   const query = useData<TargetBrief[]>('/targets?mine=true');
-  return <Frame query={query}>{query.data?.length ? query.data.map(item => <Link className="ws-ioc-row" key={item.id} to={`/admin/targets/${item.id}`}><strong>{item.title}</strong><DocRef value={item} /><TargetFigures item={item} /></Link>) : noWork}</Frame>;
+  return <Frame query={query}>{query.data?.length ? query.data.map(item => <Link className="ws-ioc-row" key={item.id} to={`/admin/targets/${item.id}`}><strong>{item.title}</strong><TargetFigures item={item} /></Link>) : noWork}</Frame>;
 }
 
 export function TargetChartWidget({ widget, onChange }: Props) {
@@ -61,28 +64,39 @@ export function TargetChartWidget({ widget, onChange }: Props) {
   </div>;
 }
 
-const alertLabel: Record<string, string> = { OVERDUE: 'Quá hạn', MISSING_REPORT: 'Thiếu báo cáo', AT_RISK: 'Có nguy cơ', EXPLANATION_OVERDUE: 'Quá hạn giải trình', STALLED: 'Chờ xử lý trách nhiệm', PROPOSAL_PENDING: 'Đề xuất chờ xử lý', UNASSIGNED: 'Chưa giao người' };
 export function OverviewWidget({ kind }: { kind: 'alerts' | 'departments' | 'activity' }) {
-  const query = useData<Overview>('/ioc/overview');
+  const query = useDeskOverview();
   const [action, setAction] = useState<string>();
   const data = query.data;
   const recent = (data?.recent ?? []).filter(item => !action || item.action === action).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  return <Frame query={query}>{kind === 'activity' && <Select allowClear aria-label="Loại hoạt động" placeholder="Loại hoạt động" value={action} onChange={setAction} options={[...new Map((data?.recent ?? []).map(item => [item.action, { value: item.action, label: item.label }])).values()]} />}{kind === 'departments' ? (data?.departments.length ? data.departments.map(item => <Link className="ws-ioc-row" key={item.id} to={`/admin/targets?departmentId=${item.id}`}><strong>{item.name}</strong><span>{item.completed}/{item.total} hoàn thành · {item.overdue} quá hạn</span><Progress size="small" percent={Math.max(0, Math.min(100, item.progress))} strokeColor={item.color} /></Link>) : noWork)
+  return <Frame query={query}>{kind === 'activity' && <Select allowClear aria-label="Loại hoạt động" placeholder="Loại hoạt động" value={action} onChange={setAction} options={[...new Map((data?.recent ?? []).map(item => [item.action, { value: item.action, label: item.label }])).values()]} />}{kind === 'departments' ? (data?.departments.length ? <div className="ws-dept-list">{[...data.departments].sort((a, b) => b.progress - a.progress).map(item => (
+      <Tooltip key={item.id} title={`${item.completed}/${item.total} hoàn thành · ${item.overdue} quá hạn`}>
+        <Link className="ws-dept" to={`/admin/targets?group=performance&departmentId=${item.id}&year=${data.year}`}>
+          <span>{item.name}</span><b>{Math.round(item.progress)}%</b>
+          <Progress size="small" showInfo={false} percent={Math.max(0, Math.min(100, item.progress))} strokeColor="var(--ioc-color-primary)" />
+        </Link>
+      </Tooltip>
+    ))}</div> : noWork)
     : kind === 'activity' ? (recent.length ? recent.map(item => <div className="ws-ioc-row" key={item.id}><div><Tag color={activityColor(item.action)}>{item.label}</Tag><time dateTime={item.createdAt}>{dateTime(item.createdAt)}</time></div>{item.target ? <Link to={`/admin/targets/${item.target.id}`}><strong>{item.target.title}</strong></Link> : item.candidate ? <Link to="/admin/proposals">{item.candidate.name}</Link> : null}<small>{item.actorName}</small></div>) : noWork)
-    : data?.alerts.length ? data.alerts.map((item, index) => <Link className="ws-ioc-row" key={`${item.targetId ?? item.candidateId ?? item.kind}-${index}`} to={item.targetId ? `/admin/targets/${item.targetId}` : item.candidateId ? '/admin/proposals' : '/admin/targets'}><strong>{item.title}</strong><span><Tag color={item.severity === 'critical' ? 'red' : 'orange'}>{alertLabel[item.kind] ?? 'Cần xử lý'}</Tag>{item.targetKind && <Tag color={item.targetKind === 'TASK' ? 'purple' : 'blue'}>{item.targetKind === 'TASK' ? 'Nhiệm vụ' : 'Chỉ tiêu'}</Tag>}{item.departmentName}<DocRef value={item} /></span></Link>) : noWork}</Frame>;
+    : data?.alerts.length ? data.alerts.map((item, index) => (
+      <Link className={`ws-alert ws-alert-${item.severity}`} key={`${item.targetId ?? item.candidateId ?? item.kind}-${index}`}
+        to={item.targetId ? `/admin/targets/${item.targetId}` : item.candidateId ? `/admin/proposals?id=${item.candidateId}` : '/admin/targets'}>
+        <i /><span>{item.title}</span><ChevronRight size={15} />
+      </Link>
+    )) : <div className="ws-widget-state"><CheckCheck size={24} />Không có cảnh báo</div>}</Frame>;
 }
 
 export function ApprovalWidget() {
   const user = useMe();
   const allowed = ['ADMIN', 'LEADER', 'MANAGER'].includes(user.role);
-  const query = useData<{ id: string; target: { id: string; title: string }; createdAt: string; canReview: boolean; autoApproveAt: string | null }[]>(allowed ? '/targets/pending-updates' : null);
+  const query = useApi<PendingUpdate[]>(allowed ? '/targets/pending-updates' : null, { refetchInterval: 60_000 });
   if (!allowed) return <div className="ws-widget-state">Không có quyền duyệt báo cáo</div>;
   const rows = query.data?.filter(item => item.canReview) ?? [];
-  return <Frame query={query}>{rows.length ? rows.map(item => <Link className="ws-ioc-row" key={item.id} to={`/admin/targets/${item.target.id}`}><strong>{item.target.title}</strong><span>Gửi {dateTime(item.createdAt)}</span>{item.autoApproveAt && <small>Tự thông qua {dateTime(item.autoApproveAt)}</small>}</Link>) : noWork}<Link to="/admin/approvals">Duyệt báo cáo</Link></Frame>;
+  return <Frame query={query}>{rows.length ? rows.map(item => <Link className="ws-ioc-row" key={item.id} to={`/admin/targets/${item.target.id}`}><strong>{item.target.title}</strong><span>Gửi {dateTime(item.createdAt)}</span>{item.autoApproveAt && <small>Tự thông qua {dateTime(item.autoApproveAt)}</small>}</Link>) : <div className="ws-widget-state"><CheckCheck size={27} />Không có báo cáo chờ duyệt</div>}<Link className="ws-widget-more" to="/admin/approvals">Duyệt báo cáo <ArrowRight size={14} /></Link></Frame>;
 }
 export function ProposalsWidget() {
   const query = useData<MyWork>('/my-work');
-  return <Frame query={query}>{query.data?.proposals.length ? query.data.proposals.map(item => <Link className="ws-ioc-row" key={item.id} to="/admin/proposals"><strong>{item.name}</strong><small>{item.responsibleDepartment?.name} · {dateTime(item.createdAt)}</small></Link>) : noWork}</Frame>;
+  return <Frame query={query}>{query.data?.proposals.length ? query.data.proposals.map(item => <Link className="ws-ioc-row" key={item.id} to={`/admin/proposals?id=${item.id}`}><strong>{item.name}</strong><small>{item.responsibleDepartment?.name} · {dateTime(item.createdAt)}</small></Link>) : noWork}</Frame>;
 }
 export function FeedbackWidget() {
   const query = useData<{ received: number; inProgress: number; pendingReview: number; overdue: number; dueSoon: number }>('/feedbacks/stats');
@@ -100,5 +114,5 @@ export function PinsWidget({ widget, onChange }: Props) {
   const [opened, setOpened] = useState<string | null>(null);
   const remove = (kind: string, id: string) => onChange({ ...widget.settings, items: pins.filter(item => item.kind !== kind || item.id !== id) });
   const unpin = (kind: string, id: string, title: string) => <Button type="text" size="small" icon={<DeleteOutlined />} aria-label={`Bỏ ghim ${title}`} onClick={() => remove(kind, id)} />;
-  return <><Frame query={query}>{query.data?.targets.map(item => <div className="ws-ioc-pin" key={item.id}><Link className="ws-ioc-row" to={`/admin/targets/${item.id}`}><strong>{item.title}</strong><DocRef value={item} /><TargetFigures item={item} /></Link>{unpin('target', item.id, item.title)}</div>)}{query.data?.documents.map(item => <div className="ws-ioc-pin" key={item.id}><button type="button" className="ws-ioc-row" onClick={() => setOpened(item.id)}><strong>{item.title}</strong><small>{item.docNumber}</small></button>{unpin('document', item.id, item.title)}</div>)}{!query.data?.targets.length && !query.data?.documents.length && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa có mục ghim" />}</Frame><DocumentViewer id={opened} onClose={() => setOpened(null)} /></>;
+  return <><Frame query={query}>{query.data?.targets.map(item => <div className="ws-ioc-pin" key={item.id}><Link className="ws-ioc-row" to={`/admin/targets/${item.id}`}><strong>{item.title}</strong><TargetFigures item={item} /></Link>{unpin('target', item.id, item.title)}</div>)}{query.data?.documents.map(item => <div className="ws-ioc-pin" key={item.id}><button type="button" className="ws-ioc-row" onClick={() => setOpened(item.id)}><strong>{item.title}</strong><small>{item.docNumber}</small></button>{unpin('document', item.id, item.title)}</div>)}{!query.data?.targets.length && !query.data?.documents.length && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa có mục ghim" />}</Frame><DocumentViewer id={opened} onClose={() => setOpened(null)} /></>;
 }

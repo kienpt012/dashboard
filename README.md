@@ -16,7 +16,9 @@ và bộ chỉ tiêu được chọn qua trình thiết lập, không viết c�
   55 chỉ tiêu thống kê cấp xã (Thông tư 148/2026/TT-BTC), mẫu KT-XH và chuyển đổi số (DTI) của TP.HCM.
 - **Hồ sơ chỉ tiêu ba phần**: chỉ đạo điều hành – thực hiện (số liệu theo kỳ, nguồn, minh chứng, giải trình) – đánh giá;
   chỉ tiêu cha–con; phiếu nguồn số liệu; dòng thời gian trách nhiệm.
-- **Kho dữ liệu** và **chỉ tiêu tự tính** bằng công thức khai báo, có dấu vết tới từng dòng dữ liệu; nhập Excel theo mẫu.
+- **Kho dữ liệu** và **chỉ tiêu tự tính** bằng công thức khai báo, có dấu vết tới từng dòng dữ liệu; nhập Excel theo mẫu;
+  **kết nối dữ liệu ngoài** — lấy số liệu theo chu kỳ từ LGSP (API đại diện, access token), API của hệ thống chuyên ngành
+  hoặc tệp JSON, XML, Excel, qua cùng bước kiểm tra với nhập Excel, có nhật ký kết nối.
 - **Văn bản chỉ đạo**: chương trình công tác, thông báo kết luận, kế hoạch… được phân rã thành nhiệm vụ giao cho phòng
   (người phân việc là lãnh đạo UBND hoặc Chánh Văn phòng tuỳ địa phương); bảng **việc theo tháng** của từng phòng, in được;
   thống kê thực hiện theo văn bản, phòng, tháng và xuất Excel.
@@ -36,7 +38,8 @@ và bộ chỉ tiêu được chọn qua trình thiết lập, không viết c�
 Tài liệu nghiệp vụ bản 2: [phân tích yêu cầu](docs/requirements/01-phan-tich-yeu-cau-khach-hang.md) ·
 [thiết kế](docs/requirements/02-thiet-ke-ioc-v2.md) · [góp ý sau báo cáo 10/2026](docs/requirements/05-gop-y-sau-bao-cao-2026-10.md) ·
 [quyết định D-009…D-039](docs/DECISIONS.md). Tài liệu theo mảng: [bàn làm việc số](docs/digital-workspace.md) ·
-[văn bản chỉ đạo](docs/van-ban-chi-dao.md) · [dự báo và quyền xem](docs/du-bao-va-quyen-xem.md).
+[văn bản chỉ đạo](docs/van-ban-chi-dao.md) · [dự báo và quyền xem](docs/du-bao-va-quyen-xem.md) ·
+[kết nối dữ liệu ngoài](docs/ket-noi-du-lieu.md).
 
 ## Cài đặt
 
@@ -66,7 +69,7 @@ Lần cài đầu mất khoảng 10 phút, chưa tính thời gian tải model. 
 
 ### Linux, macOS
 
-**Yêu cầu:** Docker Engine hoặc Docker Desktop có Compose v2.
+**Yêu cầu:** Docker Engine hoặc Docker Desktop có Compose v2.24 trở lên.
 
 ```bash
 git clone https://github.com/kienpt012/dashboard.git ioc && cd ioc
@@ -117,6 +120,15 @@ Mật khẩu: `DEMO_ADMIN_PASSWORD` (tài khoản `admin`) và `DEMO_USER_PASSWO
 4. Bộ chỉ tiêu riêng của tỉnh chưa có trong thư viện: tạo bộ mới ở **Bộ chỉ tiêu** rồi nhập chỉ tiêu, hoặc bổ sung một
    mẫu trong `apps/api/src/templates/` (xem các mẫu có sẵn và test `apps/api/test/ioc-v2.test.ts`).
 
+## Kết nối dữ liệu ngoài
+
+Bảng của Kho dữ liệu lấy được số liệu từ LGSP, API của hệ thống chuyên ngành hoặc tệp đặt trong thư mục `du-lieu-ket-noi`
+(đổi bằng `CONNECTOR_FILE_HOST_DIR`). Mật khẩu, khoá của tài khoản kết nối ghi trong `.env.connectors` (sao chép từ
+`.env.connectors.example`, không đưa vào Git), không lưu trong CSDL. Máy chủ nội bộ hoặc dùng http phải có trong
+`CONNECTOR_ALLOWED_HOSTS`. Sửa xong chạy `docker compose up -d api`, rồi khai báo nguồn ở thẻ **Kết nối** của bảng
+(quản trị viên); nhật ký các lượt lấy xem ở **Dữ liệu › Kết nối dữ liệu**. Hướng dẫn đầy đủ:
+[kết nối dữ liệu ngoài](docs/ket-noi-du-lieu.md).
+
 ## Địa chỉ
 
 | Thành phần | URL |
@@ -142,8 +154,9 @@ Máy khác trong mạng nội bộ truy cập qua `http://<IP-máy-chủ>:8080`;
 | `.\start-ioc.cmd -Yes` | Tự đồng ý các câu hỏi, trừ xoá dữ liệu |
 | `.\start-ioc.cmd -NoBrowser -NoPause` | Không mở trình duyệt, không chờ nhấn phím khi kết thúc |
 | `.\start-ioc.cmd -ResetData` | Xoá toàn bộ dữ liệu và khởi tạo lại; yêu cầu gõ tên dự án để xác nhận |
-| `.\stop-ioc.cmd` | Dừng IOC, Ollama và Docker Desktop; dữ liệu được giữ nguyên |
-| `.\stop-ioc.cmd -KeepDocker -KeepAI` | Chỉ dừng container IOC |
+| `.\stop-ioc.cmd` | Dừng toàn bộ: container IOC, tiến trình dev chạy từ thư mục dự án, Ollama, Docker Desktop và máy ảo WSL; báo RAM, GPU đã trả lại. Dữ liệu được giữ nguyên |
+| `.\stop-ioc.cmd -NoAutostart` | Như trên, đồng thời tắt tự chạy cùng Windows của Docker Desktop và Ollama (`start-ioc.cmd` vẫn tự mở khi cần) |
+| `.\stop-ioc.cmd -KeepDocker -KeepAI` | Chỉ dừng container IOC và tiến trình dev, để nguyên Docker và Ollama |
 
 Không dùng `docker compose down -v`: lệnh này xoá volume dữ liệu.
 
@@ -160,6 +173,33 @@ Không muốn tự cập nhật trong một lần chạy: `.\start-ioc.cmd -NoUp
 `.\start-ioc.cmd -ResetData` (xoá toàn bộ dữ liệu, hỏi xác nhận trước). Sau khi nâng cấp từ bản 1, vào **Thiết lập địa phương**
 để khai thông tin đơn vị nếu màn hình điều hành nhắc.
 
+### Sao lưu và chuyển sang máy khác
+
+Dữ liệu (tài khoản, chỉ tiêu, báo cáo, văn bản, minh chứng) nằm trong volume PostgreSQL của Docker, **không** nằm trong
+thư mục mã nguồn; tệp `.env` giữ mật khẩu CSDL và khoá bí mật. Sao lưu, chạy trong thư mục cài đặt khi IOC đang chạy:
+
+```powershell
+docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -Fc -f /tmp/ioc.dump "$POSTGRES_DB"'
+docker compose cp postgres:/tmp/ioc.dump .\backups\ioc-$(Get-Date -Format yyyyMMdd).dump
+```
+
+Chuyển sang máy khác:
+
+1. Sao lưu như trên. Chép cả thư mục cài đặt sang máy mới, **giữ nguyên `.env`** (mật khẩu phải khớp với bản sao lưu).
+2. Trên máy mới chạy `start-ioc.cmd`: trình khởi động cài Docker Desktop nếu thiếu và tạo CSDL trống có bộ dữ liệu mẫu.
+3. Khôi phục bản sao lưu (dừng API trước để không có kết nối nào đang mở):
+
+   ```powershell
+   docker compose stop api
+   docker compose cp .\backups\ioc-20261129.dump postgres:/tmp/ioc.dump
+   docker compose exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists /tmp/ioc.dump'
+   docker compose start api
+   ```
+
+Máy chỉ chạy bộ dữ liệu mẫu thì bỏ qua bước sao lưu, khôi phục: `start-ioc.cmd` tự nạp lại bộ mẫu. Không trỏ Docker Desktop
+của máy mới vào thư mục ổ đĩa ảo (`docker_data.vhdx`) của máy cũ; dùng bản sao lưu như trên. Thư mục mã nguồn nằm trên ổ
+cắm ngoài thì git trên máy mới có thể báo `dubious ownership`: chạy `git config --global --add safe.directory <đường-dẫn>`.
+
 ## Xử lý sự cố
 
 | Hiện tượng | Cách xử lý |
@@ -172,6 +212,8 @@ Không muốn tự cập nhật trong một lần chạy: `.\start-ioc.cmd -NoUp
 | API báo sai mật khẩu PostgreSQL | `POSTGRES_PASSWORD` phải khớp giá trị lúc tạo dữ liệu; nếu không cần dữ liệu cũ, chạy `start-ioc.cmd -ResetData` |
 | Clone lại và mất `.env` | Chạy `start-ioc.cmd`; cấu hình được khôi phục từ container cũ nếu container còn tồn tại |
 | Máy khác không đăng nhập được | Thêm `http://<IP>:<cổng>` vào `CORS_ORIGINS` trong `.env` rồi chạy lại |
+| Nguồn kết nối báo `HOST_NOT_ALLOWED` | Thêm tên máy chủ nguồn vào `CONNECTOR_ALLOWED_HOSTS` trong `.env`, chạy `docker compose up -d api` |
+| Nguồn kết nối báo thiếu biến `CONNECTOR_…` | Điền biến đó trong `.env.connectors`, chạy `docker compose up -d api` |
 
 ## Phát triển
 
@@ -179,13 +221,20 @@ Không muốn tự cập nhật trong một lần chạy: `.\start-ioc.cmd -NoUp
 
 ```powershell
 npm ci
-npm run db:generate
-npm run dev      # API và web (Vite, cổng 5173)
-npm test
+npm run db:generate      # bắt buộc sau mỗi lần cài gói
+npm run dev              # API và web (Vite, cổng 5173)
+npm test                 # kiểm thử API
+npm run test:workspace   # kiểm thử bàn làm việc, lịch âm, Markdown, Dockerfile
 npm run build
 ```
 
-Các bộ kiểm thử tích hợp `qa:access`, `qa:feedback`, `qa:import`, `qa:documents` cần API và PostgreSQL đang chạy.
+Các kịch bản `scripts/qa-*.mjs` (`npm run qa:access`, `qa:feedback`, `qa:import`, `qa:documents`, `qa:schedule`, `qa:desk`…)
+chạy trên API và PostgreSQL thật, chỉ với CSDL thử. `scripts/dev/` có công cụ tạo CSDL thử trong cụm Docker, nạp biến môi
+trường cho API dev và chụp màn hình có đăng nhập — xem [scripts/dev/README.md](scripts/dev/README.md). Trước khi gộp thay
+đổi lớn, dựng thử `docker build -f apps/web/Dockerfile .` và `docker build -f apps/api/Dockerfile .` vì CI không dựng image.
+
+Hướng dẫn sử dụng (`docs/huong-dan-su-dung/`) dựng bằng `python docs/huong-dan-su-dung/build.py --strict` (cần Python với
+`python-docx`, `Pillow`) rồi `docs/huong-dan-su-dung/xuat-pdf.ps1` để xuất PDF (cần Microsoft Word).
 
 ## Cấu trúc
 
@@ -194,7 +243,7 @@ apps/api    NestJS API, Prisma schema, migration, dữ liệu mẫu
 apps/web    Ứng dụng React
 deploy/     Script và cấu hình triển khai VPS
 docs/       Tài liệu kiến trúc, nghiệp vụ, vận hành
-scripts/    Trình khởi động Windows, kiểm thử tích hợp, triển khai
+scripts/    Trình khởi động Windows, kiểm thử tích hợp, công cụ phát triển (scripts/dev), triển khai
 ```
 
 Tài liệu: [mục lục](docs/README.md) · [kiến trúc](docs/ARCHITECTURE.md) · [nghiệp vụ](docs/NGHIEP_VU_HE_THONG.md) · [triển khai VPS](docs/DEPLOYMENT_VPS.md)

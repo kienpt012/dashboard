@@ -1,12 +1,20 @@
-import { AimOutlined, ApartmentOutlined, BellOutlined, CalendarOutlined, CheckSquareOutlined, ClockCircleOutlined, CloudOutlined, DashboardOutlined, FileTextOutlined, HourglassOutlined, InboxOutlined, LineChartOutlined, LinkOutlined, MessageOutlined, ProfileOutlined, PushpinOutlined, ScheduleOutlined, SendOutlined, ThunderboltOutlined, CalculatorOutlined } from '@ant-design/icons';
+import {
+  Bell, Building2, Calculator, CalendarDays, CalendarRange, ChartLine, ChartPie, CircleGauge,
+  ClipboardCheck, Clock, CloudSun, FilePlus2, Files, History, Hourglass, Inbox, Link, ListChecks,
+  MessageSquareText, NotebookPen, Pin, Send, SquareCheckBig, Target, Timer,
+} from 'lucide-react';
 import type { WidgetType } from './model';
 
 const icons = {
-  clock: ClockCircleOutlined, weather: CloudOutlined, notes: FileTextOutlined, tasks: CheckSquareOutlined,
-  focus: ThunderboltOutlined, calendar: CalendarOutlined, ioc: DashboardOutlined, work: ProfileOutlined,
-  api: LineChartOutlined, embed: LinkOutlined, calculator: CalculatorOutlined, countdown: HourglassOutlined,
-  'my-targets': AimOutlined, 'target-chart': LineChartOutlined, alerts: BellOutlined, approvals: InboxOutlined,
-  departments: ApartmentOutlined, feedback: MessageOutlined, documents: FileTextOutlined, activity: ScheduleOutlined,
-  'sent-notes': SendOutlined, agenda: CalendarOutlined, pins: PushpinOutlined, proposals: ProfileOutlined,
+  clock: Clock, weather: CloudSun, notes: NotebookPen, tasks: SquareCheckBig,
+  focus: Timer, calendar: CalendarDays, ioc: ChartPie, work: ListChecks,
+  api: ChartLine, embed: Link, calculator: Calculator, countdown: Hourglass,
+  'my-targets': Target, 'target-chart': CircleGauge, alerts: Bell, approvals: ClipboardCheck,
+  departments: Building2, feedback: MessageSquareText, documents: Files, activity: History,
+  'sent-notes': Send, agenda: CalendarRange, pins: Pin, proposals: FilePlus2,
 };
-export function WidgetIcon({ type }: { type: WidgetType }) { const Icon = icons[type]; return <Icon />; }
+
+export function WidgetIcon({ type }: { type: WidgetType }) {
+  const Icon = icons[type] ?? Inbox;
+  return <Icon size="1em" strokeWidth={1.8} />;
+}

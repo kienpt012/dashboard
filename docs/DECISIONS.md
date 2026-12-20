@@ -480,7 +480,67 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   Ảnh hưởng cả ba chỗ dùng `sectionKind`: lọc đoạn chặt ở phần nhiệm vụ, cờ "có thể là nhiệm vụ", và luật bỏ dòng nhắc lại.
 - **Rủi ro**: đề mục phần chỉ tiêu viết dài ("2. Về kinh tế - xã hội, phấn đấu đạt các chỉ tiêu sau") giờ theo đề mục cha.
 
-## D-040 · 2026-12-02 · Ngưỡng cỡ chữ, bộ lọc hai tầng, ưu tiên cảnh báo và kiểm tra tương phản giao diện
+## D-040 · 2026-12-02 · Kho văn bản hiện bản gốc cho mọi định dạng; chữ đã đọc trình bày theo cấu trúc
+
+- **Bối cảnh**: ở Xác minh trích xuất (DL-04), văn bản Word và ảnh chỉ có phần chữ thô, xuống dòng thưa, đọc dài và khó
+  đối chiếu; người dùng yêu cầu nội dung phải hiển thị trực quan, bỏ đoạn giải thích dài trên giao diện.
+- **Chọn**: chế độ `Bản gốc` cho PDF (pdf.js, như cũ), Word (thư viện `docx-preview`, Apache-2.0, chỉ tải khi mở văn bản
+  Word) và ảnh chụp. Chọn một đề xuất thì đoạn chứa câu trích được tô khung và cuộn tới giữa khung xem, không kéo cả trang.
+  `Chữ đã đọc` nhận đề mục, mục đánh số, dòng chi tiết của mục, nối dòng bị ngắt giữa câu và hiện các dòng có ô cách nhau
+  bằng tab (Excel, bảng) thành bảng.
+- **An toàn**: tệp Word là nội dung không đáng tin — không dựng khối HTML nhúng (altChunk), chỉ giữ liên kết http(s),
+  mailto và liên kết nội bộ, mở ở thẻ mới; ảnh nhúng dùng data URL, nằm trong chính sách CSP sẵn có.
+- **Không chọn**: chuyển Word sang PDF ở máy chủ (cần LibreOffice trong image API, nặng thêm vài trăm MB).
+
+## D-041 · 2026-12-05 · Cảnh báo sớm theo ngoại suy nhịp độ; xác suất của mô hình phân loại là thông tin bổ sung
+
+- **Bối cảnh**: D-039 xếp chỉ tiêu theo xác suất của hồi quy logistic, nhưng chưa có lịch sử thật để huấn luyện và đánh
+  giá mô hình. Giá trị cuối kỳ ngoại suy theo nhịp bình quân từ đầu năm và coi số liệu là của thời điểm xem dự báo; chỉ
+  tiêu càng thấp càng tốt dạng đếm (số vụ) bị xử lý như tỷ lệ nên không thấy nguy cơ vượt mức trần. Nguyên tắc đánh giá
+  của mô-đun: mô hình phức tạp chỉ được dùng để quyết định khi vượt cả quy tắc ngưỡng cố định và ngoại suy nhịp độ.
+- **Chọn**:
+  - Dạng chuỗi: lũy kế (tiền, số người, số vụ…) hoặc mức (đơn vị tỷ lệ, phần trăm, điểm, bình quân, có dấu "/"; chỉ tiêu
+    chấm điểm). Khi đã có từ hai kỳ, kỳ đầu mới qua ít thời gian mà giá trị đã xấp xỉ kỳ gần nhất thì coi là mức.
+  - Số liệu có hiệu lực đến hết kỳ báo cáo, không muộn hơn lúc gửi.
+  - Lũy kế: ŷ_T = y_t + r(T − t), r là mức tăng bình quân mỗi tháng của 3 tháng gần nhất (một kỳ thì tính từ đầu kỳ giao);
+    khoảng dự báo 95% theo phương pháp trôi (biến động mức tăng các kỳ cộng sai số ước lượng nhịp độ), cần từ 3 kỳ.
+    Mức: xu hướng tuyến tính khi có từ 2 kỳ, khoảng dự báo từ phần dư với giá trị t đúng bậc tự do; một kỳ thì giữ mức
+    hiện tại và không khẳng định xu hướng.
+  - Cảnh báo sớm ba mức `Dự báo không đạt`, `Cần theo dõi`, `Dự báo đạt`: so giá trị dự báo cuối kỳ và khoảng dự báo với
+    mức giao theo chiều đánh giá; chỉ tiêu dạng mức mới có một kỳ mà chưa đạt chỉ ở mức `Cần theo dõi`. Danh sách dự báo,
+    Trung tâm điều hành (khối Cảnh báo sớm), Trình chiếu (trang Chỉ tiêu cần can thiệp), Danh mục chỉ tiêu (cột, bộ lọc),
+    hồ sơ, tệp Excel và Jarvis xếp theo cảnh báo trước, xác suất sau; nơi nào có dự báo cũng ghi phương pháp.
+  - Xác suất của mô hình phân loại (D-039) giữ nguyên cách tính, hiển thị cạnh cảnh báo kèm nguồn mô hình.
+- **Không đổi**: tình trạng chính thức của chỉ tiêu; cảnh báo chỉ để tham khảo.
+- **Công cụ**: `apps/api/src/forecast/trial-cli.ts` chạy thử dự báo trên tệp CSV số liệu thực hiện bằng đúng các hàm của
+  API, không cần cơ sở dữ liệu; tệp số liệu để ngoài repo. Cột thực tế cuối kỳ dùng để đối chiếu dự báo đã chốt.
+- **Câu hỏi mở**: khai báo dạng chuỗi trên từng chỉ tiêu thay cho quy tắc theo đơn vị. Với chỉ tiêu càng thấp càng tốt
+  dạng trần lũy kế, quy tắc tình trạng hiện ghi `Hoàn thành` ngay khi số thực hiện chưa vượt trần, dù kỳ giao chưa kết
+  thúc; chạy thử trên số liệu 9 tháng 2026 có trường hợp như vậy trong khi dự báo cuối năm vượt trần — cần quyết định
+  riêng. Holt/ETS khi chuỗi đủ 6–8 kỳ.
+
+## D-042 · 2026-12-18 · Kết nối dữ liệu ngoài: nguồn gắn với bảng của Kho dữ liệu, dùng chung đường nhập Excel, bí mật nằm ngoài CSDL
+
+- **Bối cảnh**: theo QĐ 106/2026/QĐ-UBND, dữ liệu dùng chung của Thành phố đi qua LGSP; đơn vị khai thác dùng tài khoản
+  kết nối được cấp và gọi API đại diện bằng access token. Các nguồn trả JSON hoặc XML (có nguồn kèm chữ ký số). Phường chưa
+  có tài khoản; cần dựng sẵn để khi được cấp chỉ phải khai báo cấu hình. Trước đây số liệu của Kho dữ liệu chỉ vào bằng
+  nhập tay và nhập Excel.
+- **Phương án**: (a) bộ đồng bộ riêng cho từng nguồn, viết mã theo đặc tả; (b) dịch vụ ETL ngoài (Airbyte, NiFi…) ghi
+  thẳng vào CSDL; (c) một nguồn kết nối khai báo được gắn với mỗi bảng, dữ liệu đi qua đúng đường nhập Excel.
+- **Chọn**: (c). Ba loại nguồn LGSP, API trực tiếp, tệp; ánh xạ trường nguồn → cột lưu cùng nguồn (`DatasetConnector`);
+  đọc XML bằng `saxes` (MIT, không phụ thuộc, từ chối DOCTYPE); tách bước kiểm tra, ghi của nhập Excel thành
+  `checkRecords`, `writeRecords` dùng cho cả hai. Lịch suy từ `Chu kỳ cập nhật` của bảng; mỗi lượt ghi `ConnectorRun`.
+  Bí mật đọc từ biến môi trường `CONNECTOR_<MÃ>_<TRƯỜNG>` (bản Docker nạp từ `.env.connectors`), CSDL chỉ giữ mã tài
+  khoản. Máy chủ nội bộ hoặc http phải có trong `CONNECTOR_ALLOWED_HOSTS`. Dòng do nguồn ghi mang `sourceRunId`,
+  `sourceKey` và chỉ đọc; khi nguồn có cột khoá, dòng nhập tay cùng khoá được nguồn nhận về để một kỳ không có hai dòng.
+- **Không chọn**: (a) — mỗi nguồn một đoạn mã, chưa có đặc tả để viết; (b) — thêm một hệ thống phải vận hành, ghi thẳng
+  vào bảng thì bỏ qua kiểm tra từng dòng, khoá `version`, nhật ký hệ thống và tính lại chỉ tiêu.
+- **Căn cứ**: số liệu từ nguồn và từ Excel chịu cùng một quy tắc; cấu hình đổi được trên giao diện khi có đặc tả; lộ CSDL
+  hay bản sao lưu không lộ mật khẩu của tài khoản kết nối. Chi tiết: [kết nối dữ liệu ngoài](ket-noi-du-lieu.md).
+- **Câu hỏi mở**: kiểm tra chữ ký số XML (XML-DSig) khi có chứng thư và quy định của từng dịch vụ; token giữ trong bộ nhớ
+  từng tiến trình API.
+
+## D-043 · 2026-12-02 · Ngưỡng cỡ chữ, bộ lọc hai tầng, ưu tiên cảnh báo và kiểm tra tương phản giao diện
 
 - **Bối cảnh**: rà soát giao diện `apps/web` sau khi hoàn tất phần lớn góp ý G-30…G-34 (`docs/requirements/06-ke-hoach-giao-dien.md`).
 - **Chọn**:
@@ -491,7 +551,7 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   - **Màu chủ đạo ở Thiết lập**: cảnh báo khi độ tương phản chữ trắng trên màu đã chọn dưới `4,5:1` và gợi ý màu đậm hơn, không tự ý đổi màu địa phương chọn.
 - **Không chọn (để sau)**: dạng thẻ thay bảng trên điện thoại, thu gọn menu theo từng nhóm, control bar trình chiếu, skeleton riêng theo trang, tìm kiếm trang công khai, chế độ lưới giấy note — chưa có góp ý thực tế từ người dùng để bù chi phí bảo trì giao diện song song.
 
-## D-041 · 2026-12-03 · Đo model trích xuất trước/sau huấn luyện ở mức model, trên cùng đoạn và cùng prompt
+## D-044 · 2026-12-03 · Đo model trích xuất trước/sau huấn luyện ở mức model, trên cùng đoạn và cùng prompt
 
 - **Bối cảnh**: `qwen3-chitieu:v2-fix` (LoRA trên Qwen3-4B-Instruct-2507) đang chạy production nhưng chưa có số đo so với
   model gốc; tài liệu còn ghi "chưa fine-tune". Đo qua cả quy trình (chạy lại trích xuất trong CSDL) lẫn cả bước hậu xử lý,
@@ -501,11 +561,11 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   `scoreExtraction` (thêm trường chiều đánh giá). Không chấm nhóm/lĩnh vực vì do worker quyết định theo đề mục. Lưu đầu ra
   thô từng đoạn để chạy lại (`--resume`) và để soi lỗi.
 - **Bộ đề**: `model-real-v1` (QĐ 015 mẫu, đáp án người soạn; Điều 3 dự thảo 01 theo QĐ 333, đáp án Claude soạn **cần người
-  rà**) và `model-synth-v1` (tổng hợp giữ riêng, D-042). Văn bản trong bộ đề không được đưa vào dữ liệu huấn luyện.
+  rà**) và `model-synth-v1` (tổng hợp giữ riêng, D-045). Văn bản trong bộ đề không được đưa vào dữ liệu huấn luyện.
 - **Giới hạn**: dự thảo 01 dựng theo bố cục QĐ 333 nên có thể gần dữ liệu huấn luyện v2; dữ liệu và tham số huấn luyện v2
   không có trong kho mã.
 
-## D-042 · 2026-12-03 · Dữ liệu huấn luyện tổng hợp theo bố cục QĐ 333, dựng qua bộ chia đoạn production
+## D-045 · 2026-12-03 · Dữ liệu huấn luyện tổng hợp theo bố cục QĐ 333, dựng qua bộ chia đoạn production
 
 - **Bối cảnh**: văn bản thật có đáp án ít; gán nhãn tay tốn công; dùng model lớn gán nhãn thì nhãn mang lỗi của model đó.
 - **Chọn**: `scripts/generate-training-data.ts` dựng văn bản (trang + phần tử như ocr-service) từ ngân hàng 70 chỉ tiêu, 5
@@ -518,7 +578,7 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
 - **Kèm**: `scripts/export-training-data.ts` xuất mẫu thật từ đoạn đã duyệt hết (đề xuất đã duyệt với giá trị sau khi sửa,
   bỏ đề xuất bị loại), tách train/test theo văn bản; thư mục xuất nằm trong `.gitignore`.
 
-## D-043 · 2026-12-03 · Phần căn cứ đầu văn bản không làm câu đầu mục
+## D-046 · 2026-12-03 · Phần căn cứ đầu văn bản không làm câu đầu mục
 
 - **Bối cảnh**: ở dự thảo 01 (VB-2026-0008), đoạn "Căn cứ Luật Tổ chức chính quyền địa phương…; Căn cứ Nghị quyết…" nằm ngay
   dưới đề mục gốc "ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH" nên bị nhận làm câu đầu mục và lặp thành dòng `[Đầu mục: Căn cứ…]`
@@ -527,7 +587,7 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
 - **Ảnh hưởng**: chữ của các đoạn đó đổi nên khoá bộ nhớ kết quả Qwen (D-021) đổi: văn bản cũ trích xuất lại sẽ gọi Qwen lại
   cho các đoạn này.
 
-## D-044 · 2026-12-03 · Đo tỷ lệ người duyệt phải sửa từng trường, theo nguồn đề xuất
+## D-047 · 2026-12-03 · Đo tỷ lệ người duyệt phải sửa từng trường, theo nguồn đề xuất
 
 - **Bối cảnh**: trang Chất lượng chỉ đếm đề xuất "đã sửa", không biết sửa trường nào, của bước nào; không có thước đo độ
   chính xác trên văn bản thật ngoài đáp án soạn tay.

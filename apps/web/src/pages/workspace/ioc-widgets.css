@@ -11,3 +11,23 @@ button.ws-ioc-row { cursor: pointer; }
 .ws-ioc-pin { display: flex; gap: 8px; align-items: flex-start; }
 .ws-ioc-pin > .ant-btn { flex-shrink: 0; margin-top: 10px; }
 .ws-ioc-list .ant-empty-description { color: inherit; }
+.ws-card-departments .ws-ioc-list { height: 100%; }
+.ws-dept-list { display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-evenly; gap: 8px; height: 100%; }
+.ws-dept { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 3px 14px; color: var(--ws-text); font-size: 14px; font-weight: 510; }
+.ws-dept span { line-height: 1.45; }
+.ws-dept b { font-weight: 630; font-variant-numeric: tabular-nums; }
+.ws-dept .ant-progress { grid-column: span 2; line-height: 1; margin: 0; }
+.ws-alert { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; font-size: 14px; line-height: 1.55; font-weight: 480; color: var(--ws-text); }
+.ws-alert + .ws-alert { border-top: 1px solid var(--ws-border); }
+.ws-alert i { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--ioc-color-primary); transform: translateY(-1px); }
+.ws-alert-warning i { background: var(--ioc-color-warning); }
+.ws-alert-critical i { background: var(--ioc-color-error); }
+.ws-alert span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ws-alert svg { flex-shrink: 0; color: var(--ws-muted); align-self: center; }
+.ws-card-approvals .ws-ioc-list { min-height: 100%; }
+.ws-card-approvals .ws-widget-state { flex: 1; font-size: 14px; }
+.ws-card-approvals .ws-widget-more { margin: 0 auto; padding-top: 6px; }
+@container (max-width: 420px) {
+  .ws-dept-list { gap: 7px; }
+  .ws-dept, .ws-alert { font-size: 13px; }
+}

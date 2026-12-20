@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IOC — Trung tâm điều hành">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2f4bdc"/>
-      <stop offset="1" stop-color="#111838"/>
-    </linearGradient>
-    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9deaee"/>
-      <stop offset="1" stop-color="#2dbcc9"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <rect x="15" y="34" width="8" height="15" rx="2" fill="url(#mark)"/>
-  <rect x="28" y="25" width="8" height="24" rx="2" fill="url(#mark)"/>
-  <rect x="41" y="16" width="8" height="33" rx="2" fill="#ffffff" opacity=".92"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" color="#265de5"><rect width="40" height="40" rx="12" fill="currentColor" /><path fill="white" d="M9 22V16l5-3v7zm8-3V11l6-3v12zm9 2v-7l5 3v6z"/><path d="M8 26c11-8 15 4 24-2M10 31c8-6 14 3 20-2" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>

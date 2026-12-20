@@ -6,7 +6,7 @@ Tra cứu theo mã màn hình để biết các vùng thông tin và cách thự
 
 Nhóm `Điều hành` gồm bàn làm việc của từng cán bộ và các màn hình theo dõi tình hình thực hiện, xử lý việc được giao, trình chiếu khi họp, rà soát trách nhiệm của người đứng đầu, quản lý văn bản chỉ đạo và lịch làm việc của lãnh đạo.
 
-### DH-00 · Bàn làm việc
+### BLV-01 · Bàn làm việc
 
 **Đường dẫn:** menu `Điều hành` › `Bàn làm việc` (`/admin`) · **Vai trò:** tất cả; mỗi người một bàn riêng.
 
@@ -99,7 +99,7 @@ Bản tháng 11/2026 bổ sung các khối sau trên màn hình này:
 - **`Tình trạng chỉ tiêu, Bộ chỉ tiêu`** chỉ tính chỉ tiêu; nhiệm vụ của văn bản chỉ đạo được tách sang khối riêng.
 - **`Việc cần xử lý`** — các nhóm `Cần duyệt báo cáo`, `Cần duyệt đề xuất` và `Cần gửi báo cáo` có nhãn màu riêng.
 - **`Văn bản chỉ đạo`** — tổng số nhiệm vụ, tỷ lệ hoàn thành, số quá hạn, số đến hạn trong 7 ngày; bấm để mở **Văn bản chỉ đạo** (DH-05) hoặc **Việc theo tháng** (DH-07).
-- **`Dự báo nguy cơ`** — năm chỉ tiêu có khả năng không đạt cao nhất kèm lý do chính; bấm tên để mở hồ sơ. Chỉ tiêu chưa có số liệu được duyệt không được xếp hạng. Cách đọc xem ở CT-06.
+- **`Cảnh báo sớm`** — tối đa năm chỉ tiêu có giá trị dự báo cuối kỳ không đạt mức giao (`Dự báo không đạt`) hoặc `Cần theo dõi`, kèm căn cứ và xác suất không đạt; bấm tên để mở hồ sơ, `Xem danh sách` mở danh mục chỉ tiêu đã lọc. Dòng cuối khối đếm số chỉ tiêu theo từng mức cảnh báo. Chỉ tiêu chưa có số liệu được duyệt không được dự báo. Cách đọc xem ở CT-06.
 - **`Theo phòng ban`** — thêm cột `Nhiệm vụ` (số đã xong trên tổng số, số quá hạn).
 - **`Cảnh báo`** — mỗi dòng có nhãn `Chỉ tiêu` hoặc `Nhiệm vụ`; tên đứng trước rồi tới tình trạng ngắn (`quá hạn 3 ngày`, `thiếu báo cáo Tháng 10/2026`, `có nguy cơ không đạt`…); dòng phụ ghi phòng chủ trì và văn bản giao.
 - **`Hoạt động gần đây`** — mỗi loại thao tác một nhãn màu, có ngày giờ; lọc được theo loại hoạt động.
@@ -346,7 +346,7 @@ Trả lời câu hỏi "tháng này phòng phải làm gì": các nhiệm vụ �
 
 **Đường dẫn:** menu `Điều hành` › `Lịch làm việc` (`/admin/lich-lam-viec`) · **Vai trò:** tất cả được xem; lập lịch: cán bộ Văn phòng, văn thư, lãnh đạo, quản trị.
 
-Lịch làm việc theo tuần của lãnh đạo UBND. Lịch đã công khai hiện trên cổng thông tin cho người dân (CC-06); các dòng lịch của hôm nay và ngày mai hiện trên **Bàn làm việc** (DH-00) của mọi cán bộ.
+Lịch làm việc theo tuần của lãnh đạo UBND. Lịch đã công khai hiện trên cổng thông tin cho người dân (CC-06); các dòng lịch của hôm nay và ngày mai hiện trên **Bàn làm việc** (BLV-01) của mọi cán bộ.
 
 ![Lịch làm việc theo tuần](anh/dh-08.png)
 

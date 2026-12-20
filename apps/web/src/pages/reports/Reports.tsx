@@ -223,20 +223,13 @@ export default function Reports() {
 
   const pg = useTablePagination(50);
   const statOnly = rows.length > 0 && rows.every(row => row.kind === 'STAT');
-  const order = new Map(rows.map((row, index) => [row.id, index + 1]));
-  const numbered = rows.some(row => row.ordinal);
   const allColumns: (TableColumnsType<Target>[number] & { hideForStat?: boolean })[] = [
-    { title: 'Số thứ tự', key: 'stt', width: 94, align: 'center', render: (_, row) => <span className="muted num">{row.ordinal || (numbered ? '—' : order.get(row.id))}</span> },
     {
       title: 'Chỉ tiêu',
       key: 'title',
       render: (_, row) => (
-        <div className="cell-title">
+        <div className="cell-title" title={row.groupName || undefined}>
           <Link to={`/admin/targets/${row.id}`}>{row.title}</Link>
-          <span>
-            <DocRef value={row} />
-            {row.groupName ? ` · ${row.groupName}` : ''}
-          </span>
         </div>
       ),
     },

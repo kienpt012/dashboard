@@ -1,4 +1,5 @@
 import {
+  ArrowRightOutlined,
   CheckCircleFilled,
   CopyOutlined,
   DownloadOutlined,
@@ -291,21 +292,21 @@ function SubmitTab({ receipt: created, onCreated, onAgain, onTrack }: {
   return (
     <Row gutter={[24, 24]}>
       <Col xs={24} lg={16}>
-        <Form form={form} layout="vertical" requiredMark="optional" onFinish={values => void submit(values)} initialValues={{ preferredContact: 'PHONE' }} scrollToFirstError={{ block: 'center' }}>
+        <Form form={form} layout="vertical" onFinish={values => void submit(values)} initialValues={{ preferredContact: 'PHONE' }} scrollToFirstError={{ block: 'center' }}>
           <Card title={<span className="fbp-step-title"><b>1</b> Nội dung phản ánh</span>} className="fbp-gap">
             <Form.Item name="category" label="Lĩnh vực" rules={[{ required: true, message: 'Chọn lĩnh vực' }]}>
               <Select options={options(FEEDBACK_CATEGORY)} placeholder="Chọn lĩnh vực" />
             </Form.Item>
-            <Form.Item name="title" label="Tiêu đề" extra="Ví dụ: Đèn chiếu sáng hẻm 12 đường Nguyễn Trãi bị hỏng." rules={[{ required: true, whitespace: true, message: 'Nhập tiêu đề' }, { min: 8, transform: (value?: string) => value?.trim(), message: 'Tiêu đề cần ít nhất 8 ký tự' }]}>
+            <Form.Item name="title" label="Tiêu đề" rules={[{ required: true, whitespace: true, message: 'Nhập tiêu đề' }, { min: 8, transform: (value?: string) => value?.trim(), message: 'Tiêu đề cần ít nhất 8 ký tự' }]}>
               <Input maxLength={200} showCount placeholder="Tóm tắt vấn đề cần phản ánh" />
             </Form.Item>
-            <Form.Item name="content" label="Nội dung" extra="Mô tả sự việc, thời gian xảy ra và mức độ ảnh hưởng để đơn vị xử lý có đủ thông tin." rules={[{ required: true, whitespace: true, message: 'Nhập nội dung' }, { min: 20, transform: (value?: string) => value?.trim(), message: 'Nội dung cần ít nhất 20 ký tự' }]}>
+            <Form.Item name="content" label="Nội dung" rules={[{ required: true, whitespace: true, message: 'Nhập nội dung' }, { min: 20, transform: (value?: string) => value?.trim(), message: 'Nội dung cần ít nhất 20 ký tự' }]}>
               <Input.TextArea autoSize={{ minRows: 5, maxRows: 14 }} maxLength={5000} showCount placeholder="Sự việc, thời gian, mức độ ảnh hưởng" />
             </Form.Item>
             <Form.Item name="address" label="Địa điểm">
               <Input maxLength={500} placeholder="Số nhà, tên đường, khu phố" />
             </Form.Item>
-            <Form.Item label="Ảnh, tệp minh chứng" extra={`Tối đa ${MAX_FILES} tệp JPG, PNG, WEBP hoặc PDF, mỗi tệp không quá 10 MB`} style={{ marginBottom: 0 }}>
+            <Form.Item label="Tệp minh chứng" style={{ marginBottom: 0 }}>
               <Upload.Dragger
                 multiple
                 accept={ACCEPT.join(',')}
@@ -317,7 +318,8 @@ function SubmitTab({ receipt: created, onCreated, onAgain, onTrack }: {
                 <p className="ant-upload-drag-icon">
                   <InboxOutlined />
                 </p>
-                <p className="ant-upload-text">Kéo thả hoặc bấm để chọn tệp</p>
+                <p className="ant-upload-text">Kéo thả hoặc chọn tệp</p>
+                <p className="ant-upload-hint">Tối đa {MAX_FILES} tệp JPG, PNG, WEBP hoặc PDF, mỗi tệp tối đa 10 MB</p>
               </Upload.Dragger>
             </Form.Item>
           </Card>
@@ -362,7 +364,15 @@ function SubmitTab({ receipt: created, onCreated, onAgain, onTrack }: {
       </Col>
       <Col xs={24} lg={8}>
         <div className="fbp-aside">
-          <Card title="Quy trình xử lý">
+          <Card title="Trước khi gửi">
+            <ul className="fbp-notes">
+              <li>Kênh này không tiếp nhận khiếu nại, tố cáo.</li>
+              <li>Thông tin cá nhân không được công khai.</li>
+              <li>Giữ biên nhận để tra cứu kết quả.</li>
+            </ul>
+          </Card>
+          <details className="fbp-process">
+            <summary>Quy trình xử lý</summary>
             <Steps
               orientation="vertical"
               size="small"
@@ -374,14 +384,7 @@ function SubmitTab({ receipt: created, onCreated, onAgain, onTrack }: {
                 { title: 'Trả kết quả', content: 'Thông báo kết quả, người dân đánh giá' },
               ]}
             />
-          </Card>
-          <Card title="Lưu ý">
-            <ul className="fbp-notes">
-              <li>Kênh này không tiếp nhận khiếu nại, tố cáo.</li>
-              <li>Thông tin cá nhân không được công khai.</li>
-              <li>Tra cứu phản ánh bằng mã phản ánh và mã bảo mật.</li>
-            </ul>
-          </Card>
+          </details>
         </div>
       </Col>
     </Row>
@@ -760,8 +763,8 @@ function TrackTab({ initial, onChange, showSecret }: { initial: Credentials | nu
   return (
     <Row justify="center">
       <Col xs={24} md={16} lg={10}>
-        <Card title="Tra cứu phản ánh">
-          <p className="fbp-intro">Nhập mã phản ánh và mã bảo mật trên biên nhận bạn nhận được sau khi gửi phản ánh.</p>
+        <Card className="fbp-lookup">
+          <p className="fbp-intro">Nhập hai mã trên biên nhận để xem tiến độ xử lý.</p>
           {busy && initial?.secret && !error ? (
             <Skeleton active paragraph={{ rows: 3 }} />
           ) : (
@@ -805,18 +808,16 @@ function PublishedTab() {
         <Input aria-label="Tìm kết quả công khai" prefix={<SearchOutlined />} placeholder="Tìm theo nội dung, mã phản ánh, đơn vị…" allowClear value={search} onChange={event => setSearch(event.target.value)} />
         <Select aria-label="Lọc theo lĩnh vực" placeholder="Tất cả lĩnh vực" allowClear options={options(FEEDBACK_CATEGORY)} value={category} onChange={setCategory} />
       </div>
-      <p className="fbp-intro" role="status">{filtered.length} kết quả trong danh sách công khai</p>
+      {filtered.length > 0 && (category || query) && <p className="fbp-intro" role="status">{filtered.length} kết quả</p>}
       <div className="fbp-published">
         {filtered.map(item => (
           <Link key={item.code} to={`/phan-anh/cong-khai/${encodeURIComponent(item.code)}`} className="fbp-pub-card">
-            <span className="fbp-sub">{[item.category ? FEEDBACK_CATEGORY[item.category] : null, item.department?.name].filter(Boolean).join(' · ')}</span>
-            <strong>{item.publicTitle || 'Kết quả xử lý phản ánh'}</strong>
-            {item.publicSummary && <span className="fbp-clamp"><span className="fbp-result-label">Tóm tắt phản ánh</span>{item.publicSummary}</span>}
-            <span className="fbp-read-result">Xem kết quả xử lý →</span>
-            <span className="fbp-sub fbp-pub-foot">
-              <span className="fbp-mono">{item.code}</span>
-              <span>Công khai {date(item.publicPublishedAt)}</span>
-            </span>
+            <div>
+              <strong>{item.publicTitle || 'Kết quả xử lý phản ánh'}</strong>
+              <span className="fbp-sub">{[item.category ? FEEDBACK_CATEGORY[item.category] : null, item.department?.name, date(item.publicPublishedAt)].filter(Boolean).join(' · ')}</span>
+              {item.publicSummary && <span className="fbp-clamp">{item.publicSummary}</span>}
+            </div>
+            <ArrowRightOutlined />
           </Link>
         ))}
       </div>
@@ -830,7 +831,7 @@ function PublishedTab() {
 const TABS = [
   { key: 'gui', label: 'Gửi phản ánh', short: 'Gửi phản ánh', icon: <FormOutlined /> },
   { key: 'tra-cuu', label: 'Tra cứu phản ánh', short: 'Tra cứu', icon: <FileSearchOutlined /> },
-  { key: 'cong-khai', label: 'Kết quả đã công khai', short: 'Đã công khai', icon: <CheckCircleFilled /> },
+  { key: 'cong-khai', label: 'Kết quả công khai', short: 'Kết quả', icon: <CheckCircleFilled /> },
 ];
 
 export default function FeedbackPublic() {
@@ -850,9 +851,8 @@ export default function FeedbackPublic() {
   return (
     <PublicShell title={TABS.find(item => item.key === tab)?.label}>
       <section className="fbp-band">
-        <div className="pub-container">
+        <div className="pub-container fbp-head">
           <h1>Phản ánh, kiến nghị</h1>
-          <p className="fbp-band-description">Gửi ý kiến, theo dõi tiến độ và xem kết quả xử lý tại địa phương.</p>
           <Tabs
             activeKey={tab}
             onChange={open}

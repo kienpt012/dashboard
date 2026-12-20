@@ -12,15 +12,15 @@ export type WorkspaceConfig = {
 };
 export const uid = () => crypto.randomUUID();
 export const WIDGETS: { type: WidgetType; title: string; description: string; icon: string; category: string; w: number; h: number; settings: Record<string, unknown> }[] = [
-  { type: 'ioc', title: 'Tổng quan điều hành', description: 'Bức tranh chỉ tiêu IOC, cập nhật từ dữ liệu thực.', icon: '◈', category: 'Dữ liệu', w: 6, h: 6, settings: {} },
-  { type: 'work', title: 'Công việc IOC', description: 'Việc được giao, báo cáo và những hạn cần chú ý.', icon: '▤', category: 'Dữ liệu', w: 6, h: 6, settings: {} },
+  { type: 'ioc', title: 'Tổng quan điều hành', description: 'Theo dõi mức hoàn thành các chỉ tiêu.', icon: '◈', category: 'Dữ liệu', w: 6, h: 6, settings: {} },
+  { type: 'work', title: 'Công việc', description: 'Việc được giao, báo cáo và những hạn cần chú ý.', icon: '▤', category: 'Dữ liệu', w: 6, h: 6, settings: {} },
   { type: 'api', title: 'Biểu đồ từ API', description: 'Kết nối JSON công khai. Biểu đồ, bảng hoặc thẻ số liệu.', icon: '⌁', category: 'Kết nối', w: 6, h: 6, settings: { display: 'line', interval: 300 } },
   { type: 'tasks', title: 'Việc hôm nay', description: 'Danh sách việc riêng, đánh dấu hoàn thành từng bước.', icon: '☑', category: 'Năng suất', w: 3, h: 6, settings: { items: [] } },
   { type: 'notes', title: 'Góc ghi chú', description: 'Lưu ý tưởng, nội dung cuộc họp và những điều cần nhớ.', icon: '✎', category: 'Năng suất', w: 4, h: 6, settings: { text: '' } },
   { type: 'focus', title: 'Đồng hồ tập trung', description: 'Đồng hồ Pomodoro cho công việc và thời gian nghỉ.', icon: '◷', category: 'Năng suất', w: 3, h: 6, settings: { minutes: 25, breakMinutes: 5 } },
   { type: 'weather', title: 'Thời tiết', description: 'Nhiệt độ và thời tiết trực tiếp tại nơi bạn chọn.', icon: '☀', category: 'Hằng ngày', w: 4, h: 6, settings: { city: 'Lái Thiêu', latitude: 10.905, longitude: 106.699 } },
-  { type: 'clock', title: 'Đồng hồ thế giới', description: 'Thời gian theo múi giờ. Luôn đúng nhịp làm việc.', icon: '◴', category: 'Hằng ngày', w: 4, h: 4, settings: { timezone: 'Asia/Ho_Chi_Minh' } },
-  { type: 'calendar', title: 'Lịch tháng', description: 'Lướt lịch, xem hôm nay và chuẩn bị kế hoạch mới.', icon: '▦', category: 'Hằng ngày', w: 4, h: 6, settings: {} },
+  { type: 'clock', title: 'Đồng hồ thế giới', description: 'Xem giờ theo múi giờ đã chọn.', icon: '◴', category: 'Hằng ngày', w: 4, h: 4, settings: { timezone: 'Asia/Ho_Chi_Minh' } },
+  { type: 'calendar', title: 'Lịch tháng', description: 'Xem lịch âm, dương và các ngày lễ.', icon: '▦', category: 'Hằng ngày', w: 4, h: 6, settings: {} },
   { type: 'countdown', title: 'Cột mốc sắp tới', description: 'Đếm ngược đến ngày quan trọng của riêng bạn.', icon: '⚑', category: 'Hằng ngày', w: 3, h: 4, settings: {} },
   { type: 'embed', title: 'Cửa sổ website', description: 'Đặt một trang HTTPS hỗ trợ nhúng vào bàn làm việc.', icon: '↗', category: 'Kết nối', w: 6, h: 7, settings: {} },
   { type: 'calculator', title: 'Máy tính', description: 'Tính nhanh ngay trong không gian làm việc.', icon: '⊞', category: 'Năng suất', w: 3, h: 6, settings: {} },
@@ -34,7 +34,7 @@ const extraWidgets: [WidgetType, string, string][] = [
   ['feedback', 'Phản ánh', 'Số phản ánh đang mở và quá hạn.'],
   ['documents', 'Văn bản mới', 'Văn bản mới trong kho dùng chung.'],
   ['activity', 'Hoạt động gần đây', 'Các thao tác trên chỉ tiêu theo thời gian.'],
-  ['sent-notes', 'Note đã dán', 'Theo dõi người nhận đã xem và đã xong.'],
+  ['sent-notes', 'Ghi chú đã gửi', 'Theo dõi người nhận đã xem và đã xong.'],
   ['agenda', 'Lịch việc', 'Hạn báo cáo, nhiệm vụ và việc riêng.'],
   ['pins', 'Đã ghim', 'Chỉ tiêu và văn bản đã ghim lên bàn.'],
   ['proposals', 'Đề xuất chỉ tiêu', 'Đề xuất đang chờ xử lý.'],

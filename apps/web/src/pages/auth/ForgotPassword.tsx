@@ -78,7 +78,7 @@ export default function ForgotPassword() {
 
   return (
     <AuthShell title="Khôi phục mật khẩu">
-      <Steps size="small" current={stage} style={{ marginBottom: 24 }} items={[{ title: 'Tài khoản' }, { title: 'Mã xác thực' }, { title: 'Mật khẩu mới' }]} />
+      <Steps size="small" responsive={false} titlePlacement="vertical" current={stage} style={{ marginBottom: 24 }} items={[{ title: 'Tài khoản' }, { title: 'Mã xác thực' }, { title: 'Mật khẩu mới' }]} />
       {error && <Alert type="error" title={error} showIcon style={{ marginBottom: 16 }} />}
       {notice && stage > 0 && stage < 3 && !error && <Alert type="info" title={notice} showIcon style={{ marginBottom: 16 }} />}
 

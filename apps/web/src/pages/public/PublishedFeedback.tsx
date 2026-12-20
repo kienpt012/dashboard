@@ -138,7 +138,7 @@ export default function PublishedFeedback() {
           items={[
             { title: <Link to="/">Trang chủ</Link> },
             { title: <Link to="/phan-anh?tab=cong-khai">Kết quả phản ánh</Link> },
-            { title: <span className="fbp-mono">{item?.code ?? code.toUpperCase()}</span> },
+            { title: 'Chi tiết' },
           ]}
         />
         {notFound ? (
@@ -182,7 +182,7 @@ export default function PublishedFeedback() {
               <Card title="Nội dung phản ánh">
                 <div className="fbp-text">{item.content}</div>
               </Card>
-              <Card title="Kết quả xử lý">
+              <Card title="Kết quả xử lý" className="fbp-result-card">
                 <div className="fbp-result">{item.resolutionSummary || 'Chưa cập nhật'}</div>
               </Card>
               {thread.length > 0 && (

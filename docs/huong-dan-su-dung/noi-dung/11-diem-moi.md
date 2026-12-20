@@ -5,9 +5,9 @@ nơi xem hướng dẫn của từng điểm mới.
 
 | Điểm mới | Nội dung | Xem tại |
 |---|---|---|
-| Bàn làm việc | Sau khi đăng nhập, mỗi cán bộ vào bàn làm việc của mình: việc hôm nay và ngày mai, nhắc việc, giấy note, ứng dụng công vụ | DH-00, mục 2.1 |
-| Giấy note | Lãnh đạo, trưởng phòng, chuyên viên dán note nhắc việc cho nhau; theo dõi ai đã xem, đã xong | DH-00; mục 3.11 |
-| Ứng dụng công vụ | Mở thư công vụ, dịch vụ công và các phần mềm khác từ một chỗ; quản trị viên khai báo danh mục | DH-00; HT-08 |
+| Bàn làm việc | Sau khi đăng nhập, mỗi cán bộ vào bàn làm việc của mình: việc hôm nay và ngày mai, nhắc việc, giấy note, ứng dụng công vụ | BLV-01, mục 2.1 |
+| Giấy note | Lãnh đạo, trưởng phòng, chuyên viên dán note nhắc việc cho nhau; theo dõi ai đã xem, đã xong | BLV-01; mục 3.11 |
+| Ứng dụng công vụ | Mở thư công vụ, dịch vụ công và các phần mềm khác từ một chỗ; quản trị viên khai báo danh mục | BLV-01; HT-08 |
 | Văn bản chỉ đạo | Quản lý chương trình công tác, thông báo kết luận, kế hoạch; phân rã thành nhiệm vụ giao cho phòng; thống kê thực hiện | DH-05, DH-06; mục 3.10 |
 | Việc theo tháng | Danh sách việc của từng phòng trong tháng, gom theo văn bản, in được | DH-07 |
 | Lịch làm việc | Lập lịch làm việc theo tuần của lãnh đạo, công khai cho người dân | DH-08; CC-06; mục 3.12 |

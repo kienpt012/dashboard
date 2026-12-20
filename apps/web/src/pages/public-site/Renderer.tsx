@@ -3,6 +3,7 @@ import {
   ArrowRightOutlined,
   CalendarOutlined,
   CheckCircleOutlined,
+  DownOutlined,
   DownloadOutlined,
   FileTextOutlined,
   FundOutlined,
@@ -21,7 +22,7 @@ import type { PublicTarget } from '@/types/core';
 import { FEEDBACK_CATEGORY } from '../feedback/labels';
 import { ScheduleWeek } from '../schedule/ScheduleWeek';
 import { sortEntries, weekRange, type PublicScheduleResponse } from '../schedule/model';
-import { COLS, GAP, METRICS, ROW_HEIGHT } from './model';
+import { COLS, GAP, METRICS, ROW_HEIGHT, WIDGETS } from './model';
 import type { CustomHtmlBinding, PublicDashboardBreakpoint, PublicDashboardConfig, PublicDashboardData, PublicDashboardWidget } from './types';
 import './renderer.css';
 
@@ -89,13 +90,23 @@ function Overview({ widget, data }: { widget: PublicDashboardWidget; data: Publi
           const metric = METRICS[key];
           const value = metric.value(data);
           return (
-            <div className="pd-metric" key={key}>
-              <span className="pd-metric-icon">{METRIC_ICON[key]}</span>
+            <div className={`pd-metric pd-metric-${key}`} key={key}>
+              <span className="pd-metric-icon" aria-hidden>
+                {key === 'overallProgress' && value != null ? (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="5">
+                    <circle cx="24" cy="24" r="20" opacity=".14" />
+                    <circle
+                      cx="24" cy="24" r="20" pathLength="100" transform="rotate(-90 24 24)"
+                      strokeDasharray={`${Math.min(100, Math.max(0, value))} 100`}
+                    />
+                  </svg>
+                ) : METRIC_ICON[key]}
+              </span>
               <strong>
                 {key === 'year' ? value : num(value)}
                 {metric.suffix && value !== null ? <small>{metric.suffix}</small> : null}
               </strong>
-              <span>{metric.label}</span>
+              <span className="pd-metric-label">{metric.label}</span>
             </div>
           );
         })}
@@ -104,37 +115,23 @@ function Overview({ widget, data }: { widget: PublicDashboardWidget; data: Publi
   );
 }
 
-function TargetCard({ target }: { target: PublicTarget }) {
-  const [expanded, setExpanded] = useState(false);
+function TargetRow({ target }: { target: PublicTarget & { docRef?: string | null } }) {
   const status = STATUS[target.status] ?? STATUS.NOT_STARTED;
   const progress = Math.max(0, Math.min(100, Math.round(target.progress)));
   return (
-    <article className={`pd-target${expanded ? ' pd-target-expanded' : ''}`}>
-      <div className="pd-target-top">
+    <details className="pd-target">
+      <summary>
+        <span className="pd-target-title">{target.title}</span>
         <span className={`pd-status ${status.tone}`}>{status.label}</span>
-      </div>
-      <h3 className={target.title.length > 110 ? 'pd-title-long' : undefined} title={target.title}>{target.title}</h3>
-      {target.title.length > 110 && <button className="pd-title-toggle" type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? 'Thu gọn tên chỉ tiêu' : 'Đọc đầy đủ tên chỉ tiêu'}</button>}
-      <span className="pd-dept">
-        <i style={{ background: target.departmentColor }} />
-        {target.department}
-      </span>
-      <div className="pd-value">
-        <span>Thực hiện</span>
-        <strong>{num(target.currentValue)}</strong>
-        <span>
-          / {num(target.targetValue)} {target.unit}
-        </span>
-      </div>
-      <div className="pd-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Tiến độ ${progress}%`}>
-        <i style={{ width: `${progress}%` }} />
-      </div>
-      <div className="pd-target-foot">
-        <span>Tiến độ</span>
-        <b>{progress}%</b>
-      </div>
-      <span className="pd-code">Mã chỉ tiêu: {target.code}</span>
-    </article>
+        <DownOutlined />
+      </summary>
+      <dl className="pd-target-info">
+        <div><dt>Đơn vị</dt><dd>{target.department}</dd></div>
+        <div><dt>Thực hiện</dt><dd>{num(target.currentValue)} / {num(target.targetValue)} {target.unit}</dd></div>
+        <div><dt>Tiến độ</dt><dd>{progress}%</dd></div>
+        {target.docRef && <div><dt>Văn bản giao</dt><dd>{target.docRef}</dd></div>}
+      </dl>
+    </details>
   );
 }
 
@@ -147,11 +144,11 @@ function Targets({ widget, data }: { widget: PublicDashboardWidget; data: Public
   const emptyText = mode === 'highlight' ? 'Chưa có chỉ tiêu nổi bật' : mode === 'selected' ? 'Chưa có chỉ tiêu được chọn trong năm này' : 'Chưa có chỉ tiêu được công bố';
   return (
     <>
-      <Head title={widget.title} extra={items.length > 0 && <span className="pd-meta">{num(items.length)} chỉ tiêu</span>} />
+      <Head title={widget.title} />
       {items.length ? (
         <div className="pd-targets">
           {items.map(target => (
-            <TargetCard key={target.key} target={target} />
+            <TargetRow key={target.key} target={target} />
           ))}
         </div>
       ) : (
@@ -176,8 +173,8 @@ function Departments({ widget, data }: { widget: PublicDashboardWidget; data: Pu
                   <span className="pd-dept-name">{item.name}</span>
                   <b>{progress}%</b>
                 </div>
-                <div className="pd-bar thin">
-                  <i style={{ width: `${progress}%`, background: item.color }} />
+                <div className="pd-bar" aria-hidden>
+                  <i style={{ width: `${progress}%` }} />
                 </div>
                 <span className="pd-meta">
                   {num(item.completed)}/{num(item.total)} chỉ tiêu hoàn thành
@@ -210,11 +207,10 @@ function Feedbacks({ widget, data }: { widget: PublicDashboardWidget; data: Publ
           {items.map(item => (
             <li key={item.code}>
               <Link to={`/phan-anh/cong-khai/${encodeURIComponent(item.code)}`} className="pd-list-item">
-                <span className="pd-list-meta">
-                  {[item.category ? FEEDBACK_CATEGORY[item.category] : null, item.department?.name, date(item.publicPublishedAt)].filter(Boolean).join(' · ')}
-                </span>
                 <strong>{item.publicTitle || 'Kết quả xử lý phản ánh'}</strong>
-                {item.publicSummary && <span className="pd-clamp">{item.publicSummary}</span>}
+                <span className="pd-list-meta">
+                  {[item.category ? FEEDBACK_CATEGORY[item.category] : null, date(item.publicPublishedAt)].filter(Boolean).join(' · ')}
+                </span>
               </Link>
             </li>
           ))}
@@ -421,7 +417,11 @@ function LeaderSchedule({ widget }: { widget: PublicDashboardWidget }) {
     <>
       <Head
         title={widget.title}
-        extra={data ? <span className="pd-link">Tuần {weekRange(data.weekStart)}</span> : undefined}
+        extra={
+          <Link className="pd-link" to="/lich-lam-viec">
+            {data ? `Tuần ${weekRange(data.weekStart)}` : 'Xem cả tuần'} <ArrowRightOutlined />
+          </Link>
+        }
       />
       {data?.schedule && entries.length ? (
         <div className="pd-schedule">
@@ -472,7 +472,6 @@ export function themeStyle(config: PublicDashboardConfig, dark: boolean): CSSPro
     '--pd-text': dark ? 'var(--ioc-color-text)' : theme.text,
     '--pd-radius': `${Math.min(theme.radius, 24)}px`,
     '--pd-width': `${theme.contentWidth}px`,
-    '--pd-row': `${ROW_HEIGHT}px`,
     '--pd-gap': `${GAP}px`,
   } as CSSProperties;
 }
@@ -497,10 +496,7 @@ export function useBreakpoint(forced?: PublicDashboardBreakpoint, desktopMin = 1
   return { ref, breakpoint: forced ?? breakpoint };
 }
 
-/** Giữ thứ tự và độ rộng trong Studio, để các khối tiêu chuẩn cao theo nội dung.
- * Mobile xếp liên tục một cột; HTML tùy biến vẫn giữ chiều cao để iframe hiển thị đúng.
- * Studio dùng cùng renderer ở chế độ xem trước.
- */
+/** Trang công khai theo cấu hình: lưới 12/8/4 cột, các khối đặt theo bố cục đã lưu, hàng tự giãn theo nội dung. */
 export function PublicRenderer({ config, data, breakpoint: forced }: { config: PublicDashboardConfig; data: PublicDashboardData; breakpoint?: PublicDashboardBreakpoint }) {
   const { dark } = useThemeMode();
   const { hash } = useLocation();
@@ -520,19 +516,22 @@ export function PublicRenderer({ config, data, breakpoint: forced }: { config: P
   const byId = new Map(config.widgets.map(widget => [widget.id, widget]));
   const ordered = [...layout].sort((a, b) => a.y - b.y || a.x - b.x);
   return (
-    <div ref={ref} className={`pd pd-responsive pd-device-${breakpoint}`} style={themeStyle(config, dark)}>
-      <div className="pd-grid" style={{ '--cols': breakpoint === 'mobile' ? 1 : COLS[breakpoint] } as CSSProperties}>
+    <div ref={ref} className="pd" style={themeStyle(config, dark)}>
+      <div className="pd-grid" style={{ '--cols': COLS[breakpoint] } as CSSProperties}>
         {ordered.map(item => {
           const widget = byId.get(item.i);
           if (!widget) return null;
+          // Các khối dữ liệu co theo nội dung ở kích thước mẫu. Khi kéo cao hơn, giữ chiều cao đã đặt.
+          const fixedHeight = widget.type === 'customHtml' || widget.type === 'richText' || item.h > WIDGETS[widget.type].size[breakpoint][1];
           return (
             <section
               key={widget.id}
               id={`khoi-${widget.id}`}
               className={`pd-card pd-w-${widget.type}`}
               style={{
-                gridColumn: breakpoint === 'mobile' ? '1 / -1' : `${item.x + 1} / span ${Math.min(item.w, COLS[breakpoint] - item.x)}`,
-                minHeight: widget.type === 'customHtml' ? item.h * ROW_HEIGHT + (item.h - 1) * GAP : undefined,
+                gridColumn: `${item.x + 1} / span ${Math.min(item.w, COLS[breakpoint])}`,
+                gridRow: `${item.y + 1} / span ${item.h}`,
+                minHeight: fixedHeight ? (ROW_HEIGHT + GAP) * item.h - GAP : undefined,
               }}
             >
               <WidgetView widget={widget} data={data} colors={colors} />

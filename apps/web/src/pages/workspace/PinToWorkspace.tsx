@@ -1,4 +1,4 @@
-import { PushpinOutlined } from '@ant-design/icons';
+import { BookmarkPlus, Pin } from 'lucide-react';
 import { App, Button, Tooltip } from 'antd';
 import { useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -65,5 +65,10 @@ export function PinToWorkspace({ title, targetId, documentId }: { title: string;
     } finally { running.current = false; setBusy(false); }
   }
 
-  return <Tooltip title="Ghim vào bàn làm việc"><Button type="text" className="head-btn" icon={<PushpinOutlined />} loading={busy} onClick={() => void pin()} aria-label="Ghim vào bàn làm việc" /></Tooltip>;
+  const isItem = Boolean(targetId || documentId);
+  const label = isItem ? 'Ghim vào bàn làm việc' : 'Thêm trang này vào lối tắt';
+  return <Tooltip title={label}>
+    <Button type="text" className="head-btn" icon={isItem ? <Pin size={17} /> : <BookmarkPlus size={18} />}
+      loading={busy} onClick={() => void pin()} aria-label={label} />
+  </Tooltip>;
 }

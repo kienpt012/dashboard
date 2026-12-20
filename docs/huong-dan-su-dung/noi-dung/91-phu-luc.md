@@ -58,7 +58,7 @@ còn thiếu báo cáo quý III"). Jarvis chỉ trả lời trong phạm vi số
 
 #### Văn bản hàng trăm trang mà AI chỉ đề xuất vài chỉ tiêu?
 Với phụ lục giao chỉ tiêu cho nhiều đơn vị, AI chỉ đọc phần của địa phương mình (xem ghi chú của lượt trích xuất ở DL-04).
-Văn bản chỉ để tra cứu thì tắt `AI tự đề xuất chỉ tiêu từ văn bản này` khi tải lên.
+Văn bản chỉ để tra cứu thì tắt `Đề xuất chỉ tiêu từ văn bản` khi tải lên.
 
 #### In hoặc xuất báo cáo thế nào?
 Mở `Báo cáo tổng hợp` (CT-05), chọn năm, bộ chỉ tiêu, phòng, rồi bấm `Xuất Excel` hoặc `In báo cáo`. Danh mục chỉ tiêu
@@ -108,12 +108,16 @@ lưu trước vào thư mục `backups`). Dữ liệu thật của địa phươ
 | Xác minh trích xuất | Màn hình đối chiếu từng đề xuất với bản gốc trước khi trình (DL-04) |
 | Đề xuất chỉ tiêu | Chỉ tiêu chờ được duyệt đưa vào danh mục, do AI trích xuất hoặc cán bộ tạo |
 | Lượt nhập | Một lần tải phiếu Excel số liệu lên, đối soát rồi ghi nhận hoặc gửi duyệt (DL-03) |
+| Nguồn kết nối | Nơi bảng dữ liệu tự lấy số liệu: LGSP, API của hệ thống chuyên ngành hoặc tệp; quản trị viên khai báo ở thẻ `Kết nối` (DL-05) |
+| LGSP | Nền tảng tích hợp, chia sẻ dữ liệu của Thành phố; đơn vị khai thác gọi API đại diện bằng tài khoản kết nối được cấp |
+| Tài khoản kết nối | Tài khoản, mã ứng dụng hoặc khoá do đơn vị quản lý nguồn cấp; người quản trị máy chủ đặt trong tệp cấu hình, giao diện chỉ báo đã đặt hay chưa |
+| Nhật ký kết nối | Danh sách các lượt lấy dữ liệu: thời điểm, nguồn, số bản ghi nhận, ghi, lỗi, mã lỗi (DL-05, DL-06) |
 | Cổng thông tin công khai | Trang web cho người dân, không cần đăng nhập: kết quả thực hiện, gửi và tra cứu phản ánh, văn bản công khai (mục 2.6) |
 | Trang công khai | Bố cục cổng thông tin công khai do quản trị viên biên tập và công bố tại màn hình `Trang công khai` (ND-02) |
 | Phiên bản công khai | Mỗi lần công bố trang công khai được lưu thành một phiên bản, khôi phục được |
 | Mã màn hình | Mã như `DH-01`, `CT-06` hiện ở dải định danh cuối trang khu vực quản trị, dùng khi báo lỗi và tra tài liệu; mã CC- của cổng công khai chỉ dùng trong tài liệu |
 | Jarvis | Trợ lý điều hành trả lời câu hỏi về số liệu bằng chữ hoặc giọng nói |
-| Bàn làm việc | Màn hình riêng của mỗi cán bộ sau khi đăng nhập: việc hôm nay và ngày mai, nhắc việc, giấy note, ứng dụng công vụ, tiện ích (DH-00) |
+| Bàn làm việc | Màn hình riêng của mỗi cán bộ sau khi đăng nhập: việc hôm nay và ngày mai, nhắc việc, giấy note, ứng dụng công vụ, tiện ích (BLV-01) |
 | Giấy note | Lời nhắn ngắn người này dán lên bàn làm việc của người khác; chỉ người gửi và người nhận đọc được |
 | Nhắc việc (note hệ thống) | Giấy nhắc hệ thống tự tạo từ hạn báo cáo, tình trạng chỉ tiêu, nhiệm vụ; tự mất khi việc đã xử lý |
 | Ứng dụng công vụ | Phần mềm, trang web công vụ được quản trị viên khai báo để mở nhanh từ bàn làm việc (HT-08) |

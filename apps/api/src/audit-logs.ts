@@ -92,6 +92,7 @@ const auditLogSelect = {
 } satisfies Prisma.AuditLogSelect;
 
 const SAFE_METADATA_KEYS = new Set([
+  'adoptedRows',
   'aiModel',
   'approved',
   'baseVersion',
@@ -102,6 +103,8 @@ const SAFE_METADATA_KEYS = new Set([
   'changedRows',
   'code',
   'confidence',
+  'connectorKind',
+  'createdRows',
   'documentCode',
   'documentCount',
   'dashboardId',
@@ -116,6 +119,8 @@ const SAFE_METADATA_KEYS = new Set([
   'planner',
   'tool',
   'reason',
+  'removedRows',
+  'scheduleEnabled',
   'size',
   'targetCode',
   'currentActive',
@@ -135,6 +140,7 @@ const SAFE_METADATA_KEYS = new Set([
   'targetCount',
   'templateKey',
   'toStatus',
+  'trigger',
   'totalRows',
   'unchangedRows',
   'username',

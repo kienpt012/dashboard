@@ -45,11 +45,15 @@ const ACTION: Record<string, string> = {
   CONTACT_ATTEMPT_LOGGED: 'Ghi nhận liên hệ người dân',
   COPILOT_QUERY: 'Hỏi Jarvis',
   CREATED: 'Tạo mới',
+  DATASET_CONNECTOR_DELETED: 'Gỡ nguồn kết nối',
+  DATASET_CONNECTOR_SAVED: 'Khai báo nguồn kết nối',
+  DATASET_CONNECTOR_SCHEDULE: 'Bật, tắt lấy dữ liệu theo lịch',
   DATASET_CREATED: 'Tạo bảng dữ liệu',
   DATASET_IMPORTED: 'Nhập Excel vào bảng dữ liệu',
   DATASET_ROW_CREATED: 'Thêm dòng dữ liệu',
   DATASET_ROW_DELETED: 'Xoá dòng dữ liệu',
   DATASET_ROW_UPDATED: 'Sửa dòng dữ liệu',
+  DATASET_SYNCED: 'Lấy dữ liệu từ nguồn kết nối',
   DATASET_UPDATED: 'Sửa bảng dữ liệu',
   DEPARTMENT_CREATED: 'Tạo phòng ban',
   DEPARTMENT_UPDATED: 'Cập nhật phòng ban',
@@ -212,6 +216,7 @@ const ENTITY: Record<string, string> = {
 
 // Bao phủ SAFE_METADATA_KEYS và các khóa metadata được backend ghi vào nhật ký.
 const METADATA_NAMES: Record<string, string> = {
+  adoptedRows: 'Số dòng nhập tay chuyển sang lấy từ nguồn',
   after: 'Sau thay đổi',
   aiModel: 'Mô hình AI',
   anonymizationConfirmed: 'Đã ẩn thông tin cá nhân',
@@ -232,7 +237,9 @@ const METADATA_NAMES: Record<string, string> = {
   codeGeneratedBySystem: 'Mã do hệ thống tạo',
   comment: 'Nhận xét',
   confidence: 'Độ tin cậy',
+  connectorKind: 'Loại nguồn',
   count: 'Số lượng',
+  createdRows: 'Số dòng thêm',
   currentActive: 'Đang hoạt động',
   currentRole: 'Vai trò hiện tại',
   dashboardId: 'Mã trang công khai',
@@ -290,6 +297,7 @@ const METADATA_NAMES: Record<string, string> = {
   publishedValue: 'Giá trị công bố',
   rating: 'Đánh giá',
   reason: 'Lý do',
+  removedRows: 'Số dòng thay thế',
   result: 'Kết quả',
   reviewNote: 'Ý kiến duyệt',
   reviewStatus: 'Trạng thái duyệt',
@@ -297,6 +305,7 @@ const METADATA_NAMES: Record<string, string> = {
   revision: 'Bản sửa đổi',
   revoked: 'Đã thu hồi',
   role: 'Vai trò',
+  scheduleEnabled: 'Lấy theo lịch',
   size: 'Dung lượng tệp',
   source: 'Nguồn',
   sourceDocumentId: 'Mã văn bản nguồn',
@@ -307,6 +316,7 @@ const METADATA_NAMES: Record<string, string> = {
   toStatus: 'Trạng thái sau',
   tool: 'Công cụ',
   totalRows: 'Tổng số dòng',
+  trigger: 'Cách chạy',
   unchangedRows: 'Số dòng không đổi',
   username: 'Tài khoản',
   value: 'Giá trị',
@@ -364,7 +374,7 @@ export default function AuditLogs() {
     <Page title="Nhật ký hệ thống" meta={list.data && <span>{num(list.data.total)} bản ghi</span>} wide>
       <Card className="card-flush">
         <div className="table-filters">
-          <FilterBar
+          <FilterBar compact
             active={[action, entityType, departmentId, range].filter(Boolean).length}
             search={
               <Input

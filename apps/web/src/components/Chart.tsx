@@ -44,7 +44,7 @@ export function Chart({ option, height = 240, style, onClick }: { option: ChartO
     const colors = chartColors(dark);
     chart.current?.setOption(
       {
-        textStyle: { fontFamily: "'Be Vietnam Pro', system-ui, sans-serif", color: colors.text },
+        textStyle: { fontFamily: "'Inter Variable', system-ui, sans-serif", color: colors.text },
         tooltip: { backgroundColor: colors.bg, borderColor: colors.line, textStyle: { color: colors.text, fontSize: 12 }, confine: true },
         animationDuration: 400,
         ...option,

@@ -580,13 +580,15 @@ export class CopilotController {
     switch (plan.intent) {
       case 'FORECAST_RISK': {
         const result = await new ForecastService(this.prisma).list(actor, { year: String(year), departmentId, scope: plan.scope });
-        const rows = result.items.slice(0, 10);
+        // Danh sách đã xếp theo cảnh báo sớm: dự báo không đạt trước, rồi cần theo dõi.
+        const rows = result.items.slice(0, 10), count = (level: string) => result.items.filter(row => row.warning.level === level).length;
         return {
-          reply: rows.length ? `Dự báo ${result.items.length} chỉ tiêu còn hạn năm ${year}${departmentNote}. ${result.model.sourceLabel}. `
-            + rows.slice(0, 3).map(row => `${row.title}: xác suất không đạt đúng hạn ${probabilityText(row.probability)}, dự báo ${Math.round(row.projectedValue * 100) / 100} ${row.unit}; ${row.factors[0]}.`).join(' ')
+          reply: rows.length ? `Dự báo ${result.items.length} chỉ tiêu còn hạn năm ${year}${departmentNote}: ${count('MISS')} chỉ tiêu dự báo không đạt, ${count('WATCH')} chỉ tiêu cần theo dõi. `
+            + rows.slice(0, 3).map(row => `${row.title}: ${row.warning.label.toLowerCase()} (${row.warning.text}); xác suất không đạt đúng hạn ${probabilityText(row.probability)}.`).join(' ')
+            + ` Căn cứ dự báo: ngoại suy nhịp độ với chỉ tiêu lũy kế, xu hướng tuyến tính với chỉ tiêu dạng tỷ lệ. Nguồn xác suất: ${result.model.sourceLabel}.`
             : `Không có chỉ tiêu còn hạn để dự báo năm ${year}${departmentNote}.`,
           intent: plan.intent, planner, source: { tool: 'forecastRisk', parameters: { year, departmentId: departmentId ?? 'ALL', scope: plan.scope } }, rowType: 'targets',
-          rows: rows.map(row => ({ id: row.targetId, title: row.title, department: row.departmentName, status: `Nguy cơ ${row.riskLabel.toLowerCase()} (${probabilityText(row.probability)})`, currentValue: row.currentValue, targetValue: row.targetValue, unit: row.unit, dueDate: row.dueDate, probability: row.probability, projectedValue: row.projectedValue })),
+          rows: rows.map(row => ({ id: row.targetId, title: row.title, department: row.departmentName, status: `${row.warning.label}; nguy cơ ${row.riskLabel.toLowerCase()} (${probabilityText(row.probability)})`, currentValue: row.currentValue, targetValue: row.targetValue, unit: row.unit, dueDate: row.dueDate, probability: row.probability, projectedValue: row.projectedValue })),
         };
       }
       case 'DASHBOARD_SUMMARY': {

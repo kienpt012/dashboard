@@ -3,7 +3,7 @@ import { Alert, App, Button, Card, Col, Descriptions, Row, Select, Space, Statis
 import { useState } from 'react';
 import { Page } from '@/components/Page';
 import { Query } from '@/components/States';
-import { useTablePagination, YearSelect } from '@/components/Data';
+import { YearSelect } from '@/components/Data';
 import { Chart, chartColors } from '@/components/Chart';
 import { useThemeMode } from '@/app/theme';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -16,7 +16,6 @@ export default function ForecastModel() {
   const [year, setYear] = useState(currentYear());
   const [risk, setRisk] = useState<ForecastRisk | undefined>();
   const [downloading, setDownloading] = useState(false);
-  const pg = useTablePagination(20);
   const { message } = App.useApp();
   const { dark } = useThemeMode();
   const colors = chartColors(dark);
@@ -30,12 +29,11 @@ export default function ForecastModel() {
     catch (error) { message.error(errorText(error)); }
     finally { setDownloading(false); }
   }
-  return <Page title="Mô hình dự báo" meta="HT-09" extra={<Button type="primary" icon={<ReloadOutlined />} loading={train.isPending} onClick={() => train.mutate()}>Huấn luyện lại</Button>} wide>
+  return <Page title="Mô hình dự báo" extra={<Button type="primary" icon={<ReloadOutlined />} loading={train.isPending} onClick={() => train.mutate()}>Huấn luyện lại</Button>} wide>
     <div className="forecast-model">
       <Query query={model}>{data => <>
         <Card title="Thông tin mô hình">
-          <Alert type={data.trained ? 'info' : 'warning'} showIcon title={data.sourceLabel} description={data.fallbackReason || undefined} style={{ marginBottom: 16 }} />
-          {data.simulatedSamples > 0 && <Alert type="warning" showIcon title={`${num(data.simulatedSamples)} mẫu mô phỏng trong dữ liệu mô hình`} style={{ marginBottom: 16 }} />}
+          <Alert type={data.trained && !data.simulatedSamples ? 'info' : 'warning'} showIcon title={data.sourceLabel} description={data.fallbackReason || (data.simulatedSamples && !data.sourceLabel.includes('mô phỏng') ? num(data.simulatedSamples) + ' mẫu mô phỏng' : undefined)} style={{ marginBottom: 16 }} />
           <Descriptions column={{ xs: 1, md: 2, xl: 4 }} items={[
             { label: 'Huấn luyện', children: data.trainedAt ? dateTime(data.trainedAt) : 'Chưa có' },
             { label: 'Phiên bản đặc trưng', children: data.featureVersion },
@@ -68,7 +66,7 @@ export default function ForecastModel() {
       </>}</Query>
       <Card title="Danh sách dự báo" extra={<Button icon={<FileExcelOutlined />} loading={downloading} onClick={() => void download(false)}>Xuất Excel</Button>}>
         <Space wrap style={{ marginBottom: 16 }}><YearSelect value={year} onChange={setYear} /><Select aria-label="Nguy cơ dự báo" allowClear placeholder="Nguy cơ (dự báo)" value={risk} onChange={setRisk} options={Object.entries(RISK).map(([value, item]) => ({ value, label: item.label }))} style={{ width: 185 }} /></Space>
-        <Query query={forecasts}>{data => <Table rowKey="targetId" columns={forecastColumns(pg.page, pg.pageSize)} dataSource={[...data.items].sort((a, b) => b.probability - a.probability)} scroll={{ x: 900 }} pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true }} expandable={{ expandedRowRender: item => <><ul>{item.factors.map(factor => <li key={factor}>{factor}</li>)}</ul><span className="muted">{item.sourceLabel}</span></> }} />}</Query>
+        <Query query={forecasts}>{data => <Table rowKey="targetId" columns={forecastColumns()} dataSource={data.items} scroll={{ x: 900 }} pagination={{ defaultPageSize: 20, showSizeChanger: true }} expandable={{ expandedRowRender: item => <><p>{item.warning.text}</p><ul>{item.factors.map(factor => <li key={factor}>{factor}</li>)}</ul><span className="muted">Phương pháp: {item.method}. {item.intervalLabel}. Xác suất: {item.sourceLabel}</span></> }} />}</Query>
       </Card>
     </div>
   </Page>;

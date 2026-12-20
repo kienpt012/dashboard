@@ -47,7 +47,7 @@ Kết quả chi tiết và dữ liệu tái lập được lưu trong thư mục
 
 ## E-006 · 2026-12-03 · Model gốc và bản fine-tune v2 trên cùng đoạn, cùng prompt (CHƯA XONG)
 
-- **Thiết lập**: `scripts/eval-extraction-model.ts` (D-041), bộ đề `eval/sets/model-real-v1.json`: QĐ 015 mẫu (30 chỉ tiêu,
+- **Thiết lập**: `scripts/eval-extraction-model.ts` (D-044), bộ đề `eval/sets/model-real-v1.json`: QĐ 015 mẫu (30 chỉ tiêu,
   đáp án người soạn) và Điều 3 dự thảo 01 theo QĐ 333 (37 chỉ tiêu, đáp án Claude soạn, **chưa rà**). 12 đoạn qua cổng lọc
   của worker, prompt `extract-v4`, temperature 0, CPU (MX350 không dùng được), chấm ở mức model.
 - **Model gốc `qwen3:4b-instruct-2507-q4_K_M`** (xong 12/12 đoạn, 52 phút): recall 80,6 %, precision 88,5 %, F1 84,4 %.
