@@ -23,6 +23,11 @@ function catalogue() {
   };
 }
 
+/** Kiểm thử gọi liên tục từ một địa chỉ, không tính vào giới hạn lượt gọi của người dùng. */
+class Unlimited extends RateLimitService {
+  override consume() {}
+}
+
 /** Khởi chạy riêng cho kiểm thử, chung một cổng cục bộ cho Nest và Vite. */
 export async function preview(port = 0): Promise<{ url: string; close: () => Promise<void> }> {
   const { createServer } = await import('vite');
@@ -35,7 +40,7 @@ export async function preview(port = 0): Promise<{ url: string; close: () => Pro
     Reflect.defineMetadata('design:paramtypes', [RateLimitService], controller);
   }
   class PreviewModule {}
-  Module({ controllers, providers: [RateLimitService] })(PreviewModule);
+  Module({ controllers, providers: [{ provide: RateLimitService, useClass: Unlimited }] })(PreviewModule);
   const app = await NestFactory.create(PreviewModule, { logger: false, abortOnError: false });
   let vite: ViteDevServer | undefined;
   const close = async () => { await Promise.all([app.close(), vite?.close()]); };
