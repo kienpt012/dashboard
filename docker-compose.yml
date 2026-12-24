@@ -70,11 +70,15 @@ services:
       CONNECTOR_FILE_DIR: /data/ket-noi
       CONNECTOR_POLL_MS: ${CONNECTOR_POLL_MS:-60000}
       DISABLE_CONNECTOR_WORKER: ${DISABLE_CONNECTOR_WORKER:-false}
+      PROCEDURE_UPDATES_ENABLED: ${PROCEDURE_UPDATES_ENABLED:-false}
+      PROCEDURE_HOLIDAYS: ${PROCEDURE_HOLIDAYS:-}
+      PROCEDURE_WORKDAYS: ${PROCEDURE_WORKDAYS:-}
     env_file:
       - path: .env.connectors
         required: false
     volumes:
       - ${CONNECTOR_FILE_HOST_DIR:-./du-lieu-ket-noi}:/data/ket-noi:ro
+      - ./legal-data:/app/legal-data:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

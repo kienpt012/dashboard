@@ -7,6 +7,8 @@ coverage/
 uploads
 .DS_Store
 /work/
+/legal-data/
+/tmp/
 outputs/
 backups/
 qa-artifacts/

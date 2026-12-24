@@ -1,0 +1,3682 @@
+{
+  "id": "xd-1",
+  "version": "2026-07-01",
+  "title": "Đơn đề nghị cấp giấy phép xây dựng",
+  "number": "Mẫu số 01",
+  "issuedBy": {
+    "code": "217/2026/NĐ-CP",
+    "annex": "Phụ lục II",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-217-2026-nd-cp-469819.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izweVIQ0oPiXSKk2UGE4dtgjfFEvDuIdoMSug-tYsWIdpCD47zSHO-RI3FeE-fU3Hn_LT2OsiZri8XV_cvHAUF-Ew~~&file_name=2026_363_217%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-06-19"
+  },
+  "validFrom": "2026-07-01",
+  "validTo": null,
+  "files": {
+    "source": "24fcbbaee67d1db24af9a8fa7e10dcc0e0f6f77894bbcc039a14117e38923ff7",
+    "template": "331734a8e0632ddf06b1748c8f5763ed9a6c57cc0a4ac77ee18d7be8c3dd8138"
+  },
+  "uses": [
+    {
+      "procedure": "1.013225",
+      "title": "Cấp giấy phép xây dựng mới, có thời hạn đối với công trình cấp III, cấp IV và công trình nhà ở riêng lẻ của hộ gia đình, cá nhân   (công trình không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo /Tượng đài, tranh hoành tráng/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ.",
+      "row": "Đơn đề nghị cấp giấy phép xây dựng theo Mẫu số 01 Phụ lục số II Nghị định số 217/2026/NĐ-CP ngày 19/6/2026 của Chính phủ",
+      "limits": {
+        "work": [
+          "Nhà ở riêng lẻ, xây mới",
+          "Công trình không theo tuyến, xây mới",
+          "Công trình tín ngưỡng, tôn giáo, xây mới",
+          "Công trình theo tuyến, xây mới",
+          "Tượng đài, tranh hoành tráng, xây mới",
+          "Công trình xin phép theo giai đoạn",
+          "Nhiều công trình của một dự án"
+        ]
+      }
+    },
+    {
+      "procedure": "1.013225",
+      "title": "Cấp giấy phép xây dựng mới, có thời hạn đối với công trình cấp III, cấp IV và công trình nhà ở riêng lẻ của hộ gia đình, cá nhân   (công trình không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo /Tượng đài, tranh hoành tráng/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ.",
+      "row": "Đơn đề nghị cấp giấy phép xây dựng theo Mẫu số 1 Phụ lục số II Nghị định số 217/2026/NĐ-CP ngày 19/6/2026 của Chính phủ.",
+      "limits": {
+        "work": [
+          "Nhà ở riêng lẻ, xây mới",
+          "Công trình không theo tuyến, xây mới",
+          "Công trình tín ngưỡng, tôn giáo, xây mới",
+          "Công trình theo tuyến, xây mới",
+          "Tượng đài, tranh hoành tráng, xây mới",
+          "Công trình xin phép theo giai đoạn",
+          "Nhiều công trình của một dự án"
+        ]
+      }
+    },
+    {
+      "procedure": "1.013225",
+      "title": "Cấp giấy phép xây dựng mới, có thời hạn đối với công trình cấp III, cấp IV và công trình nhà ở riêng lẻ của hộ gia đình, cá nhân   (công trình không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo /Tượng đài, tranh hoành tráng/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ.",
+      "row": "Đơn đề nghị cấp giấy phép xây dựng theo Mẫu số 1 Phụ lục số II Nghị định số 217/2026/NĐ-CP ngày 19/6/2026 của Chính phủ",
+      "limits": {
+        "work": [
+          "Nhà ở riêng lẻ, xây mới",
+          "Công trình không theo tuyến, xây mới",
+          "Công trình tín ngưỡng, tôn giáo, xây mới",
+          "Công trình theo tuyến, xây mới",
+          "Tượng đài, tranh hoành tráng, xây mới",
+          "Công trình xin phép theo giai đoạn",
+          "Nhiều công trình của một dự án"
+        ]
+      }
+    },
+    {
+      "procedure": "1.013229",
+      "title": "Cấp giấy phép xây dựng sửa chữa, cải tạo đối với công trình cấp III, cấp IV (công trình Không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo/Tượng đài, tranh hoành tráng/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ:",
+      "row": "Đơn đề nghị cấp giấy phép xây dựng theo Mẫu số 01 Phụ lục số II Nghị định số 217/2026/NĐ-CP ngày 19/6/2026 của Chính phủ.",
+      "limits": {
+        "work": [
+          "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+          "Công trình khác, sửa chữa, cải tạo",
+          "Công trình xin phép theo giai đoạn",
+          "Nhiều công trình của một dự án"
+        ]
+      }
+    },
+    {
+      "procedure": "1.013229",
+      "title": "Cấp giấy phép xây dựng sửa chữa, cải tạo đối với công trình cấp III, cấp IV (công trình Không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo/Tượng đài, tranh hoành tráng/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ:",
+      "row": "Đơn đề nghị cấp giấy phép xây dựng theo Mẫu số 1 Phụ lục số II Nghị định số 217/2026/NĐ-CP ngày 19/6/2026 của Chính phủ",
+      "limits": {
+        "work": [
+          "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+          "Công trình khác, sửa chữa, cải tạo",
+          "Công trình xin phép theo giai đoạn",
+          "Nhiều công trình của một dự án"
+        ]
+      }
+    },
+    {
+      "procedure": "1.013229",
+      "title": "Cấp giấy phép xây dựng sửa chữa, cải tạo đối với công trình cấp III, cấp IV (công trình Không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo/Tượng đài, tranh hoành tráng/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ:",
+      "row": "Đơn đề nghị cấp giấy phép xây dựng theo Mẫu số 1 Phụ lục số II Nghị định số 217/2026/NĐ-CP ngày 19/6/2026 của Chính phủ.",
+      "limits": {
+        "work": [
+          "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+          "Công trình khác, sửa chữa, cải tạo",
+          "Công trình xin phép theo giai đoạn",
+          "Nhiều công trình của một dự án"
+        ]
+      }
+    },
+    {
+      "procedure": "1.013232",
+      "title": "Cấp giấy phép di dời đối với công trình cấp III, cấp IV (Công trình không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo/Tượng đài, tranh hoành tráng/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ",
+      "row": "Đơn đề nghị cấp giấy phép di dời công trình theo Mẫu số 1 Phụ lục số II Nghị định số 217/2026/NĐ-CP ngày 19/6/2026 của Chính phủ",
+      "limits": {
+        "work": [
+          "Di dời công trình"
+        ]
+      }
+    }
+  ],
+  "people": [
+    {
+      "key": "owner",
+      "label": "Chủ đầu tư",
+      "card": true,
+      "primary": true,
+      "scope": "owner"
+    },
+    {
+      "key": "rep",
+      "label": "Người đại diện",
+      "card": true,
+      "scope": "owner"
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Công trình xin phép",
+      "fields": [
+        {
+          "key": "work",
+          "label": "Xin giấy phép cho",
+          "kind": "choice",
+          "choices": [
+            "Nhà ở riêng lẻ, xây mới",
+            "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+            "Công trình không theo tuyến, xây mới",
+            "Công trình tín ngưỡng, tôn giáo, xây mới",
+            "Công trình theo tuyến, xây mới",
+            "Tượng đài, tranh hoành tráng, xây mới",
+            "Công trình khác, sửa chữa, cải tạo",
+            "Công trình xin phép theo giai đoạn",
+            "Nhiều công trình của một dự án",
+            "Di dời công trình"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Công trình theo tuyến là đường, kênh, đường ống, đường dây. Nhà xưởng, cửa hàng, trường học là công trình không theo tuyến."
+        },
+        {
+          "key": "repairKind",
+          "label": "Công trình cần sửa chữa, cải tạo",
+          "kind": "choice",
+          "choices": [
+            "Công trình không theo tuyến",
+            "Công trình tín ngưỡng, tôn giáo",
+            "Công trình theo tuyến",
+            "Tượng đài, tranh hoành tráng"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "work",
+              "Công trình khác, sửa chữa, cải tạo"
+            ]
+          }
+        },
+        {
+          "key": "phaseKind",
+          "label": "Công trình xin phép theo giai đoạn",
+          "kind": "choice",
+          "choices": [
+            "Công trình không theo tuyến",
+            "Công trình theo tuyến"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "work",
+              "Công trình xin phép theo giai đoạn"
+            ]
+          }
+        },
+        {
+          "key": "limited",
+          "label": "Xin giấy phép có thời hạn?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "in": [
+              "work",
+              [
+                "Nhà ở riêng lẻ, xây mới",
+                "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                "Công trình không theo tuyến, xây mới",
+                "Công trình tín ngưỡng, tôn giáo, xây mới",
+                "Công trình theo tuyến, xây mới",
+                "Tượng đài, tranh hoành tráng, xây mới",
+                "Công trình khác, sửa chữa, cải tạo"
+              ]
+            ]
+          },
+          "hint": "Dành cho nơi có quy hoạch đã công bố nhưng chưa thực hiện và chưa có quyết định thu hồi đất. Để trống nếu không phải."
+        },
+        {
+          "key": "ownerType",
+          "label": "Chủ đầu tư là",
+          "kind": "choice",
+          "choices": [
+            "Cá nhân, hộ gia đình",
+            "Cá nhân dùng hộ chiếu",
+            "Tổ chức, doanh nghiệp"
+          ],
+          "required": true,
+          "hint": "Nhà của hộ gia đình thì chủ đầu tư là chủ hộ."
+        },
+        {
+          "key": "repAsk",
+          "label": "Có người đại diện đứng đơn thay?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "in": [
+              "ownerType",
+              [
+                "Cá nhân, hộ gia đình",
+                "Cá nhân dùng hộ chiếu"
+              ]
+            ]
+          },
+          "hint": "Để trống nếu chủ đầu tư tự đứng đơn."
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "title": "Chủ đầu tư (chủ hộ)",
+      "when": {
+        "eq": [
+          "ownerType",
+          "Cá nhân, hộ gia đình"
+        ]
+      },
+      "person": "owner",
+      "fields": [
+        {
+          "key": "ownerName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "ownerId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "ownerPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "hint": "Để cơ quan cấp phép báo khi cần bổ sung hồ sơ."
+        }
+      ]
+    },
+    {
+      "id": "foreign",
+      "title": "Chủ đầu tư dùng hộ chiếu",
+      "when": {
+        "eq": [
+          "ownerType",
+          "Cá nhân dùng hộ chiếu"
+        ]
+      },
+      "fields": [
+        {
+          "key": "passName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true,
+          "hint": "Ghi như trên hộ chiếu."
+        },
+        {
+          "key": "passNumber",
+          "label": "Số hộ chiếu",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "passPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "hint": "Để cơ quan cấp phép báo khi cần bổ sung hồ sơ."
+        }
+      ]
+    },
+    {
+      "id": "org",
+      "title": "Chủ đầu tư là tổ chức",
+      "when": {
+        "eq": [
+          "ownerType",
+          "Tổ chức, doanh nghiệp"
+        ]
+      },
+      "fields": [
+        {
+          "key": "orgName",
+          "label": "Tên tổ chức, doanh nghiệp",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "orgCode",
+          "label": "Mã số doanh nghiệp",
+          "kind": "text",
+          "hint": "Để trống nếu tổ chức không có mã số doanh nghiệp."
+        },
+        {
+          "key": "orgPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "hint": "Để cơ quan cấp phép báo khi cần bổ sung hồ sơ."
+        }
+      ]
+    },
+    {
+      "id": "rep",
+      "title": "Người đại diện",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "ownerType",
+              "Tổ chức, doanh nghiệp"
+            ]
+          },
+          {
+            "eq": [
+              "repAsk",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "person": "rep",
+      "fields": [
+        {
+          "key": "repName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "repTitle",
+          "label": "Chức vụ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerType",
+              "Tổ chức, doanh nghiệp"
+            ]
+          }
+        },
+        {
+          "key": "repPaper",
+          "label": "Giấy tờ của người đại diện",
+          "kind": "choice",
+          "choices": [
+            "Căn cước hoặc số định danh",
+            "Hộ chiếu"
+          ],
+          "required": true
+        },
+        {
+          "key": "repId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "eq": [
+              "repPaper",
+              "Căn cước hoặc số định danh"
+            ]
+          }
+        },
+        {
+          "key": "repPass",
+          "label": "Số hộ chiếu",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "repPaper",
+              "Hộ chiếu"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "title": "Địa điểm xây dựng",
+      "fields": [
+        {
+          "key": "lot",
+          "label": "Lô đất số",
+          "kind": "text",
+          "required": {
+            "not": {
+              "any": [
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "work",
+                        "Công trình theo tuyến, xây mới"
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "eq": [
+                            "work",
+                            "Công trình khác, sửa chữa, cải tạo"
+                          ]
+                        },
+                        {
+                          "in": [
+                            "repairKind",
+                            [
+                              "Công trình theo tuyến"
+                            ]
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "work",
+                        "Công trình xin phép theo giai đoạn"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "phaseKind",
+                        "Công trình theo tuyến"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "hint": "Ghi số thửa, số tờ bản đồ như trên giấy tờ về đất, ví dụ thửa 120, tờ bản đồ 15."
+        },
+        {
+          "key": "lotArea",
+          "label": "Diện tích lô đất (m²)",
+          "kind": "text",
+          "required": {
+            "not": {
+              "any": [
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "work",
+                        "Công trình theo tuyến, xây mới"
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "eq": [
+                            "work",
+                            "Công trình khác, sửa chữa, cải tạo"
+                          ]
+                        },
+                        {
+                          "in": [
+                            "repairKind",
+                            [
+                              "Công trình theo tuyến"
+                            ]
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "work",
+                        "Công trình xin phép theo giai đoạn"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "phaseKind",
+                        "Công trình theo tuyến"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "hint": "Chỉ ghi số, ví dụ 85,5."
+        },
+        {
+          "key": "route",
+          "label": "Điểm đầu, điểm cuối của tuyến",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "work",
+                      "Công trình theo tuyến, xây mới"
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "eq": [
+                          "work",
+                          "Công trình khác, sửa chữa, cải tạo"
+                        ]
+                      },
+                      {
+                        "in": [
+                          "repairKind",
+                          [
+                            "Công trình theo tuyến"
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "eq": [
+                      "work",
+                      "Công trình xin phép theo giai đoạn"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "phaseKind",
+                      "Công trình theo tuyến"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "site",
+          "label": "Số nhà, khu phố hoặc ấp",
+          "kind": "text",
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "work",
+                        "Công trình theo tuyến, xây mới"
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "eq": [
+                            "work",
+                            "Công trình khác, sửa chữa, cải tạo"
+                          ]
+                        },
+                        {
+                          "in": [
+                            "repairKind",
+                            [
+                              "Công trình theo tuyến"
+                            ]
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "work",
+                        "Công trình xin phép theo giai đoạn"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "phaseKind",
+                        "Công trình theo tuyến"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "hint": "Để trống nếu chưa có số nhà."
+        },
+        {
+          "key": "siteStreet",
+          "label": "Đường, phố",
+          "kind": "text",
+          "hint": "Chỉ ghi tên đường, ví dụ Nguyễn Trãi. Để trống nếu không có."
+        },
+        {
+          "key": "siteWard",
+          "label": "Phường, xã",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi tên, ví dụ Lái Thiêu."
+        },
+        {
+          "key": "siteProvince",
+          "label": "Tỉnh, thành phố",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Thành phố Hồ Chí Minh."
+        }
+      ]
+    },
+    {
+      "id": "house",
+      "title": "Ngôi nhà",
+      "when": {
+        "in": [
+          "work",
+          [
+            "Nhà ở riêng lẻ, xây mới",
+            "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+          ]
+        ]
+      },
+      "note": "Lấy số liệu trong bản vẽ thiết kế nộp kèm đơn.",
+      "fields": [
+        {
+          "key": "houseGrade",
+          "label": "Cấp công trình",
+          "kind": "choice",
+          "choices": [
+            "Cấp IV",
+            "Cấp III",
+            "Cấp II",
+            "Cấp I"
+          ],
+          "required": true,
+          "hint": "Ghi trong hồ sơ thiết kế, không rõ thì hỏi người thiết kế."
+        },
+        {
+          "key": "houseStoreys",
+          "label": "Số tầng trên mặt đất",
+          "kind": "count",
+          "required": true,
+          "hint": "Không kể tầng lửng, tum và tầng hầm."
+        },
+        {
+          "key": "houseCellar",
+          "label": "Tầng hầm",
+          "kind": "choice",
+          "choices": [
+            "Không có",
+            "1 tầng",
+            "2 tầng",
+            "3 tầng"
+          ],
+          "required": true
+        },
+        {
+          "key": "houseExtra",
+          "label": "Tầng lửng, tum, tầng kỹ thuật (nếu có)",
+          "kind": "text",
+          "hint": "Ví dụ 1 tầng lửng, 1 tum."
+        },
+        {
+          "key": "houseBase",
+          "label": "Diện tích xây dựng tầng 1 (m²)",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi số, ví dụ 80."
+        },
+        {
+          "key": "houseFloor",
+          "label": "Tổng diện tích sàn (m²)",
+          "kind": "text",
+          "required": true,
+          "hint": "Cộng diện tích sàn của tất cả các tầng."
+        },
+        {
+          "key": "houseFloorDetail",
+          "label": "Diện tích sàn từng tầng",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "filled": "houseStoreys"
+                  },
+                  {
+                    "not": {
+                      "eq": [
+                        "houseStoreys",
+                        "1"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "in": [
+                  "houseCellar",
+                  [
+                    "1 tầng",
+                    "2 tầng",
+                    "3 tầng"
+                  ]
+                ]
+              },
+              {
+                "filled": "houseExtra"
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ tầng 1: 80 m², tầng 2: 80 m², tum: 20 m²."
+        },
+        {
+          "key": "houseHeight",
+          "label": "Chiều cao công trình (m)",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi số, ví dụ 7,5."
+        },
+        {
+          "key": "houseHeightDetail",
+          "label": "Chiều cao từng tầng",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "filled": "houseStoreys"
+                  },
+                  {
+                    "not": {
+                      "eq": [
+                        "houseStoreys",
+                        "1"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "in": [
+                  "houseCellar",
+                  [
+                    "1 tầng",
+                    "2 tầng",
+                    "3 tầng"
+                  ]
+                ]
+              },
+              {
+                "filled": "houseExtra"
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ tầng 1: 3,8 m, tầng 2: 3,4 m, tum: 2,8 m."
+        },
+        {
+          "key": "houseGround",
+          "label": "Cốt xây dựng (m)",
+          "kind": "text",
+          "hint": "Ghi như trên bản vẽ, ví dụ +0,3. Để trống nếu bản vẽ không ghi."
+        },
+        {
+          "key": "houseSetback",
+          "label": "Khoảng lùi (m)",
+          "kind": "text",
+          "hint": "Để trống nếu không có."
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "title": "Quy mô công trình",
+      "when": {
+        "any": [
+          {
+            "in": [
+              "work",
+              [
+                "Công trình không theo tuyến, xây mới",
+                "Công trình tín ngưỡng, tôn giáo, xây mới"
+              ]
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "work",
+                  "Công trình khác, sửa chữa, cải tạo"
+                ]
+              },
+              {
+                "in": [
+                  "repairKind",
+                  [
+                    "Công trình không theo tuyến",
+                    "Công trình tín ngưỡng, tôn giáo"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "note": "Lấy số liệu trong bản vẽ thiết kế nộp kèm đơn.",
+      "fields": [
+        {
+          "key": "blockType",
+          "label": "Loại công trình",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ nhà xưởng, cửa hàng, nhà thờ, đình."
+        },
+        {
+          "key": "blockGrade",
+          "label": "Cấp công trình",
+          "kind": "choice",
+          "choices": [
+            "Cấp IV",
+            "Cấp III"
+          ],
+          "required": true,
+          "hint": "Ghi trong hồ sơ thiết kế. Công trình cấp cao hơn không nộp tại xã, phường."
+        },
+        {
+          "key": "blockBase",
+          "label": "Diện tích xây dựng (m²)",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi số, ví dụ 250."
+        },
+        {
+          "key": "blockBuilding",
+          "label": "Công trình có dạng nhà?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "hint": "Có mái, có sàn, chia tầng."
+        },
+        {
+          "key": "blockStoreys",
+          "label": "Số tầng trên mặt đất",
+          "kind": "count",
+          "required": true,
+          "when": {
+            "eq": [
+              "blockBuilding",
+              "Có"
+            ]
+          },
+          "hint": "Không kể tầng lửng, tum và tầng hầm."
+        },
+        {
+          "key": "blockCellar",
+          "label": "Tầng hầm",
+          "kind": "choice",
+          "choices": [
+            "Không có",
+            "1 tầng",
+            "2 tầng",
+            "3 tầng"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "blockBuilding",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "blockExtra",
+          "label": "Tầng lửng, tum, tầng kỹ thuật (nếu có)",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "blockBuilding",
+              "Có"
+            ]
+          },
+          "hint": "Ví dụ 1 tầng lửng, 1 tum."
+        },
+        {
+          "key": "blockFloor",
+          "label": "Tổng diện tích sàn (m²)",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "blockBuilding",
+              "Có"
+            ]
+          },
+          "hint": "Cộng diện tích sàn của tất cả các tầng."
+        },
+        {
+          "key": "blockFloorDetail",
+          "label": "Diện tích sàn từng tầng",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "blockBuilding",
+                  "Có"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "filled": "blockStoreys"
+                      },
+                      {
+                        "not": {
+                          "eq": [
+                            "blockStoreys",
+                            "1"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "in": [
+                      "blockCellar",
+                      [
+                        "1 tầng",
+                        "2 tầng",
+                        "3 tầng"
+                      ]
+                    ]
+                  },
+                  {
+                    "filled": "blockExtra"
+                  }
+                ]
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ tầng 1: 80 m², tầng 2: 80 m², tum: 20 m²."
+        },
+        {
+          "key": "blockHeight",
+          "label": "Chiều cao công trình (m)",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi số, ví dụ 7,5."
+        },
+        {
+          "key": "blockHeightDetail",
+          "label": "Chiều cao từng tầng",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "blockBuilding",
+                  "Có"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "filled": "blockStoreys"
+                      },
+                      {
+                        "not": {
+                          "eq": [
+                            "blockStoreys",
+                            "1"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "in": [
+                      "blockCellar",
+                      [
+                        "1 tầng",
+                        "2 tầng",
+                        "3 tầng"
+                      ]
+                    ]
+                  },
+                  {
+                    "filled": "blockExtra"
+                  }
+                ]
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ tầng 1: 3,8 m, tầng 2: 3,4 m, tum: 2,8 m."
+        },
+        {
+          "key": "blockGround",
+          "label": "Cốt xây dựng (m)",
+          "kind": "text",
+          "hint": "Ghi như trên bản vẽ, ví dụ +0,3. Để trống nếu bản vẽ không ghi."
+        },
+        {
+          "key": "blockSetback",
+          "label": "Khoảng lùi (m)",
+          "kind": "text",
+          "hint": "Để trống nếu không có."
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "title": "Quy mô công trình theo tuyến",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "work",
+              "Công trình theo tuyến, xây mới"
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "work",
+                  "Công trình khác, sửa chữa, cải tạo"
+                ]
+              },
+              {
+                "in": [
+                  "repairKind",
+                  [
+                    "Công trình theo tuyến"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "lineType",
+          "label": "Loại công trình",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ đường giao thông, cống thoát nước."
+        },
+        {
+          "key": "lineGrade",
+          "label": "Cấp công trình",
+          "kind": "choice",
+          "choices": [
+            "Cấp IV",
+            "Cấp III"
+          ],
+          "required": true,
+          "hint": "Ghi trong hồ sơ thiết kế. Công trình cấp cao hơn không nộp tại xã, phường."
+        },
+        {
+          "key": "lineLength",
+          "label": "Tổng chiều dài (m)",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi số, ví dụ 450."
+        },
+        {
+          "key": "lineLengthDetail",
+          "label": "Chiều dài qua từng khu vực, xã, phường",
+          "kind": "text",
+          "wide": true,
+          "hint": "Để trống nếu tuyến nằm trong một khu vực."
+        },
+        {
+          "key": "lineGround",
+          "label": "Cốt xây dựng (m)",
+          "kind": "text",
+          "hint": "Ghi như trên bản vẽ."
+        },
+        {
+          "key": "lineGroundDetail",
+          "label": "Cốt qua từng khu vực",
+          "kind": "text",
+          "wide": true
+        },
+        {
+          "key": "lineClearance",
+          "label": "Chiều cao tĩnh không (m)",
+          "kind": "text",
+          "hint": "Để trống nếu tuyến không có."
+        },
+        {
+          "key": "lineClearanceDetail",
+          "label": "Chiều cao qua từng khu vực",
+          "kind": "text",
+          "when": {
+            "filled": "lineClearance"
+          },
+          "wide": true
+        },
+        {
+          "key": "lineDepth",
+          "label": "Độ sâu công trình (m)",
+          "kind": "text",
+          "hint": "Để trống nếu không có phần ngầm."
+        },
+        {
+          "key": "lineDepthDetail",
+          "label": "Độ sâu qua từng khu vực",
+          "kind": "text",
+          "when": {
+            "filled": "lineDepth"
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "statue",
+      "title": "Quy mô tượng đài, tranh hoành tráng",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "work",
+              "Tượng đài, tranh hoành tráng, xây mới"
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "work",
+                  "Công trình khác, sửa chữa, cải tạo"
+                ]
+              },
+              {
+                "in": [
+                  "repairKind",
+                  [
+                    "Tượng đài, tranh hoành tráng"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "statueType",
+          "label": "Loại công trình",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "statueGrade",
+          "label": "Cấp công trình",
+          "kind": "choice",
+          "choices": [
+            "Cấp IV",
+            "Cấp III"
+          ],
+          "required": true,
+          "hint": "Ghi trong hồ sơ thiết kế. Công trình cấp cao hơn không nộp tại xã, phường."
+        },
+        {
+          "key": "statueBase",
+          "label": "Diện tích xây dựng (m²)",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi số, ví dụ 25."
+        },
+        {
+          "key": "statueHeight",
+          "label": "Chiều cao công trình (m)",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi số, ví dụ 6."
+        },
+        {
+          "key": "statueGround",
+          "label": "Cốt xây dựng (m)",
+          "kind": "text",
+          "hint": "Ghi như trên bản vẽ, ví dụ +0,3. Để trống nếu bản vẽ không ghi."
+        },
+        {
+          "key": "statueSetback",
+          "label": "Khoảng lùi (m)",
+          "kind": "text",
+          "hint": "Để trống nếu không có."
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "title": "Việc sửa chữa, cải tạo",
+      "when": {
+        "in": [
+          "work",
+          [
+            "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+            "Công trình khác, sửa chữa, cải tạo"
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "key": "repairWork",
+          "label": "Nội dung sửa chữa, cải tạo",
+          "kind": "long",
+          "wide": true,
+          "hint": "Ví dụ nâng thêm một tầng, thay mái tôn bằng mái bê tông. Số liệu ở mục trên ghi theo bản vẽ sửa chữa, cải tạo."
+        }
+      ]
+    },
+    {
+      "id": "phase",
+      "title": "Các giai đoạn xây dựng",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "work",
+              "Công trình xin phép theo giai đoạn"
+            ]
+          },
+          {
+            "eq": [
+              "phaseKind",
+              "Công trình không theo tuyến"
+            ]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "phaseType",
+          "label": "Loại công trình",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "phaseGrade",
+          "label": "Cấp công trình",
+          "kind": "choice",
+          "choices": [
+            "Cấp IV",
+            "Cấp III"
+          ],
+          "required": true,
+          "hint": "Ghi trong hồ sơ thiết kế. Công trình cấp cao hơn không nộp tại xã, phường."
+        },
+        {
+          "key": "phaseFirst",
+          "label": "Nội dung giai đoạn 1",
+          "kind": "long",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi các nội dung của giai đoạn này: diện tích xây dựng, cốt xây dựng, khoảng lùi, diện tích sàn, chiều cao, số tầng."
+        },
+        {
+          "key": "phaseSecond",
+          "label": "Nội dung giai đoạn 2",
+          "kind": "long",
+          "wide": true,
+          "hint": "Ghi các nội dung như giai đoạn 1."
+        },
+        {
+          "key": "phaseMore",
+          "label": "Các giai đoạn sau (nếu có)",
+          "kind": "long",
+          "wide": true,
+          "hint": "Ví dụ 3: Hoàn thiện phần còn lại."
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "title": "Các giai đoạn xây dựng theo tuyến",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "work",
+              "Công trình xin phép theo giai đoạn"
+            ]
+          },
+          {
+            "eq": [
+              "phaseKind",
+              "Công trình theo tuyến"
+            ]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "stageType",
+          "label": "Loại công trình",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "stageGrade",
+          "label": "Cấp công trình",
+          "kind": "choice",
+          "choices": [
+            "Cấp IV",
+            "Cấp III"
+          ],
+          "required": true,
+          "hint": "Ghi trong hồ sơ thiết kế. Công trình cấp cao hơn không nộp tại xã, phường."
+        },
+        {
+          "key": "stageFirst",
+          "label": "Nội dung giai đoạn 1",
+          "kind": "long",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi các nội dung của giai đoạn này: chiều dài, cốt xây dựng, chiều cao tĩnh không, độ sâu qua từng khu vực."
+        },
+        {
+          "key": "stageSecond",
+          "label": "Nội dung giai đoạn 2",
+          "kind": "long",
+          "wide": true,
+          "hint": "Ghi các nội dung như giai đoạn 1."
+        },
+        {
+          "key": "stageMore",
+          "label": "Các giai đoạn sau (nếu có)",
+          "kind": "long",
+          "wide": true,
+          "hint": "Ví dụ 3: Hoàn thiện phần còn lại."
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "title": "Dự án",
+      "when": {
+        "eq": [
+          "work",
+          "Nhiều công trình của một dự án"
+        ]
+      },
+      "fields": [
+        {
+          "key": "projectName",
+          "label": "Tên dự án",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "projectApprover",
+          "label": "Cơ quan, người phê duyệt",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "projectNumber",
+          "label": "Số quyết định phê duyệt",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "projectDate",
+          "label": "Ngày quyết định",
+          "kind": "date",
+          "required": true
+        },
+        {
+          "key": "workCount",
+          "label": "Số công trình xin phép",
+          "kind": "count",
+          "required": true,
+          "hint": "Tối đa 20 công trình trong một đơn điền tại đây."
+        }
+      ]
+    },
+    {
+      "id": "work{i}",
+      "title": "Công trình số {i}",
+      "when": {
+        "eq": [
+          "work",
+          "Nhiều công trình của một dự án"
+        ]
+      },
+      "repeat": {
+        "count": "workCount",
+        "max": 20,
+        "minRows": 1
+      },
+      "fields": [
+        {
+          "key": "work{i}Name",
+          "label": "Tên công trình",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "work{i}Type",
+          "label": "Loại công trình",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "work{i}Grade",
+          "label": "Cấp công trình",
+          "kind": "choice",
+          "choices": [
+            "Cấp IV",
+            "Cấp III"
+          ],
+          "required": true,
+          "hint": "Ghi trong hồ sơ thiết kế. Công trình cấp cao hơn không nộp tại xã, phường."
+        },
+        {
+          "key": "work{i}Ground",
+          "label": "Cốt xây dựng (m)",
+          "kind": "text",
+          "hint": "Ghi như trên bản vẽ, ví dụ +0,3. Để trống nếu bản vẽ không ghi."
+        },
+        {
+          "key": "work{i}Setback",
+          "label": "Khoảng lùi (m)",
+          "kind": "text",
+          "hint": "Để trống nếu không có."
+        },
+        {
+          "key": "work{i}Info",
+          "label": "Các thông tin chủ yếu",
+          "kind": "long",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ diện tích xây dựng, tổng diện tích sàn, chiều cao, số tầng."
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "title": "Công trình cần di dời",
+      "when": {
+        "eq": [
+          "work",
+          "Di dời công trình"
+        ]
+      },
+      "fields": [
+        {
+          "key": "moveType",
+          "label": "Loại công trình",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ nhà ở riêng lẻ, đình, miếu."
+        },
+        {
+          "key": "moveGrade",
+          "label": "Cấp công trình",
+          "kind": "choice",
+          "choices": [
+            "Cấp IV",
+            "Cấp III",
+            "Cấp II",
+            "Cấp I"
+          ],
+          "required": true,
+          "hint": "Ghi trong hồ sơ công trình."
+        },
+        {
+          "key": "moveStoreys",
+          "label": "Số tầng",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ 1 tầng hầm, 2 tầng trên mặt đất."
+        },
+        {
+          "key": "moveBase",
+          "label": "Diện tích xây dựng tầng 1 (m²)",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "moveFloor",
+          "label": "Tổng diện tích sàn (m²)",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "moveHeight",
+          "label": "Chiều cao công trình (m)",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "moveGround",
+          "label": "Cốt xây dựng (m)",
+          "kind": "text",
+          "hint": "Ghi như trên bản vẽ, ví dụ +0,3. Để trống nếu bản vẽ không ghi."
+        },
+        {
+          "key": "moveSetback",
+          "label": "Khoảng lùi (m)",
+          "kind": "text",
+          "hint": "Để trống nếu không có."
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "title": "Nơi di dời đến",
+      "when": {
+        "eq": [
+          "work",
+          "Di dời công trình"
+        ]
+      },
+      "fields": [
+        {
+          "key": "moveLot",
+          "label": "Lô đất số",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi số thửa, số tờ bản đồ như trên giấy tờ về đất."
+        },
+        {
+          "key": "moveLotArea",
+          "label": "Diện tích lô đất (m²)",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "movePlace",
+          "label": "Số nhà, khu phố hoặc ấp",
+          "kind": "text",
+          "hint": "Để trống nếu chưa có số nhà."
+        },
+        {
+          "key": "moveStreet",
+          "label": "Đường, phố",
+          "kind": "text",
+          "hint": "Chỉ ghi tên đường. Để trống nếu không có."
+        },
+        {
+          "key": "moveWard",
+          "label": "Phường, xã",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi tên, ví dụ Lái Thiêu."
+        },
+        {
+          "key": "moveProvince",
+          "label": "Tỉnh, thành phố",
+          "kind": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Thiết kế xây dựng",
+      "when": {
+        "all": [
+          {
+            "filled": "work"
+          },
+          {
+            "filled": "ownerType"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "designer",
+          "label": "Ai làm thiết kế?",
+          "kind": "choice",
+          "choices": [
+            "Chủ nhà tự tổ chức thiết kế",
+            "Thuê tổ chức, cá nhân thiết kế"
+          ],
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "in": [
+                  "work",
+                  [
+                    "Nhà ở riêng lẻ, xây mới",
+                    "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                  ]
+                ]
+              },
+              {
+                "in": [
+                  "ownerType",
+                  [
+                    "Cá nhân, hộ gia đình",
+                    "Cá nhân dùng hộ chiếu"
+                  ]
+                ]
+              }
+            ]
+          },
+          "hint": "Chủ nhà được tự tổ chức thiết kế khi nhà dưới 3 tầng, không có tầng hầm, tổng diện tích sàn dưới 250 m² và cao dưới 12 m."
+        },
+        {
+          "key": "designName",
+          "label": "Tổ chức, cá nhân lập thiết kế",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "any": [
+              {
+                "not": {
+                  "all": [
+                    {
+                      "in": [
+                        "work",
+                        [
+                          "Nhà ở riêng lẻ, xây mới",
+                          "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "ownerType",
+                        [
+                          "Cá nhân, hộ gia đình",
+                          "Cá nhân dùng hộ chiếu"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "eq": [
+                  "designer",
+                  "Thuê tổ chức, cá nhân thiết kế"
+                ]
+              }
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "designCode",
+          "label": "Mã số chứng chỉ năng lực, hành nghề",
+          "kind": "text",
+          "required": {
+            "not": {
+              "in": [
+                "work",
+                [
+                  "Nhà ở riêng lẻ, xây mới",
+                  "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                ]
+              ]
+            }
+          },
+          "when": {
+            "any": [
+              {
+                "not": {
+                  "all": [
+                    {
+                      "in": [
+                        "work",
+                        [
+                          "Nhà ở riêng lẻ, xây mới",
+                          "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "ownerType",
+                        [
+                          "Cá nhân, hộ gia đình",
+                          "Cá nhân dùng hộ chiếu"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "eq": [
+                  "designer",
+                  "Thuê tổ chức, cá nhân thiết kế"
+                ]
+              }
+            ]
+          },
+          "hint": "Hỏi đơn vị thiết kế."
+        },
+        {
+          "key": "designLeads",
+          "label": "Chủ nhiệm, chủ trì thiết kế",
+          "kind": "text",
+          "required": {
+            "not": {
+              "in": [
+                "work",
+                [
+                  "Nhà ở riêng lẻ, xây mới",
+                  "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                ]
+              ]
+            }
+          },
+          "when": {
+            "any": [
+              {
+                "not": {
+                  "all": [
+                    {
+                      "in": [
+                        "work",
+                        [
+                          "Nhà ở riêng lẻ, xây mới",
+                          "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "ownerType",
+                        [
+                          "Cá nhân, hộ gia đình",
+                          "Cá nhân dùng hộ chiếu"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "eq": [
+                  "designer",
+                  "Thuê tổ chức, cá nhân thiết kế"
+                ]
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi họ tên và mã số chứng chỉ hành nghề của từng người."
+        },
+        {
+          "key": "review",
+          "label": "Thiết kế đã được thẩm tra?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "hint": "Để trống nếu hồ sơ không có báo cáo kết quả thẩm tra thiết kế."
+        },
+        {
+          "key": "reviewName",
+          "label": "Tổ chức, cá nhân thẩm tra",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "review",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "reviewCode",
+          "label": "Mã số chứng chỉ của bên thẩm tra",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "review",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "reviewLeads",
+          "label": "Chủ trì thẩm tra",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "review",
+              "Có"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi họ tên và mã số chứng chỉ hành nghề của từng người."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Thời gian và tài liệu gửi kèm",
+      "fields": [
+        {
+          "key": "months",
+          "label": "Thời gian dự kiến hoàn thành (tháng)",
+          "kind": "count",
+          "required": true,
+          "hint": "Ví dụ 6."
+        },
+        {
+          "key": "attachFirst",
+          "label": "Tài liệu gửi kèm thứ nhất",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ bản sao Giấy chứng nhận quyền sử dụng đất."
+        },
+        {
+          "key": "attachSecond",
+          "label": "Tài liệu gửi kèm thứ hai",
+          "kind": "text",
+          "wide": true,
+          "hint": "Ví dụ bộ bản vẽ thiết kế xây dựng. Còn tài liệu khác thì ghi tiếp, cách nhau bằng dấu chấm phẩy."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người làm đơn ký và ghi rõ họ tên trên bản in. Tổ chức đóng dấu nếu có.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên cơ quan cấp giấy phép, ví dụ Ủy ban nhân dân phường Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "designer",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "in": [
+                      "work",
+                      [
+                        "Nhà ở riêng lẻ, xây mới",
+                        "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                      ]
+                    ]
+                  },
+                  {
+                    "in": [
+                      "ownerType",
+                      [
+                        "Cá nhân, hộ gia đình",
+                        "Cá nhân dùng hộ chiếu"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "designer",
+                  "Chủ nhà tự tổ chức thiết kế"
+                ]
+              }
+            ]
+          },
+          {
+            "filled": "houseStoreys"
+          },
+          {
+            "filled": "houseCellar"
+          }
+        ]
+      },
+      "unless": {
+        "all": [
+          {
+            "in": [
+              "houseStoreys",
+              [
+                "1",
+                "2"
+              ]
+            ]
+          },
+          {
+            "eq": [
+              "houseCellar",
+              "Không có"
+            ]
+          }
+        ]
+      },
+      "message": "Chủ nhà chỉ được tự tổ chức thiết kế khi nhà dưới 3 tầng và không có tầng hầm (điểm a khoản 2 Điều 10 Nghị định số 207/2026/NĐ-CP)."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "projectDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày quyết định phê duyệt dự án."
+    }
+  ],
+  "fill": {
+    "limited": {
+      "join": [
+        "CÓ THỜI HẠN"
+      ],
+      "when": {
+        "eq": [
+          "limited",
+          "Có"
+        ]
+      }
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "..............................."
+    },
+    "ownerTitle": {
+      "from": [
+        "ownerName",
+        "passName",
+        "orgName"
+      ],
+      "blank": "..."
+    },
+    "ownerNumber": {
+      "join": [
+        {
+          "text": "ownerId"
+        },
+        {
+          "join": [
+            "Hộ chiếu ",
+            {
+              "text": "passNumber"
+            }
+          ],
+          "when": {
+            "filled": "passNumber"
+          }
+        },
+        {
+          "text": "orgCode"
+        }
+      ],
+      "blank": ".."
+    },
+    "repName": {
+      "text": "repName",
+      "blank": ".........."
+    },
+    "repTitle": {
+      "text": "repTitle",
+      "blank": "........."
+    },
+    "repNumber": {
+      "join": [
+        {
+          "text": "repId"
+        },
+        {
+          "join": [
+            "Hộ chiếu ",
+            {
+              "text": "repPass"
+            }
+          ],
+          "when": {
+            "filled": "repPass"
+          }
+        }
+      ],
+      "blank": "............"
+    },
+    "phone": {
+      "from": [
+        "ownerPhone",
+        "passPhone",
+        "orgPhone"
+      ],
+      "blank": "............................................................................................."
+    },
+    "lot": {
+      "join": [
+        {
+          "text": "lot"
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "lot"
+          }
+        ]
+      },
+      "blank": "..............................."
+    },
+    "lotArea": {
+      "text": "lotArea",
+      "blank": "................"
+    },
+    "site": {
+      "join": [
+        {
+          "from": [
+            "site",
+            "route"
+          ]
+        },
+        ","
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "site"
+          },
+          {
+            "filled": "route"
+          }
+        ]
+      },
+      "blank": "..............................."
+    },
+    "siteStreet": {
+      "join": [
+        {
+          "text": "siteStreet"
+        },
+        ","
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "siteStreet"
+          }
+        ]
+      },
+      "blank": "..................."
+    },
+    "siteWard": {
+      "join": [
+        {
+          "text": "siteWard"
+        },
+        ","
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "siteWard"
+          }
+        ]
+      },
+      "blank": "..................."
+    },
+    "siteProvince": {
+      "text": "siteProvince",
+      "blank": "................................................................."
+    },
+    "designName": {
+      "join": [
+        {
+          "text": "designName"
+        },
+        {
+          "from": [
+            "ownerName",
+            "passName"
+          ],
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "in": [
+                      "work",
+                      [
+                        "Nhà ở riêng lẻ, xây mới",
+                        "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                      ]
+                    ]
+                  },
+                  {
+                    "in": [
+                      "ownerType",
+                      [
+                        "Cá nhân, hộ gia đình",
+                        "Cá nhân dùng hộ chiếu"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "designer",
+                  "Chủ nhà tự tổ chức thiết kế"
+                ]
+              }
+            ]
+          }
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "designName"
+          },
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "in": [
+                      "work",
+                      [
+                        "Nhà ở riêng lẻ, xây mới",
+                        "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                      ]
+                    ]
+                  },
+                  {
+                    "in": [
+                      "ownerType",
+                      [
+                        "Cá nhân, hộ gia đình",
+                        "Cá nhân dùng hộ chiếu"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "designer",
+                  "Chủ nhà tự tổ chức thiết kế"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "blank": "........."
+    },
+    "designCode": {
+      "text": "designCode",
+      "blank": "............"
+    },
+    "designLeads": {
+      "text": "designLeads",
+      "blank": "…"
+    },
+    "reviewName": {
+      "join": [
+        {
+          "text": "reviewName"
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "reviewName"
+          }
+        ]
+      },
+      "blank": ".........."
+    },
+    "reviewCode": {
+      "text": "reviewCode",
+      "blank": ".........."
+    },
+    "reviewLeads": {
+      "text": "reviewLeads",
+      "blank": "…....."
+    },
+    "blockType": {
+      "join": [
+        {
+          "text": "blockType"
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "blockType"
+          }
+        ]
+      },
+      "blank": "....................................."
+    },
+    "blockBase": {
+      "text": "blockBase",
+      "blank": "........."
+    },
+    "blockGround": {
+      "text": "blockGround",
+      "blank": "……."
+    },
+    "blockSetback": {
+      "text": "blockSetback",
+      "blank": "....."
+    },
+    "blockFloor": {
+      "text": "blockFloor",
+      "blank": "……….."
+    },
+    "blockFloorDetail": {
+      "text": "blockFloorDetail"
+    },
+    "blockHeight": {
+      "text": "blockHeight",
+      "blank": "....."
+    },
+    "blockHeightDetail": {
+      "text": "blockHeightDetail"
+    },
+    "lineType": {
+      "join": [
+        {
+          "text": "lineType"
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "lineType"
+          }
+        ]
+      },
+      "blank": "....................................."
+    },
+    "lineLength": {
+      "text": "lineLength",
+      "blank": "……….."
+    },
+    "lineLengthDetail": {
+      "text": "lineLengthDetail"
+    },
+    "lineGround": {
+      "text": "lineGround",
+      "blank": "........"
+    },
+    "lineGroundDetail": {
+      "text": "lineGroundDetail"
+    },
+    "lineClearance": {
+      "text": "lineClearance",
+      "blank": "....."
+    },
+    "lineClearanceDetail": {
+      "text": "lineClearanceDetail"
+    },
+    "lineDepth": {
+      "text": "lineDepth",
+      "blank": "..........."
+    },
+    "lineDepthDetail": {
+      "text": "lineDepthDetail"
+    },
+    "statueType": {
+      "join": [
+        {
+          "text": "statueType"
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "statueType"
+          }
+        ]
+      },
+      "blank": "...................................."
+    },
+    "statueBase": {
+      "text": "statueBase",
+      "blank": "........."
+    },
+    "statueGround": {
+      "text": "statueGround",
+      "blank": "........."
+    },
+    "statueSetback": {
+      "text": "statueSetback",
+      "blank": "....."
+    },
+    "statueHeight": {
+      "text": "statueHeight",
+      "blank": "....."
+    },
+    "houseBase": {
+      "text": "houseBase",
+      "blank": "........."
+    },
+    "houseGround": {
+      "text": "houseGround",
+      "blank": "……."
+    },
+    "houseSetback": {
+      "text": "houseSetback",
+      "blank": "....."
+    },
+    "houseFloor": {
+      "text": "houseFloor",
+      "blank": "……….."
+    },
+    "houseFloorDetail": {
+      "text": "houseFloorDetail"
+    },
+    "houseHeight": {
+      "text": "houseHeight",
+      "blank": "....."
+    },
+    "houseHeightDetail": {
+      "text": "houseHeightDetail"
+    },
+    "moveType": {
+      "join": [
+        {
+          "text": "moveType"
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "moveType"
+          }
+        ]
+      },
+      "blank": "....................................."
+    },
+    "moveBase": {
+      "text": "moveBase",
+      "blank": "..................................................."
+    },
+    "moveFloor": {
+      "text": "moveFloor",
+      "blank": "................................................................................"
+    },
+    "moveHeight": {
+      "text": "moveHeight",
+      "blank": "............................................................................."
+    },
+    "moveLot": {
+      "join": [
+        {
+          "text": "moveLot"
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "moveLot"
+          }
+        ]
+      },
+      "blank": "......................................."
+    },
+    "moveLotArea": {
+      "text": "moveLotArea",
+      "blank": "......................................."
+    },
+    "movePlace": {
+      "join": [
+        {
+          "text": "movePlace"
+        },
+        ","
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "movePlace"
+          }
+        ]
+      },
+      "blank": "............................"
+    },
+    "moveStreet": {
+      "join": [
+        {
+          "text": "moveStreet"
+        },
+        ","
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "moveStreet"
+          }
+        ]
+      },
+      "blank": "....................."
+    },
+    "moveWard": {
+      "join": [
+        {
+          "text": "moveWard"
+        },
+        ","
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "moveWard"
+          }
+        ]
+      },
+      "blank": "........................."
+    },
+    "moveProvince": {
+      "text": "moveProvince",
+      "blank": "......................................."
+    },
+    "moveStoreys": {
+      "text": "moveStoreys",
+      "blank": "......................................................................................................"
+    },
+    "moveGround": {
+      "text": "moveGround",
+      "blank": "……."
+    },
+    "moveSetback": {
+      "text": "moveSetback",
+      "blank": "....."
+    },
+    "blockGrade": {
+      "join": [
+        {
+          "join": [
+            "IV"
+          ],
+          "when": {
+            "eq": [
+              "blockGrade",
+              "Cấp IV"
+            ]
+          }
+        },
+        {
+          "join": [
+            "III"
+          ],
+          "when": {
+            "eq": [
+              "blockGrade",
+              "Cấp III"
+            ]
+          }
+        },
+        {
+          "join": [
+            "II"
+          ],
+          "when": {
+            "eq": [
+              "blockGrade",
+              "Cấp II"
+            ]
+          }
+        },
+        {
+          "join": [
+            "I"
+          ],
+          "when": {
+            "eq": [
+              "blockGrade",
+              "Cấp I"
+            ]
+          }
+        }
+      ],
+      "blank": "........................."
+    },
+    "lineGrade": {
+      "join": [
+        {
+          "join": [
+            "IV"
+          ],
+          "when": {
+            "eq": [
+              "lineGrade",
+              "Cấp IV"
+            ]
+          }
+        },
+        {
+          "join": [
+            "III"
+          ],
+          "when": {
+            "eq": [
+              "lineGrade",
+              "Cấp III"
+            ]
+          }
+        },
+        {
+          "join": [
+            "II"
+          ],
+          "when": {
+            "eq": [
+              "lineGrade",
+              "Cấp II"
+            ]
+          }
+        },
+        {
+          "join": [
+            "I"
+          ],
+          "when": {
+            "eq": [
+              "lineGrade",
+              "Cấp I"
+            ]
+          }
+        }
+      ],
+      "blank": "........................."
+    },
+    "statueGrade": {
+      "join": [
+        {
+          "join": [
+            "IV"
+          ],
+          "when": {
+            "eq": [
+              "statueGrade",
+              "Cấp IV"
+            ]
+          }
+        },
+        {
+          "join": [
+            "III"
+          ],
+          "when": {
+            "eq": [
+              "statueGrade",
+              "Cấp III"
+            ]
+          }
+        },
+        {
+          "join": [
+            "II"
+          ],
+          "when": {
+            "eq": [
+              "statueGrade",
+              "Cấp II"
+            ]
+          }
+        },
+        {
+          "join": [
+            "I"
+          ],
+          "when": {
+            "eq": [
+              "statueGrade",
+              "Cấp I"
+            ]
+          }
+        }
+      ],
+      "blank": ".........................."
+    },
+    "houseGrade": {
+      "join": [
+        {
+          "join": [
+            "IV"
+          ],
+          "when": {
+            "eq": [
+              "houseGrade",
+              "Cấp IV"
+            ]
+          }
+        },
+        {
+          "join": [
+            "III"
+          ],
+          "when": {
+            "eq": [
+              "houseGrade",
+              "Cấp III"
+            ]
+          }
+        },
+        {
+          "join": [
+            "II"
+          ],
+          "when": {
+            "eq": [
+              "houseGrade",
+              "Cấp II"
+            ]
+          }
+        },
+        {
+          "join": [
+            "I"
+          ],
+          "when": {
+            "eq": [
+              "houseGrade",
+              "Cấp I"
+            ]
+          }
+        }
+      ],
+      "blank": "....................."
+    },
+    "moveGrade": {
+      "join": [
+        {
+          "join": [
+            "IV"
+          ],
+          "when": {
+            "eq": [
+              "moveGrade",
+              "Cấp IV"
+            ]
+          }
+        },
+        {
+          "join": [
+            "III"
+          ],
+          "when": {
+            "eq": [
+              "moveGrade",
+              "Cấp III"
+            ]
+          }
+        },
+        {
+          "join": [
+            "II"
+          ],
+          "when": {
+            "eq": [
+              "moveGrade",
+              "Cấp II"
+            ]
+          }
+        },
+        {
+          "join": [
+            "I"
+          ],
+          "when": {
+            "eq": [
+              "moveGrade",
+              "Cấp I"
+            ]
+          }
+        }
+      ],
+      "blank": "........................."
+    },
+    "blockStoreys": {
+      "join": [
+        {
+          "join": [
+            {
+              "text": "blockStoreys"
+            },
+            " tầng trên mặt đất"
+          ],
+          "when": {
+            "filled": "blockStoreys"
+          }
+        },
+        {
+          "join": [
+            ", ",
+            {
+              "join": [
+                {
+                  "join": [
+                    "1"
+                  ],
+                  "when": {
+                    "eq": [
+                      "blockCellar",
+                      "1 tầng"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "2"
+                  ],
+                  "when": {
+                    "eq": [
+                      "blockCellar",
+                      "2 tầng"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "3"
+                  ],
+                  "when": {
+                    "eq": [
+                      "blockCellar",
+                      "3 tầng"
+                    ]
+                  }
+                }
+              ]
+            },
+            " tầng hầm"
+          ],
+          "when": {
+            "in": [
+              "blockCellar",
+              [
+                "1 tầng",
+                "2 tầng",
+                "3 tầng"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            ", ",
+            {
+              "text": "blockExtra"
+            }
+          ],
+          "when": {
+            "filled": "blockExtra"
+          }
+        }
+      ],
+      "blank": "…………."
+    },
+    "houseStoreys": {
+      "join": [
+        {
+          "join": [
+            {
+              "text": "houseStoreys"
+            },
+            " tầng trên mặt đất"
+          ],
+          "when": {
+            "filled": "houseStoreys"
+          }
+        },
+        {
+          "join": [
+            ", ",
+            {
+              "join": [
+                {
+                  "join": [
+                    "1"
+                  ],
+                  "when": {
+                    "eq": [
+                      "houseCellar",
+                      "1 tầng"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "2"
+                  ],
+                  "when": {
+                    "eq": [
+                      "houseCellar",
+                      "2 tầng"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "3"
+                  ],
+                  "when": {
+                    "eq": [
+                      "houseCellar",
+                      "3 tầng"
+                    ]
+                  }
+                }
+              ]
+            },
+            " tầng hầm"
+          ],
+          "when": {
+            "in": [
+              "houseCellar",
+              [
+                "1 tầng",
+                "2 tầng",
+                "3 tầng"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            ", ",
+            {
+              "text": "houseExtra"
+            }
+          ],
+          "when": {
+            "filled": "houseExtra"
+          }
+        }
+      ]
+    },
+    "repairType": {
+      "join": [
+        {
+          "join": [
+            "Nhà ở riêng lẻ"
+          ],
+          "when": {
+            "eq": [
+              "work",
+              "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+            ]
+          }
+        },
+        {
+          "text": "blockType",
+          "when": {
+            "in": [
+              "work",
+              [
+                "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                "Công trình khác, sửa chữa, cải tạo"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "lineType",
+          "when": {
+            "in": [
+              "work",
+              [
+                "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                "Công trình khác, sửa chữa, cải tạo"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "statueType",
+          "when": {
+            "in": [
+              "work",
+              [
+                "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                "Công trình khác, sửa chữa, cải tạo"
+              ]
+            ]
+          }
+        },
+        ";"
+      ],
+      "when": {
+        "in": [
+          "work",
+          [
+            "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+            "Công trình khác, sửa chữa, cải tạo"
+          ]
+        ]
+      },
+      "blank": "....................................."
+    },
+    "repairGrade": {
+      "join": [
+        {
+          "join": [
+            {
+              "join": [
+                "IV"
+              ],
+              "when": {
+                "eq": [
+                  "houseGrade",
+                  "Cấp IV"
+                ]
+              }
+            },
+            {
+              "join": [
+                "III"
+              ],
+              "when": {
+                "eq": [
+                  "houseGrade",
+                  "Cấp III"
+                ]
+              }
+            },
+            {
+              "join": [
+                "II"
+              ],
+              "when": {
+                "eq": [
+                  "houseGrade",
+                  "Cấp II"
+                ]
+              }
+            },
+            {
+              "join": [
+                "I"
+              ],
+              "when": {
+                "eq": [
+                  "houseGrade",
+                  "Cấp I"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "join": [
+            {
+              "join": [
+                "IV"
+              ],
+              "when": {
+                "eq": [
+                  "blockGrade",
+                  "Cấp IV"
+                ]
+              }
+            },
+            {
+              "join": [
+                "III"
+              ],
+              "when": {
+                "eq": [
+                  "blockGrade",
+                  "Cấp III"
+                ]
+              }
+            },
+            {
+              "join": [
+                "II"
+              ],
+              "when": {
+                "eq": [
+                  "blockGrade",
+                  "Cấp II"
+                ]
+              }
+            },
+            {
+              "join": [
+                "I"
+              ],
+              "when": {
+                "eq": [
+                  "blockGrade",
+                  "Cấp I"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "join": [
+            {
+              "join": [
+                "IV"
+              ],
+              "when": {
+                "eq": [
+                  "lineGrade",
+                  "Cấp IV"
+                ]
+              }
+            },
+            {
+              "join": [
+                "III"
+              ],
+              "when": {
+                "eq": [
+                  "lineGrade",
+                  "Cấp III"
+                ]
+              }
+            },
+            {
+              "join": [
+                "II"
+              ],
+              "when": {
+                "eq": [
+                  "lineGrade",
+                  "Cấp II"
+                ]
+              }
+            },
+            {
+              "join": [
+                "I"
+              ],
+              "when": {
+                "eq": [
+                  "lineGrade",
+                  "Cấp I"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "join": [
+            {
+              "join": [
+                "IV"
+              ],
+              "when": {
+                "eq": [
+                  "statueGrade",
+                  "Cấp IV"
+                ]
+              }
+            },
+            {
+              "join": [
+                "III"
+              ],
+              "when": {
+                "eq": [
+                  "statueGrade",
+                  "Cấp III"
+                ]
+              }
+            },
+            {
+              "join": [
+                "II"
+              ],
+              "when": {
+                "eq": [
+                  "statueGrade",
+                  "Cấp II"
+                ]
+              }
+            },
+            {
+              "join": [
+                "I"
+              ],
+              "when": {
+                "eq": [
+                  "statueGrade",
+                  "Cấp I"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "when": {
+        "in": [
+          "work",
+          [
+            "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+            "Công trình khác, sửa chữa, cải tạo"
+          ]
+        ]
+      },
+      "blank": "......................."
+    },
+    "repairDetail": {
+      "join": [
+        {
+          "join": [
+            "Ghi tại mục 4.4."
+          ],
+          "when": {
+            "all": [
+              {
+                "in": [
+                  "work",
+                  [
+                    "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                    "Công trình khác, sửa chữa, cải tạo"
+                  ]
+                ]
+              },
+              {
+                "in": [
+                  "work",
+                  [
+                    "Nhà ở riêng lẻ, xây mới",
+                    "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            "Ghi tại mục 4.1."
+          ],
+          "when": {
+            "all": [
+              {
+                "in": [
+                  "work",
+                  [
+                    "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                    "Công trình khác, sửa chữa, cải tạo"
+                  ]
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "in": [
+                      "work",
+                      [
+                        "Công trình không theo tuyến, xây mới",
+                        "Công trình tín ngưỡng, tôn giáo, xây mới"
+                      ]
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "eq": [
+                          "work",
+                          "Công trình khác, sửa chữa, cải tạo"
+                        ]
+                      },
+                      {
+                        "in": [
+                          "repairKind",
+                          [
+                            "Công trình không theo tuyến",
+                            "Công trình tín ngưỡng, tôn giáo"
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            "Ghi tại mục 4.2."
+          ],
+          "when": {
+            "all": [
+              {
+                "in": [
+                  "work",
+                  [
+                    "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                    "Công trình khác, sửa chữa, cải tạo"
+                  ]
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "work",
+                      "Công trình theo tuyến, xây mới"
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "eq": [
+                          "work",
+                          "Công trình khác, sửa chữa, cải tạo"
+                        ]
+                      },
+                      {
+                        "in": [
+                          "repairKind",
+                          [
+                            "Công trình theo tuyến"
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            "Ghi tại mục 4.3."
+          ],
+          "when": {
+            "all": [
+              {
+                "in": [
+                  "work",
+                  [
+                    "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                    "Công trình khác, sửa chữa, cải tạo"
+                  ]
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "work",
+                      "Tượng đài, tranh hoành tráng, xây mới"
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "eq": [
+                          "work",
+                          "Công trình khác, sửa chữa, cải tạo"
+                        ]
+                      },
+                      {
+                        "in": [
+                          "repairKind",
+                          [
+                            "Tượng đài, tranh hoành tráng"
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            " Nội dung sửa chữa, cải tạo: ",
+            {
+              "text": "repairWork"
+            }
+          ],
+          "when": {
+            "filled": "repairWork"
+          }
+        }
+      ]
+    },
+    "phaseType": {
+      "join": [
+        {
+          "from": [
+            "phaseType",
+            "stageType"
+          ]
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "phaseType"
+          },
+          {
+            "filled": "stageType"
+          }
+        ]
+      },
+      "blank": "...................................."
+    },
+    "phaseGrade": {
+      "join": [
+        {
+          "join": [
+            {
+              "join": [
+                "IV"
+              ],
+              "when": {
+                "eq": [
+                  "phaseGrade",
+                  "Cấp IV"
+                ]
+              }
+            },
+            {
+              "join": [
+                "III"
+              ],
+              "when": {
+                "eq": [
+                  "phaseGrade",
+                  "Cấp III"
+                ]
+              }
+            },
+            {
+              "join": [
+                "II"
+              ],
+              "when": {
+                "eq": [
+                  "phaseGrade",
+                  "Cấp II"
+                ]
+              }
+            },
+            {
+              "join": [
+                "I"
+              ],
+              "when": {
+                "eq": [
+                  "phaseGrade",
+                  "Cấp I"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "join": [
+            {
+              "join": [
+                "IV"
+              ],
+              "when": {
+                "eq": [
+                  "stageGrade",
+                  "Cấp IV"
+                ]
+              }
+            },
+            {
+              "join": [
+                "III"
+              ],
+              "when": {
+                "eq": [
+                  "stageGrade",
+                  "Cấp III"
+                ]
+              }
+            },
+            {
+              "join": [
+                "II"
+              ],
+              "when": {
+                "eq": [
+                  "stageGrade",
+                  "Cấp II"
+                ]
+              }
+            },
+            {
+              "join": [
+                "I"
+              ],
+              "when": {
+                "eq": [
+                  "stageGrade",
+                  "Cấp I"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "blank": "........................."
+    },
+    "phaseFirst": {
+      "from": [
+        "phaseFirst",
+        "stageFirst"
+      ]
+    },
+    "phaseSecond": {
+      "from": [
+        "phaseSecond",
+        "stageSecond"
+      ]
+    },
+    "phaseMore": {
+      "from": [
+        "phaseMore",
+        "stageMore"
+      ],
+      "blank": "…"
+    },
+    "projectName": {
+      "text": "projectName",
+      "blank": ".................................................................................................."
+    },
+    "projectApprover": {
+      "text": "projectApprover",
+      "blank": "........."
+    },
+    "projectNumber": {
+      "text": "projectNumber",
+      "blank": "............."
+    },
+    "projectDate": {
+      "date": "projectDate",
+      "blank": "..................."
+    },
+    "workCount": {
+      "text": "workCount"
+    },
+    "work{i}Seq": {
+      "index": 0
+    },
+    "work{i}Name": {
+      "text": "work{i}Name"
+    },
+    "work{i}Type": {
+      "join": [
+        {
+          "text": "work{i}Type"
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "work{i}Type"
+          }
+        ]
+      },
+      "blank": ".................................."
+    },
+    "work{i}Ground": {
+      "text": "work{i}Ground",
+      "blank": "……."
+    },
+    "work{i}Setback": {
+      "text": "work{i}Setback",
+      "blank": "....."
+    },
+    "work{i}Info": {
+      "text": "work{i}Info",
+      "blank": "................... ..................................."
+    },
+    "work{i}Grade": {
+      "join": [
+        {
+          "join": [
+            "IV"
+          ],
+          "when": {
+            "eq": [
+              "work{i}Grade",
+              "Cấp IV"
+            ]
+          }
+        },
+        {
+          "join": [
+            "III"
+          ],
+          "when": {
+            "eq": [
+              "work{i}Grade",
+              "Cấp III"
+            ]
+          }
+        },
+        {
+          "join": [
+            "II"
+          ],
+          "when": {
+            "eq": [
+              "work{i}Grade",
+              "Cấp II"
+            ]
+          }
+        },
+        {
+          "join": [
+            "I"
+          ],
+          "when": {
+            "eq": [
+              "work{i}Grade",
+              "Cấp I"
+            ]
+          }
+        }
+      ],
+      "blank": "..........................."
+    },
+    "months": {
+      "text": "months",
+      "blank": "....................................."
+    },
+    "attachFirst": {
+      "text": "attachFirst"
+    },
+    "attachSecond": {
+      "text": "attachSecond"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "....."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "....."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "....."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "....."
+    }
+  }
+}

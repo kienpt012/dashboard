@@ -1,0 +1,802 @@
+{
+  "id": "ht-kh",
+  "version": "2024-06-06",
+  "title": "Tờ khai đăng ký kết hôn",
+  "number": "Tờ khai số 2",
+  "issuedBy": {
+    "code": "04/2024/TT-BTP",
+    "annex": "Phụ lục 5",
+    "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-04-2024-tt-btp-42054.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRhIoshbSM3VdEUWXXBZwz9zu3KfDTiY5ocHP975ifHg1psDU2Hu1pRraKHbuG6OYGzsjhZQeult9J-F4S1ssx-A~~&file_name=2024_739+%2b+740_04-2024-TT-BTP.doc",
+    "date": "2024-06-06"
+  },
+  "validFrom": "2024-06-06",
+  "validTo": null,
+  "files": {
+    "source": "c2c54792089d08750162b11b4423e6698cff0cd1c2371966160bdcfc32e63d55",
+    "template": "162f980ee05c5e05281724d1dc0386732adec8e26250eaa3870d0b3ab5fd9f2c"
+  },
+  "uses": [
+    {
+      "procedure": "2.000806",
+      "title": "Thủ tục đăng ký kết hôn có yếu tố nước ngoài",
+      "row": "-  Tờ khai đăng ký kết hôn theo mẫu, có đủ thông tin của hai bên nam, nữ. Hai bên nam, nữ có thể khai chung vào một Tờ khai đăng ký kết hôn (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp);"
+    },
+    {
+      "procedure": "1.000593",
+      "title": "Thủ tục đăng ký kết hôn lưu động",
+      "row": "- Tờ khai đăng ký kết hôn theo mẫu. Hai bên nam, nữ có thể khai chung vào một Tờ khai đăng ký kết hôn."
+    },
+    {
+      "procedure": "1.000094",
+      "title": "Thủ tục đăng ký kết hôn có yếu tố nước ngoài tại khu vực biên giới",
+      "row": "-  Tờ khai đăng ký kết hôn theo mẫu, có đủ thông tin của hai bên nam, nữ. Hai bên nam, nữ có thể khai chung vào một Tờ khai đăng ký kết hôn (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp);"
+    }
+  ],
+  "people": [
+    {
+      "key": "bride",
+      "label": "Bên nữ",
+      "card": true,
+      "scope": "civil"
+    },
+    {
+      "key": "groom",
+      "label": "Bên nam",
+      "card": true,
+      "scope": "civil"
+    }
+  ],
+  "sections": [
+    {
+      "id": "bride",
+      "title": "Bên nữ",
+      "person": "bride",
+      "fields": [
+        {
+          "key": "brideName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "brideDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "bridePaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "brideId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "bridePaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "bridePaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "bridePaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "brideNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "bridePaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "brideIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "bridePaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "bridePlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "bridePaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "brideNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "bridePaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "brideEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "brideNation",
+              "Việt Nam"
+            ]
+          },
+          "when": {
+            "in": [
+              "bridePaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "brideHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "bridePaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        },
+        {
+          "key": "brideOrder",
+          "label": "Kết hôn lần thứ mấy?",
+          "kind": "count",
+          "required": true,
+          "hint": "Ghi bằng số. Lần đầu ghi 1."
+        }
+      ]
+    },
+    {
+      "id": "groom",
+      "title": "Bên nam",
+      "person": "groom",
+      "fields": [
+        {
+          "key": "groomName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "groomDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "groomPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "groomId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "groomPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "groomPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "groomPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "groomNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "groomPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "groomIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "groomPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "groomPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "groomPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "groomNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "groomPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "groomEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "groomNation",
+              "Việt Nam"
+            ]
+          },
+          "when": {
+            "in": [
+              "groomPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "groomHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "groomPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        },
+        {
+          "key": "groomOrder",
+          "label": "Kết hôn lần thứ mấy?",
+          "kind": "count",
+          "required": true,
+          "hint": "Ghi bằng số. Lần đầu ghi 1."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Hai bên nữ, nam cùng ký và ghi rõ họ, chữ đệm, tên trên bản in. Có yếu tố nước ngoài thì dán ảnh của hai bên vào khung ở đầu tờ khai.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "copy",
+          "label": "Có xin cấp bản sao trích lục không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "copyCount",
+          "label": "Số lượng bản sao",
+          "kind": "count",
+          "required": true,
+          "when": {
+            "eq": [
+              "copy",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "brideIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "brideIssued",
+            "brideDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "groomIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "groomIssued",
+            "groomDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "brideDate",
+      "when": {
+        "filled": "brideDate"
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "brideDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "brideDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Bên nữ phải từ đủ 18 tuổi (điểm a khoản 1 Điều 8 Luật Hôn nhân và gia đình)."
+    },
+    {
+      "field": "groomDate",
+      "when": {
+        "filled": "groomDate"
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "groomDate",
+                  20,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "groomDate",
+                  20
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Bên nam phải từ đủ 20 tuổi (điểm a khoản 1 Điều 8 Luật Hôn nhân và gia đình)."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency",
+      "blank": "......................................................................"
+    },
+    "brideName": {
+      "text": "brideName"
+    },
+    "brideDate": {
+      "date": "brideDate"
+    },
+    "brideHome": {
+      "text": "brideHome"
+    },
+    "bridePaper": {
+      "join": [
+        {
+          "text": "bridePaper",
+          "when": {
+            "in": [
+              "bridePaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "bridePaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "bridePaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "bridePaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "brideId"
+        },
+        {
+          "text": "brideNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "bridePlace"
+            }
+          ],
+          "when": {
+            "filled": "bridePlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "brideIssued"
+            }
+          ],
+          "when": {
+            "filled": "brideIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "bridePaper"
+      }
+    },
+    "brideEthnic": {
+      "text": "brideEthnic"
+    },
+    "brideNation": {
+      "text": "brideNation"
+    },
+    "brideOrder": {
+      "text": "brideOrder"
+    },
+    "groomName": {
+      "text": "groomName"
+    },
+    "groomDate": {
+      "date": "groomDate"
+    },
+    "groomHome": {
+      "text": "groomHome"
+    },
+    "groomPaper": {
+      "join": [
+        {
+          "text": "groomPaper",
+          "when": {
+            "in": [
+              "groomPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "groomPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "groomPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "groomPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "groomId"
+        },
+        {
+          "text": "groomNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "groomPlace"
+            }
+          ],
+          "when": {
+            "filled": "groomPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "groomIssued"
+            }
+          ],
+          "when": {
+            "filled": "groomIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "groomPaper"
+      }
+    },
+    "groomEthnic": {
+      "text": "groomEthnic"
+    },
+    "groomNation": {
+      "text": "groomNation"
+    },
+    "groomOrder": {
+      "text": "groomOrder"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": ".............................."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "........"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "........"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "........"
+    },
+    "copyYes": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyNo": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyCount": {
+      "text": "copyCount",
+      "blank": "......."
+    }
+  }
+}

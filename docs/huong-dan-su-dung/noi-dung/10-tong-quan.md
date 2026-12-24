@@ -59,6 +59,7 @@ Bảng sau tóm tắt màn hình nào xuất hiện trong menu của từng vai 
 | Báo cáo tổng hợp, Kho dữ liệu, Kho văn bản | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Nhập số liệu Excel | ✓ | — | — | ✓ | ✓ | — |
 | Phản ánh, Phòng ban, Hồ sơ cá nhân | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Rà soát thủ tục | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | Mô hình dự báo | ✓ | ✓ | — | — | — | — |
 | Kết nối dữ liệu, Trang công khai, Thiết lập địa phương, Tài khoản, Cấu hình, Ứng dụng công vụ, Nhật ký hệ thống, Góp ý – báo lỗi | ✓ | — | — | — | — | — |
 

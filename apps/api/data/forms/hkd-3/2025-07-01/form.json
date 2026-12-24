@@ -1,0 +1,294 @@
+{
+  "id": "hkd-3",
+  "version": "2025-07-01",
+  "title": "Giấy đề nghị đăng ký tạm ngừng kinh doanh, tiếp tục kinh doanh trước thời hạn đã đăng ký",
+  "number": "Mẫu số 3",
+  "issuedBy": {
+    "code": "68/2025/TT-BTC",
+    "annex": "Phụ lục II",
+    "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-28-2026-vbhn-tt-btc-470421.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw23wxvFgJvauImYL-7xcf8RDj2NgwqcpciLwWYYwi1b3AdmBLgiTwAmn5f6FgeKLyGrnlq4CNDawVK2r1tvwS1g~~&file_name=2026_507-VBHN_28%2f2026%2fVBHN-TT-BTC.docx",
+    "date": "2025-07-01",
+    "note": "Trích Văn bản hợp nhất số 28/2026/VBHN-TT-BTC ngày 28/8/2026. Thông tư số 121/2026/TT-BTC chỉ sửa Phụ lục I, không sửa mẫu của hộ kinh doanh tại Phụ lục II."
+  },
+  "validFrom": "2025-07-01",
+  "validTo": null,
+  "files": {
+    "source": "88aefba1622bfd7261e2c8222584d569e03e08c7761b5de4df4deffbbbb084bf",
+    "template": "e783a833e7f10946baea31bd70a8654598c32642959e3cf3e49c4dfe732749d8"
+  },
+  "uses": [
+    {
+      "procedure": "1.001570",
+      "title": "Tạm ngừng kinh doanh, tiếp tục kinh doanh trước thời hạn đã đăng ký của hộ kinh doanh",
+      "row": "- Giấy đề nghị đăng ký tạm ngừng kinh doanh/tiếp tục kinh doanh trước thời hạn đã đăng ký của hộ kinh doanh theo Mẫu số 3, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính;"
+    },
+    {
+      "procedure": "2.000575",
+      "title": "Cấp lại Giấy chứng nhận đăng ký hộ kinh doanh, Cấp đổi sang Giấy chứng nhận đăng ký hộ kinh doanh",
+      "row": "(ii) Giấy đề nghị đăng ký tạm ngừng kinh doanh/tiếp tục kinh doanh trước thời hạn đã đăng ký của hộ kinh doanh theo Mẫu số 3, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính;"
+    }
+  ],
+  "people": [],
+  "sections": [
+    {
+      "id": "business",
+      "title": "Hộ kinh doanh",
+      "fields": [
+        {
+          "key": "business",
+          "label": "Tên hộ kinh doanh đang đăng ký",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi như trên giấy chứng nhận. Bản Word tự chuyển thành chữ in hoa."
+        },
+        {
+          "key": "code",
+          "label": "Mã số hộ kinh doanh",
+          "kind": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "title": "Nội dung đăng ký",
+      "fields": [
+        {
+          "key": "action",
+          "label": "Đăng ký",
+          "kind": "choice",
+          "choices": [
+            "Tạm ngừng kinh doanh",
+            "Tiếp tục kinh doanh trước thời hạn"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "from",
+          "label": "Tạm ngừng từ ngày",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "eq": [
+              "action",
+              "Tạm ngừng kinh doanh"
+            ]
+          },
+          "allowFuture": true
+        },
+        {
+          "key": "to",
+          "label": "Đến hết ngày",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "eq": [
+              "action",
+              "Tạm ngừng kinh doanh"
+            ]
+          },
+          "allowFuture": true
+        },
+        {
+          "key": "pauseReason",
+          "label": "Lý do tạm ngừng",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "action",
+              "Tạm ngừng kinh doanh"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "resume",
+          "label": "Tiếp tục kinh doanh từ ngày",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "eq": [
+              "action",
+              "Tiếp tục kinh doanh trước thời hạn"
+            ]
+          },
+          "allowFuture": true
+        },
+        {
+          "key": "resumeReason",
+          "label": "Lý do tiếp tục",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "action",
+              "Tiếp tục kinh doanh trước thời hạn"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Chủ hộ ký và ghi họ tên trực tiếp trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan đăng ký kinh doanh cấp xã",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên cơ quan sau dòng chữ in sẵn, ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "to",
+      "when": {
+        "all": [
+          {
+            "filled": "from"
+          },
+          {
+            "filled": "to"
+          }
+        ]
+      },
+      "unless": {
+        "not": {
+          "before": [
+            "to",
+            "from"
+          ]
+        }
+      },
+      "message": "Ngày kết thúc phải từ ngày bắt đầu trở đi."
+    }
+  ],
+  "fill": {
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "……"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "……"
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "…................"
+    },
+    "business": {
+      "upper": "business"
+    },
+    "code": {
+      "text": "code"
+    },
+    "fromDay": {
+      "datePart": [
+        "from",
+        "day"
+      ],
+      "blank": "..."
+    },
+    "fromMonth": {
+      "datePart": [
+        "from",
+        "month"
+      ],
+      "blank": "..."
+    },
+    "fromYear": {
+      "datePart": [
+        "from",
+        "year"
+      ],
+      "blank": "..."
+    },
+    "toDay": {
+      "datePart": [
+        "to",
+        "day"
+      ],
+      "blank": "..."
+    },
+    "toMonth": {
+      "datePart": [
+        "to",
+        "month"
+      ],
+      "blank": "..."
+    },
+    "toYear": {
+      "datePart": [
+        "to",
+        "year"
+      ],
+      "blank": "..."
+    },
+    "pauseReason": {
+      "text": "pauseReason"
+    },
+    "resumeDay": {
+      "datePart": [
+        "resume",
+        "day"
+      ],
+      "blank": "………"
+    },
+    "resumeMonth": {
+      "datePart": [
+        "resume",
+        "month"
+      ],
+      "blank": "………"
+    },
+    "resumeYear": {
+      "datePart": [
+        "resume",
+        "year"
+      ],
+      "blank": "………"
+    },
+    "resumeReason": {
+      "text": "resumeReason",
+      "blank": "…………………………………………………"
+    }
+  }
+}

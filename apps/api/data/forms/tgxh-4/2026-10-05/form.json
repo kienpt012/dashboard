@@ -1,0 +1,2349 @@
+{
+  "id": "tgxh-4",
+  "version": "2026-10-05",
+  "title": "Tờ khai đề nghị chăm sóc, nuôi dưỡng tại cơ sở trợ giúp xã hội",
+  "number": "Mẫu số 04",
+  "issuedBy": {
+    "code": "335/2026/NĐ-CP",
+    "annex": "Phụ lục",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-335-2026-nd-cp-470340.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwqys89Zg-_BA-sD_4e7Lpf3wJxxosZFtyDWnTO1XmV_2uDlg-fdvlFITr8jBekkCkWRvNnsDBqCOh_0xC619GTA~~&file_name=2026_500_335%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-08-21"
+  },
+  "validFrom": "2026-10-05",
+  "validTo": null,
+  "files": {
+    "source": "0e65d1c0ba96757dbecfbcec446f27200c83ce94859a74c2f3cd8adce9d3c26d",
+    "template": "26fd453014b65e70639ea985ed3fc08dd8c8792babcb30a82cbd5cdab43b98ad"
+  },
+  "uses": [
+    {
+      "procedure": "1.116907",
+      "title": "Tiếp nhận đối tượng bảo trợ xã hội có hoàn cảnh đặc biệt khó khăn vào cơ sở trợ giúp xã hội",
+      "row": "Tờ khai đề nghị chăm sóc, nuôi dưỡng tại cơ sở trợ giúp xã hội (theo Mẫu số 04 ban hành kèm theo Nghị định số 335/2026/NĐ-CP).",
+      "limits": {
+        "group": [
+          "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+          "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học",
+          "Người khuyết tật nặng, đặc biệt nặng",
+          "Người nhiễm HIV/AIDS",
+          "Người cao tuổi không có điều kiện sống tại cộng đồng"
+        ],
+        "group2": [
+          "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+          "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học",
+          "Người khuyết tật nặng, đặc biệt nặng",
+          "Người nhiễm HIV/AIDS",
+          "Người cao tuổi không có điều kiện sống tại cộng đồng"
+        ]
+      }
+    },
+    {
+      "procedure": "1.116908",
+      "title": "Tiếp nhận đối tượng cần bảo vệ khẩn cấp vào cơ sở trợ giúp xã hội",
+      "row": "Tờ khai đề nghị chăm sóc, nuôi dưỡng tại cơ sở trợ giúp xã hội (theo Mẫu số 04 ban hành kèm theo Nghị định số 335/2026/NĐ-CP).",
+      "limits": {
+        "group": [
+          "Người cần bảo vệ khẩn cấp"
+        ],
+        "group2": [
+          "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+          "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học",
+          "Người khuyết tật nặng, đặc biệt nặng",
+          "Người nhiễm HIV/AIDS",
+          "Người cao tuổi không có điều kiện sống tại cộng đồng"
+        ]
+      }
+    }
+  ],
+  "people": [
+    {
+      "key": "ben",
+      "label": "Người được chăm sóc",
+      "card": true,
+      "primary": true,
+      "scope": "all",
+      "addresses": [
+        "benHome"
+      ]
+    },
+    {
+      "key": "guardian",
+      "label": "Người giám hộ",
+      "card": true,
+      "scope": "all",
+      "addresses": [
+        "guardianHome"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Nhóm đối tượng",
+      "fields": [
+        {
+          "key": "group",
+          "label": "Người được chăm sóc thuộc nhóm",
+          "kind": "choice",
+          "choices": [
+            "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+            "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học",
+            "Người khuyết tật nặng, đặc biệt nặng",
+            "Người nhiễm HIV/AIDS",
+            "Người cao tuổi không có điều kiện sống tại cộng đồng",
+            "Người cần bảo vệ khẩn cấp"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Người cần bảo vệ khẩn cấp gồm nạn nhân bị bạo lực, ngược đãi, bỏ rơi, xâm hại, mua bán, người lang thang (khoản 2 Điều 21 Nghị định số 335/2026/NĐ-CP)."
+        },
+        {
+          "key": "group2",
+          "label": "Thuộc thêm nhóm khác (nếu có)",
+          "kind": "choice",
+          "choices": [
+            "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+            "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học",
+            "Người khuyết tật nặng, đặc biệt nặng",
+            "Người nhiễm HIV/AIDS",
+            "Người cao tuổi không có điều kiện sống tại cộng đồng",
+            "Người cần bảo vệ khẩn cấp"
+          ],
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "ben",
+      "title": "Người đề nghị được chăm sóc",
+      "person": "ben",
+      "note": "Trẻ em hoặc người cần bảo vệ khẩn cấp chưa rõ thông tin nào thì để trống mục đó.",
+      "fields": [
+        {
+          "key": "benName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "benDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Người cần bảo vệ khẩn cấp"
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "benGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "benId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "in": [
+                "group",
+                [
+                  "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+                  "Người cần bảo vệ khẩn cấp"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "benIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "benPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "benEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "not": {
+              "in": [
+                "group",
+                [
+                  "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+                  "Người cần bảo vệ khẩn cấp"
+                ]
+              ]
+            }
+          },
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "benHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Người cần bảo vệ khẩn cấp"
+              ]
+            }
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "benSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Người cần bảo vệ khẩn cấp"
+              ]
+            }
+          },
+          "when": {
+            "filled": "benHome"
+          }
+        },
+        {
+          "key": "benCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "benSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        },
+        {
+          "key": "benPhone",
+          "label": "Số điện thoại",
+          "kind": "phone"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Chế độ đang hưởng và diện hộ",
+      "fields": [
+        {
+          "key": "policy",
+          "label": "Đang hưởng lương hưu hoặc trợ cấp nào không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Người cần bảo vệ khẩn cấp"
+              ]
+            }
+          }
+        },
+        {
+          "key": "retire",
+          "label": "Lương hưu",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "pension",
+          "label": "Trợ cấp hưu trí xã hội",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "insured",
+          "label": "Trợ cấp bảo hiểm xã hội",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "social",
+          "label": "Trợ cấp xã hội",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "socialNumber",
+          "label": "Số quyết định hưởng trợ cấp xã hội",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "social",
+              "Có"
+            ]
+          },
+          "hint": "Không còn quyết định thì để trống."
+        },
+        {
+          "key": "socialDate",
+          "label": "Ngày quyết định",
+          "kind": "date",
+          "when": {
+            "eq": [
+              "social",
+              "Có"
+            ]
+          },
+          "partial": true
+        },
+        {
+          "key": "socialPlace",
+          "label": "Đơn vị cấp quyết định",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "social",
+              "Có"
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "merit",
+          "label": "Trợ cấp ưu đãi người có công",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "other",
+          "label": "Trợ cấp, phụ cấp khác",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "otherTitle",
+          "label": "Tên khoản trợ cấp, phụ cấp khác",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "other",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "status",
+          "label": "Thuộc diện",
+          "kind": "choice",
+          "choices": [
+            "Hộ nghèo",
+            "Hộ cận nghèo",
+            "Không thuộc hộ nghèo, cận nghèo"
+          ],
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Người cần bảo vệ khẩn cấp"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Tình trạng khuyết tật",
+      "fields": [
+        {
+          "key": "disabled",
+          "label": "Có giấy xác nhận khuyết tật?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "eq": [
+                    "group",
+                    "Người khuyết tật nặng, đặc biệt nặng"
+                  ]
+                },
+                {
+                  "eq": [
+                    "group2",
+                    "Người khuyết tật nặng, đặc biệt nặng"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "level",
+          "label": "Mức độ khuyết tật",
+          "kind": "choice",
+          "choices": [
+            "Nhẹ",
+            "Nặng",
+            "Đặc biệt nặng"
+          ],
+          "required": true,
+          "hint": "Ghi đúng như giấy xác nhận khuyết tật.",
+          "when": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "group",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "group2",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "disabled",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "type",
+          "label": "Dạng tật",
+          "kind": "choice",
+          "choices": [
+            "Khuyết tật vận động",
+            "Khuyết tật thần kinh, tâm thần",
+            "Khuyết tật nghe, nói",
+            "Khuyết tật trí tuệ",
+            "Khuyết tật nhìn",
+            "Khuyết tật khác"
+          ],
+          "required": true,
+          "when": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "group",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "group2",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "disabled",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "type2",
+          "label": "Dạng tật thứ hai (nếu có)",
+          "kind": "choice",
+          "choices": [
+            "Khuyết tật vận động",
+            "Khuyết tật thần kinh, tâm thần",
+            "Khuyết tật nghe, nói",
+            "Khuyết tật trí tuệ",
+            "Khuyết tật nhìn",
+            "Khuyết tật khác"
+          ],
+          "when": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "group",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "group2",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "disabled",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "type3",
+          "label": "Dạng tật thứ ba (nếu có)",
+          "kind": "choice",
+          "choices": [
+            "Khuyết tật vận động",
+            "Khuyết tật thần kinh, tâm thần",
+            "Khuyết tật nghe, nói",
+            "Khuyết tật trí tuệ",
+            "Khuyết tật nhìn",
+            "Khuyết tật khác"
+          ],
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "any": [
+                      {
+                        "eq": [
+                          "group",
+                          "Người khuyết tật nặng, đặc biệt nặng"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          "group2",
+                          "Người khuyết tật nặng, đặc biệt nặng"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "disabled",
+                      "Có"
+                    ]
+                  }
+                ]
+              },
+              {
+                "filled": "type2"
+              }
+            ]
+          }
+        },
+        {
+          "key": "certNumber",
+          "label": "Số giấy xác nhận khuyết tật",
+          "kind": "text",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Người cần bảo vệ khẩn cấp"
+              ]
+            }
+          },
+          "when": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "group",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "group2",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "disabled",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "certDate",
+          "label": "Ngày cấp giấy xác nhận",
+          "kind": "date",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Người cần bảo vệ khẩn cấp"
+              ]
+            }
+          },
+          "partial": true,
+          "when": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "group",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "group2",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "disabled",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "certPlace",
+          "label": "Nơi cấp giấy xác nhận",
+          "kind": "text",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Người cần bảo vệ khẩn cấp"
+              ]
+            }
+          },
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu.",
+          "when": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "group",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "group2",
+                      "Người khuyết tật nặng, đặc biệt nặng"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "disabled",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "title": "Người giám hộ",
+      "fields": [
+        {
+          "key": "hasGuardian",
+          "label": "Có người giám hộ hoặc cha, mẹ đứng khai không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Tự quyết định được thì chọn Không. Nhân viên công tác xã hội cũng có thể gửi hồ sơ thay (khoản 2 Điều 24 Nghị định số 335/2026/NĐ-CP)."
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "title": "Thông tin người giám hộ",
+      "when": {
+        "eq": [
+          "hasGuardian",
+          "Có"
+        ]
+      },
+      "person": "guardian",
+      "fields": [
+        {
+          "key": "guardianName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "guardianDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "guardianGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "guardianId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "filled": "guardianPass"
+            }
+          }
+        },
+        {
+          "key": "guardianPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "filled": "guardianId"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "guardianIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "guardianPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "guardianEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "not": {
+              "filled": "guardianPass"
+            }
+          },
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "guardianBeside",
+          "label": "Nơi cư trú, nơi ở giống người được chăm sóc?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "guardianHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "guardianBeside",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "guardianSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "guardianBeside",
+              "Không"
+            ]
+          }
+        },
+        {
+          "key": "guardianCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "guardianSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        },
+        {
+          "key": "guardianRelation",
+          "label": "Quan hệ với người được chăm sóc",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ mẹ, ông, bà, anh, chị."
+        },
+        {
+          "key": "guardianPhone",
+          "label": "Số điện thoại",
+          "kind": "phone"
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người khai ký và ghi rõ họ tên trên bản in. Phần người tiếp nhận tờ khai do cơ quan ghi.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi Ủy ban nhân dân xã, phường, đặc khu",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Chỉ ghi tên nơi cư trú, ví dụ Lái Thiêu."
+        },
+        {
+          "key": "facility",
+          "label": "Tên cơ sở trợ giúp xã hội muốn vào",
+          "kind": "text",
+          "wide": true,
+          "hint": "Chưa rõ thì để trống, hỏi nơi nhận hồ sơ."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "group2",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "eq": [
+                    "group",
+                    "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+                  ]
+                },
+                {
+                  "eq": [
+                    "group2",
+                    "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "group",
+                    "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+                  ]
+                },
+                {
+                  "eq": [
+                    "group2",
+                    "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "group",
+                    "Người khuyết tật nặng, đặc biệt nặng"
+                  ]
+                },
+                {
+                  "eq": [
+                    "group2",
+                    "Người khuyết tật nặng, đặc biệt nặng"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "group",
+                    "Người nhiễm HIV/AIDS"
+                  ]
+                },
+                {
+                  "eq": [
+                    "group2",
+                    "Người nhiễm HIV/AIDS"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "group",
+                    "Người cao tuổi không có điều kiện sống tại cộng đồng"
+                  ]
+                },
+                {
+                  "eq": [
+                    "group2",
+                    "Người cao tuổi không có điều kiện sống tại cộng đồng"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "group",
+                    "Người cần bảo vệ khẩn cấp"
+                  ]
+                },
+                {
+                  "eq": [
+                    "group2",
+                    "Người cần bảo vệ khẩn cấp"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Nhóm này đã chọn ở trên."
+    },
+    {
+      "field": "benDate",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "benDate",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "benDate",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Nhóm đã chọn dành cho trẻ em dưới 16 tuổi (mục I.7 của mẫu). Kiểm tra ngày sinh hoặc chọn nhóm khác."
+    },
+    {
+      "field": "benDate",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Nhóm đã chọn dành cho người từ đủ 16 tuổi (mục I.7 của mẫu). Kiểm tra ngày sinh hoặc chọn nhóm khác."
+    },
+    {
+      "field": "benDate",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người cao tuổi không có điều kiện sống tại cộng đồng"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Người cao tuổi không có điều kiện sống tại cộng đồng"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  60,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  60
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Nhóm đã chọn dành cho người từ đủ 60 tuổi (điểm đ khoản 1 Điều 6 Nghị định số 335/2026/NĐ-CP). Kiểm tra ngày sinh hoặc chọn nhóm khác."
+    },
+    {
+      "field": "status",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "group",
+              "Người cao tuổi không có điều kiện sống tại cộng đồng"
+            ]
+          },
+          {
+            "filled": "status"
+          }
+        ]
+      },
+      "unless": {
+        "eq": [
+          "status",
+          "Hộ nghèo"
+        ]
+      },
+      "message": "Nhóm người cao tuổi không có điều kiện sống tại cộng đồng dành cho người thuộc hộ nghèo (điểm b khoản 1 Điều 21 Nghị định số 335/2026/NĐ-CP)."
+    },
+    {
+      "field": "level",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người khuyết tật nặng, đặc biệt nặng"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Người khuyết tật nặng, đặc biệt nặng"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "not": {
+          "eq": [
+            "level",
+            "Nhẹ"
+          ]
+        }
+      },
+      "message": "Nhóm đã chọn dành cho người khuyết tật nặng, đặc biệt nặng (mục I.7 của mẫu)."
+    },
+    {
+      "field": "policy",
+      "when": {
+        "eq": [
+          "policy",
+          "Có"
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "eq": [
+              "retire",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "pension",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "insured",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "social",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "merit",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "other",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "message": "Chọn Có ở ít nhất một khoản bên dưới."
+    },
+    {
+      "field": "type2",
+      "when": {
+        "all": [
+          {
+            "filled": "type2"
+          },
+          {
+            "filled": "type"
+          }
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật vận động"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật vận động"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật thần kinh, tâm thần"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật thần kinh, tâm thần"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật nghe, nói"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật nghe, nói"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật trí tuệ"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật trí tuệ"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật nhìn"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật nhìn"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật khác"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật khác"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Dạng tật này đã chọn ở trên."
+    },
+    {
+      "field": "type3",
+      "when": {
+        "filled": "type3"
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật vận động"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật vận động"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật vận động"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật thần kinh, tâm thần"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật thần kinh, tâm thần"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật thần kinh, tâm thần"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật nghe, nói"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật nghe, nói"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật nghe, nói"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật trí tuệ"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật trí tuệ"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật trí tuệ"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật nhìn"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật nhìn"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật nhìn"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật khác"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật khác"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật khác"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Dạng tật này đã chọn ở trên."
+    },
+    {
+      "field": "benIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "benIssued",
+            "benDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "guardianIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "guardianIssued",
+            "guardianDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "certDate",
+      "unless": {
+        "not": {
+          "before": [
+            "certDate",
+            "benDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy xác nhận không được trước ngày sinh."
+    },
+    {
+      "field": "socialDate",
+      "unless": {
+        "not": {
+          "before": [
+            "socialDate",
+            "benDate"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency",
+      "blank": "..............."
+    },
+    "facility": {
+      "text": "facility",
+      "blank": "..........................."
+    },
+    "facilityAgain": {
+      "text": "facility",
+      "blank": "…………………………………………………………………………"
+    },
+    "benAgain": {
+      "text": "benName",
+      "blank": "................................."
+    },
+    "benName": {
+      "text": "benName",
+      "blank": ".................................................................................................."
+    },
+    "benId": {
+      "text": "benId",
+      "blank": "...........……"
+    },
+    "benIssuedDay": {
+      "datePart": [
+        "benIssued",
+        "day"
+      ],
+      "blank": "…….."
+    },
+    "benIssuedMonth": {
+      "datePart": [
+        "benIssued",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "benIssuedYear": {
+      "datePart": [
+        "benIssued",
+        "year"
+      ],
+      "blank": "….."
+    },
+    "benPlace": {
+      "text": "benPlace",
+      "blank": "………………………………………………………………"
+    },
+    "benHome": {
+      "text": "benHome",
+      "blank": "…………………………………………………………"
+    },
+    "benCurrent": {
+      "from": [
+        "benCurrent",
+        "benHome"
+      ],
+      "when": {
+        "filled": "benSame"
+      },
+      "blank": "……………………………………………….................."
+    },
+    "benBirthDay": {
+      "datePart": [
+        "benDate",
+        "day"
+      ],
+      "blank": "...."
+    },
+    "benBirthMonth": {
+      "datePart": [
+        "benDate",
+        "month"
+      ],
+      "blank": "...."
+    },
+    "benBirthYear": {
+      "datePart": [
+        "benDate",
+        "year"
+      ],
+      "blank": "........"
+    },
+    "benGender": {
+      "text": "benGender",
+      "blank": ".........."
+    },
+    "benEthnic": {
+      "text": "benEthnic",
+      "blank": ".................."
+    },
+    "benPhone": {
+      "text": "benPhone",
+      "blank": "……………………………………………………..…"
+    },
+    "retire": {
+      "tick": {
+        "eq": [
+          "retire",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "pension": {
+      "tick": {
+        "eq": [
+          "pension",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "insured": {
+      "tick": {
+        "eq": [
+          "insured",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "social": {
+      "tick": {
+        "eq": [
+          "social",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "merit": {
+      "tick": {
+        "eq": [
+          "merit",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "other": {
+      "tick": {
+        "eq": [
+          "other",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "socialNumber": {
+      "text": "socialNumber",
+      "blank": "……………………"
+    },
+    "socialDay": {
+      "datePart": [
+        "socialDate",
+        "day"
+      ],
+      "blank": "….."
+    },
+    "socialMonth": {
+      "datePart": [
+        "socialDate",
+        "month"
+      ],
+      "blank": "……."
+    },
+    "socialYear": {
+      "datePart": [
+        "socialDate",
+        "year"
+      ],
+      "blank": "………."
+    },
+    "socialPlace": {
+      "text": "socialPlace",
+      "blank": "……………….."
+    },
+    "otherTitle": {
+      "text": "otherTitle",
+      "blank": "…………………………"
+    },
+    "poor": {
+      "tick": {
+        "eq": [
+          "status",
+          "Hộ nghèo"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "nearPoor": {
+      "tick": {
+        "eq": [
+          "status",
+          "Hộ cận nghèo"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupChild": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupStudent": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupDisabled": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người khuyết tật nặng, đặc biệt nặng"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Người khuyết tật nặng, đặc biệt nặng"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupHiv": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người nhiễm HIV/AIDS"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Người nhiễm HIV/AIDS"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupElder": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người cao tuổi không có điều kiện sống tại cộng đồng"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Người cao tuổi không có điều kiện sống tại cộng đồng"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupUrgent": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người cần bảo vệ khẩn cấp"
+            ]
+          },
+          {
+            "eq": [
+              "group2",
+              "Người cần bảo vệ khẩn cấp"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "levelMild": {
+      "tick": {
+        "eq": [
+          "level",
+          "Nhẹ"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "levelSevere": {
+      "tick": {
+        "eq": [
+          "level",
+          "Nặng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "levelExtreme": {
+      "tick": {
+        "eq": [
+          "level",
+          "Đặc biệt nặng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeMotor": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật vận động"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật vận động"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật vận động"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeMental": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật thần kinh, tâm thần"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật thần kinh, tâm thần"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật thần kinh, tâm thần"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeHearing": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật nghe, nói"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật nghe, nói"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật nghe, nói"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeIntellect": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật trí tuệ"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật trí tuệ"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật trí tuệ"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeVision": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật nhìn"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật nhìn"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật nhìn"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeOther": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật khác"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật khác"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật khác"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "certNumber": {
+      "text": "certNumber",
+      "blank": "………………."
+    },
+    "certDay": {
+      "datePart": [
+        "certDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "certMonth": {
+      "datePart": [
+        "certDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "certYear": {
+      "datePart": [
+        "certDate",
+        "year"
+      ],
+      "blank": "……….."
+    },
+    "certPlace": {
+      "text": "certPlace",
+      "blank": "………………………………………………………………………"
+    },
+    "guardianName": {
+      "text": "guardianName",
+      "blank": "...................................................................................."
+    },
+    "guardianId": {
+      "from": [
+        "guardianId",
+        "guardianPass"
+      ],
+      "blank": ".......................…"
+    },
+    "guardianIssuedDay": {
+      "datePart": [
+        "guardianIssued",
+        "day"
+      ],
+      "blank": "…….."
+    },
+    "guardianIssuedMonth": {
+      "datePart": [
+        "guardianIssued",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "guardianIssuedYear": {
+      "datePart": [
+        "guardianIssued",
+        "year"
+      ],
+      "blank": "………"
+    },
+    "guardianPlace": {
+      "text": "guardianPlace",
+      "blank": "………………………………………………………………"
+    },
+    "guardianHome": {
+      "join": [
+        {
+          "text": "guardianHome"
+        },
+        {
+          "text": "benHome",
+          "when": {
+            "eq": [
+              "guardianBeside",
+              "Có"
+            ]
+          }
+        }
+      ],
+      "blank": "…………………………………………………………"
+    },
+    "guardianCurrent": {
+      "join": [
+        {
+          "from": [
+            "guardianCurrent",
+            "guardianHome"
+          ],
+          "when": {
+            "filled": "guardianSame"
+          }
+        },
+        {
+          "from": [
+            "benCurrent",
+            "benHome"
+          ],
+          "when": {
+            "eq": [
+              "guardianBeside",
+              "Có"
+            ]
+          }
+        }
+      ],
+      "blank": "…………………………………………......"
+    },
+    "guardianBirthDay": {
+      "datePart": [
+        "guardianDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "guardianBirthMonth": {
+      "datePart": [
+        "guardianDate",
+        "month"
+      ],
+      "blank": "......"
+    },
+    "guardianBirthYear": {
+      "datePart": [
+        "guardianDate",
+        "year"
+      ],
+      "blank": "……."
+    },
+    "guardianGender": {
+      "text": "guardianGender",
+      "blank": ".............."
+    },
+    "guardianEthnic": {
+      "text": "guardianEthnic",
+      "blank": "........"
+    },
+    "guardianRelation": {
+      "text": "guardianRelation",
+      "blank": "………………………….……………………………………………………"
+    },
+    "guardianPhone": {
+      "text": "guardianPhone",
+      "blank": "…………………………………………………………"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "………"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "…."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "….."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "…."
+    }
+  }
+}

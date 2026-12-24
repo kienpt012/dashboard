@@ -1,0 +1,7554 @@
+{
+  "id": "tgxh-1",
+  "version": "2026-10-05",
+  "title": "Tờ khai đề nghị trợ cấp xã hội, trợ cấp hưu trí xã hội",
+  "number": "Mẫu số 01",
+  "issuedBy": {
+    "code": "335/2026/NĐ-CP",
+    "annex": "Phụ lục",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-335-2026-nd-cp-470340.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwqys89Zg-_BA-sD_4e7Lpf3wJxxosZFtyDWnTO1XmV_2uDlg-fdvlFITr8jBekkCkWRvNnsDBqCOh_0xC619GTA~~&file_name=2026_500_335%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-08-21",
+    "note": "Thay Mẫu số 01 Phụ lục Nghị định số 176/2025/NĐ-CP (khoản 5 Điều 31 Nghị định số 335/2026/NĐ-CP)."
+  },
+  "validFrom": "2026-10-05",
+  "validTo": null,
+  "files": {
+    "source": "9ee396bfb1e21a28af8a50b361bdf964864a4f34094ea9a847b2f7180784c6f7",
+    "template": "0515a09935f235cc66183500cbabb7a5105163fad697214dd8b79b57c40d3860"
+  },
+  "uses": [
+    {
+      "procedure": "1.014027",
+      "title": "Thực hiện trợ cấp hưu trí xã hội",
+      "row": "Tờ khai đề nghị trợ cấp xã hội, trợ cấp hưu trí xã hội đối (Mẫu số 01 ban hành kèm theo Nghị định số 335/2026/NĐ-CP)",
+      "limits": {
+        "group": [
+          "Người cao tuổi xin trợ cấp hưu trí xã hội"
+        ]
+      }
+    },
+    {
+      "procedure": "1.116909",
+      "title": "Thực hiện trợ cấp xã hội và nhận chăm sóc, nuôi dưỡng, hỗ trợ kinh phí nhận chăm sóc, nuôi dưỡng hằng tháng",
+      "row": "Tờ khai đề nghị trợ cấp xã hội, trợ cấp hưu trí xã hội (Mẫu số 01 ban hành kèm theo Nghị định số 335/2026/NĐ-CP)",
+      "limits": {
+        "group": [
+          "Người cao tuổi xin trợ cấp xã hội",
+          "Người khuyết tật",
+          "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+          "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học",
+          "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con",
+          "Trẻ em dưới 3 tuổi thuộc hộ nghèo, cận nghèo",
+          "Trẻ em, người nhiễm HIV/AIDS"
+        ]
+      }
+    }
+  ],
+  "people": [
+    {
+      "key": "ben",
+      "label": "Người hưởng trợ cấp",
+      "card": true,
+      "primary": true,
+      "scope": "all",
+      "addresses": [
+        "benHome"
+      ]
+    },
+    {
+      "key": "guardian",
+      "label": "Người khai thay",
+      "card": true,
+      "scope": "all",
+      "addresses": [
+        "guardianHome"
+      ]
+    },
+    {
+      "key": "father",
+      "label": "Cha",
+      "card": true,
+      "scope": "parent",
+      "addresses": [
+        "fatherHome"
+      ]
+    },
+    {
+      "key": "mother",
+      "label": "Mẹ",
+      "card": true,
+      "scope": "parent",
+      "addresses": [
+        "motherHome"
+      ]
+    },
+    {
+      "key": "young1",
+      "label": "Con dưới 16 tuổi thứ nhất",
+      "card": true,
+      "scope": "birth"
+    },
+    {
+      "key": "young2",
+      "label": "Con dưới 16 tuổi thứ hai",
+      "card": true,
+      "scope": "birth"
+    },
+    {
+      "key": "moreYoung{i}",
+      "label": "Con dưới 16 tuổi ghi thêm, số {i}",
+      "card": true,
+      "scope": "birth"
+    },
+    {
+      "key": "pupil1",
+      "label": "Con từ đủ 16 tuổi đang đi học thứ nhất",
+      "card": true,
+      "scope": "birth"
+    },
+    {
+      "key": "pupil2",
+      "label": "Con từ đủ 16 tuổi đang đi học thứ hai",
+      "card": true,
+      "scope": "birth"
+    },
+    {
+      "key": "morePupil{i}",
+      "label": "Con từ đủ 16 tuổi đang đi học ghi thêm, số {i}",
+      "card": true,
+      "scope": "birth"
+    },
+    {
+      "key": "receiver",
+      "label": "Người nhận tiền thay",
+      "card": true,
+      "list": "receiver",
+      "scope": "all",
+      "addresses": [
+        "receiverHome"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Diện đề nghị",
+      "fields": [
+        {
+          "key": "group",
+          "label": "Đề nghị cho",
+          "kind": "choice",
+          "choices": [
+            "Người cao tuổi xin trợ cấp hưu trí xã hội",
+            "Người cao tuổi xin trợ cấp xã hội",
+            "Người khuyết tật",
+            "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+            "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học",
+            "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con",
+            "Trẻ em dưới 3 tuổi thuộc hộ nghèo, cận nghèo",
+            "Trẻ em, người nhiễm HIV/AIDS"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Tờ khai chỉ hiện phần cần ghi của diện đã chọn. Người khuyết tật, người cao tuổi hoặc nhiễm HIV/AIDS đang một mình nuôi con thì chọn diện của mình, phần nuôi con hỏi sau."
+        },
+        {
+          "key": "pensionCase",
+          "label": "Trường hợp của người cao tuổi",
+          "kind": "choice",
+          "choices": [
+            "Từ đủ 75 tuổi trở lên",
+            "Từ đủ 70 đến dưới 75 tuổi, thuộc hộ nghèo hoặc cận nghèo"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "group",
+              "Người cao tuổi xin trợ cấp hưu trí xã hội"
+            ]
+          },
+          "wide": true,
+          "hint": "Dành cho người không có lương hưu, trợ cấp bảo hiểm xã hội hằng tháng, hoặc đang hưởng thấp hơn 540.000 đồng/tháng. Người thuộc cả diện trợ cấp xã hội được hưởng mức cao hơn (khoản 1 Điều 31 Nghị định số 335/2026/NĐ-CP)."
+        }
+      ]
+    },
+    {
+      "id": "ben",
+      "title": "Người hưởng trợ cấp",
+      "person": "ben",
+      "fields": [
+        {
+          "key": "benName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "benDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "benGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "benId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+              ]
+            }
+          }
+        },
+        {
+          "key": "benIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "benPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "benEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+              ]
+            }
+          },
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "benHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "benSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "benCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "benSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        },
+        {
+          "key": "benPhone",
+          "label": "Số điện thoại",
+          "kind": "phone"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Bảo hiểm y tế và chế độ đang hưởng",
+      "fields": [
+        {
+          "key": "hasInsurance",
+          "label": "Có thẻ bảo hiểm y tế?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "insurance",
+          "label": "Số thẻ bảo hiểm y tế",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "hasInsurance",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "policy",
+          "label": "Đang hưởng lương hưu hoặc trợ cấp hằng tháng nào không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "retire",
+          "label": "Lương hưu",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "policy",
+                  "Có"
+                ]
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  16
+                ]
+              }
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "retireAmount",
+          "label": "Mức lương hưu mỗi tháng (đồng)",
+          "kind": "money",
+          "required": true,
+          "when": {
+            "eq": [
+              "retire",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "retireMonth",
+          "label": "Hưởng lương hưu từ tháng",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "when": {
+            "eq": [
+              "retire",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "retireYear",
+          "label": "Hưởng lương hưu từ năm",
+          "kind": "year",
+          "when": {
+            "eq": [
+              "retire",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "insured",
+          "label": "Trợ cấp bảo hiểm xã hội",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "insuredAmount",
+          "label": "Mức trợ cấp bảo hiểm xã hội mỗi tháng (đồng)",
+          "kind": "money",
+          "required": true,
+          "when": {
+            "eq": [
+              "insured",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "insuredMonth",
+          "label": "Hưởng trợ cấp bảo hiểm xã hội từ tháng",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "when": {
+            "eq": [
+              "insured",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "insuredYear",
+          "label": "Hưởng trợ cấp bảo hiểm xã hội từ năm",
+          "kind": "year",
+          "when": {
+            "eq": [
+              "insured",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "social",
+          "label": "Trợ cấp xã hội, trợ cấp hưu trí xã hội",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "socialAmount",
+          "label": "Mức trợ cấp xã hội mỗi tháng (đồng)",
+          "kind": "money",
+          "required": true,
+          "when": {
+            "eq": [
+              "social",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "socialMonth",
+          "label": "Hưởng trợ cấp xã hội từ tháng",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "when": {
+            "eq": [
+              "social",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "socialYear",
+          "label": "Hưởng trợ cấp xã hội từ năm",
+          "kind": "year",
+          "when": {
+            "eq": [
+              "social",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "merit",
+          "label": "Trợ cấp ưu đãi người có công",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "meritAmount",
+          "label": "Mức trợ cấp người có công mỗi tháng (đồng)",
+          "kind": "money",
+          "required": true,
+          "when": {
+            "eq": [
+              "merit",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "meritMonth",
+          "label": "Hưởng trợ cấp người có công từ tháng",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "when": {
+            "eq": [
+              "merit",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "meritYear",
+          "label": "Hưởng trợ cấp người có công từ năm",
+          "kind": "year",
+          "when": {
+            "eq": [
+              "merit",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "other",
+          "label": "Trợ cấp, phụ cấp khác",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "eq": [
+              "policy",
+              "Có"
+            ]
+          },
+          "hint": "Chọn Có nếu đang hưởng."
+        },
+        {
+          "key": "otherTitle",
+          "label": "Tên khoản trợ cấp, phụ cấp khác",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "other",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "otherAmount",
+          "label": "Mức khoản khác mỗi tháng (đồng)",
+          "kind": "money",
+          "required": true,
+          "when": {
+            "eq": [
+              "other",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "otherMonth",
+          "label": "Hưởng khoản khác từ tháng",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "when": {
+            "eq": [
+              "other",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "otherYear",
+          "label": "Hưởng khoản khác từ năm",
+          "kind": "year",
+          "when": {
+            "eq": [
+              "other",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "declarant",
+      "title": "Người đứng khai",
+      "when": {
+        "not": {
+          "in": [
+            "group",
+            [
+              "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con",
+              "Trẻ em dưới 3 tuổi thuộc hộ nghèo, cận nghèo"
+            ]
+          ]
+        }
+      },
+      "fields": [
+        {
+          "key": "by",
+          "label": "Ai khai tờ này?",
+          "kind": "choice",
+          "choices": [
+            "Người hưởng trợ cấp tự khai",
+            "Cha, mẹ hoặc người giám hộ khai thay"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Người hưởng tự quyết định được thì chọn tự khai. Người nhà có thể ghi giúp, người hưởng ký tên."
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "title": "Người khai thay",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Trẻ em dưới 3 tuổi thuộc hộ nghèo, cận nghèo"
+            ]
+          },
+          {
+            "eq": [
+              "by",
+              "Cha, mẹ hoặc người giám hộ khai thay"
+            ]
+          }
+        ]
+      },
+      "person": "guardian",
+      "note": "Cha, mẹ khai cho con cũng ghi ở phần này.",
+      "fields": [
+        {
+          "key": "guardianName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "guardianDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "guardianGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "guardianId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "filled": "guardianPass"
+            }
+          }
+        },
+        {
+          "key": "guardianPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "filled": "guardianId"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "guardianIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "guardianPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "guardianEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "not": {
+              "filled": "guardianPass"
+            }
+          },
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "guardianBeside",
+          "label": "Nơi cư trú, nơi ở giống người hưởng trợ cấp?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "guardianHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "guardianBeside",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "guardianSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "guardianBeside",
+              "Không"
+            ]
+          }
+        },
+        {
+          "key": "guardianCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "guardianSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        },
+        {
+          "key": "guardianPhone",
+          "label": "Số điện thoại",
+          "kind": "phone"
+        },
+        {
+          "key": "guardianRelation",
+          "label": "Quan hệ với người hưởng trợ cấp",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ mẹ, ông, bà, anh, chị."
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "Hoàn cảnh khác",
+      "when": {
+        "any": [
+          {
+            "in": [
+              "group",
+              [
+                "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+                "Người cao tuổi xin trợ cấp xã hội"
+              ]
+            ]
+          },
+          {
+            "all": [
+              {
+                "in": [
+                  "group",
+                  [
+                    "Người khuyết tật",
+                    "Trẻ em, người nhiễm HIV/AIDS"
+                  ]
+                ]
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "alsoDisabled",
+          "label": "Có giấy xác nhận khuyết tật?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "in": [
+              "group",
+              [
+                "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng",
+                "Người cao tuổi xin trợ cấp xã hội"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "alsoSingle",
+          "label": "Có đang một mình nuôi con, thuộc hộ nghèo hoặc cận nghèo?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "in": [
+                  "group",
+                  [
+                    "Người khuyết tật",
+                    "Người cao tuổi xin trợ cấp xã hội",
+                    "Trẻ em, người nhiễm HIV/AIDS"
+                  ]
+                ]
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  16
+                ]
+              }
+            ]
+          },
+          "hint": "Người thuộc cả hai diện được hưởng cả hai chế độ theo khoản 2 Điều 6 Nghị định số 335/2026/NĐ-CP."
+        },
+        {
+          "key": "alsoElder",
+          "label": "Có thuộc hộ nghèo hoặc cận nghèo?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "group",
+                  "Người khuyết tật"
+                ]
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  60
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "alsoSingle",
+                    "Có"
+                  ]
+                }
+              }
+            ]
+          },
+          "hint": "Nếu có, tờ khai hỏi thêm phần người cao tuổi (từ đủ 60 tuổi)."
+        }
+      ]
+    },
+    {
+      "id": "child",
+      "title": "Trẻ em dưới 16 tuổi",
+      "when": {
+        "eq": [
+          "group",
+          "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+        ]
+      },
+      "fields": [
+        {
+          "key": "childCase",
+          "label": "Hoàn cảnh của trẻ",
+          "kind": "choice",
+          "choices": [
+            "Bị bỏ rơi, chưa có người nhận làm con nuôi",
+            "Không có nguồn nuôi dưỡng, khai thông tin cha và mẹ"
+          ],
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "father",
+      "title": "Thông tin của cha",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "group",
+              "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+            ]
+          },
+          {
+            "eq": [
+              "childCase",
+              "Không có nguồn nuôi dưỡng, khai thông tin cha và mẹ"
+            ]
+          }
+        ]
+      },
+      "person": "father",
+      "note": "Ghi những thông tin đã biết.",
+      "fields": [
+        {
+          "key": "fatherCase",
+          "label": "Tình trạng hiện nay",
+          "kind": "choice",
+          "choices": [
+            "Đã chết",
+            "Không xác định được",
+            "Bị tuyên bố mất tích",
+            "Đang được chăm sóc, nuôi dưỡng tại cơ sở trợ giúp xã hội",
+            "Đang chấp hành án phạt tù tại trại giam",
+            "Đang ở trường giáo dưỡng, cơ sở giáo dục bắt buộc hoặc cơ sở cai nghiện bắt buộc"
+          ],
+          "required": true
+        },
+        {
+          "key": "fatherName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true,
+          "when": {
+            "not": {
+              "eq": [
+                "fatherCase",
+                "Không xác định được"
+              ]
+            }
+          }
+        },
+        {
+          "key": "fatherDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "when": {
+            "not": {
+              "eq": [
+                "fatherCase",
+                "Không xác định được"
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "fatherId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "when": {
+            "not": {
+              "eq": [
+                "fatherCase",
+                "Không xác định được"
+              ]
+            }
+          }
+        },
+        {
+          "key": "fatherPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "eq": [
+                    "fatherCase",
+                    "Không xác định được"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "filled": "fatherId"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "fatherIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "eq": [
+                "fatherCase",
+                "Không xác định được"
+              ]
+            }
+          },
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "fatherPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "eq": [
+                "fatherCase",
+                "Không xác định được"
+              ]
+            }
+          },
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "fatherEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "when": {
+            "not": {
+              "eq": [
+                "fatherCase",
+                "Không xác định được"
+              ]
+            }
+          },
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "fatherHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "eq": [
+                    "fatherCase",
+                    "Không xác định được"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "eq": [
+                    "fatherCase",
+                    "Đã chết"
+                  ]
+                }
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "fatherSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "eq": [
+                    "fatherCase",
+                    "Không xác định được"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "eq": [
+                    "fatherCase",
+                    "Đã chết"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "fatherCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "fatherSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        }
+      ]
+    },
+    {
+      "id": "mother",
+      "title": "Thông tin của mẹ",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "group",
+              "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+            ]
+          },
+          {
+            "eq": [
+              "childCase",
+              "Không có nguồn nuôi dưỡng, khai thông tin cha và mẹ"
+            ]
+          }
+        ]
+      },
+      "person": "mother",
+      "note": "Ghi những thông tin đã biết.",
+      "fields": [
+        {
+          "key": "motherCase",
+          "label": "Tình trạng hiện nay",
+          "kind": "choice",
+          "choices": [
+            "Đã chết",
+            "Không xác định được",
+            "Bị tuyên bố mất tích",
+            "Đang được chăm sóc, nuôi dưỡng tại cơ sở trợ giúp xã hội",
+            "Đang chấp hành án phạt tù tại trại giam",
+            "Đang ở trường giáo dưỡng, cơ sở giáo dục bắt buộc hoặc cơ sở cai nghiện bắt buộc"
+          ],
+          "required": true
+        },
+        {
+          "key": "motherName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true,
+          "when": {
+            "not": {
+              "eq": [
+                "motherCase",
+                "Không xác định được"
+              ]
+            }
+          }
+        },
+        {
+          "key": "motherDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "when": {
+            "not": {
+              "eq": [
+                "motherCase",
+                "Không xác định được"
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "motherId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "when": {
+            "not": {
+              "eq": [
+                "motherCase",
+                "Không xác định được"
+              ]
+            }
+          }
+        },
+        {
+          "key": "motherPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "eq": [
+                    "motherCase",
+                    "Không xác định được"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "filled": "motherId"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "motherIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "eq": [
+                "motherCase",
+                "Không xác định được"
+              ]
+            }
+          },
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "motherPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "eq": [
+                "motherCase",
+                "Không xác định được"
+              ]
+            }
+          },
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "motherEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "when": {
+            "not": {
+              "eq": [
+                "motherCase",
+                "Không xác định được"
+              ]
+            }
+          },
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "motherHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "eq": [
+                    "motherCase",
+                    "Không xác định được"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "eq": [
+                    "motherCase",
+                    "Đã chết"
+                  ]
+                }
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "motherSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "eq": [
+                    "motherCase",
+                    "Không xác định được"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "eq": [
+                    "motherCase",
+                    "Đã chết"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "motherCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "motherSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "title": "Nơi đang học",
+      "when": {
+        "eq": [
+          "group",
+          "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+        ]
+      },
+      "note": "Dành cho người đang hưởng trợ cấp xã hội hằng tháng, đủ 16 tuổi và học liên tục.",
+      "fields": [
+        {
+          "key": "school",
+          "label": "Tên trường",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "schoolClass",
+          "label": "Lớp, khoá hoặc ngành học",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "single",
+      "title": "Người đơn thân đang nuôi con",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+            ]
+          },
+          {
+            "eq": [
+              "alsoSingle",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "singleStatus",
+          "label": "Thuộc diện",
+          "kind": "choice",
+          "choices": [
+            "Hộ nghèo",
+            "Hộ cận nghèo"
+          ],
+          "required": true
+        },
+        {
+          "key": "marital",
+          "label": "Tình trạng hôn nhân",
+          "kind": "choice",
+          "choices": [
+            "Chưa có thông tin",
+            "Chưa kết hôn",
+            "Đang có vợ hoặc chồng",
+            "Đã ly hôn hoặc vợ, chồng đã chết",
+            "Vợ hoặc chồng mất tích theo quy định"
+          ],
+          "required": true
+        },
+        {
+          "key": "children",
+          "label": "Tổng số con đang nuôi",
+          "kind": "count",
+          "required": true
+        },
+        {
+          "key": "youngCount",
+          "label": "Số con dưới 16 tuổi",
+          "kind": "choice",
+          "choices": [
+            "Không có",
+            "1",
+            "2",
+            "Từ 3 trở lên"
+          ],
+          "required": true
+        },
+        {
+          "key": "youngCountMore",
+          "label": "Số người từ người thứ ba trở đi",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "youngCount",
+              "Từ 3 trở lên"
+            ]
+          }
+        },
+        {
+          "key": "pupilCount",
+          "label": "Số con từ đủ 16 tuổi đang đi học",
+          "kind": "choice",
+          "choices": [
+            "Không có",
+            "1",
+            "2",
+            "Từ 3 trở lên"
+          ],
+          "required": true
+        },
+        {
+          "key": "pupilCountMore",
+          "label": "Số người từ người thứ ba trở đi",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "pupilCount",
+              "Từ 3 trở lên"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "young1",
+      "title": "Con dưới 16 tuổi thứ nhất",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+                ]
+              },
+              {
+                "eq": [
+                  "alsoSingle",
+                  "Có"
+                ]
+              }
+            ]
+          },
+          {
+            "in": [
+              "youngCount",
+              [
+                "1",
+                "2",
+                "Từ 3 trở lên"
+              ]
+            ]
+          }
+        ]
+      },
+      "person": "young1",
+      "fields": [
+        {
+          "key": "young1Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "young1Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "young1Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "young2",
+      "title": "Con dưới 16 tuổi thứ hai",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+                ]
+              },
+              {
+                "eq": [
+                  "alsoSingle",
+                  "Có"
+                ]
+              }
+            ]
+          },
+          {
+            "in": [
+              "youngCount",
+              [
+                "2",
+                "Từ 3 trở lên"
+              ]
+            ]
+          }
+        ]
+      },
+      "person": "young2",
+      "fields": [
+        {
+          "key": "young2Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "young2Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "young2Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "moreYoung{i}",
+      "title": "Con dưới 16 tuổi ghi thêm, số {i}",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+                ]
+              },
+              {
+                "eq": [
+                  "alsoSingle",
+                  "Có"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "youngCount",
+              "Từ 3 trở lên"
+            ]
+          }
+        ]
+      },
+      "person": "moreYoung{i}",
+      "repeat": {
+        "count": "youngCountMore",
+        "max": 8,
+        "minRows": 1
+      },
+      "fields": [
+        {
+          "key": "moreYoung{i}Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "moreYoung{i}Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "moreYoung{i}Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "pupil1",
+      "title": "Con từ đủ 16 tuổi đang đi học thứ nhất",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+                ]
+              },
+              {
+                "eq": [
+                  "alsoSingle",
+                  "Có"
+                ]
+              }
+            ]
+          },
+          {
+            "in": [
+              "pupilCount",
+              [
+                "1",
+                "2",
+                "Từ 3 trở lên"
+              ]
+            ]
+          }
+        ]
+      },
+      "person": "pupil1",
+      "fields": [
+        {
+          "key": "pupil1Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "pupil1Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "pupil1Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true
+        },
+        {
+          "key": "pupil1School",
+          "label": "Trường, lớp",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "pupil2",
+      "title": "Con từ đủ 16 tuổi đang đi học thứ hai",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+                ]
+              },
+              {
+                "eq": [
+                  "alsoSingle",
+                  "Có"
+                ]
+              }
+            ]
+          },
+          {
+            "in": [
+              "pupilCount",
+              [
+                "2",
+                "Từ 3 trở lên"
+              ]
+            ]
+          }
+        ]
+      },
+      "person": "pupil2",
+      "fields": [
+        {
+          "key": "pupil2Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "pupil2Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "pupil2Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true
+        },
+        {
+          "key": "pupil2School",
+          "label": "Trường, lớp",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "morePupil{i}",
+      "title": "Con từ đủ 16 tuổi đang đi học ghi thêm, số {i}",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+                ]
+              },
+              {
+                "eq": [
+                  "alsoSingle",
+                  "Có"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "pupilCount",
+              "Từ 3 trở lên"
+            ]
+          }
+        ]
+      },
+      "person": "morePupil{i}",
+      "repeat": {
+        "count": "pupilCountMore",
+        "max": 8,
+        "minRows": 1
+      },
+      "fields": [
+        {
+          "key": "morePupil{i}Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "morePupil{i}Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "morePupil{i}Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true
+        },
+        {
+          "key": "morePupil{i}School",
+          "label": "Trường, lớp",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "elder",
+      "title": "Người cao tuổi",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người cao tuổi xin trợ cấp xã hội"
+            ]
+          },
+          {
+            "eq": [
+              "alsoElder",
+              "Có"
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "group",
+                  "Người khuyết tật"
+                ]
+              },
+              {
+                "eq": [
+                  "alsoSingle",
+                  "Có"
+                ]
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  60
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "note": "Trợ cấp xã hội dành cho người cao tuổi thuộc hộ nghèo, không có người phụng dưỡng hoặc người phụng dưỡng đang hưởng trợ cấp xã hội hằng tháng (khoản 5 Điều 5 Nghị định số 335/2026/NĐ-CP).",
+      "fields": [
+        {
+          "key": "elderStatus",
+          "label": "Thuộc diện",
+          "kind": "choice",
+          "choices": [
+            "Hộ nghèo",
+            "Hộ cận nghèo"
+          ],
+          "required": true,
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "eq": [
+                    "group",
+                    "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+                  ]
+                },
+                {
+                  "eq": [
+                    "alsoSingle",
+                    "Có"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "supporter",
+          "label": "Có vợ, chồng, con, cháu hoặc người khác có nghĩa vụ phụng dưỡng?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "supporterAid",
+          "label": "Người đó đang hưởng trợ cấp xã hội hằng tháng?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "supporter",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "disability",
+      "title": "Người khuyết tật",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người khuyết tật"
+            ]
+          },
+          {
+            "eq": [
+              "alsoDisabled",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "note": "Trợ cấp xã hội hằng tháng dành cho người khuyết tật nặng và đặc biệt nặng (khoản 6 Điều 5 Nghị định số 335/2026/NĐ-CP).",
+      "fields": [
+        {
+          "key": "level",
+          "label": "Mức độ khuyết tật",
+          "kind": "choice",
+          "choices": [
+            "Nhẹ",
+            "Nặng",
+            "Đặc biệt nặng"
+          ],
+          "required": true,
+          "hint": "Ghi đúng như giấy xác nhận khuyết tật."
+        },
+        {
+          "key": "type",
+          "label": "Dạng tật",
+          "kind": "choice",
+          "choices": [
+            "Khuyết tật vận động",
+            "Khuyết tật thần kinh, tâm thần",
+            "Khuyết tật nghe, nói",
+            "Khuyết tật trí tuệ",
+            "Khuyết tật nhìn",
+            "Khuyết tật khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "type2",
+          "label": "Dạng tật thứ hai (nếu có)",
+          "kind": "choice",
+          "choices": [
+            "Khuyết tật vận động",
+            "Khuyết tật thần kinh, tâm thần",
+            "Khuyết tật nghe, nói",
+            "Khuyết tật trí tuệ",
+            "Khuyết tật nhìn",
+            "Khuyết tật khác"
+          ]
+        },
+        {
+          "key": "type3",
+          "label": "Dạng tật thứ ba (nếu có)",
+          "kind": "choice",
+          "choices": [
+            "Khuyết tật vận động",
+            "Khuyết tật thần kinh, tâm thần",
+            "Khuyết tật nghe, nói",
+            "Khuyết tật trí tuệ",
+            "Khuyết tật nhìn",
+            "Khuyết tật khác"
+          ],
+          "when": {
+            "filled": "type2"
+          }
+        },
+        {
+          "key": "typeDetail",
+          "label": "Ghi rõ khuyết tật khác",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "type",
+                  "Khuyết tật khác"
+                ]
+              },
+              {
+                "eq": [
+                  "type2",
+                  "Khuyết tật khác"
+                ]
+              },
+              {
+                "eq": [
+                  "type3",
+                  "Khuyết tật khác"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "certNumber",
+          "label": "Số giấy xác nhận khuyết tật",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "certDate",
+          "label": "Ngày cấp giấy xác nhận",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "certPlace",
+          "label": "Nơi cấp giấy xác nhận",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu."
+        }
+      ]
+    },
+    {
+      "id": "infant",
+      "title": "Trẻ em dưới 3 tuổi",
+      "when": {
+        "eq": [
+          "group",
+          "Trẻ em dưới 3 tuổi thuộc hộ nghèo, cận nghèo"
+        ]
+      },
+      "note": "Trợ cấp dành cho trẻ thuộc hộ nghèo, cận nghèo đang sống tại các xã, thôn này (khoản 7 Điều 5 Nghị định số 335/2026/NĐ-CP). Trẻ mất nguồn nuôi dưỡng, trẻ nhiễm HIV/AIDS, trẻ khuyết tật thì chọn diện khác.",
+      "fields": [
+        {
+          "key": "infantHome",
+          "label": "Đang sống tại xã, thôn đặc biệt khó khăn vùng dân tộc thiểu số và miền núi?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "hiv",
+      "title": "Trẻ em, người nhiễm HIV/AIDS",
+      "when": {
+        "eq": [
+          "group",
+          "Trẻ em, người nhiễm HIV/AIDS"
+        ]
+      },
+      "fields": [
+        {
+          "key": "hivStatus",
+          "label": "Thuộc diện",
+          "kind": "choice",
+          "choices": [
+            "Hộ nghèo",
+            "Hộ cận nghèo"
+          ],
+          "required": true,
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "eq": [
+                    "group",
+                    "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+                  ]
+                },
+                {
+                  "eq": [
+                    "alsoSingle",
+                    "Có"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "hivIncome",
+          "label": "Có tiền lương, tiền công, lương hưu hoặc trợ cấp bảo hiểm xã hội hằng tháng?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "ageAtLeast": [
+              "benDate",
+              16
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Cách nhận tiền trợ cấp",
+      "when": {
+        "not": {
+          "eq": [
+            "group",
+            "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+          ]
+        }
+      },
+      "fields": [
+        {
+          "key": "payee",
+          "label": "Người nhận tiền",
+          "kind": "choice",
+          "choices": [
+            "Người hưởng trợ cấp",
+            "Người khác nhận thay"
+          ],
+          "required": true,
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "eq": [
+                    "group",
+                    "Trẻ em dưới 3 tuổi thuộc hộ nghèo, cận nghèo"
+                  ]
+                },
+                {
+                  "eq": [
+                    "by",
+                    "Cha, mẹ hoặc người giám hộ khai thay"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "payeeG",
+          "label": "Người nhận tiền",
+          "kind": "choice",
+          "choices": [
+            "Người hưởng trợ cấp",
+            "Người khai thay ở trên",
+            "Người khác nhận thay"
+          ],
+          "required": true,
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Trẻ em dưới 3 tuổi thuộc hộ nghèo, cận nghèo"
+                ]
+              },
+              {
+                "eq": [
+                  "by",
+                  "Cha, mẹ hoặc người giám hộ khai thay"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "pay",
+          "label": "Hình thức nhận tiền",
+          "kind": "choice",
+          "choices": [
+            "Tiền mặt",
+            "Tài khoản ngân hàng",
+            "Ví điện tử"
+          ],
+          "required": true
+        },
+        {
+          "key": "bankNumber",
+          "label": "Số tài khoản",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Tài khoản ngân hàng"
+            ]
+          }
+        },
+        {
+          "key": "bankName",
+          "label": "Tên ngân hàng",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Tài khoản ngân hàng"
+            ]
+          }
+        },
+        {
+          "key": "bankHolder",
+          "label": "Tên chủ tài khoản (nếu khác)",
+          "kind": "name",
+          "when": {
+            "eq": [
+              "pay",
+              "Tài khoản ngân hàng"
+            ]
+          },
+          "hint": "Để trống nếu đứng tên người nhận tiền."
+        },
+        {
+          "key": "walletNumber",
+          "label": "Số ví điện tử",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Ví điện tử"
+            ]
+          }
+        },
+        {
+          "key": "walletType",
+          "label": "Tên loại ví",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Ví điện tử"
+            ]
+          },
+          "hint": "Ví dụ MoMo, VNPT Money."
+        },
+        {
+          "key": "walletHolder",
+          "label": "Tên chủ ví (nếu khác)",
+          "kind": "name",
+          "when": {
+            "eq": [
+              "pay",
+              "Ví điện tử"
+            ]
+          },
+          "hint": "Để trống nếu đứng tên người nhận tiền."
+        }
+      ]
+    },
+    {
+      "id": "receiver",
+      "title": "Người nhận tiền thay",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "payee",
+              "Người khác nhận thay"
+            ]
+          },
+          {
+            "eq": [
+              "payeeG",
+              "Người khác nhận thay"
+            ]
+          }
+        ]
+      },
+      "person": "receiver",
+      "fields": [
+        {
+          "key": "receiverName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "receiverDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "receiverGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "receiverId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "filled": "receiverPass"
+            }
+          }
+        },
+        {
+          "key": "receiverPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "filled": "receiverId"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "receiverIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "receiverPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "receiverEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "not": {
+              "filled": "receiverPass"
+            }
+          },
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "receiverBeside",
+          "label": "Nơi cư trú, nơi ở giống người hưởng trợ cấp?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "receiverHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "receiverBeside",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "receiverSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "receiverBeside",
+              "Không"
+            ]
+          }
+        },
+        {
+          "key": "receiverCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "receiverSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người đứng khai ký và ghi rõ họ tên trên bản in. Phần người tiếp nhận tờ khai do cơ quan ghi.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi Chủ tịch UBND xã, phường, đặc khu",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Chỉ ghi tên nơi cư trú, ví dụ Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "pensionCase",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "pensionCase",
+              "Từ đủ 75 tuổi trở lên"
+            ]
+          },
+          {
+            "filled": "benDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  75,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  75
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Theo ngày sinh đã khai, người hưởng chưa đủ 75 tuổi (mục II.2 của mẫu)."
+    },
+    {
+      "field": "pensionCase",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "pensionCase",
+              "Từ đủ 70 đến dưới 75 tuổi, thuộc hộ nghèo hoặc cận nghèo"
+            ]
+          },
+          {
+            "filled": "benDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  70,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  70
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Theo ngày sinh đã khai, người hưởng chưa đủ 70 tuổi (mục II.2 của mẫu)."
+    },
+    {
+      "field": "pensionCase",
+      "when": {
+        "eq": [
+          "pensionCase",
+          "Từ đủ 70 đến dưới 75 tuổi, thuộc hộ nghèo hoặc cận nghèo"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "benDate",
+                    75,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "benDate",
+                    75
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Theo ngày sinh đã khai, người hưởng đã đủ 75 tuổi. Chọn trường hợp từ đủ 75 tuổi trở lên."
+    },
+    {
+      "field": "benDate",
+      "when": {
+        "eq": [
+          "group",
+          "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "benDate",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "benDate",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Diện đã chọn dành cho trẻ em dưới 16 tuổi. Kiểm tra ngày sinh hoặc chọn diện khác."
+    },
+    {
+      "field": "benDate",
+      "when": {
+        "eq": [
+          "group",
+          "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Diện đã chọn dành cho người từ đủ 16 tuổi. Kiểm tra ngày sinh hoặc chọn diện khác."
+    },
+    {
+      "field": "benDate",
+      "when": {
+        "eq": [
+          "group",
+          "Trẻ em dưới 3 tuổi thuộc hộ nghèo, cận nghèo"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "benDate",
+                    3,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "benDate",
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Diện đã chọn dành cho trẻ em dưới 3 tuổi. Kiểm tra ngày sinh hoặc chọn diện khác."
+    },
+    {
+      "field": "benDate",
+      "when": {
+        "eq": [
+          "group",
+          "Người cao tuổi xin trợ cấp xã hội"
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  60,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  60
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Diện này dành cho người từ đủ 60 tuổi (điểm đ khoản 1 Điều 6 Nghị định số 335/2026/NĐ-CP)."
+    },
+    {
+      "field": "by",
+      "when": {
+        "eq": [
+          "by",
+          "Người hưởng trợ cấp tự khai"
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  6,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "benDate",
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Trẻ dưới 6 tuổi cần cha, mẹ hoặc người giám hộ khai thay (khoản 2 Điều 21 Bộ luật Dân sự)."
+    },
+    {
+      "field": "retireAmount",
+      "when": {
+        "eq": [
+          "group",
+          "Người cao tuổi xin trợ cấp hưu trí xã hội"
+        ]
+      },
+      "unless": {
+        "not": {
+          "atLeast": [
+            "retireAmount",
+            540000
+          ]
+        }
+      },
+      "message": "Trợ cấp hưu trí xã hội chỉ dành cho người đang hưởng thấp hơn 540.000 đồng/tháng (mục II.2 của mẫu, khoản 1 Điều 31 Nghị định số 335/2026/NĐ-CP)."
+    },
+    {
+      "field": "insuredAmount",
+      "when": {
+        "eq": [
+          "group",
+          "Người cao tuổi xin trợ cấp hưu trí xã hội"
+        ]
+      },
+      "unless": {
+        "not": {
+          "atLeast": [
+            "insuredAmount",
+            540000
+          ]
+        }
+      },
+      "message": "Trợ cấp hưu trí xã hội chỉ dành cho người đang hưởng thấp hơn 540.000 đồng/tháng (mục II.2 của mẫu, khoản 1 Điều 31 Nghị định số 335/2026/NĐ-CP)."
+    },
+    {
+      "field": "marital",
+      "unless": {
+        "not": {
+          "eq": [
+            "marital",
+            "Đang có vợ hoặc chồng"
+          ]
+        }
+      },
+      "message": "Người đơn thân là người không có vợ hoặc chồng (khoản 4 Điều 5 Nghị định số 335/2026/NĐ-CP)."
+    },
+    {
+      "field": "hivIncome",
+      "when": {
+        "eq": [
+          "hivIncome",
+          "Không"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "retire",
+                "Có"
+              ]
+            },
+            {
+              "eq": [
+                "insured",
+                "Có"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Ở trên đã khai đang hưởng lương hưu hoặc trợ cấp bảo hiểm xã hội."
+    },
+    {
+      "field": "children",
+      "when": {
+        "filled": "children"
+      },
+      "unless": {
+        "any": [
+          {
+            "not": {
+              "any": [
+                {
+                  "in": [
+                    "youngCount",
+                    [
+                      "2",
+                      "Từ 3 trở lên"
+                    ]
+                  ]
+                },
+                {
+                  "in": [
+                    "pupilCount",
+                    [
+                      "2",
+                      "Từ 3 trở lên"
+                    ]
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "atLeast": [
+              "children",
+              2
+            ]
+          }
+        ]
+      },
+      "message": "Tổng số con không được ít hơn số con khai bên dưới."
+    },
+    {
+      "field": "children",
+      "when": {
+        "filled": "children"
+      },
+      "unless": {
+        "any": [
+          {
+            "not": {
+              "any": [
+                {
+                  "in": [
+                    "youngCountMore",
+                    [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "in": [
+                    "pupilCountMore",
+                    [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "atLeast": [
+              "children",
+              3
+            ]
+          }
+        ]
+      },
+      "message": "Tổng số con không được ít hơn số con khai bên dưới."
+    },
+    {
+      "field": "children",
+      "when": {
+        "filled": "children"
+      },
+      "unless": {
+        "any": [
+          {
+            "not": {
+              "any": [
+                {
+                  "in": [
+                    "youngCountMore",
+                    [
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "in": [
+                    "pupilCountMore",
+                    [
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "atLeast": [
+              "children",
+              4
+            ]
+          }
+        ]
+      },
+      "message": "Tổng số con không được ít hơn số con khai bên dưới."
+    },
+    {
+      "field": "children",
+      "when": {
+        "filled": "children"
+      },
+      "unless": {
+        "any": [
+          {
+            "not": {
+              "any": [
+                {
+                  "in": [
+                    "youngCountMore",
+                    [
+                      "3",
+                      "4",
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "in": [
+                    "pupilCountMore",
+                    [
+                      "3",
+                      "4",
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "atLeast": [
+              "children",
+              5
+            ]
+          }
+        ]
+      },
+      "message": "Tổng số con không được ít hơn số con khai bên dưới."
+    },
+    {
+      "field": "children",
+      "when": {
+        "filled": "children"
+      },
+      "unless": {
+        "any": [
+          {
+            "not": {
+              "any": [
+                {
+                  "in": [
+                    "youngCountMore",
+                    [
+                      "4",
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "in": [
+                    "pupilCountMore",
+                    [
+                      "4",
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "atLeast": [
+              "children",
+              6
+            ]
+          }
+        ]
+      },
+      "message": "Tổng số con không được ít hơn số con khai bên dưới."
+    },
+    {
+      "field": "children",
+      "when": {
+        "filled": "children"
+      },
+      "unless": {
+        "any": [
+          {
+            "not": {
+              "any": [
+                {
+                  "in": [
+                    "youngCountMore",
+                    [
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "in": [
+                    "pupilCountMore",
+                    [
+                      "5",
+                      "6",
+                      "7",
+                      "8"
+                    ]
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCountMore",
+                        [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "youngCountMore",
+                        [
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "pupilCount",
+                        [
+                          "1",
+                          "2",
+                          "Từ 3 trở lên"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "atLeast": [
+              "children",
+              7
+            ]
+          }
+        ]
+      },
+      "message": "Tổng số con không được ít hơn số con khai bên dưới."
+    },
+    {
+      "field": "policy",
+      "when": {
+        "eq": [
+          "policy",
+          "Có"
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "eq": [
+              "retire",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "insured",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "social",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "merit",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "other",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "message": "Chọn Có ở ít nhất một khoản bên dưới."
+    },
+    {
+      "field": "benIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "benIssued",
+            "benDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "guardianIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "guardianIssued",
+            "guardianDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "fatherIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "fatherIssued",
+            "fatherDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "motherIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "motherIssued",
+            "motherDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "receiverIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "receiverIssued",
+            "receiverDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "policy",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "group",
+              "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+            ]
+          },
+          {
+            "filled": "policy"
+          }
+        ]
+      },
+      "unless": {
+        "eq": [
+          "social",
+          "Có"
+        ]
+      },
+      "message": "Diện này dành cho người đang hưởng trợ cấp xã hội hằng tháng (khoản 2 Điều 5 Nghị định số 335/2026/NĐ-CP). Chọn Có và ghi khoản trợ cấp đó."
+    },
+    {
+      "field": "youngCount",
+      "unless": {
+        "not": {
+          "all": [
+            {
+              "eq": [
+                "youngCount",
+                "Không có"
+              ]
+            },
+            {
+              "eq": [
+                "pupilCount",
+                "Không có"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Người đơn thân cần khai ít nhất một người con đang nuôi."
+    },
+    {
+      "field": "young1Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "young1Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "young1Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "young2Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "young2Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "young2Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "moreYoung1Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung1Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung1Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "moreYoung2Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung2Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung2Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "moreYoung3Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung3Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung3Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "moreYoung4Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung4Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung4Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "moreYoung5Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung5Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung5Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "moreYoung6Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung6Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung6Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "moreYoung7Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung7Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung7Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "moreYoung8Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung8Date",
+                    16,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreYoung8Date",
+                    16
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 16 tuổi. Ghi ở phần con từ đủ 16 tuổi đang đi học."
+    },
+    {
+      "field": "pupil1Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "pupil1Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "pupil1Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "pupil2Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "pupil2Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "pupil2Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "morePupil1Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil1Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil1Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "morePupil2Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil2Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil2Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "morePupil3Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil3Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil3Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "morePupil4Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil4Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil4Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "morePupil5Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil5Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil5Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "morePupil6Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil6Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil6Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "morePupil7Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil7Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil7Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "morePupil8Date",
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil8Date",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "morePupil8Date",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Con chưa đủ 16 tuổi. Ghi ở phần con dưới 16 tuổi."
+    },
+    {
+      "field": "type2",
+      "when": {
+        "all": [
+          {
+            "filled": "type2"
+          },
+          {
+            "filled": "type"
+          }
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật vận động"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật vận động"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật thần kinh, tâm thần"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật thần kinh, tâm thần"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật nghe, nói"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật nghe, nói"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật trí tuệ"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật trí tuệ"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật nhìn"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật nhìn"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật khác"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật khác"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Dạng tật này đã chọn ở trên."
+    },
+    {
+      "field": "type3",
+      "when": {
+        "filled": "type3"
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật vận động"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật vận động"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật vận động"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật thần kinh, tâm thần"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật thần kinh, tâm thần"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật thần kinh, tâm thần"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật nghe, nói"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật nghe, nói"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật nghe, nói"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật trí tuệ"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật trí tuệ"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật trí tuệ"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật nhìn"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật nhìn"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật nhìn"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật khác"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật khác"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật khác"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Dạng tật này đã chọn ở trên."
+    },
+    {
+      "field": "certDate",
+      "unless": {
+        "not": {
+          "before": [
+            "certDate",
+            "benDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy xác nhận không được trước ngày sinh."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency",
+      "blank": "…………"
+    },
+    "groupChild": {
+      "tick": {
+        "eq": [
+          "group",
+          "Trẻ em dưới 16 tuổi không có nguồn nuôi dưỡng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupStudent": {
+      "tick": {
+        "eq": [
+          "group",
+          "Người từ đủ 16 tuổi không có nguồn nuôi dưỡng, đang đi học"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupSingle": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "group",
+              "Người đơn thân thuộc hộ nghèo, cận nghèo đang nuôi con"
+            ]
+          },
+          {
+            "eq": [
+              "alsoSingle",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupDisabled": {
+      "tick": {
+        "eq": [
+          "group",
+          "Người khuyết tật"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupInfant": {
+      "tick": {
+        "eq": [
+          "group",
+          "Trẻ em dưới 3 tuổi thuộc hộ nghèo, cận nghèo"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupHiv": {
+      "tick": {
+        "eq": [
+          "group",
+          "Trẻ em, người nhiễm HIV/AIDS"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupElder": {
+      "tick": {
+        "eq": [
+          "group",
+          "Người cao tuổi xin trợ cấp xã hội"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupPension": {
+      "tick": {
+        "eq": [
+          "group",
+          "Người cao tuổi xin trợ cấp hưu trí xã hội"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "benName": {
+      "text": "benName",
+      "blank": ".............................................................................................."
+    },
+    "benId": {
+      "text": "benId",
+      "blank": ".................."
+    },
+    "benIssuedDay": {
+      "datePart": [
+        "benIssued",
+        "day"
+      ],
+      "blank": "…….."
+    },
+    "benIssuedMonth": {
+      "datePart": [
+        "benIssued",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "benIssuedYear": {
+      "datePart": [
+        "benIssued",
+        "year"
+      ],
+      "blank": "….."
+    },
+    "benPlace": {
+      "text": "benPlace",
+      "blank": "………………………………………………………………"
+    },
+    "benHome": {
+      "text": "benHome",
+      "blank": "…………………………………………………………"
+    },
+    "benCurrent": {
+      "from": [
+        "benCurrent",
+        "benHome"
+      ],
+      "when": {
+        "filled": "benSame"
+      },
+      "blank": "….. ………………………………………."
+    },
+    "benBirthDay": {
+      "datePart": [
+        "benDate",
+        "day"
+      ],
+      "blank": "………"
+    },
+    "benBirthMonth": {
+      "datePart": [
+        "benDate",
+        "month"
+      ],
+      "blank": "............"
+    },
+    "benBirthYear": {
+      "datePart": [
+        "benDate",
+        "year"
+      ],
+      "blank": "…........"
+    },
+    "benGender": {
+      "text": "benGender",
+      "blank": "..............."
+    },
+    "benEthnic": {
+      "text": "benEthnic",
+      "blank": "…………"
+    },
+    "benPhone": {
+      "text": "benPhone",
+      "blank": "…………………………………………………………"
+    },
+    "insuranceNo": {
+      "tick": {
+        "eq": [
+          "hasInsurance",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "insuranceYes": {
+      "tick": {
+        "eq": [
+          "hasInsurance",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "insurance": {
+      "text": "insurance",
+      "blank": "………………………………………………………………"
+    },
+    "retire": {
+      "tick": {
+        "eq": [
+          "retire",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "retireAmount": {
+      "money": "retireAmount",
+      "blank": "………."
+    },
+    "retireMonth": {
+      "text": "retireMonth",
+      "blank": "…………"
+    },
+    "retireYear": {
+      "text": "retireYear",
+      "blank": "….……."
+    },
+    "insured": {
+      "tick": {
+        "eq": [
+          "insured",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "insuredAmount": {
+      "money": "insuredAmount",
+      "blank": "………."
+    },
+    "insuredMonth": {
+      "text": "insuredMonth",
+      "blank": "………"
+    },
+    "insuredYear": {
+      "text": "insuredYear",
+      "blank": ".……."
+    },
+    "social": {
+      "tick": {
+        "eq": [
+          "social",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "socialAmount": {
+      "money": "socialAmount",
+      "blank": "……………….…"
+    },
+    "socialMonth": {
+      "text": "socialMonth",
+      "blank": "…………"
+    },
+    "socialYear": {
+      "text": "socialYear",
+      "blank": "…………...."
+    },
+    "merit": {
+      "tick": {
+        "eq": [
+          "merit",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "meritAmount": {
+      "money": "meritAmount",
+      "blank": "……………..……"
+    },
+    "meritMonth": {
+      "text": "meritMonth",
+      "blank": "………"
+    },
+    "meritYear": {
+      "text": "meritYear",
+      "blank": "………….."
+    },
+    "other": {
+      "tick": {
+        "eq": [
+          "other",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "otherAmount": {
+      "money": "otherAmount",
+      "blank": "……….."
+    },
+    "otherMonth": {
+      "text": "otherMonth",
+      "blank": "………"
+    },
+    "otherYear": {
+      "text": "otherYear",
+      "blank": "………."
+    },
+    "otherTitle": {
+      "join": [
+        {
+          "text": "otherTitle"
+        },
+        ","
+      ],
+      "when": {
+        "filled": "otherTitle"
+      },
+      "blank": "….………………………"
+    },
+    "guardianName": {
+      "text": "guardianName",
+      "blank": "............................................................................................."
+    },
+    "guardianId": {
+      "from": [
+        "guardianId",
+        "guardianPass"
+      ],
+      "blank": "...........……"
+    },
+    "guardianIssuedDay": {
+      "datePart": [
+        "guardianIssued",
+        "day"
+      ],
+      "blank": "…….."
+    },
+    "guardianIssuedMonth": {
+      "datePart": [
+        "guardianIssued",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "guardianIssuedYear": {
+      "datePart": [
+        "guardianIssued",
+        "year"
+      ],
+      "blank": "….."
+    },
+    "guardianPlace": {
+      "text": "guardianPlace",
+      "blank": "………………………………………………………………"
+    },
+    "guardianHome": {
+      "join": [
+        {
+          "text": "guardianHome"
+        },
+        {
+          "text": "benHome",
+          "when": {
+            "eq": [
+              "guardianBeside",
+              "Có"
+            ]
+          }
+        }
+      ],
+      "blank": "…………………………………………………………"
+    },
+    "guardianCurrent": {
+      "join": [
+        {
+          "from": [
+            "guardianCurrent",
+            "guardianHome"
+          ],
+          "when": {
+            "filled": "guardianSame"
+          }
+        },
+        {
+          "from": [
+            "benCurrent",
+            "benHome"
+          ],
+          "when": {
+            "eq": [
+              "guardianBeside",
+              "Có"
+            ]
+          }
+        }
+      ],
+      "blank": "….. ………………………………………."
+    },
+    "guardianBirthDay": {
+      "datePart": [
+        "guardianDate",
+        "day"
+      ],
+      "blank": "………"
+    },
+    "guardianBirthMonth": {
+      "datePart": [
+        "guardianDate",
+        "month"
+      ],
+      "blank": "............"
+    },
+    "guardianBirthYear": {
+      "datePart": [
+        "guardianDate",
+        "year"
+      ],
+      "blank": "…........"
+    },
+    "guardianGender": {
+      "text": "guardianGender",
+      "blank": "................"
+    },
+    "guardianEthnic": {
+      "text": "guardianEthnic",
+      "blank": "……….."
+    },
+    "guardianPhone": {
+      "text": "guardianPhone",
+      "blank": "…………………………………………………………"
+    },
+    "guardianRelation": {
+      "text": "guardianRelation",
+      "blank": "……………………."
+    },
+    "abandoned": {
+      "tick": {
+        "eq": [
+          "childCase",
+          "Bị bỏ rơi, chưa có người nhận làm con nuôi"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "fatherName": {
+      "text": "fatherName",
+      "blank": "...................................................................................................."
+    },
+    "fatherId": {
+      "from": [
+        "fatherId",
+        "fatherPass"
+      ],
+      "blank": "...................…"
+    },
+    "fatherIssuedDay": {
+      "datePart": [
+        "fatherIssued",
+        "day"
+      ],
+      "blank": "…….."
+    },
+    "fatherIssuedMonth": {
+      "datePart": [
+        "fatherIssued",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "fatherIssuedYear": {
+      "datePart": [
+        "fatherIssued",
+        "year"
+      ],
+      "blank": "…."
+    },
+    "fatherPlace": {
+      "text": "fatherPlace",
+      "blank": "………………………………………………………………"
+    },
+    "fatherHome": {
+      "text": "fatherHome",
+      "blank": "………………………………………………………………"
+    },
+    "fatherCurrent": {
+      "from": [
+        "fatherCurrent",
+        "fatherHome"
+      ],
+      "when": {
+        "filled": "fatherSame"
+      },
+      "blank": "….. ………………………………………....."
+    },
+    "fatherBirthDay": {
+      "datePart": [
+        "fatherDate",
+        "day"
+      ],
+      "blank": "......."
+    },
+    "fatherBirthMonth": {
+      "datePart": [
+        "fatherDate",
+        "month"
+      ],
+      "blank": "……."
+    },
+    "fatherBirthYear": {
+      "datePart": [
+        "fatherDate",
+        "year"
+      ],
+      "blank": "……...."
+    },
+    "fatherGender": {
+      "join": [
+        "Nam"
+      ],
+      "when": {
+        "filled": "fatherName"
+      },
+      "blank": "............."
+    },
+    "fatherEthnic": {
+      "text": "fatherEthnic",
+      "blank": ".................."
+    },
+    "fatherDead": {
+      "tick": {
+        "eq": [
+          "fatherCase",
+          "Đã chết"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "fatherUnknown": {
+      "tick": {
+        "eq": [
+          "fatherCase",
+          "Không xác định được"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "fatherMissing": {
+      "tick": {
+        "eq": [
+          "fatherCase",
+          "Bị tuyên bố mất tích"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "fatherFacility": {
+      "tick": {
+        "eq": [
+          "fatherCase",
+          "Đang được chăm sóc, nuôi dưỡng tại cơ sở trợ giúp xã hội"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "fatherPrison": {
+      "tick": {
+        "eq": [
+          "fatherCase",
+          "Đang chấp hành án phạt tù tại trại giam"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "fatherMeasure": {
+      "tick": {
+        "eq": [
+          "fatherCase",
+          "Đang ở trường giáo dưỡng, cơ sở giáo dục bắt buộc hoặc cơ sở cai nghiện bắt buộc"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "motherName": {
+      "text": "motherName",
+      "blank": "...................................................................................................."
+    },
+    "motherId": {
+      "from": [
+        "motherId",
+        "motherPass"
+      ],
+      "blank": "..............."
+    },
+    "motherIssuedDay": {
+      "datePart": [
+        "motherIssued",
+        "day"
+      ],
+      "blank": "…….."
+    },
+    "motherIssuedMonth": {
+      "datePart": [
+        "motherIssued",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "motherIssuedYear": {
+      "datePart": [
+        "motherIssued",
+        "year"
+      ],
+      "blank": "….."
+    },
+    "motherPlace": {
+      "text": "motherPlace",
+      "blank": "………………………………………………………………"
+    },
+    "motherHome": {
+      "text": "motherHome",
+      "blank": "……………………………………………………………...."
+    },
+    "motherCurrent": {
+      "from": [
+        "motherCurrent",
+        "motherHome"
+      ],
+      "when": {
+        "filled": "motherSame"
+      },
+      "blank": "….. ………………………………………...."
+    },
+    "motherBirthDay": {
+      "datePart": [
+        "motherDate",
+        "day"
+      ],
+      "blank": "..........."
+    },
+    "motherBirthMonth": {
+      "datePart": [
+        "motherDate",
+        "month"
+      ],
+      "blank": "………"
+    },
+    "motherBirthYear": {
+      "datePart": [
+        "motherDate",
+        "year"
+      ],
+      "blank": "…......"
+    },
+    "motherGender": {
+      "join": [
+        "Nữ"
+      ],
+      "when": {
+        "filled": "motherName"
+      },
+      "blank": ".........."
+    },
+    "motherEthnic": {
+      "text": "motherEthnic",
+      "blank": "................"
+    },
+    "motherDead": {
+      "tick": {
+        "eq": [
+          "motherCase",
+          "Đã chết"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "motherUnknown": {
+      "tick": {
+        "eq": [
+          "motherCase",
+          "Không xác định được"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "motherMissing": {
+      "tick": {
+        "eq": [
+          "motherCase",
+          "Bị tuyên bố mất tích"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "motherFacility": {
+      "tick": {
+        "eq": [
+          "motherCase",
+          "Đang được chăm sóc, nuôi dưỡng tại cơ sở trợ giúp xã hội"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "motherPrison": {
+      "tick": {
+        "eq": [
+          "motherCase",
+          "Đang chấp hành án phạt tù tại trại giam"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "motherMeasure": {
+      "tick": {
+        "eq": [
+          "motherCase",
+          "Đang ở trường giáo dưỡng, cơ sở giáo dục bắt buộc hoặc cơ sở cai nghiện bắt buộc"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "school": {
+      "text": "school",
+      "blank": "……………………………………………………………………………"
+    },
+    "schoolClass": {
+      "text": "schoolClass",
+      "blank": "…………………………………………………………………………"
+    },
+    "children": {
+      "text": "children",
+      "blank": "…………"
+    },
+    "singlePoor": {
+      "tick": {
+        "eq": [
+          "singleStatus",
+          "Hộ nghèo"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "singleNearPoor": {
+      "tick": {
+        "eq": [
+          "singleStatus",
+          "Hộ cận nghèo"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "elderPoor": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "elderStatus",
+              "Hộ nghèo"
+            ]
+          },
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "group",
+                      "Người cao tuổi xin trợ cấp xã hội"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "alsoElder",
+                      "Có"
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "eq": [
+                          "group",
+                          "Người khuyết tật"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          "alsoSingle",
+                          "Có"
+                        ]
+                      },
+                      {
+                        "ageAtLeast": [
+                          "benDate",
+                          60
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "singleStatus",
+                  "Hộ nghèo"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "elderNearPoor": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "elderStatus",
+              "Hộ cận nghèo"
+            ]
+          },
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "group",
+                      "Người cao tuổi xin trợ cấp xã hội"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "alsoElder",
+                      "Có"
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "eq": [
+                          "group",
+                          "Người khuyết tật"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          "alsoSingle",
+                          "Có"
+                        ]
+                      },
+                      {
+                        "ageAtLeast": [
+                          "benDate",
+                          60
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "singleStatus",
+                  "Hộ cận nghèo"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "hivPoor": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "hivStatus",
+              "Hộ nghèo"
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "group",
+                  "Trẻ em, người nhiễm HIV/AIDS"
+                ]
+              },
+              {
+                "eq": [
+                  "singleStatus",
+                  "Hộ nghèo"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "hivNearPoor": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "hivStatus",
+              "Hộ cận nghèo"
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "group",
+                  "Trẻ em, người nhiễm HIV/AIDS"
+                ]
+              },
+              {
+                "eq": [
+                  "singleStatus",
+                  "Hộ cận nghèo"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalUnknown": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Chưa có thông tin"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalNever": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Chưa kết hôn"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalMarried": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Đang có vợ hoặc chồng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalEnded": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Đã ly hôn hoặc vợ, chồng đã chết"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalMissing": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Vợ hoặc chồng mất tích theo quy định"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "young1Name": {
+      "text": "young1Name"
+    },
+    "young1Id": {
+      "text": "young1Id"
+    },
+    "young1Birth": {
+      "date": "young1Date"
+    },
+    "young2Name": {
+      "text": "young2Name"
+    },
+    "young2Id": {
+      "text": "young2Id"
+    },
+    "young2Birth": {
+      "date": "young2Date"
+    },
+    "moreYoung{i}Name": {
+      "text": "moreYoung{i}Name"
+    },
+    "moreYoung{i}Id": {
+      "text": "moreYoung{i}Id"
+    },
+    "moreYoung{i}Birth": {
+      "date": "moreYoung{i}Date"
+    },
+    "moreYoung{i}Seq": {
+      "index": 2,
+      "blank": "…"
+    },
+    "pupil1Name": {
+      "text": "pupil1Name"
+    },
+    "pupil1Id": {
+      "text": "pupil1Id"
+    },
+    "pupil1Birth": {
+      "date": "pupil1Date"
+    },
+    "pupil1School": {
+      "text": "pupil1School"
+    },
+    "pupil2Name": {
+      "text": "pupil2Name"
+    },
+    "pupil2Id": {
+      "text": "pupil2Id"
+    },
+    "pupil2Birth": {
+      "date": "pupil2Date"
+    },
+    "pupil2School": {
+      "text": "pupil2School"
+    },
+    "morePupil{i}Name": {
+      "text": "morePupil{i}Name"
+    },
+    "morePupil{i}Id": {
+      "text": "morePupil{i}Id"
+    },
+    "morePupil{i}Birth": {
+      "date": "morePupil{i}Date"
+    },
+    "morePupil{i}School": {
+      "text": "morePupil{i}School"
+    },
+    "morePupil{i}Seq": {
+      "index": 2,
+      "blank": "…"
+    },
+    "supporterNo": {
+      "tick": {
+        "eq": [
+          "supporter",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "supporterYes": {
+      "tick": {
+        "eq": [
+          "supporter",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "supporterAidNo": {
+      "tick": {
+        "eq": [
+          "supporterAid",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "supporterAidYes": {
+      "tick": {
+        "eq": [
+          "supporterAid",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "levelMild": {
+      "tick": {
+        "eq": [
+          "level",
+          "Nhẹ"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "levelSevere": {
+      "tick": {
+        "eq": [
+          "level",
+          "Nặng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "levelExtreme": {
+      "tick": {
+        "eq": [
+          "level",
+          "Đặc biệt nặng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeMotor": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật vận động"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật vận động"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật vận động"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeMental": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật thần kinh, tâm thần"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật thần kinh, tâm thần"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật thần kinh, tâm thần"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeHearing": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật nghe, nói"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật nghe, nói"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật nghe, nói"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeIntellect": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật trí tuệ"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật trí tuệ"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật trí tuệ"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeVision": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật nhìn"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật nhìn"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật nhìn"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeOther": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật khác"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật khác"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật khác"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeDetail": {
+      "text": "typeDetail",
+      "blank": "…."
+    },
+    "certNumber": {
+      "text": "certNumber",
+      "blank": "………………."
+    },
+    "certDay": {
+      "datePart": [
+        "certDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "certMonth": {
+      "datePart": [
+        "certDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "certYear": {
+      "datePart": [
+        "certDate",
+        "year"
+      ],
+      "blank": "……….."
+    },
+    "certPlace": {
+      "text": "certPlace",
+      "blank": "………………………………………………………………………"
+    },
+    "infantArea": {
+      "tick": {
+        "eq": [
+          "infantHome",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "hivIncomeNo": {
+      "tick": {
+        "eq": [
+          "hivIncome",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "hivIncomeYes": {
+      "tick": {
+        "eq": [
+          "hivIncome",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "pension75": {
+      "tick": {
+        "eq": [
+          "pensionCase",
+          "Từ đủ 75 tuổi trở lên"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "pension70": {
+      "tick": {
+        "eq": [
+          "pensionCase",
+          "Từ đủ 70 đến dưới 75 tuổi, thuộc hộ nghèo hoặc cận nghèo"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "receiverName": {
+      "join": [
+        {
+          "text": "benName",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "guardianName",
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "text": "receiverName",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "......................................................................................................"
+    },
+    "receiverPlace": {
+      "join": [
+        {
+          "text": "benPlace",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "guardianPlace",
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "text": "receiverPlace",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………………"
+    },
+    "receiverGender": {
+      "join": [
+        {
+          "text": "benGender",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "guardianGender",
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "text": "receiverGender",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "............."
+    },
+    "receiverEthnic": {
+      "join": [
+        {
+          "text": "benEthnic",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "guardianEthnic",
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "text": "receiverEthnic",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "..............."
+    },
+    "receiverId": {
+      "join": [
+        {
+          "text": "benId",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "from": [
+            "guardianId",
+            "guardianPass"
+          ],
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "from": [
+            "receiverId",
+            "receiverPass"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "……………..."
+    },
+    "receiverHome": {
+      "join": [
+        {
+          "join": [
+            {
+              "text": "benHome"
+            }
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "join": [
+                {
+                  "text": "guardianHome"
+                },
+                {
+                  "text": "benHome",
+                  "when": {
+                    "eq": [
+                      "guardianBeside",
+                      "Có"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "join": [
+                {
+                  "text": "receiverHome"
+                },
+                {
+                  "text": "benHome",
+                  "when": {
+                    "eq": [
+                      "receiverBeside",
+                      "Có"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "……………………………………………………………...."
+    },
+    "receiverCurrent": {
+      "join": [
+        {
+          "join": [
+            {
+              "from": [
+                "benCurrent",
+                "benHome"
+              ],
+              "when": {
+                "filled": "benSame"
+              }
+            }
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "join": [
+                {
+                  "from": [
+                    "guardianCurrent",
+                    "guardianHome"
+                  ],
+                  "when": {
+                    "filled": "guardianSame"
+                  }
+                },
+                {
+                  "from": [
+                    "benCurrent",
+                    "benHome"
+                  ],
+                  "when": {
+                    "eq": [
+                      "guardianBeside",
+                      "Có"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "join": [
+                {
+                  "from": [
+                    "receiverCurrent",
+                    "receiverHome"
+                  ],
+                  "when": {
+                    "filled": "receiverSame"
+                  }
+                },
+                {
+                  "from": [
+                    "benCurrent",
+                    "benHome"
+                  ],
+                  "when": {
+                    "eq": [
+                      "receiverBeside",
+                      "Có"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "….. ………………………………………....."
+    },
+    "receiverIssuedDay": {
+      "join": [
+        {
+          "datePart": [
+            "benIssued",
+            "day"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "guardianIssued",
+            "day"
+          ],
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "receiverIssued",
+            "day"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "…….."
+    },
+    "receiverIssuedMonth": {
+      "join": [
+        {
+          "datePart": [
+            "benIssued",
+            "month"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "guardianIssued",
+            "month"
+          ],
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "receiverIssued",
+            "month"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "receiverIssuedYear": {
+      "join": [
+        {
+          "datePart": [
+            "benIssued",
+            "year"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "guardianIssued",
+            "year"
+          ],
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "receiverIssued",
+            "year"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "….."
+    },
+    "receiverBirthDay": {
+      "join": [
+        {
+          "datePart": [
+            "benDate",
+            "day"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "guardianDate",
+            "day"
+          ],
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "receiverDate",
+            "day"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "..........."
+    },
+    "receiverBirthMonth": {
+      "join": [
+        {
+          "datePart": [
+            "benDate",
+            "month"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "guardianDate",
+            "month"
+          ],
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "receiverDate",
+            "month"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "………"
+    },
+    "receiverBirthYear": {
+      "join": [
+        {
+          "datePart": [
+            "benDate",
+            "year"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người hưởng trợ cấp"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người hưởng trợ cấp"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "guardianDate",
+            "year"
+          ],
+          "when": {
+            "eq": [
+              "payeeG",
+              "Người khai thay ở trên"
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "receiverDate",
+            "year"
+          ],
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "......."
+    },
+    "payCash": {
+      "tick": {
+        "eq": [
+          "pay",
+          "Tiền mặt"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "payBank": {
+      "tick": {
+        "eq": [
+          "pay",
+          "Tài khoản ngân hàng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "payWallet": {
+      "tick": {
+        "eq": [
+          "pay",
+          "Ví điện tử"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "bankHolder": {
+      "join": [
+        {
+          "text": "bankHolder"
+        },
+        {
+          "text": "benName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Tài khoản ngân hàng"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "bankHolder"
+                }
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "payee",
+                      "Người hưởng trợ cấp"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "payeeG",
+                      "Người hưởng trợ cấp"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "guardianName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Tài khoản ngân hàng"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "bankHolder"
+                }
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khai thay ở trên"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "receiverName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Tài khoản ngân hàng"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "bankHolder"
+                }
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "payee",
+                      "Người khác nhận thay"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "payeeG",
+                      "Người khác nhận thay"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………"
+    },
+    "walletHolder": {
+      "join": [
+        {
+          "text": "walletHolder"
+        },
+        {
+          "text": "benName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Ví điện tử"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "walletHolder"
+                }
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "payee",
+                      "Người hưởng trợ cấp"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "payeeG",
+                      "Người hưởng trợ cấp"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "guardianName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Ví điện tử"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "walletHolder"
+                }
+              },
+              {
+                "eq": [
+                  "payeeG",
+                  "Người khai thay ở trên"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "receiverName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Ví điện tử"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "walletHolder"
+                }
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "payee",
+                      "Người khác nhận thay"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "payeeG",
+                      "Người khác nhận thay"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………………"
+    },
+    "bankNumber": {
+      "text": "bankNumber",
+      "blank": "………………………………………………"
+    },
+    "bankName": {
+      "text": "bankName",
+      "blank": "……………………………………………………………"
+    },
+    "walletNumber": {
+      "text": "walletNumber",
+      "blank": "………………………………………………………………………"
+    },
+    "walletType": {
+      "text": "walletType",
+      "blank": "………………………………………………………"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "……"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "…."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "....."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "……"
+    }
+  }
+}

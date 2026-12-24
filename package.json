@@ -17,9 +17,28 @@
     "qa:import": "node scripts/qa-import.mjs",
     "qa:documents": "node scripts/qa-documents.mjs",
     "qa:schedule": "node scripts/qa-schedule.mjs",
+    "qa:procedures": "node scripts/procedures/qa.mjs",
+    "qa:forms": "tsx --tsconfig apps/api/tsconfig.json scripts/forms/qa.ts",
     "qa:desk": "node scripts/qa-desk.mjs",
     "test:workspace": "node --import tsx --test scripts/qa-workspace-*.test.ts apps/web/src/lib/lunar.test.ts apps/web/src/lib/holidays.test.ts apps/web/src/lib/markdown*.test.ts apps/web/src/lib/session-state.test.ts",
-    "test": "npm run test -w @ioc/api"
+    "test:procedures": "node --import tsx --test scripts/procedures/*.test.ts apps/web/src/pages/procedures/forms/*.test.ts apps/web/src/pages/procedures/identity/*.test.ts apps/web/src/pages/procedures/reader/*.test.ts",
+    "procedures:recheck": "node --import tsx scripts/procedures/recheck.ts",
+    "procedures:review": "node --import tsx scripts/procedures/review.ts",
+    "procedures:audit": "node --import tsx scripts/procedures/audit.ts",
+    "procedures:sync": "tsx scripts/procedures/sync.ts",
+    "procedures:preview": "node scripts/procedures/preview.cjs",
+    "forms:fetch": "node --import tsx scripts/forms/fetch.ts",
+    "forms:fill": "node --import tsx scripts/forms/fill.ts",
+    "ward:scope": "node --import tsx scripts/ward/scope.ts",
+    "ward:questions": "node --import tsx scripts/ward/questions.ts",
+    "ward:vectors": "node --import tsx scripts/ward/vectors.ts",
+    "ward:tune": "node --import tsx scripts/ward/tune.ts",
+    "ward:check": "node --import tsx scripts/ward/check.ts",
+    "test:ward": "node --import tsx --test scripts/ward/*.test.ts",
+    "test": "npm run test -w @ioc/api && npm run test:procedures && npm run test:ward"
   },
-  "devDependencies": {"concurrently": "^9.2.1"}
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright-core": "^1.66.1"
+  }
 }

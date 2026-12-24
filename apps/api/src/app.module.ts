@@ -17,6 +17,13 @@ import { DashboardController } from './dashboard';
 import { ImportController } from './import';
 import { RolesGuard } from './common';
 import { PublicController } from './public';
+import { IdentityRelayController } from './identity-relay';
+import { ProceduresController } from './procedures';
+import { ProcedureFormsController } from './procedure-forms';
+import { procedureFormRegistryProvider, procedureFormStateProvider, ProcedureReviewController } from './procedure-review';
+import { ProcedureReportReviewController, ProcedureReportsController } from './procedure-reports';
+import { ProcedureStore } from './procedure-store';
+import { ProcedureWardController } from './procedure-ward-review';
 import { SettingsController } from './settings';
 import { ExportsController } from './exports';
 import { requireJwtSecret } from './environment';
@@ -38,6 +45,7 @@ import { FrameworksController } from './frameworks';
 import { DatasetsController } from './datasets';
 import { ConnectorsController } from './connectors/controller';
 import { ConnectorWorker } from './connectors/worker';
+import { ProcedureUpdateWorker } from './procedure-updates/worker';
 import { DossierController } from './dossier';
 import { SourceAnchorController, SourceLocatorService } from './source-anchor';
 import { NotificationsController } from './notifications';
@@ -74,6 +82,13 @@ import {
   controllers: [
     HealthController,
     PublicController,
+    ProceduresController,
+    ProcedureFormsController,
+    ProcedureReviewController,
+    ProcedureWardController,
+    ProcedureReportsController,
+    ProcedureReportReviewController,
+    IdentityRelayController,
     PublicDashboardPublicController,
     PublicFeedbackController,
     AuthController,
@@ -125,6 +140,10 @@ import {
     PublicDashboardService,
     AccountabilityWorker,
     ConnectorWorker,
+    ProcedureUpdateWorker,
+    ProcedureStore,
+    procedureFormStateProvider,
+    procedureFormRegistryProvider,
     SourceLocatorService,
   ],
 })

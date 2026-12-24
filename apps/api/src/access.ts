@@ -65,6 +65,11 @@ export const GLOBAL_ROLES: readonly Role[] = [Role.ADMIN, Role.LEADER, Role.CLER
 export const LEADERSHIP_ROLES: readonly Role[] = [Role.ADMIN, Role.LEADER];
 // Mọi vai trò được làm việc (khác chỉ xem) — dùng cho đề xuất chỉ tiêu, báo lỗi, minh chứng.
 export const WORKING_ROLES: readonly Role[] = [Role.ADMIN, Role.LEADER, Role.CLERK, Role.MANAGER, Role.STAFF];
+// Rà soát thủ tục hành chính: người làm việc đều xem được, chỉ người có thẩm quyền duyệt mới kết luận và khoá, mở mẫu.
+export const PROCEDURE_ROLES = {
+  'procedures:read': WORKING_ROLES,
+  'procedures:review': [Role.ADMIN, Role.LEADER, Role.MANAGER],
+} satisfies Record<string, readonly Role[]>;
 
 export function isGlobalRole(role: Role): boolean {
   return GLOBAL_ROLES.includes(role);

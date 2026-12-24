@@ -1,0 +1,2337 @@
+{
+  "1.117341": {
+    "short": "Ghi danh BHYT do ngân sách đóng thuộc diện Bộ Nội vụ",
+    "say": [
+      "Nhờ phường đưa tôi vào danh sách BHYT",
+      "Nhà nước đóng bảo hiểm y tế cho tôi thì khai ở đâu?",
+      "Thuộc diện Bộ Nội vụ quản lý mà chưa thấy tên mua bảo hiểm",
+      "Làm mẫu 02 tham gia BHYT ở phường",
+      "Có hai diện được nhà nước đóng BHYT thì kê theo diện nào?",
+      "Má thuộc diện được cấp bảo hiểm miễn phí, báo với ai?",
+      "Phường lập danh sách thẻ y tế cho ai?",
+      "Thiếu tên trong danh sách BHYT cộng đồng",
+      "Đăng ký bảo hiểm do ngân sách đóng tại nơi thường trú",
+      "Hồ sơ xác định đối tượng tham gia BHYT của ngành nội vụ",
+      "Tôi sống tại nhà, xin vào diện ngân sách lo BHYT",
+      "Được hỗ trợ toàn bộ tiền thẻ thì đến một cửa khai gì?",
+      "Xin xét diện hưởng bảo hiểm y tế cao hơn trong danh sách",
+      "Gửi tờ khai BHYT cộng đồng qua bưu điện"
+    ],
+    "confuse": [
+      {
+        "code": "1.014137",
+        "why": "Cơ quan BHXH cấp thẻ sau khâu lập danh sách."
+      }
+    ]
+  },
+  "1.117178": {
+    "short": "Gia hạn giấy phép cho lao động nước ngoài",
+    "say": [
+      "Work permit sắp hết hạn",
+      "Gia hạn GPLĐ cho chuyên gia nước ngoài",
+      "Thợ người nước ngoài muốn làm tiếp ở công ty",
+      "Kéo dài thời gian của giấy phép đi làm tại Việt Nam",
+      "Bên tôi nộp gia hạn giấy lao động cho người Hàn khi nào?",
+      "Sắp tới ngày hết phép làm việc của nhân viên ngoại quốc",
+      "Giấy phép lao động còn mấy ngày có kịp gia hạn?",
+      "Chuyên gia ký tiếp hợp đồng, giấy phép sắp hết",
+      "Gia han work permit online",
+      "Xin thêm thời hạn làm việc cho quản lý người Nhật",
+      "Trễ hạn nộp hồ sơ gia hạn giấy phép lao động",
+      "Chỗ nào nhận đơn gia hạn cho lao động ngoại tỉnh đang làm ở đây?",
+      "Nhờ người đi gia hạn giấy phép lao động nước ngoài được không?",
+      "Còn ba tháng nữa hết giấy phép làm việc, nộp sớm được chưa?"
+    ],
+    "confuse": [
+      {
+        "code": "1.117177",
+        "why": "Mất hoặc hỏng giấy phép còn hạn thì xem cấp lại."
+      },
+      {
+        "code": "1.117175",
+        "why": "Giấy xác nhận miễn phép có thủ tục gia hạn riêng."
+      }
+    ]
+  },
+  "1.117177": {
+    "short": "Cấp lại giấy phép cho lao động nước ngoài",
+    "say": [
+      "Mất work permit",
+      "Giấy phép lao động của chuyên gia bị ướt hỏng",
+      "Thay số hộ chiếu trên giấy phép làm việc",
+      "Nhân viên ngoại quốc đổi quốc tịch thì sửa giấy phép nào?",
+      "Công ty đổi tên giữ mã thuế, làm lại GPLĐ",
+      "Rách giấy phép lao động nước ngoài còn hạn",
+      "Xin lại giấy đi làm cho người nước ngoài bị thất lạc",
+      "Cập nhật họ tên trên work permit",
+      "Người lao động đổi passport, có phải làm lại giấy phép?",
+      "Làm lại GPLĐ cho quản lý người Nhật qua mạng",
+      "Xin bản thay thế giấy phép lao động không còn đọc được",
+      "Cấp lại giấy phép chuyên gia khi người sử dụng đổi tên",
+      "Bị mất túi đựng cả giấy phép lao động ở Việt Nam",
+      "Chỗ nhận hồ sơ cấp lại workpermit"
+    ],
+    "confuse": [
+      {
+        "code": "1.117178",
+        "why": "Kéo dài thời hạn giấy phép là gia hạn."
+      },
+      {
+        "code": "1.117174",
+        "why": "Giấy xác nhận miễn phép bị mất có hồ sơ khác."
+      }
+    ]
+  },
+  "1.117176": {
+    "short": "Xin giấy phép cho lao động nước ngoài",
+    "say": [
+      "Xin work permit",
+      "Thuê người nước ngoài làm việc ở Việt Nam",
+      "Tuyển đầu bếp ngoại quốc cần giấy tờ gì?",
+      "Làm giấy phép lao động cho người Hàn",
+      "Đăng ký cho chuyên gia nước ngoài vào làm",
+      "Bên em sắp đón kỹ thuật viên từ nước ngoài",
+      "Hồ sơ GPLĐ lần đầu cho nhân viên ngoại",
+      "Xin phép đi làm tại Việt Nam cho người nước ngoài",
+      "Công ty muốn thuê quản lý người Nhật",
+      "Tuyển giáo viên nước ngoài xin phép ở đâu?",
+      "Giấy phép lao đông cho người nước ngoài",
+      "Từ lúc nộp work permit đến ngày đi làm cần bao lâu?",
+      "Dùng dịch vụ làm giấy phép lao động cho chuyên gia",
+      "Chủ sử dụng xin giấy làm việc cho người có hộ chiếu nước ngoài",
+      "Lao động nước ngoài"
+    ],
+    "confuse": [
+      {
+        "code": "1.117173",
+        "why": "Kiểm tra riêng trường hợp không thuộc diện cấp phép."
+      },
+      {
+        "code": "1.117178",
+        "why": "Nếu cần kéo dài hạn giấy phép hiện có, xem gia hạn."
+      }
+    ]
+  },
+  "1.117175": {
+    "short": "Gia hạn xác nhận miễn giấy phép lao động",
+    "say": [
+      "Giấy miễn work permit sắp hết hạn",
+      "Xin kéo dài xác nhận miễn GPLĐ",
+      "Nhân sự nước ngoài tiếp tục làm theo diện miễn giấy phép",
+      "Tái tục giấy xác nhận không phải xin phép lao động",
+      "Bao giờ nộp gia hạn miễn giấy phép cho chuyên gia?",
+      "Giấy xác nhận miễn lao động ngoại quốc còn ít ngày",
+      "Duy trì diện không cần work permit cho quản lý",
+      "Sắp quá hạn giấy xác nhận miễn giấy phép làm việc",
+      "Đang được miễn GPLĐ giờ muốn gia hạn qua mạng",
+      "Công ty làm tiếp giấy miễn cho người nước ngoài",
+      "Chưa nghỉ việc mà xác nhận miễn phép sắp hết hiệu lực",
+      "Hồ sơ xin thêm thời hạn miễn giấy lao động",
+      "Gia hạn giấy miễn workpermit trễ thì sao?",
+      "Gửi bưu điện gia hạn xác nhận miễn phép cho lao động nước ngoài"
+    ],
+    "confuse": [
+      {
+        "code": "1.117178",
+        "why": "Xem gia hạn giấy phép nếu đang có giấy phép lao động."
+      }
+    ]
+  },
+  "1.117174": {
+    "short": "Cấp lại xác nhận miễn giấy phép lao động",
+    "say": [
+      "Rơi mất giấy miễn work permit",
+      "Đổi số hộ chiếu trên xác nhận miễn phép lao động",
+      "Xác nhận không cần giấy phép làm việc bị hỏng",
+      "Xin lại giấy miễn GPLĐ còn hạn",
+      "Doanh nghiệp đổi tên phải sửa xác nhận miễn phép cho chuyên gia?",
+      "Người nước ngoài đổi họ tên trên giấy miễn lao động",
+      "Giấy chứng minh được miễn giấy phép làm việc bị thất lạc",
+      "Thay quốc tịch có cần cấp lại giấy miễn work permit?",
+      "Bản xác nhận miễn GPLĐ ướt hết chữ",
+      "Tôi đổi passport muốn sửa giấy xác nhận miễn phép",
+      "Làm lại xác nhận miễn lao động qua cổng dịch vụ công",
+      "Giấy miễn phép lao động còn hiệu lực mà bị rách",
+      "Thay xác nhận không thuộc diện xin work permit",
+      "Cấp lại miễn GPLĐ khi vẫn dùng mã số thuế cũ"
+    ],
+    "confuse": [
+      {
+        "code": "1.117177",
+        "why": "Nếu mất giấy phép lao động, chọn cấp lại giấy phép."
+      },
+      {
+        "code": "1.117175",
+        "why": "Muốn kéo dài thời hạn giấy miễn thì xem gia hạn."
+      }
+    ]
+  },
+  "1.117173": {
+    "short": "Xin xác nhận miễn giấy phép lao động",
+    "say": [
+      "Miễn work permit",
+      "Lao động nước ngoài nào không cần giấy phép?",
+      "Xin xác nhận không phải làm GPLĐ",
+      "Chuyên gia qua xử lý sự cố ngắn ngày có được miễn giấy phép?",
+      "Người nước ngoài vào chào bán dịch vụ cần xin phép lao động không?",
+      "Xác nhận thuộc diện miễn giấy phép làm việc ở Việt Nam",
+      "Đăng ký miễn giấy lao động cho nhân viên nước ngoài",
+      "Xin giấy không cần workpermit cho trưởng văn phòng đại diện",
+      "Hồ sơ miễn phép lao động lần đầu",
+      "Bên em mời kỹ sư ngoại quốc qua sửa máy gấp, hỏi diện miễn",
+      "Xin xác nhận miễn GPLĐ trước ngày làm việc bao lâu?",
+      "Trường hợp nào lao động nước ngoài được xác nhận miễn?",
+      "Khai trực tuyến diện không cần giấy phép cho người nước ngoài",
+      "Công ty muốn chứng minh nhân viên ngoại thuộc nhóm miễn phép"
+    ],
+    "confuse": [
+      {
+        "code": "1.117176",
+        "why": "Nếu thuộc diện phải xin giấy phép thì xem thủ tục cấp phép."
+      },
+      {
+        "code": "1.117175",
+        "why": "Giấy miễn đã có và sắp hết hạn thì xem gia hạn."
+      }
+    ]
+  },
+  "1.117102": {
+    "short": "Xét Huy chương Thanh niên xung phong vẻ vang",
+    "say": [
+      "Xin huy chương TNXP",
+      "Má đi thanh niên xung phong có được tặng huy chương?",
+      "Đề nghị truy tặng huy chương cho ba từng là TNXP",
+      "Khen thưởng thanh niên xung phong vẻ vang",
+      "Gia đình làm hồ sơ huy chương TNXP cho người đã mất",
+      "Đi mở đường thời chiến muốn xét huy chương thanh niên",
+      "Lập thành tích TNXP để xét huy chương ở đâu?",
+      "Thời gian tham gia thanh niên xung phong tính khen thưởng thế nào?",
+      "Cựu TNXP nộp hồ sơ huy chương tại phường",
+      "Xin xét tặng huy chương TNXP chống Pháp",
+      "Gửi đơn đề nghị vinh danh thanh niên xung phong qua bưu điện",
+      "Huy chương cho lực lượng thanh niên xung phong trong kháng chiến",
+      "Tôi muốn xin truy tặng TNXP vẻ vang cho mẹ",
+      "Thân nhân đứng ra đề nghị khen thưởng TNXP được không?"
+    ],
+    "confuse": [
+      {
+        "code": "2.001157",
+        "why": "Trợ cấp một lần là chế độ tiền, khác với xét huy chương."
+      }
+    ]
+  },
+  "1.116910": {
+    "short": "Xin tiền mai táng cho người thuộc diện bảo trợ xã hội",
+    "say": [
+      "Mai táng phí bảo trợ xã hội",
+      "Má hưởng trợ cấp xã hội vừa mất",
+      "Xin tiền lo đám tang người khuyết tật đang nhận bảo trợ",
+      "Nhà có người mất thuộc diện BTXH",
+      "Chi phí chôn cất người được trợ giúp xã hội",
+      "Ba đang lãnh tiền xã hội mất rồi gia đình hỏi hỗ trợ",
+      "Tôi đứng ra mai táng cho người hưởng trợ cấp xã hội",
+      "Phường có hỗ trợ đám ma diện bảo trợ không?",
+      "Làm đơn xin tiền mai táng cho hộ có người nhận BTXH",
+      "Người neo đơn diện bảo trợ qua đời ai xin hỗ trợ được?",
+      "Nhận tiền an táng đối tượng xã hội tại đâu?",
+      "Hỏa táng người được bảo trợ có được hỗ trợ chi phí?",
+      "Mất người thân đang hưởng trợ cấp xã hội hàng tháng",
+      "Nộp hồ sơ tiền tang BTXH ở nơi người đó mất"
+    ],
+    "confuse": [
+      {
+        "code": "1.014028",
+        "why": "Người hưởng trợ cấp hưu trí xã hội có thủ tục mai táng riêng."
+      },
+      {
+        "code": "2.002913",
+        "why": "Muốn làm cùng khai tử và xóa thường trú thì xem liên thông."
+      }
+    ]
+  },
+  "1.116909": {
+    "short": "Trợ cấp xã hội và hỗ trợ chăm sóc hằng tháng",
+    "say": [
+      "Xin trợ cấp xã hội hằng tháng",
+      "Đăng ký lãnh tiền bảo trợ",
+      "Tiền trợ cấp cho người khuyết tật",
+      "Hộ nhận nuôi dưỡng người khó khăn có được hỗ trợ?",
+      "Má tôi cần người chăm sóc thường xuyên, hỏi tiền trợ giúp",
+      "Xin kinh phí chăm người khuyết tật tại nhà",
+      "Con thuộc diện bảo trợ, làm sao nhận tiền mỗi tháng?",
+      "Đề nghị trợ cấp BTXH cho người được giám hộ",
+      "Đăng ký nhận chăm sóc nuôi dưỡng tại cộng đồng",
+      "Làm hồ sơ xin hưởng bảo trợ cho ba",
+      "Xin tiền nuôi người cần được chăm sóc lâu dài",
+      "Muốn biết ai được lãnh tiền xã hội ở phường",
+      "Mẫu đơn nhận trợ cấp xa hội",
+      "Nộp giấy xin hỗ trợ người chăm sóc ở nơi đang ở được không?",
+      "Trợ cấp hàng tháng cho trẻ có hoàn cảnh đặc biệt"
+    ],
+    "confuse": [
+      {
+        "code": "1.014027",
+        "why": "Người cao tuổi hỏi trợ cấp hưu trí xã hội xem mục riêng."
+      },
+      {
+        "code": "1.001699",
+        "why": "Cần xác định mức độ khuyết tật thì xem bước cấp giấy xác nhận."
+      }
+    ]
+  },
+  "1.116908": {
+    "short": "Vào cơ sở trợ giúp xã hội để được bảo vệ khẩn cấp",
+    "say": [
+      "Cần chỗ tạm lánh khẩn cấp",
+      "Bị bạo lực gia đình muốn vào chỗ bảo trợ ngay",
+      "Tìm nơi tiếp nhận người bị mua bán cần bảo vệ gấp",
+      "Trung tâm nào nhận nạn nhân bị cưỡng bức lao động?",
+      "Cơ sở xã hội nhận người gặp nguy hiểm thế nào?",
+      "Đưa nạn nhân bị xâm hại vào nơi an toàn",
+      "Biên bản tiếp nhận khẩn cấp người cần bảo vệ",
+      "Xin chỗ chăm sóc cấp bách cho người gặp nạn",
+      "Tạm trú tại cơ sở trợ giúp khi bị hành hung trong nhà",
+      "Cần bảo vệ khẩn tại trung tâm xã hội",
+      "Ai ký giấy bàn giao nạn nhân vào nơi tạm lánh?",
+      "Chỗ nào nhận ngay người bị bạo hành?",
+      "Có người cần cứu trợ khẩn cấp muốn gửi trung tâm",
+      "Xin vào cơ sở xã hội gấp vì bị đe dọa"
+    ],
+    "confuse": [
+      {
+        "code": "1.116907",
+        "why": "Xin vào cơ sở do đặc biệt khó khăn có quy trình khác."
+      }
+    ]
+  },
+  "1.116907": {
+    "short": "Xin vào cơ sở trợ giúp xã hội do đặc biệt khó khăn",
+    "say": [
+      "Xin vào trung tâm bảo trợ xã hội",
+      "Nhà không còn ai chăm, xin vào cơ sở nuôi dưỡng",
+      "Muốn tìm nơi cưu mang người neo đơn",
+      "Đưa người thuộc diện bảo trợ vào sống ở trung tâm",
+      "Gia cảnh đặc biệt khó khăn xin phường giới thiệu nơi nuôi dưỡng",
+      "Người giám hộ làm đơn gửi người thân vào cơ sở xã hội",
+      "Không có người nuôi dưỡng có được vào trại bảo trợ?",
+      "Hồ sơ vào trung tâm xã hội cho hoàn cảnh ngặt nghèo",
+      "Cần nhân viên công tác xã hội giúp xin chỗ ở cơ sở bảo trợ",
+      "Má già neo đơn muốn ở nơi được chăm sóc tập trung",
+      "Xin tiếp nhận dài ngày vào cơ sở trợ giúp vì quá khó khăn",
+      "Làm đơn xin vào nhà bảo trợ ở đâu?",
+      "Người khuyết tật không ai còn khả năng chăm xin vào trung tâm",
+      "Gửi phường xét diện nuôi tập trung cho người khó khăn"
+    ],
+    "confuse": [
+      {
+        "code": "1.116908",
+        "why": "Cần bảo vệ ngay thì xem diện khẩn cấp."
+      },
+      {
+        "code": "1.116909",
+        "why": "Hỗ trợ nuôi dưỡng tại nhà xem trợ cấp hằng tháng."
+      }
+    ]
+  },
+  "1.115960": {
+    "short": "Ứng tuyển viên chức theo hình thức xét tuyển",
+    "say": [
+      "Nộp phiếu xét tuyển viên chức",
+      "Xét hồ sơ vào đơn vị sự nghiệp",
+      "Giáo viên dự xét viên chức ở đâu?",
+      "Trường đang xét tuyển, đăng ký viên chức thế nào?",
+      "Dự xét viên chức ngành y",
+      "Xin việc viên chức theo diện xét",
+      "Có mấy vòng khi xét tuyển viên chức?",
+      "Điều kiện được xét vào viên chức",
+      "Đăng ký xét viên chức qua thư điện tử",
+      "Tìm mẫu phiếu dự xét vào viên chức",
+      "Nộp hồ sơ xét viên chức theo thông báo tuyển dụng",
+      "Xét tuyển vào làm ở bệnh viện công",
+      "Muốn dự xét vào trường công",
+      "Chỗ nhận đơn xét tuyển viên chức năm nay"
+    ],
+    "confuse": [
+      {
+        "code": "1.115959",
+        "why": "Kiểm tra thông báo để phân biệt xét tuyển với thi tuyển."
+      }
+    ]
+  },
+  "1.115959": {
+    "short": "Đăng ký dự thi viên chức",
+    "say": [
+      "Thi vào viên chức",
+      "Đăng ký kỳ thi tuyển giáo viên",
+      "Xin mẫu dự thi viên chức y tế",
+      "Tôi muốn thi làm việc tại đơn vị sự nghiệp công",
+      "Nộp phiếu thi viên chức ở đâu?",
+      "Hồ sơ thi vào trường công làm giáo viên",
+      "Các vòng thi viên chức",
+      "Dự thi viên chức cần đáp ứng điều kiện gì?",
+      "Thí sinh gửi phiếu tuyển viên chức qua email được không?",
+      "Bệnh viện công mở thi tuyển, đăng ký thế nào?",
+      "Đợt thi viên chức kiểm tra phiếu bao lâu?",
+      "Cách thi tuyển vào viên chức nhà nước",
+      "Đăng kí thi viên chức ngành giáo dục",
+      "Muốn tham dự đợt thi vào đơn vị sự nghiệp"
+    ],
+    "confuse": [
+      {
+        "code": "1.115960",
+        "why": "Nếu đơn vị tổ chức xét tuyển thì chọn thủ tục xét."
+      }
+    ]
+  },
+  "1.010774": {
+    "short": "Xin bằng ghi công khi thân nhân đã hưởng đến 1994",
+    "say": [
+      "Nhà đã hưởng chế độ liệt sĩ trước năm 1995 mà chưa có bằng",
+      "Xin bằng ghi công cho ông khi bà đã nhận trợ cấp từ 1994",
+      "Đã hưởng ưu đãi liệt sĩ từ lâu nhưng thiếu bằng Tổ quốc ghi công",
+      "Hồ sơ liệt sĩ cũ có tiền tuất chưa có bằng",
+      "Chưa cấp bằng cho người hy sinh đã giải quyết chế độ trước 1995",
+      "Bia có tên liệt sĩ nhưng nhà nhận chế độ từ trước 1994 chưa có bằng",
+      "Truy tìm hồ sơ cấp bằng ghi công theo diện đã hưởng ưu đãi cũ",
+      "Ông hy sinh, gia đình được hưởng từ năm 1990 mà chưa nhận bằng",
+      "Xin cấp lần đầu bằng ghi công cho hồ sơ tuất cũ",
+      "Thân nhân đã nhận ưu đãi từ cuối 1994 thì làm bằng gì?",
+      "Nộp đề nghị cấp bằng còn thiếu cho gia đình liệt sĩ đã hưởng chế độ",
+      "Từ thời trước năm 95 nhà đã nhận trợ cấp mà chưa có giấy ghi công",
+      "Dòng họ xin bằng cho người hy sinh đã được xét chế độ trước 1995",
+      "Giấy tờ chứng minh từng hưởng ưu đãi liệt sĩ để xin bằng"
+    ],
+    "confuse": [
+      {
+        "code": "1.010778",
+        "why": "Nếu từng được cấp bằng rồi mới mất, hỏng thì xem cấp lại."
+      }
+    ]
+  },
+  "1.014942": {
+    "short": "Xin lập quỹ xã hội, từ thiện trong phường",
+    "say": [
+      "Mở quỹ từ thiện trong phường",
+      "Nhóm chúng tôi muốn lập quỹ xã hội",
+      "Đăng ký quỹ giúp đỡ người khó khăn trong xóm",
+      "Xin phường công nhận điều lệ quỹ từ thiện mới lập",
+      "Hồ sơ ban sáng lập quỹ xã hội",
+      "Đặt tên quỹ từ thiện ở địa phương thế nào?",
+      "Xin phép lập quỹ chỉ hoạt động ở Lái Thiêu",
+      "Mấy hộ góp tiền làm quỹ thiện nguyện cần đăng ký gì?",
+      "Thành lập quỹ xã hội cấp xã nộp đâu?",
+      "Điều kiện sáng lập quỹ từ thiện quy mô phường",
+      "Nhờ hướng dẫn mở quỹ xã hội tại địa bàn",
+      "Xin giấy phép quỹ từ thiện qua mạng",
+      "Thủ tục lập quỹ giúp dân trong một phường",
+      "Có cần đề nghị duyệt điều lệ khi lập quỹ từ thiện?"
+    ],
+    "confuse": [
+      {
+        "code": "1.014943",
+        "why": "Quỹ đã được cấp phép, cần công nhận đủ điều kiện hoạt động thì xem mục này."
+      }
+    ]
+  },
+  "2.001947": {
+    "short": "Đề nghị hỗ trợ, can thiệp bảo vệ trẻ em",
+    "say": [
+      "Báo trẻ có nguy cơ bị bạo hành",
+      "Nhờ phường can thiệp khi trẻ bị bỏ mặc",
+      "Bé hàng xóm có dấu hiệu bị xâm hại",
+      "Tôi thấy trẻ em bị bóc lột, báo ai?",
+      "Làm kế hoạch bảo vệ trẻ hoàn cảnh đặc biệt",
+      "Con tôi bị xâm hại cần được hỗ trợ",
+      "Nhà trường phát hiện học sinh bị ngược đãi",
+      "Nghi có bé bị bỏ rơi trong khu phố",
+      "Trẻ bị ép đi làm, liên hệ nơi nào giúp?",
+      "Đề nghị đánh giá nguy cơ bạo lực đối với trẻ",
+      "Trẻ bị tổn thương cần phường theo dõi giúp đỡ",
+      "Gia đình cần hỗ trợ để bảo vệ con khỏi xâm hại",
+      "Thông tin về bạo lực trẻ em gửi cho ai?",
+      "Xét kế hoạch trợ giúp trẻ có nguy cơ bị hại"
+    ],
+    "confuse": [
+      {
+        "code": "1.004946",
+        "why": "Có nguy cơ tổn hại nghiêm trọng cần can thiệp ngay thì xem mục khẩn cấp."
+      }
+    ]
+  },
+  "2.001942": {
+    "short": "Đón trẻ từ cơ sở trợ giúp về chăm sóc thay thế",
+    "say": [
+      "Đón trẻ từ trung tâm bảo trợ về chăm",
+      "Cơ sở xã hội chuyển bé về gia đình thay thế ra sao?",
+      "Đã đăng ký chăm sóc muốn nhận bé đang ở trung tâm",
+      "Làm sao ghép gia đình nhận chăm với trẻ trong cơ sở?",
+      "Trẻ ở mái ấm cần người chăm thay thế",
+      "Xin chuyển cháu từ nơi nuôi tập trung về sống cùng gia đình chăm sóc",
+      "Danh sách trẻ ở trung tâm cần người nhận chăm",
+      "Phường có tổ chức bàn giao bé từ cơ sở xã hội không?",
+      "Chọn người phù hợp để chăm trẻ tại cơ sở bảo trợ",
+      "Nhà tôi nhận chăm thay cho cháu từ cơ sở nuôi dưỡng",
+      "Thẩm định hồ sơ chuyển trẻ từ trung tâm về nhà",
+      "Đón bé về chăm thay thế sau thời gian ở mái ấm",
+      "Hỏi quy trình chuyển trẻ từ cơ sở sang người chăm thay",
+      "Cơ sở trợ giúp lập hồ sơ tìm gia đình cho bé"
+    ],
+    "confuse": [
+      {
+        "code": "1.004941",
+        "why": "Muốn đăng ký làm gia đình chăm sóc trước khi được ghép với trẻ thì xem mục này."
+      }
+    ]
+  },
+  "2.001944": {
+    "short": "Người thân thông báo nhận chăm sóc thay thế cho trẻ",
+    "say": [
+      "Dì nhận chăm cháu thay ba mẹ",
+      "Ông bà muốn chăm sóc thay cho cháu ngoại",
+      "Báo phường chuyện nhận cháu ruột về chăm",
+      "Người thân nuôi thay cho trẻ cần thông báo gì?",
+      "Em gái mất, tôi nhận chăm con của em",
+      "Hồ sơ chăm sóc thay thế cho cháu trong họ",
+      "Chú ruột đứng ra chăm trẻ thay gia đình",
+      "Bà nội xin quyết định giao cháu chăm sóc",
+      "Cô ruột nuôi cháu có phải báo phường?",
+      "Người trong nhà nhận chăm thay cho bé",
+      "Đón cháu mồ côi về chăm thay, làm giấy gì?",
+      "Người thân đăng ký chăm sóc thay thế ở nơi nào?",
+      "Anh chị nhận chăm em nhỏ thay bố mẹ",
+      "Điều kiện họ hàng nhận chăm trẻ thay thế"
+    ],
+    "confuse": [
+      {
+        "code": "1.004941",
+        "why": "Không phải người thân thì làm thủ tục đăng ký riêng."
+      },
+      {
+        "code": "2.001263",
+        "why": "Nhận con nuôi trong nước có thủ tục khác."
+      }
+    ]
+  },
+  "2.001661": {
+    "short": "Hỗ trợ học tập, khó khăn cho nạn nhân mua bán người",
+    "say": [
+      "Bị mua bán trở về xin hỗ trợ học nghề",
+      "Trợ cấp ban đầu cho nạn nhân buôn người",
+      "Con được giải cứu muốn đi học lại",
+      "Kinh phí học văn hóa cho trẻ bị mua bán",
+      "Trở về sau khi bị bán ra nước ngoài cần tiền ổn định cuộc sống",
+      "Xin phường hỗ trợ nạn nhân mua bán người",
+      "Gia đình làm đơn cho người dưới 18 tuổi bị mua bán",
+      "Người đi cùng nạn nhân được hỗ trợ đi học không?",
+      "Học nghề sau khi thoát khỏi đường dây mua bán người",
+      "Đề nghị trợ giúp khó khăn lúc mới được giải cứu",
+      "Làm mẫu 07 cho nạn nhân bị buôn bán",
+      "Hỗ trợ đi học cho trẻ đang ở cơ sở hỗ trợ nạn nhân",
+      "Nạn nhân bị mua bán học nghề nộp hồ sơ ở đâu?",
+      "Tôi bị bán đi nay về muốn được giúp lúc đầu"
+    ],
+    "confuse": [
+      {
+        "code": "1.116908",
+        "why": "Cần nơi bảo vệ khẩn cấp xem tiếp nhận tại cơ sở trợ giúp."
+      }
+    ]
+  },
+  "1.014193": {
+    "short": "Dùng BHYT khi đi khám, chữa bệnh",
+    "say": [
+      "Đi khám bằng thẻ BHYT",
+      "Nằm viện muốn dùng bảo hiểm y tế",
+      "Khám bệnh có bảo hiểm đem gì theo?",
+      "Lúc nhập viện xuất trình BHYT thế nào?",
+      "Con tôi đi khám có thẻ bảo hiểm",
+      "Đến bệnh viện làm sao được khám theo BHYT?",
+      "Giấy tờ chứng minh nhân thân khi khám bảo hiểm",
+      "Mất thẻ có cách nào trình thông tin BHYT để khám?",
+      "Đi chữa bệnh bằng bảo hiểm y tế cần thủ tục gì?",
+      "Dùng quyền lợi BHYT tại phòng khám",
+      "Má nhập viện có phải mang theo thẻ giấy?",
+      "Đăng ký khám BHYT tại quầy",
+      "Khi nào phải đưa thông tin bảo hiểm cho bệnh viện?",
+      "Khám bhyt mang căn cước được không?"
+    ],
+    "confuse": [
+      {
+        "code": "1.014140",
+        "why": "Đã thanh toán viện phí và cần BHXH xem xét trả trực tiếp thì chọn mục đó."
+      }
+    ]
+  },
+  "1.014332": {
+    "short": "Xin lại giấy chứng sinh bị mất, rách hoặc sai",
+    "say": [
+      "Mất giấy chứng sinh của bé",
+      "Giấy chứng sanh bệnh viện bị ghi sai",
+      "Rách giấy chứng sinh chưa đi khai sinh",
+      "Bệnh viện ghi thiếu thông tin trên giấy chứng sinh",
+      "Làm lại tờ chứng sanh cho con",
+      "Sửa tên mẹ ở giấy chứng sinh",
+      "Nộp đơn đổi giấy chứng sinh nhầm ngày sinh",
+      "Ba đi xin lại giấy chứng sinh cho bé được không?",
+      "Tờ chứng sinh bị ướt nát",
+      "Muốn nhờ người xin lại chứng sinh chỗ đã sinh",
+      "Lỡ làm thất lạc giấy chứng sanh lúc xuất viện",
+      "Chỗ nào sửa sai chứng sinh của em bé?",
+      "Xin bệnh viện cấp lại giấy sinh để đi khai sanh",
+      "Giấy chứng sinh không đủ thông tin, làm sao bổ sung?"
+    ],
+    "confuse": [
+      {
+        "code": "2.000635",
+        "why": "Mất giấy khai sinh đã đăng ký thì xem bản sao hộ tịch."
+      }
+    ]
+  },
+  "1.014331": {
+    "short": "Giấy chứng sinh khi sinh ngoài cơ sở y tế, mang thai hộ",
+    "say": [
+      "Sinh ở nhà xin giấy chứng sinh",
+      "Đẻ ở ngoài bệnh viện có nữ hộ sinh đỡ",
+      "Em bé sinh do mang thai hộ lấy giấy chứng sanh ở đâu?",
+      "Cô đỡ đẻ tại nhà giờ cần chứng sinh cho con",
+      "Trẻ sinh ngoài cơ sở y tế cần tờ khai gì?",
+      "Gia đình nhờ mang thai hộ đi lấy giấy sinh",
+      "Bé sinh dọc đường được nhân viên y tế đỡ đẻ",
+      "Xin chứng sinh tại nơi quản lý người đỡ đẻ",
+      "Mang thai hộ có giấy chứng sinh cho bên nhờ không?",
+      "Nộp giùm tờ khai cho mẹ sinh ngoài bệnh viện",
+      "Đẻ ở nhà có nhân viên y tế, bao giờ xin giấy sinh?",
+      "Bên mang thai hộ làm giấy chứng sinh tại bệnh viện",
+      "Có hộ sinh giúp sinh tại nhà muốn làm giấy cho bé",
+      "Mẫu đề nghị cấp chứng sinh khi sinh ngoài viện"
+    ],
+    "confuse": [
+      {
+        "code": "1.001193",
+        "why": "Đăng ký khai sinh là bước hộ tịch riêng."
+      },
+      {
+        "code": "1.014332",
+        "why": "Đã có giấy chứng sinh bị mất hoặc sai thì xem cấp lại."
+      }
+    ]
+  },
+  "1.014140": {
+    "short": "Đề nghị BHXH thanh toán trực tiếp chi phí khám chữa bệnh",
+    "say": [
+      "Đã tự trả viện phí muốn bảo hiểm y tế thanh toán lại",
+      "Xin hoàn tiền khám BHYT",
+      "Nộp hóa đơn chữa bệnh cho bảo hiểm ở đâu?",
+      "Làm sao lấy lại tiền bệnh viện từ BHXH?",
+      "Người nhà làm hồ sơ thanh toán trực tiếp BHYT",
+      "Đã xuất viện mới hỏi quyền lợi bảo hiểm",
+      "Cơ quan bảo hiểm có chi trả tiền tôi tự đóng không?",
+      "Chi phí khám chữa bệnh trả thẳng cho bệnh nhân",
+      "Hồ sơ xin BHXH trả tiền đã khám",
+      "Đi viện đã thanh toán rồi muốn hỏi mức được bảo hiểm trả",
+      "Kê khai khoản đề nghị thanh toán trực tiếp thẻ y tế",
+      "Nhờ thân nhân nộp hồ sơ tiền viện cho bảo hiểm",
+      "Bao lâu BHXH giải quyết tiền khám trực tiếp?",
+      "Xin thanh toán lại chi phí điều trị theo diện BHYT"
+    ],
+    "confuse": [
+      {
+        "code": "1.014193",
+        "why": "Dùng thẻ khi đi khám thì xem quy trình tại cơ sở khám chữa bệnh."
+      }
+    ]
+  },
+  "1.014137": {
+    "short": "Làm thẻ bảo hiểm y tế",
+    "say": [
+      "Làm thẻ BHYT",
+      "Xin cấp thẻ bảo hiểm y tế lần đầu",
+      "Muốn có thẻ bảo hiểm để đi khám",
+      "Cá nhân khai mẫu nào để nhận thẻ y tế?",
+      "Đăng kí thẻ bhyt online",
+      "Bên quản lý lập danh sách cấp thẻ cho nhiều người",
+      "Mới tham gia muốn nhận thẻ BHYT ở đâu?",
+      "Thời gian có thẻ bảo hiểm y tế",
+      "Nhờ cơ quan làm thẻ khám bệnh",
+      "Tờ khai xin cấp thẻ bảo hiểm sức khỏe nhà nước",
+      "Nộp giấy làm thẻ BHYT qua bưu điện",
+      "Má chưa có thẻ bảo hiểm y tế muốn làm",
+      "Sau khi kê khai bao lâu mới cấp thẻ BHYT?",
+      "Làm thẻ bh yt cần mang giấy gì?"
+    ],
+    "confuse": [
+      {
+        "code": "1.002759",
+        "why": "Mất thẻ hay thay đổi nơi khám xem cấp lại, đổi thẻ."
+      },
+      {
+        "code": "1.001939",
+        "why": "Trường hợp chỉ tham gia BHYT có hồ sơ đăng ký đóng riêng."
+      }
+    ]
+  },
+  "1.014028": {
+    "short": "Tiền mai táng cho người hưởng trợ cấp hưu trí xã hội",
+    "say": [
+      "Mai táng phí hưu trí xã hội",
+      "Má lãnh trợ cấp tuổi già vừa qua đời",
+      "Lo đám tang cho cụ đang nhận hưu trí xã hội có được hỗ trợ?",
+      "Tiền chôn cất người hưởng trợ cấp hưu trí xã hội",
+      "Ông mới mất đang lãnh tiền người cao tuổi ở phường",
+      "Gia đình xin tiền tang diện hưu xã hội",
+      "Tôi phụ trách an táng cụ hưởng hưu trí xã hội",
+      "Kinh phí mai táng người già đang hưởng trợ cấp hưu trí",
+      "Bà nhận trợ cấp hưu xã hội mất thì khai tiền tang ở đâu?",
+      "Hồ sơ phí mai táng của người lãnh hưu xã hội",
+      "Xin phường hỗ trợ hỏa táng diện trợ cấp hưu trí xã hội",
+      "Người cao tuổi mất khi đang lãnh hưu trí xã hội",
+      "Ai làm tờ khai mai táng cho đối tượng hưởng hưu trí xã hội?",
+      "Nộp qua mạng hỗ trợ tang lễ người được trợ cấp tuổi già"
+    ],
+    "confuse": [
+      {
+        "code": "1.116910",
+        "why": "Người mất thuộc diện bảo trợ xã hội xem thủ tục tương ứng."
+      },
+      {
+        "code": "2.002913",
+        "why": "Có thể xem liên thông khai tử và mai táng nếu phù hợp."
+      }
+    ]
+  },
+  "1.014027": {
+    "short": "Xin trợ cấp hưu trí xã hội cho người cao tuổi",
+    "say": [
+      "Trợ cấp người già",
+      "Làm hồ sơ lãnh tiền người cao tuổi",
+      "Má tôi lớn tuổi không có lương hưu",
+      "Xin tiền tuổi già hằng tháng",
+      "Bao nhiêu tuổi được hưởng trợ cấp ở phường?",
+      "Ông bà già yếu xin hưu trí xã hội",
+      "Người cao tuổi chưa được lãnh trợ cấp",
+      "Ba 75 tuổi rồi cần làm gì để được hưởng tiền?",
+      "Xin trợ cấp cho người cao tuổi không có bảo hiểm xã hội",
+      "Chế độ cho người già trên 80",
+      "Người giám hộ nộp đơn xin hưu xã hội giúp được không?",
+      "Giấy tờ để các cụ nhận tiền hằng tháng",
+      "Thủ tục hưởng trợ câp tuổi già",
+      "Làm đơn cho mẹ về chế độ hưu trí xã hội ở đâu?",
+      "Tiền cho người cao tuổi chưa có lương hưu",
+      "Hưu xã hội có nộp trực tuyến được không?"
+    ],
+    "confuse": [
+      {
+        "code": "1.116909",
+        "why": "Xem trợ cấp xã hội nếu thuộc nhóm bảo trợ khác."
+      },
+      {
+        "code": "1.014028",
+        "why": "Người đã mất xem hỗ trợ mai táng."
+      }
+    ]
+  },
+  "1.013855": {
+    "short": "Chứng nhận an toàn thực phẩm cho quán ăn, cơ sở sản xuất",
+    "say": [
+      "Giấy vệ sinh an toàn thực phẩm cho quán ăn",
+      "Mở quán cơm có cần giấy VSATTP?",
+      "Xin giấy an toàn thực phẩm cho bếp ăn",
+      "Làm chứng nhận ATTP tiệm ăn ở Lái Thiêu",
+      "Quán nước muốn xin giấy vệ sinh",
+      "Giấy phép thực phẩm cho cơ sở sản xuất do ngành y tế quản lý",
+      "Hộ buôn bán đồ ăn cần chứng nhận vệ sinh nào?",
+      "Xin giấy đủ điều kiện kinh doanh ăn uống",
+      "Thẩm định vệ sinh cơ sở nấu ăn",
+      "Hồ sơ an toàn thực phầm quán phở",
+      "Đăng ký chứng nhận an toàn cho nhà hàng",
+      "Tiệm làm thực phẩm nộp hồ sơ ở Sở nào?",
+      "Cơ sở ăn uống xin giấy an toàn qua mạng",
+      "Đoàn thẩm định an toàn thực phẩm đánh giá quán thế nào?"
+    ],
+    "confuse": [
+      {
+        "code": "1.001612",
+        "why": "Mở hộ kinh doanh là thủ tục đăng ký riêng."
+      }
+    ]
+  },
+  "1.012422": {
+    "short": "Xét danh hiệu Thầy thuốc Nhân dân, Thầy thuốc Ưu tú",
+    "say": [
+      "Xét tặng thầy thuốc ưu tú",
+      "Hồ sơ danh hiệu thầy thuốc nhân dân",
+      "Bác sĩ muốn xét danh hiệu nghề y",
+      "Tiêu chuẩn TTƯT",
+      "Có bao nhiêu đề tài mới xét thầy thuốc ưu tú?",
+      "Đề nghị hội đồng cơ sở xét tặng TTND",
+      "Nhờ người làm hồ sơ danh hiệu thầy thuốc được không?",
+      "Khen thưởng thầy thuốc nhân dân cho bác sĩ",
+      "Nộp xét thầy thuốc ưu tú qua mạng",
+      "Điều kiện được phong tặng danh hiệu thầy thuốc",
+      "Thành tích nghiên cứu để xét TTƯT",
+      "Danh hiệu thầy thuốc ưu tú nộp cho hội đồng nào?",
+      "Thời gian xét tặng thầy thuốc nhân dân",
+      "Muốn gửi hồ sơ xét danh hiệu ngành y qua bưu điện"
+    ],
+    "confuse": [
+      {
+        "code": "1.115960",
+        "why": "Xét tuyển viên chức là tuyển dụng, khác với xét danh hiệu."
+      }
+    ]
+  },
+  "1.004946": {
+    "short": "Can thiệp khẩn cấp, cách ly trẻ khỏi nguồn gây hại",
+    "say": [
+      "Trẻ bị đánh cần đưa ra khỏi nhà ngay",
+      "Báo gấp có bé đang bị bạo hành",
+      "Xin tách cháu khỏi người đang xâm hại",
+      "Cần bảo vệ khẩn cấp cho con",
+      "Cháu bé bị đe dọa tính mạng trong nhà",
+      "Trẻ đang gặp nguy hiểm phải nhờ ai can thiệp?",
+      "Muốn đưa bé đến chỗ an toàn tạm thời",
+      "Báo công an can thiệp ngay khi thấy trẻ bị hành hung",
+      "Cách ly trẻ khỏi người chăm sóc gây hại",
+      "Bé ở cạnh nhà đang bị đánh đập nghiêm trọng",
+      "Ngăn người thân tiếp tục làm tổn thương trẻ khẩn cấp",
+      "Cứu trẻ đang bị ngược đãi trong gia đình",
+      "Tạm thời đưa trẻ ra khỏi môi trường không an toàn",
+      "Khẩn báo trẻ bị đe dọa xâm hại nghiêm trọng"
+    ],
+    "confuse": [
+      {
+        "code": "2.001947",
+        "why": "Lập kế hoạch hỗ trợ bảo vệ trẻ có quy trình riêng."
+      }
+    ]
+  },
+  "1.004941": {
+    "short": "Đăng ký chăm sóc thay thế cho trẻ không cùng họ hàng",
+    "say": [
+      "Nhận chăm bé không phải họ hàng",
+      "Xin làm gia đình chăm sóc thay thế",
+      "Muốn nhận trẻ về nuôi tạm khi không quen biết",
+      "Tôi không phải người thân có nhận chăm sóc bé được không?",
+      "Vợ chồng muốn đăng ký chăm sóc trẻ thiếu người nuôi",
+      "Hàng xóm có được nhận chăm thay ba mẹ bé?",
+      "Thủ tục nhận chăm trẻ mồ côi ngoài họ",
+      "Làm người chăm sóc thay thế cần điều kiện gì?",
+      "Đăng ký với phường để đón trẻ không phải cháu ruột",
+      "Xin vào danh sách gia đình nhận chăm thay",
+      "Người không cùng huyết thống làm đơn chăm bé",
+      "Nuôi dưỡng thay thế cho trẻ có hoàn cảnh khó khăn",
+      "Gia đình muốn cưu mang trẻ không có quan hệ họ hàng",
+      "Tôi muốn chăm thay cho bé hàng xóm, liên hệ nơi nào?"
+    ],
+    "confuse": [
+      {
+        "code": "2.001944",
+        "why": "Người thân thích thông báo nhận chăm sóc theo mục riêng."
+      },
+      {
+        "code": "2.001263",
+        "why": "Nếu muốn nhận làm con nuôi, xem đăng ký nuôi con nuôi trong nước."
+      }
+    ]
+  },
+  "1.004944": {
+    "short": "Đề nghị ngừng chăm sóc thay thế cho trẻ",
+    "say": [
+      "Xin ngừng chăm sóc thay thế",
+      "Không thể tiếp tục nuôi thay bé",
+      "Trẻ không muốn ở với gia đình chăm sóc thay thế nữa",
+      "Gia đình nhận chăm muốn xin thôi",
+      "Chấm dứt quyết định giao trẻ chăm thay thế ở đâu?",
+      "Người đang nuôi thay gặp khó khăn xin dừng",
+      "Làm đơn thôi nhận chăm sóc trẻ",
+      "Cháu xin kết thúc việc được chăm sóc thay thế",
+      "Có phải báo phường khi ngừng nhận nuôi thay?",
+      "Đại diện gia đình xin chấm dứt chăm thay cho trẻ",
+      "Hồ sơ dừng chăm sóc thay thế theo ý muốn của bé",
+      "Điều kiện thôi làm người chăm sóc thay thế",
+      "Không còn khả năng cưu mang trẻ đã được giao chăm sóc",
+      "Bé muốn rời nơi chăm sóc thay thế nộp đơn cho ai?"
+    ],
+    "confuse": [
+      {
+        "code": "1.004941",
+        "why": "Muốn bắt đầu nhận chăm trẻ không phải họ hàng thì làm đăng ký."
+      }
+    ]
+  },
+  "1.001699": {
+    "short": "Xác định mức độ và cấp giấy xác nhận khuyết tật",
+    "say": [
+      "Xin giấy xác nhận khuyết tật",
+      "Làm hồ sơ người khuyết tật lần đầu",
+      "Con tôi chậm phát triển muốn đánh giá mức độ",
+      "Ba bị liệt không đi lại được xin phường xác nhận",
+      "Giám định mức độ tàn tật ở đâu?",
+      "Đăng ký xét khuyết tật cho bé tự kỷ",
+      "Bệnh nặng hơn muốn xét lại mức khuyết tật",
+      "Làm sao biết thuộc diện khuyết tật nặng hay nhẹ?",
+      "Xin hội đồng xuống nhà đánh giá vì má không đi được",
+      "Xác nhận người khuyết tật để làm trợ cấp",
+      "Mất khả năng vận động muốn làm giấy khuyết tật",
+      "Mẫu đơn xét mức độ khuyết tật cho con",
+      "Đại diện nộp thay hồ sơ xác định khuyết tật",
+      "Xét lại dạng khuyết tật khi tình trạng thay đổi",
+      "Giấy chứng nhận khuyết tât làm ở phường nào?",
+      "Cháu bị khiếm thính cần xác định mức độ"
+    ],
+    "confuse": [
+      {
+        "code": "1.001653",
+        "why": "Chỉ mất, hỏng hoặc sai thông tin trên giấy thì xem đổi, cấp lại."
+      },
+      {
+        "code": "1.116909",
+        "why": "Xin trợ cấp hằng tháng là thủ tục riêng."
+      }
+    ]
+  },
+  "1.001653": {
+    "short": "Đổi hoặc xin lại giấy xác nhận khuyết tật",
+    "say": [
+      "Mất giấy khuyết tật",
+      "Giấy xác nhận khuyết tật bị rách",
+      "Sai tên trên giấy chứng nhận khuyết tật",
+      "Xin phường in lại giấy khuyết tật đã thất lạc",
+      "Thông tin trên giấy khuyết tật không khớp căn cước",
+      "Giấy tàn tật của ba bị mờ hết chữ",
+      "Đổi giấy xác nhận khuyết tật hư hỏng",
+      "Chỉnh ngày sinh trên giấy chứng nhận người khuyết tật",
+      "Con làm mất chứng nhận khuyết tật xin lại ở đâu?",
+      "Hồ sơ lưu ở xã có làm lại giấy khuyết tật được không?",
+      "Giấy khuyết tật ghi sai số CCCD",
+      "Làm lại giấy khuyết tật do bị ngập nước",
+      "Sửa thông tin cá nhân trên giấy xác nhận người khuyết tật",
+      "Nhờ đại diện xin cấp lại giấy khuyết tật bản bị mất"
+    ],
+    "confuse": [
+      {
+        "code": "1.001699",
+        "why": "Cần đánh giá lại mức độ hoặc dạng khuyết tật thì làm thủ tục xác định."
+      }
+    ]
+  },
+  "3.000422": {
+    "short": "Sơ tuyển đại học, cao đẳng quân sự chính quy",
+    "say": [
+      "Sơ tuyển trường quân đội",
+      "Nộp hồ sơ thi trường sĩ quan ở đâu?",
+      "Em muốn vào học đại học quân sự",
+      "Đăng ký cao đẳng quân đội hệ chính quy",
+      "Xét tuyển vào học viện quân sự cho học sinh lớp 12",
+      "Mua và nộp hồ sơ sơ tuyển quân sự",
+      "Chưa đi bộ đội có thi vào trường quân đội được không?",
+      "Ban tuyển sinh quân sự phường nhận đơn khi nào?",
+      "Thi vào quân đội có phải sơ tuyển ở nơi ở?",
+      "Học sinh muốn đăng ký nguyện vọng vào trường quân sự",
+      "Tự khai phiếu dự tuyển đại học quân đội",
+      "Em tính thi sĩ quan, nộp sơ tuyển chỗ nào?",
+      "Sơ tuyển quân đội cho thanh niên ngoài quân ngũ",
+      "Muốn học hệ chính quy cao đẳng quân sự cần hồ sơ gì?"
+    ],
+    "confuse": [
+      {
+        "code": "1.013133",
+        "why": "Đăng ký nghĩa vụ quân sự lần đầu là việc khác."
+      }
+    ]
+  },
+  "2.002761": {
+    "short": "Xác nhận bệnh hiểm nghèo cho cán bộ quân đội nghỉ hưu",
+    "say": [
+      "Ba là sĩ quan về hưu bị bệnh hiểm nghèo",
+      "Xin xác nhận bệnh nặng cho cán bộ quân đội hưu trí",
+      "Chế độ bệnh hiểm nghèo quân nhân nghỉ hưu",
+      "Thân nhân nộp thay hồ sơ bệnh hiểm nghèo của sĩ quan được không?",
+      "Ông nghỉ hưu bên quân đội mắc bệnh nặng",
+      "Giấy công nhận sĩ quan hưu bị bệnh hiểm nghèo",
+      "Làm hồ sơ bệnh hiểm nghèo cho bộ đội đã hưu",
+      "Cán bộ hưu quân đội cần phường xác nhận bệnh",
+      "Nơi nhận đơn bệnh hiểm nghèo quân đội nghỉ hưu",
+      "Xin xét diện hiểm nghèo cho sĩ quan đã về hưu",
+      "Gửi hồ sơ bệnh hiểm nghèo cán bộ hưu quân đội qua mạng",
+      "Cán bộ quân đội đang lãnh hưu cần chứng nhận bệnh nặng",
+      "Giấy tờ chứng minh bệnh hiểm nghèo khi đã nghỉ hưu quân đội",
+      "Hỏi diện bệnh nặng của quân nhân hưu trí"
+    ],
+    "confuse": [
+      {
+        "code": "2.002767",
+        "why": "Sĩ quan phục viên đăng ký khám chữa bệnh theo mục khác."
+      }
+    ]
+  },
+  "2.002755": {
+    "short": "Trợ cấp một lần sau 1975 do tỉnh xét cho người còn sống",
+    "say": [
+      "Tôi đi TNXP sau năm 75 nay về xin chế độ một lần",
+      "Cán bộ xã từng làm nhiệm vụ quốc tế đã nghỉ việc",
+      "Tiền hỗ trợ chuyên gia đi làm nhiệm vụ sau chiến tranh",
+      "Công an xã tham gia bảo vệ Tổ quốc sau 1975 hỏi trợ cấp",
+      "Bản khai chế độ cho cán bộ phường trực tiếp tham chiến",
+      "Viên chức nhà nước đi chiến trường sau giải phóng đã thôi việc",
+      "Hưởng một lần theo diện tỉnh xét sau tháng tư 1975",
+      "Mẹ là thanh niên xung phong thời bảo vệ biên giới",
+      "Tôi từng làm công nhân nhà nước đi nhiệm vụ quốc tế",
+      "Hồ sơ chế độ cán bộ xã về gia đình sau thời bảo vệ Tổ quốc",
+      "Nhóm dân sự tham gia chiến tranh sau 1975 nộp đâu?",
+      "Chủ tịch tỉnh xét khoản một lần cho cựu công an xã khi nào?",
+      "Chuyên gia các ngành phục vụ sau 30 tháng 4 đã nghỉ",
+      "Đã thôi việc xin trợ cấp TNXP làm nhiệm vụ quốc tế"
+    ],
+    "confuse": [
+      {
+        "code": "2.002757",
+        "why": "Nếu người tham gia đã mất, thân nhân lập bản khai riêng."
+      },
+      {
+        "code": "1.013455",
+        "why": "Nhóm thuộc thẩm quyền Bộ Quốc phòng dùng hồ sơ khác."
+      }
+    ]
+  },
+  "2.002757": {
+    "short": "Trợ cấp một lần sau 1975 do tỉnh xét cho người đã mất",
+    "say": [
+      "Ba từng làm cán bộ xã tham chiến sau 75 đã mất",
+      "Thân nhân TNXP làm nhiệm vụ quốc tế sau giải phóng xin trợ cấp",
+      "Chuyên gia tham gia bảo vệ Tổ quốc đã qua đời",
+      "Con xin chế độ cho công an xã từ trần từng tham chiến",
+      "Tiền một lần cho thân nhân cán bộ xã phục vụ sau 1975",
+      "Má đi thanh niên xung phong bảo vệ biên giới mất rồi",
+      "Gia đình người tham gia chiến tranh sau 1975 xin tỉnh xét tiền",
+      "Thân nhân công nhân nhà nước làm nhiệm vụ quốc tế khai ở đâu?",
+      "Người đi nhiệm vụ quốc tế diện tỉnh xét mất ai kê khai?",
+      "Cựu cán bộ phường từng chiến đấu sau giải phóng qua đời",
+      "Tôi khai thay người thân đã mất từng đi TNXP sau năm 75",
+      "Hồ sơ tỉnh giải quyết cho chuyên gia sau 1975 đã mất",
+      "Trợ cấp một lần công chức xã đã mất sau khi làm nhiệm vụ quốc tế",
+      "Giấy tờ gia đình cựu công an xã tham chiến đã mất"
+    ],
+    "confuse": [
+      {
+        "code": "2.002755",
+        "why": "Người tham gia còn sống tự lập hồ sơ theo mục này."
+      },
+      {
+        "code": "1.013163",
+        "why": "Thân nhân nhóm thuộc Bộ Quốc phòng xem hồ sơ riêng."
+      }
+    ]
+  },
+  "1.013513": {
+    "short": "Thanh toán viện phí cho dân quân tự vệ không có BHYT",
+    "say": [
+      "Dân quân đi viện chưa có BHYT",
+      "Hoàn chi phí khám bệnh cho dân quân",
+      "Bị thương lúc làm dân quân, ai lo viện phí?",
+      "Tiền thuốc cho dân quân tự vệ không có bảo hiểm y tế",
+      "Gửi hóa đơn điều trị của dân quân ở đâu?",
+      "Tôi đi dân quân bị ốm cần thanh toán tiền khám",
+      "Dân quân bị tai nạn mà chưa mua thẻ y tế",
+      "Lấy tiền xét nghiệm cho dân quân tự vệ",
+      "Đơn thanh toán chữa bệnh gửi ban quân sự phường",
+      "Người nhà nộp hộ tiền viện cho dân quân không BHYT",
+      "Hồ sơ viện phí DQTV",
+      "Dân quân nằm viện cần nộp giấy ra viện cho ai?",
+      "Tự vệ phường bị bệnh muốn xin lại chi phí điều trị",
+      "Đại diện dân quân đề nghị chi trả tiền chữa thương"
+    ],
+    "confuse": [
+      {
+        "code": "1.013514",
+        "why": "Xin trợ cấp tai nạn khi không có BHXH là chế độ khác."
+      }
+    ]
+  },
+  "1.013514": {
+    "short": "Trợ cấp tai nạn, tử vong cho dân quân không có BHXH",
+    "say": [
+      "Dân quân bị tai nạn chưa đóng bảo hiểm xã hội",
+      "Tiền trợ cấp khi dân quân tự vệ mất",
+      "Làm dân quân bị thương có được hỗ trợ không?",
+      "Xin trợ cấp DQTV bị nạn",
+      "Chồng tôi là dân quân không có BHXH vừa qua đời",
+      "Chế độ dân quân bị suy giảm khả năng lao động sau tai nạn",
+      "Thân nhân dân quân mất mang trích lục khai tử đi đâu?",
+      "Nộp giấy chứng nhận thương tích cho quân sự để xin trợ cấp",
+      "Gặp tai nạn khi đi dân quân phường",
+      "Tự vệ chưa tham gia BHXH bị tai nạn",
+      "Hồ sơ tử vong của dân quân không có bảo hiểm",
+      "Người đại diện làm đơn trợ cấp tai nạn dân quân",
+      "Cần giấy ra viện xin trợ cấp DQTV không?",
+      "Ban quân sự nhận đơn trợ cấp dân quân chết thế nào?"
+    ],
+    "confuse": [
+      {
+        "code": "1.013513",
+        "why": "Thanh toán chi phí chữa bệnh khi thiếu BHYT là hồ sơ riêng."
+      }
+    ]
+  },
+  "1.013455": {
+    "short": "Trợ cấp sau 1975 diện quốc phòng dưới 15 năm, còn sống",
+    "say": [
+      "Bộ đội sau 75 đi chiến trường dưới 15 năm",
+      "Tôi xuất ngũ sau chiến tranh biên giới muốn xin tiền một lần",
+      "Dân quân tham gia bảo vệ Tổ quốc sau 1975",
+      "Hồ sơ trợ cấp cựu quân nhân đi nhiệm vụ quốc tế được mười năm",
+      "Phục viên chưa đủ 15 năm công tác sau giải phóng",
+      "Cơ yếu nghỉ việc từng làm nhiệm vụ quốc tế sau 75",
+      "Trợ cấp Bộ Quốc phòng sau 1975 cho người còn sống",
+      "Xin chế độ dân quân tự vệ trực tiếp tham chiến sau giải phóng",
+      "Bộ đội chiến đấu sau tháng tư 1975 hỏi trợ cấp một lần",
+      "Công nhân quốc phòng đi chiến trường sau năm 75 đã thôi việc",
+      "Từng đi lính làm nhiệm vụ quốc tế chưa tới mười lăm năm",
+      "Bản khai cho quân nhân sau 75 diện hưởng một lần",
+      "Đã ra quân sau chiến tranh bảo vệ biên giới nộp giấy ở đâu?",
+      "Trợ cấp một lần sau 1975 cho cơ yếu hưởng lương quân nhân"
+    ],
+    "confuse": [
+      {
+        "code": "1.013163",
+        "why": "Người tham gia đã mất thì thân nhân lập hồ sơ khác."
+      },
+      {
+        "code": "1.013161",
+        "why": "Từ đủ 15 đến dưới 20 năm xem trợ cấp hằng tháng."
+      }
+    ]
+  },
+  "1.013196": {
+    "short": "Xét bệnh binh khi bệnh cũ tái phát gây bệnh tâm thần",
+    "say": [
+      "Xuất ngũ bệnh cũ tái phát thành bệnh tâm thần",
+      "Làm hồ sơ bệnh binh do tái phát bệnh tâm thần",
+      "Ba ra quân nay phát bệnh tâm thần từ bệnh cũ",
+      "Đơn BB2 xin chứng nhận bệnh tật sau xuất ngũ",
+      "Thân nhân xin mẫu BB3 cho cựu quân nhân",
+      "Chế độ cho bộ đội đã về nhà bị rối loạn tâm thần do bệnh cũ",
+      "Phường xác nhận bệnh binh tâm thần thế nào?",
+      "Tái bệnh sau phục viên cần giám định tâm thần",
+      "Vợ nộp thay hồ sơ bệnh tâm thần cho chồng đã ra quân",
+      "Hội đồng giám định bệnh tâm thần cho người xuất ngũ",
+      "Bệnh tái phát ảnh hưởng tâm thần sau khi đi bộ đội về",
+      "Xin chứng nhận bệnh tật do tái phát sau xuất ngũ",
+      "Cựu binh bệnh cũ trở nặng dẫn đến tâm thần",
+      "Mẫu BB3/2024 của thân nhân quân nhân đã xuất ngũ"
+    ],
+    "confuse": [
+      {
+        "code": "1.013179",
+        "why": "Quân nhân còn tại ngũ xem thủ tục tại đơn vị."
+      }
+    ]
+  },
+  "1.013182": {
+    "short": "Xét thương binh do chiến tranh khi đã rời quân đội, cơ yếu",
+    "say": [
+      "Ra quân rồi mới xin xác nhận bị thương thời chiến",
+      "Làm hồ sơ thương binh cho ba đã xuất ngũ",
+      "Công nhân quốc phòng bị thương trong chiến tranh đã nghỉ",
+      "Mẫu 08 cho cựu quân nhân bị thương",
+      "Đã rời ngành cơ yếu cần giấy chứng nhận thương tích thời chiến",
+      "Bộ đội phục viên còn vết thương cũ xin công nhận",
+      "Giấy tờ chứng minh bị thương khi chiến đấu cho người đã ra quân",
+      "Phường niêm yết hồ sơ thương binh cựu chiến binh bao lâu?",
+      "Xin hưởng chính sách như thương binh khi đã chuyển ra ngoài quân đội",
+      "Nộp giấy chứng minh từng tham chiến để xác nhận bị thương",
+      "Cựu binh muốn làm thủ tục chứng nhận thương tích lần đầu",
+      "Xét thương binh cho người từng làm việc trong ngành quốc phòng",
+      "Thời chiến bị thương, nay thôi phục vụ quân đội nộp ở đâu?",
+      "Quân nhân đã chuyển ngành xin xác minh thương tích chiến tranh"
+    ],
+    "confuse": [
+      {
+        "code": "1.010810",
+        "why": "Bị thương ngoài lực lượng quân đội, công an xem mục dân sự."
+      }
+    ]
+  },
+  "1.013181": {
+    "short": "Xét liệt sĩ cho quân nhân hy sinh, mất tích trong chiến tranh",
+    "say": [
+      "Ba đi bộ đội mất tích muốn xin công nhận liệt sĩ",
+      "Giấy chứng nhận quân nhân hy sinh trong chiến tranh",
+      "Ông đi lính không về muốn hoàn thiện hồ sơ liệt sĩ",
+      "Nhà có người mất tin ở chiến trường xin xét liệt sĩ",
+      "Công nhân quốc phòng hy sinh thời chiến làm hồ sơ nào?",
+      "Thân nhân nộp giấy tờ người mất tích trong quân đội ở đâu?",
+      "Xin xác nhận hy sinh cho cán bộ cơ yếu trong chiến tranh",
+      "Bộ đội hy sinh chưa được công nhận liệt sĩ",
+      "Về phường cũ của ba để làm hồ sơ liệt sĩ thế nào?",
+      "Lập giấy chứng nhận hy sinh cho người từng đi bộ đội",
+      "Đề nghị xét liệt sĩ cho chú mất tích khi chiến đấu",
+      "Gia đình có quân nhân mất tích cần giấy tờ để xét hy sinh",
+      "Bố mất ở chiến trường nay xin xét liệt sĩ diện quân đội",
+      "Xác minh quá trình nhập ngũ để đề nghị công nhận liệt sĩ"
+    ],
+    "confuse": [
+      {
+        "code": "2.002760",
+        "why": "Xin phiếu xác minh mất tích xem thủ tục tại cơ quan quân sự cấp tỉnh."
+      }
+    ]
+  },
+  "1.013163": {
+    "short": "Trợ cấp sau 1975 diện quốc phòng khi người tham gia đã mất",
+    "say": [
+      "Ba đi chiến tranh biên giới sau 75 mất rồi xin chế độ",
+      "Thân nhân dân quân tham chiến sau giải phóng hỏi trợ cấp một lần",
+      "Quân nhân đi nhiệm vụ quốc tế sau 1975 đã qua đời",
+      "Mẹ từng là công nhân quốc phòng thời bảo vệ Tổ quốc đã mất",
+      "Bộ Quốc phòng xét tiền cho gia đình người đã mất sau phục viên",
+      "Thân nhân bộ đội sau 75 xin hưởng thay khoản một lần",
+      "Đơn cho người làm cơ yếu đã mất từng làm nhiệm vụ quốc tế",
+      "Bộ đội sau 1975 mất trước khi nhận trợ cấp",
+      "Hỏi chế độ người tham gia bảo vệ biên giới đã từ trần",
+      "Vợ quân nhân sau giải phóng đã mất kê khai ra sao?",
+      "Cựu binh làm nhiệm vụ quốc tế mất, con nộp hồ sơ ở đâu?",
+      "Người thân dân quân tự vệ sau 75 qua đời cần giấy gì?",
+      "Phường nhận bản khai chế độ bộ đội sau 1975 đã mất không?",
+      "Trợ cấp gia đình cựu quân nhân chiến đấu sau 75 đã mất"
+    ],
+    "confuse": [
+      {
+        "code": "1.013455",
+        "why": "Người còn sống có hồ sơ riêng nếu công tác dưới 15 năm."
+      },
+      {
+        "code": "1.013143",
+        "why": "Kiểm tra riêng trường hợp phục vụ từ đủ 20 năm."
+      }
+    ]
+  },
+  "1.013173": {
+    "short": "Nhận thay hỗ trợ kháng chiến cho người định cư ở nước ngoài",
+    "say": [
+      "Ba ở nước ngoài ủy quyền tôi nhận chế độ kháng chiến",
+      "Nhận tiền thay cựu binh Việt kiều",
+      "Người thân định cư nước ngoài nhờ làm giấy tham gia kháng chiến",
+      "Được ủy quyền kê khai chế độ chiến tranh cho người bên Mỹ",
+      "Ông ở nước ngoài nhờ cháu xin chứng nhận làm nhiệm vụ quốc tế",
+      "Gia đình ở Việt Nam đại diện người tham chiến đang định cư xa",
+      "Hồ sơ trợ cấp cho Việt kiều nộp qua thân nhân",
+      "Làm thay cho má từng đi kháng chiến nay ở nước ngoài",
+      "Xin giấy chứng nhận theo diện ủy quyền từ nước ngoài",
+      "Đại diện người tham gia bảo vệ Tổ quốc đã xuất cảnh định cư",
+      "Người được ủy quyền nhận tiền kháng chiến nộp ở đâu?",
+      "Hồ sơ hỗ trợ chiến sĩ định cư nước ngoài qua người nhà",
+      "Cựu quân nhân ở nước ngoài muốn nhờ con khai chế độ",
+      "Khai hộ khoản hỗ trợ kháng chiến cho thân nhân Việt kiều"
+    ],
+    "confuse": [
+      {
+        "code": "1.013172",
+        "why": "Không ủy quyền người nhà thì xem hồ sơ tại cơ quan đại diện."
+      }
+    ]
+  },
+  "1.013155": {
+    "short": "Trợ cấp du kích thôn, ấp miền Nam nay sống khác quê",
+    "say": [
+      "Làm du kích ấp ngày trước giờ chuyển tỉnh",
+      "Chế độ 188 cho du kích thôn xa quê",
+      "Ba đi du kích ở miền Nam nay sống nơi khác",
+      "Chuyển hộ khẩu xin trợ cấp du kích ấp ở đâu?",
+      "Muốn gửi tờ khai du kích về quê cũ",
+      "Du kích thôn thời chống Mỹ giờ ở Lái Thiêu khác sinh quán",
+      "Đổi nơi ở khi làm hồ sơ du kích ấp",
+      "Nhờ xã nơi sinh xét thời gian đi du kích thôn",
+      "Cư trú tỉnh khác muốn nhận tiền du kích miền Nam",
+      "Hồi trước là du kích ấp giờ đi xa đăng ký thế nào?",
+      "Xin quê xác nhận du kích xóm theo quyết định 188",
+      "Du kích thôn chuyển về thành phố làm hồ sơ một lần",
+      "Nộp qua mạng về quê để xét du kích ấp",
+      "Người khác địa phương tham gia du kích thôn trước 1975"
+    ],
+    "confuse": [
+      {
+        "code": "1.013152",
+        "why": "Không thuộc trường hợp cư trú tại địa phương khác thì xem thủ tục chung."
+      }
+    ]
+  },
+  "1.013157": {
+    "short": "Trợ cấp tháng cho bộ đội chống Mỹ đủ 15 đến dưới 20 năm",
+    "say": [
+      "Ba đi bộ đội chống Mỹ được 16 năm",
+      "Trợ cấp tháng quyết định 142",
+      "Thời chống Mỹ tôi ở quân đội 18 năm đã xuất ngũ",
+      "Xin lãnh hằng tháng diện quân nhân chống Mỹ",
+      "Phục viên sau 15 năm phục vụ trước giải phóng",
+      "Đi lính từ trước 75 chưa đủ hai mươi năm có tiền tháng không?",
+      "Hồ sơ trợ cấp định kỳ bộ đội chống Mỹ về địa phương",
+      "Bố có 19 năm quân ngũ thời chống Mỹ",
+      "Nộp giấy xuất ngũ để hưởng trợ cấp tháng theo diện 142",
+      "Bộ đội chống Mỹ đủ mười lăm năm hưởng gì?",
+      "Giấy tờ chứng minh trên 15 năm đi lính chống Mỹ",
+      "Từng chiến đấu chống Mỹ 17 năm nay xin tiền mỗi tháng",
+      "Cựu quân nhân đủ 15 năm thời chống Mỹ khai ở đâu?",
+      "Gửi đơn trợ cấp hằng tháng bộ đội chống Mỹ qua bưu điện"
+    ],
+    "confuse": [
+      {
+        "code": "1.013159",
+        "why": "Dưới 15 năm xem trợ cấp một lần."
+      },
+      {
+        "code": "1.013140",
+        "why": "Đủ 20 năm trở lên xem chế độ hưu trí."
+      }
+    ]
+  },
+  "1.013152": {
+    "short": "Trợ cấp một lần cho du kích thôn, ấp miền Nam",
+    "say": [
+      "Du kích ấp xin tiền một lần",
+      "Ba từng đi du kích thôn miền Nam",
+      "Quyết định 188 cho du kích ấp",
+      "Má tham gia du kích trong xóm thời chống Mỹ",
+      "Giấy tờ gốc đi du kích thôn còn giữ",
+      "Đã về nhà sau khi làm du kích ấp hưởng gì?",
+      "Phường xét du kích thôn trước 1975 ra sao?",
+      "Con đứng khai chế độ du kích ấp thay cha",
+      "Hồ sơ lực lượng du kích ấp miền Nam",
+      "Tôi từng tham gia chống Mỹ ở ấp",
+      "Du kích thôn còn đi làm có được trợ cấp?",
+      "Mất giấy tờ du kích ấp cần xác minh gì?",
+      "Xin hưởng diện du kích tại thôn ấp",
+      "Cách làm bản khai tham gia du kích ấp chống Mỹ"
+    ],
+    "confuse": [
+      {
+        "code": "1.013155",
+        "why": "Người đang cư trú tại địa phương khác xem cách gửi về sinh quán."
+      },
+      {
+        "code": "1.013147",
+        "why": "Du kích tập trung có mục riêng."
+      }
+    ]
+  },
+  "1.013159": {
+    "short": "Trợ cấp một lần cho bộ đội chống Mỹ dưới 15 năm",
+    "say": [
+      "Tiền một lần quyết định 142",
+      "Ba đi bộ đội chống Mỹ mười năm rồi về",
+      "Bộ đội trước giải phóng chưa đủ 15 năm",
+      "Trợ cấp phục viên diện chống Mỹ dưới mười lăm năm",
+      "Tôi xuất ngũ sau 8 năm đánh Mỹ",
+      "Ba tham gia chống Mỹ 12 năm mất rồi, gia đình xin chế độ",
+      "Thân nhân xin hưởng một lần theo quyết định 142",
+      "Nộp hồ sơ quân nhân chống Mỹ ít năm tại phường",
+      "Cựu binh chống Mỹ không lương hưu dưới 15 năm",
+      "Xin xét trợ cấp chống Mỹ có giấy xuất ngũ 10 năm",
+      "Tờ khai bộ đội chống Mỹ dưới 15 năm đã từ trần",
+      "Nhập ngũ trước 30 tháng 4 năm 75 được 14 năm",
+      "Diện 142 lãnh một lần cần giấy gì?",
+      "Tôi về địa phương sau thời chống Mỹ chưa tròn 15 năm lính"
+    ],
+    "confuse": [
+      {
+        "code": "1.013160",
+        "why": "Vừa ở khác địa phương vừa không còn giấy tờ thì xem trường hợp riêng."
+      },
+      {
+        "code": "1.013157",
+        "why": "Đủ 15 đến dưới 20 năm xem trợ cấp hằng tháng."
+      }
+    ]
+  },
+  "1.013160": {
+    "short": "Bộ đội chống Mỹ dưới 15 năm ở xa, mất giấy tờ",
+    "say": [
+      "Đi lính chống Mỹ mấy năm chuyển tỉnh mất giấy",
+      "Hồ sơ 142 khác quê không còn giấy xuất ngũ",
+      "Bộ đội chống Mỹ mất hết giấy tờ khi chuyển nhà xa quê",
+      "Xin quê xác minh dưới 15 năm quân ngũ thời chống Mỹ",
+      "Ở tỉnh khác thất lạc giấy phục viên chống Mỹ",
+      "Trợ cấp 142 một lần mất hồ sơ nay sống xa",
+      "Hộ khẩu mới khác quê không còn bằng chứng mười năm đánh Mỹ",
+      "Gửi xã nơi sinh xin xét 142 do mất giấy quân nhân",
+      "Đi bộ đội trước 75 dưới 15 năm không còn hồ sơ nay ở xa",
+      "Giấy ra quân bị mất muốn nộp bản khai 142 về quê",
+      "Phục viên chống Mỹ ít năm mất giấy ở nơi khác",
+      "Nhờ địa phương cũ xác nhận bộ đội 142 mất sổ sách",
+      "Xa quê thất lạc hồ sơ trợ cấp chống Mỹ dưới mười lăm năm",
+      "Gửi căn cước kèm khai mất giấy bộ đội 142 về quê được không?"
+    ],
+    "confuse": [
+      {
+        "code": "1.013159",
+        "why": "Nếu còn giấy tờ hoặc không cư trú ở nơi khác xem thủ tục chung."
+      }
+    ]
+  },
+  "1.013150": {
+    "short": "Xét bổ sung diện 188 cho chiến sĩ đã hưởng theo 290",
+    "say": [
+      "Đã lãnh 290 có được bổ sung 188 không?",
+      "Bộ đội đi B nhận tiền rồi xin thêm theo quyết định mới",
+      "Từng hưởng một lần quyết định 290 nay xét 188",
+      "Bổ sung chế độ cho hạ sĩ quan đã nhận trợ cấp",
+      "Chiến sĩ đi K đã hưởng 290 làm thêm hồ sơ gì?",
+      "Đã lĩnh tiền chiến trường C muốn xét thêm diện 188",
+      "Xin phường xét tiếp sau lần hưởng 290",
+      "Nhà còn quyết định 290 của ba muốn khai bổ sung",
+      "Hạ sĩ quan tham gia chống Mỹ từng được trợ cấp 290",
+      "Thân nhân bộ đội nhận rồi có khai thêm theo 188 được không?",
+      "Hỏi khoản chênh sau khi nhận diện 290",
+      "Chiến trường B C K đã có trợ cấp nay xin bổ sung",
+      "Tôi từng lãnh theo quyết định năm 2005 giờ làm hồ sơ 188",
+      "Chính sách bổ sung cho chiến sĩ đã hưởng một lần diện 290"
+    ],
+    "confuse": [
+      {
+        "code": "1.013149",
+        "why": "Chưa lập hồ sơ theo diện 188 thì xem thủ tục lần đầu."
+      }
+    ]
+  },
+  "1.013149": {
+    "short": "Hạ sĩ quan, chiến sĩ khai lần đầu theo Quyết định 188",
+    "say": [
+      "Làm lần đầu trợ cấp 188 cho bộ đội",
+      "Hạ sĩ quan đi B chưa khai lần nào",
+      "Hồ sơ mới cho chiến sĩ theo quyết định 188",
+      "Đi chiến trường K giờ mới xin tiền lần đầu",
+      "Chưa nhận 290 muốn lập bản khai 188",
+      "Ba là chiến sĩ chống Mỹ chưa làm hồ sơ 188",
+      "Xin chế độ hạ sĩ quan chiến trường C lần đầu",
+      "Đợt đầu khai trợ cấp quân nhân không thân nhân ngoài Bắc",
+      "Hội cựu chiến binh xác nhận hồ sơ mới diện 188",
+      "Giấy tờ làm chế độ 188 lần thứ nhất",
+      "Người thân khai lần đầu thay chiến sĩ đi B C K",
+      "Đăng ký khoản 188 cho hạ sĩ quan chưa hưởng",
+      "Chiến sĩ cũ lần đầu nộp hồ sơ chống Mỹ theo 188 ở đâu?",
+      "Bộ đội chuyển hưởng lương muốn mở hồ sơ diện 188"
+    ],
+    "confuse": [
+      {
+        "code": "1.013150",
+        "why": "Đã hưởng theo Quyết định 290 thì xem mục bổ sung."
+      },
+      {
+        "code": "1.013151",
+        "why": "Mất giấy và ở địa phương khác xem mục riêng."
+      }
+    ]
+  },
+  "1.013161": {
+    "short": "Trợ cấp tháng diện 62 khi đủ 15 đến dưới 20 năm phục vụ",
+    "say": [
+      "Trợ cấp tháng quyết định 62",
+      "Đi bộ đội sau 75 được 16 năm nay phục viên",
+      "Cơ yếu đi nhiệm vụ quốc tế 18 năm hỏi tiền tháng",
+      "Bộ đội chiến tranh biên giới đủ mười lăm năm",
+      "Lãnh hằng tháng diện bảo vệ Tổ quốc sau giải phóng",
+      "Xuất ngũ sau 17 năm theo quyết định 62 được gì?",
+      "Chưa đủ 20 năm quân ngũ sau 75 có trợ cấp tháng không?",
+      "Xin phường xét tiền tháng cho người làm cơ yếu diện 62",
+      "Tôi có 19 năm lính sau giải phóng chưa hưởng hưu",
+      "Hồ sơ nhận tiền định kỳ bộ đội làm nhiệm vụ quốc tế",
+      "Ba đi lính sau năm 1975 đủ 15 năm",
+      "Trợ cấp cho cơ yếu đã nghỉ từ 15 đến dưới 20 năm",
+      "Hỏi chế độ 62 làm nhiệm vụ được mười tám năm",
+      "Mẫu bản khai bộ đội diện 62 hưởng hằng tháng"
+    ],
+    "confuse": [
+      {
+        "code": "1.013455",
+        "why": "Thời gian dưới 15 năm xem khoản một lần."
+      },
+      {
+        "code": "1.013142",
+        "why": "Từ đủ 20 năm xem chế độ hưu trí."
+      }
+    ]
+  },
+  "1.013151": {
+    "short": "Chiến sĩ diện 188 ở khác quê và mất giấy tờ",
+    "say": [
+      "Mất giấy tờ bộ đội diện 188 nay ở xa",
+      "Xin xác nhận chiến sĩ đi B ở xã nơi sinh",
+      "Hạ sĩ quan sống khác tỉnh không còn hồ sơ 188",
+      "Gửi về quê khai diện 188 bị thất lạc giấy tờ",
+      "Chiến sĩ chiến trường K chuyển nơi ở mất giấy",
+      "Tìm người xác nhận đi B C K khi xa quê mất hồ sơ",
+      "Tôi ở nơi khác muốn khai mất giấy hạ sĩ quan diện 188",
+      "Không còn giấy tờ chống Mỹ diện chiến sĩ 188 khác sinh quán",
+      "Chế độ 188 cho bộ đội chuyển tỉnh thất lạc hồ sơ",
+      "Bản khai chiến sĩ gửi xã cũ vì không còn giấy gốc",
+      "Đi C thời chống Mỹ giờ xa quê mất giấy tờ theo 188",
+      "Nộp diện hạ sĩ quan 188 ở đâu nếu mất giấy khác địa phương?",
+      "Gia đình chuyển vào Nam mất giấy chiến sĩ 188",
+      "Quyết định 188 xác minh hạ sĩ quan khác quê mất giấy"
+    ],
+    "confuse": [
+      {
+        "code": "1.013149",
+        "why": "Hồ sơ lần đầu còn giấy tờ xem mục chung dành cho chiến sĩ."
+      }
+    ]
+  },
+  "1.013170": {
+    "short": "Trợ cấp một lần và chứng nhận dân công hỏa tuyến",
+    "say": [
+      "Dân công hỏa tuyến hưởng gì?",
+      "Xin giấy chứng nhận đi dân công",
+      "Má đi tải đạn thời chiến có được xét dân công?",
+      "Trợ cấp diện quyết định 49",
+      "Ba từng đi dân công chống Mỹ",
+      "Làm hồ sơ dân công hỏa tuyến đã mất",
+      "Tôi được huy động phục vụ bộ đội ngoài mặt trận",
+      "Chế độ một lần cho dân công chống Pháp",
+      "Dân công phục vụ chiến đấu ở biên giới",
+      "Thân nhân xin xác nhận dân công hỏa tuyến ở đâu?",
+      "Giấy tờ chứng minh đi dân công thời kháng chiến",
+      "Dân công đi làm nhiệm vụ quốc tế khai thế nào?",
+      "Xin tiền dân công hoả tuyến chưa nhận",
+      "Nộp bản khai dân công qua mạng"
+    ],
+    "confuse": [
+      {
+        "code": "1.014359",
+        "why": "Chi phí mai táng dân công hỏa tuyến có mục khác."
+      }
+    ]
+  },
+  "1.013146": {
+    "short": "Chiến sĩ đi B, C, K sau chuyển sang hưởng lương",
+    "say": [
+      "Ba đi B rồi chuyển sang hưởng lương",
+      "Hạ sĩ quan được bổ nhiệm chức vụ khi ở chiến trường",
+      "Tiền một lần cho chiến sĩ đi K sau có lương",
+      "Chiến sĩ đi C nay hỏi diện 290 hưởng lương",
+      "Bộ đội chống Mỹ chuyển chế độ lương xin trợ cấp",
+      "Đi B C K rồi hưởng lương chưa nuôi ai ngoài Bắc",
+      "Làm bản khai hạ sĩ quan sau thành người hưởng lương",
+      "Đã chuyển hưởng lương từ trước giải phóng có được xét đi B?",
+      "Hồ sơ gốc chiến sĩ chuyển lương tại chiến trường",
+      "Xin hội cựu chiến binh xác nhận đi K sau nhận lương",
+      "Thân nhân khai khoản đi B cho bộ đội chuyển hưởng lương",
+      "Đang chiến đấu ở C được chuyển sang ăn lương",
+      "Hạ sĩ quan đi chiến trường B lên trung đội phó",
+      "Quyết định 290 cho chiến sĩ về sau có lương"
+    ],
+    "confuse": [
+      {
+        "code": "1.013149",
+        "why": "Nếu lập hồ sơ lần đầu theo Quyết định 188 thì tra mục tương ứng."
+      }
+    ]
+  },
+  "1.013147": {
+    "short": "Trợ cấp dân quân, du kích tập trung và lực lượng mật",
+    "say": [
+      "Trợ cấp du kích tập trung miền Nam",
+      "Ba đi dân quân tập trung ngoài Bắc",
+      "Xin tiền một lần du kích mật",
+      "Chế độ 290 lực lượng mật quốc phòng",
+      "Từng làm dân quân tập trung thời chống Mỹ",
+      "Thân nhân du kích tập trung khai thay ở đâu?",
+      "Hồ sơ lực lượng mật chiến trường B C K",
+      "Má trực tiếp tham gia du kích tập trung",
+      "Giấy tờ xét trợ cấp dân quân miền Bắc hồi kháng chiến",
+      "Du kích mật do quân đội quản lý hưởng gì?",
+      "Phường xác nhận dân quân tập trung theo 290",
+      "Tôi đi du kích tập trung trước giải phóng",
+      "Chưa lãnh khoản lực lượng mật nay làm đơn",
+      "Khai thời gian hoạt động tập trung của du kích miền Nam"
+    ],
+    "confuse": [
+      {
+        "code": "1.013148",
+        "why": "Mất giấy tờ và ở nơi khác xem hồ sơ gửi về quê."
+      },
+      {
+        "code": "1.013152",
+        "why": "Du kích thôn, ấp xem diện 188."
+      }
+    ]
+  },
+  "1.013143": {
+    "short": "Trợ cấp khi người phục vụ sau 1975 đủ 20 năm đã mất",
+    "say": [
+      "Ba đi lính sau 75 trên 20 năm đã mất",
+      "Thân nhân quân nhân diện nghị định 23 xin trợ cấp một lần",
+      "Chồng làm cơ yếu hai chục năm sau giải phóng qua đời",
+      "Người đi nhiệm vụ quốc tế đủ 20 năm mất sau khi xuất ngũ",
+      "Tiền cho gia đình bộ đội sau 1975 đã mất đủ hai mươi năm",
+      "Cơ yếu hưởng lương quân nhân sau 75 mất khi đã thôi việc",
+      "Xin phường xét cha đã mất diện 23 năm 2012",
+      "Mẹ khai hưởng thay quân nhân đã mất phục vụ 21 năm sau chiến tranh",
+      "Phục viên diện 20 năm sau giải phóng đã từ trần",
+      "Người nhà làm thủ tục sau khi bộ đội diện 23 mất",
+      "Bộ đội biên giới hơn 20 năm đã mất có chế độ gì?",
+      "Thân nhân cán bộ cơ yếu sau 75 từ đủ 20 năm từ trần",
+      "Nộp theo đợt hồ sơ trợ cấp tử vong diện 23 ở đâu?",
+      "Trợ cấp một lần sau 1975 đã mất phục vụ hai mươi năm"
+    ],
+    "confuse": [
+      {
+        "code": "1.013142",
+        "why": "Người còn sống xem chế độ hưu trí."
+      },
+      {
+        "code": "1.013141",
+        "why": "Tham gia chống Mỹ từ 30/4/1975 trở về trước có mục riêng."
+      }
+    ]
+  },
+  "1.013144": {
+    "short": "Trợ cấp diện quốc phòng chống Mỹ chưa hưởng chính sách",
+    "say": [
+      "Ba đi chống Mỹ chưa hưởng chế độ gì",
+      "Công nhân quốc phòng ở chiến trường K chưa nhận trợ cấp",
+      "Tôi về nhà trước năm 1977 chưa có tiền phục viên",
+      "Xin trợ cấp 290 cho quân nhân chưa hưởng chính sách",
+      "Viên chức quốc phòng trực tiếp chống Mỹ nay mới khai",
+      "Bộ đội đi B về không có chế độ xuất ngũ",
+      "Tiền một lần cho công nhân quốc phòng chống Mỹ",
+      "Thân nhân xin xét bộ đội về năm 1976 chưa hưởng gì",
+      "Nộp hồ sơ đi C từ thời chống Mỹ diện chưa hưởng",
+      "Còn giấy tờ gốc về chiến trường B xin trợ cấp 290",
+      "Cựu binh chống Mỹ chưa có lương hưu hay trợ cấp",
+      "Bộ đội về sớm sau giải phóng chưa được giải quyết chính sách",
+      "Xét chế độ người ngành quốc phòng chống Mỹ chưa được chi trả",
+      "Hồ sơ 290 cho ba từng đi chiến trường chưa lãnh gì"
+    ],
+    "confuse": [
+      {
+        "code": "1.013145",
+        "why": "Nếu ở địa phương khác và không còn giấy tờ xem diện riêng."
+      }
+    ]
+  },
+  "1.013148": {
+    "short": "Dân quân, du kích tập trung ở xa, mất giấy tờ",
+    "say": [
+      "Mất giấy du kích tập trung nay sống xa quê",
+      "Dân quân tập trung ngoài Bắc vào Nam thất lạc hồ sơ",
+      "Khác tỉnh xin xác minh du kích mật đã mất giấy",
+      "Nhờ nơi sinh xét dân quân tập trung không còn chứng từ",
+      "Hồ sơ 290 lực lượng mật khác quê không còn giấy",
+      "Khai du kích tập trung về xã cũ do mất tài liệu",
+      "Chuyển hộ khẩu mất bằng chứng tham gia dân quân tập trung",
+      "Tôi ở xa cần xác nhận du kích tập trung thất lạc hồ sơ",
+      "Dân quân Bắc trước 1973 không còn giấy nay ở tỉnh khác",
+      "Làm lại hồ sơ lực lượng mật ở quê khi mất hết giấy tờ",
+      "Xin trợ cấp du kích tập trung mất giấy khác sinh quán",
+      "Có phải về quê khai mất giấy dân quân tập trung?",
+      "Đơn gửi xã nơi sinh của du kích mật đã chuyển đi",
+      "Chế độ du kích tập trung tại nơi mới khi mất hồ sơ"
+    ],
+    "confuse": [
+      {
+        "code": "1.013147",
+        "why": "Có giấy tờ hoặc vẫn ở địa phương cũ thì xem thủ tục chung."
+      }
+    ]
+  },
+  "1.013142": {
+    "short": "Hưu trí diện quốc phòng sau 1975 đủ 20 năm phục vụ",
+    "say": [
+      "Xin hưu nghị định 23 cho bộ đội",
+      "Đi lính sau giải phóng trên hai mươi năm",
+      "Hưu trí quân nhân sau 75 đã phục viên",
+      "Cơ yếu đi nhiệm vụ quốc tế đủ 20 năm muốn hưởng hưu",
+      "Bộ đội bảo vệ biên giới về nhà chưa có lương hưu",
+      "Từng chiến đấu sau 1975 được 21 năm quân ngũ",
+      "Nộp hồ sơ hưu diện 23 năm 2012 ở đâu?",
+      "Thôi việc ngành cơ yếu sau 20 năm tham gia bảo vệ Tổ quốc",
+      "Tôi nhập ngũ năm 1976 công tác đủ hai mươi năm",
+      "Phường nhận đợt xét hưu bộ đội sau giải phóng khi nào?",
+      "Quân nhân xuất ngũ sau 75 diện đủ 20 năm làm hưu",
+      "Ba phục vụ sau 1975 hơn 20 năm chưa hưởng chế độ hưu",
+      "Xin hưu cho người làm cơ yếu từ sau tháng tư 75",
+      "Hồ sơ hưởng hưu quân đội sau chiến tranh bảo vệ Tổ quốc"
+    ],
+    "confuse": [
+      {
+        "code": "1.013161",
+        "why": "Dưới 20 năm và đủ 15 năm xem trợ cấp hằng tháng."
+      },
+      {
+        "code": "1.013140",
+        "why": "Quân nhân chống Mỹ trước mốc này xem hồ sơ khác."
+      }
+    ]
+  },
+  "1.013145": {
+    "short": "Diện chống Mỹ chưa hưởng chế độ, ở xa và mất giấy tờ",
+    "say": [
+      "Bộ đội chống Mỹ chưa có chế độ mất giấy xa quê",
+      "Không còn giấy tờ 290 công nhân quốc phòng nơi khác",
+      "Cựu quân nhân đi B thất lạc hồ sơ chưa hưởng gì đã chuyển tỉnh",
+      "Xin xã cũ xác minh đi chống Mỹ chưa hưởng chính sách",
+      "Mất tài liệu chiến trường K khi chuyển đi chưa được xét trợ cấp",
+      "Viên chức quốc phòng xa quê mất hồ sơ chống Mỹ",
+      "Làm tờ khai diện 290 mất giấy nơi sinh quán",
+      "Nhờ quê xác nhận quân nhân về trước 1977 mất hồ sơ",
+      "Thân nhân khai hộ diện 290 chưa hưởng mất giấy ở tỉnh khác",
+      "Công nhân quốc phòng trước 75 mất giấy nay ở xa nộp đâu?",
+      "Đã đổi hộ khẩu xin trợ cấp chống Mỹ chưa từng hưởng thiếu giấy",
+      "Gửi bưu điện hồ sơ bộ đội 290 về quê do thất lạc giấy tờ",
+      "Không còn bằng chứng đi C ở địa phương khác chưa lĩnh trợ cấp",
+      "Đơn trình bày mất giấy chống Mỹ diện 290 khi chuyển quê"
+    ],
+    "confuse": [
+      {
+        "code": "1.013144",
+        "why": "Nếu còn giấy tờ hoặc không ở địa phương khác xem mục chung."
+      }
+    ]
+  },
+  "1.013141": {
+    "short": "Trợ cấp thân nhân bộ đội chống Mỹ đủ 20 năm đã mất",
+    "say": [
+      "Ba đi bộ đội chống Mỹ 20 năm đã mất",
+      "Gia đình quân nhân phục viên đủ hai mươi năm chống Mỹ hỏi trợ cấp",
+      "Chồng đi lính trước 1975 hơn 20 năm mất chưa có hưu",
+      "Tiền một lần bộ đội đã mất theo nghị định 11",
+      "Thân nhân người chống Mỹ phục vụ 22 năm nộp ở quân sự",
+      "Bố mất sau xuất ngũ diện 20 năm trước giải phóng",
+      "Vợ bộ đội chống Mỹ đã mất đủ 20 năm cần giấy gì?",
+      "Ông đi kháng chiến chống Mỹ có hai chục năm quân ngũ đã mất",
+      "Chế độ tử vong cho quân nhân trước 75 đủ hai mươi năm",
+      "Xin hưởng thay cựu quân nhân đã mất diện nghị định 11",
+      "Hồ sơ thân nhân người nhập ngũ trước 75 có 20 năm công tác",
+      "Bộ đội chống Mỹ mất trước khi làm chế độ hưu diện 20 năm",
+      "Con nộp thay ba đã mất phục vụ trên 20 năm từ thời chống Mỹ",
+      "Trợ cấp một lần sau khi quân nhân chống Mỹ 20 năm qua đời"
+    ],
+    "confuse": [
+      {
+        "code": "1.013140",
+        "why": "Người còn sống xem đề nghị hưu trí."
+      },
+      {
+        "code": "1.013143",
+        "why": "Nhập ngũ sau 30/4/1975 xem diện khác."
+      }
+    ]
+  },
+  "1.013140": {
+    "short": "Hưu trí cho bộ đội chống Mỹ đủ 20 năm phục vụ",
+    "say": [
+      "Quân nhân chống Mỹ đủ hai mươi năm xin lương hưu",
+      "Ba nhập ngũ trước 75 được 20 năm chưa hưởng hưu",
+      "Chế độ hưu nghị định 11 năm 2011",
+      "Tôi xuất ngũ có 22 năm phục vụ từ thời chống Mỹ",
+      "Bộ đội phục viên đi lính trước giải phóng đủ 20 năm",
+      "Đề nghị quân sự phường xét hưu diện chống Mỹ",
+      "Hồ sơ hưu trí cựu binh chống Mỹ hơn hai chục năm",
+      "Nộp giấy tờ quân nhân trước 1975 diện hưu ở đâu?",
+      "Bộ đội chống Mỹ phục vụ lâu năm chưa nhận hưu",
+      "Thời gian quân ngũ 21 năm có được xét hưu diện chống Mỹ?",
+      "Quân nhân về trước năm 2000 hỏi hưu diện 20 năm chống Mỹ",
+      "Làm hưu cho ba 20 năm lính tham gia kháng chiến chống Mỹ",
+      "Cách tính điều kiện hưu bộ đội trước 30 tháng 4 năm 75",
+      "Ban quân sự nhận giấy xin hưu diện nghị định 11 không?"
+    ],
+    "confuse": [
+      {
+        "code": "1.013157",
+        "why": "Đủ 15 đến dưới 20 năm xem trợ cấp tháng."
+      },
+      {
+        "code": "1.013142",
+        "why": "Nhập ngũ sau 30/4/1975 xem hồ sơ khác."
+      }
+    ]
+  },
+  "1.013139": {
+    "short": "Đăng ký diện miễn gọi nhập ngũ trong thời chiến",
+    "say": [
+      "Miễn gọi đi lính thời chiến",
+      "Chức danh nào được miễn khi có chiến tranh?",
+      "Nhận quyết định bổ nhiệm diện miễn nhập ngũ thời chiến",
+      "Cơ quan báo danh sách miễn NVQS trong chiến tranh",
+      "Xin ra khỏi sổ nghĩa vụ do chức danh thời chiến",
+      "Nộp giấy xác nhận chức vụ được miễn gọi thời chiến",
+      "Ban quân sự nhận đăng ký miễn diện thời chiến ở đâu?",
+      "Công ty cử người đăng ký miễn gọi nhập ngũ khi có chiến tranh",
+      "Tôi thuộc chức danh miễn NVQS thời chiến phải báo ai?",
+      "Thời hạn khai miễn sau khi bổ nhiệm chức danh thời chiến",
+      "Đã đăng ký nghĩa vụ nay thuộc diện miễn lúc chiến tranh",
+      "Giấy tờ để đơn vị làm miễn quân sự thời chiến",
+      "Bổ nhiệm vào vị trí được miễn huy động nhập ngũ thời chiến",
+      "Thủ tục đưa ra khỏi danh sách do miễn gọi thời chiến"
+    ],
+    "confuse": [
+      {
+        "code": "1.013136",
+        "why": "Thay đổi công tác thông thường xem đăng ký bổ sung."
+      }
+    ]
+  },
+  "1.013137": {
+    "short": "Đăng ký nghĩa vụ quân sự tại nơi chuyển đến",
+    "say": [
+      "Mới chuyển về phường đăng ký NVQS ở đâu?",
+      "Đã có giấy chuyển nghĩa vụ quân sự giờ nộp cho ai?",
+      "Nhập học cần đăng ký quân sự nơi đến",
+      "Chuyển hồ sơ đi lính về Lái Thiêu",
+      "Em vừa đổi chỗ ở, báo quân sự tại địa chỉ mới",
+      "Đăng ký quân nhân dự bị ở nơi làm việc mới",
+      "Nhận giấy giới thiệu di chuyển NVQS rồi làm gì?",
+      "Học xa quê đăng ký nghĩa vụ tại trường mới",
+      "Mang phiếu quân nhân dự bị đến phường mới",
+      "Trình diện quân sự sau khi chuyển nhà",
+      "Nhập hồ sơ NVQS từ nơi khác đến",
+      "Vừa chuyển công tác muốn đăng ký quân sự ở chỗ mới",
+      "Nộp giấy chuyển nghĩa vụ quân sự sau khi nhập trường",
+      "Đăng kí nvqs chuyển đến trễ có được không?"
+    ],
+    "confuse": [
+      {
+        "code": "1.013134",
+        "why": "Cần giấy giới thiệu ở nơi cũ thì chọn chuyển đi."
+      }
+    ]
+  },
+  "1.013134": {
+    "short": "Xin chuyển đăng ký nghĩa vụ quân sự ở nơi cũ",
+    "say": [
+      "Xin giấy chuyển nghĩa vụ quân sự",
+      "Rút hồ sơ NVQS ở phường cũ",
+      "Em trúng tuyển đại học cần giấy di chuyển quân sự",
+      "Sắp dọn nhà muốn chuyển đăng ký đi lính",
+      "Lấy giấy giới thiệu di chuyển quân nhân dự bị",
+      "Chuyển nghĩa vụ quân sự đi tỉnh khác",
+      "Đổi chỗ làm xin chuyển hồ sơ quân sự ra sao?",
+      "Cắt đăng ký NVQS để chuyển trường",
+      "Nơi cấp giấy di chuyển quân sự cho sinh viên",
+      "Chuẩn bị đi học xa cần báo ban chỉ huy phường cũ",
+      "Xin chuyển đi NVQS online",
+      "Chuyển khẩu có cần chuyển đăng ký quân sự theo không?",
+      "Mang căn cước đi xin giấy quân sự chuyển đi",
+      "Phường cấp giấy chuyển đăng kí nvqs mất mấy ngày?"
+    ],
+    "confuse": [
+      {
+        "code": "1.013137",
+        "why": "Có giấy giới thiệu và cần đăng ký tại nơi mới thì xem chuyển đến."
+      },
+      {
+        "code": "1.013138",
+        "why": "Chỉ tạm đi xa thì xem đăng ký tạm vắng."
+      }
+    ]
+  },
+  "1.013138": {
+    "short": "Báo tạm vắng nghĩa vụ quân sự",
+    "say": [
+      "Tạm vắng NVQS",
+      "Đi làm xa ba tháng báo quân sự thế nào?",
+      "Đã đăng ký đi lính giờ tạm về quê nửa năm",
+      "Vắng nhà dài ngày có cần khai với ban quân sự?",
+      "Xin tạm vắng trong sổ nghĩa vụ",
+      "Đi khỏi nơi học tập mấy tháng cần báo NVQS",
+      "Em đi công tác dài hạn đăng ký quân sự tạm vắng",
+      "Khai quân sự lúc đi xa trên mạng",
+      "Trễ báo tạm vắng cho ban chỉ huy quân sự",
+      "Đi tỉnh một thời gian đang tuổi nghĩa vụ",
+      "Tạm rời chỗ làm hơn ba tháng có phải trình diện quân sự?",
+      "Đăng kí vắng mặt nghĩa vụ quân sự tại phường",
+      "Về lại địa phương sau khi khai tạm vắng NVQS",
+      "Đơn vị không có ban quân sự thì báo đi vắng ở đâu?"
+    ],
+    "confuse": [
+      {
+        "code": "1.003677",
+        "why": "Khai tạm vắng về cư trú có thủ tục riêng."
+      },
+      {
+        "code": "1.013134",
+        "why": "Nếu đổi hẳn nơi ở xem chuyển đi."
+      }
+    ]
+  },
+  "1.013128": {
+    "short": "Duyệt phương án tràn dầu cho cây xăng, cơ sở diện cấp xã",
+    "say": [
+      "Cây xăng xin duyệt kế hoạch chống tràn dầu",
+      "Quán bán lẻ xăng dầu nộp phương án sự cố ở đâu?",
+      "Phường duyệt hồ sơ tràn dầu cho cửa hàng xăng",
+      "Kế hoạch ứng cứu khi rò rỉ xăng dầu",
+      "Cơ sở chứa dầu dưới 50 khối cần kế hoạch gì?",
+      "Xin thẩm định phương án tràn dầu quy mô nhỏ",
+      "Bán xăng trên sông làm phương án sự cố dầu",
+      "Gửi kế hoạch ứng phó dầu tràn qua mạng",
+      "Trạm xăng cần chuẩn bị hồ sơ sự cố tràn dầu",
+      "Cơ sở không bán xăng có nguy cơ tràn dầu nhỏ",
+      "Làm giấy duyệt kế hoạch xử lý dầu tràn tại phường",
+      "Kinh doanh bán lẻ xăng xin phê duyệt phương án ứng cứu",
+      "Hồ sơ phòng sự cố tràn dầu cho cửa hàng",
+      "Cơ sở có bồn dầu nhỏ có phải trình phường kế hoạch không?"
+    ],
+    "confuse": [
+      {
+        "code": "1.013127",
+        "why": "Tổng kho và cảng xăng dầu có ngưỡng riêng, cần đối chiếu quy mô."
+      }
+    ]
+  },
+  "1.013135": {
+    "short": "Đăng ký quân nhân dự bị",
+    "say": [
+      "Vừa xuất ngũ đăng ký dự bị thế nào?",
+      "Ghi danh vào lực lượng dự bị",
+      "Nhận giấy gọi đăng ký quân sự dự bị",
+      "Đăng ký ngạch dự bị tại phường",
+      "Tôi muốn biết ai phải đăng ký phục vụ dự bị",
+      "Dự bị động viên đăng ký ở đâu?",
+      "Đi bộ đội về trình diện quân sự dự bị",
+      "Khai thông tin để vào sổ quân nhân dự bị",
+      "Tháng tư có lệnh gọi dự bị phải làm gì?",
+      "Giấy tờ đăng ký ngạch dự bị online",
+      "Quân sự phường gọi lên làm hồ sơ dự bị",
+      "Đăng ký QNDB",
+      "Nhận quyết định vào ngạch dự bị có cần đến trực tiếp?",
+      "Nơi làm việc không có ban chỉ huy thì đăng ký dự bị chỗ nào?"
+    ],
+    "confuse": [
+      {
+        "code": "1.013133",
+        "why": "Lần đầu đăng ký nghĩa vụ quân sự xem mục riêng."
+      }
+    ]
+  },
+  "1.013133": {
+    "short": "Đăng ký nghĩa vụ quân sự lần đầu",
+    "say": [
+      "Đăng ký đi bộ đội",
+      "Con trai 17 tuổi đăng ký quân sự ở đâu?",
+      "Lần đầu nhận giấy gọi đăng ký NVQS",
+      "Em muốn đăng kí nghĩa vụ quân sự online",
+      "Đủ tuổi đi lính cần khai gì?",
+      "Làm giấy chứng nhận đăng ký nghĩa vụ quân sự",
+      "Con tôi sắp 18 chưa đăng ký đi lính",
+      "Phường gọi lên khai sức khỏe nghĩa vụ quân sự",
+      "Chậm đăng ký quân sự lần đầu",
+      "Đi đăng ký nvqs mang theo gì?",
+      "Em chưa có tên trong sổ nghĩa vụ quân sự",
+      "Ban chỉ huy quân sự phường nhận đăng ký lần đầu không?",
+      "Phiếu tự khai sức khoẻ khi đăng ký đi bộ đội",
+      "Đăng ký quân sự tuổi 17",
+      "Mới nhận quyết định gọi đăng ký nghĩa vụ phải làm sao?",
+      "Hồ sơ nghĩa vụ quân sự cho học sinh"
+    ],
+    "confuse": [
+      {
+        "code": "1.013136",
+        "why": "Đã đăng ký và cần cập nhật thông tin xem đăng ký bổ sung."
+      },
+      {
+        "code": "1.013139",
+        "why": "Miễn gọi nhập ngũ thời chiến chỉ dành cho chức danh thuộc diện đó."
+      }
+    ]
+  },
+  "1.013136": {
+    "short": "Cập nhật thông tin đăng ký nghĩa vụ quân sự",
+    "say": [
+      "Bổ sung hồ sơ NVQS",
+      "Học xong đại học cập nhật trình độ quân sự",
+      "Thay đổi tình trạng sức khỏe báo ban quân sự",
+      "Được bổ nhiệm chức vụ mới cần khai lại nghĩa vụ không?",
+      "Cập nhật bằng cấp trong sổ đi lính",
+      "Đã đăng ký nghĩa vụ muốn sửa thông tin",
+      "Đăng ký thêm chuyên môn với quân sự phường",
+      "Em có thay đổi học vấn sau khi khai NVQS",
+      "Hồ sơ đi lính thiếu thông tin cần bổ sung",
+      "Khai lại sức khỏe nghĩa vụ quân sự qua mạng",
+      "Báo thay đổi thông tin NVQS trễ hạn",
+      "Cách ghi bổ sung sổ quân sự",
+      "Đổi chức vụ công tác có cần báo phường về nghĩa vụ?",
+      "Đăng kí bổ sung nghĩa vụ quân sự sau khi nhận bằng nghề"
+    ],
+    "confuse": [
+      {
+        "code": "1.013133",
+        "why": "Chưa đăng ký lần nào thì chọn đăng ký lần đầu."
+      },
+      {
+        "code": "1.013134",
+        "why": "Đổi nơi ở, làm việc hoặc học tập xem hồ sơ chuyển đi."
+      }
+    ]
+  },
+  "2.002821": {
+    "short": "Hỗ trợ học nghề cho thanh niên và lao động nông thôn",
+    "say": [
+      "Xuất ngũ muốn học nghề",
+      "Tiền học nghề cho bộ đội về",
+      "Hỗ trợ đào tạo nghề sau nghĩa vụ công an",
+      "Thanh niên tình nguyện hoàn thành nhiệm vụ xin học nghề",
+      "Lao động nông thôn học sơ cấp được hỗ trợ gì?",
+      "Xin phường hỗ trợ học nghề ngắn hạn",
+      "Đã hoàn thành NVQS muốn học nghề miễn phí",
+      "Hỏi chi phí khóa nghề dưới ba tháng cho lao động nông thôn",
+      "Bộ đội ra quân đăng ký nhận hỗ trợ đào tạo",
+      "Thanh niên đi nghĩa vụ về nộp hồ sơ học nghề ở đâu?",
+      "Thẻ học nghề sau xuất ngũ dùng thế nào?",
+      "Thanh niên xong dự án tình nguyện muốn học việc",
+      "Trí thức trẻ tình nguyện xin hỗ trợ nghề",
+      "Cách lĩnh tiền học nghề tại nơi đang ở"
+    ],
+    "confuse": [
+      {
+        "code": "1.014747",
+        "why": "Học nghề theo diện bảo hiểm thất nghiệp xem thủ tục tại dịch vụ việc làm."
+      }
+    ]
+  },
+  "2.002308": {
+    "short": "Mai táng phí cho thanh niên xung phong chống Pháp",
+    "say": [
+      "TNXP chống Pháp mất được hỗ trợ gì?",
+      "Xin tiền tang cho bà đi thanh niên xung phong chống Pháp",
+      "Mai táng phí TNXP thời kháng chiến Pháp",
+      "Ông vừa mất từng đi thanh niên xung phong thời Pháp",
+      "Chi phí an táng người đi TNXP trước 1954",
+      "Đám tang cựu thanh niên xung phong chống Pháp",
+      "Phường nhận đơn tiền mai táng TNXP chống Pháp ở đâu?",
+      "Tôi lo chôn cất người từng đi xung phong thời Pháp",
+      "Ai đứng tên xin mai táng cho TNXP kháng chiến chống Pháp?",
+      "Làm chế độ khi thanh niên xung phong thời chống Pháp qua đời",
+      "Hồ sơ tiền tang thanh niên xung phong thời chống Pháp",
+      "Thân nhân xin hỗ trợ hỏa táng TNXP chống Pháp",
+      "Trợ cấp khi cụ tham gia TNXP chống Pháp từ trần",
+      "Nộp bưu điện giấy tờ tang lễ cựu TNXP thời Pháp"
+    ],
+    "confuse": [
+      {
+        "code": "2.002307",
+        "why": "Người mất là cựu chiến binh xem diện mai táng riêng."
+      }
+    ]
+  },
+  "2.002307": {
+    "short": "Tiền mai táng cho cựu chiến binh",
+    "say": [
+      "Ba là cựu chiến binh mới mất",
+      "Xin tiền mai táng CCB",
+      "Ông đi bộ đội về vừa qua đời có hỗ trợ tang lễ không?",
+      "Trợ cấp chôn cất cựu chiến binh",
+      "Làm chế độ khi hội viên cựu chiến binh mất",
+      "Hồ sơ đám tang cựu binh",
+      "Ai được nhận tiền mai táng khi cựu chiến binh từ trần?",
+      "Má lo hậu sự cho ba là CCB",
+      "Hỗ trợ hỏa táng người từng đi lính",
+      "Phường nào giải quyết tiền tang của cựu chiến binh?",
+      "Nộp giấy tờ mai táng cựu chiến binh online",
+      "Cựu chiến binh mất ở nơi khác xin trợ cấp mai táng",
+      "Chế độ hậu sự cho cựu quân nhân diện CCB",
+      "Tiền ma chay của cựu chiến binh làm sao lãnh?"
+    ],
+    "confuse": [
+      {
+        "code": "1.014359",
+        "why": "Dân công hỏa tuyến có mục mai táng riêng."
+      },
+      {
+        "code": "1.010824",
+        "why": "Người mất đang hưởng ưu đãi người có công xem thêm chế độ tương ứng."
+      }
+    ]
+  },
+  "2.001157": {
+    "short": "Trợ cấp một lần cho thanh niên xung phong kháng chiến",
+    "say": [
+      "Tiền một lần TNXP",
+      "Ba là thanh niên xung phong thời chiến chưa nhận trợ cấp",
+      "Má đã hoàn thành nhiệm vụ xung phong muốn lãnh một lần",
+      "Thân nhân cựu TNXP mất xin tiền một lần",
+      "Chế độ cho người đi thanh niên xung phong kháng chiến",
+      "Tôi đi TNXP đã về nhà xin hưởng trọn một lần",
+      "Phường xét trợ cấp cựu thanh niên xung phong ở đâu?",
+      "Làm hồ sơ TNXP thời chống Mỹ nhận một lần",
+      "Bố mất trước khi lãnh chế độ thanh niên xung phong",
+      "Giấy tờ chứng minh hoàn thành nhiệm vụ TNXP để nhận tiền",
+      "Nộp trợ cấp TNXP một lần theo hộ khẩu",
+      "Hội cựu TNXP xác nhận chế độ một lần thế nào?",
+      "Từng xung phong mở đường thời kháng chiến hỏi trợ cấp",
+      "Làm đơn lĩnh một lần cho mẹ từng là TNXP"
+    ],
+    "confuse": [
+      {
+        "code": "2.001396",
+        "why": "Muốn nhận định kỳ xem trợ cấp hằng tháng."
+      }
+    ]
+  },
+  "2.001396": {
+    "short": "Trợ cấp tháng cho thanh niên xung phong kháng chiến",
+    "say": [
+      "Tiền tháng TNXP",
+      "Mẹ là thanh niên xung phong muốn lãnh trợ cấp hằng tháng",
+      "Chế độ định kỳ cho cựu TNXP",
+      "Tôi đi thanh niên xung phong thời chiến có trợ cấp mỗi tháng không?",
+      "Xin hỗ trợ lâu dài cho thanh niên xung phong kháng chiến",
+      "Cách làm đơn lãnh hàng tháng diện TNXP",
+      "Hoàn thành nhiệm vụ xung phong nay muốn nhận tiền từng tháng",
+      "Phường nào nhận hồ sơ trợ cấp tháng cựu TNXP?",
+      "Giấy tờ để xét lương tháng thanh niên xung phong",
+      "Hội cựu thanh niên xung phong xét khoản hàng tháng",
+      "Bà đi TNXP chống Mỹ xin chế độ tháng",
+      "Nộp online trợ cấp đều đặn cho TNXP",
+      "Xét trợ cấp thường xuyên sau thời gian đi xung phong",
+      "Điều kiện hưởng hàng tháng diện thanh niên xung phong"
+    ],
+    "confuse": [
+      {
+        "code": "2.001157",
+        "why": "Muốn đề nghị khoản một lần thì chọn hồ sơ riêng."
+      }
+    ]
+  },
+  "1.014753": {
+    "short": "Chuyển nơi nhận trợ cấp thất nghiệp sang tỉnh khác",
+    "say": [
+      "Đang lãnh thất nghiệp muốn chuyển về quê",
+      "Chuyển nơi hưởng BHTN",
+      "Nhận trợ cấp thất nghiệp được một tháng giờ chuyển tỉnh",
+      "Dời hồ sơ thất nghiệp về TP.HCM",
+      "Sắp chuyển nhà có đổi chỗ lãnh tiền thất nghiệp không?",
+      "Xin chuyển trung tâm hưởng thất nghiệp sang tỉnh khác",
+      "Tháng sau muốn nhận tiền thất nghiệp ở chỗ mới",
+      "Hồ sơ di chuyển bảo hiểm thất nghiệp",
+      "Về quê khai báo tìm việc khi đang hưởng ở thành phố",
+      "Lấy giấy chuyển nơi nhận TCTN ở đâu?",
+      "Chuyển địa phương hưởng thất nghiệp online",
+      "Đang nhận BHTN tỉnh khác nay về Lái Thiêu",
+      "Có phải chờ lãnh tháng đầu mới chuyển trợ cấp thất nghiệp?",
+      "Làm sao đổi tỉnh nhận trợ cấp mất việc?"
+    ],
+    "confuse": [
+      {
+        "code": "1.014748",
+        "why": "Chưa hưởng trợ cấp thì xem nộp hồ sơ lần đầu."
+      }
+    ]
+  },
+  "1.014750": {
+    "short": "Tạm dừng trợ cấp thất nghiệp do chưa báo tìm việc",
+    "say": [
+      "Quên đi trình diện thất nghiệp",
+      "Trễ ngày báo tìm việc có bị cắt tiền không?",
+      "Bị tạm ngưng BHTN",
+      "Lỡ lịch hẹn trung tâm việc làm tháng này",
+      "Không lên ký thất nghiệp nên chưa thấy tiền",
+      "Bỏ một tháng thông báo tìm việc",
+      "Trợ cấp thất nghiệp bị treo do quên khai",
+      "Hôm qua là ngày hẹn thất nghiệp mà tôi quên",
+      "Không khai báo đúng hẹn bị dừng trợ cấp",
+      "Nhận quyết định tạm dừng tiền thất nghiệp",
+      "Quá ngày ký BHTN xử lý thế nào?",
+      "Thất nghiệp tháng này không báo tìm việc kịp",
+      "Lỡ hẹn khai báo đang thất nghiệp",
+      "Vì sao bị tạm ngưng lãnh tiền thất nghiệp?"
+    ],
+    "confuse": [
+      {
+        "code": "1.014751",
+        "why": "Đã thông báo trở lại thì xem tiếp tục hưởng."
+      },
+      {
+        "code": "1.014752",
+        "why": "Chấm dứt hưởng khác tạm dừng."
+      }
+    ]
+  },
+  "1.014752": {
+    "short": "Báo chấm dứt nhận trợ cấp thất nghiệp",
+    "say": [
+      "Có việc mới phải báo ngừng thất nghiệp",
+      "Đang lãnh BHTN thì ký hợp đồng mới",
+      "Xin dừng nhận tiền thất nghiệp",
+      "Báo đã tìm được việc ở đâu?",
+      "Sắp đi nghĩa vụ còn hưởng thất nghiệp được không?",
+      "Đi làm lại đóng BHXH muốn cắt trợ cấp thất nghiệp",
+      "Mẫu 17 chấm dứt BHTN",
+      "Đang nhận tiền thất nghiệp chuyển sang lãnh lương hưu",
+      "Tháng này có công ty đóng bảo hiểm phải báo trung tâm không?",
+      "Khi nào bị ngưng hẳn tiền thất nghiệp?",
+      "Tôi có việc rồi không muốn nhận TCTN nữa",
+      "Báo hết thất nghiệp online",
+      "Đi học dài hạn có phải dừng hưởng trợ cấp thất nghiệp?",
+      "Chậm báo có việc làm khi đang hưởng BHTN"
+    ],
+    "confuse": [
+      {
+        "code": "1.014750",
+        "why": "Tạm dừng do quên thông báo tìm việc là trường hợp khác."
+      }
+    ]
+  },
+  "1.014749": {
+    "short": "Báo tình hình tìm việc hằng tháng khi hưởng thất nghiệp",
+    "say": [
+      "Ký thất nghiệp hàng tháng",
+      "Đến hẹn trình diện BHTN",
+      "Khai báo tìm việc online",
+      "Đang lãnh tiền thất nghiệp phải báo gì mỗi tháng?",
+      "Mẫu 24 tìm kiếm việc làm",
+      "Nhận tháng thứ hai thất nghiệp khai thế nào?",
+      "Tôi chưa tìm được việc muốn thông báo theo lịch",
+      "Nộp phiếu tìm việc ở trung tâm nào?",
+      "Báo vẫn đang thất nghiệp trên mạng",
+      "Lịch lên ký nhận trợ cấp thất nghiệp",
+      "Thủ tục thông báo chưa có việc làm để hưởng tiếp",
+      "Hàng tháng xác nhận thất nghiệp ở đâu?",
+      "Khai quá trình xin việc khi nhận BHTN",
+      "Trình diện nhận tiền thất nghiêp lần hai"
+    ],
+    "confuse": [
+      {
+        "code": "1.014750",
+        "why": "Nếu lỡ hẹn xem trường hợp tạm dừng."
+      },
+      {
+        "code": "1.014752",
+        "why": "Đã có việc thuộc diện chấm dứt xem thông báo chấm dứt."
+      }
+    ]
+  },
+  "1.014746": {
+    "short": "Xin tư vấn, giới thiệu việc làm sau khi nghỉ việc",
+    "say": [
+      "Mất việc nhờ giới thiệu chỗ làm",
+      "Trung tâm dịch vụ việc làm giới thiệu việc mới",
+      "Tôi mới nghỉ công ty cần tìm việc khác",
+      "Đăng ký xin tư vấn nghề khi thất nghiệp",
+      "Nhờ tìm việc qua bảo hiểm thất nghiệp",
+      "Không có việc làm muốn được giới thiệu công việc",
+      "Nộp phiếu tư vấn việc làm ở đâu?",
+      "Bị cho thôi việc cần hỗ trợ tìm chỗ làm",
+      "Giới thiệu việc cho người đã đóng BHTN",
+      "Hết hợp đồng muốn gặp tư vấn viên tìm việc",
+      "Có dịch vụ tìm việc sau khi nghỉ làm không?",
+      "Đăng ký tìm việc tại trung tâm công",
+      "Mẫu 01 nhờ tư vấn việc làm",
+      "Tôi đang thất nghiệp muốn được kết nối tuyển dụng"
+    ],
+    "confuse": [
+      {
+        "code": "1.014749",
+        "why": "Thông báo tìm việc khi đang hưởng trợ cấp là việc khác."
+      }
+    ]
+  },
+  "1.014747": {
+    "short": "Xin hỗ trợ học nghề theo diện bảo hiểm thất nghiệp",
+    "say": [
+      "Đang lãnh thất nghiệp muốn học nghề",
+      "Hỗ trợ học nghề BHTN",
+      "Mất việc xin tiền học nghề",
+      "Học nghề miễn phí sau khi nghỉ công ty được không?",
+      "Trung tâm việc làm có hỗ trợ học nghề gì?",
+      "Xin đổi nghề bằng bảo hiểm thất nghiệp",
+      "Hồ sơ học nghề cho người thất nghiệp",
+      "Tôi bị cắt việc muốn học nâng tay nghề",
+      "Đăng ký khóa đào tạo khi đang nhận trợ cấp thất nghiệp",
+      "Được hỗ trợ học phí nghề sau thôi việc không?",
+      "Nhờ người nộp đơn học nghề thất nghiệp",
+      "Muốn dùng quyền lợi BHTN học nghề mới",
+      "Chỗ nhận hồ sơ học nghề sau khi mất việc",
+      "Thất nghiệp xin hỗ trợ nâng kỹ năng"
+    ],
+    "confuse": [
+      {
+        "code": "2.002821",
+        "why": "Lao động nông thôn, thanh niên xem thêm chương trình cấp xã."
+      }
+    ]
+  },
+  "1.014359": {
+    "short": "Xin tiền mai táng cho dân công hỏa tuyến",
+    "say": [
+      "Dân công hỏa tuyến mất có tiền đám tang không?",
+      "Ba từng đi dân công vừa qua đời",
+      "Mai táng phí quyết định 49",
+      "Xin tiền chôn cất dân công thời chống Mỹ",
+      "Bà đi dân công hỏa tuyến mất rồi",
+      "Trợ cấp tang lễ dân công phục vụ chiến đấu",
+      "Thân nhân dân công hỏa tuyến xin hỗ trợ hậu sự",
+      "Giấy tờ làm mai táng dân công chống Pháp",
+      "Phường nhận hồ sơ tiền tang diện 49 ở đâu?",
+      "Dân công phục vụ chiến tranh biên giới qua đời",
+      "Mẹ có giấy chứng nhận dân công nay mất được gì?",
+      "Tiền ma chay cho dân công hỏa tuyến",
+      "Hỗ trợ hỏa táng diện dân công làm nhiệm vụ quốc tế",
+      "Xin chi phí an táng người từng đi dân công"
+    ],
+    "confuse": [
+      {
+        "code": "1.013170",
+        "why": "Xin chứng nhận hoặc trợ cấp một lần dân công hỏa tuyến xem mục riêng."
+      }
+    ]
+  },
+  "1.014751": {
+    "short": "Nhận lại trợ cấp thất nghiệp sau khi bị tạm dừng",
+    "say": [
+      "Xin mở lại BHTN sau tạm ngưng",
+      "Bị dừng thất nghiệp giờ đã báo tìm việc",
+      "Lãnh tiếp tiền thất nghiệp sau khi lỡ hẹn",
+      "Hồ sơ hưởng lại TCTN bị tạm dừng",
+      "Báo lại tìm việc thì tháng sau được nhận tiền không?",
+      "Tạm ngừng trợ cấp còn hai tháng muốn nhận tiếp",
+      "Cách khôi phục tiền thất nghiệp",
+      "Tháng trước quên ký tháng này làm sao lãnh lại?",
+      "Đã trình diện lại trung tâm sau tạm dừng",
+      "Tiếp tục chi trả BHTN còn thời gian hưởng",
+      "Xin hủy tạm dừng trợ cấp vì đã thông báo lại",
+      "Đang tạm ngưng BHTN muốn khai để nhận lại",
+      "Khi nào được phục hồi tiền trợ cấp thất nghiệp?",
+      "Chưa hết thời gian hưởng bị dừng một tháng xin nhận tiếp"
+    ],
+    "confuse": [
+      {
+        "code": "1.014749",
+        "why": "Nếu vẫn đang hưởng bình thường thì xem thông báo tìm việc hằng tháng."
+      }
+    ]
+  },
+  "1.014748": {
+    "short": "Xin hưởng trợ cấp thất nghiệp",
+    "say": [
+      "Tôi vừa bị mất việc",
+      "Nghỉ làm muốn lãnh bảo hiểm thất nghiệp",
+      "Làm hồ sơ BHTN",
+      "Xin tiền thất nghiệp ở đâu?",
+      "Công ty cho thôi việc giờ hưởng trợ cấp thế nào?",
+      "Mới nghỉ công ty cần giấy gì để nhận thất nghiệp?",
+      "Rút bảo hiểm thất nghiệp",
+      "Đã chốt sổ muốn làm thất nghiệp",
+      "Nộp trợ cấp thất nghiệp online",
+      "Hết hợp đồng chưa có việc mới",
+      "Nghỉ việc hơn ba tháng còn kịp làm bảo hiểm không?",
+      "Đóng BHTN bao lâu mới được nhận tiền?",
+      "Làm đơn hưởng TCTN lần đầu",
+      "Tôi thất nghiệp rồi cần đăng ký nhận tiền",
+      "Mất quyết định thôi việc có hưởng thất nghiệp không?",
+      "Lãnh tiền thất nghiêp",
+      "Thôi việc tự nguyện có được nhận BHTN?",
+      "Xin hưởng thất nghiệp trễ hạn"
+    ],
+    "confuse": [
+      {
+        "code": "1.014749",
+        "why": "Đã có quyết định hưởng thì xem thông báo tìm việc hằng tháng."
+      },
+      {
+        "code": "1.014753",
+        "why": "Đang hưởng muốn chuyển tỉnh có thủ tục riêng."
+      }
+    ]
+  }
+}

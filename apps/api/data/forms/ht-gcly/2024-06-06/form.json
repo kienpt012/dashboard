@@ -1,0 +1,1275 @@
+{
+  "id": "ht-gcly",
+  "version": "2024-06-06",
+  "title": "Tờ khai ghi chú ly hôn",
+  "number": "Tờ khai số 9",
+  "issuedBy": {
+    "code": "04/2024/TT-BTP",
+    "annex": "Phụ lục 5",
+    "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-04-2024-tt-btp-42054.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRhIoshbSM3VdEUWXXBZwz9zu3KfDTiY5ocHP975ifHg1psDU2Hu1pRraKHbuG6OYGzsjhZQeult9J-F4S1ssx-A~~&file_name=2024_739+%2b+740_04-2024-TT-BTP.doc",
+    "date": "2024-06-06"
+  },
+  "validFrom": "2024-06-06",
+  "validTo": null,
+  "files": {
+    "source": "358c58b3a91a00858aedebfa91e372c223034139c3a0c5506a956041798b2e46",
+    "template": "929111bdb7690f47d506b9233a2f1f7c0758c6f6b21cf655138789e7f912b75e"
+  },
+  "uses": [
+    {
+      "procedure": "2.000554",
+      "title": "Thủ tục ghi vào Sổ hộ tịch việc ly hôn, hủy việc kết hôn của công dân Việt Nam đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài",
+      "row": "- Tờ khai ghi chú ly hôn theo mẫu (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp hoặc gửi hồ sơ qua hệ thống bưu chính);"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người yêu cầu",
+      "card": true,
+      "primary": true,
+      "scope": "civil"
+    },
+    {
+      "key": "subject",
+      "label": "Người được ghi chú",
+      "card": true,
+      "share": {
+        "when": {
+          "eq": [
+            "own",
+            "Có"
+          ]
+        },
+        "fields": {
+          "subjectName": "selfName",
+          "subjectDate": "selfDate",
+          "subjectPaper": "selfPaper",
+          "subjectId": "selfId",
+          "subjectPaperName": "selfPaperName",
+          "subjectNumber": "selfNumber",
+          "subjectIssued": "selfIssued",
+          "subjectPlace": "selfPlace",
+          "subjectHome": "selfHome"
+        }
+      },
+      "scope": "civilGender"
+    },
+    {
+      "key": "spouse",
+      "label": "Vợ hoặc chồng cũ",
+      "card": true,
+      "scope": "civilGender"
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Việc đề nghị ghi chú",
+      "note": "Đã nhiều lần ly hôn hoặc hủy việc kết hôn thì chỉ ghi chú lần gần nhất (khoản 2 Điều 37 Nghị định 123/2015/NĐ-CP).",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Việc đã giải quyết ở nước ngoài",
+          "kind": "choice",
+          "choices": [
+            "Ly hôn",
+            "Hủy việc kết hôn"
+          ],
+          "required": true
+        },
+        {
+          "key": "own",
+          "label": "Người yêu cầu ghi chú cho chính mình?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "relation",
+          "label": "Quan hệ với người được ghi chú",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "own",
+              "Không"
+            ]
+          },
+          "hint": "Ví dụ Mẹ đẻ, Người được ủy quyền."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Người yêu cầu",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "selfPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "selfNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "selfIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "selfPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "subject",
+      "title": "Người được ghi chú",
+      "person": "subject",
+      "fields": [
+        {
+          "key": "subjectName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "subjectDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "subjectPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "subjectId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "subjectPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "subjectPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "subjectPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "subjectNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "subjectIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "subjectPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "subjectPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "subjectPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "subjectGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true,
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "subjectNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "subjectEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "subjectNation",
+              "Việt Nam"
+            ]
+          },
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "subjectHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Nơi cư trú và nơi kết hôn trước đây",
+      "fields": [
+        {
+          "key": "exitHome",
+          "label": "Nơi cư trú trước khi xuất cảnh",
+          "kind": "address",
+          "wide": true,
+          "hint": "Để trống nếu chưa từng ra nước ngoài cư trú."
+        },
+        {
+          "key": "married",
+          "label": "Nơi đăng ký kết hôn trước đây",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi như trên giấy chứng nhận kết hôn, ví dụ UBND phường Lái Thiêu."
+        }
+      ]
+    },
+    {
+      "id": "spouse",
+      "title": "Vợ hoặc chồng cũ",
+      "person": "spouse",
+      "fields": [
+        {
+          "key": "spouseName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "spouseDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "spousePaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác",
+            "Không rõ giấy tờ"
+          ],
+          "required": true,
+          "hint": "Không còn thông tin thì chọn Không rõ giấy tờ."
+        },
+        {
+          "key": "spouseId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "spousePaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác",
+                  "Không rõ giấy tờ"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "spousePaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "spousePaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "spouseNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "spousePaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "spouseIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "spousePaper",
+                [
+                  "Số định danh cá nhân",
+                  "Không rõ giấy tờ"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "spousePlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "spousePaper",
+                [
+                  "Số định danh cá nhân",
+                  "Không rõ giấy tờ"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "spouseGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true,
+          "when": {
+            "in": [
+              "spousePaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không rõ giấy tờ"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "spouseNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "spousePaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không rõ giấy tờ"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "spouseEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "spouseNation",
+              "Việt Nam"
+            ]
+          },
+          "when": {
+            "in": [
+              "spousePaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không rõ giấy tờ"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        }
+      ]
+    },
+    {
+      "id": "decree",
+      "title": "Giấy tờ ly hôn hoặc hủy việc kết hôn",
+      "fields": [
+        {
+          "key": "doc",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Bản án",
+            "Quyết định",
+            "Văn bản thỏa thuận",
+            "Giấy tờ khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "docName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "doc",
+              "Giấy tờ khác"
+            ]
+          }
+        },
+        {
+          "key": "decreeNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "hint": "Để trống nếu giấy tờ không ghi số."
+        },
+        {
+          "key": "decreeDate",
+          "label": "Ngày cấp",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "decreeBy",
+          "label": "Cơ quan nước ngoài đã giải quyết",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên cơ quan và tên nước."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người yêu cầu ký và ghi rõ họ, chữ đệm, tên trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "copy",
+          "label": "Có xin cấp bản sao trích lục không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "copyCount",
+          "label": "Số lượng bản sao",
+          "kind": "count",
+          "required": true,
+          "when": {
+            "eq": [
+              "copy",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "selfIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "selfIssued",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "subjectIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "subjectIssued",
+            "subjectDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "spouseIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "spouseIssued",
+            "spouseDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "decreeDate",
+      "unless": {
+        "not": {
+          "before": [
+            "decreeDate",
+            "subjectDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh của người được ghi chú."
+    },
+    {
+      "field": "decreeDate",
+      "unless": {
+        "not": {
+          "before": [
+            "decreeDate",
+            "spouseDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh của vợ hoặc chồng cũ."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "decreeDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày cấp giấy tờ."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency"
+    },
+    "selfName": {
+      "text": "selfName"
+    },
+    "selfDate": {
+      "date": "selfDate"
+    },
+    "selfHome": {
+      "text": "selfHome"
+    },
+    "selfPaper": {
+      "join": [
+        {
+          "text": "selfPaper",
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "selfPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "selfId"
+        },
+        {
+          "text": "selfNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "selfPlace"
+            }
+          ],
+          "when": {
+            "filled": "selfPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "selfIssued"
+            }
+          ],
+          "when": {
+            "filled": "selfIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "selfPaper"
+      }
+    },
+    "relation": {
+      "join": [
+        {
+          "text": "relation"
+        },
+        {
+          "join": [
+            "Bản thân"
+          ],
+          "when": {
+            "eq": [
+              "own",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    "work": {
+      "join": [
+        {
+          "join": [
+            "ly hôn"
+          ],
+          "when": {
+            "eq": [
+              "kind",
+              "Ly hôn"
+            ]
+          }
+        },
+        {
+          "join": [
+            "hủy việc kết hôn"
+          ],
+          "when": {
+            "eq": [
+              "kind",
+              "Hủy việc kết hôn"
+            ]
+          }
+        }
+      ],
+      "blank": "....................................................."
+    },
+    "subjectName": {
+      "text": "subjectName"
+    },
+    "subjectDate": {
+      "date": "subjectDate"
+    },
+    "subjectHome": {
+      "text": "subjectHome"
+    },
+    "subjectPaper": {
+      "join": [
+        {
+          "text": "subjectPaper",
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "subjectPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "subjectPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "subjectId"
+        },
+        {
+          "text": "subjectNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "subjectPlace"
+            }
+          ],
+          "when": {
+            "filled": "subjectPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "subjectIssued"
+            }
+          ],
+          "when": {
+            "filled": "subjectIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "subjectPaper"
+      }
+    },
+    "subjectGender": {
+      "text": "subjectGender"
+    },
+    "subjectEthnic": {
+      "text": "subjectEthnic"
+    },
+    "subjectNation": {
+      "text": "subjectNation"
+    },
+    "exitHome": {
+      "text": "exitHome"
+    },
+    "married": {
+      "text": "married"
+    },
+    "done": {
+      "join": [
+        {
+          "join": [
+            "ly hôn"
+          ],
+          "when": {
+            "eq": [
+              "kind",
+              "Ly hôn"
+            ]
+          }
+        },
+        {
+          "join": [
+            "hủy việc kết hôn"
+          ],
+          "when": {
+            "eq": [
+              "kind",
+              "Hủy việc kết hôn"
+            ]
+          }
+        }
+      ],
+      "blank": "......................................................."
+    },
+    "spouseName": {
+      "text": "spouseName"
+    },
+    "spouseDate": {
+      "date": "spouseDate"
+    },
+    "spousePaper": {
+      "join": [
+        {
+          "text": "spousePaper",
+          "when": {
+            "in": [
+              "spousePaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "spousePaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "spousePaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "spousePaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "spouseId"
+        },
+        {
+          "text": "spouseNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "spousePlace"
+            }
+          ],
+          "when": {
+            "filled": "spousePlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "spouseIssued"
+            }
+          ],
+          "when": {
+            "filled": "spouseIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "spousePaper"
+      }
+    },
+    "spouseGender": {
+      "text": "spouseGender"
+    },
+    "spouseEthnic": {
+      "text": "spouseEthnic"
+    },
+    "spouseNation": {
+      "text": "spouseNation"
+    },
+    "decree": {
+      "join": [
+        {
+          "join": [
+            {
+              "join": [
+                "Bản án"
+              ],
+              "when": {
+                "eq": [
+                  "doc",
+                  "Bản án"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Quyết định"
+              ],
+              "when": {
+                "eq": [
+                  "doc",
+                  "Quyết định"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Văn bản thỏa thuận"
+              ],
+              "when": {
+                "eq": [
+                  "doc",
+                  "Văn bản thỏa thuận"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "text": "docName"
+        }
+      ]
+    },
+    "decreeNumber": {
+      "text": "decreeNumber",
+      "blank": "................................................................."
+    },
+    "decreeBy": {
+      "text": "decreeBy"
+    },
+    "decreeDay": {
+      "datePart": [
+        "decreeDate",
+        "day"
+      ],
+      "blank": "........."
+    },
+    "decreeMonth": {
+      "datePart": [
+        "decreeDate",
+        "month"
+      ],
+      "blank": "........"
+    },
+    "decreeYear": {
+      "datePart": [
+        "decreeDate",
+        "year"
+      ]
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": ".............."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "......"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "....."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "......."
+    },
+    "copyYes": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyNo": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyCount": {
+      "text": "copyCount",
+      "blank": "......."
+    }
+  }
+}

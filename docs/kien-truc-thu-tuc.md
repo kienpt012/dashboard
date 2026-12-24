@@ -1,0 +1,267 @@
+# Kiến trúc phần thủ tục hành chính
+
+Cách thực hiện các quy tắc trong [nghiệp vụ thủ tục hành chính](nghiep-vu-thu-tuc-hanh-chinh.md). Mã quy tắc (QT, TK, DL,
+HD, AT) dẫn về tài liệu đó.
+
+## 1. Bốn lớp dữ liệu
+
+```
+Cơ sở dữ liệu quốc gia ──► 1. Bản công bố     gốc trong ảnh + thay đổi trong CSDL
+Quy tắc và người rà    ──► 2. Lớp của phường  phạm vi, nơi nhận, thẻ tóm tắt, cách gọi, việc cần làm
+Công báo (tệp Word)    ──► 3. Mẫu tờ khai     tệp gốc + khai báo ô, theo phiên bản
+Công báo, Cổng văn bản ──► 4. Văn bản         kho gốc + văn bản mới, sổ theo dõi số thiếu
+                                   │
+                                   ▼
+                    Bản hiển thị dựng trong bộ nhớ, thay nguyên khối
+```
+
+Mỗi lớp gồm **phần gốc** đóng trong ảnh Docker và **phần thay đổi** trong PostgreSQL. API đọc phần gốc, phủ phần thay đổi rồi
+dựng bản hiển thị. Nhờ vậy:
+
+- máy mới hoặc CSDL trống vẫn chạy được ngay bằng phần gốc;
+- cập nhật không phải dựng lại ảnh, không ghi vào hệ thống tệp của container;
+- quay lại bản trước chỉ là đổi con trỏ trong CSDL; sao lưu CSDL là sao lưu đủ phần của phường;
+- dựng lại ảnh với phần gốc mới hơn thì thay đổi cũ hơn phần gốc tự bị bỏ qua (so `fetchedAt`).
+
+Bộ đếm `ProcedureRevision` tăng sau mỗi lần cập nhật hoặc công bố. Mỗi tiến trình API kiểm bộ đếm 15 giây một lần, dựng bản
+mới bên cạnh rồi mới thay, yêu cầu đang chạy không bị ảnh hưởng.
+
+## 2. Cơ sở dữ liệu
+
+| Bảng | Nội dung | Ràng buộc |
+| --- | --- | --- |
+| `ProcedureVersion` | Bản công bố khác phần gốc: mã, dấu băm, chi tiết, ngày lấy, đang dùng, vắng khỏi nguồn từ khi nào | duy nhất (mã, dấu băm) |
+| `ProcedureWard` | Lớp của phường cho một mã: nơi nhận, căn cứ nơi nhận, thẻ tóm tắt bổ sung, cách gọi, ghi chú, dấu băm đã rà, trạng thái nháp hoặc công bố, người soạn, người công bố | khoá chính là mã; `version` chống ghi đè |
+| `ProcedureWardVersion` | Các bản đã công bố của lớp phường: số bản, nội dung, dấu băm đã rà, người soạn, người công bố, quay lại từ bản nào, lý do | khoá chính (mã, số bản) |
+| `ProcedureFormState` | Trạng thái một phiên bản mẫu: đang dùng, khoá, chờ rà; lý do | duy nhất (mẫu, phiên bản) |
+| `ProcedureChange` | Thay đổi phát hiện: mã, từ băm, đến băm, mức, các mục đổi, trạng thái, hạn, người xử lý, kết luận | chỉ mục (trạng thái, mức, hạn) |
+| `ProcedureSyncRun` | Một lượt lấy của một nguồn: bắt đầu, kết thúc, kết quả, số liệt kê, số tải, số đổi, số lỗi, mã lỗi | chỉ mục (nguồn, bắt đầu) |
+| `LegalNotice` | Văn bản mới: nguồn, số hiệu, tên, ngày ban hành, ngày hiệu lực, tình trạng, địa chỉ, tệp, băm, văn bản bị tác động | duy nhất (nguồn, mã ở nguồn) |
+| `LegalGap` | Số còn thiếu: loại, năm, số, trạng thái theo dõi, ghi chú | khoá chính (loại, năm, số) |
+| `ProcedureDemand` | Số lượt theo ngày: loại, mã, số đếm | khoá chính (ngày, loại, mã) |
+| `ProcedureReport` | Báo nội dung chưa đúng: mã, mục, lý do, ghi chú, trạng thái, người xử lý, ghi chú xử lý | giới hạn theo địa chỉ, không lưu địa chỉ |
+
+Mọi thao tác ghi theo quy ước chung của API: giao dịch `Serializable`, khoá `version`, `audit()` trong cùng giao dịch, lỗi tranh
+chấp trả 409 bằng tiếng Việt.
+
+## 3. Thẻ tóm tắt
+
+Dựng từ bản công bố bằng quy tắc cố định, không sinh văn bản tự do. Mỗi ô mang `source` chỉ mục nguồn.
+
+| Ô | Lấy từ | Khi nguồn trống |
+| --- | --- | --- |
+| Nộp ở đâu | Lớp của phường (QT-04) | "Hỏi tại Trung tâm Phục vụ hành chính công phường" |
+| Cần giấy tờ gì | `dossiers`, chia ba nhóm (QT-06) | Hiện nguyên danh sách |
+| Bao lâu | `methods[].time`, `methods[].description`; sau đó câu có thời hạn trong `steps` | "Hỏi tại quầy" |
+| Bao nhiêu tiền | `methods[].fees` theo cách nộp; bảng phí của phường (QT-09) | "Hỏi tại quầy" |
+| Nộp qua mạng | Có cách nộp "Trực tuyến" thì dẫn đúng trang của thủ tục | Không hiện nút |
+
+Người rà bổ sung được từng ô; ô do phường bổ sung có nhãn riêng. Khi băm của bản công bố khác băm đã rà, các ô bổ sung ẩn đi
+và trang ghi "đang cập nhật".
+
+### Phường sửa nội dung
+
+- **Phần sửa được**: tên gọi ngắn, cách gọi, dễ nhầm, nơi nộp, khi nào làm, thời hạn, lệ phí. Mục không sửa giữ theo `data/ward`;
+  thời hạn, lệ phí đặt `null` là bỏ mức bổ sung và dùng bản công bố.
+- **Kiểm nội dung** (`procedure-ward-check.ts`) khi lưu và lần nữa khi công bố: số âm, thời hạn quá hai năm, mức tiền sai cách ghi,
+  văn bản không có trong kho, đã hết hoặc chưa có hiệu lực, câu trích không có trong văn bản, số giấy tờ và số điện thoại. Số hiệu, tên,
+  ngày hết hiệu lực của căn cứ lấy từ kho luật, không nhận từ người gửi.
+- **Công bố**: người duyệt khác người soạn; bản công bố của thủ tục đổi sau khi soạn thì phải lưu lại bản nháp. Quay lại bản cũ tạo số
+  bản mới, giữ bản nháp đang soạn; bản số 0 là dữ liệu gốc.
+- **Nạp lại**: công bố và quay lại đều tăng `ProcedureRevision`. Tiến trình nhận yêu cầu nạp lại ngay, tiến trình khác kiểm 15 giây một
+  lần. Câu mới được nhúng véc-tơ lúc nạp; mô hình chưa sẵn sàng thì câu đó tìm bằng từ khoá và mỗi phút thử nhúng lại.
+
+## 4. Tìm kiếm
+
+1. **Chuẩn hoá**: bỏ dấu, viết tắt, lỗi gõ, từ địa phương.
+2. **Lọc phạm vi** (QT-03) trước khi xếp hạng.
+3. **Hai cách tìm chạy song song** trên cùng tập câu (tên chính thức, tên ngắn, cách gọi đời thường, việc cần làm):
+   - từ khoá BM25 với từ đơn và cặp từ;
+   - theo nghĩa bằng `bge-m3`; véc-tơ của các câu tính sẵn, đóng gói dạng số nguyên 8 bit; chỉ câu hỏi được mã hoá lúc chạy.
+4. **Gộp thứ hạng** bằng RRF; câu cùng một thủ tục cộng dồn có giảm dần.
+5. **Không chắc thì hỏi lại** (QT-16): hai thủ tục đầu nằm trong danh sách dễ nhầm thì hiện câu phân biệt; điểm dưới ngưỡng thì
+   hiện nhóm việc.
+6. Toàn bộ danh mục vẫn tìm được ở mục "Thủ tục khác" bằng bộ tìm sẵn có.
+
+Không có Ollama hoặc quá 400 ms thì chỉ dùng từ khoá; kết quả vẫn ra. Cấu hình được chọn bằng số đo trên bộ câu hỏi giữ
+riêng, ghi ở mục 9.
+
+Cấu hình đang dùng nằm ở `TUNING` trong `apps/api/src/procedure-ward.ts`, do `npm run ward:tune -- --write` chọn bằng cách che từng câu
+mẫu, không dùng bộ câu hỏi đánh giá. Kết quả trả về kèm `match`: `sure` là khớp chắc, `near` là các thủ tục gần nhất, `none` là không có.
+Thủ tục chưa có câu mẫu dùng câu hỏi sinh sẵn trong `questions.json`; các câu này chỉ để tìm, không hiển thị. Nhờ đó nhóm ít gặp tăng từ
+7% lên 50% đúng ngay, đổi lại nhóm thường gặp giảm từ 89% còn 87%.
+
+Sửa dữ liệu trong `apps/api/data/ward` thì chạy lần lượt `ward:scope`, `ward:questions`, `ward:vectors`, `ward:tune -- --write`, `test:ward`.
+
+## 5. Mẫu tờ khai dạng khai báo
+
+Mỗi mẫu một thư mục `apps/api/data/forms/<mã mẫu>/<ngày hiệu lực>/`:
+
+| Tệp | Nội dung |
+| --- | --- |
+| `source.*` | Trang mẫu trích nguyên chữ từ tệp Công báo hoặc cổng của cơ quan ban hành, bỏ đầu trang Công báo |
+| `template.docx` | Trang mẫu đã đặt khoá `{{…}}` vào chỗ chấm; chữ của mẫu không đổi |
+| `form.json` | Khai báo |
+| `samples.json` | Ít nhất hai bộ dữ liệu giả để kiểm thử và in thử |
+
+```jsonc
+{
+  "id": "hkd-1", "version": "2025-07-01",
+  "title": "Giấy đề nghị đăng ký hộ kinh doanh", "number": "Mẫu số 1",
+  "issuedBy": { "code": "68/2025/TT-BTC", "annex": "Phụ lục II", "url": "https://congbao.chinhphu.vn/…" },
+  "validFrom": "2025-07-01", "validTo": null,
+  "files": { "source": "<sha256>", "template": "<sha256>" },
+  "uses": [{ "procedure": "1.001612", "title": "Đăng ký thành lập hộ kinh doanh", "row": "Giấy đề nghị đăng ký hộ kinh doanh theo Mẫu số 1, …" }],
+  "people": [{ "key": "owner", "label": "Chủ hộ kinh doanh", "card": true, "primary": true }],
+  "sections": [{
+    "id": "owner", "title": "Chủ hộ kinh doanh", "person": "owner",
+    "fields": [
+      { "key": "ownerName", "label": "Họ và tên", "kind": "name", "required": true },
+      { "key": "ownerIssued", "label": "Ngày cấp", "kind": "date", "when": { "filled": "ownerId" } }
+    ]
+  }],
+  "checks": [{ "field": "ownerDate", "unless": { "ageAtLeast": ["ownerDate", 18] }, "message": "…" }],
+  "fill": { "ownerNameUpper": { "upper": "ownerName" }, "male": { "tick": { "eq": ["ownerGender", "Nam"] } } }
+}
+```
+
+- Điều kiện: `eq`, `in`, `filled`, `before`, `ageAtLeast`, `atLeast`, `all`, `any`, `not`. Hàm điền: `text`, `upper`, `date`, `dateText`,
+  `dateWords`, `datePart`, `namePart`, `digits`, `money`, `moneyWords`, `tick`, `join`, `from`, `index`. Không có biểu thức tự do, không `eval`.
+- Loại ô: `text`, `name`, `long`, `date`, `month`, `year`, `time`, `id`, `phone`, `email`, `count`, `money`, `choice`, `address`.
+  `month` lưu `2020-07`, in `07/2020` bằng hàm `date`; `year` lưu bốn chữ số.
+- `{"atLeast": ["income", 1500000]}` so sánh số của ô `money` hoặc `count`. Ô trống coi như chưa đạt.
+- `"partial": true` cho ô `date` nhận thêm tháng, năm hoặc chỉ năm (lưu `1950-02`, `1950`), dùng cho ngày sinh trên giấy tờ
+  cũ. Hàm `date` in `02/1950` hoặc `1950`; `datePart` để nguyên chỗ trống của mẫu ở phần không có. `share` chỉ nối hai ô
+  ngày có cùng cờ này.
+- `namePart` tách họ với chữ đệm và tên khi mẫu có hai chỗ ghi, họ lấy một chữ đầu hoặc số chữ người khai chọn cho họ ghép.
+- `ageAtLeast` và `before` chỉ kết luận khi mọi ngày có thể đều cho cùng kết quả. Chưa kết luận được thì ô hoặc mục phụ
+  thuộc vẫn hiện nhưng không bắt buộc, `checks` không báo sai. Nghị định 335/2026/NĐ-CP và 176/2025/NĐ-CP không quy định cách
+  tính tuổi khi chỉ có năm sinh nên trang điền không tự lấy ngày 01 tháng 01.
+- `people[].scope` là phần thông tin lấy từ thẻ căn cước, luôn có họ tên và số định danh:
+
+  | Phạm vi | Ngày sinh | Giới tính | Ngày cấp | Địa chỉ |
+  | --- | --- | --- | --- | --- |
+  | `owner` | | | | |
+  | `birth` | có | | | |
+  | `address` | | | | có |
+  | `issued` | | | có | có |
+  | `parent` | có | | có | có |
+  | `resident` (mặc định) | có | có | | |
+  | `passport` | có | có | | có |
+  | `civil` | có | | có | |
+  | `civilGender` | có | có | có | |
+  | `all` | có | có | có | có |
+
+  Chọn phạm vi hẹp nhất đủ cho các ô của người đó.
+- Mục lặp (thành viên, người cùng đi) khai bằng `repeat` có số tối đa theo mẫu.
+- `people[].list` tách các danh sách người. Chỉ báo trùng số định danh trong cùng một danh sách, vì chủ hộ cũ vẫn có thể
+  nằm trong danh sách thành viên sau khi thay đổi. `share` dùng lại thông tin của người đã khai.
+- `collapsed` là mục hiếm gặp, trang điền gập sẵn.
+- `row` là toàn văn dòng giấy tờ trong bản công bố, không kể gạch đầu dòng, chữ hoa và khoảng trắng. Trong một trường hợp
+  mà không khớp đúng một dòng thì mẫu bị khoá (TK-07).
+- API chỉ trả mẫu đang dùng. Trình duyệt tải khai báo và tệp mẫu, điền tại chỗ (TK-03).
+- Bản điền so được với mẫu gốc: bỏ các giá trị đã điền thì chữ còn lại phải trùng tệp gốc (TK-02).
+- Trang điền dùng chung cho mẫu khai báo và mười mẫu ánh xạ bằng mã, khác nhau ở bộ nối trong `forms/editor.ts`. Tệp `.hoso`
+  ghi thêm mã và phiên bản của mẫu khai báo; mẫu đổi phiên bản thì không mở lại bản nháp cũ.
+
+Các mẫu hộ kinh doanh dựng bằng `scripts/forms/business/template.py` (Python có lxml) từ tệp Công báo do `npm run forms:fetch`
+tải về. `forms:fetch` không ghi đè tệp đã có. Sau khi sửa khai báo hoặc tập lệnh dựng, chạy lại tập lệnh để cập nhật mã băm,
+rồi `npm run forms:fill -- <thư mục>` để in thử. `npm run qa:forms` điền trọn từng mẫu trên trình duyệt ở cổng 4181 và kiểm
+tra dữ liệu không rời trang.
+
+## 6. Cập nhật
+
+`apps/api/src/procedure-updates/`: mỗi nguồn một bộ đọc trả về cùng một dạng; phần so sánh, xếp mức, ghi CSDL dùng chung.
+
+| Nguồn | Nhịp | Cách đọc |
+| --- | --- | --- |
+| Cơ sở dữ liệu quốc gia về thủ tục hành chính | 01:30 hằng ngày | Danh sách theo trang; chi tiết của mã mới, mã đổi, mã thiết yếu; một phần bảy còn lại |
+| Công báo Chính phủ | 6 giờ một lần | RSS văn bản mới và số công báo; trang chi tiết; tệp Word để lấy phần chữ |
+| Công báo Thành phố | 6 giờ một lần | RSS số công báo; danh sách theo cơ quan ban hành; trang chi tiết có tình trạng; tệp PDF để lấy phần chữ |
+| Cổng văn bản Chính phủ | hằng ngày | Danh sách, so theo mã văn bản; trang chi tiết có ngày hiệu lực |
+
+- **Chuẩn hoá trước khi băm**: bỏ `fetchedAt`, mã nội bộ, khoảng trắng, thứ tự không có nghĩa.
+- **So từng mục**: giấy tờ, thời hạn, phí, cách nộp, nơi nhận, trình tự, điều kiện, kết quả, mẫu, căn cứ, tên, trạng thái.
+- **Xếp mức** theo bảng ở mục 6.3 của tài liệu nghiệp vụ; thủ tục thiết yếu là thủ tục có trong lớp của phường.
+- **Chốt an toàn**: danh sách giảm hơn 5%, chi tiết lỗi hơn 3%, thiếu trường bắt buộc thì dừng, không áp dụng phần đã lấy.
+- **Nhịp đọc**: tối đa 2 yêu cầu mỗi giây mỗi nguồn, thời gian chờ 20 giây, thử lại có giãn cách, theo `Retry-After`. Chỉ gọi máy
+  chủ trong danh sách cho phép, kiểm lại sau mỗi lần chuyển hướng; tệp tải về giới hạn dung lượng và kiểm đúng loại.
+- **Khoá chạy**: một lượt cho mỗi nguồn trong toàn hệ thống; lượt bị ngắt được đóng khi khởi động lại.
+- **Đếm số văn bản**: với nghị định, thông tư từng bộ, quyết định của Thủ tướng và của UBND Thành phố, liệt kê số từ 1 đến số lớn
+  nhất đã thấy trong năm và ghi số còn thiếu.
+
+### Văn bản
+
+- **Đọc phần mới, quét dần phần thiếu**: mỗi lượt đọc danh sách mới trước. Lượt đầu, và mỗi tuần khi còn số thiếu, đọc thêm danh
+  sách từ mới về đầu năm, tối đa 40 trang và 150 trang chi tiết mỗi lượt. Chỗ đang đọc nằm ở `ProcedureSyncRun.cursor`; lượt sau
+  đọc tiếp. Văn bản kho gốc đã có thì không tải lại. Quý I quét cả năm trước.
+- **Ghi một lần**: đọc xong cả lượt mới mở giao dịch ghi văn bản, số thiếu, việc rà và bộ đếm. Bị cắt giữa chừng thì không có gì
+  được ghi; lượt sau đọc lại từ chỗ của lượt thành công gần nhất. Trang lẻ bị lỗi được thử lại ở các lượt sau, tối đa 5 lần.
+  Máy chủ tệp báo lỗi thì văn bản vẫn được ghi, thiếu phần chữ, và tệp được lấy lại theo cùng cách.
+- **Tra cứu thấy ngay**: `LawLibrary` dựng phần thêm từ bảng `LegalNotice` ở một luồng riêng khi `ProcedureRevision` tăng (kiểm 15
+  giây một lần), dựng xong mới thay cả khối. Bản cũ vẫn trả lời trong lúc dựng. Mã `cb-` là Công báo Chính phủ, `tp-` là Công báo
+  Thành phố, `cp-` là Cổng văn bản. Trùng số hiệu thì gộp vào mục đã có, giữ phần chữ sẵn có, thiếu mới lấy phần chữ của nguồn
+  mới kèm liên kết và ngày lấy của nguồn đó. Không có CSDL thì chỉ dùng kho gốc.
+- **Quan hệ văn bản** (`relations.ts`): lấy từ tên và điều khoản thi hành. Bãi bỏ một phần, hoặc câu không rõ phạm vi, ghi là cần
+  kiểm (`CHECK`). Văn bản hợp nhất không sinh quan hệ.
+- **Mở việc rà** (`changes.ts`): mỗi thủ tục có tối đa một việc đang mở do văn bản, phần mới được gộp vào. Văn bản đã có trong căn
+  cứ của thủ tục, hoặc đã nêu trong `issuedBy` của mẫu, thì bỏ qua. Việc đã đóng không mở lại vì cùng một lý do.
+
+| Tác động | Mức | Hạn |
+| --- | --- | --- |
+| Văn bản ban hành mẫu bị thay thế, bãi bỏ và văn bản mới đã có hiệu lực | Khoá | 1 ngày làm việc |
+| Văn bản ban hành mẫu bị thay thế, bãi bỏ từ một ngày sắp tới | Rà gấp, tới ngày đó chuyển thành Khoá | 2 ngày làm việc |
+| Căn cứ của thủ tục trong lớp của phường bị sửa đổi, thay thế, bãi bỏ | Rà gấp | 2 ngày làm việc |
+| Sửa đổi văn bản ban hành mẫu, bãi bỏ một phần, chưa rõ ngày hiệu lực | Xác minh | 2 ngày làm việc |
+
+- **Khoá mẫu theo việc rà**: tác động mức Khoá hoặc Rà gấp vào văn bản ban hành mẫu chuyển mẫu sang chờ rà soát trong cùng giao dịch
+  mở việc rà; người dân thấy lý do thay nút điền từ yêu cầu kế tiếp. Kết luận việc rà không tự mở mẫu: người duyệt mở riêng, chỉ
+  khi mọi việc rà chạm mẫu đã có kết luận. Mẫu đã mở lại chỉ ngừng khi có văn bản khác, hoặc khi việc Rà gấp tới ngày hiệu lực.
+- **Ngày làm việc** (`workdays.ts`): bỏ thứ Bảy, Chủ nhật, 01/01, 30/4, 01/5, 02/9. Tết Âm lịch, Giỗ Tổ, ngày liền kề Quốc khánh, nghỉ
+  bù khai ở `PROCEDURE_HOLIDAYS`; ngày làm bù khai ở `PROCEDURE_WORKDAYS`.
+
+## 7. API
+
+Công khai, không đăng nhập, có giới hạn lượt gọi:
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `POST /public/procedures/search` | Kết quả kèm `event`, `clarify`, `confident` |
+| `GET /public/procedures/:id` | Thêm `ward` (nơi nhận, thẻ tóm tắt, ghi chú), `forms`, `upcoming`, `reviewing` |
+| `GET /public/procedures/events` | Việc cần làm |
+| `GET /public/procedures/forms/:id` và `/template` | Khai báo và tệp mẫu đang dùng |
+| `POST /public/procedures/reports` | Báo nội dung chưa đúng |
+
+Nội bộ, dưới `/procedure-admin`, `JwtAuthGuard` và `RolesGuard`:
+
+| Đường dẫn | Vai trò |
+| --- | --- |
+| `GET changes`, `GET changes/:id`, `GET forms`, `GET runs`, `GET gaps` | `procedures:read`: Chuyên viên, Văn thư, Trưởng phòng, Lãnh đạo, Quản trị |
+| `POST changes/:id/approve`, `POST changes/:id/reject` | `procedures:review`: Trưởng phòng, Lãnh đạo, Quản trị |
+| `GET wards`, `GET wards/:code`, `PUT wards/:code` | `procedures:read` |
+| `POST wards/:code/publish`, `POST wards/:code/restore` | `procedures:review`; người công bố khác người soạn |
+| `GET reports`, `POST reports/:id/resolve` | `procedures:read` |
+| `POST forms/:id/state` | `procedures:review` |
+| `POST runs`, `POST versions/:id/restore` | Quản trị |
+| `PATCH gaps`, `GET demand` | Văn thư, Trưởng phòng, Lãnh đạo, Quản trị |
+
+## 8. Màn hình
+
+- **Trang chính** `/thu-tuc`: ô tìm, việc cần làm, thủ tục hay làm. Kết quả hiện nơi nộp ngay trên dòng.
+- **Trang thủ tục**: thẻ tóm tắt đứng đầu; dưới là chọn trường hợp, giấy tờ, tờ khai. Câu hỏi về người đi nộp thay chỉ hiện khi
+  người dân chọn "Tôi làm thay người khác".
+- **Trang việc cần làm** `/thu-tuc/viec/:id`: các bước theo thứ tự, mỗi bước một nơi nộp.
+- **Chế độ tại quầy** `?tai-quay`: chữ lớn, in phiếu, xóa phiên sau 3 phút không thao tác.
+- **Rà soát thủ tục** `/admin/ra-soat-thu-tuc` (nội bộ, mã ND-03), thẻ chọn bằng `?muc=`: việc cần rà theo hạn (`id` mở một việc) và
+  so từng mục; `to-khai` khoá, mở mẫu; `phuong` nội dung của phường (`ma` mở một thủ tục); `nguon` lần cập nhật và số văn bản thiếu;
+  `bao-sai` nội dung người dân báo. Lỗi 409 giữ nguyên phần đang nhập và hiện nút tải lại. Nhu cầu người dân chưa có trên màn hình.
+
+## 9. Kiểm thử
+
+| Lớp | Cách kiểm |
+| --- | --- |
+| Tìm kiếm | Bộ câu hỏi giữ riêng; chạy trong CI bằng từ khoá; ngưỡng ở mục 8 tài liệu nghiệp vụ |
+| Mẫu tờ khai | Lược đồ JSON; băm tệp; mọi khoá trong tệp Word đều có nguồn; bản điền bỏ giá trị trùng mẫu gốc; bản điền mới trùng bản cũ của 10 mẫu đã có |
+| Cập nhật | Bản ghi nguồn lưu sẵn: đổi giấy tờ, đổi phí, đổi mẫu, vắng khỏi nguồn, bãi bỏ, danh sách bị cắt, lỗi 30%, chuyển hướng ra ngoài |
+| Quyền riêng tư | Chạy trọn luồng tờ khai trên trình duyệt với giá trị đánh dấu; không yêu cầu mạng, nhật ký hay bộ nhớ trình duyệt nào chứa giá trị đó |
+| Giao diện | 12 kịch bản ở mục 8 tài liệu nghiệp vụ; sáng, tối, 390 px; bàn phím; quét lỗi trợ năng tự động |

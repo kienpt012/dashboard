@@ -301,3 +301,23 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   hay bản sao lưu không lộ mật khẩu của tài khoản kết nối. Chi tiết: [kết nối dữ liệu ngoài](ket-noi-du-lieu.md).
 - **Câu hỏi mở**: kiểm tra chữ ký số XML (XML-DSig) khi có chứng thư và quy định của từng dịch vụ; token giữ trong bộ nhớ
   từng tiến trình API.
+
+## D-043 · 2026-12-23 · Thủ tục hành chính: lớp dữ liệu của phường trên dữ liệu quốc gia, mẫu tờ khai là dữ liệu, thay đổi có người rà
+
+- **Bối cảnh**: trang tra cứu thủ tục đọc danh mục quốc gia đóng gói sẵn, đồng bộ bằng lệnh chạy tay, tờ khai viết cứng trong mã.
+  Đo ngày 23/12/2026: 41% trong 140 câu hỏi đời thường cho đúng thủ tục ở vị trí đầu, 36% không ra kết quả; 679 trong 1.099
+  thủ tục cấp xã là của tỉnh khác; kho văn bản có 327 trong 447 số nghị định năm 2026 mà không có cảnh báo. Dữ liệu quốc gia
+  ghi UBND cấp xã chứng thực giao dịch, trong khi Quyết định 21/2026/QĐ-UBND đã chuyển việc này của phường Lái Thiêu sang tổ
+  chức hành nghề công chứng từ 27/04/2026.
+- **Phương án**: (a) giữ danh mục quốc gia, cải thiện từ điển tìm kiếm; (b) chép danh mục thành bản riêng của phường và biên tập
+  trực tiếp; (c) giữ nguyên bản công bố, phủ một lớp dữ liệu của phường lên trên.
+- **Chọn**: (c). Bốn lớp: bản công bố, lớp của phường, mẫu tờ khai, văn bản; mỗi lớp gồm phần gốc trong ảnh Docker và phần
+  thay đổi trong PostgreSQL. Bản công bố mới hiện ngay vì là nguồn chính thức; phần do phường soạn gắn "đang cập nhật" đến khi
+  có người rà. Tìm kiếm chạy song song từ khoá và theo nghĩa trên cách gọi đời thường, gộp bằng RRF; thiếu mô hình thì chỉ dùng
+  từ khoá. Mẫu tờ khai là khai báo JSON kèm tệp Word lấy từ Công báo, điền trên trình duyệt.
+- **Không chọn**: (a) — không sửa được nơi nhận sai và thủ tục của tỉnh khác; (b) — phường không có thẩm quyền sửa thủ tục do bộ,
+  Thành phố công bố (Nghị định 385/2026, Điều 16), và mỗi lần nguồn đổi phải gộp tay.
+- **Căn cứ**: cập nhật không phải dựng lại ảnh; quay lại bản trước bằng một thao tác; thêm tờ khai không sửa mã; dữ liệu tờ khai
+  không rời máy người dân. Chi tiết: [nghiệp vụ](nghiep-vu-thu-tuc-hanh-chinh.md), [kiến trúc](kien-truc-thu-tuc.md).
+- **Câu hỏi mở**: kết nối chính thức tới cơ sở dữ liệu quốc gia về thủ tục hành chính thay cho đọc phần công khai; địa chỉ, giờ
+  làm việc, mức lệ phí của phường; chuyển mẫu hộ tịch theo Luật Hộ tịch 03/2026/QH16 trước 01/03/2027.

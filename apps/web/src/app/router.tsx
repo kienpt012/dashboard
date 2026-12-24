@@ -1,7 +1,7 @@
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, useParams } from 'react-router-dom';
 import { Loading, PageSkeleton } from '@/components/States';
-import { ADMINS, ALL, APPROVERS, IMPORTERS, LEADERSHIP, SUPERVISORS } from '@/lib/roles';
+import { ADMINS, ALL, APPROVERS, IMPORTERS, LEADERSHIP, SUPERVISORS, WORKING } from '@/lib/roles';
 import type { Role } from '@/types/auth';
 import { RequireAuth, RequireRole } from './guards';
 
@@ -41,7 +41,10 @@ const pages = {
   BugReports: lazy(() => import('@/pages/system/BugReports')),
   Profile: lazy(() => import('@/pages/system/Profile')),
   WorkApps: lazy(() => import('@/pages/system/WorkApps')),
+  ProcedureReview: lazy(() => import('@/pages/procedure-review/ProcedureReview')),
   PublicHome: lazy(() => import('@/pages/public/PublicHome')),
+  Procedures: lazy(() => import('@/pages/procedures/Procedures')),
+  PhoneScan: lazy(() => import('@/pages/procedures/identity').then(m => ({ default: m.PhoneScanPage }))),
   FeedbackPublic: lazy(() => import('@/pages/public/FeedbackPublic')),
   PublishedFeedback: lazy(() => import('@/pages/public/PublishedFeedback')),
   Schedule: lazy(() => import('@/pages/schedule/Schedule')),
@@ -79,6 +82,8 @@ const router = createBrowserRouter([
     element: <Standalone />,
     children: [
       { path: '/', element: <pages.PublicHome /> },
+      { path: '/thu-tuc', element: <pages.Procedures /> },
+      { path: '/quet-can-cuoc', element: <pages.PhoneScan /> },
       { path: '/phan-anh', element: <pages.FeedbackPublic /> },
       { path: '/phan-anh/cong-khai/:code', element: <pages.PublishedFeedback /> },
       { path: '/lich-lam-viec', element: <pages.SchedulePublic /> },
@@ -126,6 +131,7 @@ const router = createBrowserRouter([
       { path: 'documents/:id', element: guarded(pages.DocumentReview) },
       { path: 'imports', element: guarded(pages.Imports, IMPORTERS) },
       { path: 'feedback', element: guarded(pages.FeedbackAdmin) },
+      { path: 'ra-soat-thu-tuc', element: guarded(pages.ProcedureReview, WORKING) },
       { path: 'public-dashboard', element: guarded(pages.PublicStudio, ADMINS) },
       { path: 'thiet-lap', element: guarded(pages.Setup, ADMINS) },
       { path: 'departments', element: guarded(pages.Departments) },

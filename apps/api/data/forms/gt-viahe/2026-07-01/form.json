@@ -1,0 +1,951 @@
+{
+  "id": "gt-viahe",
+  "version": "2026-07-01",
+  "title": "Đơn đề nghị cấp phép sử dụng tạm thời lòng đường, vỉa hè",
+  "number": "Mẫu số 01",
+  "issuedBy": {
+    "code": "241/2026/NĐ-CP",
+    "annex": "Phụ lục IV",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-241-2026-nd-cp-469914.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwFbNEe4ULDc5xjFZue7f3YpwM_iStvYKYHQ4oON8dhVypKl2RkEV5sXdme9RVzr1kml-ry-cOd-eOGY8RmaaSbw~~&file_name=2026_392_241%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-06-26",
+    "note": "Áp dụng theo điểm a khoản 3 Điều 21 Nghị định số 165/2024/NĐ-CP, được sửa đổi tại khoản 4 Điều 10 Nghị định số 241/2026/NĐ-CP."
+  },
+  "validFrom": "2026-07-01",
+  "validTo": null,
+  "files": {
+    "source": "90d49a51f3803f82d3df596027fec25f01a9ba8702ae969c496ebbc2eb7b58ba",
+    "template": "06f13614d69bcb174909bf1cbb488f522e2400154511762c947f6e98322bf23e"
+  },
+  "uses": [
+    {
+      "procedure": "1.013274",
+      "title": "Cấp phép sử dụng tạm thời lòng đường, vỉa hè vào mục đích khác",
+      "row": "Văn bản đề nghị cấp phép sử dụng tạm thời lòng đường, vỉa hè vào mục đích khác theo quy định tại Mẫu số 1 Phụ lục IV Nghị định số 241/2026/NĐ-CP"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Cá nhân đề nghị",
+      "card": true,
+      "primary": true,
+      "scope": "address",
+      "addresses": [
+        "selfHome"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Người đề nghị",
+      "fields": [
+        {
+          "key": "who",
+          "label": "Đề nghị cấp phép với tư cách",
+          "kind": "choice",
+          "choices": [
+            "Cá nhân",
+            "Cá nhân dùng hộ chiếu",
+            "Cơ quan, tổ chức"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Hộ gia đình có đám cưới, đám tang thì chọn Cá nhân."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Cá nhân đề nghị",
+      "when": {
+        "eq": [
+          "who",
+          "Cá nhân"
+        ]
+      },
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "selfHome",
+          "label": "Địa chỉ liên hệ",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "selfPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "selfEmail",
+          "label": "Email",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "foreign",
+      "title": "Cá nhân dùng hộ chiếu",
+      "when": {
+        "eq": [
+          "who",
+          "Cá nhân dùng hộ chiếu"
+        ]
+      },
+      "fields": [
+        {
+          "key": "passName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true,
+          "hint": "Ghi như trên hộ chiếu."
+        },
+        {
+          "key": "passNumber",
+          "label": "Số hộ chiếu",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "passHome",
+          "label": "Địa chỉ liên hệ",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "passPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "passEmail",
+          "label": "Email",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "org",
+      "title": "Cơ quan, tổ chức đề nghị",
+      "when": {
+        "eq": [
+          "who",
+          "Cơ quan, tổ chức"
+        ]
+      },
+      "fields": [
+        {
+          "key": "orgName",
+          "label": "Tên cơ quan, tổ chức",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "orgCode",
+          "label": "Mã số định danh của tổ chức",
+          "kind": "text",
+          "hint": "Mã dùng để đăng nhập VNeID, Cổng dịch vụ công. Chưa có thì để trống."
+        },
+        {
+          "key": "signerTitle",
+          "label": "Chức vụ người ký",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Giám đốc."
+        },
+        {
+          "key": "signerName",
+          "label": "Họ và tên người ký",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "orgHome",
+          "label": "Địa chỉ liên hệ",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "orgPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "orgEmail",
+          "label": "Email",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "title": "Phần lòng đường, vỉa hè xin sử dụng",
+      "note": "Đường cao tốc, quốc lộ, đường tỉnh không được dùng để tổ chức đám cưới, tang lễ, giữ xe, tập kết vật liệu hoặc rác thải (khoản 1a Điều 21 Nghị định số 165/2024/NĐ-CP, được bổ sung tại Điều 10 Nghị định số 241/2026/NĐ-CP).",
+      "fields": [
+        {
+          "key": "part",
+          "label": "Sử dụng phần nào?",
+          "kind": "choice",
+          "choices": [
+            "Vỉa hè",
+            "Lòng đường",
+            "Lòng đường và vỉa hè"
+          ],
+          "required": true
+        },
+        {
+          "key": "street",
+          "label": "Tên đường",
+          "kind": "text",
+          "required": true,
+          "hint": "Không cần ghi chữ \"đường\", ví dụ Nguyễn Trãi."
+        },
+        {
+          "key": "extent",
+          "label": "Vị trí và phạm vi",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ trước nhà số 12 đến số 16, dài 12 m, rộng 2 m."
+        },
+        {
+          "key": "area",
+          "label": "Xã, phường và tỉnh, thành phố",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ phường Lái Thiêu, Thành phố Hồ Chí Minh."
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "title": "Mục đích và thời gian",
+      "fields": [
+        {
+          "key": "purpose",
+          "label": "Mục đích sử dụng",
+          "kind": "choice",
+          "choices": [
+            "Tổ chức đám cưới",
+            "Tổ chức tang lễ",
+            "Thi công xây dựng công trình",
+            "Tập kết vật liệu xây dựng, thu gom rác thải",
+            "Trông, giữ xe",
+            "Sự kiện chính trị, văn hoá, thể thao",
+            "Mục đích khác"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "purposeDetail",
+          "label": "Ghi rõ mục đích",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "purpose",
+              "Mục đích khác"
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ dựng rạp, sân khấu, để xe của khách."
+        },
+        {
+          "key": "fromDate",
+          "label": "Từ ngày",
+          "kind": "date",
+          "required": true,
+          "allowFuture": true
+        },
+        {
+          "key": "toDate",
+          "label": "Đến ngày",
+          "kind": "date",
+          "required": true,
+          "allowFuture": true
+        },
+        {
+          "key": "toHour",
+          "label": "Kết thúc lúc mấy giờ?",
+          "kind": "choice",
+          "choices": [
+            "1 giờ",
+            "2 giờ",
+            "3 giờ",
+            "4 giờ",
+            "5 giờ",
+            "6 giờ",
+            "7 giờ",
+            "8 giờ",
+            "9 giờ",
+            "10 giờ",
+            "11 giờ",
+            "12 giờ",
+            "13 giờ",
+            "14 giờ",
+            "15 giờ",
+            "16 giờ",
+            "17 giờ",
+            "18 giờ",
+            "19 giờ",
+            "20 giờ",
+            "21 giờ",
+            "22 giờ",
+            "23 giờ",
+            "24 giờ"
+          ],
+          "hint": "Để trống nếu dùng đến hết ngày."
+        },
+        {
+          "key": "basis",
+          "label": "Căn cứ khác (nếu có)",
+          "kind": "text",
+          "wide": true,
+          "hint": "Ví dụ văn bản cho phép tổ chức sự kiện, giấy phép xây dựng."
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "title": "Cách nhận kết quả",
+      "fields": [
+        {
+          "key": "receive",
+          "label": "Nhận giấy phép bằng cách",
+          "kind": "choice",
+          "choices": [
+            "Nhận trực tiếp",
+            "Nhận trực tuyến",
+            "Nhận qua bưu chính"
+          ],
+          "required": true
+        },
+        {
+          "key": "postAddress",
+          "label": "Địa chỉ nhận qua bưu chính",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "receive",
+              "Nhận qua bưu chính"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "Số văn bản và nơi nhận",
+      "when": {
+        "eq": [
+          "who",
+          "Cơ quan, tổ chức"
+        ]
+      },
+      "collapsed": true,
+      "note": "Không bắt buộc. Chỉ ghi khi tổ chức phát hành văn bản có số.",
+      "fields": [
+        {
+          "key": "docNumber",
+          "label": "Số, ký hiệu văn bản",
+          "kind": "text",
+          "hint": "Ví dụ 12/CV-ABC."
+        },
+        {
+          "key": "copyFirst",
+          "label": "Nơi nhận thứ nhất",
+          "kind": "text"
+        },
+        {
+          "key": "copySecond",
+          "label": "Nơi nhận thứ hai",
+          "kind": "text",
+          "when": {
+            "filled": "copyFirst"
+          }
+        },
+        {
+          "key": "archive",
+          "label": "Chữ viết tắt đơn vị soạn thảo",
+          "kind": "text"
+        },
+        {
+          "key": "copies",
+          "label": "Số bản phát hành",
+          "kind": "count"
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi gửi và ngày lập",
+      "note": "Người đề nghị ký trên bản in. Kèm theo phương án sử dụng tạm thời lòng đường, vỉa hè.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Đường do phường, xã quản lý thì gửi Ủy ban nhân dân phường, xã nơi có đường, ví dụ Ủy ban nhân dân phường Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "toDate",
+      "when": {
+        "filled": "fromDate"
+      },
+      "unless": {
+        "not": {
+          "before": [
+            "toDate",
+            "fromDate"
+          ]
+        }
+      },
+      "message": "Ngày kết thúc không được trước ngày bắt đầu."
+    },
+    {
+      "field": "signDate",
+      "when": {
+        "filled": "toDate"
+      },
+      "unless": {
+        "not": {
+          "before": [
+            "toDate",
+            "signDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được sau thời gian đề nghị sử dụng."
+    }
+  ],
+  "fill": {
+    "orgName": {
+      "join": [
+        ": ",
+        {
+          "upper": "orgName"
+        }
+      ],
+      "when": {
+        "filled": "orgName"
+      }
+    },
+    "docNumber": {
+      "text": "docNumber",
+      "blank": "………"
+    },
+    "subject": {
+      "join": [
+        "đề nghị cấp phép sử dụng tạm thời lòng đường, vỉa hè"
+      ],
+      "when": {
+        "filled": "purpose"
+      },
+      "blank": "…"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "…."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "…."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "…."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ]
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "……"
+    },
+    "agencyAgain": {
+      "text": "agency",
+      "blank": "…."
+    },
+    "decreeNumber": {
+      "join": [
+        "241"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "  "
+    },
+    "decreeDay": {
+      "join": [
+        "26"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "  "
+    },
+    "decreeMonth": {
+      "join": [
+        "6"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "  "
+    },
+    "basis": {
+      "text": "basis",
+      "blank": "…"
+    },
+    "applicant": {
+      "join": [
+        {
+          "text": "selfName"
+        },
+        {
+          "text": "passName"
+        },
+        {
+          "text": "orgName"
+        }
+      ],
+      "blank": "….."
+    },
+    "applicantAgain": {
+      "join": [
+        {
+          "text": "selfName"
+        },
+        {
+          "text": "passName"
+        },
+        {
+          "text": "orgName"
+        }
+      ],
+      "blank": "...."
+    },
+    "place": {
+      "join": [
+        {
+          "join": [
+            "(phần vỉa hè) "
+          ],
+          "when": {
+            "eq": [
+              "part",
+              "Vỉa hè"
+            ]
+          }
+        },
+        {
+          "join": [
+            "(phần lòng đường) "
+          ],
+          "when": {
+            "eq": [
+              "part",
+              "Lòng đường"
+            ]
+          }
+        },
+        {
+          "join": [
+            "(phần lòng đường và phần vỉa hè) "
+          ],
+          "when": {
+            "eq": [
+              "part",
+              "Lòng đường và vỉa hè"
+            ]
+          }
+        },
+        {
+          "text": "extent"
+        },
+        " thuộc tuyến đường ",
+        {
+          "text": "street"
+        },
+        " trên địa bàn ",
+        {
+          "text": "area"
+        }
+      ],
+      "when": {
+        "filled": "street"
+      },
+      "blank": "…"
+    },
+    "purpose": {
+      "join": [
+        {
+          "join": [
+            "tổ chức đám cưới"
+          ],
+          "when": {
+            "eq": [
+              "purpose",
+              "Tổ chức đám cưới"
+            ]
+          }
+        },
+        {
+          "join": [
+            "tổ chức tang lễ"
+          ],
+          "when": {
+            "eq": [
+              "purpose",
+              "Tổ chức tang lễ"
+            ]
+          }
+        },
+        {
+          "join": [
+            "phục vụ thi công xây dựng công trình"
+          ],
+          "when": {
+            "eq": [
+              "purpose",
+              "Thi công xây dựng công trình"
+            ]
+          }
+        },
+        {
+          "join": [
+            "tập kết, thu gom rác thải, vật liệu xây dựng"
+          ],
+          "when": {
+            "eq": [
+              "purpose",
+              "Tập kết vật liệu xây dựng, thu gom rác thải"
+            ]
+          }
+        },
+        {
+          "join": [
+            "trông, giữ phương tiện tham gia giao thông"
+          ],
+          "when": {
+            "eq": [
+              "purpose",
+              "Trông, giữ xe"
+            ]
+          }
+        },
+        {
+          "join": [
+            "phục vụ sự kiện chính trị và hoạt động văn hoá, thể thao"
+          ],
+          "when": {
+            "eq": [
+              "purpose",
+              "Sự kiện chính trị, văn hoá, thể thao"
+            ]
+          }
+        },
+        {
+          "join": [
+            " (",
+            {
+              "text": "purposeDetail"
+            },
+            ")"
+          ],
+          "when": {
+            "all": [
+              {
+                "filled": "purposeDetail"
+              },
+              {
+                "not": {
+                  "eq": [
+                    "purpose",
+                    "Mục đích khác"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "purposeDetail",
+          "when": {
+            "eq": [
+              "purpose",
+              "Mục đích khác"
+            ]
+          }
+        }
+      ],
+      "blank": "..."
+    },
+    "fromDay": {
+      "datePart": [
+        "fromDate",
+        "day"
+      ],
+      "blank": "..."
+    },
+    "fromMonth": {
+      "datePart": [
+        "fromDate",
+        "month"
+      ],
+      "blank": "..."
+    },
+    "fromYear": {
+      "datePart": [
+        "fromDate",
+        "year"
+      ],
+      "blank": "..."
+    },
+    "toTime": {
+      "join": [
+        {
+          "text": "toHour"
+        },
+        {
+          "join": [
+            "hết"
+          ],
+          "when": {
+            "not": {
+              "filled": "toHour"
+            }
+          }
+        }
+      ],
+      "when": {
+        "filled": "toDate"
+      },
+      "blank": "..."
+    },
+    "toDay": {
+      "datePart": [
+        "toDate",
+        "day"
+      ],
+      "blank": "..."
+    },
+    "toMonth": {
+      "datePart": [
+        "toDate",
+        "month"
+      ],
+      "blank": "..."
+    },
+    "toYear": {
+      "datePart": [
+        "toDate",
+        "year"
+      ],
+      "blank": "..."
+    },
+    "address": {
+      "join": [
+        {
+          "text": "selfHome"
+        },
+        {
+          "text": "passHome"
+        },
+        {
+          "text": "orgHome"
+        }
+      ],
+      "blank": "………………………"
+    },
+    "phone": {
+      "join": [
+        {
+          "text": "selfPhone"
+        },
+        {
+          "text": "passPhone"
+        },
+        {
+          "text": "orgPhone"
+        }
+      ],
+      "blank": "……………"
+    },
+    "email": {
+      "join": [
+        {
+          "text": "selfEmail"
+        },
+        {
+          "text": "passEmail"
+        },
+        {
+          "text": "orgEmail"
+        }
+      ],
+      "blank": "………"
+    },
+    "code": {
+      "join": [
+        {
+          "text": "selfId"
+        },
+        {
+          "join": [
+            "Hộ chiếu số ",
+            {
+              "text": "passNumber"
+            }
+          ],
+          "when": {
+            "filled": "passNumber"
+          }
+        },
+        {
+          "text": "orgCode"
+        }
+      ],
+      "blank": "…."
+    },
+    "direct": {
+      "tick": {
+        "eq": [
+          "receive",
+          "Nhận trực tiếp"
+        ]
+      },
+      "mark": "X",
+      "blank": ""
+    },
+    "online": {
+      "tick": {
+        "eq": [
+          "receive",
+          "Nhận trực tuyến"
+        ]
+      },
+      "mark": "X",
+      "blank": ""
+    },
+    "post": {
+      "tick": {
+        "eq": [
+          "receive",
+          "Nhận qua bưu chính"
+        ]
+      },
+      "mark": "X",
+      "blank": ""
+    },
+    "postAddress": {
+      "join": [
+        "Địa chỉ nhận: ",
+        {
+          "text": "postAddress"
+        },
+        "."
+      ],
+      "when": {
+        "filled": "postAddress"
+      }
+    },
+    "copyFirst": {
+      "text": "copyFirst",
+      "blank": "…………"
+    },
+    "copySecond": {
+      "text": "copySecond",
+      "blank": "…………"
+    },
+    "archive": {
+      "text": "archive",
+      "blank": "…"
+    },
+    "copies": {
+      "text": "copies",
+      "blank": "…"
+    },
+    "signerTitle": {
+      "join": [
+        ": ",
+        {
+          "upper": "signerTitle"
+        }
+      ],
+      "when": {
+        "filled": "signerTitle"
+      }
+    },
+    "signerName": {
+      "join": [
+        ": ",
+        {
+          "text": "selfName"
+        },
+        {
+          "text": "passName"
+        },
+        {
+          "text": "signerName"
+        }
+      ],
+      "when": {
+        "filled": "who"
+      }
+    }
+  }
+}

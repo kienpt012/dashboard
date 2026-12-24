@@ -1,5 +1,7 @@
 # IOC — Trung tâm điều hành thông minh cấp xã
 
+[Tra cứu thủ tục, văn bản pháp luật và điền tờ khai bằng QR căn cước](docs/tra-cuu-thu-tuc.md) · `/thu-tuc`
+
 Hệ thống điều hành cho UBND xã, phường, đặc khu theo hướng **"từ dữ liệu đến trách nhiệm"**: số liệu được lấy từ kho
 dữ liệu nghiệp vụ hoặc do cán bộ báo cáo kèm minh chứng, gom thành các bộ chỉ tiêu, hiển thị trên màn hình điều hành,
 và mọi việc chờ đều có hạn, có người chịu trách nhiệm. Cài cho địa phương nào cũng được: tên đơn vị, cơ cấu tổ chức

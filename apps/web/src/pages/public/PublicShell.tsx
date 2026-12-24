@@ -11,6 +11,7 @@ import './public.css';
 
 const LINKS = [
   { to: '/', label: 'Trang chủ', end: true },
+  { to: '/thu-tuc', label: 'Thủ tục hành chính', end: false },
   { to: '/phan-anh', label: 'Phản ánh, kiến nghị', end: false },
   { to: '/lich-lam-viec', label: 'Lịch làm việc', end: false },
 ];
@@ -30,7 +31,7 @@ export function PublicShell({ children, title, width, footer = true }: { childre
   }, [title, unit, locality.brandName]);
 
   const nav = LINKS.map(link => (
-    <NavLink key={link.to} to={link.to} end={link.end} className={({ isActive }) => `pub-nav-link${isActive ? ' active' : ''}`}>
+    <NavLink key={link.to} to={link.to} end={link.end} reloadDocument={link.to === '/thu-tuc' || location.pathname === '/thu-tuc'} className={({ isActive }) => `pub-nav-link${isActive ? ' active' : ''}`}>
       {link.label}
     </NavLink>
   ));

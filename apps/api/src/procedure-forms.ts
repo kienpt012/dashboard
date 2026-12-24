@@ -1,0 +1,192 @@
+import { Controller, Get, HttpException, HttpStatus, Inject, NotFoundException, Optional, Param, Query, Req, Res, ServiceUnavailableException } from '@nestjs/common';
+import type { Request, Response } from 'express';
+import { createHash } from 'node:crypto';
+import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import type { Procedure, ProcedureCatalog } from './procedures-source';
+import { getClientIp, RateLimitService } from './rate-limit';
+
+export const PROCEDURE_FORM_STATE = Symbol('PROCEDURE_FORM_STATE');
+export type ProcedureFormState = { state: 'active' | 'locked' | 'review'; reason?: string };
+export type ReadProcedureFormState = (id: string, version: string, procedure: string) =>
+  ProcedureFormState | undefined | Promise<ProcedureFormState | undefined>;
+
+type Use = { procedure: string; title: string; row: string; original?: number; copy?: number };
+type Declaration = {
+  id: string; version: string; title: string; validFrom: string; validTo: string | null;
+  files: { source: string; template: string }; uses: Use[];
+};
+type Summary = { id: string; title: string; rows: string[]; reason?: string };
+type Entry = { form: Declaration; json: Buffer; template?: Buffer; reason?: string };
+
+const jsonType = 'application/json; charset=utf-8';
+const wordType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const sha256 = (data: Buffer) => createHash('sha256').update(data).digest('hex');
+const today = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+const iso = (date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date))
+  && new Date(date).toISOString().slice(0, 10) === date;
+const text = (value: string) => value.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi');
+const row = (value: string) => text(value).replace(/^[ *•+–-]+/, '');
+const directories = (path: string) => readdirSync(path, { withFileTypes: true })
+  .filter(d => d.isDirectory()).map(d => d.name).sort();
+
+/** Một dòng duy nhất trong từng trường hợp, kể cả khi có nhiều cách ghi cùng mẫu. */
+function matchingRows(item: Procedure | undefined, uses: Use[]) {
+  const rows: string[] = [];
+  if (!item?.detail || !['ACTIVE', 'UPDATED'].includes(item.state)) return rows;
+  const expected = uses.filter(use => text(use.title) === text(item.name));
+  item.detail.dossiers.forEach((group, i) => {
+    if (/^(lưu ý|ghi chú|phải xuất trình)(?:[\s:]|$)|theo danh sách/u.test(row(group.name))) return;
+    const found: string[] = [];
+    group.documents.forEach((doc, j) => {
+      if (expected.some(use => row(use.row) === row(doc.name)
+        && (use.original ?? 1) === doc.original && (use.copy ?? 0) === doc.copy)) found.push(i + '-' + j);
+    });
+    if (found.length === 1) rows.push(found[0]);
+  });
+  return rows;
+}
+
+function read(path: string) {
+  if (!lstatSync(path).isFile()) throw new Error('Không đọc được tệp mẫu.');
+  return readFileSync(path);
+}
+
+function loadForm(path: string, id: string, version: string, day: string): Entry {
+  const json = read(join(path, 'form.json'));
+  const form: Declaration = JSON.parse(json.toString('utf8'));
+  if (form.id !== id || form.version !== version || form.validFrom !== version || !form.title?.trim()
+    || form.validTo !== null && (!iso(form.validTo) || form.validTo < version)
+    || !Array.isArray(form.uses) || !form.uses.length
+    || form.uses.some(use => !use.procedure?.trim() || !use.title?.trim() || !row(use.row))) {
+    throw new Error('Khai báo tờ khai không hợp lệ.');
+  }
+  if (version > day) return { form, json, reason: 'Mẫu chưa có hiệu lực.' };
+  if (form.validTo && form.validTo < day) return { form, json, reason: 'Mẫu đã hết hiệu lực.' };
+  try {
+    const sources = readdirSync(path).filter(name => /^source\.(docx?|pdf)$/.test(name));
+    const template = read(join(path, 'template.docx'));
+    if (sources.length === 1 && sha256(read(join(path, sources[0]))) === form.files.source
+        && sha256(template) === form.files.template && template.readUInt32LE() === 0x04034b50) {
+      return { form, json, template };
+    }
+  } catch { /* Tệp thiếu hoặc hỏng cũng phải khoá mẫu. */ }
+  return { form, json, reason: 'Tệp mẫu hoặc văn bản gốc chưa khớp với khai báo.' };
+}
+
+/** Giữ đúng tệp đã kiểm băm. Dựng lại khi sang ngày mới hoặc thay danh mục. */
+export class ProcedureFormRegistry {
+  private snapshot?: { day: string; modified: number; entries: Entry[]; items: Map<string, Procedure> };
+
+  constructor(private readonly data = join(__dirname, '../data'), private readonly date = today) {}
+
+  current() {
+    const day = this.date();
+    const path = join(this.data, 'forms');
+    const file = join(this.data, 'procedures/catalog.json.gz');
+    try {
+      const modified = statSync(file).mtimeMs;
+      if (this.snapshot?.day === day && this.snapshot.modified === modified) return this.snapshot;
+      const entries: Entry[] = [];
+      for (const id of existsSync(path) ? directories(path) : []) {
+        if (!/^[a-z0-9][a-z0-9_-]*$/.test(id)) continue;
+        const versions = directories(join(path, id)).filter(iso);
+        // Không quay lại phiên bản cũ khi phiên bản mới nhất bị khoá.
+        const version = versions.filter(v => v <= day).at(-1) ?? versions[0];
+        if (!version) continue;
+        try {
+          entries.push(loadForm(join(path, id, version), id, version, day));
+        } catch { /* Không công bố khai báo lỗi, vẫn phục vụ các mẫu khác. */ }
+      }
+      const codes = new Set(entries.flatMap(e => e.form.uses.map(use => use.procedure)));
+      const items = new Map<string, Procedure>();
+      if (codes.size) {
+        const catalog: ProcedureCatalog = JSON.parse(gunzipSync(readFileSync(file)).toString('utf8'));
+        for (const item of catalog.items) if (codes.has(item.code)) items.set(item.code, item);
+      }
+      return this.snapshot = { day, modified, entries, items };
+    } catch {
+      throw new ServiceUnavailableException('Chưa đối chiếu được danh mục thủ tục.');
+    }
+  }
+}
+
+function send(req: Request, res: Response, bytes: Buffer, type: string) {
+  const tag = '"' + sha256(bytes) + '"';
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('ETag', tag);
+  const known = req.headers['if-none-match']?.split(',').map(s => s.trim().replace(/^W\//, ''));
+  if (known?.includes(tag) || known?.includes('*')) {
+    res.status(304).end();
+    return;
+  }
+  res.setHeader('Content-Type', type);
+  res.setHeader('Content-Length', bytes.length);
+  res.end(req.method === 'HEAD' ? undefined : bytes);
+}
+
+@Controller('public/procedures/forms')
+export class ProcedureFormsController {
+  constructor(
+    @Inject(RateLimitService) private readonly rate: RateLimitService,
+    @Optional() @Inject(PROCEDURE_FORM_STATE) private readonly readState?: ReadProcedureFormState,
+    @Optional() @Inject(ProcedureFormRegistry) private readonly registry = new ProcedureFormRegistry(),
+  ) {}
+
+  private async status(entry: Entry, code: string, item?: Procedure): Promise<Summary> {
+    const { id, version, title, uses } = entry.form;
+    const rows = matchingRows(item, uses.filter(use => use.procedure === code));
+    const summary: Summary = { id, title, rows };
+    if (entry.reason) return { ...summary, reason: entry.reason };
+    if (!rows.length) return { ...summary, reason: 'Cần đối chiếu lại dòng giấy tờ trong thủ tục.' };
+    try {
+      const state = await this.readState?.(id, version, code);
+      if (state !== undefined && state.state !== 'active') {
+        summary.reason = state.reason?.trim() || (state.state === 'review' ? 'Mẫu đang chờ rà soát.' : 'Mẫu đang bị khoá.');
+      }
+    } catch {
+      summary.reason = 'Chưa kiểm tra được trạng thái tờ khai.';
+    }
+    return summary;
+  }
+
+  @Get('for/:code')
+  async list(@Req() req: Request, @Res() res: Response, @Param('code') code: string) {
+    this.rate.consume('procedure-forms', getClientIp(req), { limit: 90, windowMs: 60000 });
+    const { entries, items } = this.registry.current();
+    const relevant = entries.filter(entry => entry.form.uses.some(use => use.procedure === code));
+    const forms = await Promise.all(relevant.map(entry => this.status(entry, code, items.get(code))));
+    send(req, res, Buffer.from(JSON.stringify(forms)), jsonType);
+  }
+
+  @Get(':id')
+  declaration(@Req() req: Request, @Res() res: Response, @Param('id') id: string, @Query('procedure') code?: string) {
+    return this.serve(req, res, id, code, false);
+  }
+
+  @Get(':id/template')
+  template(@Req() req: Request, @Res() res: Response, @Param('id') id: string, @Query('procedure') code?: string) {
+    return this.serve(req, res, id, code, true);
+  }
+
+  private async serve(req: Request, res: Response, id: string, code: string | undefined, word: boolean) {
+    this.rate.consume('procedure-forms', getClientIp(req), { limit: 90, windowMs: 60000 });
+    const { entries, items } = this.registry.current();
+    const entry = entries.find(e => e.form.id === id);
+    if (!entry || code !== undefined && !entry.form.uses.some(use => use.procedure === code)) {
+      throw new NotFoundException('Không tìm thấy tờ khai.');
+    }
+    const codes = new Set(code ? [code] : entry.form.uses.map(use => use.procedure));
+    let reason: string | undefined;
+    for (const procedure of codes) {
+      reason = (await this.status(entry, procedure, items.get(procedure))).reason;
+      if (!reason) break;
+    }
+    // Kiểm tra lại trước khi trả cả phản hồi 304.
+    if (reason || !entry.template) throw new HttpException(reason || 'Mẫu đang bị khoá.', HttpStatus.LOCKED);
+    if (word) res.setHeader('Content-Disposition', 'attachment; filename="' + id + '.docx"');
+    send(req, res, word ? entry.template : entry.json, word ? wordType : jsonType);
+  }
+}

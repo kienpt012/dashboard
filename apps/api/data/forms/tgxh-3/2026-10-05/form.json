@@ -1,0 +1,2177 @@
+{
+  "id": "tgxh-3",
+  "version": "2026-10-05",
+  "title": "Tờ khai đề nghị hỗ trợ chi phí mai táng",
+  "number": "Mẫu số 03",
+  "issuedBy": {
+    "code": "335/2026/NĐ-CP",
+    "annex": "Phụ lục",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-335-2026-nd-cp-470340.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwqys89Zg-_BA-sD_4e7Lpf3wJxxosZFtyDWnTO1XmV_2uDlg-fdvlFITr8jBekkCkWRvNnsDBqCOh_0xC619GTA~~&file_name=2026_500_335%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-08-21"
+  },
+  "validFrom": "2026-10-05",
+  "validTo": null,
+  "files": {
+    "source": "92f0591409caae8e566d07afd93b7eaaae42f88d09630556805a2b4acc6c5e43",
+    "template": "3653917af20be9e85fbedecf3455981f9abc7c753e9ebace954bcd19135fecc7"
+  },
+  "uses": [
+    {
+      "procedure": "1.014028",
+      "title": "Hỗ trợ chi phí mai táng đối với đối tượng hưởng trợ cấp hưu trí xã hội",
+      "row": "Tờ khai đề nghị hỗ trợ chi phí mai táng (Mẫu số 03 ban hành kèm theo Nghị định số 335/2026/NĐ-CP)",
+      "limits": {
+        "group": [
+          "Đang hưởng hoặc đã nộp tờ khai và đủ điều kiện hưởng trợ cấp xã hội, trợ cấp hưu trí xã hội"
+        ]
+      }
+    },
+    {
+      "procedure": "1.116910",
+      "title": "Hỗ trợ chi phí mai táng cho đối tượng bảo trợ xã hội",
+      "row": "Tờ khai đề nghị hỗ trợ chi phí mai táng (Mẫu số 03 ban hành kèm theo Nghị định số 335/2026/NĐ-CP)"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người đề nghị",
+      "card": true,
+      "primary": true,
+      "scope": "all",
+      "addresses": [
+        "selfHome"
+      ]
+    },
+    {
+      "key": "dead",
+      "label": "Người chết",
+      "card": true,
+      "scope": "all",
+      "addresses": [
+        "deadHome"
+      ]
+    },
+    {
+      "key": "other",
+      "label": "Cá nhân tổ chức mai táng",
+      "card": true,
+      "scope": "all",
+      "addresses": [
+        "otherHome"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Trường hợp đề nghị",
+      "fields": [
+        {
+          "key": "organizer",
+          "label": "Ai đứng ra tổ chức mai táng?",
+          "kind": "choice",
+          "choices": [
+            "Người đề nghị",
+            "Cá nhân khác",
+            "Cơ quan, tổ chức"
+          ],
+          "required": true,
+          "hint": "Tiền hỗ trợ chi cho bên này."
+        },
+        {
+          "key": "group",
+          "label": "Người chết thuộc trường hợp",
+          "kind": "choice",
+          "choices": [
+            "Đang hưởng hoặc đã nộp tờ khai và đủ điều kiện hưởng trợ cấp xã hội, trợ cấp hưu trí xã hội",
+            "Con của người đơn thân nghèo đang hưởng trợ cấp hằng tháng",
+            "Từ đủ 75 tuổi, đang hưởng trợ cấp tuất bảo hiểm xã hội hoặc trợ cấp hằng tháng khác",
+            "Từ đủ 70 đến dưới 75 tuổi, thuộc hộ nghèo, hộ cận nghèo, đang hưởng trợ cấp tuất bảo hiểm xã hội",
+            "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Lo mai táng cho người gặp nạn không có thân nhân thì chọn dòng cuối (điểm b khoản 3 Điều 12 Nghị định số 335/2026/NĐ-CP)."
+        },
+        {
+          "key": "request",
+          "label": "Nội dung đề nghị",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ: Hỗ trợ chi phí mai táng cho mẹ tôi."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Người đề nghị",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          },
+          "partial": true
+        },
+        {
+          "key": "selfGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "all": [
+              {
+                "not": {
+                  "filled": "selfPass"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "selfPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "not": {
+              "filled": "selfId"
+            }
+          }
+        },
+        {
+          "key": "selfIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "selfPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "selfRelation",
+          "label": "Quan hệ với người chết",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          },
+          "hint": "Ví dụ con, vợ, chồng, cháu, hàng xóm."
+        },
+        {
+          "key": "selfPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dead",
+      "title": "Người chết",
+      "person": "dead",
+      "note": "Trường hợp khẩn cấp, thông tin nào chưa rõ thì để trống. Chưa biết tên thì ghi Chưa rõ họ tên.",
+      "fields": [
+        {
+          "key": "deadName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "deadDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "deadGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+              ]
+            }
+          }
+        },
+        {
+          "key": "deadId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "all": [
+              {
+                "not": {
+                  "eq": [
+                    "group",
+                    "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "filled": "deadPass"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "deadPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "not": {
+              "filled": "deadId"
+            }
+          }
+        },
+        {
+          "key": "deadIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu không có thẻ."
+        },
+        {
+          "key": "deadPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "deadEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "all": [
+              {
+                "not": {
+                  "eq": [
+                    "group",
+                    "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "filled": "deadPass"
+                }
+              }
+            ]
+          },
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "deadNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+              ]
+            }
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "deadBeside",
+          "label": "Cùng nơi cư trú với người đề nghị?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+              ]
+            }
+          },
+          "when": {
+            "not": {
+              "eq": [
+                "organizer",
+                "Cơ quan, tổ chức"
+              ]
+            }
+          }
+        },
+        {
+          "key": "deadHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+              ]
+            }
+          },
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "organizer",
+                  "Cơ quan, tổ chức"
+                ]
+              },
+              {
+                "eq": [
+                  "deadBeside",
+                  "Không"
+                ]
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "death",
+      "title": "Thông tin về việc chết",
+      "fields": [
+        {
+          "key": "deathDate",
+          "label": "Ngày chết",
+          "kind": "date",
+          "required": true
+        },
+        {
+          "key": "deathHour",
+          "label": "Giờ chết",
+          "kind": "choice",
+          "choices": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23"
+          ],
+          "hint": "Để trống nếu không rõ."
+        },
+        {
+          "key": "deathMinute",
+          "label": "Phút",
+          "kind": "choice",
+          "choices": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46",
+            "47",
+            "48",
+            "49",
+            "50",
+            "51",
+            "52",
+            "53",
+            "54",
+            "55",
+            "56",
+            "57",
+            "58",
+            "59"
+          ],
+          "when": {
+            "filled": "deathHour"
+          }
+        },
+        {
+          "key": "deathPlace",
+          "label": "Nơi chết",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ tại nhà, tên bệnh viện hoặc địa chỉ cụ thể."
+        },
+        {
+          "key": "cause",
+          "label": "Nguyên nhân chết",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi theo giấy báo tử hoặc trích lục khai tử, ví dụ bệnh già."
+        },
+        {
+          "key": "paper",
+          "label": "Có giấy báo tử hoặc giấy thay thế?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "paperNumber",
+          "label": "Số giấy",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "paper",
+              "Có"
+            ]
+          },
+          "hint": "Để trống nếu giấy không ghi số."
+        },
+        {
+          "key": "paperDate",
+          "label": "Ngày cấp giấy",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "eq": [
+              "paper",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "paperPlace",
+          "label": "Nơi cấp giấy",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "paper",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "decision",
+          "label": "Có quyết định hưởng trợ cấp?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": {
+            "not": {
+              "eq": [
+                "group",
+                "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+              ]
+            }
+          },
+          "hint": "Quyết định của người chết. Người chết là con của người đơn thân nghèo thì ghi quyết định của cha hoặc mẹ. Chọn Không nếu chưa được cấp."
+        },
+        {
+          "key": "decisionNumber",
+          "label": "Số quyết định",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "decision",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "decisionDate",
+          "label": "Ngày quyết định",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "eq": [
+              "decision",
+              "Có"
+            ]
+          },
+          "partial": true
+        },
+        {
+          "key": "decisionPlace",
+          "label": "Cơ quan ra quyết định",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "decision",
+              "Có"
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu, cơ quan bảo hiểm xã hội."
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": "Cá nhân tổ chức mai táng",
+      "when": {
+        "eq": [
+          "organizer",
+          "Cá nhân khác"
+        ]
+      },
+      "person": "other",
+      "fields": [
+        {
+          "key": "otherName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "otherDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "otherGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "otherId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "all": [
+              {
+                "not": {
+                  "filled": "otherPass"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "otherPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "not": {
+              "filled": "otherId"
+            }
+          }
+        },
+        {
+          "key": "otherIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "otherPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "otherHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "otherRelation",
+          "label": "Quan hệ với người chết",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ con, vợ, chồng, cháu, hàng xóm."
+        },
+        {
+          "key": "otherPhone",
+          "label": "Số điện thoại",
+          "kind": "phone"
+        }
+      ]
+    },
+    {
+      "id": "org",
+      "title": "Cơ quan, tổ chức mai táng",
+      "when": {
+        "eq": [
+          "organizer",
+          "Cơ quan, tổ chức"
+        ]
+      },
+      "fields": [
+        {
+          "key": "orgName",
+          "label": "Tên cơ quan, tổ chức",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "orgAddress",
+          "label": "Địa chỉ",
+          "kind": "address",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "orgLeader",
+          "label": "Người đại diện theo pháp luật",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "orgTitle",
+          "label": "Chức vụ",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "orgPhone",
+          "label": "Số điện thoại",
+          "kind": "phone"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Cách nhận tiền hỗ trợ",
+      "fields": [
+        {
+          "key": "pay",
+          "label": "Hình thức nhận tiền",
+          "kind": "choice",
+          "choices": [
+            "Tiền mặt",
+            "Tài khoản ngân hàng",
+            "Ví điện tử"
+          ],
+          "required": true
+        },
+        {
+          "key": "bankNumber",
+          "label": "Số tài khoản",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Tài khoản ngân hàng"
+            ]
+          }
+        },
+        {
+          "key": "bankName",
+          "label": "Tên ngân hàng",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Tài khoản ngân hàng"
+            ]
+          }
+        },
+        {
+          "key": "bankHolder",
+          "label": "Tên chủ tài khoản (nếu khác)",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "pay",
+              "Tài khoản ngân hàng"
+            ]
+          },
+          "hint": "Để trống nếu đứng tên bên tổ chức mai táng."
+        },
+        {
+          "key": "walletNumber",
+          "label": "Số ví điện tử",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Ví điện tử"
+            ]
+          }
+        },
+        {
+          "key": "walletType",
+          "label": "Tên loại ví",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Ví điện tử"
+            ]
+          },
+          "hint": "Ví dụ MoMo, VNPT Money."
+        },
+        {
+          "key": "walletHolder",
+          "label": "Tên chủ ví (nếu khác)",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "pay",
+              "Ví điện tử"
+            ]
+          },
+          "hint": "Để trống nếu đứng tên bên tổ chức mai táng."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người đề nghị ký và ghi rõ họ tên trên bản in. Phần người tiếp nhận tờ khai do cơ quan ghi.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi Chủ tịch UBND xã, phường, đặc khu",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên nơi người chết cư trú. Trường hợp khẩn cấp ghi nơi chết hoặc nơi tổ chức mai táng."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "selfIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "selfIssued",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "deadIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "deadIssued",
+            "deadDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "otherIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "otherIssued",
+            "otherDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "deathDate",
+      "unless": {
+        "not": {
+          "before": [
+            "deathDate",
+            "deadDate"
+          ]
+        }
+      },
+      "message": "Ngày chết không được trước ngày sinh."
+    },
+    {
+      "field": "deathDate",
+      "unless": {
+        "not": {
+          "before": [
+            "deathDate",
+            "deadIssued"
+          ]
+        }
+      },
+      "message": "Ngày chết không được trước ngày cấp thẻ của người chết."
+    },
+    {
+      "field": "deathDate",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "filled": "deadDate"
+              },
+              {
+                "filled": "deathDate"
+              }
+            ]
+          },
+          {
+            "eq": [
+              "group",
+              "Từ đủ 75 tuổi, đang hưởng trợ cấp tuất bảo hiểm xã hội hoặc trợ cấp hằng tháng khác"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "ageAtLeast": [
+          "deadDate",
+          75,
+          "deathDate"
+        ]
+      },
+      "message": "Trường hợp đã chọn dành cho người từ đủ 75 tuổi khi chết (điểm c khoản 1 Điều 11 Nghị định số 335/2026/NĐ-CP)."
+    },
+    {
+      "field": "deathDate",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "filled": "deadDate"
+              },
+              {
+                "filled": "deathDate"
+              }
+            ]
+          },
+          {
+            "eq": [
+              "group",
+              "Từ đủ 70 đến dưới 75 tuổi, thuộc hộ nghèo, hộ cận nghèo, đang hưởng trợ cấp tuất bảo hiểm xã hội"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "all": [
+          {
+            "ageAtLeast": [
+              "deadDate",
+              70,
+              "deathDate"
+            ]
+          },
+          {
+            "not": {
+              "ageAtLeast": [
+                "deadDate",
+                75,
+                "deathDate"
+              ]
+            }
+          }
+        ]
+      },
+      "message": "Trường hợp đã chọn dành cho người từ đủ 70 đến dưới 75 tuổi khi chết (điểm d khoản 1 Điều 11 Nghị định số 335/2026/NĐ-CP)."
+    },
+    {
+      "field": "paperDate",
+      "unless": {
+        "not": {
+          "before": [
+            "paperDate",
+            "deathDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy không được trước ngày chết."
+    },
+    {
+      "field": "decisionDate",
+      "when": {
+        "not": {
+          "eq": [
+            "group",
+            "Con của người đơn thân nghèo đang hưởng trợ cấp hằng tháng"
+          ]
+        }
+      },
+      "unless": {
+        "not": {
+          "before": [
+            "decisionDate",
+            "deadDate"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "deathDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày chết."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency",
+      "blank": "………"
+    },
+    "selfName": {
+      "text": "selfName"
+    },
+    "selfId": {
+      "from": [
+        "selfId",
+        "selfPass"
+      ],
+      "blank": "………"
+    },
+    "selfIssuedDay": {
+      "join": [
+        {
+          "datePart": [
+            "selfIssued",
+            "day"
+          ]
+        },
+        {
+          "join": [
+            "…."
+          ],
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "filled": "selfId"
+                  },
+                  {
+                    "filled": "selfPass"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "filled": "selfIssued"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "…….."
+    },
+    "selfIssuedMonth": {
+      "join": [
+        {
+          "datePart": [
+            "selfIssued",
+            "month"
+          ]
+        },
+        {
+          "join": [
+            "…."
+          ],
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "filled": "selfId"
+                  },
+                  {
+                    "filled": "selfPass"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "filled": "selfIssued"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "selfIssuedYear": {
+      "join": [
+        {
+          "datePart": [
+            "selfIssued",
+            "year"
+          ]
+        },
+        {
+          "join": [
+            "…."
+          ],
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "filled": "selfId"
+                  },
+                  {
+                    "filled": "selfPass"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "filled": "selfIssued"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "selfPlace": {
+      "text": "selfPlace"
+    },
+    "selfHome": {
+      "text": "selfHome"
+    },
+    "request": {
+      "text": "request"
+    },
+    "deadName": {
+      "text": "deadName"
+    },
+    "deadBirth": {
+      "date": "deadDate"
+    },
+    "deadGender": {
+      "text": "deadGender",
+      "blank": "................."
+    },
+    "deadEthnic": {
+      "text": "deadEthnic",
+      "blank": "..........................."
+    },
+    "deadNation": {
+      "text": "deadNation"
+    },
+    "deadHome": {
+      "join": [
+        {
+          "text": "deadHome"
+        },
+        {
+          "text": "selfHome",
+          "when": {
+            "eq": [
+              "deadBeside",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    "deadId": {
+      "from": [
+        "deadId",
+        "deadPass"
+      ],
+      "blank": "………"
+    },
+    "deadIssuedDay": {
+      "join": [
+        {
+          "datePart": [
+            "deadIssued",
+            "day"
+          ]
+        },
+        {
+          "join": [
+            "…."
+          ],
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "filled": "deadId"
+                  },
+                  {
+                    "filled": "deadPass"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "filled": "deadIssued"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "…….."
+    },
+    "deadIssuedMonth": {
+      "join": [
+        {
+          "datePart": [
+            "deadIssued",
+            "month"
+          ]
+        },
+        {
+          "join": [
+            "…."
+          ],
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "filled": "deadId"
+                  },
+                  {
+                    "filled": "deadPass"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "filled": "deadIssued"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "deadIssuedYear": {
+      "join": [
+        {
+          "datePart": [
+            "deadIssued",
+            "year"
+          ]
+        },
+        {
+          "join": [
+            "…."
+          ],
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "filled": "deadId"
+                  },
+                  {
+                    "filled": "deadPass"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "filled": "deadIssued"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "deadPlace": {
+      "text": "deadPlace"
+    },
+    "deathHour": {
+      "text": "deathHour",
+      "blank": "........"
+    },
+    "deathMinute": {
+      "text": "deathMinute",
+      "blank": "........"
+    },
+    "deathDay": {
+      "datePart": [
+        "deathDate",
+        "day"
+      ],
+      "blank": "........."
+    },
+    "deathMonth": {
+      "datePart": [
+        "deathDate",
+        "month"
+      ],
+      "blank": "........."
+    },
+    "deathYear": {
+      "datePart": [
+        "deathDate",
+        "year"
+      ]
+    },
+    "deathPlace": {
+      "text": "deathPlace"
+    },
+    "cause": {
+      "text": "cause"
+    },
+    "paperNumber": {
+      "text": "paperNumber",
+      "blank": "...………"
+    },
+    "paperPlace": {
+      "text": "paperPlace"
+    },
+    "paperRest": {
+      "join": [
+        " "
+      ],
+      "when": {
+        "filled": "paperPlace"
+      },
+      "blank": "..............................................."
+    },
+    "paperDay": {
+      "datePart": [
+        "paperDate",
+        "day"
+      ],
+      "blank": "……....."
+    },
+    "paperMonth": {
+      "datePart": [
+        "paperDate",
+        "month"
+      ],
+      "blank": "........."
+    },
+    "paperYear": {
+      "datePart": [
+        "paperDate",
+        "year"
+      ]
+    },
+    "groupAllowance": {
+      "tick": {
+        "eq": [
+          "group",
+          "Đang hưởng hoặc đã nộp tờ khai và đủ điều kiện hưởng trợ cấp xã hội, trợ cấp hưu trí xã hội"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupChild": {
+      "tick": {
+        "eq": [
+          "group",
+          "Con của người đơn thân nghèo đang hưởng trợ cấp hằng tháng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "group75": {
+      "tick": {
+        "eq": [
+          "group",
+          "Từ đủ 75 tuổi, đang hưởng trợ cấp tuất bảo hiểm xã hội hoặc trợ cấp hằng tháng khác"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "group70": {
+      "tick": {
+        "eq": [
+          "group",
+          "Từ đủ 70 đến dưới 75 tuổi, thuộc hộ nghèo, hộ cận nghèo, đang hưởng trợ cấp tuất bảo hiểm xã hội"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupUrgent": {
+      "tick": {
+        "eq": [
+          "group",
+          "Chết trong trường hợp khẩn cấp (thiên tai, hỏa hoạn, tai nạn giao thông...)"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "decisionNumber": {
+      "text": "decisionNumber",
+      "blank": "…..……."
+    },
+    "decisionDay": {
+      "datePart": [
+        "decisionDate",
+        "day"
+      ],
+      "blank": "…...."
+    },
+    "decisionMonth": {
+      "datePart": [
+        "decisionDate",
+        "month"
+      ],
+      "blank": "….…"
+    },
+    "decisionYear": {
+      "datePart": [
+        "decisionDate",
+        "year"
+      ],
+      "blank": "….…"
+    },
+    "decisionPlace": {
+      "text": "decisionPlace",
+      "blank": "........................................................................................................................."
+    },
+    "organizerName": {
+      "join": [
+        {
+          "text": "selfName",
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "text": "otherName",
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ]
+    },
+    "organizerGender": {
+      "join": [
+        {
+          "text": "selfGender",
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "text": "otherGender",
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ]
+    },
+    "organizerPlace": {
+      "join": [
+        {
+          "text": "selfPlace",
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "text": "otherPlace",
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ]
+    },
+    "organizerHome": {
+      "join": [
+        {
+          "text": "selfHome",
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "text": "otherHome",
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ]
+    },
+    "organizerPhone": {
+      "join": [
+        {
+          "text": "selfPhone",
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "text": "otherPhone",
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ]
+    },
+    "organizerId": {
+      "join": [
+        {
+          "from": [
+            "selfId",
+            "selfPass"
+          ],
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "from": [
+            "otherId",
+            "otherPass"
+          ],
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ],
+      "blank": "………"
+    },
+    "relation": {
+      "join": [
+        {
+          "text": "selfRelation",
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "text": "otherRelation",
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ]
+    },
+    "organizerBirth": {
+      "join": [
+        {
+          "date": "selfDate",
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "date": "otherDate",
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ],
+      "blank": "................................"
+    },
+    "organizerIssuedDay": {
+      "join": [
+        {
+          "join": [
+            {
+              "datePart": [
+                "selfIssued",
+                "day"
+              ]
+            },
+            {
+              "join": [
+                "…."
+              ],
+              "when": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "filled": "selfId"
+                      },
+                      {
+                        "filled": "selfPass"
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "filled": "selfIssued"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "datePart": [
+                "otherIssued",
+                "day"
+              ]
+            },
+            {
+              "join": [
+                "…."
+              ],
+              "when": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "filled": "otherId"
+                      },
+                      {
+                        "filled": "otherPass"
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "filled": "otherIssued"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ],
+      "blank": "…….."
+    },
+    "organizerIssuedMonth": {
+      "join": [
+        {
+          "join": [
+            {
+              "datePart": [
+                "selfIssued",
+                "month"
+              ]
+            },
+            {
+              "join": [
+                "…."
+              ],
+              "when": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "filled": "selfId"
+                      },
+                      {
+                        "filled": "selfPass"
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "filled": "selfIssued"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "datePart": [
+                "otherIssued",
+                "month"
+              ]
+            },
+            {
+              "join": [
+                "…."
+              ],
+              "when": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "filled": "otherId"
+                      },
+                      {
+                        "filled": "otherPass"
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "filled": "otherIssued"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "organizerIssuedYear": {
+      "join": [
+        {
+          "join": [
+            {
+              "datePart": [
+                "selfIssued",
+                "year"
+              ]
+            },
+            {
+              "join": [
+                "…."
+              ],
+              "when": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "filled": "selfId"
+                      },
+                      {
+                        "filled": "selfPass"
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "filled": "selfIssued"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "when": {
+            "eq": [
+              "organizer",
+              "Người đề nghị"
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "datePart": [
+                "otherIssued",
+                "year"
+              ]
+            },
+            {
+              "join": [
+                "…."
+              ],
+              "when": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "filled": "otherId"
+                      },
+                      {
+                        "filled": "otherPass"
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "filled": "otherIssued"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "when": {
+            "eq": [
+              "organizer",
+              "Cá nhân khác"
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "orgName": {
+      "text": "orgName"
+    },
+    "orgAddress": {
+      "text": "orgAddress"
+    },
+    "orgLeader": {
+      "text": "orgLeader",
+      "blank": "..............................."
+    },
+    "orgTitle": {
+      "text": "orgTitle"
+    },
+    "orgPhone": {
+      "text": "orgPhone"
+    },
+    "payCash": {
+      "tick": {
+        "eq": [
+          "pay",
+          "Tiền mặt"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "payBank": {
+      "tick": {
+        "eq": [
+          "pay",
+          "Tài khoản ngân hàng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "payWallet": {
+      "tick": {
+        "eq": [
+          "pay",
+          "Ví điện tử"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "bankHolder": {
+      "join": [
+        {
+          "text": "bankHolder"
+        },
+        {
+          "text": "selfName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Tài khoản ngân hàng"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "bankHolder"
+                }
+              },
+              {
+                "eq": [
+                  "organizer",
+                  "Người đề nghị"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "otherName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Tài khoản ngân hàng"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "bankHolder"
+                }
+              },
+              {
+                "eq": [
+                  "organizer",
+                  "Cá nhân khác"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "orgName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Tài khoản ngân hàng"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "bankHolder"
+                }
+              },
+              {
+                "eq": [
+                  "organizer",
+                  "Cơ quan, tổ chức"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "walletHolder": {
+      "join": [
+        {
+          "text": "walletHolder"
+        },
+        {
+          "text": "selfName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Ví điện tử"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "walletHolder"
+                }
+              },
+              {
+                "eq": [
+                  "organizer",
+                  "Người đề nghị"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "otherName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Ví điện tử"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "walletHolder"
+                }
+              },
+              {
+                "eq": [
+                  "organizer",
+                  "Cá nhân khác"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "orgName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Ví điện tử"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "walletHolder"
+                }
+              },
+              {
+                "eq": [
+                  "organizer",
+                  "Cơ quan, tổ chức"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………………"
+    },
+    "bankNumber": {
+      "text": "bankNumber"
+    },
+    "bankName": {
+      "text": "bankName"
+    },
+    "walletNumber": {
+      "text": "walletNumber",
+      "blank": "……………………………………………………………………"
+    },
+    "walletType": {
+      "text": "walletType",
+      "blank": "……………………………………………………"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "…."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "...."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "...."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "..."
+    }
+  }
+}

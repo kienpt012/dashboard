@@ -1,0 +1,14 @@
+{
+  "contentRows": 170824,
+  "readable": 158485,
+  "relationships": 1033255,
+  "source": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
+  "version": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "snapshot": "2026-07-23",
+  "records": 171556,
+  "sha256": {
+    "metadata": "d7278e8b911a3a37bde871e24f4061f5beed651bb5f4ee177e2504f0633903fa",
+    "relationships": "2cdb628b4dfdc92e33d234785f80378d0b99418c7711adcbe6402ade98b57ffb",
+    "content": "69c5b99c7e22bd14075ebc60e8d216e9eb35c4f1ab28bfc4c0bc38a87de45aab"
+  }
+}

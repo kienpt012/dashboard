@@ -1,0 +1,52 @@
+[
+  {
+    "selfName": "Nguyễn Văn Thử Ghe",
+    "selfDate": "1968",
+    "selfId": "000000000701",
+    "selfHome": "Tổ 4, khu phố Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "relation": "Chủ sở hữu",
+    "vehicle": "Ghe Thử Nghiệm 01",
+    "vehicleType": "Ghe gỗ có mái che",
+    "plate": "SG 00701",
+    "parking": "Bến Thử Nghiệm, rạch Mẫu, khu phố 2, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "ward": "phường Lái Thiêu",
+    "province": "Thành phố Hồ Chí Minh",
+    "signPlace": "Lái Thiêu",
+    "signDate": "2026-12-24"
+  },
+  {
+    "selfName": "Trần Thị Mượn Tàu",
+    "selfDate": "1990-05-12",
+    "selfId": "000000000702",
+    "selfHome": "Số 12 đường Giả Định, khu phố Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "relation": "Người mượn",
+    "vehicle": "Tàu Bình Minh Mẫu",
+    "vehicleType": "Tàu chở hàng nội thuỷ",
+    "vehicleNumber": "BM 02",
+    "plate": "BD 00702",
+    "ownerName": "Lê Văn Chủ Tàu",
+    "ownerDate": "1955-03",
+    "ownerId": "000000000703",
+    "ownerHome": "Số 45 đường Thử Nghiệm, khu phố Giả Định, phường Thuận An, Thành phố Hồ Chí Minh",
+    "parking": "Cảng thuỷ nội địa Mẫu, đường ven sông Sài Gòn, khu phố Thử Nghiệm, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "ward": "phường Lái Thiêu",
+    "province": "Thành phố Hồ Chí Minh"
+  },
+  {
+    "selfName": "Phạm Văn Ở Nhờ",
+    "selfDate": "2001-11-02",
+    "selfId": "000000000704",
+    "selfHome": "Ấp Mẫu, xã Thử Nghiệm, tỉnh Đồng Nai",
+    "relation": "Người ở nhờ",
+    "vehicle": "Xe nhà ở lưu động",
+    "vehicleType": "Ô tô nhà ở",
+    "plate": "61X-000.04",
+    "ownerName": "John Sample",
+    "ownerDate": "1980-01-15",
+    "ownerPass": "X00000704",
+    "ownerHome": "Số 9 đường Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "parking": "Bãi xe Thử Nghiệm, số 9 đường Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "ward": "phường Lái Thiêu",
+    "province": "Thành phố Hồ Chí Minh"
+  }
+]

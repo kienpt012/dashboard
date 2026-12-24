@@ -1,0 +1,147 @@
+.ds .pc-meta b { font-weight: 600; color: var(--accent); }
+.ds .pc-meta span { color: var(--sub); }
+.ds .pc-detail { grid-template-columns: minmax(245px,280px) minmax(0,1fr); gap: 24px; }
+.ds .pc-detail > aside { display: grid; gap: 14px; min-width: 0; }
+.ds .pc-content { padding-top: 0; }
+.ds .pc-content .ant-tabs-nav { margin-bottom: 20px; }
+.ds .pc-content .ant-tabs-tab { padding: 16px 0; }
+.ds .pc-content .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn { color: var(--accent); }
+.ds .ant-btn-primary, .ds .ant-btn-primary:hover { background: var(--navy); box-shadow: none; }
+.ds .ant-btn-primary:not(:disabled):hover { filter: brightness(1.15); }
+.ds .ant-btn { font-weight: 550; }
+.ds .ant-btn-primary:disabled { color: var(--sub); background: var(--paper); }
+.ds-resume-title { display: flex; align-items: center; gap: 9px; }
+.ds-resume { display: grid; gap: 14px; margin: 18px 0; overflow-wrap: anywhere; }
+.ds-resume p { margin: 0; }
+.ds-resume label { display: grid; gap: 5px; }
+.ds-resume small { font-size: 13px; opacity: .8; }
+.ds .ds-overview { display: grid; gap: 11px; padding: 18px; border-radius: 9px; }
+.ds .ds-overview p { margin: 0; font-size: 14px; color: var(--sub); }
+.ds-between, .ds-filter, .ds-row-head, .ds-current, .ds-channel, .ds-file, .ds-actions, .ds-form-tip, .ds-privacy, .ds-source { display: flex; align-items: center; gap: 10px; }
+.ds-between, .ds-current, .ds-channel, .ds-filter { justify-content: space-between; }
+.ds-between b:last-child { color: var(--accent); font-variant-numeric: tabular-nums; }
+.ds-overview progress { width: 100%; height: 6px; appearance: none; border: 0; background-color: var(--line); overflow: hidden; border-radius: 4px; }
+.ds-overview progress::-webkit-progress-bar { background-color: var(--line); }
+.ds-overview progress::-webkit-progress-value { background: var(--good); }
+.ds-overview progress::-moz-progress-bar { background: var(--good); }
+.ds-caption { color: var(--sub); font-size: 13px; line-height: 1.5; }
+.ds .ds-reset { font-size: 13px; color: var(--sub); }
+.ds .ds-details { padding: 16px 18px; font-size: 14px; }
+.ds-details .pc-sources { padding: 14px 0 0; gap: 3px; }
+.ds-details .pc-sources strong { font-size: 13px; }
+.ds-source { justify-content: center; gap: 6px; font-size: 14px; font-weight: 560; color: var(--accent); }
+.ds-choice { padding-block: 2px 15px; }
+.ds-choice h2 { font-size: 20px; margin: 0; font-weight: 640; }
+.ds-choice p { font-size: 14px; color: var(--sub); margin: 5px 0 16px; }
+.ds-choice .ant-input-affix-wrapper { min-height: 40px; margin-bottom: 16px; }
+.ds .ds-option > button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 15px 12px; line-height: 1.5; text-align: left; border-top: 1px solid var(--line); color: inherit; }
+.ds-option > button b { flex: 1; font-weight: 540; }
+.ds-option > button span, .ds-option > button svg { color: var(--sub); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ds .ds-option > button:hover { color: var(--accent); background: var(--tint); }
+.ds .ds-option > button b { min-width: 0; }
+.ds-option > button b span, .ds-option > button b small { display: block; margin: 3px 0; font-weight: 400; }
+.ds-option > button b small { font-weight: 600; font-size: 12px; color: var(--accent); }
+.ds-option.is-suggested > button { background: var(--tint); }
+.ds .ds-option details { border: 0; margin: -6px 12px 12px 42px; padding: 0; }
+.ds-option summary, .ds-current summary { font-size: 13px; font-weight: 500; color: var(--accent); cursor: pointer; }
+.ds .ds-current details { border-top: none; padding: 5px 0 0; }
+.ds .ds-current details p { margin-bottom: 0; color: var(--sub); }
+.ds .ds-references { padding-bottom: 16px; font-size: 14px; }
+.ds .ds-references details { margin: 4px 0; padding: 10px 0; }
+.ds .ds-references li { margin-bottom: 6px; }
+.ds-alternatives { padding: 0; margin: 12px 0; min-width: 0; border: 0; font-size: 14px; }
+.ds-alternatives legend { font-weight: 550; font-size: 14px; margin-bottom: 6px; }
+.ds-alternatives label { cursor: pointer; display: flex; gap: 10px; align-items: start; padding: 10px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 6px; }
+.ds-alternatives input { flex: none; margin: 4px 0; width: 16px; height: 16px; accent-color: var(--accent); }
+.ds-alternatives small { display: block; font-size: 13px; color: var(--sub); }
+.ds-alternatives label:has(input:checked) { border-color: var(--accent); background: var(--tint); }
+.ds-chosen { color: var(--accent); padding-left: 10px; border-left: 2px solid currentColor; }
+.ds-current, .ds-channel { padding: 14px 16px; background: var(--tint); border-radius: 7px; color: var(--accent); margin: 0 0 20px; font-size: 14px; }
+.ds-current b, .ds-channel b { font-weight: 590; }
+.ds .ds-current button { font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; flex: none; }
+.ds-channel select { color: var(--pub-heading); background: var(--surface); border-radius: 6px; border: 1px solid var(--line); min-height: 36px; padding-inline: 8px; max-width: 100%; }
+.ds-papers { padding: 4px 0 0; }
+.ds .ds-filter { margin: 0 0 4px; padding: 0 0 12px; }
+.ds .ds-filter b { font-size: 16px; color: var(--pub-heading); }
+.ds-filter > div { display: flex; gap: 4px; }
+.ds .ds-filter button { padding: 5px 9px; font-size: 13px; font-weight: 500; color: var(--sub); border-radius: 5px; }
+.ds .ds-filter button[aria-pressed=true] { color: var(--accent); background: var(--tint); font-weight: 600; }
+.ds-narrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.ds-narrow select, .ds-narrow .ant-input-affix-wrapper { flex: 1 1 220px; min-width: 0; max-width: 100%; min-height: 38px; }
+.ds-narrow select { color: inherit; background: var(--surface); border-radius: 6px; padding: 6px; font-size: 14px; border: 1px solid var(--ioc-color-border); text-overflow: ellipsis; }
+.ds-narrow > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-basis: 100%; font-size: 13px; color: var(--sub); }
+.ds .ds-narrow button { color: var(--accent); flex-shrink: 0; font-weight: 550; }
+.ds-reminder { font-size: 14px; padding: 4px 0 12px; border-bottom: 1px solid var(--ioc-color-border); }
+.ds-reminder p { max-height: 17vh; overflow: auto; }
+.ds-paper { display: flex; align-items: flex-start; gap: 12px; padding: 20px 0; border-top: 1px solid var(--line); }
+.ds-paper:focus { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ds-audit .ant-btn { display: flex; align-items: center; margin-top: 9px; }
+.ds-body { flex: 1; min-width: 0; }
+.ds-group { color: var(--sub); font-weight: 600; font-size: 14px; margin: 12px 0 8px; }
+.ds-check { display: grid; place-items: center; width: 19px; height: 19px; background: var(--surface); border-radius: 5px; border: 1.5px solid color-mix(in srgb,var(--sub) 65%,transparent); flex: none; margin-top: 2px; }
+.ds-check.done { background: var(--good); border-color: var(--good); color: var(--surface); }
+.ds-check svg { stroke-width: 3; }
+.ds-check.skip { color: var(--sub); }
+.ds-row-head { font-size: 13px; flex-wrap: wrap; gap: 4px 12px; color: var(--sub); }
+.ds-row-head b { color: var(--accent); font-weight: 590; }
+.ds-state { font-weight: 560; margin-left: auto; }
+.ds-check.done + div .ds-state { color: var(--good); }
+.ds-name { line-height: 1.62; margin: 7px 0 0; font-size: 15px; white-space: pre-line; }
+.ds-name details { border: 0; }
+.ds .ds-name details { padding: 0; border-top: none; }
+.ds-name details p { margin: 5px 0; }
+.ds .ds-name summary { font-weight: normal; list-style: none; }
+.ds-name summary span { color: var(--accent); font-size: 13px; font-weight: 600; }
+.ds-name details[open] summary { font-size: 0; }
+.ds-name details[open] summary span { font-size: 0; }
+.ds-name details[open] summary::after { content: 'Thu gọn'; color: var(--accent); font-size: 13px; }
+.ds-file { margin: 12px 0; padding: 10px 12px; background: var(--paper); border-radius: 7px; gap: 6px; }
+.ds-file > svg { color: var(--accent); margin-right: 4px; }
+.ds-file > div { flex: 1; min-width: 0; line-height: 1.45; }
+.ds-file b { font-weight: 600; font-size: 14px; }
+.ds-file small { display: block; color: var(--sub); }
+.ds .ds-file button { display: grid; place-items: center; width: 32px; height: 32px; color: var(--sub); border-radius: 6px; }
+.ds .ds-file button:hover { background: var(--line); }
+.ds-file button svg { width: 16px; }
+.ds-actions { flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.ds-actions .ant-btn, .ds-upload { font-size: 13px; line-height: 1.3; min-height: 34px; height: auto; padding: 7px 11px; border-radius: 6px; }
+.ds-actions .ant-btn-text { color: var(--sub); }
+.ds-upload { position: relative; border: 1px solid var(--ioc-color-border); display: inline-flex; gap: 6px; align-items: center; font-weight: 550; background: var(--surface); overflow: hidden; }
+.ds-upload:focus-within, .ds-upload:hover { color: var(--accent); border-color: var(--accent); }
+.ds-upload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.ds-upload input::file-selector-button { cursor: pointer; }
+.ds-privacy { margin: 18px 0; color: var(--sub); font-size: 13px; align-items: flex-start; }
+.ds-privacy svg { flex: none; margin-top: 2px; }
+.ds .ant-alert { margin-block: 12px; }
+.ds-audit, .ds-verify { max-height: 42vh; overflow: auto; margin: 14px 0; white-space: pre-line; }
+.ds-audit > div { display: flex; gap: 10px; border-bottom: 1px solid var(--ioc-color-border-secondary); padding: 10px 0; }
+.ds-audit p { margin: 2px 0; }
+.ds-audit svg { flex: none; margin-top: 2px; }
+.ds-preview img { display: block; max-width: 100%; max-height: 74vh; margin: auto; }
+.ds-form-tip, .ds-issues { background: var(--paper, var(--ioc-color-bg-layout)); padding: 14px; border-radius: 7px; margin-top: 10px; font-size: 14px; }
+.ds-form-tip { flex-wrap: wrap; gap: 4px 12px; }
+.ds .ds-form-tip button, .ds-issues button { font-size: 14px; color: var(--ioc-color-primary-text); font-weight: 570; text-align: left; border: 0; background: none; cursor: pointer; padding: 4px 0; }
+.ds-issues > div { max-height: 120px; overflow-y: auto; }
+.ds-issues button { margin-right: 18px; }
+.ds .ds-form-tip button:hover, .ds-issues button:hover { text-decoration: underline; }
+.ds-print { display: none; }
+@media(max-width: 850px) {
+  .ds .pc-detail { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .ds .pc-detail > aside { display: contents; }
+  .ds .ds-details, .ds .ds-source { order: 5; }
+  .ds .ds-overview { padding: 14px; gap: 8px; }
+  .ds .ds-overview:has(>p):not(:has(progress)) { display: none; }
+  .ds .ds-overview .ant-btn { min-height: 36px; }
+  .ds-paper { gap: 8px; padding: 16px 0; }
+  .ds-row-head { font-size: 12px; gap: 5px 8px; }
+  .ds-state { margin-left: 0; }
+  .ds .ds-option > button { padding-inline: 2px; }
+  .ds-current, .ds-channel { align-items: start; flex-direction: column; }
+  .ds-file { padding: 6px; gap: 2px; }
+  .ds .ds-actions .ant-btn, .ds-upload { min-height: 38px; }
+}
+@media print {
+  body:has(> .ds-print) > :not(.ds-print) { display:none !important; }
+  body:has(> .ds-print) { background: white !important; overflow: visible !important; }
+  .ds-print { display: block; font: 12pt/1.5 'Times New Roman',serif; white-space: pre-line; overflow-wrap: anywhere; color: black; }
+}

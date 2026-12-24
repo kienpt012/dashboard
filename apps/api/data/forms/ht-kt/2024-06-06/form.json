@@ -1,0 +1,1024 @@
+{
+  "id": "ht-kt",
+  "version": "2024-06-06",
+  "title": "Tờ khai đăng ký khai tử",
+  "number": "Tờ khai số 3",
+  "issuedBy": {
+    "code": "04/2024/TT-BTP",
+    "annex": "Phụ lục 5",
+    "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-04-2024-tt-btp-42054.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRhIoshbSM3VdEUWXXBZwz9zu3KfDTiY5ocHP975ifHg1psDU2Hu1pRraKHbuG6OYGzsjhZQeult9J-F4S1ssx-A~~&file_name=2024_739+%2b+740_04-2024-TT-BTP.doc",
+    "date": "2024-06-06"
+  },
+  "validFrom": "2024-06-06",
+  "validTo": null,
+  "files": {
+    "source": "36c549ea37c47f0b5735c0a47a2c1c2565ee3fe835318e241d19fd4a2ae04b69",
+    "template": "fc42f28f31346a4e7e345b934e827de2db35b679aebd0ac46074d9886ac822e6"
+  },
+  "uses": [
+    {
+      "procedure": "1.001766",
+      "title": "Thủ tục đăng ký khai tử có yếu tố nước ngoài",
+      "row": "- Tờ khai đăng ký khai tử theo mẫu (nếu nộp hồ sơ theo hình thức trực tiếp hoặc gửi hồ sơ qua hệ thống bưu chính)."
+    },
+    {
+      "procedure": "1.004827",
+      "title": "Thủ tục đăng ký khai tử có yếu tố nước ngoài tại khu vực biên giới",
+      "row": "- Tờ khai đăng ký khai tử theo mẫu (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp);"
+    },
+    {
+      "procedure": "1.000419",
+      "title": "Thủ tục đăng ký khai tử lưu động",
+      "row": "- Tờ khai đăng ký khai tử theo mẫu;"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người yêu cầu",
+      "card": true,
+      "primary": true,
+      "scope": "civil"
+    },
+    {
+      "key": "dead",
+      "label": "Người đã chết",
+      "card": true,
+      "scope": "civilGender"
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Người yêu cầu",
+      "fields": [
+        {
+          "key": "relation",
+          "label": "Quan hệ với người đã chết",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Con đẻ, Vợ, Người được ủy quyền."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Người yêu cầu",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "selfPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "selfNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "selfIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "selfPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "dead",
+      "title": "Người đã chết",
+      "person": "dead",
+      "fields": [
+        {
+          "key": "deadName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "deadDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "deadPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Giấy khai sinh",
+            "Hộ chiếu",
+            "Giấy tờ khác",
+            "Không có hoặc không rõ"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú. Không còn giấy tờ thì chọn Không có hoặc không rõ."
+        },
+        {
+          "key": "deadId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "deadPaper",
+                [
+                  "Giấy khai sinh",
+                  "Hộ chiếu",
+                  "Giấy tờ khác",
+                  "Không có hoặc không rõ"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "deadPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "deadPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "deadNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "deadPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "deadBook",
+          "label": "Quyển số",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "deadPaper",
+              "Giấy khai sinh"
+            ]
+          },
+          "hint": "Để trống nếu giấy không ghi."
+        },
+        {
+          "key": "deadIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "deadPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Không có hoặc không rõ"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "deadPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "deadPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Không có hoặc không rõ"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "deadGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true,
+          "when": {
+            "in": [
+              "deadPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "deadNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "deadPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "deadEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "deadNation",
+              "Việt Nam"
+            ]
+          },
+          "when": {
+            "in": [
+              "deadPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "deadHome",
+          "label": "Nơi cư trú cuối cùng",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "deadPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "death",
+      "title": "Thời gian, nơi và nguyên nhân chết",
+      "fields": [
+        {
+          "key": "deathDate",
+          "label": "Ngày chết (dương lịch)",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "deathHour",
+          "label": "Chết lúc mấy giờ?",
+          "kind": "count",
+          "allowZero": true,
+          "hint": "Ghi từ 0 đến 23. Để trống nếu không rõ."
+        },
+        {
+          "key": "deathMinute",
+          "label": "Phút",
+          "kind": "count",
+          "when": {
+            "filled": "deathHour"
+          },
+          "allowZero": true,
+          "hint": "Ghi từ 0 đến 59. Để trống nếu không rõ."
+        },
+        {
+          "key": "deathPlace",
+          "label": "Nơi chết",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ tên và địa chỉ bệnh viện, hoặc địa chỉ nhà."
+        },
+        {
+          "key": "deathCause",
+          "label": "Nguyên nhân chết",
+          "kind": "text",
+          "wide": true,
+          "hint": "Ghi theo giấy báo tử. Để trống nếu chưa xác định được."
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "title": "Giấy báo tử",
+      "note": "Trên bản in, gạch cụm từ không dùng tại dòng Giấy báo tử theo chú thích (4) của mẫu.",
+      "fields": [
+        {
+          "key": "notice",
+          "label": "Giấy tờ về việc chết",
+          "kind": "choice",
+          "choices": [
+            "Giấy báo tử",
+            "Giấy tờ thay Giấy báo tử",
+            "Chưa có"
+          ],
+          "required": true
+        },
+        {
+          "key": "noticeName",
+          "label": "Tên giấy tờ thay thế",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "notice",
+              "Giấy tờ thay Giấy báo tử"
+            ]
+          },
+          "hint": "Ví dụ Biên bản xác nhận việc chết."
+        },
+        {
+          "key": "noticeNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "when": {
+            "in": [
+              "notice",
+              [
+                "Giấy báo tử",
+                "Giấy tờ thay Giấy báo tử"
+              ]
+            ]
+          },
+          "hint": "Để trống nếu giấy tờ không ghi số."
+        },
+        {
+          "key": "noticeDate",
+          "label": "Ngày cấp",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "in": [
+              "notice",
+              [
+                "Giấy báo tử",
+                "Giấy tờ thay Giấy báo tử"
+              ]
+            ]
+          },
+          "partial": true
+        },
+        {
+          "key": "noticeBy",
+          "label": "Cơ quan cấp",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "notice",
+              [
+                "Giấy báo tử",
+                "Giấy tờ thay Giấy báo tử"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ Bệnh viện đa khoa Mẫu, UBND phường Lái Thiêu."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người yêu cầu ký và ghi rõ họ, chữ đệm, tên trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "copy",
+          "label": "Có xin cấp bản sao trích lục không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "copyCount",
+          "label": "Số lượng bản sao",
+          "kind": "count",
+          "required": true,
+          "when": {
+            "eq": [
+              "copy",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "selfIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "selfIssued",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "deadIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "deadIssued",
+            "deadDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "deathDate",
+      "unless": {
+        "not": {
+          "before": [
+            "deathDate",
+            "deadDate"
+          ]
+        }
+      },
+      "message": "Ngày chết không được trước ngày sinh."
+    },
+    {
+      "field": "deadIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "deathDate",
+            "deadIssued"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được sau ngày chết."
+    },
+    {
+      "field": "deathHour",
+      "unless": {
+        "not": {
+          "atLeast": [
+            "deathHour",
+            24
+          ]
+        }
+      },
+      "message": "Giờ ghi từ 0 đến 23."
+    },
+    {
+      "field": "deathMinute",
+      "unless": {
+        "not": {
+          "atLeast": [
+            "deathMinute",
+            60
+          ]
+        }
+      },
+      "message": "Phút ghi từ 0 đến 59."
+    },
+    {
+      "field": "noticeDate",
+      "unless": {
+        "not": {
+          "before": [
+            "noticeDate",
+            "deathDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày chết."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "noticeDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày cấp giấy tờ."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "deathDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày chết."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency"
+    },
+    "selfName": {
+      "text": "selfName"
+    },
+    "selfDate": {
+      "date": "selfDate"
+    },
+    "selfHome": {
+      "text": "selfHome"
+    },
+    "selfPaper": {
+      "join": [
+        {
+          "text": "selfPaper",
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "selfPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "selfId"
+        },
+        {
+          "text": "selfNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "selfPlace"
+            }
+          ],
+          "when": {
+            "filled": "selfPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "selfIssued"
+            }
+          ],
+          "when": {
+            "filled": "selfIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "selfPaper"
+      }
+    },
+    "relation": {
+      "text": "relation"
+    },
+    "deadName": {
+      "text": "deadName"
+    },
+    "deadDate": {
+      "date": "deadDate"
+    },
+    "deadHome": {
+      "text": "deadHome"
+    },
+    "deadPaper": {
+      "join": [
+        {
+          "text": "deadPaper",
+          "when": {
+            "in": [
+              "deadPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "deadPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "deadPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "deadPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "deadId"
+        },
+        {
+          "text": "deadNumber"
+        },
+        {
+          "join": [
+            ", quyển số ",
+            {
+              "text": "deadBook"
+            }
+          ],
+          "when": {
+            "filled": "deadBook"
+          }
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "deadPlace"
+            }
+          ],
+          "when": {
+            "filled": "deadPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "deadIssued"
+            }
+          ],
+          "when": {
+            "filled": "deadIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "deadPaper"
+      }
+    },
+    "deadGender": {
+      "text": "deadGender"
+    },
+    "deadEthnic": {
+      "text": "deadEthnic"
+    },
+    "deadNation": {
+      "text": "deadNation"
+    },
+    "deathHour": {
+      "text": "deathHour"
+    },
+    "deathMinute": {
+      "text": "deathMinute"
+    },
+    "deathDay": {
+      "datePart": [
+        "deathDate",
+        "day"
+      ]
+    },
+    "deathMonth": {
+      "datePart": [
+        "deathDate",
+        "month"
+      ]
+    },
+    "deathYear": {
+      "datePart": [
+        "deathDate",
+        "year"
+      ]
+    },
+    "deathPlace": {
+      "text": "deathPlace"
+    },
+    "deathCause": {
+      "text": "deathCause"
+    },
+    "noticeNumber": {
+      "join": [
+        {
+          "text": "noticeName"
+        },
+        {
+          "join": [
+            {
+              "join": [
+                "số "
+              ],
+              "when": {
+                "filled": "noticeName"
+              }
+            },
+            {
+              "text": "noticeNumber"
+            }
+          ],
+          "when": {
+            "filled": "noticeNumber"
+          }
+        }
+      ],
+      "separator": " ",
+      "blank": "................"
+    },
+    "noticeBy": {
+      "text": "noticeBy"
+    },
+    "noticeDay": {
+      "datePart": [
+        "noticeDate",
+        "day"
+      ],
+      "blank": ".........."
+    },
+    "noticeMonth": {
+      "datePart": [
+        "noticeDate",
+        "month"
+      ],
+      "blank": "........"
+    },
+    "noticeYear": {
+      "datePart": [
+        "noticeDate",
+        "year"
+      ],
+      "blank": ".........."
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "..............."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "....."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "....."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "......."
+    },
+    "copyYes": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyNo": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyCount": {
+      "text": "copyCount",
+      "blank": "......."
+    }
+  }
+}

@@ -1,0 +1,858 @@
+{
+  "id": "hc-tk05",
+  "version": "2026-07-01",
+  "title": "Đơn trình báo mất hộ chiếu phổ thông",
+  "number": "Mẫu TK05",
+  "issuedBy": {
+    "code": "69/2026/TT-BCA",
+    "annex": "Biểu mẫu kèm theo",
+    "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-69-2026-tt-bca-469711.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwtPQKImiWwhOzVlngadGTy2MBmZsDlseU10D8BHzk6FeoYiVfsuiT_EqWLfr5WS01oNSbi_PMnZnY5pvFJ2dCnA~~&file_name=2026_335_69%2f2026%2fTT-BCA.docx",
+    "date": "2026-05-22",
+    "note": "Thay mẫu TK05 kèm theo Thông tư số 31/2023/TT-BCA (khoản 7 Điều 1 Thông tư số 69/2026/TT-BCA)."
+  },
+  "validFrom": "2026-07-01",
+  "validTo": null,
+  "files": {
+    "source": "31965fc06ec60f34fce992f8f27786112cbe62e068d6a0bc06dd92a27fd62b1e",
+    "template": "da884faa75e7576f288ff3c31a1ce9bff2e43dfa05be5cab20c4289691bfb233"
+  },
+  "uses": [
+    {
+      "procedure": "1.010386",
+      "title": "Trình báo mất hộ chiếu phổ thông (thực hiện tại cấp xã)",
+      "row": "Đơn trình báo mất hộ chiếu phổ thông (mẫu TK05) ban hành kèm theo Thông tư số 69/2026/TT-BCA ngày 22/5/2026  của Bộ Công an. Đối với người mất năng lực hành vi dân sự, có khó khăn trong nhận thức và làm chủ hành vi, người chưa đủ 14 tuổi thì người đại diện hợp pháp khai và ký thay."
+    },
+    {
+      "procedure": "1.001445",
+      "title": "Trình báo mất hộ chiếu phổ thông (thực hiện tại cấp tỉnh)",
+      "row": "Đơn trình báo mất hộ chiếu phổ thông (mẫu TK05) ban hành kèm theo Thông tư số 69/2026/TT-BCA ngày 22/5/2026  của Bộ Công an. Đối với người mất năng lực hành vi dân sự, có khó khăn trong nhận thức và làm chủ hành vi, người chưa đủ 14 tuổi thì người đại diện hợp pháp khai và ký thay."
+    },
+    {
+      "procedure": "2.000539",
+      "title": "Trình báo mất hộ chiếu phổ thông (thực hiện tại cấp trung ương)",
+      "row": "Đơn trình báo mất hộ chiếu phổ thông (mẫu TK05) ban hành kèm theo Thông tư số 69/2026/TT-BCA ngày 22/5/2026  của Bộ Công an. Đối với người mất năng lực hành vi dân sự, có khó khăn trong nhận thức và làm chủ hành vi, người chưa đủ 14 tuổi thì người đại diện hợp pháp khai và ký thay."
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người bị mất hộ chiếu",
+      "card": true,
+      "primary": true,
+      "scope": "passport",
+      "addresses": [
+        "selfHome"
+      ]
+    },
+    {
+      "key": "rep",
+      "label": "Người đại diện hợp pháp",
+      "card": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "self",
+      "title": "Người bị mất hộ chiếu",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "familyWords",
+          "label": "Họ gồm mấy chữ?",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "hint": "Để trống nếu họ có một chữ như Nguyễn. Họ ghép như Tôn Nữ thì chọn 2."
+        },
+        {
+          "key": "selfGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "birthPlace",
+          "label": "Nơi sinh",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi tỉnh, thành phố. Sinh ở nước ngoài thì ghi tên quốc gia."
+        },
+        {
+          "key": "selfId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true,
+          "hint": "Xem trên thẻ căn cước hoặc giấy khai sinh."
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú hiện tại",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "selfPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "hint": "Để cơ quan tiếp nhận báo kết quả."
+        }
+      ]
+    },
+    {
+      "id": "declarant",
+      "title": "Người trình báo",
+      "fields": [
+        {
+          "key": "by",
+          "label": "Ai trình báo?",
+          "kind": "choice",
+          "choices": [
+            "Người bị mất hộ chiếu",
+            "Người đại diện hợp pháp khai thay"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Người chưa đủ 14 tuổi, người mất năng lực hành vi dân sự hoặc có khó khăn trong nhận thức thì người đại diện hợp pháp khai và ký thay."
+        }
+      ]
+    },
+    {
+      "id": "rep",
+      "title": "Người đại diện hợp pháp",
+      "when": {
+        "eq": [
+          "by",
+          "Người đại diện hợp pháp khai thay"
+        ]
+      },
+      "person": "rep",
+      "fields": [
+        {
+          "key": "repName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "repRole",
+          "label": "Tư cách đại diện",
+          "kind": "choice",
+          "choices": [
+            "Cha",
+            "Mẹ",
+            "Người giám hộ",
+            "Người đại diện khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "repDetail",
+          "label": "Ghi rõ tư cách đại diện",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "repRole",
+              "Người đại diện khác"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "passport",
+      "title": "Hộ chiếu bị mất",
+      "fields": [
+        {
+          "key": "recall",
+          "label": "Có nhớ thông tin trên hộ chiếu bị mất không?",
+          "kind": "choice",
+          "choices": [
+            "Nhớ đủ số, ngày cấp và nơi cấp",
+            "Chỉ nhớ một phần",
+            "Không nhớ"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Mục nào không nhớ chính xác, đơn ghi \"không nhớ\" theo chú thích (4) của mẫu."
+        },
+        {
+          "key": "passNumber",
+          "label": "Số hộ chiếu",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "recall",
+              "Nhớ đủ số, ngày cấp và nơi cấp"
+            ]
+          },
+          "when": {
+            "in": [
+              "recall",
+              [
+                "Nhớ đủ số, ngày cấp và nơi cấp",
+                "Chỉ nhớ một phần"
+              ]
+            ]
+          },
+          "hint": "Có thể xem trong ảnh chụp, bản sao hoặc vé máy bay cũ."
+        },
+        {
+          "key": "passDate",
+          "label": "Ngày cấp hộ chiếu",
+          "kind": "date",
+          "required": {
+            "eq": [
+              "recall",
+              "Nhớ đủ số, ngày cấp và nơi cấp"
+            ]
+          },
+          "when": {
+            "in": [
+              "recall",
+              [
+                "Nhớ đủ số, ngày cấp và nơi cấp",
+                "Chỉ nhớ một phần"
+              ]
+            ]
+          },
+          "partial": true
+        },
+        {
+          "key": "passPlace",
+          "label": "Cơ quan cấp",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "recall",
+              "Nhớ đủ số, ngày cấp và nơi cấp"
+            ]
+          },
+          "when": {
+            "in": [
+              "recall",
+              [
+                "Nhớ đủ số, ngày cấp và nơi cấp",
+                "Chỉ nhớ một phần"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ Cục Quản lý xuất nhập cảnh."
+        }
+      ]
+    },
+    {
+      "id": "loss",
+      "title": "Việc mất hộ chiếu",
+      "fields": [
+        {
+          "key": "lostDate",
+          "label": "Ngày mất",
+          "kind": "date",
+          "required": true
+        },
+        {
+          "key": "lostHour",
+          "label": "Giờ mất",
+          "kind": "choice",
+          "choices": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23"
+          ],
+          "hint": "Để trống nếu không rõ."
+        },
+        {
+          "key": "lostMinute",
+          "label": "Phút",
+          "kind": "choice",
+          "choices": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46",
+            "47",
+            "48",
+            "49",
+            "50",
+            "51",
+            "52",
+            "53",
+            "54",
+            "55",
+            "56",
+            "57",
+            "58",
+            "59"
+          ],
+          "when": {
+            "filled": "lostHour"
+          }
+        },
+        {
+          "key": "reason",
+          "label": "Hoàn cảnh và lý do bị mất",
+          "kind": "long",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi mất ở đâu, trong trường hợp nào. Nếu báo sau 2 ngày làm việc kể từ ngày phát hiện mất, giải thích thêm lý do chậm."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người trình báo ký trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi đủ tên cơ quan nhận đơn, ví dụ Công an phường Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "by",
+      "when": {
+        "eq": [
+          "by",
+          "Người bị mất hộ chiếu"
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  14,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  14
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 14 tuổi do người đại diện hợp pháp khai và ký thay (chú thích (5) của mẫu)."
+    },
+    {
+      "field": "passDate",
+      "unless": {
+        "not": {
+          "before": [
+            "passDate",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp hộ chiếu không được trước ngày sinh."
+    },
+    {
+      "field": "passDate",
+      "when": {
+        "filled": "lostDate"
+      },
+      "unless": {
+        "not": {
+          "before": [
+            "lostDate",
+            "passDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp hộ chiếu không được sau ngày mất."
+    },
+    {
+      "field": "lostDate",
+      "unless": {
+        "not": {
+          "before": [
+            "lostDate",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày mất không được trước ngày sinh."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "lostDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày mất hộ chiếu."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency",
+      "blank": "………………………………………"
+    },
+    "family": {
+      "namePart": [
+        "selfName",
+        "family",
+        "familyWords"
+      ],
+      "blank": "……….……"
+    },
+    "given": {
+      "namePart": [
+        "selfName",
+        "given",
+        "familyWords"
+      ],
+      "blank": "…...…......................."
+    },
+    "male": {
+      "tick": {
+        "eq": [
+          "selfGender",
+          "Nam"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "female": {
+      "tick": {
+        "eq": [
+          "selfGender",
+          "Nữ"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "birthDay": {
+      "datePart": [
+        "selfDate",
+        "day"
+      ],
+      "blank": "…….."
+    },
+    "birthMonth": {
+      "datePart": [
+        "selfDate",
+        "month"
+      ],
+      "blank": "…….."
+    },
+    "birthYear": {
+      "datePart": [
+        "selfDate",
+        "year"
+      ],
+      "blank": "……….."
+    },
+    "birthPlace": {
+      "text": "birthPlace",
+      "blank": "………….…"
+    },
+    "id0": {
+      "digits": [
+        "selfId",
+        0
+      ]
+    },
+    "id1": {
+      "digits": [
+        "selfId",
+        1
+      ]
+    },
+    "id2": {
+      "digits": [
+        "selfId",
+        2
+      ]
+    },
+    "id3": {
+      "digits": [
+        "selfId",
+        3
+      ]
+    },
+    "id4": {
+      "digits": [
+        "selfId",
+        4
+      ]
+    },
+    "id5": {
+      "digits": [
+        "selfId",
+        5
+      ]
+    },
+    "id6": {
+      "digits": [
+        "selfId",
+        6
+      ]
+    },
+    "id7": {
+      "digits": [
+        "selfId",
+        7
+      ]
+    },
+    "id8": {
+      "digits": [
+        "selfId",
+        8
+      ]
+    },
+    "id9": {
+      "digits": [
+        "selfId",
+        9
+      ]
+    },
+    "id10": {
+      "digits": [
+        "selfId",
+        10
+      ]
+    },
+    "id11": {
+      "digits": [
+        "selfId",
+        11
+      ]
+    },
+    "home": {
+      "text": "selfHome",
+      "blank": "………............................................................................................. …………………………………………………………………………………….……"
+    },
+    "phone": {
+      "text": "selfPhone",
+      "blank": "..............................................................................................................."
+    },
+    "passNumber": {
+      "join": [
+        {
+          "text": "passNumber"
+        },
+        {
+          "join": [
+            "không nhớ"
+          ],
+          "when": {
+            "all": [
+              {
+                "filled": "recall"
+              },
+              {
+                "not": {
+                  "filled": "passNumber"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "............................."
+    },
+    "passForgot": {
+      "join": [
+        " không nhớ"
+      ],
+      "when": {
+        "all": [
+          {
+            "filled": "recall"
+          },
+          {
+            "not": {
+              "filled": "passDate"
+            }
+          }
+        ]
+      }
+    },
+    "passDay": {
+      "datePart": [
+        "passDate",
+        "day"
+      ],
+      "blank": "……..."
+    },
+    "passMonth": {
+      "datePart": [
+        "passDate",
+        "month"
+      ],
+      "blank": "…......."
+    },
+    "passYear": {
+      "datePart": [
+        "passDate",
+        "year"
+      ],
+      "blank": "…................................."
+    },
+    "passPlace": {
+      "join": [
+        {
+          "text": "passPlace"
+        },
+        {
+          "join": [
+            "không nhớ"
+          ],
+          "when": {
+            "all": [
+              {
+                "filled": "recall"
+              },
+              {
+                "not": {
+                  "filled": "passPlace"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "............................................................................................................"
+    },
+    "lostHour": {
+      "text": "lostHour",
+      "blank": "........."
+    },
+    "lostMinute": {
+      "text": "lostMinute",
+      "blank": "…......"
+    },
+    "lostDay": {
+      "datePart": [
+        "lostDate",
+        "day"
+      ],
+      "blank": "........."
+    },
+    "lostMonth": {
+      "datePart": [
+        "lostDate",
+        "month"
+      ],
+      "blank": "........."
+    },
+    "lostYear": {
+      "datePart": [
+        "lostDate",
+        "year"
+      ],
+      "blank": "................"
+    },
+    "reason": {
+      "text": "reason",
+      "blank": "....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................."
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "…….…."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": ".……"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "……"
+    },
+    "signName": {
+      "join": [
+        {
+          "text": "selfName",
+          "when": {
+            "eq": [
+              "by",
+              "Người bị mất hộ chiếu"
+            ]
+          }
+        },
+        {
+          "text": "repName",
+          "when": {
+            "eq": [
+              "by",
+              "Người đại diện hợp pháp khai thay"
+            ]
+          }
+        }
+      ]
+    },
+    "signRole": {
+      "join": [
+        {
+          "text": "repDetail"
+        },
+        {
+          "join": [
+            {
+              "text": "repRole"
+            }
+          ],
+          "when": {
+            "not": {
+              "eq": [
+                "repRole",
+                "Người đại diện khác"
+              ]
+            }
+          }
+        },
+        ", người đại diện hợp pháp của ",
+        {
+          "text": "selfName"
+        }
+      ],
+      "when": {
+        "filled": "repRole"
+      }
+    }
+  }
+}
