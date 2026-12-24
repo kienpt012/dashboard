@@ -106,6 +106,22 @@ export function reportDeadline(key: string, dueDay: number | null | undefined = 
   return endOfVietnamDay(parts.year, last, day);
 }
 
+/**
+ * Kỳ mới nhất trong `approved` kết thúc sau kỳ `key`; null khi không có hoặc khi báo cáo không gắn kỳ. So theo ngày cuối
+ * kỳ nên dùng được cả khi chỉ tiêu đổi tần suất báo cáo; kỳ chưa bắt đầu bị bỏ qua.
+ */
+export function laterPeriod(key: string | null, approved: (string | null)[], now: Date = new Date()): string | null {
+  const own = key ? periodBounds(key) : null;
+  if (!own) return null;
+  let newest: string | null = null;
+  let end = own.end;
+  for (const candidate of approved) {
+    const other = candidate ? periodBounds(candidate) : null;
+    if (other && other.start <= now && other.end > end) { newest = candidate; end = other.end; }
+  }
+  return newest;
+}
+
 export function previousPeriodKey(key: string): string | null {
   const parts = parsePeriodKey(key);
   if (!parts) return null;
