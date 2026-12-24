@@ -12,7 +12,7 @@ from lxml import etree as xml
 
 from extract import DOC, W, content, parse, save
 from mark import build, narrow, row, token
-from sheet import Sheet, date, drop, gather, keep, list_rows, resize, signature, space, texts, together
+from sheet import Sheet, date, drop, follow, gather, keep, list_rows, resize, signature, space, texts, together
 
 DOWNLOADS = Path(__file__).resolve().parents[1] / 'downloads'
 
@@ -45,11 +45,6 @@ def payment(mark, at, first):
     for offset, key in [(2, 'bankNumber'), (3, 'bankHolder'), (4, 'bankName'),
                         (6, 'walletNumber'), (7, 'walletHolder'), (8, 'walletType')]:
         mark.dots(at(first + offset), key)
-
-
-def follow(*nodes):
-    for node in nodes:
-        node.find(W + 'pPr').insert(0, xml.Element(W + 'keepNext'))
 
 
 def allowance(mark, at):

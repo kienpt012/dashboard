@@ -164,9 +164,10 @@ Mỗi mẫu một thư mục `apps/api/data/forms/<mã mẫu>/<ngày hiệu lự
 - Trang điền dùng chung cho mẫu khai báo và mười mẫu ánh xạ bằng mã, khác nhau ở bộ nối trong `forms/editor.ts`. Tệp `.hoso`
   ghi thêm mã và phiên bản của mẫu khai báo; mẫu đổi phiên bản thì không mở lại bản nháp cũ.
 
-Các mẫu hộ kinh doanh dựng bằng `scripts/forms/business/template.py` (Python có lxml) từ tệp Công báo do `npm run forms:fetch`
-tải về. `forms:fetch` không ghi đè tệp đã có. Sau khi sửa khai báo hoặc tập lệnh dựng, chạy lại tập lệnh để cập nhật mã băm,
-rồi `npm run forms:fill -- <thư mục>` để in thử. `npm run qa:forms` điền trọn từng mẫu trên trình duyệt ở cổng 4181 và kiểm
+Mỗi nhóm mẫu có một tập lệnh dựng `scripts/forms/<nhóm>/template.py` (Python có lxml): `business` hộ kinh doanh, `civil` hộ tịch,
+`land` xây dựng và giao thông, `residence` cư trú và xuất nhập cảnh, `social` trợ giúp xã hội, người khuyết tật, hộ nghèo. Tệp
+Công báo do `npm run forms:fetch` tải về, không ghi đè tệp đã có. Sau khi sửa khai báo hoặc tập lệnh dựng, chạy lại tập lệnh để
+cập nhật mã băm, dựng ở máy nào cũng ra cùng mã băm, rồi `npm run forms:fill -- <thư mục>` để in thử. `npm run qa:forms` điền trọn từng mẫu trên trình duyệt ở cổng 4181 và kiểm
 tra dữ liệu không rời trang.
 
 ## 6. Cập nhật

@@ -23,11 +23,13 @@ def content(node):
 
 
 def save(path, parts):
-    # Cố định siêu dữ liệu ZIP để cùng nguồn có cùng dấu kiểm.
+    # Cố định siêu dữ liệu ZIP để cùng nguồn có cùng dấu kiểm trên mọi hệ điều hành.
     with ZipFile(path, 'w') as out:
         for name, tree in sorted(parts.items()):
             data = xml.tostring(tree, encoding='UTF-8', xml_declaration=True, standalone=True)
-            out.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+            entry = ZipInfo(name)
+            entry.create_system = 0
+            out.writestr(entry, data, compress_type=ZIP_DEFLATED)
 
 
 def extract(source: Path, digest: str, start: int, stop: int, title: str, number: int = 1):

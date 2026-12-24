@@ -203,6 +203,14 @@ def together(p):
     props.append(line) if before is None else before.addprevious(line)
 
 
+def follow(*nodes):
+    """Giữ các dòng cuối cùng trang với chỗ ký."""
+    for node in nodes:
+        props = node.find(W + 'pPr')
+        if props.find(W + 'keepNext') is None:
+            props.insert(0, xml.Element(W + 'keepNext'))
+
+
 def resize(table, widths):
     """Chia lại bề rộng cột, tổng không đổi, để số định danh và ngày sinh không bị ngắt."""
     columns = list(table.iter(W + 'gridCol'))
