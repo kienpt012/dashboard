@@ -1,5 +1,5 @@
 import { assertLinkedTargetDefinition, mirrorApprovedReport, rollupLinkedParents } from './target-links';
-import { resolveReportRevisions } from './report-revisions';
+import { keptValueNote, newerApprovedPeriod, resolveReportRevisions } from './report-revisions';
 import {
   BadRequestException,
   Body,
@@ -48,7 +48,7 @@ import {
 import { Transform } from 'class-transformer';
 import { type Actor, audit, canSuperviseDepartment, getActor, isGlobalRole, isLeadership, LEADERSHIP_ROLES, resolveDepartmentScope, resolveReadDepartmentScope, assertCanEnterProgress } from './access';
 import { rollupParents } from './datasets';
-import { isValidPeriodKey, periodKeyFor, periodLabel } from './periods';
+import { isValidPeriodKey, laterPeriod, periodKeyFor, periodLabel } from './periods';
 import { departmentManagerIds, notifyUsers, recordWorkEvent, targetLink } from './work';
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
 import { evaluateTarget } from './metrics';
@@ -436,9 +436,20 @@ export class TargetsController {
     ]);
     // Hạn tự thông qua (D-013): người duyệt thấy còn bao lâu trước khi hệ thống tự ghi nhận và ghi trách nhiệm.
     const autoDays = setting?.reportAutoApproveDays ?? 7;
+    const approved = updates.length ? await this.prisma.progressUpdate.findMany({
+      where: { targetId: { in: [...new Set(updates.map(update => update.targetId))] }, reviewStatus: ProgressReviewStatus.APPROVED, periodKey: { not: null } },
+      distinct: ['targetId', 'periodKey'],
+      select: { targetId: true, periodKey: true },
+    }) : [];
+    // Báo cáo của kỳ trước: người duyệt biết trước là số hiện tại không đổi.
+    const keptPeriod = (update: { targetId: string; periodKey: string | null }) => {
+      const key = laterPeriod(update.periodKey, approved.filter(row => row.targetId === update.targetId).map(row => row.periodKey));
+      return key ? periodLabel(key) : null;
+    };
     return updates.map(({ _count, ...update }) => ({
       ...update,
       periodLabel: update.periodKey ? periodLabel(update.periodKey) : null,
+      currentPeriodLabel: keptPeriod(update),
       evidenceCount: _count.evidences,
       autoApproveAt: autoDays > 0 ? new Date(update.createdAt.getTime() + autoDays * 86_400_000) : null,
       canReview: update.userId !== actor.id,
@@ -953,6 +964,7 @@ export class TargetsController {
           hasReport: true,
           kind: currentTarget.kind,
         });
+        const currentPeriod = await newerApprovedPeriod(tx, id, periodKey);
         const changed = await tx.target.updateMany({
           where: {
             id,
@@ -960,7 +972,7 @@ export class TargetsController {
             isArchived: false,
             ...(departmentId ? { departmentId } : {}),
           },
-          data: {
+          data: currentPeriod ? { version: { increment: 1 } } : {
             currentValue: dto.value,
             status: evaluation.status,
             version: { increment: 1 },
@@ -985,7 +997,7 @@ export class TargetsController {
         });
         await recordWorkEvent(tx, {
           action: 'REPORT_APPROVED', actor, targetId: id, departmentId: currentTarget.departmentId,
-          note: reportLabel + ': ' + valueLabel + ' (Quản trị ghi nhận)',
+          note: reportLabel + ': ' + valueLabel + ' (Quản trị ghi nhận)' + keptValueNote(currentPeriod),
           metadata: { progressUpdateId: createdUpdate.id },
         });
         await resolveReportRevisions(tx, id, createdUpdate.periodKey);
@@ -1086,9 +1098,10 @@ export class TargetsController {
     });
     try {
       return await this.prisma.$transaction(async (tx) => {
+        const currentPeriod = await newerApprovedPeriod(tx, update.targetId, update.periodKey);
         const targetChanged = await tx.target.updateMany({
           where: { id: update.targetId, version: update.baseVersion },
-          data: {
+          data: currentPeriod ? { version: { increment: 1 } } : {
             currentValue: update.value,
             status: evaluation.status,
             version: { increment: 1 },
@@ -1122,7 +1135,7 @@ export class TargetsController {
         await recordWorkEvent(tx, {
           action: 'REPORT_APPROVED', actor, targetId: update.targetId, departmentId: update.target.departmentId,
           // Giá trị dạng chữ đã tự mang đơn vị ("72% (816 tỷ đồng)"); chỉ ghép đơn vị khi hiển thị số.
-          note: (update.periodKey ? periodLabel(update.periodKey) + ': ' : '') + (update.valueText?.trim() || `${update.value} ${update.target.unit}`.trim()),
+          note: (update.periodKey ? periodLabel(update.periodKey) + ': ' : '') + (update.valueText?.trim() || `${update.value} ${update.target.unit}`.trim()) + keptValueNote(currentPeriod),
           metadata: { progressUpdateId: updateId },
         });
         await notifyUsers(tx, [update.userId], {

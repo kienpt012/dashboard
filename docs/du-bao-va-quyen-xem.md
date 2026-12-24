@@ -25,7 +25,7 @@ Lãnh đạo bị chặn ở gửi báo cáo trực tiếp, xem trước/ghi nh�
 
 `POST /targets/:id/updates/:updateId/request-revision` nhận `{ "reason": "Lý do ít nhất 5 ký tự" }`. Chỉ quản trị, lãnh đạo hoặc trưởng phòng chủ trì được gọi trên báo cáo đã duyệt của chỉ tiêu đang hoạt động, có kỳ xác định. Yêu cầu trùng đang mở và báo cáo đã có bản duyệt mới hơn bị từ chối. Giới hạn 20 yêu cầu/phút/tài khoản.
 
-Yêu cầu được lưu ở `revisionRequestedAt`, `revisionRequestedBy`, `revisionReason`, `revisionResolvedAt` của báo cáo, tạo thông báo, dòng thời gian và mục **Cần cập nhật lại** tại Việc của tôi. Khi chưa giao chuyên viên, trưởng phòng nhận thông báo. Báo cáo gốc và số chính thức được giữ nguyên. Báo cáo thay thế cùng kỳ chỉ đổi số chính thức và đóng yêu cầu khi được duyệt, tự thông qua hoặc quản trị ghi nhận; nhóm liên kết cũng đóng yêu cầu cùng kỳ sau đồng bộ. Bản ghi cũ vẫn hiện trong lịch sử.
+Yêu cầu được lưu ở `revisionRequestedAt`, `revisionRequestedBy`, `revisionReason`, `revisionResolvedAt` của báo cáo, tạo thông báo, dòng thời gian và mục **Cần cập nhật lại** tại Việc của tôi. Khi chưa giao chuyên viên, trưởng phòng nhận thông báo. Báo cáo gốc và số chính thức được giữ nguyên. Báo cáo thay thế cùng kỳ chỉ đổi số chính thức và đóng yêu cầu khi được duyệt, tự thông qua hoặc quản trị ghi nhận; nhóm liên kết cũng đóng yêu cầu cùng kỳ sau đồng bộ. Khi chỉ tiêu đã có số được duyệt của kỳ sau, bản thay thế chỉ thay số của kỳ mình, số hiện tại không đổi (`newerApprovedPeriod`). Bản ghi cũ vẫn hiện trong lịch sử.
 
 ## Liên kết các mức giao
 

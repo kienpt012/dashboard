@@ -4,7 +4,7 @@ import { Transform } from 'class-transformer';
 import { IsString, MaxLength, MinLength } from 'class-validator';
 import { audit, canSuperviseDepartment, getActor } from './access';
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
-import { periodLabel } from './periods';
+import { laterPeriod, periodLabel } from './periods';
 import { PrismaService } from './prisma.service';
 import { RateLimitService } from './rate-limit';
 import { departmentManagerIds, notifyUsers, recordWorkEvent, targetLink } from './work';
@@ -22,6 +22,30 @@ export async function resolveReportRevisions(tx: Prisma.TransactionClient, targe
     where: { targetId, periodKey, revisionRequestedAt: { not: null, lte: approvedAt }, revisionResolvedAt: null },
     data: { revisionResolvedAt: approvedAt },
   });
+}
+
+/**
+ * Số hiện tại của chỉ tiêu là số của kỳ mới nhất đã duyệt. Trả về kỳ đang giữ số hiện tại khi báo cáo sắp duyệt thuộc
+ * kỳ trước đó: bản bổ sung, đính chính ấy chỉ vào lịch sử của kỳ mình. Trả về null khi báo cáo này thành số hiện tại;
+ * kết quả nhiệm vụ không gắn kỳ nên luôn lấy theo lần duyệt sau cùng.
+ */
+export async function newerApprovedPeriod(
+  tx: Pick<Prisma.TransactionClient, 'progressUpdate'>, targetId: string, periodKey: string | null, now = new Date(),
+): Promise<string | null> {
+  if (!periodKey) return null;
+  const approved = await tx.progressUpdate.findMany({
+    where: { targetId, reviewStatus: ProgressReviewStatus.APPROVED, periodKey: { not: null } },
+    distinct: ['periodKey'],
+    select: { periodKey: true },
+  });
+  return laterPeriod(periodKey, approved.map(row => row.periodKey), now);
+}
+
+/** Phần ghi thêm vào dòng thời gian khi báo cáo được duyệt không làm đổi số hiện tại. */
+export function keptValueNote(currentPeriod: string | null): string {
+  if (!currentPeriod) return '';
+  const label = periodLabel(currentPeriod);
+  return ` · số hiện tại vẫn theo ${label.charAt(0).toLowerCase()}${label.slice(1)}`;
 }
 
 @Controller('targets')
