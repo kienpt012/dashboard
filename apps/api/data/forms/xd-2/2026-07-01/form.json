@@ -481,7 +481,7 @@
       "fields": [
         {
           "key": "started",
-          "label": "Công trình đã khởi công chưa?",
+          "label": "Công trình đã khởi công?",
           "kind": "choice",
           "choices": [
             "Có",
