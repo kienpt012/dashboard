@@ -402,9 +402,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "subjectNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {

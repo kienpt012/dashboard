@@ -340,9 +340,38 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
-              "childNation",
-              "Việt Nam"
+            "all": [
+              {
+                "in": [
+                  "childNation",
+                  [
+                    "Việt Nam",
+                    "Việt nam",
+                    "việt nam",
+                    "VIỆT NAM",
+                    "Viet Nam",
+                    "VN"
+                  ]
+                ]
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "eq": [
+                        "hasMother",
+                        "Không"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "hasFather",
+                        "Không"
+                      ]
+                    }
+                  ]
+                }
+              }
             ]
           },
           "hint": "Theo dân tộc của cha hoặc mẹ."
@@ -360,9 +389,16 @@
           "label": "Quê quán",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "childNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "wide": true,
@@ -448,7 +484,7 @@
               "Giấy tờ khác"
             ]
           },
-          "hint": "Ví dụ Thẻ thường trú."
+          "hint": "Ví dụ Chứng minh nhân dân cũ hoặc Thẻ thường trú."
         },
         {
           "key": "motherNumber",
@@ -530,9 +566,16 @@
           "required": {
             "all": [
               {
-                "eq": [
+                "in": [
                   "motherNation",
-                  "Việt Nam"
+                  [
+                    "Việt Nam",
+                    "Việt nam",
+                    "việt nam",
+                    "VIỆT NAM",
+                    "Viet Nam",
+                    "VN"
+                  ]
                 ]
               },
               {
@@ -692,7 +735,7 @@
               "Giấy tờ khác"
             ]
           },
-          "hint": "Ví dụ Thẻ thường trú."
+          "hint": "Ví dụ Chứng minh nhân dân cũ hoặc Thẻ thường trú."
         },
         {
           "key": "fatherNumber",
@@ -774,9 +817,16 @@
           "required": {
             "all": [
               {
-                "eq": [
+                "in": [
                   "fatherNation",
-                  "Việt Nam"
+                  [
+                    "Việt Nam",
+                    "Việt nam",
+                    "việt nam",
+                    "VIỆT NAM",
+                    "Viet Nam",
+                    "VN"
+                  ]
                 ]
               },
               {

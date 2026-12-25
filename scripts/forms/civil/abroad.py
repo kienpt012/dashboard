@@ -1,5 +1,5 @@
-"""Dựng tờ khai ghi vào Sổ hộ tịch việc khai sinh đã đăng ký ở nước ngoài, Phụ lục 5 Thông tư số 04/2024/TT-BTP.
-Tờ khai các việc hộ tịch khác nằm ở template.py."""
+"""Dựng tờ khai ghi vào Sổ hộ tịch việc đã giải quyết ở nước ngoài, Phụ lục 5 Thông tư số 04/2024/TT-BTP:
+khai sinh, khai tử. Tờ khai các việc hộ tịch khác nằm ở template.py."""
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from lxml import etree as xml
 
 sys.dont_write_bytecode = True
-from template import VERSION, closing, copies, element, first, leaders, newborn, person, placed, prepare, single
+from template import VERSION, closing, copies, element, first, leaders, newborn, paper, person, placed, prepare, single
 from extract import W
 from mark import build
 from sheet import FONT, Sheet, date, drop, gather, space, texts
@@ -50,11 +50,27 @@ def birth(mark, lines):
     drop(*lines[33:42])
 
 
+def death(mark, lines):
+    lines = lines[3:]
+    leaders(lines[2], 'agency', right=7000)
+    person(lines[3:9], 'self')
+    leaders(lines[9], 'relation')
+    person(lines[11:18], 'dead')
+    leaders(lines[18], 'deathHour', 'deathMinute', *date('death'), stops=(3220, 4340, 6440, 7840))
+    leaders(lines[19], 'deathPlace')
+    leaders(lines[20], 'deathCause')
+    paper(mark, lines[21], lines[22])
+    placed(mark, lines[25])
+    copies(mark, lines[26])
+    closing(lines[23:27], lines[27:35])
+
+
 def main():
     name = '04-2024-tt-btp-1.docx'
     source = 'ceec9d8ad2254b8be7e330e55d2bf6307bc8e647135c6b03649b81b1de72bc33'
     for form, number, start, stop, title, fill in [
         ('ht-gcks', 7, 289, 343, 'TỜ KHAI GHI VÀO SỔ HỘ TỊCH VIỆC KHAI SINH', birth),
+        ('ht-gckt', 10, 434, 472, 'TỜ KHAI GHI VÀO SỔ HỘ TỊCH VIỆC KHAI TỬ ', death),
     ]:
         if len(sys.argv) > 1 and form not in sys.argv[1:]:
             continue
