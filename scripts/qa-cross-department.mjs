@@ -70,6 +70,18 @@ export async function qaCrossDepartment({ prisma, actors, login, request, check 
     await request(`/targets/updates/${pending.id}/review`, { method: 'PATCH', token: tokens.manager, body: { decision: 'APPROVE' } });
     const oldReport = await prisma.progressUpdate.findUniqueOrThrow({ where: { id: original.id } });
     check('Duyệt báo cáo thay thế đóng việc, giữ lịch sử và đổi số chính thức', oldReport.value === 45 && oldReport.reviewStatus === 'APPROVED' && !!oldReport.revisionResolvedAt && (await prisma.target.findUniqueOrThrow({ where: { id: own.id } })).currentValue === 48);
+    // Bổ sung số của các kỳ trước tháng 10: lịch sử có thêm kỳ, số hiện tại giữ theo kỳ mới nhất đã duyệt.
+    const current = await prisma.target.findUniqueOrThrow({ where: { id: own.id } });
+    await request(`/targets/${own.id}/progress`, { method: 'POST', token: tokens.staff, body: { value: 31, baseVersion: current.version, periodKey: '2026-M09', note: 'Bổ sung số tháng 9' }, expected: [201] });
+    const older = (await request('/targets/pending-updates', { token: tokens.manager })).data.find(item => item.targetId === own.id);
+    check('Hàng chờ duyệt nêu kỳ đang giữ số hiện tại', older.currentPeriodLabel === 'Tháng 10/2026');
+    await request(`/targets/updates/${older.id}/review`, { method: 'PATCH', token: tokens.manager, body: { decision: 'APPROVE' } });
+    await request(`/targets/${own.id}/progress`, { method: 'POST', token: tokens.admin, body: { value: 22, baseVersion: current.version + 1, periodKey: '2026-M08', note: 'Bổ sung số tháng 8' }, expected: [201] });
+    const kept = await prisma.target.findUniqueOrThrow({ where: { id: own.id }, include: { updates: { where: { reviewStatus: 'APPROVED' } } } });
+    check('Duyệt hoặc ghi nhận số của kỳ trước không đổi số hiện tại', kept.currentValue === 48 && kept.version === current.version + 2 && kept.status === current.status && +kept.lastReportedAt === +current.lastReportedAt);
+    check('Số của kỳ trước vẫn vào lịch sử', kept.updates.some(item => item.periodKey === '2026-M09' && item.value === 31) && kept.updates.some(item => item.periodKey === '2026-M08' && item.value === 22));
+    await request(`/targets/${own.id}/progress`, { method: 'POST', token: tokens.admin, body: { value: 57, baseVersion: kept.version, periodKey: '2026-M11', note: 'Số liệu tháng 11' }, expected: [201] });
+    check('Số của kỳ mới hơn đổi số hiện tại', (await prisma.target.findUniqueOrThrow({ where: { id: own.id } })).currentValue === 57);
   } finally {
     if (batch) await prisma.importBatch.deleteMany({ where: { id: batch.id } });
     await prisma.target.deleteMany({ where: { id: { in: ids } } });

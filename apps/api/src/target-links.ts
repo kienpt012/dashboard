@@ -13,7 +13,7 @@ import { rollupParents } from './datasets';
 import { dispatchSetting, isDispatcher } from './dispatch';
 import { evaluateTarget } from './metrics';
 import { PrismaService } from './prisma.service';
-import { resolveReportRevisions } from './report-revisions';
+import { newerApprovedPeriod, resolveReportRevisions } from './report-revisions';
 import { recordWorkEvent } from './work';
 
 type LinkClient = Pick<Prisma.TransactionClient, 'target' | 'progressUpdate' | 'systemSetting' | 'evidence' | 'auditLog' | 'workEvent' | 'notification' | 'user'>;
@@ -135,9 +135,11 @@ export async function mirrorApprovedReport(tx: LinkClient, reportId: string, act
       reviewedBy: report.reviewedBy, reviewedAt: report.reviewedAt ?? new Date(), autoApproved: report.autoApproved,
     } });
     const metric = evaluateTarget({ ...target, currentValue: report.value, hasReport: true, riskThreshold: threshold });
+    const currentPeriod = await newerApprovedPeriod(tx, target.id, report.periodKey);
     const updated = await tx.target.updateMany({
       where: { id: target.id, version: target.version },
-      data: { currentValue: report.value, lastReportedAt: report.reviewedAt ?? new Date(), status: metric.status, version: { increment: 1 } },
+      data: currentPeriod ? { version: { increment: 1 } }
+        : { currentValue: report.value, lastReportedAt: report.reviewedAt ?? new Date(), status: metric.status, version: { increment: 1 } },
     });
     if (updated.count !== 1) throw new ConflictException('Chỉ tiêu liên kết vừa thay đổi. Vui lòng duyệt lại báo cáo.');
     await resolveReportRevisions(tx as Prisma.TransactionClient, target.id, report.periodKey, report.reviewedAt ?? new Date());

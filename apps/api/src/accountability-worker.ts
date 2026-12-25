@@ -15,7 +15,7 @@ import { approveCandidateById } from './candidates';
 import { recomputeTargets, rollupParents } from './datasets';
 import { evaluateTarget } from './metrics';
 import { mirrorApprovedReport, rollupLinkedParents } from './target-links';
-import { resolveReportRevisions } from './report-revisions';
+import { keptValueNote, newerApprovedPeriod, resolveReportRevisions } from './report-revisions';
 import { dueReportPeriods, periodLabel } from './periods';
 import { currentVietnamYear } from './planning-date';
 import { PrismaService } from './prisma.service';
@@ -147,9 +147,11 @@ export class AccountabilityWorker implements OnApplicationBootstrap, OnModuleDes
       });
       try {
         const approved = await this.prisma.$transaction(async tx => {
+          const currentPeriod = await newerApprovedPeriod(tx, target.id, update.periodKey, now);
           const targetChanged = await tx.target.updateMany({
             where: { id: target.id, version: update.baseVersion, isArchived: false },
-            data: { currentValue: update.value, status: evaluation.status, version: { increment: 1 }, lastReportedAt: now },
+            data: currentPeriod ? { version: { increment: 1 } }
+              : { currentValue: update.value, status: evaluation.status, version: { increment: 1 }, lastReportedAt: now },
           });
           if (targetChanged.count !== 1) return false;
           const reviewChanged = await tx.progressUpdate.updateMany({
@@ -169,7 +171,7 @@ export class AccountabilityWorker implements OnApplicationBootstrap, OnModuleDes
           await recordWorkEvent(tx, {
             action: 'REPORT_AUTO_APPROVED', actor: null, targetId: target.id, departmentId: target.departmentId,
             responsibleUserId: reviewers[0] ?? null,
-            note: `${who} không duyệt báo cáo của ${update.user.fullName} trong ${days} ngày — hệ thống tự thông qua${update.periodKey ? ` (${periodLabel(update.periodKey)})` : ''}`,
+            note: `${who} không duyệt báo cáo của ${update.user.fullName} trong ${days} ngày — hệ thống tự thông qua${update.periodKey ? ` (${periodLabel(update.periodKey)})` : ''}${keptValueNote(currentPeriod)}`,
             metadata: { progressUpdateId: update.id, value: update.value, reviewers },
           });
           await audit(tx, SYSTEM_ACTOR, {

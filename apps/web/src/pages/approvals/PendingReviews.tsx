@@ -15,6 +15,8 @@ export type PendingUpdate = {
   valueText?: string | null;
   periodKey?: string | null;
   periodLabel?: string | null;
+  /** Kỳ đang giữ số hiện tại khi báo cáo này thuộc kỳ trước đó. */
+  currentPeriodLabel?: string | null;
   note?: string | null;
   explanation?: string | null;
   dataSource?: string | null;
@@ -87,6 +89,9 @@ function ApproveModal({ row, onClose, onDone }: { row: PendingUpdate | null; onC
               { label: 'Kỳ', children: row.periodLabel ?? '—' },
               { label: 'Số hiện tại', children: row.target.lastReportedAt ? `${num(row.target.currentValue)} ${row.target.unit}` : 'Chưa có' },
               { label: 'Số đề xuất', children: <b>{proposed(row)}</b> },
+              ...(row.currentPeriodLabel
+                ? [{ label: 'Sau khi duyệt', children: `Số hiện tại giữ theo ${row.currentPeriodLabel.charAt(0).toLowerCase()}${row.currentPeriodLabel.slice(1)}` }]
+                : []),
               { label: 'Người gửi', children: `${row.user.fullName} · ${dateTime(row.createdAt)}` },
             ]}
           />

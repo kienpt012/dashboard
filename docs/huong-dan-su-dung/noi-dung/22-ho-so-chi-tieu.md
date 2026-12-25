@@ -218,7 +218,7 @@ Dùng khi báo cáo đã duyệt nhưng sau đó phát hiện số chưa đúng.
 2. Nhập lý do, bấm gửi. Người phụ trách nhận thông báo; việc này hiện ở đầu khối `Nhắc việc` trên **Bàn làm việc** (BLV-01) của người phụ trách và trưởng phòng chủ trì, và ở nhóm `Cần cập nhật lại` trong **Việc của tôi** (DH-02).
 3. Người phụ trách gửi báo cáo thay thế cho đúng kỳ đó; trưởng phòng duyệt như thường lệ.
 
-Trong lúc chờ, số liệu chính thức vẫn là số của báo cáo cũ. Chỉ khi báo cáo thay thế được duyệt thì số mới thay số cũ; báo cáo cũ vẫn nằm trong lịch sử.
+Trong lúc chờ, số liệu chính thức vẫn là số của báo cáo cũ. Chỉ khi báo cáo thay thế được duyệt thì số mới thay số cũ; báo cáo cũ vẫn nằm trong lịch sử. Nếu chỉ tiêu đã có số được duyệt của kỳ sau thì số mới chỉ thay ở kỳ được sửa, số hiện tại của chỉ tiêu không đổi.
 
 #### Hồ sơ của nhiệm vụ
 Nhiệm vụ của văn bản chỉ đạo (DH-06) dùng chung màn hình hồ sơ với chỉ tiêu, có vài điểm khác:
