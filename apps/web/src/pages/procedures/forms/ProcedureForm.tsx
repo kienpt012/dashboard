@@ -1,8 +1,9 @@
-import { Button, Checkbox, Input, Modal } from 'antd';
+import { Alert, Button, Checkbox, Input, Modal } from 'antd';
 import { Download, ExternalLink, FileCheck2, LockKeyhole, Printer, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { IdentityScan } from '../identity';
+import { FormError } from './declarations';
 import { declaredEditor, mappedEditor } from './editor';
 import type { Declaration } from './schema';
 import { checkUpload, downloadFile } from './localFiles';
@@ -14,6 +15,9 @@ import './form.css';
 type Props = {
   code: string; title: string; sourceUrl: string; onClose: () => void;
   declaration?: Declaration;
+  /** Lý do mẫu ngừng dùng. Nội dung đã điền vẫn xem, sửa và lưu được, không tạo tệp Word. */
+  locked?: string;
+  recheck: () => void;
   initial?: Values; groupName?: string; summaryText?: string; others?: File[];
   backup?: (values: Values) => void;
   saveDraft?: (values: Values) => void;
@@ -32,7 +36,7 @@ export function ProcedureForm(props: Props) {
   </div>;
 }
 
-function FormSession({ declaration, code, title, sourceUrl, initial, groupName, summaryText, others, saveDraft, backup, attach, onClose, onClear, onEdit }: Props & { onClear: () => void; onEdit: () => void }) {
+function FormSession({ declaration, locked, recheck, code, title, sourceUrl, initial, groupName, summaryText, others, saveDraft, backup, attach, onClose, onClear, onEdit }: Props & { onClear: () => void; onEdit: () => void }) {
   const [confirmed, setConfirmed] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -92,7 +96,7 @@ function FormSession({ declaration, code, title, sourceUrl, initial, groupName, 
 
   function openReview() {
     setTried(true);
-    if (bad) {
+    if (bad && !locked) {
       focusField(bad.key)?.focus();
       return;
     }
@@ -101,7 +105,7 @@ function FormSession({ declaration, code, title, sourceUrl, initial, groupName, 
   }
 
   async function download(add = false) {
-    if (add && (!confirmed || issues.length || !attach)) return;
+    if (locked || add && (!confirmed || issues.length || !attach)) return;
     setBusy(true);
     setNotice('');
     const controller = new AbortController();
@@ -123,8 +127,10 @@ function FormSession({ declaration, code, title, sourceUrl, initial, groupName, 
       }
       downloadFile(documentFile);
       setNotice('Đã tạo bản nháp trên thiết bị. Hãy kiểm tra và bổ sung các mục còn thiếu. Bản nháp chưa được gắn vào hồ sơ.');
-    } catch {
-      if (!controller.signal.aborted) setNotice('Không tải được mẫu Word. Hãy thử lại hoặc mở mẫu gốc.');
+    } catch (err) {
+      if (controller.signal.aborted) return;
+      setNotice(err instanceof FormError ? err.message : 'Không tải được mẫu Word. Hãy thử lại hoặc mở mẫu gốc.');
+      if (err instanceof FormError && err.closed) recheck();
     } finally {
       if (!controller.signal.aborted) setBusy(false);
     }
@@ -232,6 +238,8 @@ function FormSession({ declaration, code, title, sourceUrl, initial, groupName, 
       <Button type="text" icon={<X size={18} />} onClick={() => changed ? setLeaving(true) : onClose()}>Đóng không lưu</Button>
     </div>
     {groupName && <p className="ds-current">{groupName}</p>}
+    {locked && <Alert type="warning" showIcon title="Mẫu này đang ngừng dùng" description={locked +
+      ' Trang này chưa tạo được tệp Word. Nội dung đã điền vẫn còn để bạn xem hoặc chép lại.'}/>}
     {source ? <p>
       <a href={source.url} target="_blank" rel="noreferrer">{source.label} <ExternalLink size={13} /></a>
       {source.note && ' ' + source.note}
@@ -268,7 +276,7 @@ function FormSession({ declaration, code, title, sourceUrl, initial, groupName, 
     {tried && bad && <div className="pf-error" role="alert">Vui lòng sửa các ô được đánh dấu.</div>}
     <div className="pf-actions">
       <Button type="primary" size="large" disabled={!edited} icon={<FileCheck2 size={18} />} onClick={openReview}>
-        {source ? 'Kiểm tra và tải Word' : 'Kiểm tra và in phiếu'}
+        {locked ? 'Xem nội dung đã điền' : source ? 'Kiểm tra và tải Word' : 'Kiểm tra và in phiếu'}
       </Button>
       {backup && <Button disabled={!edited} icon={<LockKeyhole size={16}/>} onClick={() => backup(v)}>Lưu hồ sơ có mật khẩu</Button>}
       {saveDraft && <Button disabled={!edited} onClick={() => saveDraft(v)}>Lưu nháp và quay lại</Button>}
@@ -289,23 +297,24 @@ function FormSession({ declaration, code, title, sourceUrl, initial, groupName, 
       okText="Xóa tờ khai" okButtonProps={{ danger: true }}>
       <p>Dữ liệu đang điền, bản nháp và tờ khai đã gắn cho mục này sẽ được xóa. Các giấy tờ khác được giữ nguyên.</p>
     </Modal>
-    {review && <Modal open width={740} centered title={source ? 'Đối chiếu thông tin trước khi tải' : name}
+    {review && <Modal open width={740} centered title={locked ? 'Nội dung đã điền' : source ? 'Đối chiếu thông tin trước khi tải' : name}
       onCancel={() => { request.current?.abort(); setReview(false); setBusy(false); }} footer={null} mask={{ closable: false }}>
       <div className="pf-review">
-        <p>{source ? 'Chỉ hiển thị các mục đã điền. Các mục còn thiếu có thể bổ sung trong tệp Word. Tệp tải về vẫn còn trên thiết bị sau khi xóa biểu mẫu.' :
-          'Phiếu đối chiếu cá nhân này không thay thế tờ khai của cơ quan tiếp nhận.'} Hệ thống chưa gửi hồ sơ.</p>
+        {!locked && <p>{source ? 'Chỉ hiển thị các mục đã điền. Các mục còn thiếu có thể bổ sung trong tệp Word. Tệp tải về vẫn còn trên thiết bị sau khi xóa biểu mẫu.' :
+          'Phiếu đối chiếu cá nhân này không thay thế tờ khai của cơ quan tiếp nhận.'} Hệ thống chưa gửi hồ sơ.</p>}
         <div className="pf-summary-scroll">{summary}</div>
-        {attach && (issues.length ? <div className="ds-issues">
+        {locked && <p role="status">Mẫu này đang ngừng dùng nên chưa tạo được tệp Word. {locked}</p>}
+        {attach && !locked && (issues.length ? <div className="ds-issues">
           <strong>Chưa thể gắn tờ khai. Kiểm tra {issues.length} mục sau</strong>
           <div>{issues.map(issue => <button key={issue.key} onClick={() => jump(issue.key)}>{issue.label}</button>)}</div>
         </div> : <Checkbox checked={confirmed} disabled={busy} onChange={e => setConfirmed(e.target.checked)}>
           Tôi đã đối chiếu thông tin và chọn đúng mẫu cho trường hợp này. Tôi sẽ bổ sung chữ ký và các xác nhận cần thiết.
         </Checkbox>)}
-        {notice && <p role="status">{notice}</p>}
+        {notice && !locked && <p role="status">{notice}</p>}
         <div className="pf-actions">
-          {attach && <Button type="primary" icon={<FileCheck2 size={16}/>} disabled={!!issues.length || !confirmed}
+          {attach && !locked && <Button type="primary" icon={<FileCheck2 size={16}/>} disabled={!!issues.length || !confirmed}
             loading={busy} onClick={() => void download(true)}>Tạo và gắn vào hồ sơ</Button>}
-          {source ? <Button type={attach ? 'default' : 'primary'} icon={<Download size={16} />} disabled={busy} onClick={() => void download()}>Tải bản nháp Word</Button> :
+          {locked ? null : source ? <Button type={attach ? 'default' : 'primary'} icon={<Download size={16} />} disabled={busy} onClick={() => void download()}>Tải bản nháp Word</Button> :
             <Button type="primary" icon={<Printer size={16} />} onClick={() => window.print()}>In phiếu</Button>}
           <Button disabled={busy} onClick={() => setReview(false)}>Sửa thông tin</Button>
 

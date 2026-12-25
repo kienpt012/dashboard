@@ -2,19 +2,32 @@ import type { Procedure } from '../types';
 import { parseForm, type Declaration, type Field } from './schema';
 import { today } from './model';
 
-type Listing = { id: string; title: string; rows: string[]; reason?: string };
+type Listing = { id: string; title: string; rows: string[]; reason?: string; mapped?: boolean };
 /** Một trong nhiều mẫu của cùng dòng giấy tờ. Mẫu bị khoá chỉ có lý do. */
 export type FormOption = { id: string; label: string; declaration?: Declaration; locked?: string };
 export type Declarations = {
   forms: Map<string, Declaration>; options?: Map<string, FormOption[]>; locked: Map<string, string>; reasons: string[];
+  /** Lý do ngừng của mẫu ánh xạ bằng mã. */
+  mapped?: string;
+  /** Có mẫu chưa tải được do đường truyền, tải lại có thể được. */
+  failed?: boolean;
 };
+/** Lỗi có lời giải thích cho người khai. `closed` là mẫu đã ngừng hoặc đã đổi, tải lại danh sách để biết trạng thái mới. */
+export class FormError extends Error {
+  constructor(message: string, readonly closed = false) { super(message); }
+}
+/** Lý do do cán bộ nhập có thể thiếu dấu chấm câu. */
+const stopped = (reason: string) => reason.trim().replace(/([^.!?…])$/u, '$1.') + ' Hỏi nơi tiếp nhận về mẫu đang dùng.';
 const root = async () => (await import('@/lib/api')).apiBaseUrl + '/public/procedures/forms/';
 async function read(path: string, signal?: AbortSignal) {
   const response = await fetch(await root() + path, {
     credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-cache', signal,
   });
-  if (!response.ok) throw new Error('Chưa kiểm tra được tờ khai.');
-  return response;
+  if (response.ok) return response;
+  const closed = response.status === 423;
+  const body = closed || response.status === 429 ? await response.json().catch(() => undefined) as { message?: unknown } | undefined : undefined;
+  const message = typeof body?.message === 'string' ? body.message.trim() : '';
+  throw closed ? new FormError(stopped(message || 'Mẫu đang ngừng dùng.'), true) : new FormError(message || 'Chưa kiểm tra được tờ khai.');
 }
 export const digest = async (data: ArrayBuffer) => Array.from(
   new Uint8Array(await crypto.subtle.digest('SHA-256', data)), n => n.toString(16).padStart(2, '0')).join('');
@@ -22,8 +35,15 @@ export const digest = async (data: ArrayBuffer) => Array.from(
 export async function getTemplate(d: Declaration, code: string, signal: AbortSignal) {
   const response = await read(d.id + '/template?procedure=' + encodeURIComponent(code), signal);
   const data = await response.arrayBuffer();
-  if (await digest(data) !== d.files.template) throw new Error('Phiên bản mẫu đã thay đổi.');
+  if (await digest(data) !== d.files.template) throw new FormError('Mẫu vừa được thay bằng bản mới. Kiểm tra lại các ô rồi tải lại.', true);
   return data;
+}
+
+/** Mẫu ánh xạ bằng mã là tệp tĩnh nên phải hỏi trạng thái ngay trước khi điền. */
+export async function checkMapped(id: string, code: string, signal: AbortSignal) {
+  const list: Listing[] = await (await read('for/' + encodeURIComponent(code), signal)).json();
+  const reason = list.find(entry => entry.mapped && entry.id === id)?.reason;
+  if (reason) throw new FormError(stopped(reason), true);
 }
 
 const normalize = (s: string) => s.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi').replace(/^[ *•+–-]+/, '');
@@ -97,14 +117,16 @@ export async function declarations(item: Procedure, signal?: AbortSignal): Promi
   const reasons = new Set<string>();
   const found = new Map<string, Declaration[]>();
   const closed: Listing[] = [];
+  let failed = false;
   const lock = (entry: Listing, reason: string) => {
     if (!entry.rows.length) reasons.add(entry.title + '. ' + reason);
     for (const k of entry.rows) locked.set(k, reason);
     closed.push({ ...entry, reason });
   };
   for (const entry of list) {
+    if (entry.mapped) continue;
     if (entry.reason) {
-      lock(entry, entry.reason);
+      lock(entry, stopped(entry.reason));
       continue;
     }
     try {
@@ -114,10 +136,15 @@ export async function declarations(item: Procedure, signal?: AbortSignal): Promi
       for (const k of entry.rows) found.set(k, [...found.get(k) ?? [], d]);
     } catch (error) {
       if (signal?.aborted) throw error;
-      lock(entry, 'Chưa đối chiếu được mẫu đang áp dụng.');
+      // Lỗi đường truyền là TypeError của fetch, khác với khai báo không khớp.
+      const broken = error instanceof TypeError;
+      failed ||= broken || error instanceof FormError && !error.closed;
+      lock(entry, error instanceof FormError ? error.message : broken ? 'Chưa tải được mẫu. Kiểm tra kết nối rồi chọn Tải lại tờ khai.' :
+        stopped('Chưa đối chiếu được mẫu đang áp dụng.'));
     }
   }
   const { forms, options, unclear } = arrange(item, found, closed);
-  for (const k of unclear) locked.set(k, 'Có nhiều mẫu cùng dòng giấy tờ. Cần đối chiếu lại.');
-  return { forms, options, locked, reasons: [...reasons] };
+  for (const k of unclear) locked.set(k, stopped('Có nhiều mẫu cùng dòng giấy tờ, cần đối chiếu lại.'));
+  const mapped = list.find(entry => entry.mapped)?.reason;
+  return { forms, options, locked, reasons: [...reasons], mapped: mapped && stopped(mapped), failed };
 }

@@ -1,10 +1,10 @@
 import type { CitizenIdentity } from '../identity/card';
 import { isoDate, span } from './schema';
 
-// Số thứ tự tờ khai trên trang công bố của UBND xã Lê Ích Mộc, Hải Phòng.
-export const formSource = 'https://leichmoc.haiphong.gov.vn/quy-trinh-va-bieu-mau-giai-quyet-tthc/to-khai-dang-ky-ho-tich-duoc-dang-tai-tren-cong-thong-tin-dien-tu-cua-bo-tu-phap-co-quan-dang-ky-997931';
-export const residenceSource = 'https://congan.cantho.gov.vn/uploads/thu-tuc-hanh-chinh/mau-ct01-to-khai-thay-doi-thong-tin-cu-tru.docx';
-export const passportSource = 'https://congan.cantho.gov.vn/uploads/thu-tuc-hanh-chinh/library-20260723141536-4ceb4f94-31cf-49ef-8a68-0e0413fb7b85-mau-tk01.doc';
+// Chữ của mười mẫu đã so với bản đăng Công báo. Căn cứ ban hành để theo dõi và khoá mẫu ở apps/api/data/mapped-forms.json.
+export const formSource = 'https://congbao.chinhphu.vn/van-ban/thong-tu-so-04-2024-tt-btp-42054.htm';
+export const residenceSource = 'https://congbao.chinhphu.vn/van-ban/thong-tu-so-116-2026-tt-bca-470078.htm';
+export const passportSource = 'https://congbao.chinhphu.vn/van-ban/thong-tu-so-69-2026-tt-bca-469711.htm';
 export const templates = [
   ['tk01', '1.001456', 'Cấp hộ chiếu phổ thông ở trong nước (thực hiện tại cấp tỉnh)'],
   ['tk01', '1.001471', 'Cấp hộ chiếu phổ thông ở trong nước (thực hiện tại cấp trung ương)'],

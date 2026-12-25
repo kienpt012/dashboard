@@ -197,9 +197,10 @@ export class ProcedureReviewController {
     const actor = getActor(req);
     const { formVersion, status, reason, expectedVersion } = dto;
     if (containsIdentityData(reason)) throw new BadRequestException('Lý do hiện cho người dân, không ghi số giấy tờ hoặc số điện thoại.');
-    const entry = this.registry.current().entries.find(item => item.form.id === formId);
-    if (!entry) throw new NotFoundException('Không tìm thấy tờ khai.');
-    if (entry.form.version !== formVersion) throw new ConflictException('Mẫu đã có phiên bản khác. Vui lòng tải lại.');
+    const { entries, mapped } = this.registry.current();
+    const form = entries.find(item => item.form.id === formId)?.form ?? mapped.find(item => item.id === formId);
+    if (!form) throw new NotFoundException('Không tìm thấy tờ khai.');
+    if (form.version !== formVersion) throw new ConflictException('Mẫu đã có phiên bản khác. Vui lòng tải lại.');
     await write(this.db, async tx => {
       const row = await tx.procedureFormState.findUnique({ where: { formId_formVersion: { formId, formVersion } } });
       if ((row?.version ?? 0) !== expectedVersion) throw stale();
@@ -247,12 +248,13 @@ export class ProcedureReviewController {
 
   /** Mẫu đang phát hành kèm trạng thái. `blocked` là lý do khoá do chính tệp mẫu, không mở bằng tay được. */
   private async states() {
-    const { entries } = this.registry.current();
+    const { entries, mapped } = this.registry.current();
     const rows = new Map((await this.db.procedureFormState.findMany()).map(row => [row.formId + '@' + row.formVersion, row]));
-    return entries.map(({ form, reason: blocked }) => {
+    const forms = [...entries.map(({ form: { id, version, title, uses }, reason }) => ({ id, version, title, procedures: [...new Set(uses.map(use => use.procedure))], blocked: reason ?? null })),
+      ...mapped.map(({ id, version, title, procedures }) => ({ id, version, title, procedures, blocked: null }))];
+    return forms.map(form => {
       const row = rows.get(form.id + '@' + form.version);
-      return { id: form.id, version: form.version, title: form.title, procedures: [...new Set(form.uses.map(use => use.procedure))],
-        blocked: blocked ?? null, status: row?.status ?? 'ACTIVE', reason: row?.reason ?? null, stateVersion: row?.version ?? 0, updatedAt: row?.updatedAt ?? null };
+      return { ...form, status: row?.status ?? 'ACTIVE', reason: row?.reason ?? null, stateVersion: row?.version ?? 0, updatedAt: row?.updatedAt ?? null };
     });
   }
 

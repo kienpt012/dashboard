@@ -1,5 +1,5 @@
 import type { CardScope, CitizenIdentity } from '../identity/card';
-import { getTemplate } from './declarations';
+import { checkMapped, FormError, getTemplate } from './declarations';
 import { applyCard, changeValue, evaluate, fillWord, only, type Declaration } from './engine';
 import { applyIdentity, errorFor, formId, formSource, groups, passportSource, residenceSource, updateField, type Person, type Values } from './model';
 import { reviewIssues } from './readiness';
@@ -45,8 +45,8 @@ export function mappedEditor(code: string, title: string, groupName: string | un
         id ? 'Tờ khai ' + title.replace(/^Thủ tục /i, '').toLocaleLowerCase('vi') : 'Phiếu chuẩn bị hồ sơ',
     source: id ? {
       url: id === 'tk01' ? passportSource : id === 'ct01' ? residenceSource : formSource,
-      label: id === 'tk01' ? 'Mẫu TK01 theo Thông tư 69/2026/TT-BCA' :
-        id === 'ct01' ? 'Mẫu CT01 theo Thông tư 116/2026/TT-BCA' : 'Mẫu gốc số ' + id + ' trên cổng Hải Phòng',
+      label: id === 'tk01' ? 'Mẫu TK01, Thông tư số 69/2026/TT-BCA' :
+        id === 'ct01' ? 'Mẫu CT01, Thông tư số 116/2026/TT-BCA' : 'Tờ khai số ' + id + ', Phụ lục 5, Thông tư số 04/2024/TT-BTP',
       note: id === 'ct01' ? 'Nếu thuộc trường hợp dùng mẫu CT02, vui lòng dùng mẫu tương ứng trong thành phần hồ sơ.' : undefined,
     } : undefined,
     view: v => {
@@ -61,8 +61,9 @@ export function mappedEditor(code: string, title: string, groupName: string | un
     change: (v, key, value) => updateField(id, v, key, value),
     scan: (v, person, card) => applyIdentity(id, v, person as Person, card),
     word: async (v, signal) => {
-      const response = await fetch('/procedure-forms/' + file + '.docx', { credentials: 'omit', signal, referrerPolicy: 'no-referrer' });
-      if (!response.ok) throw new Error();
+      await checkMapped(file, code, signal);
+      const response = await fetch('/procedure-forms/' + file + '.docx', { credentials: 'omit', signal, referrerPolicy: 'no-referrer', cache: 'no-cache' });
+      if (!response.ok) throw new FormError('Không tải được mẫu Word.');
       return fillTemplate(await response.arrayBuffer(), id, v);
     },
   };

@@ -13,7 +13,11 @@ export interface Snapshot {
   channel: Channel;
   dossier: Dossier;
 }
-export interface Restored extends Snapshot { savedAt: string; selection: string }
+export interface Restored extends Snapshot {
+  savedAt: string; selection: string;
+  /** Tờ khai trong bản lưu chưa mở được vì mẫu đang ngừng dùng. */
+  closed?: { label: string; reason: string }[];
+}
 
 type SavedFile = { name: string; size: number };
 type SavedRow = {
@@ -198,7 +202,9 @@ export async function openBackup(file: File, password: string, lookup: (id: stri
   const { rows, selection } = select(item, caseId, channel, groups);
   if (data.entries.length > rows.length || data.revision !== await revision(item, rows, selection, groups)) throw stale();
   const current = data.entries.some(entry => isBag(entry) && entry.form) ? await load(item) : undefined;
+  if (current?.failed) throw new Error('Chưa đối chiếu được mẫu tờ khai hiện tại. Kiểm tra kết nối và mở lại tệp.');
   const dossier: Dossier = {};
+  const closed: { label: string; reason: string }[] = [];
   const files: File[] = [];
   let offset = 4 + length;
   for (const entry of data.entries) {
@@ -215,7 +221,13 @@ export async function openBackup(file: File, password: string, lookup: (id: stri
     } else if (entry.kind === 'form' && entry.form && entry.values) {
       if (!isBag(entry.form)) throw stale();
       const { id } = entry.form;
-      const declaration = current?.forms.get(row.key) ?? current?.options?.get(row.key)?.find(o => o.id === id)?.declaration;
+      const option = current?.options?.get(row.key)?.find(o => o.id === id);
+      const declaration = current?.forms.get(row.key) ?? option?.declaration;
+      const reason = option?.locked ?? (current?.options?.has(row.key) ? undefined : current?.locked.get(row.key));
+      if (!declaration && reason) {
+        closed.push({ label: row.label, reason });
+        continue;
+      }
       if (!declaration || declaration.id !== entry.form.id || declaration.version !== entry.form.version) throw stale();
       dossier[row.key] = { status: 'draft', files: [], declaration, values: draft(item, entry.values, true, declaration) };
     } else if (entry.kind === 'form' && row.form && entry.values) {
@@ -239,5 +251,8 @@ export async function openBackup(file: File, password: string, lookup: (id: stri
     if (entry.choice !== undefined) dossier[row.key].choice = entry.choice;
   }
   if (offset !== plain.byteLength) throw invalid();
-  return { item, caseId, channel, groups, savedAt, selection, dossier };
+  if (closed.length && !Object.keys(dossier).length) {
+    throw new Error('Tờ khai trong bản lưu chưa mở được. ' + closed[0].reason + ' Giữ tệp .hoso này để mở lại khi mẫu được dùng tiếp.');
+  }
+  return { item, caseId, channel, groups, savedAt, selection, dossier, ...(closed.length ? { closed } : {}) };
 }

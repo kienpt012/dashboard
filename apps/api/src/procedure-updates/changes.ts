@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { gunzip } from 'node:zlib';
 import { audit, SYSTEM_ACTOR } from '../access';
+import type { MappedForm } from '../procedure-forms';
 import type { ProcedureCatalog } from '../procedures-source';
 import { identity } from './parse';
 import type { Relation } from './relations';
@@ -35,7 +36,9 @@ async function readWatch(): Promise<Watch> {
   const catalog = JSON.parse((await promisify(gunzip)(await readFile(join(data, 'procedures/catalog.json.gz')))).toString('utf8')) as ProcedureCatalog;
   const procedures = catalog.items.filter(item => item.code in everyday)
     .map(item => ({ code: item.code, name: item.name, bases: item.detail?.legalBases ?? [] }));
-  const forms: FormSource[] = [];
+  const mapped = JSON.parse(await readFile(join(data, 'mapped-forms.json'), 'utf8')) as MappedForm[];
+  const forms: FormSource[] = mapped.map(({ id, version, title, issuedBy, procedures }) =>
+    ({ id, version, title, code: issuedBy.code, known: JSON.stringify(issuedBy), procedures }));
   const root = join(data, 'forms');
   for (const id of existsSync(root) ? await readdir(root) : []) {
     for (const version of await readdir(join(root, id)).catch(() => [])) {

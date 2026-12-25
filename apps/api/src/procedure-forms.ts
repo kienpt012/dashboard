@@ -17,8 +17,10 @@ type Declaration = {
   id: string; version: string; title: string; validFrom: string; validTo: string | null;
   files: { source: string; template: string }; uses: Use[];
 };
-type Summary = { id: string; title: string; rows: string[]; reason?: string };
+type Summary = { id: string; title: string; rows: string[]; reason?: string; mapped?: true };
 type Entry = { form: Declaration; json: Buffer; template?: Buffer; reason?: string };
+/** Mẫu do trang điền ánh xạ bằng mã, tệp Word nằm cùng trang web. Ở đây chỉ có căn cứ ban hành để theo dõi và khoá. */
+export type MappedForm = { id: string; version: string; title: string; number: string; issuedBy: { code: string; annex: string; url: string }; procedures: string[] };
 
 const jsonType = 'application/json; charset=utf-8';
 const wordType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -77,7 +79,7 @@ function loadForm(path: string, id: string, version: string, day: string): Entry
 
 /** Giữ đúng tệp đã kiểm băm. Dựng lại khi sang ngày mới hoặc thay danh mục. */
 export class ProcedureFormRegistry {
-  private snapshot?: { day: string; modified: number; entries: Entry[]; items: Map<string, Procedure> };
+  private snapshot?: { day: string; modified: number; entries: Entry[]; mapped: MappedForm[]; items: Map<string, Procedure> };
 
   constructor(private readonly data = join(__dirname, '../data'), private readonly date = today) {}
 
@@ -99,13 +101,15 @@ export class ProcedureFormRegistry {
           entries.push(loadForm(join(path, id, version), id, version, day));
         } catch { /* Không công bố khai báo lỗi, vẫn phục vụ các mẫu khác. */ }
       }
+      const list = join(this.data, 'mapped-forms.json');
+      const mapped: MappedForm[] = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')) : [];
       const codes = new Set(entries.flatMap(e => e.form.uses.map(use => use.procedure)));
       const items = new Map<string, Procedure>();
       if (codes.size) {
         const catalog: ProcedureCatalog = JSON.parse(gunzipSync(readFileSync(file)).toString('utf8'));
         for (const item of catalog.items) if (codes.has(item.code)) items.set(item.code, item);
       }
-      return this.snapshot = { day, modified, entries, items };
+      return this.snapshot = { day, modified, entries, mapped, items };
     } catch {
       throw new ServiceUnavailableException('Chưa đối chiếu được danh mục thủ tục.');
     }
@@ -141,23 +145,30 @@ export class ProcedureFormsController {
     const summary: Summary = { id, title, rows };
     if (entry.reason) return { ...summary, reason: entry.reason };
     if (!rows.length) return { ...summary, reason: 'Cần đối chiếu lại dòng giấy tờ trong thủ tục.' };
+    const reason = await this.closed(id, version, code);
+    return reason ? { ...summary, reason } : summary;
+  }
+
+  /** Lý do mẫu đang ngừng. Không đọc được trạng thái thì cũng ngừng. */
+  private async closed(id: string, version: string, code: string) {
     try {
       const state = await this.readState?.(id, version, code);
-      if (state !== undefined && state.state !== 'active') {
-        summary.reason = state.reason?.trim() || (state.state === 'review' ? 'Mẫu đang chờ rà soát.' : 'Mẫu đang bị khoá.');
-      }
-    } catch {
-      summary.reason = 'Chưa kiểm tra được trạng thái tờ khai.';
-    }
-    return summary;
+      if (state === undefined || state.state === 'active') return undefined;
+      return state.reason?.trim() || (state.state === 'review' ? 'Mẫu đang chờ rà soát.' : 'Mẫu đang bị khoá.');
+    } catch { return 'Chưa kiểm tra được trạng thái tờ khai.'; }
   }
 
   @Get('for/:code')
   async list(@Req() req: Request, @Res() res: Response, @Param('code') code: string) {
     this.rate.consume('procedure-forms', getClientIp(req), { limit: 90, windowMs: 60000 });
-    const { entries, items } = this.registry.current();
+    const { entries, mapped, items } = this.registry.current();
     const relevant = entries.filter(entry => entry.form.uses.some(use => use.procedure === code));
     const forms = await Promise.all(relevant.map(entry => this.status(entry, code, items.get(code))));
+    // Trang điền đã có sẵn mẫu ánh xạ, chỉ cần biết khi mẫu ngừng dùng.
+    for (const { id, version, title, procedures } of mapped) {
+      const reason = procedures.includes(code) ? await this.closed(id, version, code) : undefined;
+      if (reason) forms.push({ id, title, rows: [], mapped: true, reason });
+    }
     send(req, res, Buffer.from(JSON.stringify(forms)), jsonType);
   }
 

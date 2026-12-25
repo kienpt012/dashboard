@@ -140,6 +140,8 @@ export function Papers({ pick, focusRow, procedureUrl, rows, dossier, change, ed
       const generated = entry.status === 'generated';
       const hasFiles = !!entry.files.length;
       const canEdit = row.form && (generated || !hasFiles && !skip && !done);
+      // Mẫu ngừng khi đang điền dở: không điền tiếp được nhưng vẫn mở lại nội dung đã nhập.
+      const kept = !!row.locked && !!entry.values && (generated || entry.status === 'draft');
       const disabled = !!loading;
       const chosen = !row.alternatives || validChoice(row, entry.choice);
       const heading = row.groupName && row.groupName !== visible[i - 1]?.groupName && groups.size > 1;
@@ -187,7 +189,8 @@ export function Papers({ pick, focusRow, procedureUrl, rows, dossier, change, ed
               <button aria-label={'Tải ' + file.name} title="Tải về" onClick={() => downloadFile(file)}><Download/></button>
               <button disabled={disabled} aria-label={'Gỡ ' + file.name} title="Gỡ tệp" onClick={() => open(row, 'remove', file)}><X/></button>
             </div>)}
-            {generated && <p className="pc-muted">Tờ khai đã gắn vào hồ sơ. Hãy kiểm tra, ký và bổ sung xác nhận hoặc ảnh theo mẫu trước khi nộp.</p>}
+            {generated && <p className="pc-muted">{row.locked ? 'Tờ khai đã gắn được tạo trước khi mẫu ngừng dùng. Chỉ đối chiếu khi nơi tiếp nhận còn nhận mẫu này.' :
+              'Tờ khai đã gắn vào hồ sơ. Hãy kiểm tra, ký và bổ sung xác nhận hoặc ảnh theo mẫu trước khi nộp.'}</p>}
             <div className="ds-actions">
               {row.portal && <>
                 <Button href={procedureUrl} {...external}>Mở Cổng Dịch vụ công</Button>
@@ -196,7 +199,8 @@ export function Papers({ pick, focusRow, procedureUrl, rows, dossier, change, ed
               {canEdit && (!row.options || row.declaration) && <Button disabled={disabled} icon={<FilePenLine size={16}/>} type={generated ? 'default' : 'primary'} onClick={() => edit(row)}>
                 {generated ? 'Sửa tờ khai' : entry.status === 'draft' ? 'Điền tiếp' : 'Điền tờ khai'}
               </Button>}
-              {entry.status === 'attached' && <Button type="primary" disabled={disabled} icon={<FileCheck2 size={16}/>} onClick={() => open(row, 'confirm')}>Đối chiếu tệp</Button>}
+              {kept && <Button disabled={disabled} icon={<Eye size={16}/>} onClick={() => edit(row)}>Xem nội dung đã điền</Button>}
+              {(entry.status === 'attached' || generated && row.locked) && <Button type="primary" disabled={disabled} icon={<FileCheck2 size={16}/>} onClick={() => open(row, 'confirm')}>Đối chiếu tệp</Button>}
               {!row.blocked && !row.portal && !done && !skip && entry.status !== 'draft' && <>
                 {chosen && <label className="ds-upload">
                   <Paperclip size={15}/>{loading === row.key ? 'Đang kiểm tra…' : hasFiles ? 'Thêm tệp' : 'Gắn tệp'}
@@ -238,7 +242,7 @@ export function Papers({ pick, focusRow, procedureUrl, rows, dossier, change, ed
         <Input placeholder="Lý do không áp dụng" aria-label="Lý do không áp dụng" value={reason} autoComplete="off" maxLength={180} onChange={e => setReason(e.target.value)}/>
       </>}
       {action === 'remove' && <p>Gỡ {dialog.file?.name} sẽ mở lại mục này. Bản đã tải xuống vẫn còn trên thiết bị.</p>}
-      {action === 'switch' && <p>Mỗi loại việc dùng một mẫu riêng. Nội dung đã điền theo mẫu {dialog.row.options?.find(o => o.id === dialog.row.declaration?.id)?.label} sẽ được xóa.</p>}
+      {action === 'switch' && <p>Mỗi loại việc dùng một mẫu riêng. Nội dung đã điền theo mẫu {dialog.row.options?.find(o => o.id === dossier[dialog.row.key]?.declaration?.id)?.label} sẽ được xóa.</p>}
       {action === 'reset' && <p>Trạng thái và nội dung đã lưu cho mục này sẽ được xóa.</p>}
       {action === 'confirm' && dossier[dialog.row.key]?.files.map((f, i) => <p key={i}>{f.name}</p>)}
       {(action === 'confirm' || action === 'paper') && <Checkbox checked={confirmed} onChange={e => setConfirmed(e.target.checked)}>

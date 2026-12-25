@@ -78,6 +78,9 @@ export function BackupDialog({ snapshot, close, onOpen }: Props) {
         {candidate.selection && <span>{candidate.selection}</span>}
         <span>Mã {candidate.item.code} · Lưu lúc {new Date(candidate.savedAt).toLocaleString('vi-VN')}</span>
         <span>{Object.keys(candidate.dossier).length} mục đã lưu · {Object.values(candidate.dossier).reduce((n, entry) => n + entry.files.length, 0)} tệp đính kèm</span>
+        {candidate.closed && <Alert type="warning" showIcon title={candidate.closed.length + ' tờ khai chưa mở được vì mẫu đang ngừng dùng'}
+          description={<>{candidate.closed.map(({ label, reason }) => <p key={label}>{label} {reason}</p>)}
+            <p>Nội dung đã điền vẫn nằm trong tệp .hoso này. Giữ tệp để mở lại khi mẫu được dùng tiếp.</p></>}/>}
         <Alert type="info" showIcon title="Đã đối chiếu danh sách giấy tờ với thủ tục hiện tại."
           description="Thông tin tờ khai được mở lại dưới dạng nháp. Kiểm tra và xác nhận lại các tệp, bản giấy hoặc mục bỏ qua trước khi hoàn thành."/>
       </> : <>

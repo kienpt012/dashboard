@@ -128,7 +128,7 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
   const [confirm, setConfirm] = useState<{ message: string; apply: () => void }>();
   const [version, setVersion] = useState(0);
   const { rows: planned, groupOptions, channels, target, notes, attention, authorization, references, outdated, review, scope, evidence } = planFor(item, caseId, channel, groups);
-  const { rows, reasons, pick } = useDeclarations(item, planned, outdated, dossier);
+  const { rows, reasons, failed, pick, reload } = useDeclarations(item, planned, outdated, dossier);
   const combining = review?.mode === 'combine' && (!scope || revising);
   const changing = (next: GroupSelection) => {
     const removed = Object.keys(dossier).filter(k => !next.included.includes(Number(k.split('-')[0])));
@@ -174,16 +174,21 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
   const close = () => { setEditing(undefined); window.scrollTo(0, 0); };
   const edit = (row: Row | 'personal') => {
     activate(); setEditing(row); setTab('papers'); setFeedback(''); window.scrollTo(0, 0);
+    // Mẫu có thể vừa bị khoá trong lúc trang đang mở.
+    if (row !== 'personal') reload();
   };
   const save = (row: Row, values: Values, file?: File) => {
     const recheck = change(row, { status: file ? 'generated' : 'draft', files: file ? [file] : [], values,
-      ...(row.declaration ? { declaration: row.declaration } : {}) });
+      ...(declaration ? { declaration } : {}) });
     if (!recheck) setFeedback(file ? 'Đã gắn ' + file.name + ' vào mục tờ khai. Hãy kiểm tra các giấy tờ còn lại.' :
       'Đã lưu nháp trong phiên này. Chọn Điền tiếp để hoàn thành tờ khai.');
     close();
   };
   const row = editing === 'personal' ? undefined : editing;
   const previous = row ? dossier[row.key] : undefined;
+  const current = row && rows.find(r => r.key === row.key);
+  // Mẫu đã ngừng thì không còn khai báo mới, dùng bản đang điền để người khai xem lại.
+  const declaration = current?.declaration ?? row?.declaration ?? previous?.declaration;
   const fileLinks = detail?.forms.filter(f => /^https:\/\/(?:[a-z0-9-]+\.)+gov\.vn\//i.test(f.url)) ?? [];
   return <article className="pc-doc ds">
     <div className="pc-meta"><b>{item.categories.join(', ')}</b><span>Mã thủ tục {code}</span></div>
@@ -200,12 +205,12 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
       <p><b>{option ? 'Không có mục cần chuẩn bị' : 'Chưa có danh sách giấy tờ'}</b></p><p className="ps-note">Xem kết quả đối chiếu ở mục Hồ sơ bên dưới.</p>
     </> : <p>Bản công bố không ghi danh sách giấy tờ.</p>}/>}
     {editing ? <Suspense fallback={<Skeleton active/>}>
-      <ProcedureForm declaration={row?.declaration} code={code} title={title} sourceUrl={item.url} initial={previous?.values} groupName={selection}
+      <ProcedureForm declaration={declaration} locked={current?.locked} recheck={reload} code={code} title={title} sourceUrl={item.url} initial={previous?.values} groupName={selection}
         others={rows.filter(r => r.key !== row?.key).flatMap(r => dossier[r.key]?.files ?? [])}
         onClose={close} discard={() => { if (row) change(row, { files: [], status: 'missing' }); }}
         summaryText={row ? undefined : listing(title, code, item.url, selection, rows, dossier, [...attention, ...scope?.detail ?? []])}
         backup={row ? values => setSnapshot({ item, caseId, channel, groups,
-          dossier: { ...dossier, [row.key]: { status: 'draft', files: [], values, declaration: row.declaration } } }) : undefined}
+          dossier: { ...dossier, [row.key]: { status: 'draft', files: [], values, declaration } } }) : undefined}
         saveDraft={row ? values => {
           if (previous?.status === 'generated') setConfirm({ message: 'Lưu nháp sẽ thay thế tờ khai đã gắn và mở lại mục này.', apply: () => save(row, values) });
           else save(row, values);
@@ -279,6 +284,7 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
                 'Kê khai biểu mẫu điện tử trên Cổng Dịch vụ công. Tờ khai giấy chỉ dùng khi chọn hình thức nộp phù hợp.' :
                 'Trường hợp này cần kiểm tra mẫu gốc. Nếu đăng ký theo danh sách, hãy chuẩn bị đủ tờ khai cho từng người.'}</p>}
               {reasons.map(text => <p className="pc-muted" key={text}>{text}</p>)}
+              {failed && <Button size="small" onClick={reload}>Tải lại tờ khai</Button>}
               {evidence && !rows.length ? (option && <p className="pc-muted">Không có mục cần đánh dấu trong trường hợp này. Kiểm tra điều kiện miễn nộp tại nguồn.</p>) :
                 <Papers key={version} focusRow={focusRow} procedureUrl={item.url} rows={rows} change={change} dossier={dossier} edit={edit} pick={pick}/>}
               {!mapped && !!rows.length && !rows.some(r => r.form) && <Button icon={<ListChecks size={16}/>} onClick={() => edit('personal')}>Lập phiếu chuẩn bị</Button>}
