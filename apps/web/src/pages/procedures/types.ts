@@ -6,14 +6,17 @@ type Place = 'phuong' | 'cong-an-phuong' | 'quan-su-phuong' | 'cong-chung' | 'tr
 export type Basis = { name: string; code: string; at?: string; id?: string; url?: string };
 export type Answer = { rows: { value: string; label?: string }[]; from: 'source' | 'law' | ''; note?: string; basis?: Basis[]; old?: boolean };
 type Near = { id: string; code: string; name: string };
+/** Mục của phường đang tạm ẩn vì bản công bố đã đổi, chờ phường rà lại. */
+export type Updating = 'place' | 'due' | 'time' | 'fee';
 export type Procedure = Published & {
+  reviewing?: boolean; updating?: Updating[];
   short?: string; place?: Place; placeNote?: string; summary?: { due?: Answer; time: Answer; fee: Answer; channels: string[] };
   replacedBy?: Near; confuse?: (Near & { why: string })[]; events?: { id: string; title: string }[];
 };
 /** Một việc trong đời sống và các thủ tục có thể cần, theo thứ tự nên làm. */
 export type Situation = {
   id: string; title: string; note?: string; link?: { text: string; to: string }; basis?: { name: string; id: string; at: string };
-  items: { id: string; code: string; name: string; when: string; short?: string; place?: Place; time: string; fee: string }[];
+  items: { id: string; code: string; name: string; when: string; short?: string; place?: Place; reviewing?: boolean; time: string; fee: string }[];
 };
 export type EventLink = { id: string; group: string; title: string; count: number };
 export const placeNames: Partial<Record<Place, string>> = {

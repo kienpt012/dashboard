@@ -110,12 +110,13 @@ export class ProcedureReviewController {
       const names = await this.db.procedureChange.findMany({ distinct: ['code', 'name'], select: { code: true, name: true } });
       where.OR = names.filter(row => { const text = fold(row.code + ' ' + row.name); return words.every(word => text.includes(word)); });
     }
-    const [items, total, open] = await Promise.all([
-      this.db.procedureChange.findMany({ where, skip, take, omit: { fields: true },
+    const [rows, total, open] = await Promise.all([
+      this.db.procedureChange.findMany({ where, skip, take,
         orderBy: query.status === 'OPEN' ? [{ dueAt: { sort: 'asc', nulls: 'last' } }, { id: 'asc' }] : [{ updatedAt: 'desc' }, { id: 'desc' }] }),
       this.db.procedureChange.count({ where }),
       this.db.procedureChange.groupBy({ by: ['level'], where: { status: 'OPEN' }, _count: true }),
     ]);
+    const items = rows.map(({ fields, ...row }) => ({ ...row, reported: reportedIn(fields)?.field ?? null }));
     return { items: await this.withAssignee(items), total, page, pageSize, open: Object.fromEntries(open.map(row => [row.level, row._count])) };
   }
 
@@ -136,7 +137,8 @@ export class ProcedureReviewController {
     const states = await this.states();
     const differences = legal.map(({ by, form, ...item }) => ({
       ...item,
-      before: { code: item.code, name: item.field === 'legalBases' ? citedBasis(bases, item.code)?.name ?? null : null },
+      // Số hiệu lưu dạng rút gọn để so; văn bản ghi số nhỏ hơn 10 có số 0 ở đầu.
+      before: { code: item.code.replace(/^(?=\d\/)/, '0'), name: item.field === 'legalBases' ? citedBasis(bases, item.code)?.name ?? null : null },
       after: by,
       form: form ? states.find(state => state.id + '@' + state.version === form)
         ?? { id: form.split('@')[0], version: form.split('@')[1], title: watch?.forms.find(entry => entry.id + '@' + entry.version === form)?.title ?? null } : null,

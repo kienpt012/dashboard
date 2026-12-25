@@ -23,7 +23,7 @@ function Items({ event }: { event: Situation }) {
     <div>
       <div className="pc-meta"><span>{row.when}</span></div>
       <h3>{row.short ?? row.name}</h3>
-      <div className="pc-sub"><span>{[row.place && placeNames[row.place], row.time, row.fee].filter(Boolean).join(' · ')}</span></div>
+      <div className="pc-sub"><span>{[row.place && placeNames[row.place], row.time, row.fee, row.reviewing && 'Đang cập nhật'].filter(Boolean).join(' · ')}</span></div>
     </div>
     <ChevronRight size={20} aria-hidden/>
   </Link>)}</div>;

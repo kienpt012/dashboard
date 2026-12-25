@@ -224,7 +224,7 @@ export default function Procedures() {
                     <h3>{'name' in row ? row.short ?? row.name : row.title || row.code}</h3>
                     {'name' in row && row.short && <p className="pc-official">{row.name}</p>}
                     <div className="pc-sub"><Landmark size={15}/><span>{'name' in row
-                      ? row.place && placeNames[row.place] ? placeNames[row.place] : [row.departments.slice(0, 2).join(', ') || row.issuer, row.type === 'SPECIFIC' && row.issuer].filter(Boolean).join(' · ')
+                      ? row.place && placeNames[row.place] ? placeNames[row.place] : [row.departments.slice(0, 2).join(', ') || row.issuer, row.type === 'SPECIFIC' && row.issuer, row.reviewing && 'Đang cập nhật'].filter(Boolean).join(' · ')
                       : [row.id.startsWith('cp-') ? 'Cổng Chính phủ' : row.issuer, row.issued, row.status].filter(Boolean).join(' · ')}</span></div>
                   </div>
                   <ChevronRight size={20} aria-hidden />

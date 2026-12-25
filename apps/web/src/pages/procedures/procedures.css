@@ -127,6 +127,9 @@
 .ps-grid svg { vertical-align: -2px; }
 .ps-note { color: var(--sub); font-size: 13px; }
 .ps-replaced { margin: 0 0 14px; padding: 11px 16px; border-left: 3px solid var(--accent); background: var(--tint); }
+.ps-updating { margin: 0 0 14px; padding: 11px 16px; border-left: 3px solid #c98a12; background: color-mix(in srgb, #c98a12 11%, transparent); line-height: 1.6; }
+.ps-updating b { font-weight: 630; color: var(--pub-heading); }
+.ps-grid dt em { margin-left: 8px; padding: 1px 7px; border-radius: 9px; font-style: normal; font-size: 12px; white-space: nowrap; color: var(--pub-heading); background: color-mix(in srgb, #c98a12 20%, transparent); }
 .ps-replaced a, .ps-more a, .pv-note a, .pv-go { color: var(--accent); font-weight: 550; }
 .ps-more { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 12px; font-size: 14px; }
 .ps-more > p { margin: 0; color: var(--sub); }

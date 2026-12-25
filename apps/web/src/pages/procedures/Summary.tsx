@@ -1,10 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { external, placeNames, type Answer, type Basis, type Procedure } from './types';
+import { external, placeNames, type Answer, type Basis, type Procedure, type Updating } from './types';
 
 const ways: Record<string, string> = { 'Trực tiếp': 'trực tiếp', 'Trực tuyến': 'trực tuyến', 'Qua bưu chính': 'qua bưu chính' };
-const join = (list: string[]) => list.length > 1 ? list.slice(0, -1).join(', ') + ' hoặc ' + list.at(-1) : list[0] ?? '';
+const join = (list: string[], word = 'hoặc') => list.length > 1 ? list.slice(0, -1).join(', ') + ' ' + word + ' ' + list.at(-1) : list[0] ?? '';
+const partNames: Record<Updating, string> = { place: 'nơi nộp', due: 'hạn phải làm', time: 'thời hạn trả kết quả', fee: 'lệ phí' };
 
 /** Nghị định 118/2025/NĐ-CP về cơ chế một cửa; Điều 17 đã đối chiếu bản sửa đổi của Nghị định 309/2026/NĐ-CP. */
 const rights = [
@@ -16,8 +17,8 @@ const rights = [
   ['Không muốn làm tiếp', 'Bạn được yêu cầu dừng khi chưa có kết quả giải quyết.', 'Điều 21'],
 ];
 
-function Part({ title, children }: { title: string; children: ReactNode }) {
-  return <div><dt>{title}</dt><dd>{children}</dd></div>;
+function Part({ title, updating, children }: { title: string; updating?: boolean; children: ReactNode }) {
+  return <div><dt>{title}{updating && <em>Đang cập nhật</em>}</dt><dd>{children}</dd></div>;
 }
 
 function Values({ answer, missing }: { answer: Answer; missing: string }) {
@@ -32,7 +33,7 @@ function Values({ answer, missing }: { answer: Answer; missing: string }) {
 
 /** Bốn câu người dân hỏi trước tiên: nộp ở đâu, giấy tờ gì, bao lâu, bao nhiêu tiền. */
 export function Summary({ item, papers }: { item: Procedure; papers: ReactNode }) {
-  const { summary, place, placeNote, replacedBy, confuse = [], events = [] } = item;
+  const { summary, place, placeNote, replacedBy, confuse = [], events = [], updating = [] } = item;
   if (!summary) return null;
   const { due, time, fee, channels } = summary;
   const bases = new Map<string, { law: Basis; at: string[] }>();
@@ -43,20 +44,22 @@ export function Summary({ item, papers }: { item: Procedure; papers: ReactNode }
   }
   return <section className="ps" aria-label="Tóm tắt thủ tục">
     {replacedBy && <p className="ps-replaced">Thành phố Hồ Chí Minh đã công bố thủ tục riêng thay cho bản này: <Link to={'?ho-so=' + replacedBy.id}>{replacedBy.name}</Link></p>}
+    {!!updating.length && <p className="ps-updating" role="note"><b>Đang cập nhật {join(updating.map(part => partNames[part]), 'và')}.</b> Bản công bố của thủ tục vừa đổi, phường chưa rà xong.
+      Phần bên dưới lấy theo bản công bố mới. Hãy hỏi nơi tiếp nhận trước khi đi nộp.</p>}
     <div className="pc-panel ps-card">
     {due && <div className="ps-due"><h2>Khi nào làm</h2><div>
       {due.rows.map(row => <p key={row.value}><b>{row.value}</b>{row.label && <span>{row.label}</span>}</p>)}
       {due.note && <p className="ps-note">{due.note}</p>}</div></div>}
     <dl className="ps-grid">
-      <Part title="Nộp ở đâu">
+      <Part title="Nộp ở đâu" updating={updating.includes('place')}>
         <p><b>{(place && placeNames[place]) || item.departments.slice(0, 2).join(', ') || item.issuer}</b></p>
         {placeNote && <p className="ps-note">{placeNote}</p>}
         {!!channels.length && place !== 'truc-tuyen' && <p className="ps-note">Nộp {join(channels.map(c => ways[c] ?? c))}.</p>}
         {(channels.includes('Trực tuyến') || place === 'truc-tuyen') && <a href={item.url} {...external}>Nộp trực tuyến <ArrowUpRight size={14}/></a>}
       </Part>
       <Part title="Giấy tờ">{papers}</Part>
-      <Part title="Thời hạn trả kết quả"><Values answer={time} missing="Bản công bố không ghi thời hạn. Hỏi khi nộp hồ sơ."/></Part>
-      <Part title="Lệ phí"><Values answer={fee} missing="Bản công bố không ghi khoản thu. Hỏi khi nộp hồ sơ."/></Part>
+      <Part title="Thời hạn trả kết quả" updating={updating.includes('time')}><Values answer={time} missing="Bản công bố không ghi thời hạn. Hỏi khi nộp hồ sơ."/></Part>
+      <Part title="Lệ phí" updating={updating.includes('fee')}><Values answer={fee} missing="Bản công bố không ghi khoản thu. Hỏi khi nộp hồ sơ."/></Part>
     </dl>
     </div>
     <div className="ps-more">

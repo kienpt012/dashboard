@@ -89,6 +89,7 @@ function WardPanel({ ward, close, openWard }: { ward: Ward; close: () => void; o
   useEffect(() => { top.current?.closest('.ant-drawer-body')?.scrollTo(0, 0); }, [view, editing]);
   const own = draft?.author?.id === user.id;
   const wait = !draft ? '' : draft.outdated ? 'Bản công bố của thủ tục đã đổi. Rà và lưu lại bản nháp trước khi công bố.' :
+    draft.superseded ? 'Bản đang dùng đã đổi sau khi soạn. Xem lại và lưu lại bản nháp trước khi công bố.' :
     !reviewer ? 'Chờ trưởng phòng hoặc lãnh đạo duyệt.' : own ? 'Bạn là người soạn. Cần một người khác duyệt.' : '';
   return (
     <Drawer

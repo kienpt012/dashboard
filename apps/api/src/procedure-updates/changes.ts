@@ -113,7 +113,9 @@ export function impacts(watch: Watch, notices: Notice[], now: Date) {
         const effective = by.effective?.split('/').reverse().join('-');
         const ends = link.action === 'REPLACE' || link.action === 'REPEAL';
         const level = !ends || !effective ? 'VERIFY' : effective <= today ? 'LOCK' : 'URGENT';
-        for (const code of form.procedures) {
+        // Giao việc rà cho các thủ tục của phường; cùng mẫu đó ở thủ tục nơi khác không sinh thêm việc trùng.
+        const ward = form.procedures.filter(code => cited.has(code));
+        for (const code of ward.length ? ward : form.procedures) {
           put(code, { field: 'forms', action: link.action, level, code: link.code, form: form.id + '@' + form.version, evidence: link.evidence, by });
         }
       }

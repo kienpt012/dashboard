@@ -16,14 +16,19 @@ export type Change = {
   id: string; code: string; name: string; level: Level; status: ChangeStatus; dueAt: string | null; conclusion: string | null;
   version: number; createdAt: string; updatedAt: string; assignee: Person;
 };
+/** `reported` là mục người dân báo sai nhiều lần dẫn tới việc rà; việc do văn bản hoặc bản công bố đổi thì để trống. */
+export type ChangeRow = Change & { reported: ReportField | null };
 export type Difference = {
   field: 'legalBases' | 'forms'; action: 'AMEND' | 'REPLACE' | 'REPEAL' | 'CHECK'; level: Level; code: string; evidence: string;
   before: { code: string; name: string | null };
   after: { source: Source; code: string; title: string; issued: string; effective: string | null; url: string };
   form: { id: string; version: string; title: string | null; status?: FormStatus } | null;
 };
-export type ChangeDetail = Change & { differences: Difference[]; versionDifferences: { field: string; before: unknown; after: unknown }[] };
-export type ChangeList = Paged<Change> & { open: Partial<Record<Level, number>> };
+export type ChangeDetail = Change & {
+  differences: Difference[]; versionDifferences: { field: string; before: unknown; after: unknown }[];
+  reported: { field: ReportField; reports: Pick<Report, 'id' | 'reason' | 'note' | 'repeated' | 'createdAt'>[] } | null;
+};
+export type ChangeList = Paged<ChangeRow> & { open: Partial<Record<Level, number>> };
 
 export type FormStatus = 'ACTIVE' | 'LOCKED' | 'PENDING';
 export type FormState = {
@@ -51,7 +56,8 @@ export type WardVersion = {
 };
 export type Ward = {
   code: string; id: string; name: string; base: WardContent; version: number; status: WardStatus | null; replacedBy?: string;
-  draft: { content: WardContent; author: Person; updatedAt: string; outdated: boolean } | null;
+  /** `superseded`: bản đang dùng đã đổi sau khi soạn nên chưa công bố được. */
+  draft: { content: WardContent; author: Person; updatedAt: string; outdated: boolean; superseded: boolean } | null;
   live: { number: number; content: WardContent; outdated: boolean } | null;
   versions: WardVersion[];
 };
@@ -68,6 +74,8 @@ export type ReportField = 'PLACE' | 'PAPERS' | 'TIME' | 'FEE' | 'FORM' | 'STEPS'
 export type ReportReason = 'WRONG' | 'OUTDATED' | 'MISSING' | 'UNCLEAR';
 export type Report = {
   id: string; code: string; name: string; procedureId: string | null; field: ReportField; reason: ReportReason; note: string | null;
+  /** Cùng một nơi gửi lại trong 72 giờ, không tính là lượt báo độc lập. */
+  repeated: boolean;
   status: 'OPEN' | 'RESOLVED'; resolution: string | null; handler: Person; handledAt: string | null; version: number; createdAt: string;
 };
 export type ReportList = Paged<Report> & { open: number };

@@ -7,7 +7,7 @@ import { LoadError, NoData } from '@/components/States';
 import { http } from '@/lib/api';
 import { dateTime, fromNow } from '@/lib/format';
 import { ADMIN, options, publicLink, REPORT_FIELD, REPORT_REASON, type Report, type ReportField, type ReportList } from './model';
-import { Badge, pager, Problem, useFilters, useList, useWrite } from './shared';
+import { Badge, pager, Problem, Repeated, useFilters, useList, useWrite } from './shared';
 
 const STATUS = { OPEN: { label: 'Chờ xử lý', color: 'processing' }, RESOLVED: { label: 'Đã xử lý', color: 'success' } };
 
@@ -26,7 +26,7 @@ function ReportDrawer({ report, close, openWard }: { report: Report; close: () =
           { key: 'field', label: 'Mục', children: REPORT_FIELD[report.field] },
           { key: 'reason', label: 'Vấn đề', children: REPORT_REASON[report.reason] },
           { key: 'note', label: 'Ghi chú', children: report.note ?? 'Không có' },
-          { key: 'at', label: 'Gửi lúc', children: dateTime(report.createdAt) },
+          { key: 'at', label: 'Gửi lúc', children: <>{dateTime(report.createdAt)}{report.repeated && <> <Repeated/></>}</> },
           ...(open ? [] : [{ key: 'who', label: 'Người xử lý', children: (report.handler?.fullName ?? 'Không rõ') + ', ' + dateTime(report.handledAt) },
             { key: 'result', label: 'Kết quả xử lý', children: report.resolution }]),
         ]}/>
@@ -69,7 +69,7 @@ export function Reports({ openWard }: { openWard: (code: string) => void }) {
           sub={mobile ? REPORT_FIELD[row.field] + ' · ' + REPORT_REASON[row.reason] : row.code}/> },
         { title: 'Mục', key: 'field', width: 170, hidden: mobile, render: (_, row) => <TitleCell title={REPORT_FIELD[row.field]} sub={REPORT_REASON[row.reason]}/> },
         { title: 'Ghi chú', key: 'note', width: 280, hidden: mobile, render: (_, row) => row.note ? <Typography.Text ellipsis={{ tooltip: false }} style={{ maxWidth: 260 }}>{row.note}</Typography.Text> : <span className="muted">—</span> },
-        { title: 'Trạng thái', key: 'status', width: 116, render: (_, row) => <Badge of={STATUS[row.status]}/> },
+        { title: 'Trạng thái', key: 'status', width: mobile ? 116 : 200, render: (_, row) => <Flex gap={4} wrap><Badge of={STATUS[row.status]}/>{row.repeated && <Repeated/>}</Flex> },
         { title: 'Gửi lúc', key: 'at', width: 130, hidden: mobile, render: (_, row) => <span title={dateTime(row.createdAt)}>{fromNow(row.createdAt)}</span> },
       ]}
     />}

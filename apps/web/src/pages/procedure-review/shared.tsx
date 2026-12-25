@@ -10,6 +10,9 @@ export function Badge({ of }: { of: { label: string; color?: string } }) {
   return <Tag color={of.color}>{of.label}</Tag>;
 }
 
+/** Lượt báo của cùng một nơi gửi, không tính vào số lượt độc lập để mở việc rà gấp. */
+export const Repeated = () => <Tag>Gửi lặp</Tag>;
+
 /** Bộ lọc của một thẻ; đổi lọc thì về trang đầu. */
 export function useFilters<F extends object>(initial: F) {
   const [state, setState] = useState({ ...initial, page: 1 });

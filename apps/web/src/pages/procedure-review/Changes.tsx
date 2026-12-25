@@ -9,9 +9,9 @@ import { useApi } from '@/hooks/useApi';
 import { http } from '@/lib/api';
 import { date, dateTime, msUntil, until } from '@/lib/format';
 import { can } from '@/lib/roles';
-import { ACTION, ADMIN, CHANGE_STATUS, day, DETAIL_FIELD, FORM_STATUS, LEVEL, REVIEWERS, SOURCE,
-  type Change, type ChangeDetail, type ChangeList, type ChangeStatus, type Difference, type Level } from './model';
-import { Badge, pager, Problem, useFilters, useList, useWrite } from './shared';
+import { ACTION, ADMIN, CHANGE_STATUS, day, DETAIL_FIELD, FORM_STATUS, LEVEL, REPORT_FIELD, REPORT_REASON, REVIEWERS, SOURCE,
+  type Change, type ChangeDetail, type ChangeList, type ChangeRow, type ChangeStatus, type Difference, type Level } from './model';
+import { Badge, pager, Problem, Repeated, useFilters, useList, useWrite } from './shared';
 
 /** Một mục của bản công bố thành các dòng chữ để so. */
 function lines(value: unknown): string[] {
@@ -58,6 +58,18 @@ function LegalDifference({ item }: { item: Difference }) {
   );
 }
 
+function Reported({ of: { field, reports } }: { of: NonNullable<ChangeDetail['reported']> }) {
+  return (
+    <section className="rv-diff">
+      <strong>Người dân báo chưa đúng: {REPORT_FIELD[field]}</strong>
+      {reports.length ? <ul className="rv-reports">{reports.map(report => <li key={report.id}>
+        <b>{REPORT_REASON[report.reason]}</b>{report.repeated && <> <Repeated/></>} <span className="secondary">{dateTime(report.createdAt)}</span>
+        {report.note && <p>{report.note}</p>}
+      </li>)}</ul> : <p className="secondary">Các lượt báo đã được xử lý riêng ở thẻ Báo từ người dân.</p>}
+    </section>
+  );
+}
+
 function ChangeDrawer({ id, close, openWard }: { id: string | null; close: () => void; openWard: (code: string) => void }) {
   const user = useMe();
   const detail = useApi<ChangeDetail>(id && ADMIN + '/changes/' + id);
@@ -93,6 +105,7 @@ function ChangeDrawer({ id, close, openWard }: { id: string | null; close: () =>
           ...(row.conclusion ? [{ key: 'why', label: row.status === 'REJECTED' ? 'Lý do từ chối' : 'Kết luận', children: row.conclusion, span: 'filled' as const }] : []),
         ]}/>
         <Button style={{ marginBlock: 8 }} onClick={() => openWard(row.code)}>Xem nội dung của phường</Button>
+        {row.reported && <Reported of={row.reported}/>}
         {row.differences.map((difference, i) => <LegalDifference key={i} item={difference}/>)}
         {row.versionDifferences.map(({ field, before, after }) => {
           const old = lines(before), next = lines(after);
@@ -104,9 +117,11 @@ function ChangeDrawer({ id, close, openWard }: { id: string | null; close: () =>
             </div>
           </section>;
         })}
-        {!row.differences.length && !row.versionDifferences.length && <NoData text="Không còn bản để so. Hãy đối chiếu trên trang thủ tục."/>}
+        {!row.reported && !row.differences.length && !row.versionDifferences.length && <NoData text="Không còn bản để so. Hãy đối chiếu trên trang thủ tục."/>}
         {open && row.differences.some(difference => difference.form) &&
           <Alert type="info" showIcon title="Kết luận không tự mở lại mẫu. Mở mẫu ở thẻ Tờ khai."/>}
+        {open && !!row.reported?.reports.length &&
+          <Alert type="info" showIcon title={'Kết luận sẽ đóng luôn ' + row.reported.reports.length + ' lượt báo ở trên.'}/>}
       </div>}</Query>
       <ReasonModal open={asking === 'reject'} title="Từ chối thay đổi" okText="Từ chối" danger min={10} max={1000} loading={act.busy}
         onCancel={() => setAsking(undefined)} onSubmit={text => act.run({ action: 'reject', text })}/>
@@ -137,14 +152,15 @@ export function Changes({ id, select, openWard }: { id: string | null; select: (
           options={(Object.keys(LEVEL) as Level[]).map(value => ({ value, label: LEVEL[value].label + (open[value] ? ' (' + open[value] + ' chờ rà)' : '') }))}/>}
       />
     </div>
-    {list.error && !list.data ? <LoadError error={list.error} retry={() => void list.refetch()}/> : <Table<Change>
+    {list.error && !list.data ? <LoadError error={list.error} retry={() => void list.refetch()}/> : <Table<ChangeRow>
       rowKey="id" size="middle" loading={list.isLoading || list.isPlaceholderData} dataSource={list.data?.items ?? []}
       scroll={mobile ? undefined : { x: 900 }} pagination={pager(list.data, filter.page, 'việc', set)}
       locale={{ emptyText: list.isLoading ? ' ' : <NoData text={filter.status === 'OPEN' && !filter.q && !filter.level ? 'Không có việc cần rà' : 'Không có việc phù hợp với bộ lọc'}/> }}
       onRow={row => ({ className: 'link-row', onClick: () => select(row.id) })}
       columns={[
         { title: 'Thủ tục', key: 'name', render: (_, row) => <TitleCell title={<button type="button" className="rv-open">{row.name}</button>}
-          sub={mobile ? <>{row.code} · {CHANGE_STATUS[row.status].label}</> : row.code}/> },
+          sub={<>{row.code}{row.reported && <> · Người dân báo: {REPORT_FIELD[row.reported]}</>}{mobile && <> · {row.status !== 'OPEN' || !row.dueAt ? CHANGE_STATUS[row.status].label :
+            <span className={overdue(row) ? 'tone-bad' : undefined}>{until(row.dueAt)}</span>}</>}</>}/> },
         { title: 'Mức', key: 'level', width: mobile ? 104 : 130, render: (_, row) => <Badge of={LEVEL[row.level]}/> },
         { title: 'Hạn', key: 'due', width: 150, hidden: mobile, render: (_, row) => row.status !== 'OPEN' || !row.dueAt ? <span className="muted">—</span> :
           <span className={overdue(row) ? 'tone-bad' : undefined} title={dateTime(row.dueAt)}>{until(row.dueAt)}</span> },

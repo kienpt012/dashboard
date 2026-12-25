@@ -107,6 +107,9 @@ test('ba lượt báo độc lập cùng một chỗ thành một việc rà g�
     const id = list.items[0].id, detail = (await call('STAFF', '/procedure-admin/changes/' + id)).body;
     assert.deepEqual([detail.reported.field, detail.reported.reports.length, detail.differences, detail.versionDifferences], ['FEE', 6, [], []]);
     assert.equal(detail.reported.reports.filter((row: any) => row.repeated).length, 3);
+    // Danh sách nói rõ việc này do người dân báo, không kèm dữ liệu thô của việc rà.
+    const [listed] = (await open()).items;
+    assert.deepEqual([listed.reported, 'fields' in listed], ['FEE', false]);
     const told = await db.notification.findMany({ where: { kind: 'PROCEDURE_REVIEW' } });
     assert.deepEqual(told.map(row => row.userId).sort(), ['ADMIN', 'CLERK', 'MANAGER']);
     const logs = await db.auditLog.findMany();

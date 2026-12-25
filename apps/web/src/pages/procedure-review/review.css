@@ -31,6 +31,9 @@
 .rv-row > .ant-btn { margin-top: 30px; }
 .rv-basis { margin-block: 14px; }
 .rv-law { padding: 10px 12px 0; margin-block: 8px; border: 1px solid var(--ioc-color-border-secondary); border-radius: 8px; }
+.rv-reports { list-style: none; margin: 8px 0 0; padding: 0; }
+.rv-reports li { padding-block: 8px; }
+.rv-reports li + li { border-top: 1px solid var(--ioc-color-border-secondary); }
 .rv-versions { list-style: none; margin: 0; padding: 0; }
 .rv-versions li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-block: 12px; border-top: 1px solid var(--ioc-color-border-secondary); }
 @media (max-width: 700px) {

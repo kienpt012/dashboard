@@ -42,6 +42,12 @@ test('xếp mức theo loại tác động và ngày hiệu lực', () => {
   assert.deepEqual(found([cityRow], 'CITY'), [['1.1', 'legalBases', 'URGENT']]);
 });
 
+test('mẫu dùng chung chỉ sinh việc rà cho thủ tục của phường', () => {
+  const shared: Watch = { procedures: watch.procedures, forms: [{ ...watch.forms[0], procedures: ['1.1', '9.9'] }, { ...watch.forms[0], id: 'mau-khac', procedures: ['9.8'] }] };
+  const row = { ...normalizeNotice(notice({ code: '1/2026/TT-BTC', title: 'Thay thế Thông tư số 68/2025/TT-BTC' })), source: 'GAZETTE' } as never;
+  assert.deepEqual([...impacts(shared, [row], now).keys()].sort(), ['1.1', '9.8']);
+});
+
 test('đọc được nhóm thủ tục của phường và mẫu đang dùng', async () => {
   const real = await loadWatch();
   assert(real.procedures.length > 300 && real.procedures.every(row => row.name));
