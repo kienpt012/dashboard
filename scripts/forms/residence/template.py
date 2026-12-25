@@ -10,9 +10,11 @@ from lxml import etree as xml
 
 from extract import W
 from mark import build, token
-from sheet import Sheet, date, drop, follow, gather, resize, space, style, texts
+from sheet import Sheet, date, drop, follow, gather, keep, resize, space, style, texts
 
 DOWNLOADS = Path(__file__).resolve().parents[1] / 'downloads'
+WP = '{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}'
+A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
 
 
 def continued(first, second):
@@ -37,18 +39,29 @@ def added(p, key, before=0):
     return new
 
 
-def digits(node, key, count=12):
-    """Mỗi chữ số một ô. Khung chữ có hai bản, bản sau dành cho phần mềm cũ."""
-    cells = list(node.iter(W + 'tc'))
-    if len(cells) != 2 * count:
+def digits(source, label, key, width):
+    """Hàng ô số định danh nằm trong khung nổi, bị lệch và che chữ khi mục trước dài thêm một dòng.
+    Đưa hàng ô về cùng dòng với tên mục, mỗi chữ số một ô, khung còn lại để trống và nằm sau chữ."""
+    frame, = [r for r in source.findall(W + 'r') if r.find('.//' + WP + 'anchor') is not None]
+    table, old = frame.iter(W + 'tbl')
+    for node in (table, old):
+        node.getparent().remove(node)
+    frame.find('.//' + WP + 'anchor').set('behindDoc', '1')
+    for size in [frame.find('.//' + WP + 'extent'), *frame.iter(A + 'ext')]:
+        size.set('cx', '12700')
+        size.set('cy', '12700')
+    # Bản dành cho phần mềm cũ.
+    shape = frame.find('.//{urn:schemas-microsoft-com:vml}shape')
+    rules = dict(rule.split(':', 1) for rule in shape.get('style').split(';'))
+    rules.update({'width': '1pt', 'height': '1pt', 'z-index': '-1'})
+    shape.set('style', ';'.join(':'.join(rule) for rule in rules.items()))
+
+    cells = list(table.iter(W + 'tc'))
+    if len(cells) != 12:
         raise ValueError('Số ô đã thay đổi')
     for i, cell in enumerate(cells):
-        margins = xml.Element(W + 'tcMar')
-        for side in ('left', 'right'):
-            xml.SubElement(margins, W + side, {W + 'w': '0', W + 'type': 'dxa'})
         # Bỏ lệnh dàn chữ đầy ô để chữ số giữ nguyên dáng.
         fit = cell.find(W + 'tcPr/' + W + 'tcFitText')
-        fit.addprevious(margins)
         fit.getparent().remove(fit)
         p = cell.find(W + 'p')
         props = p.find(W + 'pPr')
@@ -57,7 +70,31 @@ def digits(node, key, count=12):
         xml.SubElement(props, W + 'jc', {W + 'val': 'center'})
         run = xml.SubElement(p, W + 'r')
         style(run, size=24)
-        xml.SubElement(run, W + 't').text = token(key + str(i % count))
+        xml.SubElement(run, W + 't').text = token(key + str(i))
+    label.addprevious(table)
+    first = xml.Element(W + 'tc')
+    cells[0].addprevious(first)
+    props = xml.SubElement(first, W + 'tcPr')
+    xml.SubElement(props, W + 'tcW', {W + 'w': str(width), W + 'type': 'dxa'})
+    borders = xml.SubElement(props, W + 'tcBorders')
+    for side in ('top', 'left', 'bottom'):
+        xml.SubElement(borders, W + side, {W + 'val': 'nil'})
+    xml.SubElement(props, W + 'noWrap')
+    first.append(label)
+    gap = label.find(W + 'pPr/' + W + 'spacing')
+    gap.set(W + 'before', '0')
+    gap.set(W + 'after', '0')
+    column = table.find(W + 'tblGrid/' + W + 'gridCol')
+    column.addprevious(xml.Element(W + 'gridCol', {W + 'w': str(width)}))
+    props = table.find(W + 'tblPr')
+    total = props.find(W + 'tblW')
+    total.set(W + 'w', str(int(total.get(W + 'w')) + width))
+    look = props.find(W + 'tblLook')
+    look.addprevious(xml.Element(W + 'tblLayout', {W + 'type': 'fixed'}))
+    margins = xml.Element(W + 'tblCellMar')
+    look.addprevious(margins)
+    for side in ('left', 'right'):
+        xml.SubElement(margins, W + side, {W + 'w': '0', W + 'type': 'dxa'})
 
 
 def lost(mark, at):
@@ -68,7 +105,9 @@ def lost(mark, at):
                         (298, ['lostHour', 'lostMinute', *date('lost')]), (300, ['reason']), (304, ['signPlace', *date('sign')])]:
         mark.dots(at(index), *keys)
     mark.boxes(at(289), 'male', 'female')
-    digits(at(290), 'id')
+    digits(at(290), at(291), 'id', 2811)
+    at(290).find(W + 'pPr/' + W + 'spacing').set(W + 'after', '160')
+    at(292).find(W + 'pPr/' + W + 'spacing').set(W + 'before', '80')
     # Ghi "không nhớ" trước hàng ngày cấp theo chú thích (4).
     for t in texts(at(296)):
         t.text = t.text.replace('ngày cấp', 'ngày cấp' + token('passForgot'))
@@ -77,8 +116,10 @@ def lost(mark, at):
     signer.remove(signer.findall(W + 'r')[-1])
     signer.find(W + 'pPr/' + W + 'spacing').set(W + 'after', '0')
     added(added(signer, 'signName', 1100), 'signRole')
-    # Nới cột ký để nơi lập và ngày nằm trên một dòng.
-    resize(at(304), [4600, 6032])
+    # Nới cột ký để nơi lập và ngày nằm trên một dòng, chỗ ký không bị cắt sang trang sau.
+    resize(at(304), [3100, 7532])
+    keep(at(304))
+    follow(at(301), at(303))
     at(306).find(W + 'pPr/' + W + 'spacing').set(W + 'before', '120')
     drop(at(305), at(302), at(293))
 

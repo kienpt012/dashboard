@@ -56,5 +56,22 @@
     "agency": "Công an phường Lái Thiêu",
     "signPlace": "Lái Thiêu",
     "signDate": "2026-12-16"
+  },
+  {
+    "selfName": "Lê Thị Xa Quê",
+    "selfGender": "Nữ",
+    "selfDate": "1978-07-30",
+    "birthPlace": "Thành phố Hồ Chí Minh",
+    "selfNoId": "Chưa được cấp",
+    "selfHome": "Phòng 301, số 5 phố Thử Nghiệm, quận Mẫu, thành phố Tokyo, Nhật Bản",
+    "selfPhone": "+81 90 0000 0504",
+    "by": "Người bị mất hộ chiếu",
+    "recall": "Chỉ nhớ một phần",
+    "passNumber": "X0000504",
+    "lostDate": "2026-12",
+    "reason": "Để quên trên tàu điện trong tháng 12, không nhớ rõ ngày. Ngày 21/12/2026 soạn giấy tờ mua vé về nước thì phát hiện mất, đã báo cảnh sát sở tại.",
+    "agency": "Đại sứ quán Việt Nam tại Nhật Bản",
+    "signPlace": "Tokyo",
+    "signDate": "2026-12-22"
   }
 ]

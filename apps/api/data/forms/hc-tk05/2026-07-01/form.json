@@ -15,7 +15,7 @@
   "validTo": null,
   "files": {
     "source": "31965fc06ec60f34fce992f8f27786112cbe62e068d6a0bc06dd92a27fd62b1e",
-    "template": "da884faa75e7576f288ff3c31a1ce9bff2e43dfa05be5cab20c4289691bfb233"
+    "template": "1370ae9c21a5001d412e6515444143fa23fccabc688294f12c0406d2f3fd3ff8"
   },
   "uses": [
     {
@@ -32,6 +32,11 @@
       "procedure": "2.000539",
       "title": "Trình báo mất hộ chiếu phổ thông (thực hiện tại cấp trung ương)",
       "row": "Đơn trình báo mất hộ chiếu phổ thông (mẫu TK05) ban hành kèm theo Thông tư số 69/2026/TT-BCA ngày 22/5/2026  của Bộ Công an. Đối với người mất năng lực hành vi dân sự, có khó khăn trong nhận thức và làm chủ hành vi, người chưa đủ 14 tuổi thì người đại diện hợp pháp khai và ký thay."
+    },
+    {
+      "procedure": "1.010103",
+      "title": "Thủ tục cấp hộ chiếu phổ thông theo thủ tục rút gọn tại Cơ quan đại diện Việt Nam ở nước ngoài",
+      "row": "- Đơn trình báo mất HCPT (mẫu TK05);"
     }
   ],
   "people": [
@@ -103,8 +108,29 @@
           "key": "selfId",
           "label": "Số định danh cá nhân",
           "kind": "id",
-          "required": true,
+          "required": {
+            "not": {
+              "eq": [
+                "selfNoId",
+                "Chưa được cấp"
+              ]
+            }
+          },
           "hint": "Xem trên thẻ căn cước hoặc giấy khai sinh."
+        },
+        {
+          "key": "selfNoId",
+          "label": "Chưa có số định danh?",
+          "kind": "choice",
+          "choices": [
+            "Chưa được cấp"
+          ],
+          "when": {
+            "not": {
+              "filled": "selfId"
+            }
+          },
+          "hint": "Chỉ chọn khi định cư ở nước ngoài và chưa được cấp số."
         },
         {
           "key": "selfHome",
@@ -112,7 +138,7 @@
           "kind": "address",
           "required": true,
           "wide": true,
-          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay. Đang ở nước ngoài thì ghi địa chỉ ở nước ngoài."
         },
         {
           "key": "selfPhone",
@@ -274,7 +300,9 @@
           "key": "lostDate",
           "label": "Ngày mất",
           "kind": "date",
-          "required": true
+          "required": true,
+          "partial": true,
+          "hint": "Không nhớ rõ ngày thì chọn \"Chỉ có năm\" rồi ghi tháng, năm."
         },
         {
           "key": "lostHour",
@@ -384,7 +412,7 @@
           "kind": "long",
           "required": true,
           "wide": true,
-          "hint": "Ghi mất ở đâu, trong trường hợp nào. Nếu báo sau 2 ngày làm việc kể từ ngày phát hiện mất, giải thích thêm lý do chậm."
+          "hint": "Ghi mất ở đâu, trong trường hợp nào, phát hiện ngày nào. Báo sau 02 ngày làm việc kể từ ngày phát hiện thì giải thích cụ thể lý do bất khả kháng."
         }
       ]
     },
@@ -399,7 +427,7 @@
           "kind": "text",
           "required": true,
           "wide": true,
-          "hint": "Ghi đủ tên cơ quan nhận đơn, ví dụ Công an phường Lái Thiêu."
+          "hint": "Ghi đủ tên cơ quan nhận đơn, ví dụ Công an phường Lái Thiêu hoặc Đại sứ quán Việt Nam tại Nhật Bản."
         },
         {
           "key": "signPlace",
@@ -664,7 +692,7 @@
         },
         {
           "join": [
-            "không nhớ"
+            "không nhớ,"
           ],
           "when": {
             "all": [
