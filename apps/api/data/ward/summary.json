@@ -1121,6 +1121,64 @@
    "codes": [
     "1.115924"
    ]
+  },
+  {
+   "rows": [
+    {
+     "value": "3 ngày làm việc"
+    },
+    {
+     "value": "5 ngày làm việc",
+     "label": "Khi phải xác minh"
+    }
+   ],
+   "note": "Nhận hồ sơ sau 15 giờ thì tính từ ngày làm việc tiếp theo.",
+   "basis": [
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "Ba (03) ngày làm việc kể từ khi các cơ quan có thẩm quyền giải quyết nhận đầy đủ hồ sơ theo quy định, trường hợp phải xác minh thì không quá năm (05) ngày làm việc. Nếu tiếp nhận hồ sơ sau 15 giờ thì thời gian được tính bắt đầu từ ngày làm việc tiếp theo."
+    }
+   ],
+   "codes": [
+    "3.000722"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "6 ngày làm việc",
+     "label": "Người mất thuộc diện bảo trợ xã hội; 11 ngày làm việc nếu từ đủ 80 tuổi và đang hưởng trợ cấp tuất hằng tháng"
+    },
+    {
+     "value": "9 ngày làm việc",
+     "label": "Trợ cấp mai táng, tử tuất do bảo hiểm xã hội giải quyết"
+    },
+    {
+     "value": "18 ngày làm việc",
+     "label": "Người mất là người có công"
+    }
+   ],
+   "basis": [
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "giải quyết trợ cấp mai táng, tử tuất đối với nhóm Người có công: không quá mười tám (18) ngày làm việc."
+    },
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "giải quyết hỗ trợ chi phí mai táng đối với nhóm đối tượng Bảo trợ xã hội: không quá sáu (06) ngày làm việc. Không quá mười một (11) ngày làm việc đối với trường hợp đối tượng là người từ đủ 80 tuổi trở lên đang hưởng trợ cấp tuất hằng tháng."
+    },
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "trợ cấp mai táng, trợ cấp tử tuất đối với đối tượng do ngành Bảo hiểm xã hội giải quyết: không quá chín (09) ngày làm việc."
+    }
+   ],
+   "codes": [
+    "2.002913"
+   ]
   }
  ],
  "fee": [

@@ -67,14 +67,35 @@ function timeOf(methods: Method[]): Answer {
   return { rows: levels.map((value, i) => ({ value: spell(value), label: shorten(labels[i] || ways[i]) })), from: 'source' };
 }
 
+/** Thời hạn trong câu văn: "ngày 10 tháng 3" là ngày tháng, không phải 10 tháng. */
+const limit = new RegExp('(?<![\\d.,])(?<!ngày )' + span.source, 'iu');
+const days = /(?<![\d.,])(?<!ngày )(\d+(?:[,.]\d+)?)\)? (ngày|tháng)( làm việc)?/giu;
+/**
+ * Ô thời hạn để trống hoặc ghi "Xem phần mô tả" thì thời hạn nằm trong phần mô tả của cách nộp. Chỉ có một mức nêu ngay đầu
+ * câu mới lấy ra được; còn lại chỉ người dân tới chỗ ghi đủ.
+ */
+function timeInNotes(methods: Method[]): Answer {
+  const notes = unique(methods.map(m => clean(m.description ?? '')).filter(note => note.match(days)));
+  if (!notes.length) return { rows: [], from: '' };
+  const spans = unique(notes.flatMap(note => note.match(days)!.map(s => s.replace(')', '').replace(/^0(?=\d)/, '').toLowerCase())));
+  const plain = notes.every(note => /^(?:thời hạn(?: giải quyết)?:? )?(?:trong (?:vòng|thời hạn) |không quá |tối đa )?\d+ (?:ngày|tháng)/iu.test(note));
+  return { rows: [spans.length === 1 && plain ? { value: spans[0] } : { value: 'Tuỳ trường hợp', label: 'Xem mục Cách thực hiện' }], from: 'source' };
+}
+
+/** Hạn đặt cho người nộp, hoặc khoảng thời gian không tính vào thời hạn giải quyết. */
+const notReply = /không tính vào|khắc phục|^[-+\s]*(?:bước \d+[:.] )?(?:người|cá nhân|tổ chức|doanh nghiệp|cơ sở)[^,;:]{0,80} nộp (?:\d+ bộ )?hồ sơ/iu;
+
 /** Câu nêu thời hạn trả kết quả trong phần trình tự, khi các cách nộp không ghi. */
 function timeInSteps(steps: string[]): Answer {
-  const parts = steps.flatMap(s => s.split(/\n|(?<=[.;])\s+(?=[\p{Lu}(+-])/u)).map(clean).filter(p => span.test(p) || instant.test(p));
+  const parts = steps.flatMap(s => s.split(/\n|(?<=[.;])\s+(?=[\p{Lu}(+-])/u)).map(clean).filter(p => (limit.test(p) || instant.test(p)) && !notReply.test(p));
   const rank = (p: string) => (/thời hạn giải quyết/iu.test(p) ? 4 : 0) + (/trả kết quả|cấp (?:giấy|bản sao|trích lục)/iu.test(p) ? 2 : 0)
     - (/xác minh|xác nhận|phản hồi|bổ sung|niêm yết|thông báo/iu.test(p) ? 3 : 0) - (p.length > 320 ? 1 : 0);
   const best = parts.map(text => ({ text, score: rank(text) })).sort((a, b) => b.score - a.score)[0];
   if (!best || best.score <= 0) return { rows: [], from: '' };
-  const value = span.exec(best.text)?.[0] ?? 'Trong ngày';
+  // "nhận hồ sơ sau 15 giờ thì trả trong ngày làm việc tiếp theo": 15 giờ là mốc trong ngày, không phải thời hạn.
+  const late = /sau (\d{1,2}) giờ(?! làm việc).*?ngày làm việc tiếp theo/iu.exec(best.text);
+  if (late) return { rows: [{ value: 'Trong ngày', label: 'Nhận hồ sơ sau ' + late[1] + ' giờ thì trả kết quả trong ngày làm việc tiếp theo' }], from: 'source' };
+  const value = limit.exec(best.text)?.[0] ?? 'Trong ngày';
   return { rows: [{ value: sentence(value.replace(/^0(\d)/, '$1')), label: shorten(sentence(best.text), 200) }], from: 'source' };
 }
 
@@ -152,7 +173,7 @@ export function summarize(detail: Detail, code = '', extra?: Supplement, today =
   const time = timeOf(detail.methods), fee = feeOf(detail.methods, today), due = law('due');
   return {
     ...(due && { due }),
-    time: law('time') ?? (time.rows.length ? time : timeInSteps(detail.steps)),
+    time: law('time') ?? [time, timeInNotes(detail.methods), timeInSteps(detail.steps)].find(answer => answer.rows.length) ?? time,
     fee: law('fee') ?? (fee.rows.length ? fee : taxed(detail.steps) ?? fee),
     channels: unique(detail.methods.map(m => channel(m.name))),
   };
