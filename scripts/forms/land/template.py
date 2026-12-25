@@ -87,6 +87,10 @@ def repeated(nodes, width):
     cell = xml.SubElement(line, W + 'tc')
     xml.SubElement(xml.SubElement(cell, W + 'tcPr'), W + 'tcW', {W + 'w': str(width), W + 'type': 'dxa'})
     for node in nodes:
+        # Dòng lặp lại không mang mã đoạn, mỗi mã chỉ được dùng một lần trong tệp.
+        for p in node.iter(W + 'p'):
+            for key in [k for k in p.attrib if k.endswith(('}paraId', '}textId'))]:
+                del p.attrib[key]
         cell.append(node)
 
 
