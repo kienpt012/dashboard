@@ -9,6 +9,8 @@ test('ngày lễ dương lịch', () => {
   assert.ok(names('2026-09-02').includes('Quốc khánh'));
   assert.ok(names('2026-04-30').includes('Ngày Giải phóng miền Nam, thống nhất đất nước'));
   assert.ok(names('2026-10-20').includes('Ngày Phụ nữ Việt Nam'));
+  assert.ok(names('2026-11-24').includes('Ngày Văn hóa Việt Nam'));
+  assert.deepEqual(names('2025-11-24'), []);
   assert.deepEqual(names('2026-10-27'), []);
 });
 

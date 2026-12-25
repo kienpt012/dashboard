@@ -5,6 +5,8 @@ import { solarToLunar, vietnamDateParts } from './lunar';
 export interface Holiday {
   name: string;
   official: boolean;
+  /** Năm đầu tiên áp dụng. */
+  since?: number;
 }
 
 const SOLAR: Record<string, Holiday> = {
@@ -19,6 +21,7 @@ const SOLAR: Record<string, Holiday> = {
   '2/9': { name: 'Quốc khánh', official: true },
   '20/10': { name: 'Ngày Phụ nữ Việt Nam', official: false },
   '20/11': { name: 'Ngày Nhà giáo Việt Nam', official: false },
+  '24/11': { name: 'Ngày Văn hóa Việt Nam', official: true, since: 2026 },
   '22/12': { name: 'Ngày thành lập Quân đội nhân dân Việt Nam', official: false },
 };
 
@@ -38,7 +41,7 @@ export function holidaysOn(date: Date): Holiday[] {
   const lunar = solarToLunar(date);
   const list: Holiday[] = [];
   const fromSolar = SOLAR[`${solar.day}/${solar.month}`];
-  if (fromSolar) list.push(fromSolar);
+  if (fromSolar && solar.year >= (fromSolar.since ?? 0)) list.push(fromSolar);
   const fromLunar = lunar.leap ? undefined : LUNAR[`${lunar.day}/${lunar.month}`];
   if (fromLunar) list.push(fromLunar);
   return list;

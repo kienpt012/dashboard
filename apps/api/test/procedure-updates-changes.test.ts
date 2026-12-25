@@ -24,6 +24,7 @@ test('hạn tính theo ngày làm việc, bỏ cuối tuần, ngày lễ và nh�
   assert.equal(day('2026-12-24T03:00Z', 1), '2026-12-25T16:59:59.000Z');
   assert.equal(day('2026-12-24T03:00Z', 2), '2026-12-28T16:59:59.000Z');
   assert.equal(day('2026-12-31T03:00Z', 1), '2027-01-04T16:59:59.000Z');
+  assert.equal(day('2026-11-23T03:00Z', 1), '2026-11-25T16:59:59.000Z', 'nghỉ Ngày Văn hóa Việt Nam 24/11');
   assert.equal(day('2026-12-24T18:00Z', 1), '2026-12-28T16:59:59.000Z', 'sau nửa đêm giờ Việt Nam đã là ngày 25');
   assert.equal(day('2026-12-24T03:00Z', 1, { PROCEDURE_HOLIDAYS: '2026-12-25', PROCEDURE_WORKDAYS: '2026-12-26' }), '2026-12-26T16:59:59.000Z');
 });

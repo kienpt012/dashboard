@@ -1,9 +1,9 @@
 import { vietnamTime } from './shared';
 
 const DAY = 24 * 3600_000;
-// Ngày nghỉ có ngày dương lịch cố định theo Điều 112 Bộ luật Lao động. Tết Âm lịch, Giỗ Tổ, ngày liền kề Quốc khánh,
+// Ngày nghỉ có ngày dương lịch cố định theo Điều 112 Bộ luật Lao động và Điều 2 Nghị quyết 28/2026/QH16 (24/11). Tết Âm lịch, Giỗ Tổ, ngày liền kề Quốc khánh,
 // nghỉ bù và hoán đổi thay đổi từng năm nên khai trong biến môi trường.
-const fixed = new Set(['01-01', '04-30', '05-01', '09-02']);
+const fixed = new Set(['01-01', '04-30', '05-01', '09-02', '11-24']);
 const dates = (value = '') => new Set(value.split(/[,;\s]+/).filter(item => /^\d{4}-\d\d-\d\d$/.test(item)));
 
 /** Hết ngày làm việc thứ `count` sau ngày phát hiện, theo giờ Việt Nam. */
