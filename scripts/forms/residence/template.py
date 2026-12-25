@@ -132,6 +132,12 @@ def commune(mark, table):
     space(office)
 
 
+def tighten(*nodes):
+    """Bớt khoảng cách giữa các dòng để phần khai và chỗ ký nằm gọn trên một trang."""
+    for node in nodes:
+        node.find(W + 'pPr/' + W + 'spacing').set(W + 'before', '60')
+
+
 def dated(mark, table):
     """Ngày lập và chỗ ký của người đề nghị."""
     line = table.find(W + 'tr')
@@ -152,7 +158,7 @@ def dated(mark, table):
     props = xml.Element(W + 'trPr')
     xml.SubElement(props, W + 'cantSplit')
     # Chừa khoảng trống để ký.
-    xml.SubElement(props, W + 'trHeight', {W + 'val': '2300', W + 'hRule': 'atLeast'})
+    xml.SubElement(props, W + 'trHeight', {W + 'val': '2000', W + 'hRule': 'atLeast'})
     line.find(W + 'tc').addprevious(props)
 
 
@@ -168,8 +174,11 @@ def parking(mark, at):
         mark.dots(at(index), *keys)
     dated(mark, at(836))
     follow(at(834), at(821), at(826), at(831))
+    # Phần Ủy ban nhân dân xác nhận nằm trọn trên một trang.
+    follow(*[at(i) for i in range(837, 843)])
+    tighten(*[at(i) for i in range(815, 835)])
     # Nới cột ký để nơi lập và ngày nằm trên một dòng.
-    resize(at(836), [3656, 5200])
+    resize(at(836), [2500, 6356])
     # Bớt đoạn trống cuối mẫu, vẫn chừa chỗ cho Ủy ban nhân dân ký.
     drop(*[at(i) for i in range(862, 849, -1)], at(835), at(833), at(830), at(808))
 
@@ -188,8 +197,15 @@ def dwelling(mark, at):
                         (891, ['wardAgain']), (893, ['status']), (896, ['tenants']), (897, ['tenantArea'])]:
         mark.dots(at(index), *keys)
     dated(mark, at(900))
-    follow(at(884), at(887), at(891), at(892), at(895))
-    drop(*[at(i) for i in range(933, 914, -1)], at(899), at(898), at(894), at(886), at(878))
+    follow(at(884), at(887), at(891), at(892), at(895), at(897))
+    # Phần Ủy ban nhân dân xác nhận nằm trọn trên một trang.
+    follow(*[at(i) for i in range(901, 908)])
+    resize(at(900), [2600, 6507])
+    tighten(*[at(i) for i in range(879, 898)])
+    # Tên mẫu dùng phông "Times New Roman Bold", máy không có phông này sẽ hiện kiểu chữ khác.
+    for run in [run for i in (874, 875) for run in at(i).iter(W + 'r')]:
+        style(run)
+    drop(*[at(i) for i in range(933, 914, -1)], at(899), at(898), at(894), at(886), at(878), at(872))
 
 
 def main():

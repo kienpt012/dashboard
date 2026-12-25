@@ -15,7 +15,7 @@
   "validTo": null,
   "files": {
     "source": "b27bdfa2ccdb69c23e42c15849747ce3affa7b84d3ea7ff19b0afee26607b4f1",
-    "template": "1a052edf75ffc49fd0aad28a43891d69dc4275ec35d6e8f624c1efd536383934"
+    "template": "7e3ed199d7631512ba44a799cffe641b8aeccae0638c1c396b77ffb3a57efa1f"
   },
   "uses": [
     {
@@ -29,20 +29,20 @@
       "key": "self",
       "label": "Người đề nghị",
       "card": true,
-      "primary": true,
-      "scope": "address",
       "addresses": [
         "selfHome"
-      ]
+      ],
+      "primary": true,
+      "scope": "passport"
     },
     {
       "key": "owner",
       "label": "Chủ sở hữu phương tiện",
       "card": true,
-      "scope": "address",
       "addresses": [
         "ownerHome"
-      ]
+      ],
+      "scope": "passport"
     }
   ],
   "sections": [
@@ -136,18 +136,41 @@
         ]
       },
       "person": "owner",
+      "note": "Chủ sở hữu là tổ chức thì mục ngày sinh và số định danh trên tờ khai để trống.",
       "fields": [
+        {
+          "key": "ownerKind",
+          "label": "Chủ sở hữu là",
+          "kind": "choice",
+          "choices": [
+            "Cá nhân",
+            "Tổ chức"
+          ],
+          "required": true
+        },
         {
           "key": "ownerName",
           "label": "Họ, chữ đệm và tên",
           "kind": "name",
-          "required": true
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Cá nhân"
+            ]
+          }
         },
         {
           "key": "ownerDate",
           "label": "Ngày sinh",
           "kind": "date",
           "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Cá nhân"
+            ]
+          },
           "partial": true
         },
         {
@@ -158,6 +181,12 @@
             "not": {
               "filled": "ownerPass"
             }
+          },
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Cá nhân"
+            ]
           }
         },
         {
@@ -165,9 +194,19 @@
           "label": "Số hộ chiếu (chỉ người nước ngoài)",
           "kind": "text",
           "when": {
-            "not": {
-              "filled": "ownerId"
-            }
+            "all": [
+              {
+                "eq": [
+                  "ownerKind",
+                  "Cá nhân"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "ownerId"
+                }
+              }
+            ]
           }
         },
         {
@@ -175,6 +214,40 @@
           "label": "Nơi cư trú",
           "kind": "address",
           "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Cá nhân"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "orgName",
+          "label": "Tên tổ chức",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Tổ chức"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi đủ như trên giấy đăng ký, ví dụ Công ty TNHH Vận tải Thử Nghiệm."
+        },
+        {
+          "key": "orgHome",
+          "label": "Địa chỉ trụ sở",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Tổ chức"
+            ]
+          },
           "wide": true,
           "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
         }
@@ -343,7 +416,10 @@
     "ownerName": {
       "join": [
         {
-          "text": "ownerName"
+          "from": [
+            "ownerName",
+            "orgName"
+          ]
         },
         {
           "text": "selfName",
@@ -429,7 +505,10 @@
     "ownerHome": {
       "join": [
         {
-          "text": "ownerHome"
+          "from": [
+            "ownerHome",
+            "orgHome"
+          ]
         },
         {
           "text": "selfHome",

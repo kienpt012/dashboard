@@ -20,6 +20,7 @@
     "selfId": "000000000702",
     "selfHome": "Số 12 đường Giả Định, khu phố Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
     "relation": "Người mượn",
+    "ownerKind": "Cá nhân",
     "vehicle": "Tàu Bình Minh Mẫu",
     "vehicleType": "Tàu chở hàng nội thuỷ",
     "vehicleNumber": "BM 02",
@@ -38,6 +39,7 @@
     "selfId": "000000000704",
     "selfHome": "Ấp Mẫu, xã Thử Nghiệm, tỉnh Đồng Nai",
     "relation": "Người ở nhờ",
+    "ownerKind": "Cá nhân",
     "vehicle": "Xe nhà ở lưu động",
     "vehicleType": "Ô tô nhà ở",
     "plate": "61X-000.04",
@@ -48,5 +50,24 @@
     "parking": "Bãi xe Thử Nghiệm, số 9 đường Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
     "ward": "phường Lái Thiêu",
     "province": "Thành phố Hồ Chí Minh"
+  },
+  {
+    "selfName": "Võ Thị Thuê Sà Lan",
+    "selfDate": "1987-04-18",
+    "selfId": "000000000705",
+    "selfHome": "Số 30 đường Thử Nghiệm, khu phố Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "relation": "Người thuê",
+    "ownerKind": "Tổ chức",
+    "vehicle": "Sà lan Thử Nghiệm 05",
+    "vehicleType": "Sà lan",
+    "vehicleNumber": "TN 05",
+    "plate": "SG 00705",
+    "orgName": "Công ty TNHH Vận tải thuỷ Thử Nghiệm",
+    "orgHome": "Số 100 đường Giả Định, khu phố Mẫu Giả, phường Thuận An, Thành phố Hồ Chí Minh",
+    "parking": "Bến Mẫu Giả, đường ven sông Sài Gòn, khu phố Thử Nghiệm, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "ward": "phường Lái Thiêu",
+    "province": "Thành phố Hồ Chí Minh",
+    "signPlace": "Lái Thiêu",
+    "signDate": "2026-12-22"
   }
 ]

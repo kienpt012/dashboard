@@ -15,7 +15,7 @@
   "validTo": null,
   "files": {
     "source": "7a6ed0c489a195cbeb04480692660478099d3f8370e13cf2941bd9457d7d9676",
-    "template": "db1e4e7ab1028dbdc249117389551c8f3c0598b28a7344b0b827736ff714ccd3"
+    "template": "de2b4cc3254f55d17299b09d91688cddd5a5095d90259066b5fce2d74011c94b"
   },
   "uses": [
     {
@@ -29,11 +29,11 @@
       "key": "self",
       "label": "Người đề nghị",
       "card": true,
-      "primary": true,
-      "scope": "address",
       "addresses": [
         "selfHome"
-      ]
+      ],
+      "primary": true,
+      "scope": "passport"
     }
   ],
   "sections": [
@@ -198,7 +198,7 @@
           ]
         ]
       },
-      "note": "Diện tích tối thiểu do Hội đồng nhân dân tỉnh, thành phố quy định, không thấp hơn 8 m² sàn mỗi người (điểm b khoản 3 Điều 20 Luật Cư trú).",
+      "note": "Muốn đăng ký thường trú tại chỗ ở thuê, mượn, ở nhờ thì diện tích phải đạt mức tối thiểu do Hội đồng nhân dân tỉnh, thành phố quy định, không thấp hơn 8 m² sàn mỗi người (điểm b khoản 3 Điều 20 Luật Cư trú).",
       "fields": [
         {
           "key": "tenants",
