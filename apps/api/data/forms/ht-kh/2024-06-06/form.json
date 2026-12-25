@@ -13,8 +13,8 @@
   "validFrom": "2024-06-06",
   "validTo": null,
   "files": {
-    "source": "c2c54792089d08750162b11b4423e6698cff0cd1c2371966160bdcfc32e63d55",
-    "template": "162f980ee05c5e05281724d1dc0386732adec8e26250eaa3870d0b3ab5fd9f2c"
+    "source": "5bad88a7876b45ebea7326b0d785c0316cd63e3a3b4927c259e215b9fbb38e9c",
+    "template": "91599ee35a269b6b8f71a6e8d45ae392995a28aef64cf6915fd3374619f28c2a"
   },
   "uses": [
     {
@@ -178,9 +178,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "brideNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -350,9 +357,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "groomNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {

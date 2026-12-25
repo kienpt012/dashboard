@@ -592,6 +592,17 @@ def wedding_again(mark, lines):
     blank(lines[7], *lines[9:11], lines[16], *lines[18:20], lines[24], *lines[26:29], *lines[36:39])
 
 
+def frames(blocks):
+    """Word chỉ khai kiểu khung chữ ở khung đầu tiên của cả tệp. Chỗ đó nằm ngoài tờ khai nên đã bị bỏ,
+    phải khai lại thì khung dán ảnh mới có viền."""
+    boxes = [n for block in blocks for n in block.iter(VML + 'shape') if n.get('type') == '#_x0000_t202']
+    if boxes and not any(n.get('id') == '_x0000_t202' for block in blocks for n in block.iter(VML + 'shapetype')):
+        boxes[0].addprevious(xml.fromstring(
+            '<v:shapetype xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"'
+            ' id="_x0000_t202" coordsize="21600,21600" o:spt="202" path="m,l,21600r21600,l21600,xe">'
+            '<v:stroke joinstyle="miter"/><v:path gradientshapeok="t" o:connecttype="rect"/></v:shapetype>'))
+
+
 def prepare(source, digest, target, number, start, stop):
     if sha256(source.read_bytes()).hexdigest() != digest:
         raise ValueError('Nguồn đã đổi, cần kiểm tra lại')
@@ -600,6 +611,7 @@ def prepare(source, digest, target, number, start, stop):
     body = parts[DOC].find(W + 'body')
     if number == 6:
         inline_note(parts, start, stop, start + 34)
+    frames(body[start:stop])
     # Ngắt cột trước tiêu đề không thuộc mẫu.
     for br in body[start].findall('.//' + W + 'br'):
         br.getparent().remove(br)
