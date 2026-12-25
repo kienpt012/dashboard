@@ -76,7 +76,7 @@ export function PartialDate(props: Props) {
         onChange={e => onChange(e.target.value)} />}
     <label className="pf-switch">
       <input type="checkbox" checked={open} onChange={e => toggle(e.target.checked, e.target.closest('.pf-partial'))} />
-      {/sinh/i.test(field.label) ? 'Chỉ có năm sinh' : 'Chỉ có năm'}
+      {/(?<!h[yi] )sinh/i.test(field.label) ? 'Chỉ có năm sinh' : 'Chỉ có năm'}
     </label>
   </Frame>;
 }

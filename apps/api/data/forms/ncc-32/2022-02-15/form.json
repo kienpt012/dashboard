@@ -1,0 +1,536 @@
+{
+  "id": "ncc-32",
+  "version": "2022-02-15",
+  "title": "Đơn đề nghị di chuyển hài cốt liệt sĩ",
+  "number": "Mẫu số 32",
+  "issuedBy": {
+    "code": "131/2021/NĐ-CP",
+    "annex": "Phụ lục I",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-131-2021-nd-cp-36470.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRBIdnp2ViLY7baYNqfJsjt4_mgT_C6zSvmerib2sWtknW0Iscy-FZS4nrFu2Fyh3twceVSPtgmvkvUTLPrWO93A~~&file_name=2022_83+%2b+84_131-2021-N%c4%90-CP.doc",
+    "date": "2021-12-30",
+    "note": "Pháp lệnh số 05/2026/UBTVQH16 sửa đổi Pháp lệnh Ưu đãi người có công từ ngày 01/01/2027, không có quy định bãi bỏ mẫu này. Khi có nghị định thay Nghị định số 131/2021/NĐ-CP thì soát lại."
+  },
+  "validFrom": "2022-02-15",
+  "validTo": null,
+  "files": {
+    "source": "b4ea8db5c936fe6b1bc8a98b5f6dd7b9c3f29c1b1f136aba0f3f80033fdad8ac",
+    "template": "1ae4ed76a9ea3b1eec690844eec622db89234b075771693c30792bb7bbc4e65c"
+  },
+  "uses": [
+    {
+      "procedure": "1.010829",
+      "title": "Di chuyển hài cốt liệt sĩ đang an táng tại nghĩa trang liệt sĩ đi nơi khác theo nguyện vọng của đại diện thân nhân hoặc người hưởng trợ cấp thờ cúng liệt sĩ",
+      "row": "+ Đơn đề nghị di chuyển hài cốt liệt sĩ theo Mẫu số 32 Phụ lục I Nghị định số 131/2021/NĐ-CP"
+    },
+    {
+      "procedure": "1.010829",
+      "title": "Di chuyển hài cốt liệt sĩ đang an táng tại nghĩa trang liệt sĩ đi nơi khác theo nguyện vọng của đại diện thân nhân hoặc người hưởng trợ cấp thờ cúng liệt sĩ",
+      "row": "Đơn đề nghị di chuyển hài cốt liệt sĩ theo Mẫu số 32 Phụ lục I Nghị định số 131/2021/NĐ-CP"
+    },
+    {
+      "procedure": "1.010830",
+      "title": "Di chuyển hài cốt liệt sĩ đang an táng ngoài nghĩa trang liệt sĩ về an táng tại nghĩa trang liệt sĩ theo nguyện vọng của đại diện thân nhân hoặc người hưởng trợ cấp thờ cúng liệt sĩ",
+      "row": "- Đơn đề nghị di chuyển hài cốt liệt sĩ theo Mẫu số 32 Phụ lục I Nghị định số 131/2021/NĐ-CP",
+      "original": 1,
+      "copy": 1
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người đề nghị",
+      "card": true,
+      "primary": true,
+      "scope": "all",
+      "addresses": [
+        "selfHome"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "self",
+      "title": "Người đề nghị",
+      "person": "self",
+      "note": "Nhà nước chỉ hỗ trợ một lần khi di chuyển hài cốt liệt sĩ.",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "selfIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "required": true
+        },
+        {
+          "key": "selfPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "phone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi thường trú",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "standing",
+          "label": "Tư cách đề nghị",
+          "kind": "choice",
+          "choices": [
+            "Thân nhân liệt sĩ",
+            "Người hưởng trợ cấp thờ cúng",
+            "Người được thân nhân ủy quyền"
+          ],
+          "required": true,
+          "hint": "Được ủy quyền thì nộp kèm văn bản ủy quyền."
+        },
+        {
+          "key": "kin",
+          "label": "Quan hệ với liệt sĩ",
+          "kind": "text",
+          "required": {
+            "not": {
+              "eq": [
+                "standing",
+                "Người được thân nhân ủy quyền"
+              ]
+            }
+          },
+          "hint": "Ví dụ con, em ruột, cháu."
+        }
+      ]
+    },
+    {
+      "id": "martyr",
+      "title": "Thông tin về liệt sĩ",
+      "note": "Ghi theo giấy tờ của liệt sĩ. Mục không có trên giấy tờ thì để trống.",
+      "fields": [
+        {
+          "key": "martyrName",
+          "label": "Họ và tên liệt sĩ",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "martyrOrigin",
+          "label": "Quê quán",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "martyrUnit",
+          "label": "Cơ quan, đơn vị khi hy sinh",
+          "kind": "text"
+        },
+        {
+          "key": "martyrRank",
+          "label": "Cấp bậc, chức vụ khi hy sinh",
+          "kind": "text"
+        },
+        {
+          "key": "deathDate",
+          "label": "Ngày hy sinh",
+          "kind": "date",
+          "partial": true
+        },
+        {
+          "key": "deathPlace",
+          "label": "Nơi hy sinh",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "title": "Nội dung đề nghị",
+      "fields": [
+        {
+          "key": "basis",
+          "label": "Giấy tờ có thông tin phần mộ",
+          "kind": "choice",
+          "choices": [
+            "Giấy báo tin mộ liệt sĩ",
+            "Biên bản bàn giao hài cốt liệt sĩ",
+            "Giấy tờ khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "basisName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "basis",
+              "Giấy tờ khác"
+            ]
+          }
+        },
+        {
+          "key": "basisNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "basis",
+              "Giấy báo tin mộ liệt sĩ"
+            ]
+          }
+        },
+        {
+          "key": "basisDate",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "required": {
+            "eq": [
+              "basis",
+              "Giấy báo tin mộ liệt sĩ"
+            ]
+          }
+        },
+        {
+          "key": "basisPlace",
+          "label": "Cơ quan cấp",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "basis",
+              "Giấy báo tin mộ liệt sĩ"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi như trên giấy tờ, ví dụ Sở Nội vụ Thành phố Hồ Chí Minh."
+        },
+        {
+          "key": "origin",
+          "label": "Nơi đang an táng",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên và địa chỉ nghĩa trang hoặc địa chỉ nơi có mộ."
+        },
+        {
+          "key": "destination",
+          "label": "Nơi an táng mới",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên và địa chỉ nghĩa trang liệt sĩ, hoặc địa chỉ nơi an táng ngoài nghĩa trang liệt sĩ."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người đề nghị ký và ghi rõ họ tên trên bản in, sau đó xin xác nhận của UBND cấp xã.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Sở Nội vụ nơi quản lý hồ sơ liệt sĩ. Nếu đã được hỗ trợ và mộ đang ở nghĩa trang liệt sĩ thì gửi UBND cấp xã nơi thường trú."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "selfIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "selfIssued",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "basisDate",
+      "unless": {
+        "not": {
+          "before": [
+            "basisDate",
+            "deathDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày hy sinh."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "basisDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày cấp giấy tờ về phần mộ."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "selfIssued"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày cấp thẻ."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency",
+      "blank": "....................................."
+    },
+    "selfName": {
+      "text": "selfName"
+    },
+    "selfGender": {
+      "text": "selfGender"
+    },
+    "selfId": {
+      "text": "selfId"
+    },
+    "selfPlace": {
+      "text": "selfPlace"
+    },
+    "selfHome": {
+      "text": "selfHome"
+    },
+    "phone": {
+      "text": "phone"
+    },
+    "martyrName": {
+      "text": "martyrName"
+    },
+    "martyrOrigin": {
+      "text": "martyrOrigin"
+    },
+    "martyrUnit": {
+      "text": "martyrUnit"
+    },
+    "martyrRank": {
+      "text": "martyrRank"
+    },
+    "deathPlace": {
+      "text": "deathPlace"
+    },
+    "origin": {
+      "text": "origin",
+      "blank": "......................"
+    },
+    "destination": {
+      "text": "destination",
+      "blank": "......."
+    },
+    "selfDate": {
+      "date": "selfDate"
+    },
+    "selfIssued": {
+      "date": "selfIssued"
+    },
+    "deathDate": {
+      "date": "deathDate"
+    },
+    "relation": {
+      "join": [
+        {
+          "text": "kin"
+        },
+        {
+          "join": [
+            ", "
+          ],
+          "when": {
+            "all": [
+              {
+                "filled": "kin"
+              },
+              {
+                "filled": "standing"
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            "thân nhân liệt sĩ"
+          ],
+          "when": {
+            "eq": [
+              "standing",
+              "Thân nhân liệt sĩ"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người hưởng trợ cấp thờ cúng liệt sĩ"
+          ],
+          "when": {
+            "eq": [
+              "standing",
+              "Người hưởng trợ cấp thờ cúng"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người được thân nhân liệt sĩ ủy quyền"
+          ],
+          "when": {
+            "eq": [
+              "standing",
+              "Người được thân nhân ủy quyền"
+            ]
+          }
+        }
+      ]
+    },
+    "basis": {
+      "join": [
+        {
+          "text": "basis",
+          "when": {
+            "in": [
+              "basis",
+              [
+                "Giấy báo tin mộ liệt sĩ",
+                "Biên bản bàn giao hài cốt liệt sĩ"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "basisName"
+        },
+        {
+          "join": [
+            " số ",
+            {
+              "text": "basisNumber"
+            }
+          ],
+          "when": {
+            "filled": "basisNumber"
+          }
+        },
+        {
+          "join": [
+            " ngày ",
+            {
+              "date": "basisDate"
+            }
+          ],
+          "when": {
+            "filled": "basisDate"
+          }
+        },
+        {
+          "join": [
+            " của ",
+            {
+              "text": "basisPlace"
+            }
+          ],
+          "when": {
+            "filled": "basisPlace"
+          }
+        }
+      ]
+    },
+    "signPlace": {
+      "join": [
+        {
+          "text": "signPlace"
+        },
+        ","
+      ],
+      "when": {
+        "filled": "signPlace"
+      },
+      "blank": "...."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "..."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "..."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "..."
+    }
+  }
+}
