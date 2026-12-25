@@ -1,7 +1,7 @@
 {
   "id": "ht-tdcc",
   "version": "2024-06-06",
-  "title": "Tờ khai thay đổi, cải chính, bổ sung thông tin hộ tịch, xác định lại dân tộc",
+  "title": "Tờ khai đăng ký việc thay đổi, cải chính, bổ sung thông tin hộ tịch, xác định lại dân tộc",
   "number": "Tờ khai số 17",
   "issuedBy": {
     "code": "04/2024/TT-BTP",
@@ -13,8 +13,8 @@
   "validFrom": "2024-06-06",
   "validTo": null,
   "files": {
-    "source": "4cd2cdb0fbd317d3381b1b5036b5cecd4de32f9a65a7150321ac3783faa55675",
-    "template": "9694bccebfa50e088870d0fe53a47b23f78bf2e365e5df15061869e581312592"
+    "source": "15e81edc9485b38cc8c6a6cda403b96bf7c2f92e183a3e14706582862c81cbf8",
+    "template": "1ed2fdc8da372628ced068cb6298a714f8cdb9b634f4c2cf1221f5882b6e8c01"
   },
   "uses": [
     {
@@ -392,9 +392,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "subjectNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -1135,6 +1142,56 @@
         }
       },
       "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "selfDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "own",
+              "Có"
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
     },
     {
       "field": "event",
@@ -2475,7 +2532,8 @@
       "blank": ".............................................................."
     },
     "subjectOpinion": {
-      "text": "subjectOpinion"
+      "text": "subjectOpinion",
+      "blank": ".............................................................."
     }
   }
 }

@@ -66,6 +66,15 @@ def leaders(node, *keys, stops=(), right=RIGHT):
         raise ValueError('Thiếu chỗ trống')
 
 
+def ruled(mark, node, key, blank, around=''):
+    """Khoá thay cho dấu tab đầu tiên của đoạn, để trống thì in hàng chấm thường."""
+    tab = node.find('.//' + W + 'r/' + W + 'tab')
+    tab.tag = W + 't'
+    tab.set(PRESERVE, 'preserve')
+    tab.text = around + token(key) + around
+    mark.blanks[key] = blank
+
+
 def fonts(lines):
     """Vài đoạn của mẫu gốc ghi tên kiểu chữ thay cho tên phông, máy không có tên đó sẽ hiện sang phông khác."""
     for node in [n for line in lines for n in line.iter(W + 'rFonts')]:
@@ -137,6 +146,29 @@ def inline_note(parts, start, stop, at):
         body[at].addnext(p)
 
 
+def opinions(body, at):
+    """Hai khung chữ nổi ghi ý kiến có chiều cao cố định, ý kiến dài bị cắt mất phần cuối. Đổi thành bảng
+    hai cột không viền ở đúng chỗ đó để hàng tự cao theo chữ và đẩy phần chú thích xuống."""
+    parents, subject = [list(box) for box in body[at].iter(W + 'txbxContent')]
+    table, props, grid, line = element('tbl'), element('tblPr'), element('tblGrid'), element('tr')
+    props.extend([element('tblW', w=RIGHT, type='dxa'), element('tblLayout', type='fixed')])
+    size = xml.SubElement(line, W + 'trPr')
+    size.extend([element('cantSplit'), element('trHeight', val=2600)])
+    # Các hàng chấm dưới cùng bị khung che, bản in gốc không có.
+    for lines, shown, width, gap in ((subject, 2, 4920, 576), (parents, 3, RIGHT - 4920, 108)):
+        if re.sub(r'[.…\s]', '', ''.join(content(p) for p in lines[shown:])):
+            raise ValueError('Khung ý kiến còn chữ')
+        grid.append(element('gridCol', w=width))
+        cell = xml.SubElement(line, W + 'tc')
+        look = xml.SubElement(cell, W + 'tcPr')
+        look.append(element('tcW', w=width, type='dxa'))
+        margins = xml.SubElement(look, W + 'tcMar')
+        margins.extend([element('left', w=108, type='dxa'), element('right', w=gap, type='dxa')])
+        cell.extend(lines[:shown])
+    table.extend([props, grid, line])
+    body.replace(body[at], table)
+
+
 def person(nodes, prefix):
     """Họ tên, ngày sinh, nơi cư trú, giấy tờ tùy thân. Dòng chấm thứ hai bỏ đi, chữ dài tự xuống dòng."""
     nodes = iter(nodes)
@@ -203,18 +235,19 @@ def correction(mark, lines):
     texts(line)[2].text = ''
     first(line, 'jc', {'val': 'right'})
     first(line, 'ind', {'firstLine': 0})
-    parents, subject = lines[39].iter(W + 'txbxContent')
+    subject, parents = [cell.findall(W + 'p') for cell in lines[39].iter(W + 'tc')]
     mark.dots(parents[1], 'parentsOpinion')
-    leaders(subject[1], 'subjectOpinion', right=4300)
-    # Hai khung ý kiến cao thêm để đủ chỗ ghi và ký, phần chú thích lùi xuống tương ứng.
-    for shape in lines[39].iter(VML + 'shape'):
-        shape.set('style', re.sub(r'(?<=;height:)[\d.]+pt', '134pt', shape.get('style')))
-    first(lines[45], 'spacing', {'before': 700, 'after': 0})
+    ruled(mark, subject[1], 'subjectOpinion', mark.blanks['parentsOpinion'])
+    # Chừa chỗ ký phía trên hai cột ý kiến và cuối mỗi cột.
+    first(lines[38], 'spacing', {'before': 0, 'after': 0, 'line': 800, 'lineRule': 'exact'})
+    for last in (subject[-1], parents[-1]):
+        first(last, 'spacing', {'after': 700, 'line': 360, 'lineRule': 'exact'})
+    first(lines[45], 'spacing', {'before': 120, 'after': 0})
     # Lời cam đoan, chữ ký và ý kiến nằm cùng một trang.
-    for p in lines[32:40]:
+    for p in lines[32:39]:
         first(p, 'keepNext')
         first(p, 'keepLines')
-    drop(*[lines[i] for i in (14, 28, 29, 31)])
+    drop(*[lines[i] for i in (14, 28, 29, 31, *range(40, 45))])
 
 
 def blank(*nodes):
@@ -532,11 +565,7 @@ def death(mark, lines):
     leaders(lines[17], 'deathHour', 'deathMinute', *date('death'), stops=(3220, 4340, 6440, 7840))
     leaders(lines[18], 'deathPlace')
     leaders(lines[20], 'deathCause')
-    tab = lines[21].find('.//' + W + 'r/' + W + 'tab')
-    tab.tag = W + 't'
-    tab.set(PRESERVE, 'preserve')
-    tab.text = ' ' + token('noticeNumber') + ' '
-    mark.blanks['noticeNumber'] = '................'
+    ruled(mark, lines[21], 'noticeNumber', '................', ' ')
     leaders(lines[21], 'noticeBy')
     untab(lines[22])
     erase(lines[22])
@@ -611,6 +640,8 @@ def prepare(source, digest, target, number, start, stop):
     body = parts[DOC].find(W + 'body')
     if number == 6:
         inline_note(parts, start, stop, start + 34)
+    if number == 17:
+        opinions(body, start + 39)
     frames(body[start:stop])
     # Ngắt cột trước tiêu đề không thuộc mẫu.
     for br in body[start].findall('.//' + W + 'br'):
