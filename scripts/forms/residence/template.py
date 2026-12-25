@@ -9,8 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lxml import etree as xml
 
 from extract import W
-from mark import build, token
-from sheet import Sheet, date, drop, follow, gather, keep, resize, space, style, texts
+from mark import PRESERVE, build, token
+from sheet import Sheet, date, drop, follow, gather, keep, resize, space, style, texts, together
 
 DOWNLOADS = Path(__file__).resolve().parents[1] / 'downloads'
 WP = '{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}'
@@ -208,11 +208,80 @@ def dwelling(mark, at):
     drop(*[at(i) for i in range(933, 914, -1)], at(899), at(898), at(894), at(886), at(878), at(872))
 
 
+def lead(node):
+    """Hàng chấm bị số chú thích chia đôi thì gộp về trước số đó, nội dung điền liền một chỗ."""
+    lines = texts(node)
+    first = next(i for i, t in enumerate(lines) if re.search(r'\(\d\)', t.text))
+    head, number, tail = re.split(r'(\(\d\))', lines[first].text, maxsplit=1)
+    moved = ''
+    for t, text in [(None, tail), *[(t, t.text) for t in lines[first + 1:]]]:
+        rest = text.lstrip(' .…')
+        moved += re.sub(r'\s', '', text[:len(text) - len(rest)])
+        rest = ' ' + rest if rest != text and rest[:1].isalpha() else rest
+        if t is None:
+            tail = rest
+        else:
+            t.text = rest
+            t.set(PRESERVE, 'preserve')
+        if rest:
+            break
+    # Số chú thích luôn đi liền chữ cuối, không rơi một mình xuống dòng sau.
+    if head:
+        head = head.rstrip() + moved + '\u00a0'
+    else:
+        lines[first - 1].text += moved + '\u00a0'
+        lines[first - 1].set(PRESERVE, 'preserve')
+    lines[first].text = head + number + tail
+    lines[first].set(PRESERVE, 'preserve')
+
+
+def security(mark, at):
+    head = at(537)
+    left, right = head.find(W + 'tr').findall(W + 'tc')
+    org, number = left.findall(W + 'p')
+    for node in (org, number, *[at(i) for i in (539, 549, 552, 553, 554, 563, 569)]):
+        lead(node)
+    mark.dots(org, 'orgName')
+    mark.dots(number, 'docNumber')
+    day = texts(right)[-1]
+    day.text, count = re.subn(r'^\.{3}, ngày … tháng … năm …$',
+                              '{{signPlace}}, ngày {{signDay}} tháng {{signMonth}} năm {{signYear}}', day.text)
+    if not count:
+        raise ValueError('Dòng ngày lập đã thay đổi')
+    mark.blanks.update(signPlace='...', signDay='…', signMonth='…', signYear='…')
+    # Cỡ chữ 13 để địa danh "Thành phố Hồ Chí Minh" và ngày lập nằm trên một dòng.
+    style(day.getparent(), size=26)
+    continued(at(543), at(544))
+    continued(at(545), at(546))
+    for index, keys in [(539, ['agency']), (542, ['bizName']), (543, ['office']), (545, ['place']), (547, ['bizId']),
+                        (548, ['bizPhone', 'web']), (549, ['paper']), (550, ['paperBy', *date('paper')]), (551, ['term']),
+                        (552, ['agencyAgain', 'kind', 'level']), (553, ['trade']), (554, ['reason']), (555, ['holderName']),
+                        (556, [*date('holderBirth'), 'holderNation']), (557, ['holderId']), (558, [*date('holderIssued'), 'holderPlace']),
+                        (559, ['holderHome']), (560, ['holderCurrent']), (561, ['holderTitle']),
+                        *[(562 + i, ['doc%d' % i]) for i in range(1, 6)], (568, ['tradeAgain']), (569, ['agencyThird'])]:
+        mark.dots(at(index), *keys)
+    for i, pattern, text in [(552, r'\}\}\(', '}} ('), (568, r'\}\} Đồng', '}}. Đồng'), *[(i, r'^-\{', '- {') for i in range(564, 568)]]:
+        for t in texts(at(i)):
+            t.text = re.sub(pattern, text, t.text)
+    # Khoá có thêm dấu cách hai bên nên bớt hàng chấm cho vừa một dòng.
+    mark.blanks.update(paperYear='………', web='………..')
+    # Dòng trống trong ô bên trái chỉ để chừa chỗ ký, thay bằng chiều cao của dòng bảng.
+    line = at(571).find(W + 'tr')
+    drop(*line.find(W + 'tc').findall(W + 'p')[1:])
+    line.find(W + 'trPr/' + W + 'trHeight').set(W + 'val', '2800')
+    keep(at(571))
+    follow(at(562), at(568), at(569), at(570))
+    for i in range(573, 580):
+        together(at(i))
+    drop(at(546), at(544))
+
+
 def main():
     circular = ('69-2026-tt-bca-1.docx', 'fd7ccfdc993815ecec04143961127703e1d557d8f287860012a3c167ac676015', '2026-07-01')
     residence = ('58-2026-nd-cp-1.docx', '29e1926e3c275405d7bb4268449c0b0c504d815a40e61c5b1f796254c44d4872', '2026-03-15')
     for form, (source, digest, version), start, stop, title, mark in [
         ('hc-tk05', circular, 277, 312, 'ĐƠN TRÌNH BÁO MẤT HỘ CHIẾU PHỔ THÔNG', lost),
+        ('at-58-3', residence, 535, 580, 'Các tài liệu pháp lý có liên quan:', security),
         ('ct-58-1', residence, 806, 870, 'Đề nghị xác nhận nơi thường xuyên đậu, đỗ;', parking),
         ('ct-58-2', residence, 870, 939, 'để đăng ký thường trú, đăng ký tạm trú', dwelling),
     ]:

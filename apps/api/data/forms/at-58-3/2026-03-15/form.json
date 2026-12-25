@@ -1,0 +1,933 @@
+{
+  "id": "at-58-3",
+  "version": "2026-03-15",
+  "title": "Văn bản đề nghị cấp Giấy chứng nhận đủ điều kiện về an ninh, trật tự",
+  "number": "Mẫu số 03",
+  "issuedBy": {
+    "code": "58/2026/NĐ-CP",
+    "annex": "Phụ lục I",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-58-2026-nd-cp-468975.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwyhuUzO0WlLU9dCmN0xFtkJIls9-Gix-RjIynzlsdrY0sZUmDxAlHRLMS1zLOEfcKATG_TezKQUKjxV7VLugygw~~&file_name=2026_136_58%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-02-13",
+    "note": "Thay thế Mẫu số 03 ban hành kèm theo Nghị định số 96/2016/NĐ-CP, đã sửa đổi năm 2023, theo khoản 23 Điều 1 Nghị định số 58/2026/NĐ-CP."
+  },
+  "validFrom": "2026-03-15",
+  "validTo": null,
+  "files": {
+    "source": "48480c66783406e92f0418c0d08341310709e7d63c0e93917d875b0386840ebe",
+    "template": "8e2411bdf7f0d4b8f402521738a387447afe26a3d17e412fa2aff870cb2ac6fb"
+  },
+  "uses": [
+    {
+      "procedure": "1.115228",
+      "title": "Cấp lại Giấy chứng nhận đủ điều kiện về an ninh, trật tự đối với trường hợp cơ sở kinh doanh bị thu hồi không có thời hạn",
+      "row": "- Văn bản đề nghị cấp lại Giấy chứng nhận đủ điều kiện về an ninh, trật tự của cơ sở kinh doanh gửi cơ quan Công an có thẩm quyền (Mẫu số 03 tại Phụ lục I ban hành kèm theo Nghị định số 58/2026/NĐ-CP); - Tài liệu hợp lệ các tài liệu bổ sung chứng minh đáp ứng đủ điều kiện để hoạt động kinh doanh (nếu có).",
+      "limits": {
+        "level": [
+          "Bộ Công an"
+        ],
+        "kind": [
+          "Cấp lại"
+        ]
+      }
+    },
+    {
+      "procedure": "1.115229",
+      "title": "Cấp lại Giấy chứng nhận đủ điều kiện về an ninh, trật tự đối với trường hợp cơ sở kinh doanh bị thu hồi",
+      "row": "- Văn bản đề nghị cấp lại Giấy chứng nhận đủ điều kiện về an ninh, trật tự của cơ sở kinh doanh gửi cơ quan Công an có thẩm quyền (Mẫu số 03 tại Phụ lục I ban hành kèm theo Nghị định số 58/2026/NĐ-CP); Tài liệu hợp lệ các tài liệu bổ sung chứng minh đáp ứng đủ điều kiện để hoạt động kinh doanh (nếu có).",
+      "limits": {
+        "level": [
+          "Công an cấp tỉnh"
+        ],
+        "kind": [
+          "Cấp lại"
+        ]
+      }
+    },
+    {
+      "procedure": "1.115230",
+      "title": "Cấp lại Giấy chứng nhận đủ điều kiện về an ninh, trật tự đối với trường hợp cơ sở kinh doanh bị thu hồi không có thời hạn",
+      "row": "- Văn bản đề nghị cấp lại Giấy chứng nhận đủ điều kiện về an ninh, trật tự của cơ sở kinh doanh gửi cơ quan Công an có thẩm quyền (Mẫu số 03 tại Phụ lục I ban hành kèm theo Nghị định số 58/2026/NĐ-CP); - Tài liệu hợp lệ các tài liệu bổ sung chứng minh đáp ứng đủ điều kiện để hoạt động kinh doanh (nếu có).",
+      "limits": {
+        "level": [
+          "Công an cấp xã"
+        ],
+        "kind": [
+          "Cấp lại"
+        ]
+      }
+    }
+  ],
+  "people": [
+    {
+      "key": "holder",
+      "label": "Người đứng tên trong Giấy chứng nhận",
+      "card": true,
+      "scope": "parent",
+      "addresses": [
+        "holderHome"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "business",
+      "title": "Cơ sở kinh doanh",
+      "fields": [
+        {
+          "key": "bizName",
+          "label": "Tên cơ sở kinh doanh",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi như trên giấy đăng ký, ví dụ Hộ kinh doanh Nhà nghỉ Thử Nghiệm."
+        },
+        {
+          "key": "office",
+          "label": "Địa chỉ trụ sở chính",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "beside",
+          "label": "Địa điểm kinh doanh cùng địa chỉ trụ sở chính?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "place",
+          "label": "Địa điểm kinh doanh",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "beside",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như địa chỉ trụ sở chính."
+        },
+        {
+          "key": "bizId",
+          "label": "Số định danh của cơ sở (nếu có)",
+          "kind": "text",
+          "hint": "Chưa được cấp thì để trống."
+        },
+        {
+          "key": "bizPhone",
+          "label": "Số điện thoại liên hệ",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "web",
+          "label": "Website hoặc thư điện tử",
+          "kind": "text",
+          "hint": "Không có thì để trống."
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "title": "Giấy đăng ký, thành lập",
+      "fields": [
+        {
+          "key": "paper",
+          "label": "Hoạt động theo",
+          "kind": "choice",
+          "choices": [
+            "Giấy chứng nhận đăng ký hộ kinh doanh",
+            "Giấy chứng nhận đăng ký doanh nghiệp",
+            "Giấy chứng nhận đăng ký hoạt động của chi nhánh",
+            "Giấy chứng nhận đăng ký địa điểm kinh doanh",
+            "Giấy chứng nhận đăng ký đầu tư",
+            "Giấy chứng nhận đăng ký hợp tác xã",
+            "Giấy chứng nhận đăng ký liên hiệp hợp tác xã",
+            "Thông báo mã số thuế địa điểm kinh doanh của hộ kinh doanh",
+            "Văn bản thành lập hoặc cho phép hoạt động (đơn vị sự nghiệp có thu)"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "paperName",
+          "label": "Tên văn bản",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "paper",
+              "Văn bản thành lập hoặc cho phép hoạt động (đơn vị sự nghiệp có thu)"
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ Quyết định thành lập Trung tâm Thử Nghiệm."
+        },
+        {
+          "key": "paperNumber",
+          "label": "Số giấy (nếu có)",
+          "kind": "text",
+          "hint": "Ghi như trên giấy."
+        },
+        {
+          "key": "paperBy",
+          "label": "Cơ quan cấp",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi như trên giấy."
+        },
+        {
+          "key": "paperDate",
+          "label": "Ngày cấp",
+          "kind": "date",
+          "required": true
+        },
+        {
+          "key": "term",
+          "label": "Thời hạn hoạt động (nếu có)",
+          "kind": "text",
+          "hint": "Giấy không ghi thời hạn thì để trống."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "title": "Nội dung đề nghị",
+      "note": "Công an cấp xã giải quyết dịch vụ karaoke, xoa bóp, cầm đồ, in, sử dụng súng bắn sơn, lưu trú từ 29 phòng trở xuống (trừ loại 5 sao), kinh doanh các loại pháo và đơn vị sự nghiệp có thu không thuộc cơ quan trung ương, cấp tỉnh. Ngành, nghề khác thuộc Công an cấp tỉnh hoặc Bộ Công an (khoản 14 Điều 1 Nghị định số 58/2026/NĐ-CP).",
+      "fields": [
+        {
+          "key": "level",
+          "label": "Nơi cấp Giấy chứng nhận",
+          "kind": "choice",
+          "choices": [
+            "Công an cấp xã",
+            "Công an cấp tỉnh",
+            "Bộ Công an"
+          ],
+          "required": true
+        },
+        {
+          "key": "ward",
+          "label": "Kính gửi Công an",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "level",
+              "Công an cấp xã"
+            ]
+          },
+          "hint": "Ghi cả chữ xã, phường hoặc đặc khu, ví dụ phường Lái Thiêu."
+        },
+        {
+          "key": "city",
+          "label": "Kính gửi Công an tỉnh, thành phố",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "level",
+              "Công an cấp tỉnh"
+            ]
+          },
+          "hint": "Ghi cả chữ tỉnh hoặc Thành phố, ví dụ Thành phố Hồ Chí Minh."
+        },
+        {
+          "key": "kind",
+          "label": "Loại đề nghị",
+          "kind": "choice",
+          "choices": [
+            "Cấp mới",
+            "Cấp đổi",
+            "Cấp lại"
+          ],
+          "required": true
+        },
+        {
+          "key": "trade",
+          "label": "Ngành, nghề đầu tư kinh doanh",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Đã có Giấy chứng nhận thì ghi như trên giấy, ví dụ kinh doanh dịch vụ lưu trú."
+        },
+        {
+          "key": "reason",
+          "label": "Lý do đề nghị",
+          "kind": "long",
+          "required": true,
+          "wide": true,
+          "hint": "Cấp lại sau khi bị thu hồi thì ghi điều kiện còn thiếu trước đây và việc đã khắc phục."
+        },
+        {
+          "key": "oldNumber",
+          "label": "Số Giấy chứng nhận đã cấp",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "kind",
+              [
+                "Cấp đổi",
+                "Cấp lại"
+              ]
+            ]
+          },
+          "hint": "Ghi như trên giấy, ví dụ 12/GCN."
+        },
+        {
+          "key": "oldBy",
+          "label": "Cơ quan cấp Giấy chứng nhận",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "kind",
+              [
+                "Cấp đổi",
+                "Cấp lại"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Công an phường Lái Thiêu."
+        },
+        {
+          "key": "oldDate",
+          "label": "Ngày cấp Giấy chứng nhận",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "in": [
+              "kind",
+              [
+                "Cấp đổi",
+                "Cấp lại"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "holder",
+      "title": "Người đứng tên trong Giấy chứng nhận",
+      "person": "holder",
+      "note": "Là người chịu trách nhiệm về an ninh, trật tự của cơ sở kinh doanh.",
+      "fields": [
+        {
+          "key": "holderName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "holderDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "holderNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "holderId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "filled": "holderPass"
+            }
+          }
+        },
+        {
+          "key": "holderPass",
+          "label": "Số hộ chiếu (nếu không có căn cước)",
+          "kind": "text",
+          "when": {
+            "not": {
+              "filled": "holderId"
+            }
+          }
+        },
+        {
+          "key": "holderIssued",
+          "label": "Ngày cấp thẻ hoặc hộ chiếu",
+          "kind": "date",
+          "required": true
+        },
+        {
+          "key": "holderPlace",
+          "label": "Cơ quan cấp",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "holderTitle",
+          "label": "Chức danh trong cơ sở kinh doanh",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ chủ hộ kinh doanh, giám đốc."
+        },
+        {
+          "key": "holderHome",
+          "label": "Nơi thường trú",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "holderSame",
+          "label": "Đang ở tại nơi thường trú?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "holderCurrent",
+          "label": "Nơi ở hiện tại",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "holderSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi thường trú."
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "title": "Tài liệu pháp lý gửi kèm",
+      "note": "Mỗi ô một tài liệu, ghi tên, số, ngày và cơ quan ban hành. Nộp kèm tài liệu chứng minh đã đáp ứng điều kiện kinh doanh (nếu có).",
+      "fields": [
+        {
+          "key": "doc1",
+          "label": "Tài liệu thứ nhất",
+          "kind": "text",
+          "wide": true,
+          "hint": "Ví dụ Quyết định thu hồi số 05/QĐ-CAP ngày 10/3/2026 của Công an phường Lái Thiêu."
+        },
+        {
+          "key": "doc2",
+          "label": "Tài liệu thứ hai",
+          "kind": "text",
+          "when": {
+            "filled": "doc1"
+          },
+          "wide": true
+        },
+        {
+          "key": "doc3",
+          "label": "Tài liệu thứ ba",
+          "kind": "text",
+          "when": {
+            "filled": "doc2"
+          },
+          "wide": true
+        },
+        {
+          "key": "doc4",
+          "label": "Tài liệu thứ tư",
+          "kind": "text",
+          "when": {
+            "filled": "doc3"
+          },
+          "wide": true
+        },
+        {
+          "key": "doc5",
+          "label": "Tài liệu thứ năm",
+          "kind": "text",
+          "when": {
+            "filled": "doc4"
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Số văn bản và ngày lập",
+      "note": "Người đại diện cơ sở kinh doanh ký, đóng dấu (nếu có) trên bản in.",
+      "fields": [
+        {
+          "key": "docNumber",
+          "label": "Số văn bản của cơ sở (nếu có)",
+          "kind": "text",
+          "hint": "Ví dụ 03/CV."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "holderIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "holderIssued",
+            "holderDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "oldDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "oldDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp Giấy chứng nhận không được sau ngày lập văn bản."
+    }
+  ],
+  "fill": {
+    "orgName": {
+      "upper": "bizName",
+      "blank": "......"
+    },
+    "docNumber": {
+      "text": "docNumber",
+      "blank": "........"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "..."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "…"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "…"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "…"
+    },
+    "agency": {
+      "join": [
+        {
+          "join": [
+            "Công an ",
+            {
+              "text": "ward"
+            }
+          ],
+          "when": {
+            "filled": "ward"
+          }
+        },
+        {
+          "join": [
+            "Phòng Cảnh sát quản lý hành chính về trật tự xã hội Công an ",
+            {
+              "text": "city"
+            }
+          ],
+          "when": {
+            "filled": "city"
+          }
+        },
+        {
+          "tick": {
+            "eq": [
+              "level",
+              "Bộ Công an"
+            ]
+          },
+          "mark": "Cục Cảnh sát quản lý hành chính về trật tự xã hội",
+          "blank": ""
+        }
+      ],
+      "blank": "………….…………"
+    },
+    "agencyAgain": {
+      "join": [
+        {
+          "join": [
+            "Công an ",
+            {
+              "text": "ward"
+            }
+          ],
+          "when": {
+            "filled": "ward"
+          }
+        },
+        {
+          "join": [
+            "Phòng Cảnh sát quản lý hành chính về trật tự xã hội Công an ",
+            {
+              "text": "city"
+            }
+          ],
+          "when": {
+            "filled": "city"
+          }
+        },
+        {
+          "tick": {
+            "eq": [
+              "level",
+              "Bộ Công an"
+            ]
+          },
+          "mark": "Cục Cảnh sát quản lý hành chính về trật tự xã hội",
+          "blank": ""
+        }
+      ],
+      "blank": "…………….……………………"
+    },
+    "agencyThird": {
+      "join": [
+        {
+          "join": [
+            "Công an ",
+            {
+              "text": "ward"
+            }
+          ],
+          "when": {
+            "filled": "ward"
+          }
+        },
+        {
+          "join": [
+            "Phòng Cảnh sát quản lý hành chính về trật tự xã hội Công an ",
+            {
+              "text": "city"
+            }
+          ],
+          "when": {
+            "filled": "city"
+          }
+        },
+        {
+          "tick": {
+            "eq": [
+              "level",
+              "Bộ Công an"
+            ]
+          },
+          "mark": "Cục Cảnh sát quản lý hành chính về trật tự xã hội",
+          "blank": ""
+        }
+      ],
+      "blank": "…………….…………………"
+    },
+    "bizName": {
+      "text": "bizName",
+      "blank": "………………………………………………."
+    },
+    "office": {
+      "text": "office",
+      "blank": "……………………………………….……………… …………………………….…………………………………………….."
+    },
+    "place": {
+      "from": [
+        "place",
+        "office"
+      ],
+      "when": {
+        "filled": "beside"
+      },
+      "blank": "……………….……………………………………… …………………………………………………………………………"
+    },
+    "bizId": {
+      "text": "bizId",
+      "blank": "……………………..…"
+    },
+    "bizPhone": {
+      "text": "bizPhone",
+      "blank": "……..…"
+    },
+    "web": {
+      "text": "web",
+      "blank": "……….."
+    },
+    "paper": {
+      "join": [
+        {
+          "text": "paper",
+          "when": {
+            "not": {
+              "eq": [
+                "paper",
+                "Văn bản thành lập hoặc cho phép hoạt động (đơn vị sự nghiệp có thu)"
+              ]
+            }
+          }
+        },
+        {
+          "text": "paperName"
+        },
+        {
+          "join": [
+            " số ",
+            {
+              "text": "paperNumber"
+            }
+          ],
+          "when": {
+            "filled": "paperNumber"
+          }
+        }
+      ],
+      "when": {
+        "filled": "paper"
+      },
+      "blank": "…………………………."
+    },
+    "paperBy": {
+      "text": "paperBy",
+      "blank": "……………………."
+    },
+    "paperDay": {
+      "datePart": [
+        "paperDate",
+        "day"
+      ],
+      "blank": "…..…"
+    },
+    "paperMonth": {
+      "datePart": [
+        "paperDate",
+        "month"
+      ],
+      "blank": ".…..."
+    },
+    "paperYear": {
+      "datePart": [
+        "paperDate",
+        "year"
+      ],
+      "blank": "………"
+    },
+    "term": {
+      "text": "term",
+      "blank": "………………………"
+    },
+    "kind": {
+      "join": [
+        {
+          "tick": {
+            "eq": [
+              "kind",
+              "Cấp mới"
+            ]
+          },
+          "mark": "mới",
+          "blank": ""
+        },
+        {
+          "tick": {
+            "eq": [
+              "kind",
+              "Cấp đổi"
+            ]
+          },
+          "mark": "đổi",
+          "blank": ""
+        },
+        {
+          "tick": {
+            "eq": [
+              "kind",
+              "Cấp lại"
+            ]
+          },
+          "mark": "lại",
+          "blank": ""
+        }
+      ],
+      "blank": "..................."
+    },
+    "level": {
+      "text": "level",
+      "blank": "……………….."
+    },
+    "trade": {
+      "text": "trade",
+      "blank": "……………………..……..……"
+    },
+    "tradeAgain": {
+      "text": "trade",
+      "blank": ".........................................."
+    },
+    "reason": {
+      "join": [
+        {
+          "text": "reason"
+        },
+        {
+          "join": [
+            "(Giấy chứng nhận đã cấp số ",
+            {
+              "text": "oldNumber"
+            },
+            ", cơ quan cấp ",
+            {
+              "text": "oldBy"
+            },
+            ", ngày cấp ",
+            {
+              "date": "oldDate"
+            },
+            ")"
+          ],
+          "when": {
+            "filled": "oldNumber"
+          }
+        }
+      ],
+      "separator": " ",
+      "blank": "………………………………….………………"
+    },
+    "holderName": {
+      "text": "holderName",
+      "blank": "………………………………….……………..…"
+    },
+    "holderBirthDay": {
+      "datePart": [
+        "holderDate",
+        "day"
+      ],
+      "blank": "……."
+    },
+    "holderBirthMonth": {
+      "datePart": [
+        "holderDate",
+        "month"
+      ],
+      "blank": "………"
+    },
+    "holderBirthYear": {
+      "datePart": [
+        "holderDate",
+        "year"
+      ],
+      "blank": "………"
+    },
+    "holderNation": {
+      "text": "holderNation",
+      "blank": "…………..….."
+    },
+    "holderId": {
+      "from": [
+        "holderId",
+        "holderPass"
+      ],
+      "blank": "……………..……………"
+    },
+    "holderIssuedDay": {
+      "datePart": [
+        "holderIssued",
+        "day"
+      ],
+      "blank": "………"
+    },
+    "holderIssuedMonth": {
+      "datePart": [
+        "holderIssued",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "holderIssuedYear": {
+      "datePart": [
+        "holderIssued",
+        "year"
+      ],
+      "blank": "………"
+    },
+    "holderPlace": {
+      "text": "holderPlace",
+      "blank": "…………..……"
+    },
+    "holderHome": {
+      "text": "holderHome",
+      "blank": "……………………………..…….………………………."
+    },
+    "holderCurrent": {
+      "from": [
+        "holderCurrent",
+        "holderHome"
+      ],
+      "when": {
+        "filled": "holderSame"
+      },
+      "blank": "………………………….……………………………"
+    },
+    "holderTitle": {
+      "text": "holderTitle",
+      "blank": "…………………………………"
+    },
+    "doc1": {
+      "text": "doc1",
+      "blank": "……………………………………………………………………."
+    },
+    "doc2": {
+      "text": "doc2",
+      "blank": "………………………………………………………………………..…"
+    },
+    "doc3": {
+      "text": "doc3",
+      "blank": "…………………………………………………………………….……."
+    },
+    "doc4": {
+      "text": "doc4",
+      "blank": "………………………………………………………………………..…"
+    },
+    "doc5": {
+      "text": "doc5",
+      "blank": "…………………………………………………………………….…......"
+    }
+  }
+}
