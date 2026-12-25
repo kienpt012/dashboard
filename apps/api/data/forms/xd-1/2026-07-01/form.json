@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "24fcbbaee67d1db24af9a8fa7e10dcc0e0f6f77894bbcc039a14117e38923ff7",
-    "template": "331734a8e0632ddf06b1748c8f5763ed9a6c57cc0a4ac77ee18d7be8c3dd8138"
+    "template": "ac83a45417ef1c147b468ea45e5abb815a77a7e71a7a137dc1f0de716f63bc5d"
   },
   "uses": [
     {
@@ -1720,7 +1720,8 @@
               }
             ]
           },
-          "wide": true
+          "wide": true,
+          "hint": "Di dời công trình thì ghi tổ chức lập bản vẽ, phương án di dời."
         },
         {
           "key": "designCode",
@@ -1732,7 +1733,8 @@
                 "work",
                 [
                   "Nhà ở riêng lẻ, xây mới",
-                  "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                  "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                  "Di dời công trình"
                 ]
               ]
             }
@@ -1783,7 +1785,8 @@
                 "work",
                 [
                   "Nhà ở riêng lẻ, xây mới",
-                  "Nhà ở riêng lẻ, sửa chữa, cải tạo"
+                  "Nhà ở riêng lẻ, sửa chữa, cải tạo",
+                  "Di dời công trình"
                 ]
               ]
             }
@@ -1998,6 +2001,32 @@
       "message": "Chủ nhà chỉ được tự tổ chức thiết kế khi nhà dưới 3 tầng và không có tầng hầm (điểm a khoản 2 Điều 10 Nghị định số 207/2026/NĐ-CP)."
     },
     {
+      "field": "houseGrade",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ownerType",
+              "Tổ chức, doanh nghiệp"
+            ]
+          },
+          {
+            "filled": "houseGrade"
+          }
+        ]
+      },
+      "unless": {
+        "in": [
+          "houseGrade",
+          [
+            "Cấp IV",
+            "Cấp III"
+          ]
+        ]
+      },
+      "message": "Nhà ở riêng lẻ của tổ chức từ cấp II trở lên nộp tại Sở Xây dựng (Điều 53 Nghị định số 217/2026/NĐ-CP)."
+    },
+    {
       "field": "signDate",
       "unless": {
         "not": {
@@ -2011,9 +2040,21 @@
     }
   ],
   "fill": {
+    "hideNew": {
+      "join": [
+        "true"
+      ],
+      "when": {
+        "eq": [
+          "limited",
+          "Có"
+        ]
+      },
+      "blank": "false"
+    },
     "limited": {
       "join": [
-        "CÓ THỜI HẠN"
+        " CÓ THỜI HẠN"
       ],
       "when": {
         "eq": [
@@ -2870,82 +2911,90 @@
     },
     "houseStoreys": {
       "join": [
+        " ",
         {
           "join": [
-            {
-              "text": "houseStoreys"
-            },
-            " tầng trên mặt đất"
-          ],
-          "when": {
-            "filled": "houseStoreys"
-          }
-        },
-        {
-          "join": [
-            ", ",
             {
               "join": [
                 {
-                  "join": [
-                    "1"
-                  ],
-                  "when": {
-                    "eq": [
-                      "houseCellar",
-                      "1 tầng"
-                    ]
-                  }
+                  "text": "houseStoreys"
                 },
-                {
-                  "join": [
-                    "2"
-                  ],
-                  "when": {
-                    "eq": [
-                      "houseCellar",
-                      "2 tầng"
-                    ]
-                  }
-                },
-                {
-                  "join": [
-                    "3"
-                  ],
-                  "when": {
-                    "eq": [
-                      "houseCellar",
-                      "3 tầng"
-                    ]
-                  }
-                }
-              ]
+                " tầng trên mặt đất"
+              ],
+              "when": {
+                "filled": "houseStoreys"
+              }
             },
-            " tầng hầm"
-          ],
-          "when": {
-            "in": [
-              "houseCellar",
-              [
-                "1 tầng",
-                "2 tầng",
-                "3 tầng"
-              ]
-            ]
-          }
-        },
-        {
-          "join": [
-            ", ",
             {
-              "text": "houseExtra"
+              "join": [
+                ", ",
+                {
+                  "join": [
+                    {
+                      "join": [
+                        "1"
+                      ],
+                      "when": {
+                        "eq": [
+                          "houseCellar",
+                          "1 tầng"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "2"
+                      ],
+                      "when": {
+                        "eq": [
+                          "houseCellar",
+                          "2 tầng"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "3"
+                      ],
+                      "when": {
+                        "eq": [
+                          "houseCellar",
+                          "3 tầng"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                " tầng hầm"
+              ],
+              "when": {
+                "in": [
+                  "houseCellar",
+                  [
+                    "1 tầng",
+                    "2 tầng",
+                    "3 tầng"
+                  ]
+                ]
+              }
+            },
+            {
+              "join": [
+                ", ",
+                {
+                  "text": "houseExtra"
+                }
+              ],
+              "when": {
+                "filled": "houseExtra"
+              }
             }
-          ],
-          "when": {
-            "filled": "houseExtra"
-          }
+          ]
         }
-      ]
+      ],
+      "when": {
+        "filled": "houseStoreys"
+      }
     },
     "repairType": {
       "join": [
@@ -3558,10 +3607,26 @@
       "blank": "..................."
     },
     "workCount": {
-      "text": "workCount"
+      "join": [
+        " ",
+        {
+          "text": "workCount"
+        }
+      ],
+      "when": {
+        "filled": "workCount"
+      }
     },
     "work{i}Seq": {
-      "index": 0
+      "join": [
+        " ",
+        {
+          "index": 0
+        }
+      ],
+      "when": {
+        "filled": "workCount"
+      }
     },
     "work{i}Name": {
       "text": "work{i}Name"

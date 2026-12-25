@@ -1,4 +1,5 @@
 """Dựng các mẫu xây dựng, giao thông từ văn bản gốc trên Công báo."""
+from copy import deepcopy
 from pathlib import Path
 import re
 import sys
@@ -7,19 +8,47 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lxml import etree as xml
 
+import mark as marking
 from extract import W, content
-from mark import PRESERVE, WPS, build, check, token
+from mark import PRESERVE, TOKEN, WPS, build, check, token
 from sheet import Sheet, date, drop, follow, gather, resize, texts, together
 
 DOWNLOADS = Path(__file__).resolve().parents[1] / 'downloads'
 
 
+def keyed(node):
+    """Chữ của mẫu kèm các khoá đặt trong thuộc tính, để build đối chiếu đủ khoá với khai báo."""
+    return content(node) + ''.join(token(key) for n in node.iter() for v in n.attrib.values() for key in TOKEN.findall(v))
+
+
+marking.content = keyed
+
+
+def optional(node, words, hidden, key):
+    """Ẩn chữ in sẵn ở cuối dòng khi khoá hidden là true, rồi ghi khoá key vào sau."""
+    t = texts(node)[-1]
+    if not t.text.endswith(words):
+        raise ValueError('Dòng không kết thúc bằng: ' + words)
+    run = t.getparent()
+    old, new = deepcopy(run), deepcopy(run)
+    t.text = t.text[:-len(words)]
+    run.addnext(old)
+    old.addnext(new)
+    old.find(W + 't').text = words
+    new.find(W + 't').text = token(key)
+    size = old.find(W + 'rPr/' + W + 'sz')
+    # Thứ tự thẻ theo lược đồ: vanish đứng trước color, spacing, kern, sz.
+    first = next((n for n in size.getparent() if n.tag in {W + name for name in ('color', 'spacing', 'w', 'kern', 'position')}), size)
+    first.addprevious(xml.Element(W + 'vanish', {W + 'val': token(hidden)}))
+    for item in (old, new):
+        item.find(W + 't').set(PRESERVE, 'preserve')
+
+
 def after(node, words, key):
-    """Đặt khoá ngay sau chữ in sẵn, dùng cho mục mẫu không chừa hàng chấm."""
+    """Đặt khoá ngay sau chữ in sẵn khi mẫu không chừa chỗ trống. Dấu cách nằm trong phần điền để bản trống giữ nguyên."""
     for t in texts(node):
         if words in t.text:
-            head, tail = t.text.split(words, 1)
-            t.text = head + words + ' ' + token(key) + ('' if not tail or tail[0] in ' .,:;' else ' ') + tail
+            t.text = t.text.replace(words, words + token(key), 1)
             t.set(PRESERVE, 'preserve')
             return
     raise ValueError('Không tìm thấy chỗ ghi: ' + words)
@@ -67,6 +96,17 @@ def sign(mark, table, height=2400):
     resize(table, [total - 6300, 6300])
     mark.dots(table, 'signPlace', *date('sign'))
     line = table.find(W + 'tr')
+    # Cả dòng ngày lập in nghiêng như chữ in sẵn, dòng chức danh không thụt vào.
+    runs = [run for run in line.iter(W + 'r')]
+    stop = next(i for i, run in enumerate(runs) if run.find(W + 'br') is not None)
+    for run in runs[:stop]:
+        fonts = run.find(W + 'rPr/' + W + 'rFonts')
+        if fonts.getparent().find(W + 'i') is None:
+            fonts.addnext(xml.Element(W + 'iCs'))
+            fonts.addnext(xml.Element(W + 'i'))
+    for t in texts(line):
+        if t.getparent() in runs[stop:]:
+            t.text = t.text.lstrip()
     props = xml.Element(W + 'trPr')
     xml.SubElement(props, W + 'cantSplit')
     # Chừa khoảng trống để ký.
@@ -89,7 +129,8 @@ def investor(mark, at, first):
 
 
 def permit(mark, at):
-    end(at(1785), 'limited')
+    # Khoản 2 Điều 62 Nghị định số 217/2026/NĐ-CP: xin giấy phép có thời hạn thì tên đơn đổi "MỚI" thành "CÓ THỜI HẠN".
+    optional(at(1785), ' MỚI', 'hideNew', 'limited')
     mark.dots(at(1790), 'agency')
     investor(mark, at, 1792)
     mark.dots(at(1800), 'designName', 'designCode')
@@ -129,7 +170,7 @@ def permit(mark, at):
     follow(*[at(i) for i in range(1868, 1872)])
     together(at(1867))
     # Tên mục đi liền với dòng đầu của mục.
-    follow(*[at(i) for i in (1798, 1799, 1802, 1805, 1806, 1814, 1820, 1826, 1834, 1837, 1838, 1841, 1844, 1854, 1855, 1860)])
+    follow(*[at(i) for i in (1798, 1799, 1802, 1805, 1806, 1814, 1820, 1826, 1834, 1837, 1838, 1841, 1844, 1848, 1854, 1855, 1860)])
     works = [at(i) for i in range(1849, 1854)]
     signing = at(1872)
     drop(*[at(i) for i in (1874, 1873, 1871)])
