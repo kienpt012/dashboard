@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "47c12549ad32537e597f3d6a2479c04246e06ac47553be2bf033598407d20ab9",
-    "template": "195f068ae46b7ed2c3aa8112e521a212773fe25634e6a7e83c3bf8f9a692d6b5"
+    "template": "321c9e58e52b2662f892736f07c67f00dfcffbe8195e5c5e8db374476eaec2b5"
   },
   "uses": [
     {
@@ -169,7 +169,7 @@
               "Không"
             ]
           },
-          "hint": "Ví dụ mẹ khai thay cho con còn nhỏ thì ghi: Mẹ đẻ."
+          "hint": "Không nhận ủy quyền, chỉ người đại diện theo pháp luật khai thay. Ví dụ mẹ khai cho con chưa đủ 18 tuổi thì ghi: Mẹ đẻ."
         }
       ]
     },
@@ -431,9 +431,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "parentNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -638,9 +645,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "childNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -746,7 +760,7 @@
           }
         ]
       },
-      "note": "Cha nhận con thì mẹ ghi ý kiến, mẹ nhận con thì cha ghi ý kiến, rồi ký trên bản in. Không cần khi người đó đã chết, mất tích, mất hoặc bị hạn chế năng lực hành vi dân sự.",
+      "note": "Cha nhận con thì mẹ ghi ý kiến, mẹ nhận con thì cha ghi ý kiến, rồi ký trên bản in. Không cần khi người đó đã chết, mất tích, mất hoặc bị hạn chế năng lực hành vi dân sự, hoặc khi con sống cùng cha mà cha không liên hệ được với mẹ (khoản 1 Điều 16 Thông tư 04/2020/TT-BTP).",
       "fields": [
         {
           "key": "opinion",
@@ -905,6 +919,56 @@
         }
       },
       "message": "Ngày sinh của cha hoặc mẹ không được sau ngày sinh của con."
+    },
+    {
+      "field": "selfDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "own",
+              "Có"
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
     },
     {
       "field": "signDate",
