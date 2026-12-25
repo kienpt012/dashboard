@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "358c58b3a91a00858aedebfa91e372c223034139c3a0c5506a956041798b2e46",
-    "template": "929111bdb7690f47d506b9233a2f1f7c0758c6f6b21cf655138789e7f912b75e"
+    "template": "71ebaed1f3071a870475815739dda878b4a7c39762db1f4ad40663e0c9874eb0"
   },
   "uses": [
     {
@@ -228,7 +228,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
@@ -381,9 +381,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "subjectNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -412,7 +419,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
@@ -592,9 +599,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "spouseNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -746,6 +760,56 @@
         }
       },
       "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "selfDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "own",
+              "Có"
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
     },
     {
       "field": "decreeDate",

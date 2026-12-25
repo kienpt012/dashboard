@@ -79,13 +79,13 @@ def fonts(lines):
     """Vài đoạn của mẫu gốc ghi tên kiểu chữ thay cho tên phông, máy không có tên đó sẽ hiện sang phông khác."""
     for node in [n for line in lines for n in line.iter(W + 'rFonts')]:
         for name, value in node.items():
-            if value == 'Times New Roman Italic':
+            if value == 'Times New Roman Italic' or name == W + 'eastAsia' and value == 'Calibri':
                 node.set(name, 'Times New Roman')
 
 
 def first(p, name, value=None):
     """Thêm thuộc tính đoạn vào đúng chỗ theo lược đồ."""
-    order = ['pStyle', 'keepNext', 'keepLines', 'pageBreakBefore', 'framePr', 'widowControl', 'numPr', 'pBdr', 'tabs',
+    order = ['pStyle', 'keepNext', 'keepLines', 'pageBreakBefore', 'framePr', 'widowControl', 'numPr', 'pBdr', 'shd', 'tabs',
              'spacing', 'ind', 'jc', 'rPr']
     props = p.find(W + 'pPr')
     old = props.find(W + name)
@@ -298,6 +298,20 @@ def placed(mark, line):
             (props.find(W + 'bCs') if props.find(W + 'bCs') is not None else props[0]).addnext(element('i'))
 
 
+def roomy(table):
+    """Hàng chữ ký cao cố định, nơi lập dài thì mất phần chữ ký. Cho hàng tự cao, bỏ các dòng trống ở cuối ô."""
+    for line in table.iter(W + 'tr'):
+        height = line.find(W + 'trPr/' + W + 'trHeight')
+        if height is None:
+            continue
+        height.set(W + 'hRule', 'atLeast')
+        for cell in line.findall(W + 'tc'):
+            for p in reversed(cell.findall(W + 'p')):
+                if content(p).strip():
+                    break
+                cell.remove(p)
+
+
 def copies(mark, table):
     """Ô đề nghị cấp bản sao nằm trong cột trái của bảng chữ ký."""
     lines = [p for p in table.iter(W + 'p')]
@@ -442,6 +456,7 @@ def marriage(mark, lines):
     comma.addnext(element('br'))
     comma.getnext().addnext(rest)
     copies(mark, table)
+    roomy(table)
     closing(lines[19:22], lines[26:34])
     drop(*lines[22:26])
 

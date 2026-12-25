@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "c0929d16503e1b066aff26cc1d126c45ca22625128cc66cc2e6a7d0487717ebe",
-    "template": "256c8caf4b8fcc9187ac12dae59b6f88cb77ae677c1da3ed3c151259f54aef7b"
+    "template": "d10d9e7e3b62f0b8585b0b5addf7359cbb7708f097a7b6d30cd9c2ed5101ca44"
   },
   "uses": [
     {
@@ -363,9 +363,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "guardianNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -570,9 +577,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "wardNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {

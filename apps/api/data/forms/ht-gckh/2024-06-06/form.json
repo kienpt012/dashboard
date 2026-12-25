@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "9fe999f2450ad3c423f5651467909c974dd7a48867b676d83db985cac1afa515",
-    "template": "fc224b8693d9be4a7b6f6fb46cad154818f59e7faeb9979c0ef990fa8550a0b6"
+    "template": "ba6e2dd24d544e51ef8c68d2cceb91b02679e0940ace076365a9ccd33364e9b2"
   },
   "uses": [
     {
@@ -225,7 +225,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
@@ -359,9 +359,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "brideNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -390,7 +397,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
@@ -524,9 +531,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "groomNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -555,7 +569,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
@@ -703,7 +717,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ví dụ: Chồng mất năm 2019, Trích lục khai tử số 12/2019 của UBND xã Mẫu."
+          "hint": "Ghi chữ thường, ví dụ chồng trước mất năm 2019, Trích lục khai tử số 12/2019 của UBND xã Mẫu."
         },
         {
           "key": "groomBefore",
@@ -811,7 +825,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ví dụ: Chồng mất năm 2019, Trích lục khai tử số 12/2019 của UBND xã Mẫu."
+          "hint": "Ghi chữ thường, ví dụ chồng trước mất năm 2019, Trích lục khai tử số 12/2019 của UBND xã Mẫu."
         }
       ]
     },
@@ -899,6 +913,59 @@
         }
       },
       "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "selfDate",
+      "when": {
+        "all": [
+          {
+            "in": [
+              "asker",
+              [
+                "Bên nữ",
+                "Bên nam"
+              ]
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
     },
     {
       "field": "certDate",

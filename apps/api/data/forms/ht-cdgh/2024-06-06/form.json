@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "75f52642c5caf24833b103b618a5d9ada75435430441c62335687194bfdf8823",
-    "template": "9f54847a3797a52ad5acd769efb347b0df49475450699714d2c2bff283cab4b7"
+    "template": "ca35950e98ec293558b18549b68a275e26d0a0a4f7be29094db9c011d5f7aa55"
   },
   "uses": [
     {
@@ -382,9 +382,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "guardianNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -589,9 +596,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "wardNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -644,6 +658,7 @@
           "key": "eventDate",
           "label": "Ngày đăng ký",
           "kind": "date",
+          "required": true,
           "partial": true,
           "hint": "Không nhớ ngày thì ghi tháng, năm hoặc chỉ năm."
         },
@@ -782,6 +797,56 @@
         }
       },
       "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "selfDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "asker",
+              "Người được giám hộ"
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
     },
     {
       "field": "ground",

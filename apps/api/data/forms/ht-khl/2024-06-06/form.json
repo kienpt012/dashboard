@@ -7,14 +7,14 @@
     "code": "04/2024/TT-BTP",
     "annex": "Phụ lục 5",
     "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-04-2024-tt-btp-42054.htm",
-    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRhIoshbSM3VdEUWXXBZwz9zu3KfDTiY5ocHP975ifHg1psDU2Hu1pRraKHbuG6OYGzsjhZQeult9J-F4S1ssx-A~~&file_name=2024_739+%2b+740_04-2024-TT-BTP.doc",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRhIoshbSM3VdEUWXXBZwz98pPeuzge-CS0M-g8rqHz4TzJmKltfyp2L4ixYXynMLxfKlHrbuXwdvp726q_M2IZQ~~&file_name=2024_741+%2b+742_04-2024-TT-BTP.doc",
     "date": "2024-06-06"
   },
   "validFrom": "2024-06-06",
   "validTo": null,
   "files": {
     "source": "dfddf13d718f702ed03a4d6b21de753110f704cb3b775b170dbf63f248f4c18f",
-    "template": "a571e612cdfcf943507b1d3237a37509ef4d73f4529f808555c2d79b54c37b03"
+    "template": "99ada9c1982292efc79c91129c942c2a6fe63cc173a99eed9393f3112952b894"
   },
   "uses": [
     {
@@ -86,7 +86,7 @@
     {
       "id": "request",
       "title": "Người yêu cầu",
-      "note": "Dùng khi đã đăng ký kết hôn tại cơ quan của Việt Nam trước ngày 01/01/2016 nhưng sổ hộ tịch và bản chính đều bị mất (khoản 1 Điều 24 Nghị định 123/2015/NĐ-CP).",
+      "note": "Dùng khi người Việt Nam định cư ở nước ngoài hoặc người nước ngoài đã đăng ký kết hôn tại cơ quan của Việt Nam trước ngày 01/01/2016 nhưng sổ hộ tịch và bản chính đều bị mất (khoản 1 Điều 40 Nghị định 123/2015/NĐ-CP).",
       "fields": [
         {
           "key": "asker",
@@ -94,10 +94,10 @@
           "kind": "choice",
           "choices": [
             "Vợ",
-            "Chồng",
-            "Người khác"
+            "Chồng"
           ],
-          "required": true
+          "required": true,
+          "hint": "Vợ hoặc chồng tự đứng tên, không ủy quyền cho người khác."
         }
       ]
     },
@@ -225,7 +225,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
@@ -359,9 +359,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "wifeNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -390,7 +397,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
@@ -524,9 +531,16 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "husbandNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
@@ -555,7 +569,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
