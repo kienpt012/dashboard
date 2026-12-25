@@ -202,7 +202,9 @@ def residence(mark, at):
     mark.dots(at(800), 'benAgain', 'facilityAgain')
     for t in texts(at(794)):
         t.text = re.sub(r'\s*/\s*', '/', t.text)
-    at(800).find(W + 'pPr/' + W + 'jc').set(W + 'val', 'left')
+    # Dòng còn hàng chấm mà dàn đều hai lề thì chữ bị kéo giãn.
+    for i in (789, 800):
+        at(i).find(W + 'pPr/' + W + 'jc').set(W + 'val', 'left')
     signature(mark, at(803))
     for t in texts(at(803)):
         t.text = t.text.replace('}} ,', '}},')
@@ -217,6 +219,7 @@ def residence(mark, at):
     xml.SubElement(props, W + 'cantSplit')
     xml.SubElement(props, W + 'trHeight', {W + 'val': '1700', W + 'hRule': 'atLeast'})
     line.find(W + 'tc').addprevious(props)
+    follow(at(801), at(802))
     together(at(805))
 
 

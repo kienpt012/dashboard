@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "0e65d1c0ba96757dbecfbcec446f27200c83ce94859a74c2f3cd8adce9d3c26d",
-    "template": "26fd453014b65e70639ea985ed3fc08dd8c8792babcb30a82cbd5cdab43b98ad"
+    "template": "5eaca1a085fb4adf39e3db45adefe7d55acd9f9d98367408d4795c239ade94df"
   },
   "uses": [
     {
@@ -81,6 +81,7 @@
     {
       "id": "request",
       "title": "Nhóm đối tượng",
+      "note": "Nạn nhân bị bạo lực, ngược đãi, bỏ rơi, xâm hại, mua bán và người lang thang thuộc nhóm cần bảo vệ khẩn cấp, làm theo thủ tục 1.116908. Người tự nguyện vào cơ sở thì ký hợp đồng với cơ sở, không nộp tờ khai này (khoản 4 Điều 24 Nghị định số 335/2026/NĐ-CP).",
       "fields": [
         {
           "key": "group",
@@ -96,7 +97,7 @@
           ],
           "required": true,
           "wide": true,
-          "hint": "Người cần bảo vệ khẩn cấp gồm nạn nhân bị bạo lực, ngược đãi, bỏ rơi, xâm hại, mua bán, người lang thang (khoản 2 Điều 21 Nghị định số 335/2026/NĐ-CP)."
+          "hint": "Với người nhiễm HIV/AIDS, Nghị định chỉ nêu trẻ em thuộc hộ nghèo (điểm a khoản 1 Điều 21 Nghị định số 335/2026/NĐ-CP). Người từ đủ 16 tuổi hỏi phường trước khi nộp."
         },
         {
           "key": "group2",
@@ -1231,7 +1232,25 @@
           {
             "eq": [
               "group",
-              "Người cao tuổi không có điều kiện sống tại cộng đồng"
+              "Người nhiễm HIV/AIDS"
+            ]
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "filled": "group2"
+                }
+              },
+              {
+                "in": [
+                  "group2",
+                  [
+                    "Người nhiễm HIV/AIDS",
+                    "Người cao tuổi không có điều kiện sống tại cộng đồng"
+                  ]
+                ]
+              }
             ]
           },
           {
@@ -1245,7 +1264,48 @@
           "Hộ nghèo"
         ]
       },
-      "message": "Nhóm người cao tuổi không có điều kiện sống tại cộng đồng dành cho người thuộc hộ nghèo (điểm b khoản 1 Điều 21 Nghị định số 335/2026/NĐ-CP)."
+      "message": "Nhóm người nhiễm HIV/AIDS dành cho người thuộc hộ nghèo (khoản 3, khoản 8 Điều 5 Nghị định số 335/2026/NĐ-CP)."
+    },
+    {
+      "field": "status",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "group",
+              "Người cao tuổi không có điều kiện sống tại cộng đồng"
+            ]
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "filled": "group2"
+                }
+              },
+              {
+                "in": [
+                  "group2",
+                  [
+                    "Người nhiễm HIV/AIDS",
+                    "Người cao tuổi không có điều kiện sống tại cộng đồng"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "filled": "status"
+          }
+        ]
+      },
+      "unless": {
+        "eq": [
+          "status",
+          "Hộ nghèo"
+        ]
+      },
+      "message": "Nhóm người cao tuổi không có điều kiện sống tại cộng đồng dành cho người thuộc hộ nghèo (điểm b khoản 1 Điều 21 Nghị định số 335/2026/NĐ-CP). Không thuộc hộ nghèo thì hỏi phường hoặc ký hợp đồng tự nguyện với cơ sở."
     },
     {
       "field": "level",
