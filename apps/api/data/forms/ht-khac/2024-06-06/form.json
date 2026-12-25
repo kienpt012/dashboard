@@ -72,7 +72,6 @@
             "Thay đổi hộ tịch",
             "Cải chính hộ tịch",
             "Bổ sung thông tin hộ tịch",
-            "Xác định lại dân tộc",
             "Việc khác"
           ],
           "required": true
@@ -226,7 +225,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
@@ -444,7 +443,7 @@
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay; ở nước ngoài thì ghi cả tên nước."
         }
       ]
     },
@@ -772,17 +771,6 @@
                 "eq": [
                   "kind",
                   "Bổ sung thông tin hộ tịch"
-                ]
-              }
-            },
-            {
-              "join": [
-                "xác định lại dân tộc"
-              ],
-              "when": {
-                "eq": [
-                  "kind",
-                  "Xác định lại dân tộc"
                 ]
               }
             }
