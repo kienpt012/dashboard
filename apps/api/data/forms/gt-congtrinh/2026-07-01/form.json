@@ -15,7 +15,7 @@
   "validTo": null,
   "files": {
     "source": "dac36a551b1b19ea077196fd98f8466258b30f6dbb425ec15c1c865d8fa55a54",
-    "template": "81ebd4878c1d1d307d3b69d272e5bf1b17bc6c85f9d51505f934680b1878b078"
+    "template": "984369c3207ae8a4a428a02c8797594b88e91062d9334ad37b6edb59d345655f"
   },
   "uses": [
     {
@@ -204,7 +204,7 @@
     {
       "id": "work",
       "title": "Công trình",
-      "note": "Đơn này dùng khi xin chấp thuận cùng lúc với giấy phép thi công cho các công trình trong danh sách. Công trình khác dùng Mẫu số 01 Phụ lục III (Điều 17 Nghị định số 165/2024/NĐ-CP, được sửa đổi tại Điều 7 Nghị định số 241/2026/NĐ-CP).",
+      "note": "Dùng khi xin chấp thuận cùng lúc với giấy phép thi công cho công trình trong danh sách; công trình khác dùng Mẫu số 01 Phụ lục III (Điều 17 Nghị định số 165/2024/NĐ-CP, được sửa đổi tại Điều 7 Nghị định số 241/2026/NĐ-CP). Không dùng khi không phải xin giấy phép thi công, như ở đường ngõ, hẻm trong đô thị (khoản 3 Điều 32 Luật Đường bộ).",
       "fields": [
         {
           "key": "work",
@@ -271,8 +271,37 @@
     {
       "id": "papers",
       "title": "Tài liệu kèm theo",
-      "note": "Tài liệu theo quy định gồm thuyết minh thiết kế, bản vẽ thiết kế, biện pháp thi công và phương án tổ chức giao thông.",
+      "note": "Tài liệu theo quy định gồm thuyết minh thiết kế, bản vẽ thiết kế, biện pháp thi công và phương án tổ chức giao thông. Lắp vào cầu, hầm thì thêm kết quả tính toán khả năng chịu lực.",
       "fields": [
+        {
+          "key": "bearing",
+          "label": "Có lắp vào cầu, hầm không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "side",
+                  "Trong công trình đường bộ"
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "work",
+                    "Gia cường công trình đường bộ cho xe quá khổ, quá tải, xe bánh xích"
+                  ]
+                }
+              }
+            ]
+          },
+          "hint": "Kể cả bộ phận chịu lực khác của đường."
+        },
         {
           "key": "docs",
           "label": "Tài liệu gửi kèm",
@@ -717,7 +746,20 @@
             ]
           }
         },
-        " trong phạm vi bảo vệ kết cấu hạ tầng đường bộ trên ",
+        {
+          "join": [
+            " trong phạm vi bảo vệ kết cấu hạ tầng đường bộ"
+          ],
+          "when": {
+            "not": {
+              "eq": [
+                "work",
+                "Gia cường công trình đường bộ cho xe quá khổ, quá tải, xe bánh xích"
+              ]
+            }
+          }
+        },
+        " trên ",
         {
           "text": "road"
         },
@@ -793,7 +835,20 @@
         {
           "text": "workDetail"
         },
-        ") trong phạm vi bảo vệ kết cấu hạ tầng đường bộ",
+        ")",
+        {
+          "join": [
+            " trong phạm vi bảo vệ kết cấu hạ tầng đường bộ"
+          ],
+          "when": {
+            "not": {
+              "eq": [
+                "work",
+                "Gia cường công trình đường bộ cho xe quá khổ, quá tải, xe bánh xích"
+              ]
+            }
+          }
+        },
         " đồng thời với cấp giấy phép thi công công trình trên đường bộ đang khai thác",
         " trên ",
         {
@@ -887,7 +942,39 @@
       "join": [
         {
           "join": [
-            "thuyết minh thiết kế; các bản vẽ thiết kế; biện pháp thi công; phương án tổ chức giao thông"
+            "thuyết minh thiết kế; các bản vẽ thiết kế"
+          ],
+          "when": {
+            "eq": [
+              "docs",
+              "Đủ tài liệu theo quy định"
+            ]
+          }
+        },
+        {
+          "join": [
+            "; kết quả tính toán bảo đảm khả năng chịu lực của kết cấu khi lắp đặt"
+          ],
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "docs",
+                  "Đủ tài liệu theo quy định"
+                ]
+              },
+              {
+                "eq": [
+                  "bearing",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            "; biện pháp thi công; phương án tổ chức giao thông"
           ],
           "when": {
             "eq": [

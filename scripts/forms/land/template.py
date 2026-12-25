@@ -233,6 +233,27 @@ def face(*nodes):
                     fonts.set(key, 'Times New Roman')
 
 
+def absolute(table):
+    """Bề rộng ghi quá 100 phần trăm bị một số phần mềm cắt lại, quốc hiệu và dòng ngày lập xuống dòng: đổi sang số đo."""
+    widths = [int(c.get(W + 'w')) for c in table.iter(W + 'gridCol')]
+    sizes = [(table.find(W + 'tblPr/' + W + 'tblW'), sum(widths))]
+    for line in table.findall(W + 'tr'):
+        sizes += [(cell.find(W + 'tcPr/' + W + 'tcW'), width) for cell, width in zip(line.findall(W + 'tc'), widths, strict=True)]
+    for size, width in sizes:
+        size.set(W + 'w', str(width))
+        size.set(W + 'type', 'dxa')
+
+
+def centre(*nodes):
+    """Dòng canh giữa không thụt đầu dòng, chữ dài nhiều dòng vẫn cân."""
+    for node in nodes:
+        indent = node.find(W + 'pPr/' + W + 'ind')
+        if node.find(W + 'pPr/' + W + 'jc').get(W + 'val') != 'center':
+            raise ValueError('Dòng không canh giữa')
+        if indent is not None:
+            indent.attrib.pop(W + 'firstLine', None)
+
+
 def closing(mark, table):
     """Nơi nhận, chức vụ và họ tên người ký."""
     line = table.find(W + 'tr')
@@ -291,6 +312,7 @@ def request(mark, at, first, subject):
     page = at(first).find('.//' + W + 'br')
     page.getparent().remove(page)
     head = next(at(first + i) for i in (1, 2) if at(first + i).tag == W + 'tbl')
+    absolute(head)
     left, right = (head.findall(W + 'tr')[i].findall(W + 'tc')[i] for i in (0, 1))
     number = head.findall(W + 'tr')[1].findall(W + 'tc')[0]
     name = left.find(W + 'p')
@@ -337,6 +359,7 @@ def infrastructure(mark, at, first, stop):
     """Mẫu số 01 và Mẫu số 02 Phụ lục III có cùng các dòng."""
     gather(*[at(first + i) for i in range(5, 21)])
     request(mark, at, first, False)
+    centre(*[at(first + i) for i in range(4, 9)])
     mark.dots(at(first + 5), 'subject')
     mark.dots(at(first + 8), 'agency')
     decree(mark, at(first + 13))
@@ -358,6 +381,7 @@ def infrastructure(mark, at, first, stop):
 def junction(mark, at):
     gather(*[at(i) for i in range(1068, 1079)])
     request(mark, at, 1065, True)
+    centre(at(1068))
     mark.dots(at(1068), 'agency')
     decree(mark, at(1072))
     mark.dots(at(1073), 'applicant', 'agencyAgain', 'junction', 'aim', 'period')
