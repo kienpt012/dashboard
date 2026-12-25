@@ -115,7 +115,7 @@ test('mười mẫu có sẵn đều có căn cứ ban hành, đúng thủ tục
       const item = lookup(code);
       const id = formId(item.code, item.name);
       assert.equal(typeof id === 'number' ? 'ht-' + id : id, m.id, code);
-      assert.equal(mappedEditor(code, item.name).source!.url, m.issuedBy.url);
+      assert.equal(mappedEditor(code, item.name, undefined).source!.url, m.issuedBy.url);
     }
   }
   // Không sót thủ tục nào đang điền bằng mẫu có sẵn, kể cả thủ tục dùng chung mẫu.
@@ -140,7 +140,7 @@ test('mẫu có sẵn bị khoá thì dòng tờ khai ngừng điền, nội dun
 
   // Tải Word hỏi trạng thái trước, bị khoá thì không lấy tệp mẫu.
   calls.length = 0;
-  await assert.rejects(mappedEditor(item.code, item.name).word({}, signal), (error: unknown) => error instanceof FormError && error.closed && error.message === reason + advice);
+  await assert.rejects(mappedEditor(item.code, item.name, undefined).word({}, signal), (error: unknown) => error instanceof FormError && error.closed && error.message === reason + advice);
   assert.deepEqual(calls.map(c => c.path), ['for/1.001193']);
   routes['for/1.001193'] = json([]);
   await checkMapped('ht-1', '1.001193', signal);
