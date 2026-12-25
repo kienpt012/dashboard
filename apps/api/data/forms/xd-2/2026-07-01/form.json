@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "59f460517cd88895f680f648a5052ffcd609f82bdbccb0dd134186d11b31da7c",
-    "template": "8dee635462254e152e3be63b32def130d00f7a5354f059092a09b6ecb8e2d6f6"
+    "template": "ad5edd61e96040761cac3d788a6158e302285c2adf3eda61c8bee5f845f2bd29"
   },
   "uses": [
     {
@@ -837,9 +837,8 @@
         },
         {
           "join": [
-            "ngày ",
             {
-              "date": "permitDate"
+              "dateText": "permitDate"
             },
             ", "
           ],

@@ -90,5 +90,30 @@
     "agency": "Ủy ban nhân dân phường Lái Thiêu",
     "signPlace": "Lái Thiêu",
     "signDate": "2026-12-20"
+  },
+  {
+    "ask": "Gia hạn giấy phép xây dựng",
+    "ownerType": "Cá nhân, hộ gia đình",
+    "ownerName": "Đỗ Thị Thử Nghiệm",
+    "ownerId": "000000000426",
+    "ownerPhone": "0900000426",
+    "lot": "Thửa 120, tờ bản đồ 15",
+    "lotArea": "120,5",
+    "site": "Khu phố Mẫu",
+    "siteStreet": "Thử Nghiệm",
+    "siteWard": "Lái Thiêu",
+    "siteProvince": "Thành phố Hồ Chí Minh",
+    "permitNumber": "0426/GPXD",
+    "permitDate": "2024-12-20",
+    "permitAgency": "Ủy ban nhân dân thành phố Thuận An",
+    "permitContent": "Nhà ở riêng lẻ, cấp III, diện tích xây dựng 80 m², tổng diện tích sàn 160 m², chiều cao 7,2 m, 2 tầng",
+    "started": "Không",
+    "extended": "Đã gia hạn 1 lần",
+    "extendWhy": "Gia đình chưa đủ kinh phí để khởi công",
+    "months": "6",
+    "attachFirst": "Bản chính giấy phép xây dựng",
+    "agency": "Ủy ban nhân dân phường Lái Thiêu",
+    "signPlace": "Lái Thiêu",
+    "signDate": "2026-12-20"
   }
 ]
