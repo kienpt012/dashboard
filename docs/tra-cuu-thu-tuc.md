@@ -53,9 +53,9 @@ Với **TK01**, chọn **Nơi thường trú**, **Nơi tạm trú** hoặc **Nơ
 
 | Mẫu | Thủ tục |
 |---|---|
-| [TK01 do Công an Cần Thơ công bố](https://congan.cantho.gov.vn/thu-tuc-hanh-chinh/thutuc/thu-tuc-cap-ho-chieu-pho-thong-o-trong-nuoc-3.html) | Cấp hộ chiếu phổ thông ở trong nước cho người từ đủ 14 tuổi, thực hiện tại cấp tỉnh hoặc cấp trung ương |
-| [Tám mẫu hộ tịch do UBND xã Lê Ích Mộc công bố](https://leichmoc.haiphong.gov.vn/quy-trinh-va-bieu-mau-giai-quyet-tthc/to-khai-dang-ky-ho-tich-duoc-dang-tai-tren-cong-thong-tin-dien-tu-cua-bo-tu-phap-co-quan-dang-ky-997931) | Đăng ký khai sinh, kết hôn, khai tử và đăng ký lại ba loại trên, cấp bản sao trích lục hộ tịch hoặc bản sao giấy khai sinh, cấp giấy xác nhận tình trạng hôn nhân |
-| [CT01 do Công an Cần Thơ công bố](https://congan.cantho.gov.vn/uploads/thu-tuc-hanh-chinh/mau-ct01-to-khai-thay-doi-thong-tin-cu-tru.docx) | Đăng ký tạm trú, thường trú, xác nhận thông tin về cư trú, khai báo thông tin về cư trú đối với người chưa đủ điều kiện đăng ký thường trú hoặc tạm trú |
+| Mẫu TK01, Thông tư 69/2026/TT-BCA | Cấp hộ chiếu phổ thông ở trong nước cho người từ đủ 14 tuổi, thực hiện tại cấp tỉnh hoặc cấp trung ương |
+| Tám mẫu hộ tịch số 1, 2, 3, 14, 15, 16, 18, 19, Phụ lục 5 Thông tư 04/2024/TT-BTP | Đăng ký khai sinh, kết hôn, khai tử và đăng ký lại ba loại trên, cấp bản sao trích lục hộ tịch hoặc bản sao giấy khai sinh, cấp giấy xác nhận tình trạng hôn nhân |
+| Mẫu CT01, Thông tư 116/2026/TT-BCA | Đăng ký tạm trú, thường trú, xác nhận thông tin về cư trú, khai báo thông tin về cư trú đối với người chưa đủ điều kiện đăng ký thường trú hoặc tạm trú |
 | [Mẫu số 1 đến Mẫu số 5, Phụ lục II, Thông tư 68/2025/TT-BTC](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-28-2026-vbhn-tt-btc-470421.htm) | Đăng ký thành lập, thay đổi nội dung đăng ký, tạm ngừng hoặc tiếp tục kinh doanh, chấm dứt hoạt động, cấp lại và cấp đổi giấy chứng nhận đăng ký hộ kinh doanh |
 
 Ứng dụng chỉ mở mẫu khi mã và tên thủ tục khớp. Mẫu hộ kinh doanh còn được đối chiếu ngày hiệu lực và đúng dòng giấy tờ, mẫu bị khóa thì không có nút điền và ghi rõ lý do. Mẫu số 2 chỉ hỏi các nội dung được chọn, bản Word vẫn giữ đủ trang của mẫu. Một số trường hợp cần mẫu khác, ví dụ CT02. Với thủ tục chưa ánh xạ, **Lập phiếu chuẩn bị** cho phép in thông tin đối chiếu và chọn giấy tờ cần mang. Phiếu này không thay thế tờ khai của cơ quan tiếp nhận.

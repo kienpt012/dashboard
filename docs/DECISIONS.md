@@ -321,3 +321,18 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   không rời máy người dân. Chi tiết: [nghiệp vụ](nghiep-vu-thu-tuc-hanh-chinh.md), [kiến trúc](kien-truc-thu-tuc.md).
 - **Câu hỏi mở**: kết nối chính thức tới cơ sở dữ liệu quốc gia về thủ tục hành chính thay cho đọc phần công khai; địa chỉ, giờ
   làm việc, mức lệ phí của phường; chuyển mẫu hộ tịch theo Luật Hộ tịch 03/2026/QH16 trước 01/03/2027.
+
+## D-044 · 2026-12-25 · Mười mẫu tờ khai viết bằng mã được theo dõi và khoá như mẫu khai báo; khoá mẫu không làm mất nội dung đang điền
+
+- **Bối cảnh**: CT01, TK01 và tám mẫu hộ tịch có trước bộ máy khai báo, ánh xạ ô nằm trong mã của trang điền. Văn bản ban hành các mẫu này
+  bị thay thế thì phần cập nhật không mở việc rà cho mẫu, người duyệt cũng không khoá được, dù đây là mẫu của các việc hằng ngày như
+  khai sinh, kết hôn, cư trú.
+- **Phương án**: (a) viết lại mười mẫu thành khai báo; (b) giữ nguyên trang điền, khai riêng số hiệu văn bản, phụ lục, thủ tục dùng mẫu để
+  theo dõi và khoá; (c) khoá bằng cách phát hành bản mới của trang.
+- **Chọn**: (b), ở `apps/api/data/mapped-forms.json`. Trang rà soát, việc rà và `ProcedureFormState` dùng chung cho cả hai loại. API chỉ nhắc
+  tới mẫu ánh xạ khi mẫu đang ngừng dùng; không hỏi được trạng thái thì coi như ngừng. Trang điền kiểm lại lúc mở và lúc tạo tệp Word;
+  mẫu ngừng dùng thì giữ nội dung đã điền để xem lại, nêu lý do, không tạo tệp Word.
+- **Không chọn**: (a) — mười mẫu có phần điền riêng trong `forms/word.ts` (bảng thành viên của CT01, chỗ chấm của TK01), viết lại phải đối chiếu
+  từng mẫu, nên làm dần khi mẫu thay đổi; (c) — chậm, phải dựng lại ảnh, bản nháp đang mở không biết mẫu đã ngừng.
+- **Căn cứ**: người dân không nộp phải mẫu cũ; người đang điền không mất công. Tám mẫu hộ tịch sẽ được thay khi có thông tư hướng dẫn Luật
+  Hộ tịch 03/2026/QH16.

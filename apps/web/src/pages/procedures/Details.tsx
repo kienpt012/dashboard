@@ -181,7 +181,8 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
     const recheck = change(row, { status: file ? 'generated' : 'draft', files: file ? [file] : [], values,
       ...(declaration ? { declaration } : {}) });
     if (!recheck) setFeedback(file ? 'Đã gắn ' + file.name + ' vào mục tờ khai. Hãy kiểm tra các giấy tờ còn lại.' :
-      'Đã lưu nháp trong phiên này. Chọn Điền tiếp để hoàn thành tờ khai.');
+      rows.find(r => r.key === row.key)?.locked ? 'Đã lưu nháp trong phiên này. Mẫu đang ngừng dùng, chọn Xem nội dung đã điền để xem lại.' :
+        'Đã lưu nháp trong phiên này. Chọn Điền tiếp để hoàn thành tờ khai.');
     close();
   };
   const row = editing === 'personal' ? undefined : editing;

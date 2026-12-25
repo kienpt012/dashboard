@@ -52,12 +52,16 @@ Dựng từ bản công bố bằng quy tắc cố định, không sinh văn b�
 | --- | --- | --- |
 | Nộp ở đâu | Lớp của phường (QT-04) | "Hỏi tại Trung tâm Phục vụ hành chính công phường" |
 | Cần giấy tờ gì | `dossiers`, chia ba nhóm (QT-06) | Hiện nguyên danh sách |
-| Bao lâu | `methods[].time`, `methods[].description`; sau đó câu có thời hạn trong `steps` | "Hỏi tại quầy" |
-| Bao nhiêu tiền | `methods[].fees` theo cách nộp; bảng phí của phường (QT-09) | "Hỏi tại quầy" |
+| Bao lâu | `methods[].time`; ô đó trống thì `methods[].description`, sau đó câu có thời hạn trong `steps` | "Hỏi khi nộp hồ sơ" |
+| Bao nhiêu tiền | `methods[].fees` theo cách nộp; bảng phí của phường (QT-09) | "Hỏi khi nộp hồ sơ" |
 | Nộp qua mạng | Có cách nộp "Trực tuyến" thì dẫn đúng trang của thủ tục | Không hiện nút |
 
-Người rà bổ sung được từng ô; ô do phường bổ sung có nhãn riêng. Khi băm của bản công bố khác băm đã rà, các ô bổ sung ẩn đi
-và trang ghi "đang cập nhật".
+Mức bổ sung nằm ở `data/ward/summary.json`, mỗi mức kèm câu trích của văn bản, hoặc của chính bản công bố (`cong-bo`) khi nguồn ghi
+khó đọc. Phần mô tả của cách nộp có nhiều mức mà chưa được bổ sung thì thẻ ghi "Tuỳ trường hợp" và chỉ sang mục Cách thực hiện,
+không lấy số của một bước. Mốc trong ngày ("nhận sau 15 giờ"), ngày tháng và hạn đặt cho người nộp không phải thời hạn trả kết quả.
+
+Phường sửa được từng ô. Khi băm của bản công bố khác băm đã rà, các ô phường đã sửa ẩn đi, thẻ lấy lại số của bản công bố mới, ghi rõ
+ô nào đang cập nhật (`updating`) và khuyên hỏi nơi tiếp nhận; kết quả tìm và việc cần làm ghi "Đang cập nhật" (`reviewing`).
 
 ### Phường sửa nội dung
 
@@ -159,16 +163,35 @@ Mỗi mẫu một thư mục `apps/api/data/forms/<mã mẫu>/<ngày hiệu lự
 - `collapsed` là mục hiếm gặp, trang điền gập sẵn.
 - `row` là toàn văn dòng giấy tờ trong bản công bố, không kể gạch đầu dòng, chữ hoa và khoảng trắng. Trong một trường hợp
   mà không khớp đúng một dòng thì mẫu bị khoá (TK-07).
+- Nhiều mẫu cho cùng một dòng thì mỗi `uses` có `option`, tên loại việc tối đa 60 chữ và không trùng nhau trên dòng đó. Người dân
+  chọn loại việc rồi mới điền; thứ tự theo chỗ tên loại việc xuất hiện trong dòng. Thiếu `option` thì dòng bị khoá vì không rõ dùng mẫu nào.
+- `limits` thu hẹp lựa chọn của ô theo thủ tục, ví dụ `{ "ask": ["Điều chỉnh giấy phép xây dựng"] }`. Ô bắt buộc chỉ còn một lựa chọn
+  thì điền sẵn và hiện dạng chữ. Bản lưu cũ có giá trị nay không còn được chọn thì báo ngay tại ô.
 - API chỉ trả mẫu đang dùng. Trình duyệt tải khai báo và tệp mẫu, điền tại chỗ (TK-03).
 - Bản điền so được với mẫu gốc: bỏ các giá trị đã điền thì chữ còn lại phải trùng tệp gốc (TK-02).
 - Trang điền dùng chung cho mẫu khai báo và mười mẫu ánh xạ bằng mã, khác nhau ở bộ nối trong `forms/editor.ts`. Tệp `.hoso`
   ghi thêm mã và phiên bản của mẫu khai báo; mẫu đổi phiên bản thì không mở lại bản nháp cũ.
+- Mười mẫu ánh xạ bằng mã khai số hiệu văn bản ban hành ở `apps/api/data/mapped-forms.json` để theo dõi văn bản mới và khoá như mẫu
+  khai báo (D-044). Danh sách `forms/for/:code` chỉ nhắc tới mẫu ánh xạ khi mẫu đó đang bị khoá.
+
+**Khoá mẫu khi người dân đang dùng.** API hỏi trạng thái ở mọi lần gọi và trả 423 kèm lý do; trình duyệt phải hỏi lại trước khi dùng bản
+đã lưu đệm (`no-cache`). Trang điền hỏi lại khi mở tờ khai và khi tạo tệp Word:
+
+| Lúc bị khoá | Trang xử lý |
+| --- | --- |
+| Chưa điền | Dòng giấy tờ ghi lý do, không có nút điền, vẫn gắn được tệp |
+| Đang điền | Giữ nguyên nội dung, hiện lý do, chỉ còn xem lại; không tạo tệp Word |
+| Đã lưu nháp | Dòng giấy tờ có nút "Xem nội dung đã điền"; mẫu mở lại thì điền tiếp được từ chỗ đó |
+| Đã tạo tệp Word | Giữ tệp, ghi rõ tệp tạo trước khi mẫu ngừng dùng, chỉ đối chiếu khi nơi tiếp nhận còn nhận mẫu này |
+| Mở tệp `.hoso` | Mở phần còn lại của hồ sơ, nêu tờ khai chưa mở được; chỉ có tờ khai đó thì báo giữ tệp để mở lại sau |
+
+Mất mạng khác với khoá: trang giữ nội dung, báo kiểm tra kết nối và có nút tải lại tờ khai.
 
 Mỗi nhóm mẫu có một tập lệnh dựng `scripts/forms/<nhóm>/template.py` (Python có lxml): `business` hộ kinh doanh, `civil` hộ tịch,
 `land` xây dựng và giao thông, `residence` cư trú và xuất nhập cảnh, `social` trợ giúp xã hội, người khuyết tật, hộ nghèo. Tệp
 Công báo do `npm run forms:fetch` tải về, không ghi đè tệp đã có. Sau khi sửa khai báo hoặc tập lệnh dựng, chạy lại tập lệnh để
-cập nhật mã băm, dựng ở máy nào cũng ra cùng mã băm, rồi `npm run forms:fill -- <thư mục>` để in thử. `npm run qa:forms` điền trọn từng mẫu trên trình duyệt ở cổng 4181 và kiểm
-tra dữ liệu không rời trang.
+cập nhật mã băm, dựng ở máy nào cũng ra cùng mã băm, rồi `npm run forms:fill -- <thư mục>` để in thử. `npm run qa:forms` điền trọn từng mẫu trên trình duyệt với máy chủ
+riêng ở cổng trống và kiểm tra dữ liệu không rời trang; `npm run qa:forms -- <mẫu>[@<mã thủ tục>][#<bộ mẫu thử>] [<thư mục ảnh>]` chạy một mẫu.
 
 ## 6. Cập nhật
 
@@ -206,7 +229,8 @@ tra dữ liệu không rời trang.
 - **Quan hệ văn bản** (`relations.ts`): lấy từ tên và điều khoản thi hành. Bãi bỏ một phần, hoặc câu không rõ phạm vi, ghi là cần
   kiểm (`CHECK`). Văn bản hợp nhất không sinh quan hệ.
 - **Mở việc rà** (`changes.ts`): mỗi thủ tục có tối đa một việc đang mở do văn bản, phần mới được gộp vào. Văn bản đã có trong căn
-  cứ của thủ tục, hoặc đã nêu trong `issuedBy` của mẫu, thì bỏ qua. Việc đã đóng không mở lại vì cùng một lý do.
+  cứ của thủ tục, hoặc đã nêu trong `issuedBy` của mẫu, thì bỏ qua. Việc đã đóng không mở lại vì cùng một lý do. Mẫu dùng cho cả thủ
+  tục nơi khác thì chỉ mở việc ở thủ tục của phường.
 
 | Tác động | Mức | Hạn |
 | --- | --- | --- |
@@ -215,6 +239,8 @@ tra dữ liệu không rời trang.
 | Căn cứ của thủ tục trong lớp của phường bị sửa đổi, thay thế, bãi bỏ | Rà gấp | 2 ngày làm việc |
 | Sửa đổi văn bản ban hành mẫu, bãi bỏ một phần, chưa rõ ngày hiệu lực | Xác minh | 2 ngày làm việc |
 
+- **Người dân báo sai**: ba lượt báo độc lập cùng một mục của một thủ tục (cùng nơi gửi trong 72 giờ chỉ tính một) mở một việc Rà gấp,
+  hạn 2 ngày làm việc. Kết luận việc này đóng luôn các lượt báo của mục đó.
 - **Khoá mẫu theo việc rà**: tác động mức Khoá hoặc Rà gấp vào văn bản ban hành mẫu chuyển mẫu sang chờ rà soát trong cùng giao dịch
   mở việc rà; người dân thấy lý do thay nút điền từ yêu cầu kế tiếp. Kết luận việc rà không tự mở mẫu: người duyệt mở riêng, chỉ
   khi mọi việc rà chạm mẫu đã có kết luận. Mẫu đã mở lại chỉ ngừng khi có văn bản khác, hoặc khi việc Rà gấp tới ngày hiệu lực.
@@ -228,9 +254,12 @@ Công khai, không đăng nhập, có giới hạn lượt gọi:
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `POST /public/procedures/search` | Kết quả kèm `event`, `clarify`, `confident` |
-| `GET /public/procedures/:id` | Thêm `ward` (nơi nhận, thẻ tóm tắt, ghi chú), `forms`, `upcoming`, `reviewing` |
-| `GET /public/procedures/events` | Việc cần làm |
-| `GET /public/procedures/forms/:id` và `/template` | Khai báo và tệp mẫu đang dùng |
+| `GET /public/procedures/:id` | Bản công bố kèm lớp của phường: `short`, `place`, `placeNote`, `summary`, `reviewing`, `updating`, `replacedBy`, `confuse`, `events` |
+| `GET /public/procedures/events` và `/events/:id` | Các việc cần làm; thủ tục của một việc theo thứ tự làm |
+| `GET /public/procedures/forms/for/:code` | Mẫu ứng với từng dòng giấy tờ của thủ tục, kèm lý do nếu đang khoá |
+| `GET /public/procedures/forms/:id` và `/template` | Khai báo và tệp mẫu đang dùng; mẫu khoá trả 423 |
+| `POST /public/procedures/laws`, `GET /public/procedures/laws/:id` | Tìm và đọc văn bản |
+| `GET /public/procedures/pdf/:hash` và `/attachment/:hash/:đuôi` | Tệp gốc của văn bản |
 | `POST /public/procedures/reports` | Báo nội dung chưa đúng |
 
 Nội bộ, dưới `/procedure-admin`, `JwtAuthGuard` và `RolesGuard`:
@@ -243,16 +272,17 @@ Nội bộ, dưới `/procedure-admin`, `JwtAuthGuard` và `RolesGuard`:
 | `POST wards/:code/publish`, `POST wards/:code/restore` | `procedures:review`; người công bố khác người soạn |
 | `GET reports`, `POST reports/:id/resolve` | `procedures:read` |
 | `POST forms/:id/state` | `procedures:review` |
-| `POST runs`, `POST versions/:id/restore` | Quản trị |
-| `PATCH gaps`, `GET demand` | Văn thư, Trưởng phòng, Lãnh đạo, Quản trị |
+
+Chưa đăng nhập hoặc tài khoản bị khoá trả 401 từ yêu cầu kế tiếp; vai trò thiếu quyền, kể cả Người xem, trả 403. Chưa làm: chạy lấy dữ
+liệu bằng tay, quay lại một bản công bố, ghi chú số văn bản thiếu, thống kê nhu cầu.
 
 ## 8. Màn hình
 
 - **Trang chính** `/thu-tuc`: ô tìm, việc cần làm, thủ tục hay làm. Kết quả hiện nơi nộp ngay trên dòng.
 - **Trang thủ tục**: thẻ tóm tắt đứng đầu; dưới là chọn trường hợp, giấy tờ, tờ khai. Câu hỏi về người đi nộp thay chỉ hiện khi
   người dân chọn "Tôi làm thay người khác".
-- **Trang việc cần làm** `/thu-tuc/viec/:id`: các bước theo thứ tự, mỗi bước một nơi nộp.
-- **Chế độ tại quầy** `?tai-quay`: chữ lớn, in phiếu, xóa phiên sau 3 phút không thao tác.
+- **Trang việc cần làm** `/thu-tuc?viec=<mã>`: các bước theo thứ tự, mỗi bước một nơi nộp.
+- **Chế độ tại quầy** (chữ lớn, in phiếu, xóa phiên sau 3 phút không thao tác): chưa làm.
 - **Rà soát thủ tục** `/admin/ra-soat-thu-tuc` (nội bộ, mã ND-03), thẻ chọn bằng `?muc=`: việc cần rà theo hạn (`id` mở một việc) và
   so từng mục; `to-khai` khoá, mở mẫu; `phuong` nội dung của phường (`ma` mở một thủ tục); `nguon` lần cập nhật và số văn bản thiếu;
   `bao-sai` nội dung người dân báo. Lỗi 409 giữ nguyên phần đang nhập và hiện nút tải lại. Nhu cầu người dân chưa có trên màn hình.
