@@ -1,0 +1,1775 @@
+{
+  "id": "ht-gcnc",
+  "version": "2024-06-06",
+  "title": "Tờ khai ghi vào Sổ hộ tịch việc nuôi con nuôi",
+  "number": "Tờ khai số 11",
+  "issuedBy": {
+    "code": "04/2024/TT-BTP",
+    "annex": "Phụ lục 5",
+    "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-04-2024-tt-btp-42054.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRhIoshbSM3VdEUWXXBZwz9zu3KfDTiY5ocHP975ifHg1psDU2Hu1pRraKHbuG6OYGzsjhZQeult9J-F4S1ssx-A~~&file_name=2024_739+%2b+740_04-2024-TT-BTP.doc",
+    "date": "2024-06-06"
+  },
+  "validFrom": "2024-06-06",
+  "validTo": null,
+  "files": {
+    "source": "38b9f69f6a47a71415ec7c464b53eb2f247b708a11fa7f14e8681bf5a180b255",
+    "template": "5027aa9d030b3df45ffdcc6b8bcf33d5809f11ff62f0e9945cd869a94cec8db7"
+  },
+  "uses": [
+    {
+      "procedure": "2.000547",
+      "title": "Thủ tục ghi vào Sổ hộ tịch việc hộ tịch khác của công dân Việt Nam đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài (khai sinh; giám hộ; nhận cha, mẹ, con; xác định cha, mẹ, con; nuôi con nuôi; khai tử; thay đổi hộ tịch)",
+      "row": "- Tờ khai ghi vào Sổ hộ tịch việc khai sinh/Tờ khai ghi vào Sổ hộ tịch việc khai tử/Tờ khai ghi vào Sổ hộ tịch việc nuôi con nuôi/ Tờ khai ghi vào Sổ hộ tịch việc giám hộ, nhận cha, mẹ, con/Tờ khai ghi vào Sổ hộ tịch các việc hộ tịch khác theo mẫu (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp);",
+      "option": "Nuôi con nuôi"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người yêu cầu",
+      "card": true,
+      "primary": true,
+      "scope": "civil"
+    },
+    {
+      "key": "child",
+      "label": "Con nuôi",
+      "card": true,
+      "share": {
+        "when": {
+          "eq": [
+            "asker",
+            "Con nuôi"
+          ]
+        },
+        "fields": {
+          "childName": "selfName",
+          "childDate": "selfDate",
+          "childPaper": "selfPaper",
+          "childId": "selfId",
+          "childPaperName": "selfPaperName",
+          "childNumber": "selfNumber",
+          "childIssued": "selfIssued",
+          "childPlace": "selfPlace",
+          "childHome": "selfHome"
+        }
+      },
+      "scope": "civilGender"
+    },
+    {
+      "key": "mother",
+      "label": "Mẹ nuôi",
+      "card": true,
+      "share": {
+        "when": {
+          "eq": [
+            "asker",
+            "Mẹ nuôi"
+          ]
+        },
+        "fields": {
+          "motherName": "selfName",
+          "motherDate": "selfDate",
+          "motherPaper": "selfPaper",
+          "motherId": "selfId",
+          "motherPaperName": "selfPaperName",
+          "motherNumber": "selfNumber",
+          "motherIssued": "selfIssued",
+          "motherPlace": "selfPlace",
+          "motherHome": "selfHome"
+        }
+      },
+      "scope": "civil"
+    },
+    {
+      "key": "father",
+      "label": "Cha nuôi",
+      "card": true,
+      "share": {
+        "when": {
+          "eq": [
+            "asker",
+            "Cha nuôi"
+          ]
+        },
+        "fields": {
+          "fatherName": "selfName",
+          "fatherDate": "selfDate",
+          "fatherPaper": "selfPaper",
+          "fatherId": "selfId",
+          "fatherPaperName": "selfPaperName",
+          "fatherNumber": "selfNumber",
+          "fatherIssued": "selfIssued",
+          "fatherPlace": "selfPlace",
+          "fatherHome": "selfHome"
+        }
+      },
+      "scope": "civil"
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Việc đề nghị ghi vào sổ",
+      "note": "Dùng khi việc nuôi con nuôi đã được giải quyết tại cơ quan của nước ngoài.",
+      "fields": [
+        {
+          "key": "asker",
+          "label": "Người yêu cầu là ai?",
+          "kind": "choice",
+          "choices": [
+            "Mẹ nuôi",
+            "Cha nuôi",
+            "Con nuôi",
+            "Người khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "hasMother",
+          "label": "Có mẹ nuôi không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "not": {
+              "eq": [
+                "asker",
+                "Mẹ nuôi"
+              ]
+            }
+          },
+          "hint": "Chỉ có cha nuôi thì chọn Không."
+        },
+        {
+          "key": "hasFather",
+          "label": "Có cha nuôi không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "not": {
+              "eq": [
+                "asker",
+                "Cha nuôi"
+              ]
+            }
+          },
+          "hint": "Chỉ có mẹ nuôi thì chọn Không."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Người yêu cầu",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "selfPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "selfNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "selfIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "selfPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "child",
+      "title": "Con nuôi",
+      "person": "child",
+      "fields": [
+        {
+          "key": "childName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true,
+          "hint": "Ghi như giấy tờ nuôi con nuôi do nước ngoài cấp."
+        },
+        {
+          "key": "childDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "childPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Giấy khai sinh",
+            "Hộ chiếu",
+            "Giấy tờ khác",
+            "Chưa có giấy tờ"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "childId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "childPaper",
+                [
+                  "Giấy khai sinh",
+                  "Hộ chiếu",
+                  "Giấy tờ khác",
+                  "Chưa có giấy tờ"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "childPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "childPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "childNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "childPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "childBook",
+          "label": "Quyển số",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "childPaper",
+              "Giấy khai sinh"
+            ]
+          },
+          "hint": "Để trống nếu giấy không ghi."
+        },
+        {
+          "key": "childIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "childPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Chưa có giấy tờ"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "childPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "childPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Chưa có giấy tờ"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "childGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true,
+          "when": {
+            "in": [
+              "childPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "childNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "childPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "childEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "in": [
+              "childNation",
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
+            ]
+          },
+          "when": {
+            "in": [
+              "childPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "childHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "childPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi thường trú, có tên nước nếu ở nước ngoài."
+        }
+      ]
+    },
+    {
+      "id": "mother",
+      "title": "Mẹ nuôi",
+      "when": {
+        "not": {
+          "eq": [
+            "hasMother",
+            "Không"
+          ]
+        }
+      },
+      "person": "mother",
+      "fields": [
+        {
+          "key": "motherName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "motherDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": {
+            "not": {
+              "eq": [
+                "motherPaper",
+                "Không có hoặc không rõ"
+              ]
+            }
+          },
+          "partial": true,
+          "hint": "Không nhớ ngày thì ghi năm."
+        },
+        {
+          "key": "motherPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác",
+            "Không có hoặc không rõ"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú. Không còn giấy tờ thì chọn Không có hoặc không rõ."
+        },
+        {
+          "key": "motherId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "motherPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác",
+                  "Không có hoặc không rõ"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "motherPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "motherPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Chứng minh nhân dân cũ hoặc Thẻ thường trú."
+        },
+        {
+          "key": "motherNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "motherPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "motherIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "motherPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Không có hoặc không rõ"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "motherPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "motherPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Không có hoặc không rõ"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "motherNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": {
+            "not": {
+              "eq": [
+                "motherPaper",
+                "Không có hoặc không rõ"
+              ]
+            }
+          },
+          "when": {
+            "in": [
+              "motherPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "motherEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "all": [
+              {
+                "in": [
+                  "motherNation",
+                  [
+                    "Việt Nam",
+                    "Việt nam",
+                    "việt nam",
+                    "VIỆT NAM",
+                    "Viet Nam",
+                    "VN"
+                  ]
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "motherPaper",
+                    "Không có hoặc không rõ"
+                  ]
+                }
+              }
+            ]
+          },
+          "when": {
+            "in": [
+              "motherPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "motherHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": {
+            "not": {
+              "eq": [
+                "motherPaper",
+                "Không có hoặc không rõ"
+              ]
+            }
+          },
+          "when": {
+            "in": [
+              "motherPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi thường trú, có tên nước nếu ở nước ngoài. Đã chết thì để trống."
+        }
+      ]
+    },
+    {
+      "id": "father",
+      "title": "Cha nuôi",
+      "when": {
+        "not": {
+          "eq": [
+            "hasFather",
+            "Không"
+          ]
+        }
+      },
+      "person": "father",
+      "fields": [
+        {
+          "key": "fatherName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "fatherDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": {
+            "not": {
+              "eq": [
+                "fatherPaper",
+                "Không có hoặc không rõ"
+              ]
+            }
+          },
+          "partial": true,
+          "hint": "Không nhớ ngày thì ghi năm."
+        },
+        {
+          "key": "fatherPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác",
+            "Không có hoặc không rõ"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú. Không còn giấy tờ thì chọn Không có hoặc không rõ."
+        },
+        {
+          "key": "fatherId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "fatherPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác",
+                  "Không có hoặc không rõ"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "fatherPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "fatherPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Chứng minh nhân dân cũ hoặc Thẻ thường trú."
+        },
+        {
+          "key": "fatherNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "fatherPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "fatherIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "fatherPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Không có hoặc không rõ"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "fatherPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "fatherPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Không có hoặc không rõ"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "fatherNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": {
+            "not": {
+              "eq": [
+                "fatherPaper",
+                "Không có hoặc không rõ"
+              ]
+            }
+          },
+          "when": {
+            "in": [
+              "fatherPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "fatherEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "all": [
+              {
+                "in": [
+                  "fatherNation",
+                  [
+                    "Việt Nam",
+                    "Việt nam",
+                    "việt nam",
+                    "VIỆT NAM",
+                    "Viet Nam",
+                    "VN"
+                  ]
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "fatherPaper",
+                    "Không có hoặc không rõ"
+                  ]
+                }
+              }
+            ]
+          },
+          "when": {
+            "in": [
+              "fatherPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "fatherHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": {
+            "not": {
+              "eq": [
+                "fatherPaper",
+                "Không có hoặc không rõ"
+              ]
+            }
+          },
+          "when": {
+            "in": [
+              "fatherPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Không có hoặc không rõ"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi thường trú, có tên nước nếu ở nước ngoài. Đã chết thì để trống."
+        }
+      ]
+    },
+    {
+      "id": "decree",
+      "title": "Giấy tờ nuôi con nuôi do nước ngoài cấp",
+      "fields": [
+        {
+          "key": "decree",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi theo bản dịch tiếng Việt, ví dụ Quyết định nuôi con nuôi."
+        },
+        {
+          "key": "decreeNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "hint": "Để trống nếu giấy tờ không ghi số."
+        },
+        {
+          "key": "decreeDate",
+          "label": "Ngày cấp",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "decreeBy",
+          "label": "Cơ quan nước ngoài đã giải quyết việc nuôi con nuôi",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên cơ quan và tên nước."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người yêu cầu ký và ghi rõ họ, chữ đệm, tên trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "copy",
+          "label": "Có xin cấp bản sao trích lục không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "copyCount",
+          "label": "Số lượng bản sao",
+          "kind": "count",
+          "required": true,
+          "when": {
+            "eq": [
+              "copy",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "selfIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "selfIssued",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "childIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "childIssued",
+            "childDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "motherIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "motherIssued",
+            "motherDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "fatherIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "fatherIssued",
+            "fatherDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "hasFather",
+      "unless": {
+        "not": {
+          "all": [
+            {
+              "eq": [
+                "hasMother",
+                "Không"
+              ]
+            },
+            {
+              "eq": [
+                "hasFather",
+                "Không"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Phải có mẹ nuôi hoặc cha nuôi."
+    },
+    {
+      "field": "childDate",
+      "when": {
+        "all": [
+          {
+            "not": {
+              "eq": [
+                "asker",
+                "Con nuôi"
+              ]
+            }
+          },
+          {
+            "filled": "motherDate"
+          },
+          {
+            "filled": "childDate"
+          }
+        ]
+      },
+      "unless": {
+        "before": [
+          "motherDate",
+          "childDate"
+        ]
+      },
+      "message": "Ngày sinh của con nuôi phải sau ngày sinh của mẹ nuôi."
+    },
+    {
+      "field": "childDate",
+      "when": {
+        "all": [
+          {
+            "not": {
+              "eq": [
+                "asker",
+                "Con nuôi"
+              ]
+            }
+          },
+          {
+            "filled": "fatherDate"
+          },
+          {
+            "filled": "childDate"
+          }
+        ]
+      },
+      "unless": {
+        "before": [
+          "fatherDate",
+          "childDate"
+        ]
+      },
+      "message": "Ngày sinh của con nuôi phải sau ngày sinh của cha nuôi."
+    },
+    {
+      "field": "motherDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "asker",
+              "Con nuôi"
+            ]
+          },
+          {
+            "filled": "motherDate"
+          },
+          {
+            "filled": "childDate"
+          }
+        ]
+      },
+      "unless": {
+        "before": [
+          "motherDate",
+          "childDate"
+        ]
+      },
+      "message": "Ngày sinh của mẹ nuôi phải trước ngày sinh của con nuôi."
+    },
+    {
+      "field": "fatherDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "asker",
+              "Con nuôi"
+            ]
+          },
+          {
+            "filled": "fatherDate"
+          },
+          {
+            "filled": "childDate"
+          }
+        ]
+      },
+      "unless": {
+        "before": [
+          "fatherDate",
+          "childDate"
+        ]
+      },
+      "message": "Ngày sinh của cha nuôi phải trước ngày sinh của con nuôi."
+    },
+    {
+      "field": "selfDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "asker",
+              "Con nuôi"
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
+    },
+    {
+      "field": "decreeDate",
+      "unless": {
+        "not": {
+          "before": [
+            "decreeDate",
+            "childDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh của con nuôi."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "decreeDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày cấp giấy tờ."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency"
+    },
+    "selfName": {
+      "text": "selfName"
+    },
+    "selfDate": {
+      "date": "selfDate"
+    },
+    "selfHome": {
+      "text": "selfHome"
+    },
+    "selfPaper": {
+      "join": [
+        {
+          "text": "selfPaper",
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "selfPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "selfId"
+        },
+        {
+          "text": "selfNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "selfPlace"
+            }
+          ],
+          "when": {
+            "filled": "selfPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "selfIssued"
+            }
+          ],
+          "when": {
+            "filled": "selfIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "selfPaper"
+      }
+    },
+    "childName": {
+      "text": "childName"
+    },
+    "childDate": {
+      "date": "childDate"
+    },
+    "childHome": {
+      "text": "childHome"
+    },
+    "childPaper": {
+      "join": [
+        {
+          "text": "childPaper",
+          "when": {
+            "in": [
+              "childPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "childPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "childPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "childPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "childId"
+        },
+        {
+          "text": "childNumber"
+        },
+        {
+          "join": [
+            ", quyển số ",
+            {
+              "text": "childBook"
+            }
+          ],
+          "when": {
+            "filled": "childBook"
+          }
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "childPlace"
+            }
+          ],
+          "when": {
+            "filled": "childPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "childIssued"
+            }
+          ],
+          "when": {
+            "filled": "childIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "childPaper"
+      }
+    },
+    "childGender": {
+      "text": "childGender"
+    },
+    "childEthnic": {
+      "text": "childEthnic"
+    },
+    "childNation": {
+      "text": "childNation"
+    },
+    "motherName": {
+      "text": "motherName"
+    },
+    "motherDate": {
+      "date": "motherDate",
+      "blank": "................."
+    },
+    "motherHome": {
+      "text": "motherHome"
+    },
+    "motherPaper": {
+      "join": [
+        {
+          "text": "motherPaper",
+          "when": {
+            "in": [
+              "motherPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "motherPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "motherPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "motherPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "motherId"
+        },
+        {
+          "text": "motherNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "motherPlace"
+            }
+          ],
+          "when": {
+            "filled": "motherPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "motherIssued"
+            }
+          ],
+          "when": {
+            "filled": "motherIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "motherPaper"
+      }
+    },
+    "motherEthnic": {
+      "text": "motherEthnic",
+      "blank": "................"
+    },
+    "motherNation": {
+      "text": "motherNation"
+    },
+    "fatherName": {
+      "text": "fatherName"
+    },
+    "fatherDate": {
+      "date": "fatherDate",
+      "blank": ".................."
+    },
+    "fatherHome": {
+      "text": "fatherHome"
+    },
+    "fatherPaper": {
+      "join": [
+        {
+          "text": "fatherPaper",
+          "when": {
+            "in": [
+              "fatherPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "fatherPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "fatherPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "fatherPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "fatherId"
+        },
+        {
+          "text": "fatherNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "fatherPlace"
+            }
+          ],
+          "when": {
+            "filled": "fatherPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "fatherIssued"
+            }
+          ],
+          "when": {
+            "filled": "fatherIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "fatherPaper"
+      }
+    },
+    "fatherEthnic": {
+      "text": "fatherEthnic",
+      "blank": "..........."
+    },
+    "fatherNation": {
+      "text": "fatherNation"
+    },
+    "decree": {
+      "text": "decree"
+    },
+    "decreeNumber": {
+      "text": "decreeNumber",
+      "blank": "..........................."
+    },
+    "decreeBy": {
+      "text": "decreeBy"
+    },
+    "decreeDay": {
+      "datePart": [
+        "decreeDate",
+        "day"
+      ],
+      "blank": "........."
+    },
+    "decreeMonth": {
+      "datePart": [
+        "decreeDate",
+        "month"
+      ],
+      "blank": "..........."
+    },
+    "decreeYear": {
+      "datePart": [
+        "decreeDate",
+        "year"
+      ],
+      "blank": "................."
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "........."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "......."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "......."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "....."
+    },
+    "copyYes": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyNo": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyCount": {
+      "text": "copyCount",
+      "blank": "......."
+    }
+  }
+}
