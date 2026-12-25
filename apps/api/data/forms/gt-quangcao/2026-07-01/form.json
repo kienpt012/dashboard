@@ -15,7 +15,7 @@
   "validTo": null,
   "files": {
     "source": "fcdce140ea6127ef4092756491b479e941af3a2124b79f63ca776df95a4b4f4b",
-    "template": "da3d69c2e4a99abc6c12330012b684807046c63d919a1132dca8a5ee36bf2dc2"
+    "template": "1173e1aeb6c5865c2b3adf4cc33a3be7a031346fab42688f45e0b2499d227e82"
   },
   "uses": [
     {
@@ -277,11 +277,11 @@
     {
       "id": "papers",
       "title": "Tài liệu kèm theo",
-      "note": "Tài liệu theo quy định gồm thuyết minh thiết kế, vị trí lắp đặt và các bản vẽ thiết kế. Biển quảng cáo trong hành lang an toàn đường bộ thì thêm phương án thi công (khoản 1 Điều 17 Nghị định số 165/2024/NĐ-CP, được sửa đổi tại Điều 7 Nghị định số 241/2026/NĐ-CP).",
+      "note": "Tài liệu theo quy định gồm thuyết minh thiết kế, vị trí lắp đặt và các bản vẽ thiết kế. Biển quảng cáo trong hành lang an toàn đường bộ thì thêm phương án thi công; lắp vào cầu, hầm thì thêm kết quả tính toán khả năng chịu lực (khoản 1 Điều 17 Nghị định số 165/2024/NĐ-CP, được sửa đổi tại Điều 7 Nghị định số 241/2026/NĐ-CP).",
       "fields": [
         {
           "key": "corridor",
-          "label": "Biển đặt trong hành lang an toàn đường bộ?",
+          "label": "Đặt trong hành lang an toàn đường bộ?",
           "kind": "choice",
           "choices": [
             "Có",
@@ -293,7 +293,25 @@
               "work",
               "Biển quảng cáo"
             ]
-          }
+          },
+          "hint": "Dải đất dọc hai bên đường, ở đô thị tính đến chỉ giới đường đỏ (Điều 15 Luật Đường bộ)."
+        },
+        {
+          "key": "bearing",
+          "label": "Có lắp vào cầu, hầm không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "side",
+              "Trong công trình đường bộ"
+            ]
+          },
+          "hint": "Kể cả bộ phận chịu lực khác của đường."
         },
         {
           "key": "docs",
@@ -894,6 +912,27 @@
             "eq": [
               "docs",
               "Đủ tài liệu theo quy định"
+            ]
+          }
+        },
+        {
+          "join": [
+            "; kết quả tính toán bảo đảm khả năng chịu lực của kết cấu khi lắp đặt"
+          ],
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "docs",
+                  "Đủ tài liệu theo quy định"
+                ]
+              },
+              {
+                "eq": [
+                  "bearing",
+                  "Có"
+                ]
+              }
             ]
           }
         },
