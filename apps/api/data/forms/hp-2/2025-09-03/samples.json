@@ -1,0 +1,45 @@
+[
+  {
+    "writer": "Cha hoặc mẹ",
+    "selfName": "Nguyễn Thị Mẹ Thử",
+    "selfId": "000000000801",
+    "childName": "Trần Văn Bé Mẫu",
+    "className": "Lá 1",
+    "school": "Trường Mầm non tư thục Thử Nghiệm",
+    "group": "Cha, mẹ hoặc ông, bà thuộc hộ nghèo",
+    "agency": "Trường Mầm non tư thục Thử Nghiệm",
+    "signPlace": "Lái Thiêu",
+    "signDate": "2026-12-20"
+  },
+  {
+    "writer": "Học sinh, học viên",
+    "selfName": "Lê Thị Học Sinh",
+    "selfId": "000000000802",
+    "className": "9A3",
+    "school": "Trường Trung học cơ sở tư thục Thử Nghiệm",
+    "group": "Mồ côi cả cha và mẹ",
+    "agency": "Trường Trung học cơ sở tư thục Thử Nghiệm"
+  },
+  {
+    "writer": "Người giám hộ",
+    "selfName": "Phạm Văn Giám Hộ",
+    "selfId": "000000000803",
+    "childName": "Phạm Thị Cháu Thử",
+    "className": "2B",
+    "school": "Trường Tiểu học Thử Nghiệm, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "group": "Thường trú và học ở thôn, xã đặc biệt khó khăn",
+    "agency": "Trường Tiểu học Thử Nghiệm",
+    "signDate": "2026-12-22"
+  },
+  {
+    "writer": "Cha hoặc mẹ",
+    "selfName": "Võ Văn Cha Mẫu",
+    "selfId": "000000000804",
+    "childName": "Võ Minh Em Mẫu",
+    "className": "7/2",
+    "school": "Trung tâm Giáo dục thường xuyên Thử Nghiệm",
+    "group": "Người khuyết tật",
+    "agency": "Trung tâm Giáo dục thường xuyên Thử Nghiệm",
+    "signPlace": "Thành phố Hồ Chí Minh"
+  }
+]
