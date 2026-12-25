@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "36c549ea37c47f0b5735c0a47a2c1c2565ee3fe835318e241d19fd4a2ae04b69",
-    "template": "fc42f28f31346a4e7e345b934e827de2db35b679aebd0ac46074d9886ac822e6"
+    "template": "3b5ab3ef322d86005b3913581688c456cac1ae046268389a5b09227132544901"
   },
   "uses": [
     {
@@ -92,7 +92,7 @@
             "Giấy tờ khác"
           ],
           "required": true,
-          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+          "hint": "Có số định danh 12 số và ngày sinh đủ ngày, tháng, năm thì không phải khai nơi cư trú."
         },
         {
           "key": "selfId",
@@ -177,12 +177,22 @@
           "kind": "address",
           "required": true,
           "when": {
-            "in": [
-              "selfPaper",
-              [
-                "Hộ chiếu",
-                "Giấy tờ khác"
-              ]
+            "any": [
+              {
+                "in": [
+                  "selfPaper",
+                  [
+                    "Hộ chiếu",
+                    "Giấy tờ khác"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "selfDate",
+                  "selfDate"
+                ]
+              }
             ]
           },
           "wide": true,
@@ -222,7 +232,7 @@
             "Không có hoặc không rõ"
           ],
           "required": true,
-          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú. Không còn giấy tờ thì chọn Không có hoặc không rõ."
+          "hint": "Có số định danh 12 số và ngày sinh đủ ngày, tháng, năm thì không phải khai nơi cư trú. Không còn giấy tờ thì chọn Không có hoặc không rõ."
         },
         {
           "key": "deadId",
@@ -254,7 +264,7 @@
               "Giấy tờ khác"
             ]
           },
-          "hint": "Ví dụ Thẻ thường trú."
+          "hint": "Ví dụ Chứng minh nhân dân cũ hoặc Thẻ thường trú."
         },
         {
           "key": "deadNumber",
@@ -328,14 +338,24 @@
           ],
           "required": true,
           "when": {
-            "in": [
-              "deadPaper",
-              [
-                "Giấy khai sinh",
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "any": [
+              {
+                "in": [
+                  "deadPaper",
+                  [
+                    "Giấy khai sinh",
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "deadDate",
+                  "deadDate"
+                ]
+              }
             ]
           }
         },
@@ -345,14 +365,24 @@
           "kind": "text",
           "required": true,
           "when": {
-            "in": [
-              "deadPaper",
-              [
-                "Giấy khai sinh",
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "any": [
+              {
+                "in": [
+                  "deadPaper",
+                  [
+                    "Giấy khai sinh",
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "deadDate",
+                  "deadDate"
+                ]
+              }
             ]
           },
           "hint": "Ví dụ Việt Nam."
@@ -362,20 +392,37 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "deadNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "when": {
-            "in": [
-              "deadPaper",
-              [
-                "Giấy khai sinh",
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "any": [
+              {
+                "in": [
+                  "deadPaper",
+                  [
+                    "Giấy khai sinh",
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "deadDate",
+                  "deadDate"
+                ]
+              }
             ]
           },
           "hint": "Người nước ngoài để trống."
@@ -386,14 +433,24 @@
           "kind": "address",
           "required": true,
           "when": {
-            "in": [
-              "deadPaper",
-              [
-                "Giấy khai sinh",
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "any": [
+              {
+                "in": [
+                  "deadPaper",
+                  [
+                    "Giấy khai sinh",
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "deadDate",
+                  "deadDate"
+                ]
+              }
             ]
           },
           "wide": true,
@@ -415,19 +472,105 @@
         {
           "key": "deathHour",
           "label": "Chết lúc mấy giờ?",
-          "kind": "count",
-          "allowZero": true,
-          "hint": "Ghi từ 0 đến 23. Để trống nếu không rõ."
+          "kind": "choice",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23"
+          ],
+          "hint": "Để trống nếu không rõ."
         },
         {
           "key": "deathMinute",
           "label": "Phút",
-          "kind": "count",
+          "kind": "choice",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46",
+            "47",
+            "48",
+            "49",
+            "50",
+            "51",
+            "52",
+            "53",
+            "54",
+            "55",
+            "56",
+            "57",
+            "58",
+            "59"
+          ],
           "when": {
             "filled": "deathHour"
           },
-          "allowZero": true,
-          "hint": "Ghi từ 0 đến 59. Để trống nếu không rõ."
+          "hint": "Để trống nếu không rõ."
         },
         {
           "key": "deathPlace",
@@ -612,6 +755,14 @@
     },
     {
       "field": "deadIssued",
+      "when": {
+        "not": {
+          "eq": [
+            "deadPaper",
+            "Giấy khai sinh"
+          ]
+        }
+      },
       "unless": {
         "not": {
           "before": [
@@ -621,30 +772,6 @@
         }
       },
       "message": "Ngày cấp giấy tờ không được sau ngày chết."
-    },
-    {
-      "field": "deathHour",
-      "unless": {
-        "not": {
-          "atLeast": [
-            "deathHour",
-            24
-          ]
-        }
-      },
-      "message": "Giờ ghi từ 0 đến 23."
-    },
-    {
-      "field": "deathMinute",
-      "unless": {
-        "not": {
-          "atLeast": [
-            "deathMinute",
-            60
-          ]
-        }
-      },
-      "message": "Phút ghi từ 0 đến 59."
     },
     {
       "field": "noticeDate",
