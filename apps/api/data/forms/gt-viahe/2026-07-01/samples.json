@@ -64,5 +64,25 @@
     "toDate": "2027-01-15",
     "receive": "Nhận trực tiếp",
     "agency": "Ủy ban nhân dân phường Lái Thiêu"
+  },
+  {
+    "who": "Cá nhân",
+    "selfName": "Lê Thị Tang Gia",
+    "selfId": "000000000604",
+    "selfHome": "30 đường Thử Nghiệm, khu phố Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "selfPhone": "0900000604",
+    "part": "Lòng đường và vỉa hè",
+    "street": "Thử Nghiệm",
+    "extent": "trước nhà số 30, dài 12 m, rộng 2 m vỉa hè và 1,5 m lòng đường",
+    "area": "phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "purpose": "Tổ chức tang lễ",
+    "purposeDetail": "dựng rạp, để xe của khách viếng",
+    "fromDate": "2026-12-24",
+    "toDate": "2026-12-27",
+    "toHour": "12 giờ",
+    "receive": "Nhận trực tiếp",
+    "agency": "Ủy ban nhân dân phường Lái Thiêu",
+    "signPlace": "Lái Thiêu",
+    "signDate": "2026-12-24"
   }
 ]

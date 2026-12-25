@@ -224,6 +224,15 @@ def decree(mark, node):
                 break
 
 
+def face(*nodes):
+    """Chữ đã có thẻ nghiêng thì ghi tên phông thường, máy không có phông "Times New Roman Italic" vẫn hiện đúng."""
+    for node in nodes:
+        for fonts in node.iter(W + 'rFonts'):
+            for key, name in fonts.attrib.items():
+                if name == 'Times New Roman Italic':
+                    fonts.set(key, 'Times New Roman')
+
+
 def closing(mark, table):
     """Nơi nhận, chức vụ và họ tên người ký."""
     line = table.find(W + 'tr')
@@ -270,8 +279,10 @@ def pavement(mark, at):
         check(at(index), key)
     end(at(814), 'postAddress')
     closing(mark, at(816))
-    follow(at(814))
+    # Ô vuông đặt theo vị trí của đoạn, cả nhóm nằm trên một trang.
+    follow(*[at(i) for i in range(810, 815)])
     together(at(814))
+    face(at(798))
     drop(*[at(i) for i in (817, 815, 797)])
 
 
@@ -354,6 +365,7 @@ def junction(mark, at):
     mark.dots(at(1075), 'docs')
     tidy(*[at(i) for i in (1066, 1073, 1074, 1075)])
     reply(mark, at, 1076, 1077, 1078, [1080, 1081, 1082], 1083, 1085)
+    face(*[at(i) for i in range(1069, 1073)])
     drop(*[at(i) for i in [1114, 1113, *range(1100, 1085, -1), 1084]])
 
 
