@@ -44,6 +44,7 @@
     "selfId": "000000000703",
     "selfIssued": "2021-11-20",
     "selfPlace": "Cục Cảnh sát QLHC về TTXH",
+    "selfHome": "12 đường Thử Nghiệm, khu phố Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
     "childGender": "Nam",
     "childNation": "Việt Nam",
     "childEthnic": "Kinh",
@@ -122,6 +123,28 @@
     "married": "Chưa đăng ký",
     "agency": "UBND phường Lái Thiêu",
     "signPlace": "Lái Thiêu",
+    "signDate": "2026-12-20"
+  },
+  {
+    "asker": "Người khác",
+    "relation": "Người đang tạm thời nuôi dưỡng",
+    "hasMother": "Không",
+    "hasFather": "Không",
+    "selfName": "Đỗ Thị Nuôi Dưỡng",
+    "selfDate": "1979-05-20",
+    "selfPaper": "Thẻ căn cước",
+    "selfId": "000000000708",
+    "selfIssued": "2024-11-12",
+    "selfPlace": "Bộ Công an",
+    "childName": "Đỗ Văn Bé Mới",
+    "childDate": "2026-12-01",
+    "childGender": "Nam",
+    "childNation": "Việt Nam",
+    "birthPlace": "Phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "homeTown": "Phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "agency": "UBND phường Lái Thiêu",
+    "copy": "Có",
+    "copyCount": "1",
     "signDate": "2026-12-20"
   }
 ]

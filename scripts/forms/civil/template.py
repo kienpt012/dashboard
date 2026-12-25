@@ -38,6 +38,8 @@ def leaders(node, *keys, stops=(), right=RIGHT):
         rest.text = item.text[cut:]
         item.text = item.text[:cut]
         item.addnext(rest)
+    # Mục dài nhiều dòng không bị ngắt đôi giữa hai trang.
+    first(node, 'keepLines')
     values = iter(keys)
     before = ''
     tabs = node.find(W + 'pPr/' + W + 'tabs')
@@ -62,6 +64,14 @@ def leaders(node, *keys, stops=(), right=RIGHT):
             item.getnext().addnext(after)
     if next(values, None) is not None:
         raise ValueError('Thiếu chỗ trống')
+
+
+def fonts(lines):
+    """Vài đoạn của mẫu gốc ghi tên kiểu chữ thay cho tên phông, máy không có tên đó sẽ hiện sang phông khác."""
+    for node in [n for line in lines for n in line.iter(W + 'rFonts')]:
+        for name, value in node.items():
+            if value == 'Times New Roman Italic':
+                node.set(name, 'Times New Roman')
 
 
 def first(p, name, value=None):
@@ -449,6 +459,8 @@ def birth(mark, lines):
     gather(wedding)
     mark.dots(wedding, 'certNumber', 'certBook', *date('cert'), 'certPlace')
     first(wedding, 'keepLines')
+    # Hàng chấm cuối không ngắt được, dóng đều hai lề thì dòng trên bị giãn chữ.
+    first(wedding, 'jc', {'val': 'left'})
     placed(mark, lines[33])
     copies(mark, lines[34])
     closing(lines[30:35], lines[36:48])
@@ -616,11 +628,16 @@ def main():
     ]:
         if len(sys.argv) > 1 and form not in sys.argv[1:]:
             continue
+
+        def mark(marker, at, fill=fill, span=range(start, stop)):
+            lines = [at(i) for i in span]
+            fill(Sheet(marker.blanks), lines)
+            fonts(lines)
+
         with TemporaryDirectory() as folder:
             target = Path(folder) / name
             digest = prepare(Path(__file__).with_name(name), digest, target, number, start, stop)
-            build(form, VERSION, target, digest, start, stop, title,
-                  lambda marker, at, fill=fill: fill(Sheet(marker.blanks), [at(i) for i in range(start, stop)]))
+            build(form, VERSION, target, digest, start, stop, title, mark)
 
 
 if __name__ == '__main__':

@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "2edebf4e5e4bc87bf5e4fe4b85cd4569f04001a03d47545f983246f808406014",
-    "template": "b612465bfe7630d8634c0544f9e3ca4c5fd3e88e41c0ea0b751e887f75a57221"
+    "template": "d5535f91579ebefd8b4328fb6c1252e5dc0eded219d92856e027cd57f9495d8c"
   },
   "uses": [
     {
@@ -231,7 +231,7 @@
             "Giấy tờ khác"
           ],
           "required": true,
-          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+          "hint": "Có số định danh 12 số và ngày sinh đủ ngày, tháng, năm thì không phải khai nơi cư trú."
         },
         {
           "key": "selfId",
@@ -316,12 +316,22 @@
           "kind": "address",
           "required": true,
           "when": {
-            "in": [
-              "selfPaper",
-              [
-                "Hộ chiếu",
-                "Giấy tờ khác"
-              ]
+            "any": [
+              {
+                "in": [
+                  "selfPaper",
+                  [
+                    "Hộ chiếu",
+                    "Giấy tờ khác"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "selfDate",
+                  "selfDate"
+                ]
+              }
             ]
           },
           "wide": true,
@@ -370,12 +380,41 @@
           "label": "Dân tộc",
           "kind": "text",
           "required": {
-            "eq": [
-              "childNation",
-              "Việt Nam"
+            "all": [
+              {
+                "in": [
+                  "childNation",
+                  [
+                    "Việt Nam",
+                    "Việt nam",
+                    "việt nam",
+                    "VIỆT NAM",
+                    "Viet Nam",
+                    "VN"
+                  ]
+                ]
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "eq": [
+                        "hasMother",
+                        "Không"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "hasFather",
+                        "Không"
+                      ]
+                    }
+                  ]
+                }
+              }
             ]
           },
-          "hint": "Theo dân tộc của cha hoặc mẹ. Người nước ngoài để trống."
+          "hint": "Theo dân tộc của cha hoặc mẹ. Người nước ngoài, trẻ chưa xác định được cha, mẹ có thể để trống."
         },
         {
           "key": "birthPlace",
@@ -390,13 +429,20 @@
           "label": "Quê quán",
           "kind": "text",
           "required": {
-            "eq": [
+            "in": [
               "childNation",
-              "Việt Nam"
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
             ]
           },
           "wide": true,
-          "hint": "Theo quê quán của cha hoặc mẹ. Ghi tên xã, phường, tỉnh, thành phố."
+          "hint": "Theo quê quán của cha hoặc mẹ, chưa xác định được cha, mẹ thì theo nơi sinh. Ghi tên xã, phường, tỉnh, thành phố."
         }
       ]
     },
@@ -447,7 +493,7 @@
             "Không có hoặc không rõ"
           ],
           "required": true,
-          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú. Không còn giấy tờ thì chọn Không có hoặc không rõ."
+          "hint": "Có số định danh 12 số và ngày sinh đủ ngày, tháng, năm thì không phải khai nơi cư trú. Không còn giấy tờ thì chọn Không có hoặc không rõ."
         },
         {
           "key": "motherId",
@@ -478,7 +524,7 @@
               "Giấy tờ khác"
             ]
           },
-          "hint": "Ví dụ Thẻ thường trú."
+          "hint": "Ví dụ Chứng minh nhân dân cũ hoặc Thẻ thường trú."
         },
         {
           "key": "motherNumber",
@@ -542,13 +588,23 @@
             }
           },
           "when": {
-            "in": [
-              "motherPaper",
-              [
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "any": [
+              {
+                "in": [
+                  "motherPaper",
+                  [
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "motherDate",
+                  "motherDate"
+                ]
+              }
             ]
           },
           "hint": "Ví dụ Việt Nam."
@@ -560,9 +616,16 @@
           "required": {
             "all": [
               {
-                "eq": [
+                "in": [
                   "motherNation",
-                  "Việt Nam"
+                  [
+                    "Việt Nam",
+                    "Việt nam",
+                    "việt nam",
+                    "VIỆT NAM",
+                    "Viet Nam",
+                    "VN"
+                  ]
                 ]
               },
               {
@@ -576,13 +639,23 @@
             ]
           },
           "when": {
-            "in": [
-              "motherPaper",
-              [
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "any": [
+              {
+                "in": [
+                  "motherPaper",
+                  [
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "motherDate",
+                  "motherDate"
+                ]
+              }
             ]
           },
           "hint": "Người nước ngoài để trống."
@@ -620,13 +693,23 @@
           "when": {
             "all": [
               {
-                "in": [
-                  "motherPaper",
-                  [
-                    "Hộ chiếu",
-                    "Giấy tờ khác",
-                    "Không có hoặc không rõ"
-                  ]
+                "any": [
+                  {
+                    "in": [
+                      "motherPaper",
+                      [
+                        "Hộ chiếu",
+                        "Giấy tờ khác",
+                        "Không có hoặc không rõ"
+                      ]
+                    ]
+                  },
+                  {
+                    "before": [
+                      "motherDate",
+                      "motherDate"
+                    ]
+                  }
                 ]
               },
               {
@@ -691,7 +774,7 @@
             "Không có hoặc không rõ"
           ],
           "required": true,
-          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú. Không còn giấy tờ thì chọn Không có hoặc không rõ."
+          "hint": "Có số định danh 12 số và ngày sinh đủ ngày, tháng, năm thì không phải khai nơi cư trú. Không còn giấy tờ thì chọn Không có hoặc không rõ."
         },
         {
           "key": "fatherId",
@@ -722,7 +805,7 @@
               "Giấy tờ khác"
             ]
           },
-          "hint": "Ví dụ Thẻ thường trú."
+          "hint": "Ví dụ Chứng minh nhân dân cũ hoặc Thẻ thường trú."
         },
         {
           "key": "fatherNumber",
@@ -786,13 +869,23 @@
             }
           },
           "when": {
-            "in": [
-              "fatherPaper",
-              [
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "any": [
+              {
+                "in": [
+                  "fatherPaper",
+                  [
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "fatherDate",
+                  "fatherDate"
+                ]
+              }
             ]
           },
           "hint": "Ví dụ Việt Nam."
@@ -804,9 +897,16 @@
           "required": {
             "all": [
               {
-                "eq": [
+                "in": [
                   "fatherNation",
-                  "Việt Nam"
+                  [
+                    "Việt Nam",
+                    "Việt nam",
+                    "việt nam",
+                    "VIỆT NAM",
+                    "Viet Nam",
+                    "VN"
+                  ]
                 ]
               },
               {
@@ -820,13 +920,23 @@
             ]
           },
           "when": {
-            "in": [
-              "fatherPaper",
-              [
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "any": [
+              {
+                "in": [
+                  "fatherPaper",
+                  [
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "before": [
+                  "fatherDate",
+                  "fatherDate"
+                ]
+              }
             ]
           },
           "hint": "Người nước ngoài để trống."
@@ -864,13 +974,23 @@
           "when": {
             "all": [
               {
-                "in": [
-                  "fatherPaper",
-                  [
-                    "Hộ chiếu",
-                    "Giấy tờ khác",
-                    "Không có hoặc không rõ"
-                  ]
+                "any": [
+                  {
+                    "in": [
+                      "fatherPaper",
+                      [
+                        "Hộ chiếu",
+                        "Giấy tờ khác",
+                        "Không có hoặc không rõ"
+                      ]
+                    ]
+                  },
+                  {
+                    "before": [
+                      "fatherDate",
+                      "fatherDate"
+                    ]
+                  }
                 ]
               },
               {
@@ -1231,7 +1351,7 @@
           }
         ]
       },
-      "message": "Người chưa đủ 18 tuổi đăng ký thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
     },
     {
       "field": "signDate",
