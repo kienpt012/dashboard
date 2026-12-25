@@ -15,7 +15,7 @@
   "validTo": null,
   "files": {
     "source": "9ca8253d0579ff44fd43e3c60ca414a4e88763f9061637449293465860e763e1",
-    "template": "dc8b99994fa4a68eff5c082dabebd2d0f77eea16715764a68416e5821e1dff5f"
+    "template": "c730a358d0a4832c7f47457d14bd25ab6308f2be196a55090a4edf5fef9649f0"
   },
   "uses": [
     {
@@ -425,6 +425,21 @@
         }
       },
       "message": "Ngày kết thúc không được trước ngày bắt đầu."
+    },
+    {
+      "field": "signDate",
+      "when": {
+        "filled": "toDate"
+      },
+      "unless": {
+        "not": {
+          "before": [
+            "toDate",
+            "signDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được sau thời gian đấu nối tạm."
     }
   ],
   "fill": {
