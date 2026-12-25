@@ -1,0 +1,74 @@
+"""Dựng tờ khai ghi vào Sổ hộ tịch việc khai sinh đã đăng ký ở nước ngoài, Phụ lục 5 Thông tư số 04/2024/TT-BTP.
+Tờ khai các việc hộ tịch khác nằm ở template.py."""
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+
+from lxml import etree as xml
+
+sys.dont_write_bytecode = True
+from template import VERSION, closing, copies, element, first, leaders, newborn, person, placed, prepare, single
+from extract import W
+from mark import build
+from sheet import FONT, Sheet, date, drop, gather, space, texts
+
+
+def fonts(lines):
+    """Vài chỗ ghi tên phông là Times New Roman Bold, Times New Roman Italic. Máy không có tên này sẽ thay bằng phông khác,
+    trong khi đoạn chữ đã có kiểu đậm, nghiêng."""
+    for node in [n for line in lines for n in line.iter(W + 'rFonts')]:
+        for name, value in node.items():
+            if value in (FONT + ' Bold', FONT + ' Italic'):
+                node.set(name, FONT)
+
+
+def birth(mark, lines):
+    lines = lines[3:]
+    leaders(lines[1], 'agency', right=7420)
+    person(lines[3:9], 'self')
+    single(lines[9], 'relation')
+    place, number = newborn(mark, lines[11:29], 1)
+    leaders(place, 'regPlace')
+    gather(number)
+    mark.dots(number, 'certNumber', *date('cert'))
+    space(number)
+    # Ngày cấp viết liền dạng 12/05/2021.
+    for t in texts(number)[-2:]:
+        t.text = t.text.strip()
+    first(number, 'keepLines')
+    placed(mark, lines[31])
+    copies(mark, lines[32])
+    # Phần đề nghị cấp bản sao nằm trong bảng lồng, nới hết cột để hai ô vuông cùng một dòng.
+    outer, inner = lines[32], lines[32].find('.//' + W + 'tc/' + W + 'tbl')
+    width = outer.find(W + 'tblGrid/' + W + 'gridCol').get(W + 'w')
+    for node in (inner.find(W + 'tblPr/' + W + 'tblW'), *inner.iter(W + 'gridCol', W + 'tcW')):
+        node.set(W + 'w', width)
+    for cell in inner.iter(W + 'tcPr'):
+        margin = xml.SubElement(cell, W + 'tcMar')
+        margin.append(element('right', w=0, type='dxa'))
+    closing(lines[29:33], lines[42:51])
+    drop(*lines[33:42])
+
+
+def main():
+    name = '04-2024-tt-btp-1.docx'
+    source = 'ceec9d8ad2254b8be7e330e55d2bf6307bc8e647135c6b03649b81b1de72bc33'
+    for form, number, start, stop, title, fill in [
+        ('ht-gcks', 7, 289, 343, 'TỜ KHAI GHI VÀO SỔ HỘ TỊCH VIỆC KHAI SINH', birth),
+    ]:
+        if len(sys.argv) > 1 and form not in sys.argv[1:]:
+            continue
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / name
+            digest = prepare(Path(__file__).with_name(name), source, target, number, start, stop)
+
+            def mark(marker, at):
+                lines = [at(i) for i in range(start, stop)]
+                fonts(lines)
+                fill(Sheet(marker.blanks), lines)
+
+            build(form, VERSION, target, digest, start, stop, title, mark)
+
+
+if __name__ == '__main__':
+    main()

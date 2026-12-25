@@ -1,7 +1,7 @@
 {
   "id": "ht-khac",
   "version": "2024-06-06",
-  "title": "Tờ khai ghi vào sổ hộ tịch các việc hộ tịch khác",
+  "title": "Tờ khai ghi vào Sổ hộ tịch các việc hộ tịch khác",
   "number": "Tờ khai số 13",
   "issuedBy": {
     "code": "04/2024/TT-BTP",
@@ -20,7 +20,8 @@
     {
       "procedure": "2.000547",
       "title": "Thủ tục ghi vào Sổ hộ tịch việc hộ tịch khác của công dân Việt Nam đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài (khai sinh; giám hộ; nhận cha, mẹ, con; xác định cha, mẹ, con; nuôi con nuôi; khai tử; thay đổi hộ tịch)",
-      "row": "- Tờ khai ghi vào Sổ hộ tịch việc khai sinh/Tờ khai ghi vào Sổ hộ tịch việc khai tử/Tờ khai ghi vào Sổ hộ tịch việc nuôi con nuôi/ Tờ khai ghi vào Sổ hộ tịch việc giám hộ, nhận cha, mẹ, con/Tờ khai ghi vào Sổ hộ tịch các việc hộ tịch khác theo mẫu (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp);"
+      "row": "- Tờ khai ghi vào Sổ hộ tịch việc khai sinh/Tờ khai ghi vào Sổ hộ tịch việc khai tử/Tờ khai ghi vào Sổ hộ tịch việc nuôi con nuôi/ Tờ khai ghi vào Sổ hộ tịch việc giám hộ, nhận cha, mẹ, con/Tờ khai ghi vào Sổ hộ tịch các việc hộ tịch khác theo mẫu (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp);",
+      "option": "Việc hộ tịch khác"
     }
   ],
   "people": [
@@ -61,7 +62,7 @@
     {
       "id": "request",
       "title": "Việc đề nghị ghi vào sổ",
-      "note": "Khai sinh, khai tử, nuôi con nuôi, giám hộ và nhận cha, mẹ, con đã đăng ký ở nước ngoài có tờ khai riêng, không ghi vào tờ khai này.",
+      "note": "Khai sinh, khai tử, nuôi con nuôi, giám hộ, nhận hoặc xác định cha, mẹ, con có tờ khai riêng, chọn ở dòng tờ khai của hồ sơ. Kết hôn, ly hôn thuộc thủ tục khác.",
       "fields": [
         {
           "key": "kind",
@@ -86,7 +87,8 @@
               "kind",
               "Việc khác"
             ]
-          }
+          },
+          "hint": "Ghi chữ thường, ví dụ xác định lại giới tính."
         },
         {
           "key": "own",
@@ -462,7 +464,7 @@
           "label": "Tên giấy tờ",
           "kind": "text",
           "required": true,
-          "hint": "Ví dụ Quyết định thay đổi tên."
+          "hint": "Ghi theo bản dịch tiếng Việt, ví dụ Quyết định thay đổi tên."
         },
         {
           "key": "decreeNumber",
@@ -559,6 +561,56 @@
         }
       },
       "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "selfDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "own",
+              "Có"
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
     },
     {
       "field": "decreeDate",
