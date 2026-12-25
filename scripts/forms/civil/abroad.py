@@ -1,5 +1,5 @@
-"""Dựng tờ khai ghi vào Sổ hộ tịch việc đã giải quyết ở nước ngoài, Phụ lục 5 Thông tư số 04/2024/TT-BTP:
-khai sinh, khai tử, nuôi con nuôi. Tờ khai các việc hộ tịch khác nằm ở template.py."""
+"""Dựng bốn tờ khai ghi vào Sổ hộ tịch việc đã giải quyết ở nước ngoài, Phụ lục 5 Thông tư số 04/2024/TT-BTP:
+khai sinh, khai tử, nuôi con nuôi, giám hộ và nhận cha, mẹ, con. Tờ khai các việc hộ tịch khác nằm ở template.py."""
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -117,6 +117,27 @@ def adoption(mark, lines):
     closing(lines[32:36], lines[36:47])
 
 
+def relation(mark, lines):
+    lines = lines[3:]
+    leaders(lines[2], 'agency', right=7000)
+    person(lines[4:10], 'self')
+    gather(lines[10], lines[18])
+    mark.dots(lines[10], 'work')
+    space(lines[10])
+    person(lines[11:18], 'first')
+    mark.dots(lines[18], 'role')
+    space(lines[18])
+    # Họ tên người thứ hai in cả hàng chấm lẫn dấu tab.
+    extra = lines[19].findall('.//' + W + 'r/' + W + 'tab')[-1]
+    extra.getparent().remove(extra)
+    person(lines[19:26], 'second')
+    paper(mark, lines[26], lines[27])
+    placed(mark, lines[30])
+    copies(mark, lines[31])
+    closing(lines[28:32], lines[33:46])
+    drop(lines[32])
+
+
 def main():
     name = '04-2024-tt-btp-1.docx'
     source = 'ceec9d8ad2254b8be7e330e55d2bf6307bc8e647135c6b03649b81b1de72bc33'
@@ -124,6 +145,7 @@ def main():
         ('ht-gcks', 7, 289, 343, 'TỜ KHAI GHI VÀO SỔ HỘ TỊCH VIỆC KHAI SINH', birth),
         ('ht-gckt', 10, 434, 472, 'TỜ KHAI GHI VÀO SỔ HỘ TỊCH VIỆC KHAI TỬ ', death),
         ('ht-gcnc', 11, 478, 528, 'TỜ KHAI GHI VÀO SỔ HỘ TỊCH VIỆC NUÔI CON NUÔI ', adoption),
+        ('ht-gcgh', 12, 528, 577, 'TỜ KHAI GHI VÀO SỔ HỘ TỊCH VIỆC GIÁM HỘ, NHẬN CHA, MẸ, CON ', relation),
     ]:
         if len(sys.argv) > 1 and form not in sys.argv[1:]:
             continue

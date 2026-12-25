@@ -14,7 +14,7 @@
   "validTo": null,
   "files": {
     "source": "38b9f69f6a47a71415ec7c464b53eb2f247b708a11fa7f14e8681bf5a180b255",
-    "template": "5027aa9d030b3df45ffdcc6b8bcf33d5809f11ff62f0e9945cd869a94cec8db7"
+    "template": "a80cd2d399eb450bc5502512b938394de4ec7d50cb2a18b2a765a44d98615e02"
   },
   "uses": [
     {
@@ -708,6 +708,24 @@
           "hint": "Người nước ngoài để trống."
         },
         {
+          "key": "motherDead",
+          "label": "Người mẹ nuôi đã chết?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "not": {
+              "eq": [
+                "asker",
+                "Mẹ nuôi"
+              ]
+            }
+          },
+          "hint": "Đã chết thì nơi cư trú ghi: Đã chết."
+        },
+        {
           "key": "motherHome",
           "label": "Nơi cư trú",
           "kind": "address",
@@ -720,17 +738,29 @@
             }
           },
           "when": {
-            "in": [
-              "motherPaper",
-              [
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "all": [
+              {
+                "in": [
+                  "motherPaper",
+                  [
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "motherDead",
+                    "Có"
+                  ]
+                }
+              }
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi thường trú, có tên nước nếu ở nước ngoài. Đã chết thì để trống."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
         }
       ]
     },
@@ -929,6 +959,24 @@
           "hint": "Người nước ngoài để trống."
         },
         {
+          "key": "fatherDead",
+          "label": "Người cha nuôi đã chết?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "not": {
+              "eq": [
+                "asker",
+                "Cha nuôi"
+              ]
+            }
+          },
+          "hint": "Đã chết thì nơi cư trú ghi: Đã chết."
+        },
+        {
           "key": "fatherHome",
           "label": "Nơi cư trú",
           "kind": "address",
@@ -941,17 +989,29 @@
             }
           },
           "when": {
-            "in": [
-              "fatherPaper",
-              [
-                "Hộ chiếu",
-                "Giấy tờ khác",
-                "Không có hoặc không rõ"
-              ]
+            "all": [
+              {
+                "in": [
+                  "fatherPaper",
+                  [
+                    "Hộ chiếu",
+                    "Giấy tờ khác",
+                    "Không có hoặc không rõ"
+                  ]
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "fatherDead",
+                    "Có"
+                  ]
+                }
+              }
             ]
           },
           "wide": true,
-          "hint": "Ghi nơi thường trú, có tên nước nếu ở nước ngoài. Đã chết thì để trống."
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
         }
       ]
     },
@@ -1503,7 +1563,22 @@
       "blank": "................."
     },
     "motherHome": {
-      "text": "motherHome"
+      "join": [
+        {
+          "text": "motherHome"
+        },
+        {
+          "join": [
+            "Đã chết"
+          ],
+          "when": {
+            "eq": [
+              "motherDead",
+              "Có"
+            ]
+          }
+        }
+      ]
     },
     "motherPaper": {
       "join": [
@@ -1601,7 +1676,22 @@
       "blank": ".................."
     },
     "fatherHome": {
-      "text": "fatherHome"
+      "join": [
+        {
+          "text": "fatherHome"
+        },
+        {
+          "join": [
+            "Đã chết"
+          ],
+          "when": {
+            "eq": [
+              "fatherDead",
+              "Có"
+            ]
+          }
+        }
+      ]
     },
     "fatherPaper": {
       "join": [
