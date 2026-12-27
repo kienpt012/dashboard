@@ -147,6 +147,24 @@ Máy khác trong mạng nội bộ truy cập qua `http://<IP-máy-chủ>:8080`;
 
 ## Vận hành
 
+Bảng điều khiển `ioc.cmd` gom các thao tác vận hành vào một chỗ: nhấp đúp để mở bảng chọn, hoặc chạy kèm lệnh. Mọi thao
+tác chỉ tác động tới bản cài trong thư mục chứa `ioc.cmd`.
+
+| Lệnh | Tác dụng |
+|---|---|
+| `.\ioc.cmd` | Bảng chọn: khởi động, khởi động lại, dừng, trạng thái, nhật ký, sao lưu, khôi phục, migration, đổi nhánh |
+| `.\ioc.cmd status` | Trạng thái chi tiết: nhánh và bản đang chạy, bản mới trên GitHub, từng dịch vụ, dữ liệu, migration, sao lưu, AI, ổ đĩa |
+| `.\ioc.cmd restart [api\|web\|db]` | Khởi động lại một dịch vụ hoặc cả hệ thống, chờ tới khi sẵn sàng |
+| `.\ioc.cmd logs [api\|web\|db] [-Lines 200] [-Follow]` | Xem nhật ký dịch vụ |
+| `.\ioc.cmd backup` | Sao lưu cơ sở dữ liệu vào `backups\` |
+| `.\ioc.cmd backups` | Danh sách bản sao lưu |
+| `.\ioc.cmd restore [tệp]` | Khôi phục từ bản sao lưu (xem mục Sao lưu bên dưới) |
+| `.\ioc.cmd migrations` | Đối chiếu migration của mã nguồn với cơ sở dữ liệu |
+| `.\ioc.cmd branch [nhánh]` | Đổi nhánh mã nguồn rồi dựng lại hệ thống (xem mục Đổi nhánh) |
+| `.\ioc.cmd check` · `.\ioc.cmd open` | Kiểm tra máy · mở trang web |
+
+`ioc.cmd start` và `ioc.cmd stop` nhận cùng tham số với `start-ioc.cmd`, `stop-ioc.cmd`:
+
 | Lệnh | Tác dụng |
 |---|---|
 | `.\start-ioc.cmd` | Khởi động; tự cập nhật bản mới từ GitHub, build lại và áp dụng migration mới |
@@ -180,25 +198,35 @@ Không muốn tự cập nhật trong một lần chạy: `.\start-ioc.cmd -NoUp
 ### Sao lưu và chuyển sang máy khác
 
 Dữ liệu (tài khoản, chỉ tiêu, báo cáo, văn bản, minh chứng) nằm trong volume PostgreSQL của Docker, **không** nằm trong
-thư mục mã nguồn; tệp `.env` giữ mật khẩu CSDL và khoá bí mật. Sao lưu, chạy trong thư mục cài đặt khi IOC đang chạy:
+thư mục mã nguồn; tệp `.env` giữ mật khẩu CSDL và khoá bí mật. Sao lưu khi IOC đang chạy:
 
 ```powershell
-docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -Fc -f /tmp/ioc.dump "$POSTGRES_DB"'
-docker compose cp postgres:/tmp/ioc.dump .\backups\ioc-$(Get-Date -Format yyyyMMdd).dump
+.\ioc.cmd backup
 ```
+
+Mỗi bản sao lưu gồm tệp `.dump` (`pg_dump` định dạng custom, đã đọc lại để kiểm tra) và tệp `.json` ghi nhánh, commit,
+danh sách migration, mã SHA-256. Thư mục `backups\` nằm ngoài Git; bản sao lưu chứa dữ liệu cá nhân nên phải cất giữ như hồ
+sơ mật. `ioc.cmd` còn tự sao lưu trước khi khôi phục, đổi nhánh hay áp dụng migration; mỗi thao tác ghi một dòng vào
+`backups\nhat-ky-van-hanh.log`.
+
+Khôi phục: `.\ioc.cmd restore` (chọn trong danh sách) hoặc `.\ioc.cmd restore <tệp>`, rồi gõ tên cơ sở dữ liệu để xác nhận.
+Trình khôi phục kiểm tra mã SHA-256 và cấu trúc tệp, tự sao lưu dữ liệu hiện tại, nạp bản sao lưu vào một cơ sở dữ liệu tạm,
+dừng API rồi mới thay; API không khởi động được với dữ liệu mới thì tự trả lại dữ liệu cũ. Chỉ khôi phục bản sao lưu do chính
+hệ thống IOC tạo.
 
 Chuyển sang máy khác:
 
-1. Sao lưu như trên. Chép cả thư mục cài đặt sang máy mới, **giữ nguyên `.env`** (mật khẩu phải khớp với bản sao lưu).
-2. Trên máy mới chạy `start-ioc.cmd`: trình khởi động cài Docker Desktop nếu thiếu và tạo CSDL trống có bộ dữ liệu mẫu.
-3. Khôi phục bản sao lưu (dừng API trước để không có kết nối nào đang mở):
+1. `.\ioc.cmd backup`, rồi chép cả thư mục cài đặt (kèm `backups\`) sang máy mới, **giữ nguyên `.env`**.
+2. Trên máy mới chạy `start-ioc.cmd`: trình khởi động cài Docker Desktop nếu thiếu và tạo CSDL có bộ dữ liệu mẫu.
+3. `.\ioc.cmd restore <tệp vừa chép>`.
 
-   ```powershell
-   docker compose stop api
-   docker compose cp .\backups\ioc-20261129.dump postgres:/tmp/ioc.dump
-   docker compose exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists /tmp/ioc.dump'
-   docker compose start api
-   ```
+### Đổi nhánh mã nguồn
+
+Nhánh mà hệ thống chạy là nhánh đang mở trong thư mục cài đặt; `start-ioc.cmd` chỉ cập nhật nhánh đó. Đổi nhánh bằng
+`.\ioc.cmd branch <nhánh>` (hoặc mục `Đổi nhánh mã nguồn` trong bảng chọn): trình đổi nhánh từ chối khi có tệp mã nguồn
+đang sửa hoặc nhánh đang mở ở thư mục khác, báo các migration sẽ áp dụng và các migration cơ sở dữ liệu có mà nhánh đích
+không có, sao lưu, `git switch` rồi chạy `start-ioc.cmd`. Migration không tự lùi: muốn về đúng trạng thái cũ thì đổi lại
+nhánh cũ và khôi phục bản sao lưu tạo lúc đổi nhánh.
 
 Máy chỉ chạy bộ dữ liệu mẫu thì bỏ qua bước sao lưu, khôi phục: `start-ioc.cmd` tự nạp lại bộ mẫu. Không trỏ Docker Desktop
 của máy mới vào thư mục ổ đĩa ảo (`docker_data.vhdx`) của máy cũ; dùng bản sao lưu như trên. Thư mục mã nguồn nằm trên ổ
