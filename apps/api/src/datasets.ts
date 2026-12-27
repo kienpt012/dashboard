@@ -161,6 +161,13 @@ export function createRowLoader(prisma: Pick<PrismaService, 'datasetRow' | 'data
   };
 }
 
+/** Tính một công thức cho một năm, trả kèm dấu vết (bảng nào, bao nhiêu dòng khớp). */
+export async function evaluateTargetFormula(prisma: PrismaLike, formula: FormulaSpec, year: number): Promise<FormulaResult> {
+  const load = createRowLoader(prisma);
+  const getRows = await load(datasetsReferenced(formula));
+  return evaluateFormula(formula, getRows, { year });
+}
+
 function computedValue(kind: FrameworkKind, result: FormulaResult): number | null {
   if (kind === FrameworkKind.SCORE) return result.score ?? (result.value === null ? null : result.value);
   return result.value;

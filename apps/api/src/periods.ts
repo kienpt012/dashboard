@@ -177,3 +177,8 @@ export function dueReportPeriods(
     .filter(period => period.started)
     .map(({ key, deadline, overdue }) => ({ key, deadline, overdue }));
 }
+
+export function isPeriodWithinYear(key: string, year: number): boolean {
+  const parts = parsePeriodKey(key);
+  return Boolean(parts && parts.year === year);
+}

@@ -102,4 +102,5 @@ export function explain(input: ForecastInput, at: Date, model: LogisticModel): s
 export function observationFromHistory(row: { value: number; reportedAt: Date; periodKey: string }): Observation {
   return { value: row.value, at: row.reportedAt, approvedAt: row.reportedAt, periodKey: row.periodKey, status: 'APPROVED' };
 }
+export function validHistoricalPeriod(periodKey: string, year: number) { return parsePeriodKey(periodKey)?.year === year; }
 export { periodBounds, reportDeadline };
