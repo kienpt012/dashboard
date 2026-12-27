@@ -338,3 +338,16 @@ Các số D-043 đến D-047 dành cho phần trích xuất văn bản đang là
   từng mẫu, nên làm dần khi mẫu thay đổi; (c) — chậm, phải dựng lại ảnh, bản nháp đang mở không biết mẫu đã ngừng.
 - **Căn cứ**: người dân không nộp phải mẫu cũ; người đang điền không mất công. Tám mẫu hộ tịch sẽ được thay khi có thông tư hướng dẫn Luật
   Hộ tịch 03/2026/QH16.
+
+## D-050 · 2026-12-27 · Bảng điều khiển vận hành đi kèm bản cài, chạy bằng PowerShell có sẵn của Windows
+
+- **Bối cảnh**: hệ thống chạy trên máy Windows của phường, người vận hành không chuyên. Khởi động và dừng đã có tệp chạy riêng, nhưng sao lưu,
+  khôi phục, đối chiếu migration và đổi nhánh vẫn là các lệnh Docker, Git gõ tay theo tài liệu; gõ sai một bước khôi phục là mất dữ liệu.
+- **Phương án**: (a) giữ tài liệu hướng dẫn lệnh; (b) dùng công cụ quản trị container (Portainer, giao diện Docker Desktop); (c) một tệp
+  `ioc.cmd` gọi `scripts/ioc.ps1`, chạy trên PowerShell 5.1 có sẵn.
+- **Chọn**: (c). Khôi phục, đổi nhánh và áp migration đều tự sao lưu trước. Bản sao lưu được đọc lại ngay và ghi mã SHA-256. Khôi phục nạp vào
+  một cơ sở dữ liệu tạm rồi mới thay; API không khởi động được thì trả lại dữ liệu cũ. Đổi nhánh báo trước migration nào sẽ chạy, migration
+  nào nhánh đích không có. Mọi lệnh chỉ tác động bản cài trong thư mục chứa `ioc.cmd`.
+- **Không chọn**: (a) — phụ thuộc vào việc gõ đúng thứ tự; (b) — phải cài thêm và cấp quyền Docker, không biết về migration và không kiểm bản sao lưu.
+- **Căn cứ**: không cài thêm phần mềm; cú pháp, mã hoá tệp và mã thoát có kiểm thử tự động (`scripts/qa-workspace-launchers.test.ts`).
+- **Câu hỏi mở**: sao lưu theo lịch và cất một bản ngoài máy chủ.
