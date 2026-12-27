@@ -362,6 +362,7 @@ function Stop-OllamaRuntime {
     return
   }
 
+  $running = @(Get-OllamaProcesses).Count -gt 0
   $ollama = Get-Command ollama.exe -ErrorAction SilentlyContinue
   if ($ollama -and (Test-IocEndpoint "$ollamaUrl/api/version" 2)) {
     foreach ($model in $ollamaModels) {
@@ -382,8 +383,10 @@ function Stop-OllamaRuntime {
 
   if (@(Get-OllamaProcesses).Count -gt 0) {
     Write-Caution "Ollama vẫn còn chạy: $(@(Get-OllamaProcesses | ForEach-Object { $_.ProcessName }) -join ', ')"
-  } else {
+  } elseif ($running) {
     Write-Ok 'Đã dừng Ollama, RAM và bộ nhớ GPU của model đã được trả lại'
+  } else {
+    Write-Ok 'Ollama không chạy'
   }
 }
 
@@ -421,6 +424,7 @@ function Stop-DockerDesktopRuntime {
     return
   }
 
+  $running = @(Get-DockerDesktopProcesses).Count -gt 0
   if (Test-DockerEngine) {
     $foreign = @(Get-ForeignContainers)
     if ($foreign.Count -gt 0) {
@@ -460,7 +464,15 @@ function Stop-DockerDesktopRuntime {
     throw "Docker Desktop vẫn còn chạy: $(($remaining | ForEach-Object { $_.ProcessName } | Sort-Object -Unique) -join ', ')"
   }
   if ($others.Count -gt 0) { Write-Note "Đã tắt cả bản Linux đang mở: $($others -join ', ')" }
-  Write-Ok 'Đã dừng Docker Desktop và máy ảo WSL'
+  if ($running) { Write-Ok 'Đã dừng Docker Desktop và máy ảo WSL' } else { Write-Ok 'Docker Desktop không chạy, máy ảo WSL đã tắt' }
+}
+
+# Mục đã tắt trong Task Manager vẫn nằm ở khoá Run hay thư mục Startup; Windows ghi riêng
+# trạng thái ở StartupApproved, byte đầu là số lẻ khi mục đang tắt.
+function Test-IocAutostartOff([string]$List, [string]$Name) {
+  $states = Get-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\$List" -ErrorAction SilentlyContinue
+  $state = if ($states) { $states.PSObject.Properties[$Name] } else { $null }
+  return $null -ne $state -and @($state.Value).Count -gt 0 -and (@($state.Value)[0] -band 1) -eq 1
 }
 
 # Mục tự chạy cùng Windows của Docker Desktop và Ollama.
@@ -470,13 +482,14 @@ function Get-IocAutostartEntries {
   $values = Get-ItemProperty -Path $runKey -ErrorAction SilentlyContinue
   if ($values) {
     foreach ($property in $values.PSObject.Properties) {
-      if ($property.Name -match '^(Docker Desktop|Ollama)') {
+      if ($property.Name -match '^(Docker Desktop|Ollama)' -and -not (Test-IocAutostartOff 'Run' $property.Name)) {
         $entries.Add([pscustomobject]@{ Kind = 'Run'; Name = $property.Name; Location = $runKey })
       }
     }
   }
   $startup = [Environment]::GetFolderPath('Startup')
   foreach ($link in @(Get-ChildItem -LiteralPath $startup -Filter '*.lnk' -ErrorAction SilentlyContinue | Where-Object { $_.BaseName -match '^(Docker|Ollama)' })) {
+    if (Test-IocAutostartOff 'StartupFolder' $link.Name) { continue }
     $entries.Add([pscustomobject]@{ Kind = 'Startup'; Name = $link.BaseName; Location = $link.FullName })
   }
   return $entries.ToArray()
