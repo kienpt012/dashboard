@@ -2,7 +2,7 @@ import { VerificationInbox } from './Verification';
 import { CloudUploadOutlined, DashboardOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileSearchOutlined, InboxOutlined, MoreOutlined, SearchOutlined } from '@ant-design/icons';
 import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Grid, Input, InputNumber, Modal, Radio, Select, Switch, Table, Tag, Tooltip, Upload } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
 import { TitleCell } from '@/components/Data';
@@ -292,10 +292,7 @@ export default function Documents() {
   const list = useApi<SourceDocument[]>(`/documents${query({ search, status, departmentId })}`, { keepPrevious: true });
   const busy = (list.data ?? []).some(item => item.status === 'PROCESSING' || item.status === 'UPLOADED');
   const live = useApi<SourceDocument[]>(busy ? `/documents${query({ search, status, departmentId })}` : null, { refetchInterval: 5000 });
-  const rows = useMemo(
-    () => [...(live.data ?? list.data ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
-    [live.data, list.data],
-  );
+  const rows = live.data ?? list.data ?? [];
 
   const remove = useAction((item: SourceDocument) => http.delete(`/documents/${item.id}`), { success: 'Đã xoá văn bản', refresh: ['/documents', '/candidates'] });
 
@@ -358,10 +355,11 @@ export default function Documents() {
                 sorter: (a, b) => a.title.localeCompare(b.title, 'vi'),
                 render: (_, item) => <TitleCell title={item.title} sub={mobile ? <Badge status={DOC_STATUS[item.status].badge} text={DOC_STATUS[item.status].label} /> : item.docNumber && !item.title.includes(item.docNumber) ? item.docNumber : undefined} to={`/admin/documents/${item.id}`} />,
               },
-              { title: 'Loại', hidden: mobile, dataIndex: 'docType', width: 120, render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
+              { title: 'Loại', hidden: mobile, dataIndex: 'docType', width: 120, sorter: (a, b) => (documentTypeLabels[a.docType] ?? '').localeCompare(documentTypeLabels[b.docType] ?? '', 'vi'), render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
               {
                 title: 'Ban hành', hidden: mobile,
                 key: 'issued',
+                sorter: (a, b) => (a.issuedDate ?? '').localeCompare(b.issuedDate ?? '') || (a.issuedBy ?? '').localeCompare(b.issuedBy ?? '', 'vi'),
                 width: 172,
                 render: (_, item) => (
                   <div className="cell-title">
@@ -373,6 +371,7 @@ export default function Documents() {
               {
                 title: 'Trạng thái', hidden: mobile,
                 dataIndex: 'status',
+                sorter: (a, b) => ['FAILED', 'UPLOADED', 'PROCESSING', 'PROCESSED'].indexOf(a.status) - ['FAILED', 'UPLOADED', 'PROCESSING', 'PROCESSED'].indexOf(b.status),
                 width: 150,
                 render: (value: DocumentStatus, item) => (
                   <Tooltip title={item.processingError || undefined}>
@@ -380,10 +379,12 @@ export default function Documents() {
                   </Tooltip>
                 ),
               },
-              { title: 'Đề xuất', hidden: mobile, dataIndex: 'candidateCount', width: 108, align: 'center', render: value => (value ? <strong className="num">{value}</strong> : <span className="muted">0</span>) },
+              { title: 'Đề xuất', hidden: mobile, dataIndex: 'candidateCount', width: 108, align: 'center', sorter: (a, b) => a.candidateCount - b.candidateCount, sortDirections: ['descend', 'ascend'], render: value => (value ? <strong className="num">{value}</strong> : <span className="muted">0</span>) },
               {
                 title: 'Tải lên', hidden: mobile,
                 key: 'uploaded',
+                sorter: (a, b) => a.createdAt.localeCompare(b.createdAt) || a.uploadedBy.fullName.localeCompare(b.uploadedBy.fullName, 'vi'),
+                defaultSortOrder: 'descend',
                 width: 142,
                 render: (_, item) => (
                   <Tooltip title={`${item.originalName} · ${item.code} · ${dateTime(item.createdAt)} · ${fileSize(item.size)}`}>

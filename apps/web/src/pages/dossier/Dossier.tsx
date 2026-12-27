@@ -214,8 +214,6 @@ function DossierView({ d }: { d: DossierData }) {
             <ExplanationsCard onRequest={() => setExplaining(true)} />
             <SourceCard />
             <BasisCard />
-            {d.kind !== 'TASK' && <ResponsiveDetails title="Mức giao theo văn bản"><TargetLinksCard targetId={d.id} /></ResponsiveDetails>}
-            {d.kind !== 'STAT' && d.kind !== 'TASK' && <ResponsiveDetails title="Dự báo"><ForecastCard targetId={d.id} /></ResponsiveDetails>}
           </aside>
         </div>
       </div>

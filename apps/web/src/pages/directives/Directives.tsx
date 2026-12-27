@@ -53,12 +53,12 @@ export default function Directives() {
         <TaskLegend />
         <Table rowKey="id" dataSource={data.items} sticky scroll={{ x: 1080 }} pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, showTotal: total => `${num(total)} văn bản` }} columns={[
           serialColumn<DirectiveList['items'][number]>(pg.page, pg.pageSize),
-          { title: 'Văn bản', key: 'name', width: screens.md ? 400 : 280, render: (_, item) => <div className="directive-name"><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.docNumber || 'Chưa có số ký hiệu'}</Link><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.name}</Link>{!item.isActive && <span><Tag>Đã lưu trữ</Tag></span>}</div> },
+          { title: 'Văn bản', key: 'name', width: screens.md ? 400 : 280, sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), render: (_, item) => <div className="directive-name"><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.docNumber || 'Chưa có số ký hiệu'}</Link><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.name}</Link>{!item.isActive && <span><Tag>Đã lưu trữ</Tag></span>}</div> },
           { title: 'Loại', dataIndex: 'directiveKind', width: 145, render: value => kinds.find(item => item.value === value)?.label || 'Nhiệm vụ' },
-          { title: 'Ngày ban hành', dataIndex: 'issuedDate', width: 148, render: value => date(value) },
-          { title: 'Nhiệm vụ', key: 'total', width: 116, align: 'center', render: (_, item) => num(item.summary.total) },
+          { title: 'Ngày ban hành', dataIndex: 'issuedDate', width: 148, sorter: (a, b) => (a.issuedDate || '').localeCompare(b.issuedDate || ''), render: value => date(value) },
+          { title: 'Nhiệm vụ', key: 'total', width: 116, align: 'center', sorter: (a, b) => a.summary.total - b.summary.total, render: (_, item) => num(item.summary.total) },
           { title: 'Tiến độ thực hiện', key: 'progress', width: 190, render: (_, item) => <div className="directive-name"><StatusProgress summary={item.summary} /><span className="directive-cell-meta">Hoàn thành {num(item.summary.completed)}/{num(item.summary.total)}</span></div> },
-          { title: 'Quá hạn', key: 'overdue', width: 105, align: 'center', render: (_, item) => <span className={item.summary.overdue ? 'tone-bad' : 'muted'}>{num(item.summary.overdue)}</span> },
+          { title: 'Quá hạn', key: 'overdue', width: 105, align: 'center', sorter: (a, b) => a.summary.overdue - b.summary.overdue, render: (_, item) => <span className={item.summary.overdue ? 'tone-bad' : 'muted'}>{num(item.summary.overdue)}</span> },
         ]} />
       </Card>}</Query> },
       { key: 'month', label: 'Việc theo tháng', children: <Query query={options}>{data => <MonthlyWorkPanel options={data} />}</Query> },

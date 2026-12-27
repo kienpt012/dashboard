@@ -223,7 +223,7 @@ export function ProposalForm({ open, item, onClose, sourceId }: { open: boolean;
           <Select allowClear options={frameworkOptions(frameworks.data)} showSearch={{ optionFilterProp: 'label' }} />
         </Form.Item>
         {item && (
-          <Form.Item name="category" label="Lĩnh vực" className="span-2" extra="Dùng để gom chỉ tiêu trên dashboard; hệ thống tự gợi ý theo đề mục của văn bản.">
+          <Form.Item name="category" label="Lĩnh vực" className="span-2">
             <Select allowClear options={CATEGORY_OPTIONS} placeholder="Chọn lĩnh vực" />
           </Form.Item>
         )}
@@ -460,13 +460,11 @@ export default function Proposals() {
   const pg = useTablePagination(20);
   const rows = useMemo(() => {
     const needle = text.trim().toLocaleLowerCase('vi');
-    return (list.data ?? [])
-      .filter(item => {
-        if (status === 'OPEN' && item.status !== 'PROPOSED' && item.status !== 'SUBMITTED') return false;
-        if (status !== 'OPEN' && status !== 'ALL' && item.status !== status) return false;
-        return !needle || [item.name, item.document?.code, item.document?.docNumber, item.document?.title, item.legalBasis, item.description, item.responsibleDepartment?.name ?? item.responsibleDepartmentName, item.proposedByName].filter(Boolean).join(' ').toLocaleLowerCase('vi').includes(needle);
-      })
-      .sort(compareStatus);
+    return (list.data ?? []).filter(item => {
+      if (status === 'OPEN' && item.status !== 'PROPOSED' && item.status !== 'SUBMITTED') return false;
+      if (status !== 'OPEN' && status !== 'ALL' && item.status !== status) return false;
+      return !needle || [item.name, item.document?.code, item.document?.docNumber, item.document?.title, item.legalBasis, item.description, item.responsibleDepartment?.name ?? item.responsibleDepartmentName, item.proposedByName].filter(Boolean).join(' ').toLocaleLowerCase('vi').includes(needle);
+    });
   }, [list.data, status, text]);
 
   const selected = (list.data ?? []).find(item => item.id === selectedId) ?? null;
@@ -547,6 +545,7 @@ export default function Proposals() {
               {
                 title: 'Đề xuất',
                 key: 'name',
+                sorter: (a, b) => a.name.localeCompare(b.name, 'vi'),
                 render: (_, item) => (
                   <TitleCell
                     title={
@@ -565,6 +564,7 @@ export default function Proposals() {
               {
                 title: 'Nguồn',
                 key: 'origin',
+                sorter: (a, b) => (a.origin === 'AI' ? 'AI' : a.proposedByName ?? 'Cán bộ').localeCompare(b.origin === 'AI' ? 'AI' : b.proposedByName ?? 'Cán bộ', 'vi'),
                 width: 170,
                 render: (_, item) =>
                   item.origin === 'AI' ? (
@@ -577,11 +577,13 @@ export default function Proposals() {
                     <span className="secondary">{item.proposedByName ?? 'Cán bộ'}</span>
                   ),
               },
-              { title: 'Mục tiêu', key: 'target', width: 170, align: 'right', render: (_, item) => <span className="num">{candidatePlan(item)}</span> },
-              { title: 'Phòng chủ trì', key: 'dept', width: 200, render: (_, item) => item.responsibleDepartment?.name ?? item.responsibleDepartmentName ?? <span className="muted">—</span> },
+              { title: 'Mục tiêu', key: 'target', width: 170, align: 'right', sorter: (a, b) => !a.targetText && !b.targetText ? (a.targetValue ?? -1) - (b.targetValue ?? -1) : candidatePlan(a).localeCompare(candidatePlan(b), 'vi'), sortDirections: ['descend', 'ascend'], render: (_, item) => <span className="num">{candidatePlan(item)}</span> },
+              { title: 'Phòng chủ trì', key: 'dept', width: 200, sorter: (a, b) => (a.responsibleDepartment?.name ?? a.responsibleDepartmentName ?? '').localeCompare(b.responsibleDepartment?.name ?? b.responsibleDepartmentName ?? '', 'vi'), render: (_, item) => item.responsibleDepartment?.name ?? item.responsibleDepartmentName ?? <span className="muted">—</span> },
               {
                 title: 'Trạng thái',
                 key: 'status',
+                sorter: compareStatus,
+                defaultSortOrder: 'ascend',
                 width: 170,
                 render: (_, item) => (
                   <Flex vertical gap={2} align="flex-start">
@@ -592,7 +594,7 @@ export default function Proposals() {
                   </Flex>
                 ),
               },
-              { title: 'Tạo', dataIndex: 'createdAt', width: 120, render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
+              { title: 'Tạo', dataIndex: 'createdAt', width: 120, sorter: (a, b) => a.createdAt.localeCompare(b.createdAt), render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
             ]}
           />
         )}

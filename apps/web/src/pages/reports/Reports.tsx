@@ -5,7 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { localityTitle, useLocality } from '@/app/locality';
 import { useMe } from '@/app/session';
 import { Chart, chartColors, type ChartOption } from '@/components/Chart';
-import { Metric, ProgressCell, useTablePagination, YearSelect } from '@/components/Data';
+import { Metric, ProgressCell, YearSelect } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { PrintDocument } from '@/components/PrintDocument';
 import { LoadError } from '@/components/States';
@@ -19,6 +19,7 @@ import { fromNow, currentYear, dateTime, num, pct, vn } from '@/lib/format';
 import type { Target } from '@/types/core';
 import { DocRef } from '@/components/DocRef';
 import type { TargetStatusKey } from '@/types/domain';
+import { byDate, byNumber, byRank, byText, NUMBER_FIRST, TARGET_STATUS_RANK } from '@/lib/sort';
 
 function planText(target: Target) {
   if (target.kind === 'STAT') return '—';
@@ -221,28 +222,29 @@ export default function Reports() {
     { key: 'month', label: 'Tháng', children: Array.from({ length: 12 }, (_value, index) => ({ key: `${year}-M${String(index + 1).padStart(2, '0')}`, label: `Tháng ${index + 1}` })) },
   ];
 
-  const pg = useTablePagination(50);
   const statOnly = rows.length > 0 && rows.every(row => row.kind === 'STAT');
   const allColumns: (TableColumnsType<Target>[number] & { hideForStat?: boolean })[] = [
     {
       title: 'Chỉ tiêu',
       key: 'title',
+      sorter: byText(row => row.title),
       render: (_, row) => (
         <div className="cell-title" title={row.groupName || undefined}>
           <Link to={`/admin/targets/${row.id}`}>{row.title}</Link>
         </div>
       ),
     },
-    { title: 'ĐVT', dataIndex: 'unit', width: 110 },
-    { title: 'Kế hoạch', key: 'plan', width: 130, align: 'right', hideForStat: true, render: (_, row) => <span className="num">{planText(row)}</span> },
-    { title: statOnly ? 'Số liệu' : 'Thực hiện', key: 'current', width: 120, align: 'right', render: (_, row) => (row.lastReportedAt ? <span className="num">{num(row.currentValue)}</span> : <span className="muted">—</span>) },
-    { title: 'Tỷ lệ', key: 'progress', width: 150, hideForStat: true, render: (_, row) => (row.kind === 'STAT' ? <span className="muted">—</span> : <ProgressCell value={row.progress ?? 0} status={row.status} />) },
-    { title: 'Đánh giá', key: 'status', width: 130, render: (_, row) => (row.kind === 'STAT' ? <span className={row.lastReportedAt ? 'tone-ok' : 'muted'}>{statusText(row)}</span> : <StatusTag status={row.status} />) },
-    { title: 'Phòng chủ trì', key: 'dept', width: 200, render: (_, row) => row.department.name },
+    { title: 'ĐVT', dataIndex: 'unit', width: 110, sorter: byText(row => row.unit) },
+    { title: 'Kế hoạch', key: 'plan', width: 130, align: 'right', hideForStat: true, sorter: byNumber(row => row.targetValue), sortDirections: NUMBER_FIRST, render: (_, row) => <span className="num">{planText(row)}</span> },
+    { title: statOnly ? 'Số liệu' : 'Thực hiện', key: 'current', width: 120, align: 'right', sorter: byNumber(row => (row.lastReportedAt ? row.currentValue : null)), sortDirections: NUMBER_FIRST, render: (_, row) => (row.lastReportedAt ? <span className="num">{num(row.currentValue)}</span> : <span className="muted">—</span>) },
+    { title: 'Tỷ lệ', key: 'progress', width: 150, hideForStat: true, sorter: byNumber(row => (row.kind === 'STAT' ? null : row.progress)), sortDirections: NUMBER_FIRST, render: (_, row) => (row.kind === 'STAT' ? <span className="muted">—</span> : <ProgressCell value={row.progress ?? 0} status={row.status} />) },
+    { title: 'Đánh giá', key: 'status', width: 130, sorter: byRank(TARGET_STATUS_RANK, row => row.status), render: (_, row) => (row.kind === 'STAT' ? <span className={row.lastReportedAt ? 'tone-ok' : 'muted'}>{statusText(row)}</span> : <StatusTag status={row.status} />) },
+    { title: 'Phòng chủ trì', key: 'dept', width: 200, sorter: byText(row => row.department.name), render: (_, row) => row.department.name },
     {
       title: 'Cập nhật',
       key: 'updated',
       width: 128,
+      sorter: byDate(row => row.lastReportedAt),
       render: (_, row) => (row.lastReportedAt ? <Tooltip title={dateTime(row.lastReportedAt)}>{fromNow(row.lastReportedAt)}</Tooltip> : <span className="muted">Chưa báo cáo</span>),
     },
   ];
@@ -340,7 +342,7 @@ export default function Reports() {
                 dataSource={rows}
                 columns={columns}
                 scroll={{ x: 1000 }}
-                pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, pageSizeOptions: [50, 100, 200], showTotal: total => `${num(total)} chỉ tiêu` }}
+                pagination={{ defaultPageSize: 50, showSizeChanger: true, pageSizeOptions: [50, 100, 200], showTotal: total => `${num(total)} chỉ tiêu` }}
               />
             </Card>
           </Col>

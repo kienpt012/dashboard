@@ -64,7 +64,7 @@ function login(person: Person) {
   return <span className={days > 7 ? 'tone-warn' : 'muted'}>đăng nhập {fromNow(person.lastLoginAt)}</span>;
 }
 
-function numCol(key: NumKey, title: string) {
+function numCol(key: NumKey, title: string, defaultSort?: boolean) {
   return {
     title,
     dataIndex: key,
@@ -72,6 +72,9 @@ function numCol(key: NumKey, title: string) {
     align: 'center' as const,
     className: 'col-stack',
     render: cell(key),
+    sorter: (a: Row, b: Row) => a[key] - b[key],
+    sortDirections: ['descend', 'ascend'] as ('descend' | 'ascend')[],
+    ...(defaultSort ? { defaultSortOrder: 'descend' as const } : {}),
   };
 }
 
@@ -154,10 +157,6 @@ function PrintAppendix({ data }: { data: Data }) {
 function Content({ data }: { data: Data }) {
   const user = useMe();
   const sum = (key: NumKey) => data.departments.reduce((total, row) => total + row[key], 0);
-  const rows = useMemo(
-    () => [...data.departments].sort((a, b) => b.autoApprovedReports - a.autoApprovedReports),
-    [data.departments],
-  );
 
   const columns: TableColumnsType<Row> = [
     serialColumn(),
@@ -165,6 +164,7 @@ function Content({ data }: { data: Data }) {
       title: 'Phòng, đơn vị',
       key: 'name',
       width: 250,
+      sorter: (a, b) => a.name.localeCompare(b.name, 'vi'),
       render: (_, row) => (
         <div className="cell-title">
           <Link to={`/admin/targets?departmentId=${row.id}&year=${data.year}`}>
@@ -182,8 +182,8 @@ function Content({ data }: { data: Data }) {
         </div>
       ),
     },
-    { title: 'Chỉ tiêu', dataIndex: 'targets', width: 76, align: 'center', className: 'col-stack', render: value => <span className="num">{num(value)}</span> },
-    { title: 'Duyệt báo cáo', align: 'center', children: [numCol('pendingReports', 'Đang chờ'), numCol('oldestPendingDays', 'Lâu nhất (ngày)'), numCol('autoApprovedReports', 'Tự thông qua')] },
+    { title: 'Chỉ tiêu', dataIndex: 'targets', width: 76, align: 'center', className: 'col-stack', render: value => <span className="num">{num(value)}</span>, sorter: (a, b) => a.targets - b.targets, sortDirections: ['descend', 'ascend'] },
+    { title: 'Duyệt báo cáo', align: 'center', children: [numCol('pendingReports', 'Đang chờ'), numCol('oldestPendingDays', 'Lâu nhất (ngày)'), numCol('autoApprovedReports', 'Tự thông qua', true)] },
     { title: 'Đề xuất chỉ tiêu', align: 'center', children: [numCol('rejectedProposals', 'Bị từ chối'), numCol('autoApprovedProposals', 'Tự thông qua')] },
     { title: 'Giao việc', align: 'center', children: [numCol('unassigned', 'Chưa giao'), numCol('bounces', 'Chuyển, trả'), numCol('escalations', 'Báo lãnh đạo')] },
     numCol('missingReports', 'Thiếu báo cáo'),
@@ -208,7 +208,7 @@ function Content({ data }: { data: Data }) {
           bordered
           size="middle"
           columns={columns}
-          dataSource={rows}
+          dataSource={data.departments}
           pagination={false}
           scroll={{ x: 1180 }}
           expandable={{

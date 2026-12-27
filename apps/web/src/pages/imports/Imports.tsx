@@ -12,6 +12,7 @@ import { departmentOptions, useDepartments } from '@/hooks/useRefs';
 import { errorText, http, query, saveBlob } from '@/lib/api';
 import { currentYear, dateTime, fromNow, num } from '@/lib/format';
 import { isGlobal } from '@/lib/roles';
+import { byDate, byNumber, byRank, byText, NUMBER_FIRST } from '@/lib/sort';
 
 type RowError = { row: number; code: string; field?: string; message: string };
 type Change = { row: number; targetId: string; code: string; title?: string; departmentId: string; baseVersion: number; oldValue: number; newValue: number; note?: string | null };
@@ -62,10 +63,10 @@ function BatchUpdates({ id }: { id: string }) {
       locale={{ emptyText: 'Không có dòng cập nhật' }}
       columns={[
         serialColumn<BatchDetail['updates'][number]>(),
-        { title: 'Chỉ tiêu', key: 'target', render: (_, row) => <div><Link to={`/admin/targets/${row.target.id}`}>{row.target.title}</Link></div> },
-        { title: 'Giá trị', key: 'value', width: 140, align: 'right', render: (_, row) => `${num(row.value)} ${row.target.unit}` },
-        { title: 'Kết quả', key: 'status', width: 120, render: (_, row) => <ReviewTag status={row.reviewStatus} /> },
-        { title: 'Người duyệt', key: 'reviewer', width: 200, render: (_, row) => (row.reviewer ? `${row.reviewer.fullName}${row.reviewedAt ? ` · ${fromNow(row.reviewedAt)}` : ''}` : '—') },
+        { title: 'Chỉ tiêu', key: 'target', sorter: byText(row => row.target.title), render: (_, row) => <div><Link to={`/admin/targets/${row.target.id}`}>{row.target.title}</Link></div> },
+        { title: 'Giá trị', key: 'value', width: 140, align: 'right', sorter: byNumber(row => row.value), sortDirections: NUMBER_FIRST, render: (_, row) => `${num(row.value)} ${row.target.unit}` },
+        { title: 'Kết quả', key: 'status', width: 120, sorter: byRank(['REJECTED', 'PENDING', 'APPROVED'], row => row.reviewStatus), render: (_, row) => <ReviewTag status={row.reviewStatus} /> },
+        { title: 'Người duyệt', key: 'reviewer', width: 200, sorter: byText(row => row.reviewer?.fullName), render: (_, row) => (row.reviewer ? `${row.reviewer.fullName}${row.reviewedAt ? ` · ${fromNow(row.reviewedAt)}` : ''}` : '—') },
         { title: 'Ghi chú', dataIndex: 'reviewNote', render: value => value || '—' },
       ]}
     />
@@ -232,15 +233,18 @@ export default function Imports() {
                   scroll={{ x: 640, y: 480 }}
                   columns={[
                     serialColumn<typeof rows[number]>(previewPg.page, previewPg.pageSize),
-                    { title: 'Dòng', dataIndex: 'row', width: 76, align: 'center' },
+                    { title: 'Dòng', dataIndex: 'row', width: 76, align: 'center', sorter: byNumber(item => item.row), defaultSortOrder: 'ascend' },
                     {
                       title: 'Chỉ tiêu',
                       key: 'code',
+                      sorter: byText(item => (item.kind === 'change' ? item.change.code : item.error.code)),
                       render: (_, item) => (item.kind === 'change' ? <div><Link to={`/admin/targets/${item.change.targetId}`}>{item.change.title || 'Xem chỉ tiêu'}</Link></div> : `Dòng ${item.error.row}`),
                     },
                     {
                       title: 'Thay đổi',
                       key: 'value',
+                      sorter: byNumber(item => (item.kind === 'change' ? item.change.newValue - item.change.oldValue : null)),
+                      sortDirections: NUMBER_FIRST,
                       render: (_, item) =>
                         item.kind === 'change' ? (
                           <span className="num">
@@ -253,7 +257,7 @@ export default function Imports() {
                           </span>
                         ),
                     },
-                    { title: 'Ghi chú', key: 'note', width: 220, render: (_, item) => (item.kind === 'change' ? item.change.note || '—' : '') },
+                    { title: 'Ghi chú', key: 'note', width: 220, sorter: byText(item => (item.kind === 'change' ? item.change.note : null)), render: (_, item) => (item.kind === 'change' ? item.change.note || '—' : '') },
                   ]}
                 />
               </>
@@ -279,14 +283,15 @@ export default function Imports() {
             expandable={{ expandedRowRender: batch => <BatchUpdates id={batch.id} />, rowExpandable: batch => batch.status !== 'PREVIEWED' }}
             columns={[
               serialColumn<Batch>(historyPg.page, historyPg.pageSize),
-              { title: 'Tệp', key: 'file', width: 240, render: (_, batch) => <Tooltip title={dateTime(batch.createdAt)}><span style={{ overflowWrap: 'anywhere' }}>{batch.fileName}</span></Tooltip> },
-              { title: 'Phòng', key: 'dept', width: 220, render: (_, batch) => batch.department?.name ?? '—' },
-              { title: 'Người nộp', dataIndex: 'createdBy', width: 160 },
-              { title: 'Dòng', key: 'rows', width: 150, align: 'center', render: (_, batch) => `${num(batch.successRows)} hợp lệ · ${num(batch.errorRows)} lỗi` },
+              { title: 'Tệp', key: 'file', width: 240, sorter: byText(batch => batch.fileName), render: (_, batch) => <Tooltip title={dateTime(batch.createdAt)}><span style={{ overflowWrap: 'anywhere' }}>{batch.fileName}</span></Tooltip> },
+              { title: 'Phòng', key: 'dept', width: 220, sorter: byText(batch => batch.department?.name), render: (_, batch) => batch.department?.name ?? '—' },
+              { title: 'Người nộp', dataIndex: 'createdBy', width: 160, sorter: byText(batch => batch.createdBy) },
+              { title: 'Dòng', key: 'rows', width: 150, align: 'center', sorter: byNumber(batch => batch.errorRows), sortDirections: NUMBER_FIRST, render: (_, batch) => `${num(batch.successRows)} hợp lệ · ${num(batch.errorRows)} lỗi` },
               {
                 title: 'Trạng thái',
                 key: 'status',
                 width: 240,
+                sorter: byRank(Object.keys(STATUS), batch => batch.status),
                 render: (_, batch) => (
                   <Flex vertical gap={4} align="start">
                     <Tag color={STATUS[batch.status].color}>{STATUS[batch.status].label}</Tag>
@@ -298,7 +303,7 @@ export default function Imports() {
                   </Flex>
                 ),
               },
-              { title: 'Thời gian', dataIndex: 'createdAt', width: 150, render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
+              { title: 'Thời gian', dataIndex: 'createdAt', width: 150, sorter: byDate(batch => batch.createdAt), defaultSortOrder: 'descend', render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
             ]}
           />
         )}

@@ -11,6 +11,7 @@ import { KindTag } from '@/components/Tags';
 import { invalidate, useApi } from '@/hooks/useApi';
 import { errorText, http } from '@/lib/api';
 import { num } from '@/lib/format';
+import { byRank, byText } from '@/lib/sort';
 import type { FrameworkTemplate } from '@/types/domain';
 import { DEPARTMENT_KIND } from './Departments';
 
@@ -382,6 +383,7 @@ function Wizard({ templates, current }: { templates: Templates; current: Localit
               {
                 title: 'Tên phòng ban',
                 key: 'name',
+                sorter: byText<Dept>(item => item.name),
                 render: (_, item) => (
                   <Input
                     value={item.name}
@@ -391,9 +393,9 @@ function Wizard({ templates, current }: { templates: Templates; current: Localit
                   />
                 ),
               },
-              { title: 'Mã', dataIndex: 'code', width: 110 },
-              { title: 'Loại', dataIndex: 'kind', width: 200, render: (value: string) => DEPARTMENT_KIND[value as keyof typeof DEPARTMENT_KIND] ?? value },
-              { title: 'Trạng thái', key: 'state', width: 140, render: (_, item) => (existing.has(item.code.toUpperCase()) ? <Tag color="blue">Đã có</Tag> : item.optional ? <Tag>Tuỳ chọn</Tag> : null) },
+              { title: 'Mã', dataIndex: 'code', width: 110, sorter: byText<Dept>(item => item.code) },
+              { title: 'Loại', dataIndex: 'kind', width: 200, sorter: byText<Dept>(item => DEPARTMENT_KIND[item.kind as keyof typeof DEPARTMENT_KIND] ?? item.kind), render: (value: string) => DEPARTMENT_KIND[value as keyof typeof DEPARTMENT_KIND] ?? value },
+              { title: 'Trạng thái', key: 'state', width: 140, sorter: byRank<Dept, string>(['existing', 'optional', 'required'], item => existing.has(item.code.toUpperCase()) ? 'existing' : item.optional ? 'optional' : 'required'), render: (_, item) => (existing.has(item.code.toUpperCase()) ? <Tag color="blue">Đã có</Tag> : item.optional ? <Tag>Tuỳ chọn</Tag> : null) },
             ]}
           />
         </Flex>
