@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLocality, type PublicLocality } from '@/app/locality';
 import { useMe } from '@/app/session';
-import { DistBar, Metric, serialColumn, YearSelect } from '@/components/Data';
+import { DistBar, Metric, YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { LoadError, PageSkeleton } from '@/components/States';
 import { DocumentLink, LegalBasis } from '@/components/LegalBasis';
@@ -311,7 +311,6 @@ function RecomputeResult({ data, onClose }: { data: { framework: Framework; outc
           pagination={false}
           dataSource={data?.outcomes ?? []}
           columns={[
-            serialColumn<Outcome>(),
             { title: 'Chỉ tiêu', key: 'title', sorter: byText(row => row.title), render: (_, row) => <div><Link to={`/admin/targets/${row.targetId}`}>{row.title}</Link></div> },
             { title: 'Trước', dataIndex: 'previousValue', width: 90, align: 'right', sorter: byNumber(row => row.previousValue), sortDirections: NUMBER_FIRST, render: value => num(value) },
             { title: 'Sau', dataIndex: 'value', width: 90, align: 'right', sorter: byNumber(row => row.value), sortDirections: NUMBER_FIRST, render: (value, row) => <b className={row.changed ? 'tone-info' : undefined}>{num(value)}</b> },

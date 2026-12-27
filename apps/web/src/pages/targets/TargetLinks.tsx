@@ -3,7 +3,6 @@ import { Button, Card, Drawer, Popconfirm, Space, Table, Tag, Tooltip } from 'an
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { serialColumn } from '@/components/Data';
 import { NoData, Query } from '@/components/States';
 import { useAction, useApi } from '@/hooks/useApi';
 import { http } from '@/lib/api';
@@ -24,7 +23,6 @@ export function TargetLinksCard({ targetId }: { targetId: string }) {
   if (list.data && list.data.items.length < 2) return null;
   return <Card title="Mức giao theo văn bản" extra={list.data?.canManage && list.data.linkGroupId ? <Popconfirm title="Bỏ liên kết chỉ tiêu này?" description="Các báo cáo đã đồng bộ được giữ lại." onConfirm={() => unlink.mutate()}><Button size="small" loading={unlink.isPending}>Bỏ liên kết</Button></Popconfirm> : undefined}>
     <Query query={list}>{data => <Table rowKey="id" size="small" pagination={false} dataSource={data.items} scroll={{ x: 650 }} columns={[
-      serialColumn<LinkedTarget>(),
       { title: 'Văn bản giao', key: 'document', render: (_, item) => <div className="cell-title"><Link to={`/admin/targets/${item.id}`}>{item.documentNumber || item.title}</Link><span>{LEVEL[item.issuingLevel] || item.issuingLevel}</span></div> },
       { title: 'Mức giao', dataIndex: 'targetValue', align: 'right', render: (value, item) => `${num(value)} ${item.unit}` },
       { title: 'Thực hiện', dataIndex: 'currentValue', align: 'right', render: (value, item) => `${num(value)} ${item.unit}` },

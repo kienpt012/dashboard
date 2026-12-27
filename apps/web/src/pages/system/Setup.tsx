@@ -4,7 +4,7 @@ import { Alert, App, Button, Card, Checkbox, ColorPicker, Descriptions, Flex, Fo
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LOCALITY_KEY } from '@/app/locality';
-import { serialColumn, YearSelect } from '@/components/Data';
+import { YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { LoadError, PageSkeleton } from '@/components/States';
 import { KindTag } from '@/components/Tags';
@@ -379,7 +379,6 @@ function Wizard({ templates, current }: { templates: Templates; current: Localit
             }}
             scroll={{ x: 760 }}
             columns={[
-              serialColumn<Dept>(),
               {
                 title: 'Tên phòng ban',
                 key: 'name',

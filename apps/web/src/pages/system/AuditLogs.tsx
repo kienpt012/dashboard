@@ -3,7 +3,6 @@ import { SearchOutlined } from '@ant-design/icons';
 import { Card, DatePicker, Descriptions, Input, Select, Table, Tag, Typography } from 'antd';
 import type { Dayjs } from 'dayjs';
 import { useState } from 'react';
-import { serialColumn } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
@@ -510,7 +509,6 @@ export default function AuditLogs() {
               setPage(1);
             }}
             columns={[
-              serialColumn<Log>(page, pageSize),
               {
                 title: 'Thời điểm',
                 key: 'createdAt',

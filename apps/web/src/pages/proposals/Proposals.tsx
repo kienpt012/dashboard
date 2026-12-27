@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { serialColumn, TitleCell, useTablePagination } from '@/components/Data';
+import { TitleCell } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { ReasonModal } from '@/components/ReasonModal';
 import { LoadError } from '@/components/States';
@@ -457,7 +457,6 @@ export default function Proposals() {
     return result;
   }, [list.data]);
 
-  const pg = useTablePagination(20);
   const rows = useMemo(() => {
     const needle = text.trim().toLocaleLowerCase('vi');
     return (list.data ?? []).filter(item => {
@@ -537,11 +536,10 @@ export default function Proposals() {
             loading={list.isLoading}
             dataSource={rows}
             scroll={{ x: 1130 }}
-            pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, showTotal: total => `${num(total)} đề xuất` }}
+            pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal: total => `${num(total)} đề xuất` }}
             onRow={item => ({ onClick: () => update({ id: item.id }), className: 'link-row' })}
             locale={{ emptyText: 'Không có đề xuất' }}
             columns={[
-              serialColumn<Proposal>(pg.page, pg.pageSize),
               {
                 title: 'Đề xuất',
                 key: 'name',

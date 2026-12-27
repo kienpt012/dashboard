@@ -1,7 +1,6 @@
 import { PictureOutlined, SearchOutlined } from '@ant-design/icons';
 import { App, Button, Card, Descriptions, Drawer, Flex, Form, Image, Input, Segmented, Select, Table, Tag, Tooltip } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
-import { serialColumn, useTablePagination } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -126,7 +125,6 @@ export default function BugReports() {
   const [status, setStatus] = useState<Status | 'ALL'>('ALL');
   const [text, setText] = useState('');
   const [open, setOpen] = useState<Report | null>(null);
-  const pg = useTablePagination(20);
   const rows = useMemo(() => {
     const needle = text.trim().toLocaleLowerCase('vi');
     return (list.data ?? []).filter(item => (status === 'ALL' || item.status === status) && (!needle || `${item.description} ${item.url} ${item.screenCode ?? ''} ${item.reporterName}`.toLocaleLowerCase('vi').includes(needle)));
@@ -160,11 +158,10 @@ export default function BugReports() {
             loading={list.isLoading}
             dataSource={rows}
             scroll={{ x: 900 }}
-            pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange }}
+            pagination={{ defaultPageSize: 20 }}
             onRow={item => ({ onClick: () => setOpen(item), className: 'link-row' })}
             locale={{ emptyText: 'Chưa có báo lỗi' }}
             columns={[
-              serialColumn<Report>(pg.page, pg.pageSize),
               { title: 'Mô tả', dataIndex: 'description', sorter: byText(item => item.description), render: value => <span className="clamp-2">{value}</span> },
               { title: 'Màn hình', dataIndex: 'screenCode', width: 128, sorter: byText(item => item.screenCode), render: (value, item) => <Tooltip title={item.url}>{value ?? '—'}</Tooltip> },
               { title: 'Người gửi', dataIndex: 'reporterName', width: 180, sorter: byText(item => item.reporterName) },

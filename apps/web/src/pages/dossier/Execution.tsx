@@ -2,7 +2,6 @@ import { CalculatorOutlined, CheckOutlined, CloseOutlined, DatabaseOutlined, Lin
 import { Alert, App, Button, Flex, Form, Input, InputNumber, Modal, Select, Space, Table, Tag, Tooltip, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { serialColumn } from '@/components/Data';
 import { ReasonModal } from '@/components/ReasonModal';
 import { FileClock, Paperclip } from 'lucide-react';
 import { DeptTag, ReviewTag } from '@/components/Tags';
@@ -299,7 +298,6 @@ function Children() {
       scroll={{ x: 640 }}
       title={() => <Typography.Text strong>Chỉ tiêu con ({d.children.length})</Typography.Text>}
       columns={[
-        serialColumn<DossierData['children'][number]>(),
         {
           title: 'Chỉ tiêu',
           key: 'title',

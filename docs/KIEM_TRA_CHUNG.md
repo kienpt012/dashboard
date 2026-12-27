@@ -53,4 +53,19 @@ Chuẩn bị hai tệp Excel khác nhau. Dòng đầu gồm **STT**, **Tên ch�
 | Trạng thái | Người vận hành | Cửa sổ lệnh tại thư mục cài đặt Windows | Chạy `ioc.cmd status` trên máy được phép kiểm tra bản mới | Phân biệt trạng thái web, API, cơ sở dữ liệu và dịch vụ hỏi đáp | ☐ |
 | Nhật ký | Người vận hành | Cùng cửa sổ lệnh | Chạy `ioc.cmd logs chatbot -Lines 20` | Có nhật ký hoặc thông báo chưa tạo dịch vụ. Các phần khác vẫn chạy | ☐ |
 
+## 6. Nội dung cần thống nhất trước khi đưa lên main
+
+Bảng ghi cách đang áp dụng trên nhánh `battle-wars` ở những chỗ ba nhánh làm khác nhau. Người phụ trách phần việc xác nhận hoặc ghi cách khác.
+
+| Nội dung | Đang áp dụng | Người phụ trách xác nhận | Đồng ý |
+|---|---|---|---|
+| Quyền duyệt của Quản trị | Quản trị không duyệt báo cáo, đề xuất, bảng chỉ tiêu và nội dung thủ tục. Lãnh đạo UBND và thủ trưởng đơn vị duyệt theo phạm vi | Khang, Kiên | ☐ |
+| Tên vai trò | Thủ trưởng đơn vị, Lãnh đạo Văn phòng thay cho Trưởng phòng ở các màn hình quản trị | Khang | ☐ |
+| Mã màn hình | DL-05 Bảng dữ liệu, DL-07 Kho thủ tục hành chính, ND-03 Rà soát thủ tục | Cường, Kiên | ☐ |
+| Hai nguồn danh mục thủ tục | Trang `/thu-tuc` dùng danh mục trong bản cài, hộp hỏi đáp dùng kho riêng. Câu trả lời chỉ gắn liên kết khi mã có ở cả hai bên | Cường, Kiên | ☐ |
+| Gửi phản ánh | Người dân không chọn lĩnh vực, cán bộ xác nhận nhóm và đơn vị khi phân loại | Cường | ☐ |
+| Trang công khai mặc định | Mẫu Minh bạch điều hành. Mẫu ưu tiên phản ánh vẫn có trong danh sách mẫu | Kiên, Khang | ☐ |
+| Bố cục bảng | Theo giao diện của `dev/kien`, không có cột Số thứ tự ở các bảng liệt kê | Kiên, Khang | ☐ |
+| Mô hình cần cài trên máy chủ | Trích xuất `qwen3:4b_chitieu`, hỏi đáp và phân loại `qwen3.5:4b`, tìm thủ tục `bge-m3` | Khang, Cường | ☐ |
+
 **Lỗi hoặc mục chưa thử** · Ghi vai, đường dẫn, thao tác và kết quả thực tế. Che thông tin cá nhân và mã bảo mật trên ảnh đính kèm.

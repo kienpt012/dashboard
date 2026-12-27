@@ -3,7 +3,7 @@ import { Button, Card, Descriptions, Flex, Table, Tooltip, type TableColumnsType
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { Metric, serialColumn, YearSelect } from '@/components/Data';
+import { Metric, YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { PrintDocument } from '@/components/PrintDocument';
 import { PageSkeleton, Query } from '@/components/States';
@@ -159,7 +159,6 @@ function Content({ data }: { data: Data }) {
   const sum = (key: NumKey) => data.departments.reduce((total, row) => total + row[key], 0);
 
   const columns: TableColumnsType<Row> = [
-    serialColumn(),
     {
       title: 'Phòng, đơn vị',
       key: 'name',
@@ -249,15 +248,14 @@ function Content({ data }: { data: Data }) {
             <Table.Summary>
               <Table.Summary.Row className="summary-row">
                 <Table.Summary.Cell index={0} />
-                <Table.Summary.Cell index={1} />
-                <Table.Summary.Cell index={2}>
+                <Table.Summary.Cell index={1}>
                   <b>Tổng cộng</b>
                 </Table.Summary.Cell>
-                <Table.Summary.Cell index={3} align="center">
+                <Table.Summary.Cell index={2} align="center">
                   <b className="num">{num(sum('targets'))}</b>
                 </Table.Summary.Cell>
                 {(['pendingReports', 'oldestPendingDays', 'autoApprovedReports', 'rejectedProposals', 'autoApprovedProposals', 'unassigned', 'bounces', 'escalations', 'missingReports', 'overdueExplanations'] as NumKey[]).map((key, index) => (
-                  <Table.Summary.Cell key={key} index={index + 4} align="center">
+                  <Table.Summary.Cell key={key} index={index + 3} align="center">
                     <b className="num">{num(key === 'oldestPendingDays' ? Math.max(0, ...data.departments.map(row => row.oldestPendingDays)) : sum(key))}</b>
                   </Table.Summary.Cell>
                 ))}

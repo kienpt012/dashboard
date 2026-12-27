@@ -3,7 +3,7 @@ import { Alert, App, Button, Card, Col, Flex, Row, Select, Steps, Table, Tag, To
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { Metric, serialColumn, useTablePagination, YearSelect } from '@/components/Data';
+import { Metric, YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { LoadError, NoData } from '@/components/States';
 import { ReviewTag } from '@/components/Tags';
@@ -62,7 +62,6 @@ function BatchUpdates({ id }: { id: string }) {
       dataSource={detail.data?.updates ?? []}
       locale={{ emptyText: 'Không có dòng cập nhật' }}
       columns={[
-        serialColumn<BatchDetail['updates'][number]>(),
         { title: 'Chỉ tiêu', key: 'target', sorter: byText(row => row.target.title), render: (_, row) => <div><Link to={`/admin/targets/${row.target.id}`}>{row.target.title}</Link></div> },
         { title: 'Giá trị', key: 'value', width: 140, align: 'right', sorter: byNumber(row => row.value), sortDirections: NUMBER_FIRST, render: (_, row) => `${num(row.value)} ${row.target.unit}` },
         { title: 'Kết quả', key: 'status', width: 120, sorter: byRank(['REJECTED', 'PENDING', 'APPROVED'], row => row.reviewStatus), render: (_, row) => <ReviewTag status={row.reviewStatus} /> },
@@ -86,8 +85,6 @@ export default function Imports() {
   const [applied, setApplied] = useState<Applied | null>(null);
   const [downloading, setDownloading] = useState(false);
   const history = useApi<Batch[]>(`/imports${query({ departmentId: global ? departmentId : undefined })}`, { keepPrevious: true });
-  const previewPg = useTablePagination(50);
-  const historyPg = useTablePagination(10);
 
   const step = applied ? 2 : preview ? 1 : 0;
 
@@ -228,11 +225,10 @@ export default function Imports() {
                 <Table
                   size="small"
                   rowKey="key"
-                  pagination={rows.length > 50 ? { current: previewPg.page, pageSize: previewPg.pageSize, onChange: previewPg.onChange } : false}
+                  pagination={rows.length > 50 ? { pageSize: 50 } : false}
                   dataSource={rows}
                   scroll={{ x: 640, y: 480 }}
                   columns={[
-                    serialColumn<typeof rows[number]>(previewPg.page, previewPg.pageSize),
                     { title: 'Dòng', dataIndex: 'row', width: 76, align: 'center', sorter: byNumber(item => item.row), defaultSortOrder: 'ascend' },
                     {
                       title: 'Chỉ tiêu',
@@ -278,11 +274,10 @@ export default function Imports() {
             dataSource={history.data ?? []}
             scroll={{ x: 1200 }}
             tableLayout="fixed"
-            pagination={{ current: historyPg.page, pageSize: historyPg.pageSize, onChange: historyPg.onChange }}
+            pagination={{ defaultPageSize: 10 }}
             locale={{ emptyText: 'Chưa có lượt nhập' }}
             expandable={{ expandedRowRender: batch => <BatchUpdates id={batch.id} />, rowExpandable: batch => batch.status !== 'PREVIEWED' }}
             columns={[
-              serialColumn<Batch>(historyPg.page, historyPg.pageSize),
               { title: 'Tệp', key: 'file', width: 240, sorter: byText(batch => batch.fileName), render: (_, batch) => <Tooltip title={dateTime(batch.createdAt)}><span style={{ overflowWrap: 'anywhere' }}>{batch.fileName}</span></Tooltip> },
               { title: 'Phòng', key: 'dept', width: 220, sorter: byText(batch => batch.department?.name), render: (_, batch) => batch.department?.name ?? '—' },
               { title: 'Người nộp', dataIndex: 'createdBy', width: 160, sorter: byText(batch => batch.createdBy) },

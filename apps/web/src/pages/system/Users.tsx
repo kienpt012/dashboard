@@ -2,7 +2,7 @@ import { EditOutlined, PlusOutlined, SearchOutlined } from '@ant-design/icons';
 import { Avatar, Badge, Button, Card, Form, Input, Modal, Select, Switch, Table, Tag, Tooltip } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import { useMe } from '@/app/session';
-import { serialColumn, TitleCell, useTablePagination } from '@/components/Data';
+import { TitleCell } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -113,7 +113,6 @@ export default function Users() {
   const [role, setRole] = useState<Role>();
   const [departmentId, setDepartmentId] = useState<string>();
   const [editing, setEditing] = useState<User | null | undefined>(undefined);
-  const pg = useTablePagination(20);
 
   const rows = useMemo(() => {
     const needle = text.trim().toLocaleLowerCase('vi');
@@ -157,9 +156,8 @@ export default function Users() {
             loading={list.isLoading}
             dataSource={rows}
             scroll={{ x: 1000 }}
-            pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, showTotal: total => `${num(total)} tài khoản` }}
+            pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal: total => `${num(total)} tài khoản` }}
             columns={[
-              serialColumn<User>(pg.page, pg.pageSize),
               {
                 title: 'Cán bộ',
                 key: 'name',

@@ -3,7 +3,7 @@ import { App, Badge, Button, Card, ColorPicker, Form, Input, InputNumber, Modal,
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { serialColumn, TitleCell } from '@/components/Data';
+import { TitleCell } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useAction } from '@/hooks/useApi';
@@ -154,7 +154,6 @@ export default function Departments() {
               rowExpandable: item => Boolean(item.responsibilities || item.description),
             }}
             columns={[
-              serialColumn<Department>(),
               {
                 title: 'Đơn vị',
                 key: 'name',

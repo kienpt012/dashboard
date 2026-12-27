@@ -3,10 +3,9 @@ import { App, Button, Drawer, Flex, Input, Popover, Select, Space, Switch, Table
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocality } from '@/app/locality';
-import { serialColumn } from '@/components/Data';
 import { errorText, http } from '@/lib/api';
 import { dateTime, num, pct } from '@/lib/format';
-import type { CopilotCandidateRow, CopilotDocumentRow, CopilotPreviewRow, CopilotResponse, CopilotResultRow, CopilotTargetRow } from '@/types/core';
+import type { CopilotResponse } from '@/types/core';
 import { setJarvisSettings, useJarvisSettings } from './jarvis/settings';
 import { JarvisHud, prefersReducedMotion, type HudPhase, type HudSignal } from './jarvis/Hud';
 import {
@@ -67,7 +66,6 @@ function Rows({ answer }: { answer: CopilotResponse }) {
           rowKey="code"
           dataSource={answer.rows}
           columns={[
-            serialColumn<CopilotTargetRow>(),
             {
               title: 'Chỉ tiêu',
               dataIndex: 'title',
@@ -91,7 +89,6 @@ function Rows({ answer }: { answer: CopilotResponse }) {
           rowKey="id"
           dataSource={answer.rows}
           columns={[
-            serialColumn<CopilotDocumentRow>(),
             { title: 'Văn bản', dataIndex: 'title', render: (value, row) => <Link to={`/admin/documents/${row.id}`}>{value}</Link> },
             { title: 'Đề xuất', dataIndex: 'candidates', width: 70, align: 'right' },
           ]}
@@ -104,7 +101,6 @@ function Rows({ answer }: { answer: CopilotResponse }) {
           rowKey={(_, index) => String(index)}
           dataSource={answer.rows}
           columns={[
-            serialColumn<CopilotCandidateRow>(),
             { title: 'Đề xuất', dataIndex: 'name' },
             { title: 'Văn bản', dataIndex: 'documentCode', width: 110, render: (value, row) => <Link to={`/admin/documents/${row.documentId}`}>{value}</Link> },
             { title: 'Cách đọc', dataIndex: 'method', width: 80, render: value => (value === 'LLM' ? 'AI' : 'Quy tắc') },
@@ -119,7 +115,6 @@ function Rows({ answer }: { answer: CopilotResponse }) {
           rowKey={(_, index) => String(index)}
           dataSource={answer.rows}
           columns={[
-            serialColumn<CopilotPreviewRow>(),
             { title: 'Chỉ tiêu', dataIndex: 'name' },
             { title: 'Mục tiêu', dataIndex: 'value', width: 100, render: (value, row) => `${num(value)} ${row.unit ?? ''}` },
             { title: 'Phòng', dataIndex: 'department', width: 120 },
@@ -134,7 +129,6 @@ function Rows({ answer }: { answer: CopilotResponse }) {
           rowKey={(_, index) => String(index)}
           dataSource={answer.rows}
           columns={[
-            serialColumn<CopilotResultRow>(),
             { title: 'Chỉ tiêu', dataIndex: 'name' },
             { title: 'Kết quả', dataIndex: 'ok', width: 120, render: (ok, row) => (ok ? <Tag color="green">{row.name}</Tag> : <Tag color="red">{row.error}</Tag>) },
           ]}

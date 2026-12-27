@@ -2,7 +2,7 @@ import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
 import { Button, Card, Checkbox, Grid, Input, Select, Table, Tabs, Tag, Tooltip } from 'antd';
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { serialColumn, useTablePagination, YearSelect } from '@/components/Data';
+import { YearSelect } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { Query } from '@/components/States';
 import { ReadScopeSwitch, useReadScope } from '@/components/ReadScope';
@@ -32,7 +32,6 @@ export default function Directives() {
     if (value) next.set(key, value); else next.delete(key);
     setParams(next, { replace: true });
   }
-  const pg = useTablePagination(20);
   const kinds = options.data?.kinds ?? [];
   return <div className="directive-page"><Page title="Văn bản chỉ đạo" wide extra={<>
     <ReadScopeSwitch value={readScope} />
@@ -51,8 +50,7 @@ export default function Directives() {
     <Tabs activeKey={tab} onChange={value => update('tab', value)} destroyOnHidden items={[
       { key: 'list', label: 'Danh sách văn bản', children: <Query query={list}>{data => <Card className="card-flush">
         <TaskLegend />
-        <Table rowKey="id" dataSource={data.items} sticky scroll={{ x: 1080 }} pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, showTotal: total => `${num(total)} văn bản` }} columns={[
-          serialColumn<DirectiveList['items'][number]>(pg.page, pg.pageSize),
+        <Table rowKey="id" dataSource={data.items} sticky scroll={{ x: 1080 }} pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal: total => `${num(total)} văn bản` }} columns={[
           { title: 'Văn bản', key: 'name', width: screens.md ? 400 : 280, sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), render: (_, item) => <div className="directive-name"><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.docNumber || 'Chưa có số ký hiệu'}</Link><Link to={`/admin/van-ban-chi-dao/${item.id}`}>{item.name}</Link>{!item.isActive && <span><Tag>Đã lưu trữ</Tag></span>}</div> },
           { title: 'Loại', dataIndex: 'directiveKind', width: 145, render: value => kinds.find(item => item.value === value)?.label || 'Nhiệm vụ' },
           { title: 'Ngày ban hành', dataIndex: 'issuedDate', width: 148, sorter: (a, b) => (a.issuedDate || '').localeCompare(b.issuedDate || ''), render: value => date(value) },

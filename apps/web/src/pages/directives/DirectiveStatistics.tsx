@@ -2,7 +2,6 @@ import { Card, Flex, Segmented, Table } from 'antd';
 import { useMemo, useState } from 'react';
 import { useThemeMode } from '@/app/theme';
 import { Chart, chartColors, type ChartOption } from '@/components/Chart';
-import { serialColumn, useTablePagination } from '@/components/Data';
 import { Query } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
 import { query } from '@/lib/api';
@@ -13,7 +12,6 @@ import type { DirectiveFilters, DirectiveStatistics as StatisticsData } from './
 export function DirectiveStatistics({ filters }: { filters: DirectiveFilters }) {
   const { dark } = useThemeMode();
   const [group, setGroup] = useState<'byDocument' | 'byDepartment' | 'byKind' | 'byMonth'>('byDocument');
-  const pg = useTablePagination(20);
   const suffix = query(filters);
   const data = useApi<StatisticsData>(`/directives/statistics${suffix}`, { keepPrevious: true });
   const departmentChart = useMemo<ChartOption>(() => {
@@ -51,8 +49,7 @@ export function DirectiveStatistics({ filters }: { filters: DirectiveFilters }) 
       <Segmented<'byDocument' | 'byDepartment' | 'byKind' | 'byMonth'> value={group} onChange={value => setGroup(value)} options={[{ value: 'byDocument', label: 'Văn bản' }, { value: 'byDepartment', label: 'Phòng' }, { value: 'byKind', label: 'Loại' }, { value: 'byMonth', label: 'Tháng' }]} />
       <ExcelButton path={`/directives/statistics.xlsx${suffix}`} filename={`thong-ke-van-ban-chi-dao-${filters.year ?? 'tat-ca'}.xlsx`} />
     </Flex>
-    <Card className="card-flush"><Table rowKey="id" dataSource={result[group]} scroll={{ x: 1100 }} sticky pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true }} columns={[
-      serialColumn<StatisticsData[typeof group][number]>(pg.page, pg.pageSize),
+    <Card className="card-flush"><Table rowKey="id" dataSource={result[group]} scroll={{ x: 1100 }} sticky pagination={{ defaultPageSize: 20, showSizeChanger: true }} columns={[
       { title: { byDocument: 'Văn bản', byDepartment: 'Phòng chủ trì', byKind: 'Loại văn bản', byMonth: 'Tháng đến hạn' }[group], dataIndex: 'name', width: 300, render: value => <span className="directive-stat-title">{value}</span> },
       { title: 'Số giao', dataIndex: 'total', align: 'right', width: 85, render: value => num(value) },
       { title: 'Hoàn thành đúng hạn', dataIndex: 'completedOnTime', align: 'right', width: 125, render: value => <span className="tone-ok">{num(value)}</span> },
