@@ -355,7 +355,7 @@ def main():
         source = Path(__file__).with_name('01-2019-tt-bldtbxh-1.docx')
         with TemporaryDirectory() as folder:
             target = Path(folder) / source.name
-            digest = amended(source, 'e14c3962ceacb96861bf04614e91a07639111c4517ae71c70f8fc752136bc90f', target)
+            digest = amended(source, '76afbfef6df6071b6f03817c6602eaf785e4341c31ceb25334949ad5e54877c8', target)
             build('kt-1', '2023-10-12', target, digest, 149, 183, 'ĐƠN ĐỀ NGHỊ XÁC ĐỊNH, XÁC ĐỊNH LẠI MỨC ĐỘ KHUYẾT TẬT',
                   lambda marker, at: assessment(Sheet(marker.blanks), at))
 
