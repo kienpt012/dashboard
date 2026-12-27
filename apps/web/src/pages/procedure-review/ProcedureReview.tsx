@@ -4,6 +4,7 @@ import { Page } from '@/components/Page';
 import { useApi } from '@/hooks/useApi';
 import { num } from '@/lib/format';
 import { Changes } from './Changes';
+import { Demand } from './Demand';
 import { Forms } from './Forms';
 import { ADMIN, type ChangeList, type FormState, type ReportList } from './model';
 import { Reports } from './Reports';
@@ -11,9 +12,9 @@ import { Sources } from './Sources';
 import { Wards } from './Wards';
 import './review.css';
 
-// Rà soát thủ tục (ND-03): việc cần rà, khoá mở tờ khai, nội dung của phường, nguồn cập nhật, báo từ người dân.
+// Rà soát thủ tục (ND-03): việc cần rà, khoá mở tờ khai, nội dung của phường, nguồn cập nhật, báo từ người dân, nhu cầu tra cứu.
 
-const TABS = ['viec', 'to-khai', 'phuong', 'nguon', 'bao-sai'] as const;
+const TABS = ['viec', 'to-khai', 'phuong', 'nguon', 'bao-sai', 'nhu-cau'] as const;
 type Tab = (typeof TABS)[number];
 const EVERY = 60_000;
 
@@ -36,6 +37,7 @@ export default function ProcedureReview() {
           { key: 'phuong', label: 'Nội dung của phường', children: <Wards code={params.get('ma')} select={code => open('phuong', code ? { ma: code } : {})}/> },
           { key: 'nguon', label: 'Nguồn cập nhật', children: <Sources/> },
           { key: 'bao-sai', label: label('Báo từ người dân', reports.data?.open), children: <Reports openWard={openWard}/> },
+          { key: 'nhu-cau', label: 'Nhu cầu tra cứu', children: <Demand/> },
         ]}/>
       </Card>
     </Page>

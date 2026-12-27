@@ -12,6 +12,7 @@ import { installHttpBodyParsers } from '../src/http-config';
 import { PrismaService } from '../src/prisma.service';
 import { procedureFormRegistryProvider, procedureFormStateProvider, ApproveProcedureChangeDto, LegalGapsQueryDto, ProcedureChangesQueryDto, ProcedureReviewController,
   ProcedureRunsQueryDto, RejectProcedureChangeDto, SetProcedureFormStateDto } from '../src/procedure-review';
+import { DemandCounter, ProcedureDemandController, ProcedureDemandQueryDto } from '../src/procedure-demand';
 import { ProcedureFormsController } from '../src/procedure-forms';
 import { CreateProcedureReportDto, ProcedureReportReviewController, ProcedureReportsController, ProcedureReportsQueryDto, ResolveProcedureReportDto } from '../src/procedure-reports';
 import { ProcedureStore } from '../src/procedure-store';
@@ -70,9 +71,11 @@ export async function serve(db: PrismaService, logger: LoggerService | false = f
   typed(ProcedureReviewController, 'setForm', Object, String, SetProcedureFormStateDto);
   typed(ProcedureReviewController, 'runs', ProcedureRunsQueryDto);
   typed(ProcedureReviewController, 'gaps', LegalGapsQueryDto);
+  typed(ProcedureDemandController, 'demand', ProcedureDemandQueryDto);
   class TestModule {}
-  Module({ controllers: [ProcedureFormsController, ProcedureReportsController, ProceduresController, ProcedureReportReviewController, ProcedureWardController, ProcedureReviewController],
-    providers: [RateLimitService, ProcedureStore, { provide: PrismaService, useValue: db }, procedureFormStateProvider, procedureFormRegistryProvider] })(TestModule);
+  Module({ controllers: [ProcedureFormsController, ProcedureReportsController, ProceduresController, ProcedureReportReviewController, ProcedureWardController, ProcedureReviewController,
+    ProcedureDemandController],
+    providers: [RateLimitService, ProcedureStore, DemandCounter, { provide: PrismaService, useValue: db }, procedureFormStateProvider, procedureFormRegistryProvider] })(TestModule);
   const app = await NestFactory.create(TestModule, { logger, bodyParser: false });
   installHttpBodyParsers(app);
   app.getHttpAdapter().getInstance().set('trust proxy', 1);

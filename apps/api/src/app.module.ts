@@ -22,6 +22,7 @@ import { ProceduresController } from './procedures';
 import { ProcedureFormsController } from './procedure-forms';
 import { procedureFormRegistryProvider, procedureFormStateProvider, ProcedureReviewController } from './procedure-review';
 import { ProcedureReportReviewController, ProcedureReportsController } from './procedure-reports';
+import { DemandCounter, ProcedureDemandController } from './procedure-demand';
 import { ProcedureStore } from './procedure-store';
 import { ProcedureWardController } from './procedure-ward-review';
 import { SettingsController } from './settings';
@@ -88,6 +89,7 @@ import {
     ProcedureWardController,
     ProcedureReportsController,
     ProcedureReportReviewController,
+    ProcedureDemandController,
     IdentityRelayController,
     PublicDashboardPublicController,
     PublicFeedbackController,
@@ -142,6 +144,7 @@ import {
     ConnectorWorker,
     ProcedureUpdateWorker,
     ProcedureStore,
+    DemandCounter,
     procedureFormStateProvider,
     procedureFormRegistryProvider,
     SourceLocatorService,

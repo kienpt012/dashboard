@@ -70,6 +70,15 @@ export type Run = {
 export type Gap = { kind: string; year: number; number: number; status: string; note: string };
 export type GapList = Paged<Gap> & { summary: { year: number; kind: string; missing: number }[] };
 
+export type DemandDays = 7 | 30 | 90;
+/** Số đếm `null` là có nhưng ít hơn `floor`. */
+export type DemandReport = {
+  days: DemandDays; from: string; to: string; floor: number;
+  totals: Record<'search' | 'near' | 'none' | 'view' | 'form', number | null>;
+  byDay: { day: string; search: number | null; view: number | null }[];
+  procedures: { code: string; id: string; name: string; short: string | null; views: number | null; fillable: boolean; forms: number | null }[];
+};
+
 export type ReportField = 'PLACE' | 'PAPERS' | 'TIME' | 'FEE' | 'FORM' | 'STEPS' | 'OTHER';
 export type ReportReason = 'WRONG' | 'OUTDATED' | 'MISSING' | 'UNCLEAR';
 export type Report = {

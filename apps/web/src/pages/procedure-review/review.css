@@ -2,6 +2,9 @@
 .rv-tabs > .ant-tabs-nav { margin: 0; padding-inline: 16px; }
 .rv-filter { padding: 14px 16px 2px; }
 .rv-filter h5.ant-typography { margin-top: 4px; }
+.rv-period { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; }
+.rv-chart { padding: 16px 16px 4px; }
+.rv-foot { margin: 0; padding: 12px 16px 16px; }
 .rv-pick { max-width: 560px; margin-bottom: 12px; }
 /* Nút để mở bằng bàn phím; bấm vào đâu trên dòng cũng mở, nên xử lý nằm ở dòng. */
 .rv-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
