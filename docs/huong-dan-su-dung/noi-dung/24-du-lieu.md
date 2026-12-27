@@ -147,6 +147,12 @@ Màn hình đặt bản gốc của văn bản cạnh các chỉ tiêu AI đề 
 
 > Văn bản giao chỉ tiêu cho nhiều xã, phường (mỗi đơn vị một phần mở đầu bằng "ĐƠN VỊ: …"): AI chỉ đọc phần của địa phương mình; khung `Lượt xử lý` cuối trang ghi rõ các trang đã đọc. Nếu không nhận ra phần của địa phương, AI đọc toàn văn bản và khung `Lượt xử lý` cũng ghi lại điều này — kiểm tra `Tên ngắn` tại **Thiết lập địa phương** (HT-01).
 
+### DL-07 · Kho thủ tục hành chính
+
+Mở `Dữ liệu` › `Kho thủ tục hành chính` (`/admin/kho-thu-tuc`). Mọi tài khoản nội bộ được tìm theo mã, tên hoặc lĩnh vực và lọc tình trạng tài liệu. Quản trị hệ thống, Lãnh đạo UBND và Văn thư được bấm `Cập nhật dữ liệu`. Theo dõi số thủ tục mới, thay đổi và bị gỡ.
+
+Kho này phục vụ hỏi đáp. Khi dịch vụ tạm dừng, bấm `Thử lại` sau khi có kết nối. Để kiểm tra hồ sơ người dân hoặc rà soát mẫu tờ khai, mở `/thu-tuc` hoặc ND-03.
+
 ### DL-03 · Nhập số liệu Excel
 
 **Đường dẫn:** menu `Dữ liệu` › `Nhập số liệu Excel` (`/admin/imports`); với trưởng phòng, chuyên viên menu ghi `Nộp báo cáo Excel` · **Vai trò:** quản trị, trưởng phòng, chuyên viên (lãnh đạo UBND không ghi số liệu nên không có màn hình này).

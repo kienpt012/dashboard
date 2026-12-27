@@ -1,6 +1,6 @@
 ## 3.5 Nhập số liệu hàng loạt bằng Excel
 
-Quy trình này dùng khi cần cập nhật số liệu của nhiều chỉ tiêu trong một phòng cùng lúc bằng phiếu Excel do hệ thống phát hành, thay vì báo cáo từng chỉ tiêu tại hồ sơ chỉ tiêu (CT-06). Quản trị hệ thống, Lãnh đạo UBND, Trưởng phòng và Chuyên viên được nhập; Văn thư và Người xem không có chức năng này. Kết quả cuối cùng là số liệu mới trở thành số liệu chính thức của chỉ tiêu. Số liệu do Lãnh đạo UBND hoặc quản trị viên nhập được ghi ngay. Số liệu do Trưởng phòng hoặc Chuyên viên gửi chỉ được ghi sau khi được duyệt.
+Quy trình này dùng khi cần cập nhật số liệu của nhiều chỉ tiêu trong một phòng cùng lúc bằng phiếu Excel do hệ thống phát hành, thay vì báo cáo từng chỉ tiêu tại hồ sơ chỉ tiêu (CT-06). Quản trị hệ thống, Thủ trưởng đơn vị và Chuyên viên được nhập. Kết quả cuối cùng là số liệu mới trở thành số liệu chính thức của chỉ tiêu. Số liệu do quản trị viên nhập được ghi ngay. Số liệu do Trưởng phòng hoặc Chuyên viên gửi chỉ được ghi sau khi được duyệt.
 
 | Bước | Người thực hiện | Màn hình | Việc làm | Kết quả, trạng thái |
 |---|---|---|---|---|
@@ -56,7 +56,7 @@ Quy trình này dùng khi cần cập nhật số liệu của nhiều chỉ ti�
 Nút ở bước cuối chỉ bấm được khi bảng đối soát không còn dòng lỗi và có ít nhất một dòng thay đổi. Hãy bấm nút ngay sau khi đối soát, trên cùng trang đó; nếu đã rời trang, tải tệp lên và đối soát lại. Nếu hệ thống báo `Dữ liệu đã thay đổi sau bước xem trước`, nghĩa là có người vừa cập nhật chỉ tiêu: tải phiếu mới và làm lại từ bước 1.
 
 #### Bước 5. Duyệt các dòng gửi bằng Excel
-Trưởng phòng duyệt các dòng do chuyên viên phòng mình gửi. Lãnh đạo UBND và quản trị viên duyệt được dòng của mọi phòng. Không ai tự duyệt được dòng do mình gửi; với những dòng đó, cột thao tác hiện `Báo cáo của bạn`. Vì vậy, phiếu do Trưởng phòng gửi sẽ do Lãnh đạo UBND hoặc quản trị viên duyệt.
+Trưởng phòng duyệt các dòng do chuyên viên phòng mình gửi. Lãnh đạo UBND duyệt được dòng của mọi phòng. Không ai tự duyệt được dòng do mình gửi; với những dòng đó, cột thao tác hiện `Báo cáo của bạn`. Vì vậy, phiếu do Trưởng phòng gửi sẽ do Lãnh đạo UBND duyệt.
 
 1. Mở `Duyệt báo cáo` (CT-04), hoặc `Việc của tôi` (DH-02) › tab `Chờ tôi duyệt`. Mỗi dòng của phiếu là một báo cáo riêng. Cột `Hiện tại → Đề xuất` cho thấy số đang có và số được gửi.
 2. Bấm `+` đầu dòng để xem `Ghi chú` của người gửi.
@@ -197,7 +197,7 @@ Trạng thái chính của hồ sơ lần lượt là `Mới tiếp nhận` → 
 
 #### Bước 1. Người dân gửi phản ánh
 1. Trên cổng thông tin công khai, bấm `Phản ánh, kiến nghị` trên thanh menu, chọn thẻ `Gửi phản ánh`.
-2. Chọn `Lĩnh vực`, nhập `Tiêu đề`, `Nội dung`, `Địa điểm`. Nếu có ảnh hoặc tệp PDF thì đính kèm (tối đa 5 tệp, mỗi tệp không quá 10 MB).
+2. Nhập `Tiêu đề`, `Nội dung`, `Địa điểm`. Nếu có ảnh hoặc tệp PDF thì đính kèm (tối đa 5 tệp, mỗi tệp không quá 10 MB).
 3. Nhập thông tin liên hệ. Muốn nhận thư báo tiến độ thì nhập `Email`, rồi chọn `Email` tại `Nhận thông báo qua`.
 4. Đánh dấu `Nội dung không phải khiếu nại, tố cáo` và `Đồng ý cho cơ quan sử dụng thông tin liên hệ để xử lý phản ánh`, rồi bấm `Gửi phản ánh`.
 5. Màn hình biên nhận hiện `Mã phản ánh` và `Mã bảo mật`. Bấm `Tải biên nhận` hoặc `In biên nhận` để lưu lại.

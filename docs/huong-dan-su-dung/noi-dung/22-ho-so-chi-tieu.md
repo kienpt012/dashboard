@@ -95,7 +95,7 @@ Chỉ tiêu tự tính lấy số từ bảng trong **Kho dữ liệu** (DL-01) 
 
 #### Giao, chuyển và trả việc
 
-Trưởng phòng chủ trì (và lãnh đạo, quản trị) giao chỉ tiêu cho chuyên viên hoặc trưởng phòng của phòng chủ trì; người đang phụ trách có thể chuyển cho đồng nghiệp cùng phòng hoặc trả về trưởng phòng. Quy trình đầy đủ xem mục 3.2.
+Thủ trưởng đơn vị chủ trì và lãnh đạo UBND giao chỉ tiêu cho chuyên viên hoặc trưởng phòng của phòng chủ trì; người đang phụ trách có thể chuyển cho đồng nghiệp cùng phòng hoặc trả về trưởng phòng. Quy trình đầy đủ xem mục 3.2.
 
 1. Bấm `Giao chuyên viên` trong thẻ `Trách nhiệm` hoặc trong `Thao tác` (chỉ tiêu đã có người thì nút ghi `Giao lại`).
 2. Chọn `Người phụ trách`, nhập `Lời nhắn` nếu cần, bấm `Xác nhận`. Người được giao nhận thông báo; dòng thời gian ghi việc giao.
@@ -152,7 +152,7 @@ Thẻ `Chỉ đạo điều hành` lưu văn bản, kết luận của lãnh đ�
 
 #### Yêu cầu và trả lời giải trình
 
-1. Lãnh đạo UBND (hoặc quản trị) bấm `Thao tác` › `Yêu cầu giải trình`, nhập `Nội dung yêu cầu`, có thể đặt `Thời hạn trả lời (ngày)` (để trống thì theo `Cấu hình`), bấm `Gửi yêu cầu`.
+1. Lãnh đạo UBND bấm `Thao tác` › `Yêu cầu giải trình`, nhập `Nội dung yêu cầu`, có thể đặt `Thời hạn trả lời (ngày)` (để trống thì theo `Cấu hình`), bấm `Gửi yêu cầu`.
 2. Thẻ `Giải trình` ở cột phải hiện yêu cầu với trạng thái `Chờ trả lời`; quá hạn thì chuyển `Quá hạn trả lời`.
 3. Trưởng phòng chủ trì hoặc chuyên viên phụ trách bấm `Trả lời`, nhập `Nội dung giải trình` (nguyên nhân, việc đã làm, lộ trình đạt chỉ tiêu; ít nhất 10 ký tự), bấm `Gửi giải trình`.
 4. Thẻ chuyển `Đã giải trình`, hiện nội dung trả lời ngay dưới yêu cầu. Mỗi chỉ tiêu chỉ có một yêu cầu đang mở tại một thời điểm.
@@ -161,7 +161,7 @@ Thẻ `Chỉ đạo điều hành` lưu văn bản, kết luận của lãnh đ�
 
 ![Thẻ Đánh giá](anh/ct-06-danh-gia.png)
 
-1. **Nút** `Đánh giá` — dành cho lãnh đạo, quản trị và trưởng phòng chủ trì.
+1. **Nút** `Đánh giá` — dành cho lãnh đạo UBND và thủ trưởng đơn vị chủ trì.
 2. **Lần đánh giá** — kỳ, kết quả, nhận xét, biện pháp khắc phục, người đánh giá.
 3. **`Sửa`** — chỉnh lần đánh giá đã lưu.
 4. **Thẻ** `Giải trình` — đặt cạnh để đối chiếu khi đánh giá.
@@ -226,4 +226,4 @@ Nhiệm vụ của văn bản chỉ đạo (DH-06) dùng chung màn hình hồ s
 - Dòng định danh ghi người phân việc và thời điểm phân việc.
 - Không có khối `Dự báo` và `Mức giao theo văn bản`.
 
-> Với tài khoản quản trị, nút báo cáo ghi `Quản trị ghi nhận`: dùng để nhập số liệu ban đầu khi đưa hệ thống vào sử dụng; dòng thời gian ghi rõ là quản trị ghi nhận. Tài khoản lãnh đạo không có nút báo cáo và không nhập được Excel.
+> Quản trị hệ thống nhập số liệu ban đầu tại DL-03. Tài khoản này không gửi hoặc duyệt báo cáo kỳ. Tài khoản lãnh đạo không có nút báo cáo và không nhập được Excel.

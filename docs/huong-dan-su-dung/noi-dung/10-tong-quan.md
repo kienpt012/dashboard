@@ -38,7 +38,7 @@ danh mục, điều hành, báo cáo. Quyền báo cáo, giao việc, duyệt v�
 | Quản trị hệ thống | Toàn địa phương | Thiết lập địa phương, quản lý tài khoản, cấu hình, ứng dụng công vụ, trang công khai, xem nhật ký và góp ý, báo lỗi; ghi nhận số liệu ban đầu khi cần |
 | Lãnh đạo UBND | Toàn địa phương | Theo dõi điều hành, chỉ đạo, phân việc từ văn bản chỉ đạo, đánh giá chỉ tiêu, yêu cầu giải trình, duyệt đề xuất và báo cáo; **không tự ghi số liệu** |
 | Văn thư | Toàn địa phương | Tiếp nhận văn bản, rà soát kết quả trích xuất, trình đề xuất chỉ tiêu, quản lý bộ chỉ tiêu và kho dữ liệu, đưa văn bản chỉ đạo vào hệ thống, lập lịch làm việc của lãnh đạo, phân loại và phân công phản ánh |
-| Trưởng phòng | Phòng mình | Giao chỉ tiêu cho chuyên viên, duyệt số liệu, trả lời giải trình, đánh giá chỉ tiêu của phòng |
+| Thủ trưởng đơn vị | Phòng mình | Giao chỉ tiêu cho chuyên viên, duyệt số liệu, trả lời giải trình, đánh giá chỉ tiêu của phòng |
 | Chuyên viên | Phòng mình | Báo cáo số liệu kèm minh chứng, báo cáo kết quả nhiệm vụ, nhập Excel, đề xuất chỉ tiêu, xử lý phản ánh được giao |
 | Người xem | Phòng mình | Chỉ xem, không thay đổi dữ liệu |
 
@@ -51,14 +51,14 @@ danh mục, điều hành, báo cáo. Quyền báo cáo, giao việc, duyệt v�
 
 Bảng sau tóm tắt màn hình nào xuất hiện trong menu của từng vai trò (✓ có, — không có).
 
-| Màn hình | Quản trị | Lãnh đạo | Văn thư | Trưởng phòng | Chuyên viên | Người xem |
+| Màn hình | Quản trị | Lãnh đạo | Văn thư | Thủ trưởng đơn vị | Chuyên viên | Người xem |
 |---|---|---|---|---|---|---|
 | Bàn làm việc, Trung tâm điều hành, Việc của tôi, Trình chiếu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Văn bản chỉ đạo, Việc theo tháng, Lịch làm việc | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Trách nhiệm | ✓ | ✓ | — | ✓ | — | — |
 | Bộ chỉ tiêu, Danh mục chỉ tiêu, Đề xuất chỉ tiêu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Duyệt báo cáo | ✓ | ✓ | — | ✓ | — | — |
-| Báo cáo tổng hợp, Kho dữ liệu, Kho văn bản | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Duyệt báo cáo | — | ✓ | — | ✓ | — | — |
+| Báo cáo tổng hợp, Kho dữ liệu, Kho văn bản, Kho thủ tục hành chính | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Nhập số liệu Excel | ✓ | — | — | ✓ | ✓ | — |
 | Phản ánh, Phòng ban, Hồ sơ cá nhân | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Rà soát thủ tục | ✓ | ✓ | ✓ | ✓ | ✓ | — |

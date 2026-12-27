@@ -44,6 +44,8 @@ chờ người dân. Người xem được xem thông tin theo dõi nhưng nội
 | `Xem xét lại` | Hồ sơ kết thúc đã được mở lại để xử lý tiếp. |
 
 #### Phân loại phản ánh mới
+
+Với hồ sơ mới tiếp nhận hoặc đã phân công, kiểm tra gợi ý nhóm vấn đề và đơn vị xử lý. Có thể chọn lại trước khi xác nhận. Khi chưa có gợi ý, chọn thủ công hoặc bấm `Thử lại`.
 1. Quản trị, lãnh đạo, văn thư hoặc trưởng phòng mở hồ sơ `Mới tiếp nhận` hoặc `Đã phân công`, bấm `Phân loại`.
 2. Chọn `Nhóm vấn đề`, `Mức ưu tiên`; nhập `Ghi chú` từ 3 đến 1.000 ký tự.
 3. Bấm `Xác nhận`. Thao tác này cập nhật phân loại, không đổi trạng thái hồ sơ.
