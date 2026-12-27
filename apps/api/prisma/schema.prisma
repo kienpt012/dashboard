@@ -347,14 +347,14 @@ model UserWorkspace {
 model DeskNote {
   id         String              @id @default(cuid())
   authorId   String
-  author     User                @relation("DeskNoteAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  author     User                @relation("DeskNoteAuthor", fields: [authorId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   content    String              @db.VarChar(500)
   color      String              @default("yellow")
   dueAt      DateTime?
   targetId   String?
-  target     Target?             @relation(fields: [targetId], references: [id], onDelete: SetNull)
+  target     Target?             @relation(fields: [targetId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   documentId String?
-  document   SourceDocument?     @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  document   SourceDocument?     @relation(fields: [documentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   recalledAt DateTime?
   createdAt  DateTime            @default(now())
   recipients DeskNoteRecipient[]
@@ -366,9 +366,9 @@ model DeskNote {
 
 model DeskNoteRecipient {
   noteId   String
-  note     DeskNote  @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  note     DeskNote  @relation(fields: [noteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   userId   String
-  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   seenAt   DateTime?
   doneAt   DateTime?
   hiddenAt DateTime?
@@ -382,9 +382,9 @@ model DeskNoteRecipient {
 model DeskNoteReply {
   id        String   @id @default(cuid())
   noteId    String
-  note      DeskNote @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  note      DeskNote @relation(fields: [noteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   authorId  String
-  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   content   String   @db.VarChar(300)
   createdAt DateTime @default(now())
 
