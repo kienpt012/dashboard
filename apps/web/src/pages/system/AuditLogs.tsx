@@ -10,6 +10,8 @@ import { departmentOptions, useDepartments } from '@/hooks/useRefs';
 import { query } from '@/lib/api';
 import { dateTime, num, vn } from '@/lib/format';
 import { roleLabel } from '@/lib/roles';
+import { FEEDBACK_CATEGORY, FEEDBACK_PRIORITY, FEEDBACK_STATUS } from '../feedback/labels';
+import { CHANGE_STATUS, FORM_STATUS, LEVEL, RUN_ERROR, SOURCE, WARD_LABEL, WARD_STATUS } from '../procedure-review/model';
 import type { Role } from '@/types/core';
 
 type Log = {
@@ -145,6 +147,20 @@ const ACTION: Record<string, string> = {
   TRANSFERRED: 'Chuyển việc',
   USER_CREATED: 'Tạo tài khoản',
   USER_UPDATED: 'Cập nhật tài khoản',
+  PROCEDURE_SYNC: 'Bắt đầu cập nhật văn bản, thủ tục',
+  PROCEDURE_SYNC_FAILED: 'Cập nhật văn bản, thủ tục thất bại',
+  PROCEDURE_SYNC_APPLIED: 'Áp dụng dữ liệu văn bản, thủ tục',
+  PROCEDURE_FORM_HELD: 'Tạm dừng mẫu chờ rà soát',
+  PROCEDURE_FORM_OPENED: 'Mở mẫu tờ khai',
+  PROCEDURE_FORM_LOCKED: 'Khoá mẫu tờ khai',
+  PROCEDURE_CHANGES_OPENED: 'Mở việc rà soát thủ tục',
+  PROCEDURE_CHANGE_APPROVED: 'Duyệt thay đổi thủ tục',
+  PROCEDURE_CHANGE_REJECTED: 'Từ chối thay đổi thủ tục',
+  PROCEDURE_REPORT_RESOLVED: 'Xử lý báo sai thủ tục',
+  PROCEDURE_WARD_DRAFTED: 'Lưu nháp hướng dẫn của phường',
+  PROCEDURE_WARD_PUBLISHED: 'Công bố hướng dẫn của phường',
+  PROCEDURE_WARD_RESTORED: 'Khôi phục hướng dẫn của phường',
+  CANDIDATE_SHEET_SUBMITTED: 'Trình bảng chỉ tiêu',
   CANDIDATE_SHEET_IMPORTED: 'Nạp bảng đề xuất từ Excel',
   DESK_NOTE_CREATED: 'Gửi ghi chú',
   DESK_NOTE_RECALLED: 'Thu hồi ghi chú',
@@ -204,6 +220,11 @@ const ENTITY: Record<string, string> = {
   AgentAction: 'Thao tác của Jarvis',
   Copilot: 'Jarvis',
   ExtractionJob: 'Lượt trích xuất',
+  ProcedureSyncRun: 'Lượt cập nhật văn bản, thủ tục',
+  ProcedureFormState: 'Trạng thái mẫu tờ khai',
+  ProcedureChange: 'Thay đổi thủ tục',
+  ProcedureReport: 'Báo sai thủ tục',
+  ProcedureWard: 'Hướng dẫn của phường',
   VerificationSheet: 'Bảng đối chiếu chỉ tiêu',
   DeskNote: 'Ghi chú',
   WorkApp: 'Ứng dụng công vụ',
@@ -215,6 +236,20 @@ const ENTITY: Record<string, string> = {
 
 // Bao phủ SAFE_METADATA_KEYS và các khóa metadata được backend ghi vào nhật ký.
 const METADATA_NAMES: Record<string, string> = {
+  errorCode: 'Lỗi cập nhật', listed: 'Số mục ghi nhận', downloaded: 'Số mục đã tải',
+  changed: 'Số mục thay đổi', filled: 'Số mục bổ sung', errors: 'Số lỗi', level: 'Mức rà soát',
+  formId: 'Mã mẫu', formVersion: 'Phiên bản mẫu',
+  documentId: 'Mã văn bản nguồn', fields: 'Trường thay đổi', pageNumber: 'Số trang',
+  updated: 'Số dòng cập nhật', created: 'Số dòng tạo mới', dropped: 'Số dòng loại bỏ', confirmed: 'Số dòng xác nhận',
+  matchClass: 'Mức trùng khớp', matchScore: 'Điểm trùng khớp', sheets: 'Số trang tính',
+  archived: 'Đã lưu trữ', departmentChanged: 'Đã đổi đơn vị',
+  period: 'Kỳ báo cáo', rowCount: 'Số dòng', mirroredFromId: 'Mã báo cáo gốc',
+  linkGroupId: 'Nhóm liên kết', pairKey: 'Cặp chỉ tiêu', previousGroupId: 'Nhóm liên kết trước',
+  week: 'Tuần', entryCount: 'Số mục', copiedFrom: 'Sao chép từ tuần',
+  appCount: 'Số ứng dụng', isActive: 'Đang hoạt động', recipientCount: 'Số người nhận',
+  replyCount: 'Số lượt trả lời', noteCount: 'Số ghi chú',
+  trained: 'Đã huấn luyện', samples: 'Số mẫu', simulatedSamples: 'Số mẫu mô phỏng',
+  featureVersion: 'Phiên bản đặc trưng', imported: 'Số dòng đã nạp', duplicates: 'Số dòng trùng', simulated: 'Dữ liệu mô phỏng',
   adoptedRows: 'Số dòng nhập tay chuyển sang lấy từ nguồn',
   after: 'Sau thay đổi',
   aiModel: 'Mô hình AI',
@@ -328,6 +363,17 @@ const METADATA_NAMES: Record<string, string> = {
 
 /** Tên trường cấu hình trong "Trường thay đổi" (nhãn khớp màn hình Cấu hình và hồ sơ). */
 const FIELD_NAMES: Record<string, string> = {
+  ...WARD_LABEL,
+  dispatchMode: 'Người phân việc', crossDepartmentView: 'Xem dữ liệu liên phòng',
+  title: 'Tiêu đề', docType: 'Loại văn bản', docNumber: 'Số ký hiệu', issuedBy: 'Cơ quan ban hành',
+  issuedDate: 'Ngày ban hành', description: 'Mô tả', autoExtract: 'Tự động trích xuất',
+  departmentId: 'Phòng ban', fullName: 'Họ và tên', email: 'Thư điện tử', position: 'Chức vụ',
+  kind: 'Loại đơn vị', sortOrder: 'Thứ tự', color: 'Màu', config: 'Cấu hình',
+  seenAt: 'Thời điểm xem', hiddenAt: 'Thời điểm ẩn', doneAt: 'Thời điểm hoàn thành', x: 'Vị trí ngang', y: 'Vị trí dọc',
+  sourceQuote: 'Câu trích', unit: 'Đơn vị đo', targetValue: 'Giá trị mục tiêu', targetText: 'Kế hoạch',
+  targetYear: 'Năm kế hoạch', direction: 'Chiều hướng', frequency: 'Tần suất', deadline: 'Hạn hoàn thành',
+  responsibleDepartmentId: 'Đơn vị chủ trì', coordinatingDepartments: 'Đơn vị phối hợp',
+  legalBasis: 'Căn cứ pháp lý', targetKind: 'Loại chỉ tiêu', issuingLevel: 'Cấp giao', standardCode: 'Mã chuẩn',
   defaultYear: 'Năm kế hoạch mặc định',
   warningDays: 'Cảnh báo trước hạn',
   riskThreshold: 'Ngưỡng có nguy cơ',
@@ -343,14 +389,30 @@ const FIELD_NAMES: Record<string, string> = {
   jarvisIntro: 'Hiệu ứng khi gọi Jarvis',
 };
 
+const STATUS_NAMES = { ...FEEDBACK_STATUS, ...CHANGE_STATUS, ...FORM_STATUS, ...WARD_STATUS,
+  NEW: 'Mới nhận', WONT_FIX: 'Không xử lý', RESOLVED: 'Đã xử lý' };
+const VALUE_NAMES: Record<string, Record<string, string | { label: string }>> = {
+  source: SOURCE, level: LEVEL, errorCode: RUN_ERROR, priority: FEEDBACK_PRIORITY, previousPriority: FEEDBACK_PRIORITY,
+  category: FEEDBACK_CATEGORY, role: roleLabel, currentRole: roleLabel, previousRole: roleLabel,
+  fromStatus: STATUS_NAMES, toStatus: STATUS_NAMES, reviewStatus: { PENDING: 'Chờ duyệt', APPROVED: 'Đã duyệt', REJECTED: 'Đã trả lại' },
+  channel: { PHONE: 'Điện thoại', EMAIL: 'Thư điện tử' },
+  outcome: { REACHED: 'Đã liên hệ', NO_ANSWER: 'Không trả lời', MESSAGE_SENT: 'Đã gửi tin', INVALID_CONTACT: 'Thông tin liên hệ sai',
+    EXCEEDED: 'Vượt kế hoạch', ACHIEVED: 'Đạt', PARTIAL: 'Đạt một phần', NOT_ACHIEVED: 'Chưa đạt' },
+  visibility: { PUBLIC: 'Công khai', INTERNAL: 'Nội bộ' },
+  extractionMethod: { LLM: 'Mô hình', RULE_BASED: 'Bộ quy tắc', TABLE: 'Bảng', FORM_TEMPLATE: 'Biểu mẫu' },
+  matchClass: { TRUNG: 'Trùng', GAN_TRUNG: 'Gần trùng', MOI: 'Mới' },
+  trigger: { SCHEDULED: 'Theo lịch', MANUAL: 'Thủ công', PREVIEW: 'Xem trước' },
+};
+
 function formatMetadata(value: NonNullable<Log['metadata']>[string], key?: string): string {
-  if (key === 'changedFields' && Array.isArray(value)) return value.map(item => FIELD_NAMES[String(item)] ?? METADATA_NAMES[String(item)] ?? String(item)).join(', ');
+  if ((key === 'changedFields' || key === 'fields') && Array.isArray(value)) return value.map(item => FIELD_NAMES[String(item)] ?? METADATA_NAMES[String(item)] ?? String(item)).join(', ');
   if (Array.isArray(value)) return value.map(item => formatMetadata(item)).join(', ');
   if (typeof value === 'boolean') return value ? 'Có' : 'Không';
   if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value) && vn(value).isValid()) {
     return vn(value).format('DD/MM/YYYY HH:mm');
   }
-  return String(value);
+  const name = key && VALUE_NAMES[key]?.[value];
+  return typeof name === 'string' ? name : name?.label ?? String(value);
 }
 
 export default function AuditLogs() {

@@ -990,6 +990,10 @@ export class CandidateSheetController {
             dedupeKey: `sheet-review:${id}:${key}:${now.getTime()}`,
           }, actor.id);
         }
+        await audit(tx, actor, {
+          action: 'CANDIDATE_SHEET_SUBMITTED', entityType: 'SourceDocument', entityId: id,
+          metadata: { documentCode: document.code, rowCount: rows.length },
+        });
         return { submitted: rows.length };
       }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, timeout: 60000 });
     } catch (error) {

@@ -154,6 +154,16 @@ const SAFE_METADATA_KEYS = new Set([
   'year',
   'periodKey',
   'targetId',
+  // Bảng chỉ tiêu, đối chiếu và báo cáo.
+  'documentId', 'fields', 'pageNumber', 'updated', 'created', 'dropped', 'confirmed',
+  'matchClass', 'matchScore', 'sheets', 'archived', 'count', 'departmentChanged',
+  'period', 'rowCount', 'frameworkId', 'codeGeneratedBySystem', 'mirroredFromId',
+  'linkGroupId', 'pairKey', 'previousGroupId', 'isPublic', 'previousPublicationVersion', 'wasPublic',
+  // Số lượng và trạng thái, không đưa nội dung phản ánh, ghi chú hay tên tệp vào kết quả.
+  'previousPriority', 'previousDueAt', 'dueAt', 'citizenResponseDueAt', 'citizenRequested',
+  'week', 'entryCount', 'copiedFrom', 'departmentCount', 'appCount', 'isActive',
+  'recipientCount', 'replyCount', 'noteCount', 'trained', 'samples', 'simulatedSamples',
+  'featureVersion', 'imported', 'duplicates', 'simulated',
   // Lượt lấy văn bản, thủ tục.
   'source',
   'errorCode',
