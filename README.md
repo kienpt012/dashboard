@@ -40,7 +40,7 @@ và bộ chỉ tiêu được chọn qua trình thiết lập, không viết c�
 
 Tài liệu nghiệp vụ bản 2: [phân tích yêu cầu](docs/requirements/01-phan-tich-yeu-cau-khach-hang.md) ·
 [thiết kế](docs/requirements/02-thiet-ke-ioc-v2.md) · [góp ý sau báo cáo 10/2026](docs/requirements/05-gop-y-sau-bao-cao-2026-10.md) ·
-[quyết định D-009…D-050](docs/DECISIONS.md). Tài liệu theo mảng: [bàn làm việc số](docs/digital-workspace.md) ·
+[quyết định D-009…D-052](docs/DECISIONS.md). Tài liệu theo mảng: [bàn làm việc số](docs/digital-workspace.md) ·
 [văn bản chỉ đạo](docs/van-ban-chi-dao.md) · [dự báo và quyền xem](docs/du-bao-va-quyen-xem.md) ·
 [kết nối dữ liệu ngoài](docs/ket-noi-du-lieu.md) · thủ tục hành chính: [nghiệp vụ](docs/nghiep-vu-thu-tuc-hanh-chinh.md),
 [kiến trúc](docs/kien-truc-thu-tuc.md), [tra cứu và điền tờ khai](docs/tra-cuu-thu-tuc.md).

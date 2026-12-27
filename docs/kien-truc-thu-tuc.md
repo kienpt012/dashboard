@@ -194,7 +194,7 @@ Mỗi mẫu một thư mục `apps/api/data/forms/<mã mẫu>/<ngày hiệu lự
 - Trang điền dùng chung cho mẫu khai báo và mười mẫu ánh xạ bằng mã, khác nhau ở bộ nối trong `forms/editor.ts`. Tệp `.hoso`
   ghi thêm mã và phiên bản của mẫu khai báo; mẫu đổi phiên bản thì không mở lại bản nháp cũ.
 - Mười mẫu ánh xạ bằng mã khai số hiệu văn bản ban hành ở `apps/api/data/mapped-forms.json` để theo dõi văn bản mới và khoá như mẫu
-  khai báo (D-049). Danh sách `forms/for/:code` chỉ nhắc tới mẫu ánh xạ khi mẫu đó đang bị khoá.
+  khai báo (D-051). Danh sách `forms/for/:code` chỉ nhắc tới mẫu ánh xạ khi mẫu đó đang bị khoá.
 
 **Khoá mẫu khi người dân đang dùng.** API hỏi trạng thái ở mọi lần gọi và trả 423 kèm lý do; trình duyệt phải hỏi lại trước khi dùng bản
 đã lưu đệm (`no-cache`). Trang điền hỏi lại khi mở tờ khai và khi tạo tệp Word:

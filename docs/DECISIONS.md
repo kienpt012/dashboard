@@ -304,7 +304,7 @@ Các số D-043 đến D-047 dành cho phần trích xuất văn bản đang là
 - **Câu hỏi mở**: kiểm tra chữ ký số XML (XML-DSig) khi có chứng thư và quy định của từng dịch vụ; token giữ trong bộ nhớ
   từng tiến trình API.
 
-## D-048 · 2026-12-23 · Thủ tục hành chính: lớp dữ liệu của phường trên dữ liệu quốc gia, mẫu tờ khai là dữ liệu, thay đổi có người rà
+## D-050 · 2026-12-23 · Thủ tục hành chính: lớp dữ liệu của phường trên dữ liệu quốc gia, mẫu tờ khai là dữ liệu, thay đổi có người rà
 
 - **Bối cảnh**: trang tra cứu thủ tục đọc danh mục quốc gia đóng gói sẵn, đồng bộ bằng lệnh chạy tay, tờ khai viết cứng trong mã.
   Đo ngày 23/12/2026: 41% trong 140 câu hỏi đời thường cho đúng thủ tục ở vị trí đầu, 36% không ra kết quả; 679 trong 1.099
@@ -324,7 +324,7 @@ Các số D-043 đến D-047 dành cho phần trích xuất văn bản đang là
 - **Câu hỏi mở**: kết nối chính thức tới cơ sở dữ liệu quốc gia về thủ tục hành chính thay cho đọc phần công khai; địa chỉ, giờ
   làm việc, mức lệ phí của phường; chuyển mẫu hộ tịch theo Luật Hộ tịch 03/2026/QH16 trước 01/03/2027.
 
-## D-049 · 2026-12-25 · Mười mẫu tờ khai viết bằng mã được theo dõi và khoá như mẫu khai báo; khoá mẫu không làm mất nội dung đang điền
+## D-051 · 2026-12-25 · Mười mẫu tờ khai viết bằng mã được theo dõi và khoá như mẫu khai báo; khoá mẫu không làm mất nội dung đang điền
 
 - **Bối cảnh**: CT01, TK01 và tám mẫu hộ tịch có trước bộ máy khai báo, ánh xạ ô nằm trong mã của trang điền. Văn bản ban hành các mẫu này
   bị thay thế thì phần cập nhật không mở việc rà cho mẫu, người duyệt cũng không khoá được, dù đây là mẫu của các việc hằng ngày như
@@ -339,7 +339,7 @@ Các số D-043 đến D-047 dành cho phần trích xuất văn bản đang là
 - **Căn cứ**: người dân không nộp phải mẫu cũ; người đang điền không mất công. Tám mẫu hộ tịch sẽ được thay khi có thông tư hướng dẫn Luật
   Hộ tịch 03/2026/QH16.
 
-## D-050 · 2026-12-27 · Bảng điều khiển vận hành đi kèm bản cài, chạy bằng PowerShell có sẵn của Windows
+## D-052 · 2026-12-27 · Bảng điều khiển vận hành đi kèm bản cài, chạy bằng PowerShell có sẵn của Windows
 
 - **Bối cảnh**: hệ thống chạy trên máy Windows của phường, người vận hành không chuyên. Khởi động và dừng đã có tệp chạy riêng, nhưng sao lưu,
   khôi phục, đối chiếu migration và đổi nhánh vẫn là các lệnh Docker, Git gõ tay theo tài liệu; gõ sai một bước khôi phục là mất dữ liệu.
