@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { TEMPLATES } from '../../web/src/pages/public-site/model';
 import {
   BadRequestException,
   ConflictException,
@@ -11,6 +12,7 @@ import { DocumentStatus, Role } from '@prisma/client';
 import {
   collectPublicDashboardReferences,
   DEFAULT_PUBLIC_DASHBOARD_CONFIG,
+  PUBLIC_DASHBOARD_TEMPLATES,
   normalizePublicDashboardConfig,
   publicDashboardReferencesPublication,
   publicDashboardTargetKey,
@@ -46,8 +48,29 @@ function oneWidgetConfig(widget: PublicDashboardConfig['widgets'][number]): Publ
   };
 }
 
-test('bố cục mặc định ưu tiên phản ánh, văn bản và dành đủ chiều cao cho số liệu', () => {
+test('bố cục mặc định dành đủ chiều cao cho số liệu tổng quan ở mọi thiết bị', () => {
   const config = cloneDefault();
+  assert.deepEqual(
+    config.layouts.desktop.map(item => [item.i, item.y, item.h, item.minH]),
+    [
+      ['overview', 0, 5, 5],
+      ['targets', 5, 8, 5],
+      ['departments', 5, 8, 5],
+      ['feedbacks', 13, 6, 4],
+      ['documents', 13, 6, 4],
+      ['citizen-cta', 19, 3, 2],
+    ],
+  );
+  assert.deepEqual(config.layouts.tablet[0], {
+    i: 'overview', x: 0, y: 0, w: 8, h: 6, minW: 4, minH: 6,
+  });
+  assert.equal(config.layouts.mobile[0].minH, 7);
+});
+
+test('mẫu ưu tiên phản ánh, văn bản và dành đủ chiều cao cho số liệu', () => {
+  const template = TEMPLATES.find(item => item.key === 'feedback-first')!;
+  assert.ok(PUBLIC_DASHBOARD_TEMPLATES.some(item => item.key === template.key));
+  const config = template.build();
   assert.deepEqual(
     config.layouts.desktop.map(item => [item.i, item.y, item.h, item.minH]),
     [
