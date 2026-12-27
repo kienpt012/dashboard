@@ -9,8 +9,8 @@ sys.dont_write_bytecode = True
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'civil'), str(Path(__file__).resolve().parents[1])]
 from extract import W
 from mark import build
-from sheet import Sheet, date, follow, gather, keep, resize
-from template import leaders, single
+from sheet import Sheet, date, gather, keep, resize
+from template import element, first, leaders, single
 
 VERSION = '2022-02-15'
 RIGHT = 9342
@@ -32,11 +32,25 @@ def person(lines):
     leaders(lines[4], 'phone', right=RIGHT)
 
 
-def closing(mark, last, table):
-    """Phần xác nhận bên trái do cơ quan ghi, chỉ điền nơi và ngày lập bên phải."""
-    follow(last)
+def closing(mark, lines, table):
+    """Phần xác nhận bên trái do cơ quan ghi, chỉ điền nơi và ngày lập bên phải. Chỗ ký không đứng riêng một trang."""
+    for node in lines:
+        first(node, 'keepNext')
     keep(table)
-    resize(table, [5000, 4468])
+    # Bớt lề ô để dòng chức vụ của người ký và dòng nơi, ngày lập đều nằm trên một dòng.
+    margins = element('tblCellMar')
+    margins.extend(element(side, w=57, type='dxa') for side in ('left', 'right'))
+    table.find(W + 'tblPr/' + W + 'tblLook').addprevious(margins)
+    resize(table, [5200, 4268])
+    # Word luôn thêm một đoạn sau bảng cuối, đoạn này để nhỏ nhất cho khỏi sinh một trang trắng.
+    end, props, size = element('p'), element('pPr'), element('rPr')
+    size.append(element('sz', val=2))
+    props.extend([element('spacing', before=0, after=0, line=20, lineRule='exact'), size])
+    end.append(props)
+    table.addnext(end)
+    # Chú thích ở trang sau vẫn giữ số như bản in, không đánh lại từ 1.
+    for restart in table.getparent().iter(W + 'numRestart'):
+        restart.set(W + 'val', 'continuous')
     cell = table.findall('.//' + W + 'tc')[-1]
     gather(cell)
     mark.dots(cell, 'signPlace', *date('sign'))
@@ -54,7 +68,7 @@ def remains(mark, lines):
     leaders(lines[23], 'basis', right=RIGHT)
     gather(lines[24])
     mark.dots(lines[24], 'origin', 'destination')
-    closing(mark, lines[25], lines[27])
+    closing(mark, lines[25:27], lines[27])
 
 
 def main():

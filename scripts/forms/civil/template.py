@@ -205,8 +205,8 @@ def recognition(mark, lines):
     first(copies, 'spacing', {'before': 700, 'after': 0})
     squares(copies, 'copyYes', 'copyNo')
     mark.dots(count, 'copyCount')
-    # Phần cuối và chú thích mỗi phần nằm trọn trên một trang.
-    for p in (lines[34], opinion, copies, notes, *lines[38:47]):
+    # Lời cam đoan, ngày lập và chỗ ký đi cùng nhau; phần cuối và chú thích mỗi phần nằm trọn trên một trang.
+    for p in (*lines[28:33], lines[34], opinion, copies, notes, *lines[38:47]):
         first(p, 'keepNext')
         first(p, 'keepLines')
 

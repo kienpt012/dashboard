@@ -1,5 +1,6 @@
 import type { CitizenIdentity } from '../identity/card';
 import { today, type Values } from './model';
+import { fitRows } from './rows';
 import { dateWords, moneyWords } from './word';
 import { indexed, isoDate, repeatedRow, span, type Condition, type Declaration, type Field, type Fill, type Person } from './schema';
 export { parseForm } from './schema';
@@ -243,7 +244,7 @@ export function mergeXml(d: Declaration, xml: string, input: Values) {
     if (!s || keys.some(k => repeatedRow(d, k) !== s)) throw new Error('Dòng lặp không khớp mục.');
     return Array.from({ length: copies.get(s.id) ?? s.repeat?.minRows ?? 1 }, (_, i) => row.replaceAll('{i}', String(i + 1))).join('');
   });
-  return expanded.replace(token, (_, key) => {
+  return fitRows(expanded, out).replace(token, (_, key) => {
     if (!Object.hasOwn(out, key)) throw new Error('Thiếu nguồn điền.');
     return encode(out[key]);
   });
