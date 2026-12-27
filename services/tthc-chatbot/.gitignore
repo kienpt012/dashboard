@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+logs/
+ket_qua_test/
+ket_qua_danh_gia*
+data/
+chroma_db/
+chroma_phan_anh/
+raw_pdfs/
+cleaned_markdown/

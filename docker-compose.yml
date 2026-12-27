@@ -58,6 +58,7 @@ services:
       PORT: 3000
       # Lớp AI cục bộ: mặc định dùng Ollama chạy trên máy host (Docker Desktop).
       # Khi Ollama tắt, hệ thống tự hạ cấp về trích xuất bằng luật, không lỗi.
+      CHATBOT_API_URL: ${CHATBOT_API_URL:-http://chatbot:8001}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       OLLAMA_EXTRACT_MODEL: ${OLLAMA_EXTRACT_MODEL:-qwen3:4b_chitieu}
       OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-bge-m3}
@@ -116,6 +117,34 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+  chatbot:
+    build:
+      context: ./services/tthc-chatbot
+    restart: unless-stopped
+    environment:
+      TTHC_DATA_DIR: /data
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      QWEN_MODEL_NAME: ${QWEN_MODEL_NAME:-qwen3.5:4b}
+      HF_HOME: /var/cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_OFFLINE: ${TTHC_HF_OFFLINE:-0}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - type: bind
+        source: ${TTHC_DATA_DIR:-./services/tthc-chatbot}
+        target: /data
+        bind:
+          create_host_path: false
+      - tthc_model_cache:/var/cache/huggingface
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request; result = json.load(urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)); raise SystemExit(0 if result['ready'] else 1)"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 120s
 
   web:
     image: "${IOC_INSTANCE:-ioc-laithieu}-web:${IMAGE_TAG:-local}"
@@ -202,3 +231,4 @@ networks:
 
 volumes:
   ioc_postgres_data:
+  tthc_model_cache:

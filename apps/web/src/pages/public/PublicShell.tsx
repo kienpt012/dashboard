@@ -7,6 +7,7 @@ import { useThemeMode } from '@/app/theme';
 import { BrandMark } from '@/components/BrandMark';
 import { BackToTop } from '@/components/Scroll';
 import { currentYear } from '@/lib/format';
+import { TthcChatbot } from './TthcChatbot';
 import './public.css';
 
 const LINKS = [
@@ -91,6 +92,7 @@ export function PublicShell({ children, title, width, footer = true }: { childre
         </footer>
       )}
       <BackToTop />
+      <TthcChatbot />
     </div>
   );
 }

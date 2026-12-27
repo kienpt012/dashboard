@@ -461,6 +461,7 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
 - **Phạm vi**: chỉ dự báo chỉ tiêu kế hoạch và chấm điểm; chỉ tiêu thống kê không có mức giao, nhiệm vụ chỉ có xong/chưa
   xong nên theo dõi bằng hạn.
 - **Câu hỏi mở**: cần lịch sử thật của địa phương để hiệu chuẩn và đánh giá lại trước khi dùng xác suất cho quyết định.
+
 ## D-028 · 2026-11-15 · Máy hết RAM thì lượt trích xuất báo lỗi, không trả bản thiếu từ bộ luật
 
 - **Bối cảnh**: VB-2026-0009 (16 trang) trên máy 16 GB còn dưới 2 GB trống: Ollama trả 500 "out-of-memory during startup"
@@ -605,3 +606,9 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   thì giữ (có thể câu trích bị cắt ngắn). Cắt cả cụm "xếp hạng" khỏi đuôi tên.
   Câu trích dạng "A … B 37,7%" mà tên chỉ là A thì tên thành "A — B". Đối tượng đứng sau tỷ lệ ("58% lực lượng lao động
   trong độ tuổi") mà tên không nhắc thì gắn cờ `ten_chi_tieu`, không tự ghép.
+
+## D-049 · 2026-12-18 · Tách dịch vụ hỏi đáp thủ tục hành chính
+
+Giữ mã tra cứu và mô hình trong dịch vụ Python riêng để tái sử dụng quy trình nạp tài liệu, thư viện embedding và ChromaDB. Một worker giữ kho cục bộ. Web gọi qua NestJS để dùng chung cơ chế giới hạn theo IP, kiểm tra dữ liệu và yêu cầu đăng nhập khi phân loại phản ánh.
+
+Kho vector và tài liệu nguồn nằm ngoài Git, cấu hình bằng `TTHC_DATA_DIR`. Đơn vị vận hành sao lưu, cập nhật và kiểm tra kho riêng với việc triển khai mã. Khi dịch vụ chưa sẵn sàng, trang công khai vẫn cung cấp kênh phản ánh.

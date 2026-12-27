@@ -1,9 +1,10 @@
 import { EyeOutlined, LockOutlined, PaperClipOutlined, ReloadOutlined, SearchOutlined } from '@ant-design/icons';
 import { Alert, App, Button, Card, Checkbox, DatePicker, Descriptions, Drawer, Empty, Flex, Form, Grid, Input, Modal, Segmented, Select, Space, Table, Tabs, Tag, Timeline, Tooltip, Typography } from 'antd';
 import dayjs from 'dayjs';
-import { useEffect, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
+import { FeedbackSuggestion } from './FeedbackSuggestion';
 import { Metric, TitleCell } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError, PageSkeleton } from '@/components/States';
@@ -12,7 +13,7 @@ import { departmentOptions, useDepartments } from '@/hooks/useRefs';
 import { errorText, http, query, saveBlob } from '@/lib/api';
 import { date, dateTime, fileSize, fromNow, msUntil, num, until } from '@/lib/format';
 import { can, isGlobal, LEADERSHIP } from '@/lib/roles';
-import type { Feedback, FeedbackListResponse, FeedbackStats, User } from '@/types/core';
+import type { Feedback, FeedbackCategory, FeedbackListResponse, FeedbackStats, User } from '@/types/core';
 import { FEEDBACK_CATEGORY, FEEDBACK_CATEGORY_COLOR, FEEDBACK_EVENT, FEEDBACK_PRIORITY, FEEDBACK_STATUS, options } from './labels';
 
 type Action = 'triage' | 'assign' | 'start' | 'request' | 'contact' | 'message' | 'submit' | 'approve' | 'return' | 'close' | 'closeNoResponse' | 'reject' | 'reopen' | 'rejectReopen' | 'publish' | 'unpublish';
@@ -47,7 +48,7 @@ function overdue(item: Feedback) {
   return Boolean(at && msUntil(at) < 0 && !DONE.includes(item.status));
 }
 
-function ActionModal({ item, action, onClose }: { item: Feedback; action: Action | null; onClose: () => void }) {
+function ActionModal({ item, action, onClose }: { item: Feedback; action: Action; onClose: () => void }) {
   const user = useMe();
   const [form] = Form.useForm();
   const departments = useDepartments();
@@ -56,20 +57,21 @@ function ActionModal({ item, action, onClose }: { item: Feedback; action: Action
   const preview = useApi<{ title: string; content: string; resolutionSummary: string | null; messages: { body: string; authorName: string; createdAt: string }[] }>(action === 'publish' ? `/feedbacks/${item.id}/publication-preview` : null);
   const canPublic = ['IN_PROGRESS', 'WAITING_CITIZEN', 'REOPENED'].includes(item.status);
 
-  useEffect(() => {
-    if (!action) return;
-    form.resetFields();
-    form.setFieldsValue({
-      departmentId: item.departmentId ?? user.departmentId ?? undefined,
-      assignedToId: item.assignedToId ?? undefined,
-      category: item.category,
-      priority: item.priority,
-      dueAt: item.dueAt ? dayjs(item.dueAt) : undefined,
-      visibility: canPublic ? 'PUBLIC' : 'INTERNAL',
-      channel: item.preferredContact,
-      outcome: 'REACHED',
-    });
-  }, [action, item, form, user.departmentId, canPublic]);
+  const categoryChosen = useRef(false);
+  const prefillCategory = useCallback((category: FeedbackCategory) => {
+    if (categoryChosen.current) return;
+    categoryChosen.current = true;
+    if (form.getFieldValue('category') !== category) form.setFieldValue('category', category);
+  }, [form]);
+
+  const assignmentChosen = useRef(false);
+  const prefillDepartment = useCallback((suggestedId: string) => {
+    if (assignmentChosen.current) return;
+    assignmentChosen.current = true;
+    if (form.getFieldValue('departmentId') !== suggestedId) {
+      form.setFieldsValue({ departmentId: suggestedId, assignedToId: undefined });
+    }
+  }, [form]);
 
   const run = useAction(
     (values: Record<string, unknown>) => {
@@ -102,13 +104,12 @@ function ActionModal({ item, action, onClose }: { item: Feedback; action: Action
         publish: ['publish', { publish: true, confirmAnonymized: Boolean(values.confirmAnonymized) }],
         unpublish: ['publish', { publish: false }],
       };
-      const [path, body] = map[action!];
+      const [path, body] = map[action];
       return http.post(`/feedbacks/${item.id}/${path}`, { ...base, ...body });
     },
-    { success: action ? `${ACTION_TITLE[action]}: đã thực hiện` : undefined, refresh: ['/feedbacks'], onDone: onClose },
+    { success: `${ACTION_TITLE[action]}: đã thực hiện`, refresh: ['/feedbacks'], onDone: onClose },
   );
 
-  if (!action) return null;
   const textArea = (name: string, label: string, min: number, max: number, required = true) => (
     <Form.Item name={name} label={label} rules={[{ required, min: required ? min : undefined, max, transform: value => typeof value === 'string' ? value.trim() : value, message: required ? `Từ ${min} đến ${max} ký tự` : `Tối đa ${max} ký tự` }]}>
       <Input.TextArea autoSize={{ minRows: 3, maxRows: 8 }} maxLength={max} showCount />
@@ -130,7 +131,28 @@ function ActionModal({ item, action, onClose }: { item: Feedback; action: Action
       <Typography.Paragraph type="secondary">
         {item.title}
       </Typography.Paragraph>
-      <Form form={form} layout="vertical" requiredMark={false} onFinish={values => run.mutate(values)}>
+      <Form
+        form={form}
+        layout="vertical"
+        requiredMark={false}
+        initialValues={{
+          departmentId: item.departmentId ?? user.departmentId ?? undefined,
+          assignedToId: item.assignedToId ?? undefined,
+          category: item.category,
+          priority: item.priority,
+          dueAt: item.dueAt ? dayjs(item.dueAt) : undefined,
+          visibility: canPublic ? 'PUBLIC' : 'INTERNAL',
+          channel: item.preferredContact,
+          outcome: 'REACHED',
+        }}
+        onValuesChange={changed => {
+          if ('category' in changed) categoryChosen.current = true;
+          if ('departmentId' in changed || 'assignedToId' in changed) assignmentChosen.current = true;
+        }}
+        onFinish={values => run.mutate(values)}
+      >
+        {(action === 'triage' || action === 'assign') && ['RECEIVED', 'ASSIGNED'].includes(item.status) &&
+          <FeedbackSuggestion id={item.id} action={action} onSuggestedCategory={prefillCategory} onSuggestedDepartment={prefillDepartment} />}
         {action === 'triage' && (
           <>
             <Form.Item name="category" label="Nhóm vấn đề" rules={[{ required: true }]}>
@@ -328,6 +350,8 @@ function FeedbackDrawer({ id, onClose }: { id: string | null; onClose: () => voi
               {item.rating ? <Tag color="gold">Đánh giá {item.rating}/5</Tag> : null}
             </Space>
           </div>
+          {canTriage && !action && ['RECEIVED', 'ASSIGNED'].includes(item.status) &&
+            <FeedbackSuggestion id={item.id} />}
           <Descriptions
             bordered
             size="small"
@@ -436,7 +460,7 @@ function FeedbackDrawer({ id, onClose }: { id: string | null; onClose: () => voi
           />
         </Flex>
       )}
-      {item && <ActionModal item={item} action={action} onClose={() => setAction(null)} />}
+      {item && action && <ActionModal key={`${item.id}:${action}:${item.version}`} item={item} action={action} onClose={() => setAction(null)} />}
     </Drawer>
   );
 }

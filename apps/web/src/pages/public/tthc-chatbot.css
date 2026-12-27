@@ -1,0 +1,95 @@
+.tthc-launch.ant-btn {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 30;
+  box-shadow: 0 4px 16px rgb(15 23 42 / 18%);
+}
+
+.to-top.show + .tthc-launch.ant-btn {
+  bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+.tthc-drawer {
+  --tthc-width: 460px;
+}
+
+.tthc-drawer .ant-drawer-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 16px calc(12px + env(safe-area-inset-bottom));
+}
+
+.tthc-thread {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding: 0 4px 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--ioc-color-border-secondary);
+}
+
+.tthc-question {
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 0 12px auto;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px;
+  background: var(--ioc-color-primary-bg);
+  white-space: pre-wrap;
+}
+
+.tthc-answer {
+  margin-bottom: 16px;
+  line-height: 1.65;
+}
+
+.tthc-answer p,
+.tthc-answer ul {
+  margin: 0 0 10px;
+}
+
+.tthc-answer ul {
+  padding-inline-start: 1.4em;
+  list-style: disc;
+}
+
+.tthc-answer li + li {
+  margin-top: 8px;
+}
+
+.tthc-suggestion.ant-btn {
+  height: auto;
+  padding: 8px 12px;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+}
+
+.tthc-note.ant-typography {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 576px) {
+  .tthc-launch.ant-btn {
+    right: 16px;
+  }
+
+  .tthc-drawer {
+    --tthc-width: 100vw;
+  }
+
+  .tthc-drawer .ant-drawer-header {
+    padding: 12px;
+  }
+}
+
+@media print {
+  .tthc-launch.ant-btn,
+  .tthc-drawer {
+    display: none;
+  }
+}

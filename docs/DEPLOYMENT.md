@@ -134,3 +134,10 @@ Cùng một bản cài chạy trên máy chỉ có CPU và máy có GPU NVIDIA; 
 - Tesseract được tiến trình API gọi theo từng job; không chạy `tesseract serve` và không cần mở thêm cổng.
 - Tài liệu lưu Bytes trong Postgres (≤25MB/tệp, D-008): sao lưu DB là sao lưu luôn kho văn bản; production nên chuyển object storage.
 - Đổi `JWT_SECRET`, mật khẩu Postgres, `PASSWORD_RESET_PEPPER` trước khi triển khai thật (xem `README.md`); không commit `.env`.
+
+## 5. Chatbot thủ tục hành chính (tuỳ chọn)
+
+Chuẩn bị Ollama và bản sao dữ liệu theo [hướng dẫn dịch vụ](../services/tthc-chatbot/README.md). Docker Compose chạy FastAPI trong dịch vụ `chatbot` và gắn dữ liệu từ `TTHC_DATA_DIR`. Mặc định dữ liệu nằm ở `./services/tthc-chatbot`. Trình khởi động IOC hỗ trợ `-NoAI` để bỏ qua bước khởi động chatbot.
+
+- Đặt `CHATBOT_API_URL=http://chatbot:8001` trong `.env` khi API và chatbot cùng chạy bằng Docker Compose. Cổng FastAPI chỉ dùng trong mạng Docker. Xem nhật ký bằng `docker compose logs chatbot`.
+- Kiểm tra `GET /api/public/tthc-chat/health` qua web, mong đợi `{"ready":true}`. Các proxy phía trước phải chờ lâu hơn giới hạn 120 giây của NestJS đối với yêu cầu chat.
