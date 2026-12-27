@@ -102,7 +102,7 @@ export function CommandPalette({ open, onClose, onCopilot, onTheme, onLogout }: 
       ? recent
           .filter(item => {
             const nav = navItems.find(entry => entry.path === item.to);
-            return !nav || can(user, nav.roles);
+            return nav ? can(user, nav.roles) : /^\/admin\/(targets|van-ban-chi-dao)\/[^/?#]+$/.test(item.to);
           })
           .map(item => ({
             key: `recent:${item.to}`,
@@ -115,8 +115,8 @@ export function CommandPalette({ open, onClose, onCopilot, onTheme, onLogout }: 
       : [];
 
     const pages: Entry[] = navItems
-      .filter(item => can(user, item.roles))
-      .filter(item => match(`${item.label} ${item.scopedLabel ?? ''} ${item.keywords}`))
+      .filter(item => can(user, item.roles) && !recentEntries.some(entry => entry.to === item.path))
+      .filter(item => match(`${item.screen} ${item.label} ${item.scopedLabel ?? ''} ${item.keywords}`))
       .map(item => ({ key: item.path, icon: item.icon, label: (scoped && item.scopedLabel) || item.label, to: item.path, group: 'page' }));
 
     const foundTargets: Entry[] =

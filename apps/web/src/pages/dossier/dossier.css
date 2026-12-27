@@ -439,7 +439,11 @@
   color: var(--ioc-color-text-secondary);
 }
 
-/* Cột phải: tiêu đề dùng chung thang chữ Card nhỏ của khu vực quản trị. */
+/* Cột phải */
+.side-card .ant-card-head-title {
+  font-size: 14px;
+}
+
 .side-card-warn {
   border-color: color-mix(in srgb, var(--ioc-color-warning) 55%, transparent);
 }

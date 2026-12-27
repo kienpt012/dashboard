@@ -76,7 +76,7 @@ function NavMenu({ collapsed, onNavigate, task }: { collapsed?: boolean; onNavig
   const active = navItems.find(item => item.path === sectionPath || (item.path !== '/admin' && sectionPath.startsWith(item.path + '/')));
   const groups = navGroups.map(({ items }, i) => ({
     ...sections[i],
-    items: items.filter(item => allowed(item) && !item.hideInSidebar && !mainPaths.includes(item.path) && !item.standalone),
+    items: items.filter(item => allowed(item) && !mainPaths.includes(item.path) && !item.standalone),
   })).filter(group => group.items.length);
   const current = groups.find(group => group.items.some(item => item === active))?.name;
   const [expanded, setExpanded] = useState<string | undefined>(current ?? 'Chỉ tiêu');

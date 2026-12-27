@@ -87,6 +87,18 @@ export type User={
 };
 
 export type DataScope={kind:ScopeKind;departmentId?:string;departmentName?:string};
+export type ScopedResponse<T>={data:T;scope:DataScope};
+export type AuthMeResponse=User|{user:User;scope?:DataScope};
+/** Nhãn và tông màu của trạng thái chỉ tiêu.
+ *  `color` là tên tông trong hệ thống thiết kế (xem styles/README.md), dùng trực tiếp
+ *  làm lớp cho `.badge` / `.status`: neutral | ok | warn | bad | info. */
+export const statusMeta:Record<string,{label:string;color:string}>={
+  NOT_STARTED:{label:'Chưa bắt đầu',color:'neutral'},
+  ON_TRACK:{label:'Đúng tiến độ',color:'ok'},
+  AT_RISK:{label:'Có rủi ro',color:'warn'},
+  OVERDUE:{label:'Quá hạn',color:'bad'},
+  COMPLETED:{label:'Hoàn thành',color:'info'},
+};
 
 export type FeedbackCategory=
   |'INFRASTRUCTURE'
@@ -207,6 +219,15 @@ export type FeedbackStats={
   ratingCount:number;
 };
 
+export type PublicFeedbackCreated={
+  code:string;
+  lookupSecret:string;
+  status:FeedbackStatus;
+  createdAt:string;
+  version:number;
+  message:string;
+};
+
 export type PublicFeedbackMessage=Pick<FeedbackMessage,'body'|'authorName'|'createdAt'>;
 export type PublicFeedbackEvent = Pick<
   FeedbackEvent,
@@ -276,6 +297,16 @@ export type PublicOverview={
   updatedAt:string|null;
   departments:Array<{key:string;name:string;color:string;total:number;completed:number;progress:number}>;
   highlights:PublicTarget[];
+};
+
+export type PublicTargetListResponse={
+  year:number;
+  items:PublicTarget[];
+  total:number;
+  page:number;
+  pageSize:number;
+  pageCount:number;
+  department:string|null;
 };
 
 export type DocumentType='KE_HOACH'|'QUYET_DINH'|'CONG_VAN'|'BAO_CAO'|'NGHI_QUYET'|'NGHI_DINH'|'THONG_TU'|'CHI_THI'|'CHUONG_TRINH'|'THONG_BAO'|'PHU_LUC'|'KHAC';
@@ -481,6 +512,10 @@ export type IndicatorCandidate={
   canDecide?:boolean;
   createdAt:string;
   updatedAt:string;
+};
+
+export type IndicatorCandidateDetail=IndicatorCandidate&{
+  chunk?:{id:string;chunkIndex:number;pageFrom:number;pageTo:number;text:string}|null;
 };
 
 export type CopilotIntent=

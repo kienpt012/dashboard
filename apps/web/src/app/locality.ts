@@ -61,6 +61,12 @@ export function useLocality(): PublicLocality {
   return data ?? FALLBACK;
 }
 
+/** Hai chữ cái đại diện: "Lái Thiêu" → "LT". */
+export function localityInitials(locality: PublicLocality) {
+  const words = (locality.shortName || locality.name).trim().split(/\s+/).filter(Boolean);
+  return (words.length >= 2 ? words[0][0] + words[words.length - 1][0] : (words[0] ?? 'IO').slice(0, 2)).toUpperCase();
+}
+
 /** "Phường Lái Thiêu" — không lặp loại đơn vị khi tên đã có sẵn. */
 export function localityTitle(locality: PublicLocality) {
   const name = locality.name.trim();

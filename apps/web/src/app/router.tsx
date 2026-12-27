@@ -48,10 +48,10 @@ const pages = {
   PhoneScan: lazy(() => import('@/pages/procedures/identity').then(m => ({ default: m.PhoneScanPage }))),
   ProcedureReview: lazy(() => import('@/pages/procedure-review/ProcedureReview')),
   PublicHome: lazy(() => import('@/pages/public/PublicHome')),
-  SchedulePublic: lazy(() => import('@/pages/public/SchedulePublic')),
   FeedbackPublic: lazy(() => import('@/pages/public/FeedbackPublic')),
   PublishedFeedback: lazy(() => import('@/pages/public/PublishedFeedback')),
   Schedule: lazy(() => import('@/pages/schedule/Schedule')),
+  SchedulePublic: lazy(() => import('@/pages/public/SchedulePublic')),
 };
 
 function guarded(Page: LazyExoticComponent<ComponentType>, roles: readonly Role[] = ALL) {
@@ -87,9 +87,9 @@ const router = createBrowserRouter([
       { path: '/thu-tuc', element: <pages.Procedures /> },
       { path: '/quet-can-cuoc', element: <pages.PhoneScan /> },
       { path: '/', element: <pages.PublicHome /> },
-      { path: '/lich-lam-viec', element: <pages.SchedulePublic /> },
       { path: '/phan-anh', element: <pages.FeedbackPublic /> },
       { path: '/phan-anh/cong-khai/:code', element: <pages.PublishedFeedback /> },
+      { path: '/lich-lam-viec', element: <pages.SchedulePublic /> },
       { path: '/admin/login', element: <Login /> },
       { path: '/admin/forgot-password', element: <ForgotPassword /> },
       { path: '/dang-nhap', element: <Navigate to="/admin/login" replace /> },

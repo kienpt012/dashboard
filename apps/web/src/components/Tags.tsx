@@ -1,4 +1,6 @@
-import { Tag, Tooltip } from 'antd';
+import { Badge, Tag, Tooltip } from 'antd';
+import type { ReactNode } from 'react';
+import { periodLabel } from '@/lib/periods';
 import type { EvaluationResult, FrameworkKind, TargetStatusKey } from '@/types/domain';
 
 export const STATUS: Record<TargetStatusKey, { label: string; color: string; badge: 'default' | 'processing' | 'warning' | 'error' | 'success'; hex: string }> = {
@@ -18,6 +20,11 @@ export function StatusTag({ status }: { status: TargetStatusKey | string }) {
   );
 }
 
+export function StatusDot({ status, text }: { status: TargetStatusKey | string; text?: ReactNode }) {
+  const meta = STATUS[status as TargetStatusKey] ?? STATUS.NOT_STARTED;
+  return <Badge status={meta.badge} text={text ?? meta.label} />;
+}
+
 const KIND: Record<FrameworkKind, { label: string; color: string }> = {
   PLAN: { label: 'Kế hoạch', color: 'geekblue' },
   SCORE: { label: 'Chấm điểm', color: 'purple' },
@@ -32,6 +39,11 @@ export function KindTag({ kind }: { kind: FrameworkKind }) {
       {meta.label}
     </Tag>
   );
+}
+
+export function PeriodTag({ periodKey }: { periodKey?: string | null }) {
+  if (!periodKey) return null;
+  return <Tag style={{ marginInlineEnd: 0 }}>{periodLabel(periodKey)}</Tag>;
 }
 
 const EVALUATION: Record<EvaluationResult, { label: string; color: string }> = {
