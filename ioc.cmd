@@ -10,6 +10,7 @@ for /f "tokens=2 delims=:" %%c in ('chcp') do set "IOC_CODEPAGE=%%c"
 set "IOC_CODEPAGE=%IOC_CODEPAGE: =%"
 set "IOC_CODEPAGE=%IOC_CODEPAGE:.=%"
 
-rem Chay PowerShell va thoat tren CUNG MOT DONG: doi nhanh ma nguon co the ghi de chinh file .cmd
-rem nay; cmd.exe da doc het dong nay truoc khi chay nen lan chay dang do khong bi hong.
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\ioc.ps1" %* & set "IOC_EXIT=!ERRORLEVEL!" & (if defined IOC_CODEPAGE chcp !IOC_CODEPAGE! >nul 2>&1) & exit /b !IOC_EXIT!
+rem Doi nhanh ma nguon co the ghi de hoac xoa chinh file .cmd nay khi no dang chay. Ca viec chay
+rem PowerShell lan tra ma thoat nam tren CUNG MOT DONG (cmd.exe doc het dong truoc khi chay), va
+rem "(goto) 2>nul" roi khoi file lenh truoc khi thoat nen cmd.exe khong mo lai file da mat.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\ioc.ps1" %* & for /f %%e in ("!ERRORLEVEL!") do @((if defined IOC_CODEPAGE chcp !IOC_CODEPAGE! >nul 2>&1) & (goto) 2>nul & cmd /d /c exit %%e)
