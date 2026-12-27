@@ -6,10 +6,12 @@
   Chạy qua stop-ioc.cmd ở thư mục gốc. Mặc định dừng hết, không hỏi lại:
     1. Container web, API và PostgreSQL của IOC (không xoá volume dữ liệu).
     2. Tiến trình chạy từ thư mục dự án và các worktree của nó: máy chủ dev, Vite,
-       kiểm thử, Prisma, trình duyệt chụp màn hình, script Python.
+       kiểm thử, Prisma, trình duyệt chụp màn hình, script Python; Word chạy ngầm còn sót
+       lại của bước xuất PDF hướng dẫn. Word đang mở cửa sổ không bị đụng tới.
     3. Ollama: gỡ model khỏi bộ nhớ, dừng máy chủ và tiến trình chạy model.
     4. Docker Desktop cùng máy ảo WSL (tiến trình vmmem giữ RAM).
-  Cuối cùng kiểm tra cổng, tiến trình còn sót, RAM trống và bộ nhớ GPU.
+  Một bước không xong thì vẫn làm tiếp các bước sau. Cuối cùng quét lại cổng, tiến trình,
+  máy ảo WSL, RAM và GPU; còn sót thứ gì thì báo tên và trả mã thoát 1.
 
 .PARAMETER KeepDocker
   Chỉ dừng IOC, tiến trình của dự án và Ollama; để nguyên Docker Desktop và WSL.
@@ -21,6 +23,9 @@
   Tắt luôn chế độ tự chạy cùng Windows của Docker Desktop và Ollama. start-ioc.cmd
   vẫn tự mở hai ứng dụng này khi cần.
 
+.PARAMETER CheckOnly
+  Chỉ liệt kê những gì sẽ dừng, không dừng gì.
+
 .PARAMETER NoPause
   Không dừng chờ nhấn phím trước khi đóng cửa sổ.
 #>
@@ -29,6 +34,7 @@ param(
   [switch]$KeepDocker,
   [switch]$KeepAI,
   [switch]$NoAutostart,
+  [switch]$CheckOnly,
   [switch]$NoPause
 )
 
@@ -39,23 +45,36 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot 'ioc-common.ps1')
 Initialize-IocConsole
 
+# Cửa sổ mở từ trước khi cài Docker hay Ollama giữ PATH cũ; không thấy docker.exe thì sẽ
+# tưởng nhầm là Docker đang tắt. Đọc lại PATH của Windows và thêm các thư mục cài mặc định.
+$env:Path = @(
+  $env:Path
+  [Environment]::GetEnvironmentVariable('Path', 'Machine')
+  [Environment]::GetEnvironmentVariable('Path', 'User')
+  (Join-Path $env:ProgramFiles 'Docker\Docker\resources\bin')
+  (Join-Path $env:LOCALAPPDATA 'Programs\Ollama')
+) -join ';'
+
 $composeRoot = $repoRoot
 $envPath = Join-Path $repoRoot '.env'
 $ollamaUrl = 'http://127.0.0.1:11434'
 $ollamaModels = @('qwen3:4b-instruct-2507-q4_K_M', 'bge-m3:latest')
 # API dev, Vite dev và Vite preview khi chạy ngoài Docker.
 $devPorts = @(3100, 5173, 4173)
-$dockerPattern = '^(Docker Desktop|com\.docker\..+|docker|docker-compose|docker-agent|docker-sandbox|vpnkit)$'
+# com.docker.service là dịch vụ quyền SYSTEM, chỉ nằm chờ nên không tính là còn chạy.
+$dockerPattern = '^(Docker Desktop|com\.docker\.(?!service$).+|docker(-[\w-]+)?|vpnkit)$'
 $ollamaPattern = '^(ollama.*|llama-server)$'
 # Chỉ những chương trình này mới bị dừng khi dòng lệnh của chúng trỏ vào thư mục dự án.
 # Trình soạn thảo, Git và cửa sổ dòng lệnh mở trống của người dùng không bị đụng tới.
 $projectExecutables = @(
   'node.exe', 'npm.exe', 'npx.exe', 'esbuild.exe', 'python.exe', 'pythonw.exe', 'py.exe',
   'bash.exe', 'sh.exe', 'psql.exe', 'pg_dump.exe', 'pg_restore.exe', 'tesseract.exe', 'ffmpeg.exe',
-  'chrome.exe', 'msedge.exe', 'powershell.exe', 'pwsh.exe', 'cmd.exe'
+  'powershell.exe', 'pwsh.exe', 'cmd.exe'
 )
+# Trình duyệt chỉ bị dừng khi chạy bằng hồ sơ tạm của công cụ chụp màn hình: Edge đang mở
+# tệp PDF hướng dẫn trong thư mục dự án là cửa sổ của người dùng.
+$browserExecutables = @('chrome.exe', 'msedge.exe', 'chrome-headless-shell.exe')
 
-$script:dockerStopped = $false
 $script:freeBefore = $null
 
 function Get-FreeMemoryGb {
@@ -66,10 +85,29 @@ function Get-FreeMemoryGb {
   }
 }
 
+# Chạy chương trình ngoài có giới hạn thời gian: Docker hoặc WSL bị treo thì bỏ qua để làm
+# tiếp bước sau, không đứng chờ mãi.
+function Invoke-IocTimed([string]$FilePath, [string]$ArgumentLine, [int]$Seconds) {
+  $info = New-Object System.Diagnostics.ProcessStartInfo $FilePath, $ArgumentLine
+  $info.UseShellExecute = $false
+  $info.CreateNoWindow = $true
+  $info.RedirectStandardOutput = $true
+  $info.RedirectStandardError = $true
+  $process = [System.Diagnostics.Process]::Start($info)
+  $output = $process.StandardOutput.ReadToEndAsync()
+  $errors = $process.StandardError.ReadToEndAsync()
+  if (-not $process.WaitForExit($Seconds * 1000)) {
+    try { $process.Kill() } catch { }
+    return [pscustomobject]@{ ExitCode = 124; Text = "quá $Seconds giây không trả lời" }
+  }
+  $process.WaitForExit()
+  return [pscustomobject]@{ ExitCode = $process.ExitCode; Text = ($output.Result + $errors.Result).Trim() }
+}
+
 function Test-DockerEngine {
-  if (-not (Get-Command docker.exe -ErrorAction SilentlyContinue)) { return $false }
-  $result = Invoke-IocNative 'docker' @('info', '--format', '{{.ServerVersion}}')
-  return ($result.ExitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($result.Text))
+  $docker = Get-Command docker.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+  if (-not $docker) { return $false }
+  return ((Invoke-IocTimed $docker.Source 'info --format {{.ServerVersion}}' 20).ExitCode -eq 0)
 }
 
 function Get-DockerDesktopProcesses {
@@ -110,7 +148,10 @@ function Get-IocProjectRoots {
   $roots = New-Object System.Collections.Generic.List[string]
   foreach ($candidate in $candidates) {
     $path = Get-IocCanonicalPath ($candidate -replace '/', '\')
-    if ($path -and -not $roots.Contains($path)) { $roots.Add($path) }
+    if (-not $path) { continue }
+    # Git Bash ghi F:\du-an thành /f/du-an.
+    $bashPath = $path -replace '^([a-z]):\\', '\$1\'
+    foreach ($form in @($path, $bashPath)) { if (-not $roots.Contains($form)) { $roots.Add($form) } }
   }
   return $roots.ToArray()
 }
@@ -145,6 +186,54 @@ function Test-IocProjectText([string]$Text, [string[]]$Roots) {
   return $false
 }
 
+# Lệnh gõ bằng đường dẫn tương đối (node apps/api/dist/main.js, python docs/…/build.py) không
+# mang tên thư mục dự án; nhận ra chúng qua thư mục đang đứng. Chỉ xét khi dòng lệnh trỏ vào
+# mã nguồn, để tiến trình của công cụ khác tình cờ mở ở thư mục này không bị dừng nhầm.
+$relativeExecutables = @('node.exe', 'python.exe', 'pythonw.exe', 'py.exe', 'esbuild.exe')
+$relativePattern = '(^|[\s"''=\\])(\.\\)?(apps|scripts|docs|deploy|dist|src|test|prisma|node_modules)\\\S'
+$workingFolderSource = @'
+using System; using System.Runtime.InteropServices; using System.Text;
+public static class IocWorkingFolder {
+  [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
+  [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
+  [DllImport("kernel32.dll")] static extern bool IsWow64Process(IntPtr handle, out bool wow64);
+  [DllImport("kernel32.dll")] static extern bool ReadProcessMemory(IntPtr handle, IntPtr address, byte[] buffer, IntPtr size, out IntPtr read);
+  [DllImport("ntdll.dll")] static extern int NtQueryInformationProcess(IntPtr handle, int infoClass, [Out] IntPtr[] info, int size, out int length);
+  static byte[] Read(IntPtr handle, long address, int size) {
+    byte[] buffer = new byte[size]; IntPtr read;
+    return ReadProcessMemory(handle, new IntPtr(address), buffer, new IntPtr(size), out read) && read.ToInt64() == size ? buffer : null;
+  }
+  // Tiến trình 64-bit của chính người dùng; đọc không được thì trả về null.
+  public static string Get(int pid) {
+    if (IntPtr.Size != 8) return null;
+    IntPtr handle = OpenProcess(0x0410, false, pid);
+    if (handle == IntPtr.Zero) return null;
+    try {
+      bool wow64; IntPtr[] basic = new IntPtr[6]; int length;
+      if (!IsWow64Process(handle, out wow64) || wow64) return null;
+      if (NtQueryInformationProcess(handle, 0, basic, IntPtr.Size * 6, out length) != 0) return null;
+      byte[] parameters = Read(handle, basic[1].ToInt64() + 0x20, 8); if (parameters == null) return null;
+      byte[] path = Read(handle, BitConverter.ToInt64(parameters, 0) + 0x38, 16); if (path == null) return null;
+      int bytes = BitConverter.ToUInt16(path, 0); if (bytes == 0) return null;
+      byte[] text = Read(handle, BitConverter.ToInt64(path, 8), bytes);
+      return text == null ? null : Encoding.Unicode.GetString(text);
+    } finally { CloseHandle(handle); }
+  }
+}
+'@
+$script:canReadFolder = $true
+try {
+  if (-not ('IocWorkingFolder' -as [type])) { Add-Type -TypeDefinition $workingFolderSource -Language CSharp -ErrorAction Stop }
+} catch {
+  $script:canReadFolder = $false
+}
+
+function Test-IocRelativeLaunch([string]$Name, [int]$Id, [string]$CommandLine, [string[]]$Roots) {
+  if (-not $script:canReadFolder -or $relativeExecutables -notcontains $Name) { return $false }
+  if ($CommandLine.Replace('/', '\') -notmatch $relativePattern) { return $false }
+  return (Test-IocProjectText ([string][IocWorkingFolder]::Get($Id)) $Roots)
+}
+
 function Get-IocProjectProcesses([string[]]$Roots, $Exclude) {
   $all = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue)
   $found = New-Object System.Collections.Generic.List[object]
@@ -153,9 +242,15 @@ function Get-IocProjectProcesses([string[]]$Roots, $Exclude) {
     $id = [int]$process.ProcessId
     if ($Exclude.Contains($id)) { continue }
     $name = ([string]$process.Name).ToLowerInvariant()
-    $fromProject = Test-IocProjectText ([string]$process.ExecutablePath) $Roots
-    $launched = ($projectExecutables -contains $name) -and (Test-IocProjectText ([string]$process.CommandLine) $Roots)
-    if (($fromProject -or $launched) -and $ids.Add($id)) { $found.Add($process) }
+    $commandLine = [string]$process.CommandLine
+    $matched = if ($browserExecutables -contains $name) {
+      $commandLine.Replace('/', '\').ToLowerInvariant().Contains('\ioc-shot-')
+    } else {
+      (Test-IocProjectText ([string]$process.ExecutablePath) $Roots) -or
+      (($projectExecutables -contains $name) -and (Test-IocProjectText $commandLine $Roots)) -or
+      (Test-IocRelativeLaunch $name $id $commandLine $Roots)
+    }
+    if ($matched -and $ids.Add($id)) { $found.Add($process) }
   }
   # Máy chủ dev Node còn giữ cổng dev dù được chạy từ một bản sao khác của dự án.
   foreach ($port in $devPorts) {
@@ -186,7 +281,11 @@ function Stop-IocContainers {
   Write-Step 'Dừng web, API và PostgreSQL của IOC'
 
   if (-not (Test-DockerEngine)) {
-    Write-Ok 'Docker đang tắt — các container IOC đã dừng sẵn'
+    if (@(Get-DockerDesktopProcesses).Count -gt 0) {
+      Write-Caution 'Docker Desktop đang mở nhưng không trả lời; container IOC sẽ tắt cùng Docker ở bước sau.'
+    } else {
+      Write-Ok 'Docker đang tắt — các container IOC đã dừng sẵn'
+    }
     return
   }
 
@@ -236,6 +335,23 @@ function Stop-IocProjectProcesses {
   } else {
     Write-Ok "Đã dừng: $names"
   }
+}
+
+# Word do trình xuất PDF hướng dẫn mở ngầm qua COM. Tiến trình này không thuộc cây tiến trình
+# của script nên còn lại khi script bị dừng giữa chừng. Word có cửa sổ là của người dùng.
+function Get-IocHiddenWord {
+  return @(Get-CimInstance Win32_Process -Filter "Name='WINWORD.EXE'" -ErrorAction SilentlyContinue | Where-Object {
+      $window = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue
+      ([string]$_.CommandLine) -like '*/Automation*' -and $window -and $window.MainWindowHandle -eq [IntPtr]::Zero
+    })
+}
+
+function Stop-IocHiddenWord {
+  $words = @(Get-IocHiddenWord)
+  if ($words.Count -eq 0) { return }
+  Write-Step 'Dừng Word chạy ngầm'
+  Stop-IocProcessTree $words
+  Write-Ok "Đã dừng Word chạy ngầm: $($words.Count) tiến trình"
 }
 
 function Stop-OllamaRuntime {
@@ -292,7 +408,7 @@ function Get-ForeignContainers {
 function Get-RunningWslDistributions {
   $wsl = Get-Command wsl.exe -ErrorAction SilentlyContinue
   if (-not $wsl) { return @() }
-  $running = Invoke-IocNative $wsl.Source @('--list', '--running', '--quiet')
+  $running = Invoke-IocTimed $wsl.Source '--list --running --quiet' 20
   if ($running.ExitCode -ne 0) { return @() }
   return @($running.Text -split "`n" | ForEach-Object { $_.Replace([string][char]0, '').Trim() } | Where-Object { $_ })
 }
@@ -333,7 +449,7 @@ function Stop-DockerDesktopRuntime {
   $others = @(Get-RunningWslDistributions | Where-Object { $_ -notlike 'docker-desktop*' })
   $wsl = Get-Command wsl.exe -ErrorAction SilentlyContinue
   if ($wsl) {
-    $null = Invoke-IocNative $wsl.Source @('--shutdown')
+    $null = Invoke-IocTimed $wsl.Source '--shutdown' 60
     for ($attempt = 0; $attempt -lt 20 -and @(Get-Process -Name 'vmmem*' -ErrorAction SilentlyContinue).Count -gt 0; $attempt++) {
       Start-Sleep -Milliseconds 500
     }
@@ -343,12 +459,8 @@ function Stop-DockerDesktopRuntime {
   if ($remaining.Count -gt 0) {
     throw "Docker Desktop vẫn còn chạy: $(($remaining | ForEach-Object { $_.ProcessName } | Sort-Object -Unique) -join ', ')"
   }
-  if (@(Get-Process -Name 'vmmem*' -ErrorAction SilentlyContinue).Count -gt 0) {
-    Write-Caution 'Máy ảo WSL chưa tắt hẳn; Windows sẽ tự tắt sau ít giây.'
-  }
   if ($others.Count -gt 0) { Write-Note "Đã tắt cả bản Linux đang mở: $($others -join ', ')" }
   Write-Ok 'Đã dừng Docker Desktop và máy ảo WSL'
-  $script:dockerStopped = $true
 }
 
 # Mục tự chạy cùng Windows của Docker Desktop và Ollama.
@@ -396,8 +508,66 @@ function Disable-IocAutostart {
   else { Write-Note "start-ioc.cmd vẫn tự mở Docker và Ollama khi cần. Lối tắt Ollama cũ cất ở $backup" }
 }
 
+# Quét lại sau cùng: những gì đáng lẽ đã dừng mà vẫn còn.
+function Get-IocLeftovers {
+  $left = New-Object System.Collections.Generic.List[string]
+  foreach ($process in @(Get-IocProjectProcesses (Get-IocProjectRoots) (Get-SelfChain))) { $left.Add("$($process.Name) (PID $($process.ProcessId))") }
+  foreach ($process in @(Get-IocHiddenWord)) { $left.Add("Word chạy ngầm (PID $($process.ProcessId))") }
+  if (-not $KeepAI) {
+    foreach ($process in @(Get-OllamaProcesses)) { $left.Add("$($process.ProcessName) (PID $($process.Id))") }
+  }
+  if (-not $KeepDocker) {
+    foreach ($process in @(Get-DockerDesktopProcesses)) { $left.Add("$($process.ProcessName) (PID $($process.Id))") }
+    if (@(Get-Process -Name 'vmmem*' -ErrorAction SilentlyContinue).Count -gt 0) { $left.Add('máy ảo WSL (vmmem)') }
+  }
+  return $left.ToArray()
+}
+
+# Trả về số thứ sẽ dừng; dùng cho -CheckOnly.
+function Show-IocStopPlan {
+  $count = 0
+  Write-Step 'Container đang chạy'
+  $containers = @()
+  if (Test-DockerEngine) {
+    $listed = Invoke-IocNative 'docker' @('ps', '--format', '{{.Names}}')
+    if ($listed.ExitCode -eq 0) { $containers = @($listed.Text -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+    if ($KeepDocker) {
+      $foreign = @(Get-ForeignContainers)
+      $containers = @($containers | Where-Object { $foreign -notcontains $_ })
+    }
+  }
+  if ($containers.Count -gt 0) { Write-Note ($containers -join ', ') } else { Write-Note 'Không có.' }
+  $count += $containers.Count
+
+  Write-Step 'Tiến trình của dự án'
+  $processes = @(Get-IocProjectProcesses (Get-IocProjectRoots) (Get-SelfChain)) + @(Get-IocHiddenWord)
+  foreach ($process in $processes) {
+    $commandLine = [string]$process.CommandLine
+    if ($commandLine.Length -gt 110) { $commandLine = $commandLine.Substring(0, 107) + '...' }
+    Write-Note "$($process.Name) (PID $($process.ProcessId))  $commandLine"
+  }
+  if ($processes.Count -eq 0) { Write-Note 'Không có.' }
+  $count += $processes.Count
+
+  Write-Step 'Ollama, Docker Desktop và máy ảo WSL'
+  $names = @()
+  if (-not $KeepAI) { $names += @(Get-OllamaProcesses | ForEach-Object { $_.ProcessName }) }
+  if (-not $KeepDocker) { $names += @((@(Get-DockerDesktopProcesses) + @(Get-Process -Name 'vmmem*' -ErrorAction SilentlyContinue)) | ForEach-Object { $_.ProcessName }) }
+  if ($names.Count -gt 0) { Write-Note (@($names | Sort-Object -Unique) -join ', ') } else { Write-Note 'Không có.' }
+  return ($count + $names.Count)
+}
+
 function Test-IocReleased {
   Write-Step 'Kiểm tra tài nguyên đã được trả lại'
+
+  $left = @(Get-IocLeftovers)
+  # Windows cần thêm vài giây để thu hồi máy ảo và tiến trình vừa bị dừng.
+  for ($attempt = 0; $attempt -lt 5 -and $left.Count -gt 0; $attempt++) {
+    Start-Sleep -Seconds 2
+    $left = @(Get-IocLeftovers)
+  }
+  if ($left.Count -gt 0) { throw "Vẫn còn chạy: $($left -join ', ')" }
+  Write-Ok 'Không còn tiến trình nào của hệ thống'
 
   $ports = Get-IocPorts (Read-IocDotEnv $envPath)
   $held = New-Object System.Collections.Generic.List[string]
@@ -414,7 +584,7 @@ function Test-IocReleased {
   if (-not $KeepAI -and (Get-IocPortOwner 11434)) { $held.Add('11434') }
 
   if ($held.Count -gt 0) {
-    if ($KeepDocker -or -not $script:dockerStopped) {
+    if ($KeepDocker) {
       Write-Note "Cổng $($held -join ', ') vẫn mở vì Docker hoặc Ollama còn chạy theo lựa chọn của bạn."
     } else {
       throw "Cổng vẫn còn mở: $($held -join ', ')"
@@ -456,11 +626,19 @@ try {
   $composeRoot = Get-IocComposeRoot
   $envPath = Join-Path $composeRoot '.env'
 
-  Stop-IocContainers
-  Stop-IocProjectProcesses
-  Stop-OllamaRuntime
-  Stop-DockerDesktopRuntime
-  if ($NoAutostart) { Disable-IocAutostart }
+  if ($CheckOnly) {
+    $total = [int](@(Show-IocStopPlan)[-1])
+    Write-Host ''
+    if ($total -gt 0) { Write-Host 'Chỉ liệt kê, chưa dừng gì. Chạy lại không kèm -CheckOnly để dừng.' -ForegroundColor Gray }
+    else { Write-Host 'Không còn gì đang chạy.' -ForegroundColor Green }
+    exit 0
+  }
+
+  $steps = @('Stop-IocContainers', 'Stop-IocProjectProcesses', 'Stop-IocHiddenWord', 'Stop-OllamaRuntime', 'Stop-DockerDesktopRuntime')
+  if ($NoAutostart) { $steps += 'Disable-IocAutostart' }
+  foreach ($step in $steps) {
+    try { & $step } catch { Write-Problem $_.Exception.Message }
+  }
   Test-IocReleased
 
   Write-Host ''

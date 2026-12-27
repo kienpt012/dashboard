@@ -75,6 +75,19 @@ nội dung tại `Phản ánh` (ND-01), đối chiếu thông tin người gửi
    khôi phục cài đặt gốc — thao tác này xoá dữ liệu.
 3. Cổng 8080 bị chương trình khác chiếm: tắt chương trình đó, hoặc đổi `WEB_PORT` trong tệp `.env` rồi chạy lại.
 
+#### Xem tình trạng, khởi động lại hoặc sao lưu máy chủ ở đâu?
+Nhấp đúp `ioc.cmd` trong thư mục cài đặt để mở bảng điều khiển, gõ số của việc cần làm rồi nhấn Enter:
+1. `Trạng thái chi tiết`: phiên bản đang chạy, từng dịch vụ, dung lượng dữ liệu, lần sao lưu gần nhất.
+2. `Khởi động lại dịch vụ`: dùng khi trang web không phản hồi; dữ liệu giữ nguyên.
+3. `Sao lưu ngay`: tạo bản sao lưu trong thư mục `backups`. Bản sao lưu có dữ liệu cá nhân nên phải cất giữ như hồ sơ mật.
+4. `Khôi phục từ bản sao lưu`: chọn bản cần dùng, gõ tên cơ sở dữ liệu để xác nhận. Dữ liệu hiện tại được tự sao lưu trước
+   khi thay; không khởi động được với dữ liệu cũ thì hệ thống tự trả lại như trước.
+
+#### Dừng hẳn hệ thống để trả lại bộ nhớ cho máy?
+Nhấp đúp `stop-ioc.cmd`, hoặc chọn `Dừng hệ thống` trong bảng điều khiển. Trình dừng tắt trang web, cơ sở dữ liệu, AI,
+Docker Desktop và máy ảo đi kèm, rồi kiểm tra lại không còn tiến trình nào chạy. Dữ liệu giữ nguyên; muốn dùng lại thì chạy
+`start-ioc.cmd`.
+
 #### Cài đặt trên máy khác có tự cập nhật phiên bản mới?
 Có. Mỗi lần chạy `start-ioc.cmd`, trình khởi động lấy phiên bản mới nhất, cập nhật cơ sở dữ liệu và dữ liệu mẫu (có sao
 lưu trước vào thư mục `backups`). Dữ liệu thật của địa phương không bao giờ bị thay.

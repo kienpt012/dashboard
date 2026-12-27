@@ -10,14 +10,15 @@
     ioc.cmd                           Bảng chọn
     ioc.cmd status                    Trạng thái chi tiết, có kiểm tra bản mới trên GitHub
     ioc.cmd start [-SkipBuild] [-NoUpdate] [-NoAI] [-NoBrowser]
-    ioc.cmd stop [-KeepDocker] [-KeepAI] [-NoAutostart]
+    ioc.cmd stop [-KeepDocker] [-KeepAI] [-NoAutostart] [-CheckOnly]
     ioc.cmd restart [api|web|db]      Khởi động lại một dịch vụ hoặc cả hệ thống
     ioc.cmd logs [api|web|db] [-Lines 200] [-Follow]
     ioc.cmd backup                    Sao lưu cơ sở dữ liệu vào thư mục backups
     ioc.cmd backups                   Danh sách bản sao lưu
     ioc.cmd restore [tệp] [-Yes]      Khôi phục cơ sở dữ liệu từ một bản sao lưu
     ioc.cmd migrations                Đối chiếu migration giữa mã nguồn và cơ sở dữ liệu
-    ioc.cmd branch [nhánh] [-Yes]     Đổi nhánh mã nguồn rồi dựng lại hệ thống
+    ioc.cmd branch [nhánh] [-Yes] [-NoAI] [-NoBrowser]
+                                      Đổi nhánh mã nguồn rồi dựng lại hệ thống
     ioc.cmd check                     Kiểm tra máy, không thay đổi gì
     ioc.cmd open                      Mở trang web
 
@@ -49,7 +50,8 @@ param(
   [switch]$NoBrowser,
   [switch]$KeepDocker,
   [switch]$KeepAI,
-  [switch]$NoAutostart
+  [switch]$NoAutostart,
+  [switch]$CheckOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -956,7 +958,10 @@ function Switch-IocBranch([string]$Name) {
   Write-IocOpsLog "Đổi nhánh $($source.Branch) -> $($entry.Name)"
 
   Write-Step 'Dựng lại hệ thống bằng mã nguồn của nhánh mới'
-  $exit = Invoke-IocScript 'start-ioc.ps1' @('-NoPause')
+  $arguments = @('-NoPause')
+  if ($NoAI) { $arguments += '-NoAI' }
+  if ($NoBrowser) { $arguments += '-NoBrowser' }
+  $exit = Invoke-IocScript 'start-ioc.ps1' $arguments
   if ($exit -ne 0) {
     Write-Caution "Trình khởi động kết thúc với mã $exit (xem thông báo ở trên)."
     $script:exitCode = $exit
@@ -1100,14 +1105,14 @@ function Show-IocUsage {
   Write-Host '  ioc.cmd                           Mở bảng chọn'
   Write-Host '  ioc.cmd status                    Trạng thái chi tiết'
   Write-Host '  ioc.cmd start [-SkipBuild] [-NoUpdate] [-NoAI] [-NoBrowser]'
-  Write-Host '  ioc.cmd stop [-KeepDocker] [-KeepAI] [-NoAutostart]'
+  Write-Host '  ioc.cmd stop [-KeepDocker] [-KeepAI] [-NoAutostart] [-CheckOnly]'
   Write-Host '  ioc.cmd restart [api|web|db]      Khởi động lại dịch vụ'
   Write-Host '  ioc.cmd logs [api|web|db] [-Lines 200] [-Follow]'
   Write-Host '  ioc.cmd backup                    Sao lưu cơ sở dữ liệu'
   Write-Host '  ioc.cmd backups                   Danh sách bản sao lưu'
   Write-Host '  ioc.cmd restore [tệp] [-Yes]      Khôi phục từ bản sao lưu'
   Write-Host '  ioc.cmd migrations                Đối chiếu migration'
-  Write-Host '  ioc.cmd branch [nhánh] [-Yes]     Đổi nhánh mã nguồn'
+  Write-Host '  ioc.cmd branch [nhánh] [-Yes] [-NoAI] [-NoBrowser]   Đổi nhánh mã nguồn'
   Write-Host '  ioc.cmd check                     Kiểm tra máy'
   Write-Host '  ioc.cmd open                      Mở trang web'
   Write-Host ''
@@ -1267,7 +1272,7 @@ function Invoke-IocCommand([string]$Name) {
     'stop' {
       $arguments = New-Object System.Collections.Generic.List[string]
       $arguments.Add('-NoPause')
-      foreach ($flag in @('KeepDocker', 'KeepAI', 'NoAutostart')) {
+      foreach ($flag in @('KeepDocker', 'KeepAI', 'NoAutostart', 'CheckOnly')) {
         if ((Get-Variable -Name $flag -ValueOnly).IsPresent) { $arguments.Add("-$flag") }
       }
       return (Invoke-IocScript 'stop-ioc.ps1' $arguments.ToArray())

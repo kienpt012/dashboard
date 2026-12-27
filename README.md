@@ -160,7 +160,7 @@ tác chỉ tác động tới bản cài trong thư mục chứa `ioc.cmd`.
 | `.\ioc.cmd backups` | Danh sách bản sao lưu |
 | `.\ioc.cmd restore [tệp]` | Khôi phục từ bản sao lưu (xem mục Sao lưu bên dưới) |
 | `.\ioc.cmd migrations` | Đối chiếu migration của mã nguồn với cơ sở dữ liệu |
-| `.\ioc.cmd branch [nhánh]` | Đổi nhánh mã nguồn rồi dựng lại hệ thống (xem mục Đổi nhánh) |
+| `.\ioc.cmd branch [nhánh] [-NoAI]` | Đổi nhánh mã nguồn rồi dựng lại hệ thống (xem mục Đổi nhánh) |
 | `.\ioc.cmd check` · `.\ioc.cmd open` | Kiểm tra máy · mở trang web |
 
 `ioc.cmd start` và `ioc.cmd stop` nhận cùng tham số với `start-ioc.cmd`, `stop-ioc.cmd`:
@@ -176,7 +176,8 @@ tác chỉ tác động tới bản cài trong thư mục chứa `ioc.cmd`.
 | `.\start-ioc.cmd -Yes` | Tự đồng ý các câu hỏi, trừ xoá dữ liệu |
 | `.\start-ioc.cmd -NoBrowser -NoPause` | Không mở trình duyệt, không chờ nhấn phím khi kết thúc |
 | `.\start-ioc.cmd -ResetData` | Xoá toàn bộ dữ liệu và khởi tạo lại; yêu cầu gõ tên dự án để xác nhận |
-| `.\stop-ioc.cmd` | Dừng toàn bộ: container IOC, tiến trình dev chạy từ thư mục dự án, Ollama, Docker Desktop và máy ảo WSL; báo RAM, GPU đã trả lại. Dữ liệu được giữ nguyên |
+| `.\stop-ioc.cmd` | Dừng toàn bộ: container IOC, tiến trình dev chạy từ thư mục dự án, Ollama, Docker Desktop và máy ảo WSL; một bước không xong vẫn làm tiếp các bước sau, cuối cùng quét lại và báo tên thứ còn sót (mã thoát 1). Dữ liệu được giữ nguyên |
+| `.\stop-ioc.cmd -CheckOnly` | Chỉ liệt kê những gì sẽ dừng |
 | `.\stop-ioc.cmd -NoAutostart` | Như trên, đồng thời tắt tự chạy cùng Windows của Docker Desktop và Ollama (`start-ioc.cmd` vẫn tự mở khi cần) |
 | `.\stop-ioc.cmd -KeepDocker -KeepAI` | Chỉ dừng container IOC và tiến trình dev, để nguyên Docker và Ollama |
 
