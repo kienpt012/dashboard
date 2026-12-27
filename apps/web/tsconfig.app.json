@@ -1,4 +1,5 @@
 {
+  "files": ["../api/src/procedures-source.ts"],
   "compilerOptions": {
     "target": "ES2022",
     "useDefineForClassFields": true,
@@ -22,5 +23,5 @@
     "baseUrl": ".",
     "paths": { "@/*": ["src/*"] }
   },
-  "include": ["src", "../api/src/workspace-schema.ts", "../api/src/procedures-source.ts"]
+  "include": ["src", "../api/src/workspace-schema.ts"]
 }
