@@ -1,7 +1,8 @@
 import { Button, Checkbox, Input, Radio } from 'antd';
+import { ChevronRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { normalizeCase } from './forms/scenarios';
-import { hasPrincipal, validGroups, type GroupReview, type GroupSelection } from './forms/groupReview';
+import { hasPrincipal, houseChoice, houseReason, validGroups, type GroupReview, type GroupSelection } from './forms/groupReview';
 import type { Detail } from './types';
 import './groupPicker.css';
 
@@ -30,12 +31,19 @@ export function GroupPicker({ review, groups, initial, apply, cancel, activate }
   const omitted = sections.filter(s => !chosen.has(s.index));
   const hasBase = hasPrincipal(review, chosen);
   const current = { version, included, reason: omitted.length ? reason.trim() : '' };
+  const house = houseChoice(review);
   const count = included.reduce((n, i) => n + groups[i].documents.length, 0);
   function update(set: Set<number>) {
     activate(); setConfirmed(false); setChosen(set);
   }
   return <div className="ds-choice gs-picker" ref={top}>
-    <h2>Nhóm nào áp dụng cho bạn?</h2>
+    {house && <>
+      <h2>Bạn xin phép cho nhà ở?</h2>
+      <div className="ds-option is-suggested"><button type="button" onClick={() => { activate(); apply(house); }}>
+        <b>{houseReason}<span>Xem ngay giấy tờ cho nhà ở theo {review.house!.at}</span></b><ChevronRight size={18}/>
+      </button></div>
+    </>}
+    <h2>{house ? 'Công trình khác' : 'Nhóm nào áp dụng cho bạn?'}</h2>
     <p>Có thể chọn nhiều nhóm. Mở từng nhóm để xem giấy tờ và điều kiện gốc. Nếu chưa chắc, hãy giữ các nhóm cần đối chiếu.</p>
     <div className="gs-tools">
       {sections.length > 4 && <Input allowClear value={filter} placeholder="Tìm theo tình huống hoặc tên giấy tờ"

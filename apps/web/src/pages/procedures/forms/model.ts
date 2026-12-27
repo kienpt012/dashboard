@@ -121,9 +121,9 @@ function residenceGroups(v: Values): Group[] {
     { key: 'relationship', label: 'Quan hệ của người kê khai với chủ hộ', wide: true },
   ] });
   result.push({ title: 'Nội dung thay đổi', fields: [
-    { key: 'agency', label: 'Cơ quan đăng ký cư trú', wide: true },
-    long('request', 'Nội dung đề nghị', 'Ghi rõ yêu cầu và địa chỉ liên quan. Địa chỉ trên thẻ có thể khác nơi cần đăng ký.'),
-    { key: 'members', label: 'Số thành viên cùng thay đổi', choices: Array.from({ length: 10 }, (_, i) => String(i)) },
+    { key: 'agency', label: 'Cơ quan đăng ký cư trú', hint: 'Ví dụ Công an phường Lái Thiêu.', wide: true },
+    long('request', 'Nội dung đề nghị', 'Ghi việc cần làm và địa chỉ, ví dụ Đăng ký tạm trú tại số nhà, đường, khu phố, phường Lái Thiêu. Địa chỉ trên thẻ có thể khác nơi cần đăng ký.'),
+    { key: 'members', label: 'Số thành viên cùng thay đổi', hint: 'Không tính người kê khai ở trên. Mỗi người có một phần riêng để điền.', choices: Array.from({ length: 10 }, (_, i) => String(i)) },
   ] });
   for (let i = 1; i <= Math.min(9, Number(v.members)); i++) {
     result.push({ title: 'Thành viên thứ ' + i, person: `member${i}`, fields: [
@@ -181,7 +181,8 @@ export function groups(id: Template, v: Values): Group[] {
     if (choices) fields.push({ key: 'role', choices, label: id === 15 ? 'Người yêu cầu là' :
       id === 1 || id === 14 ? 'Quan hệ với người được khai sinh' : 'Làm thủ tục cho' });
     if (id !== 15 && (!choices || v.role === 'Khác' || v.role === 'Người khác')) {
-      fields.push({ key: 'relationship', label: id === 3 || id === 16 ? 'Quan hệ với người đã mất' : 'Ghi rõ mối quan hệ' });
+      fields.push({ key: 'relationship', label: id === 3 || id === 16 ? 'Quan hệ với người đã mất' : 'Ghi rõ mối quan hệ',
+        hint: id === 1 || id === 14 ? 'Ví dụ ông nội, bà ngoại.' : undefined });
     }
     if (id === 14 && v.role === 'Bản thân') fields.push(gender('applicantGender'));
     result[0].fields.push(...fields);
@@ -227,7 +228,7 @@ export function groups(id: Template, v: Values): Group[] {
       id === 3 ? 'Giấy báo tử hoặc giấy thay thế (nếu có)' : 'Thông tin đăng ký trước đây', fields,
       note: id === 3 ? 'Khi in, gạch phần không áp dụng theo chú thích (4).' : undefined });
   }
-  const final: Field[] = [{ key: 'agency', label: 'Kính gửi', hint: 'Ghi đúng tên cơ quan tiếp nhận hồ sơ.', wide: true },
+  const final: Field[] = [{ key: 'agency', label: 'Kính gửi', hint: 'Ghi tên cơ quan tiếp nhận hồ sơ, ví dụ UBND phường Lái Thiêu.', wide: true },
     { key: 'signPlace', label: 'Nơi lập tờ khai' }, date('signDate', 'Ngày lập')];
   if (id !== 19) final.push({ key: 'copyCount', label: 'Số bản sao đề nghị cấp', kind: 'count',
     hint: id === 18 ? undefined : 'Nhập 0 nếu không đề nghị cấp bản sao.' });

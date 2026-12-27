@@ -54,7 +54,8 @@ export function mappedEditor(code: string, title: string, groupName: string | un
       return {
         sections: groups(id, v).map(s => ({ ...s, id: s.title, person: s.person && { key: s.person, scope: scope(s.person) } })),
         error: field => errorFor(id, field as Parameters<typeof errorFor>[1], v),
-        missing: field => issues.some(i => i.key === field.key) ? 'Cần kiểm tra trước khi gắn tờ khai.' : undefined,
+        missing: field => !issues.some(i => i.key === field.key) ? undefined
+          : field.key.endsWith('Other') ? 'Chưa có số định danh thì ghi giấy tờ khác.' : v[field.key]?.trim() ? 'Cần kiểm tra lại ô này.' : 'Cần điền ô này.',
         issues,
       };
     },

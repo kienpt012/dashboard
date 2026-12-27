@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import type { Procedure } from '../types';
-import { planFor, progress } from './dossier';
-import { reviewGroups, validGroups } from './groupReview';
+import { planFor, progress, situational } from './dossier';
+import { houseChoice, houseReason, reviewGroups, validGroups } from './groupReview';
 import { openBackup, saveBackup } from './backup';
 import versions from './groupVersions.json';
 import data from './paperEvidence.json';
@@ -145,4 +145,22 @@ test('Hà Tĩnh tách năm giấy tờ thay thế khỏi hai mục chung. Sơn L
   }
   const loan = planFor(lookup('1.117128'), null, 'paper');
   assert.deepEqual(loan.rows.map(row => row.canSkip), [false, true, false, false, true]);
+});
+
+test('chủ nhà xin sửa hoặc xây nhà có danh sách riêng, không lẫn giấy tờ của dự án', async () => {
+  for (const [code, count] of [['1.013229', 4], ['1.013225', 3]] as const) {
+    const item = lookup(code);
+    const groups = houseChoice(reviewGroups(item)!)!;
+    const plan = planFor(item, null, 'paper', groups);
+    assert.equal(plan.scope?.title, houseReason);
+    assert.equal(plan.rows.length, count);
+    assert.match(plan.rows[0].label, /^Đơn đề nghị cấp giấy phép xây dựng/);
+    assert(!plan.rows.some(r => /phê duyệt dự án|BIM/.test(r.label)));
+    assert(plan.rows.some(r => /an toàn cho công trình liền kề/.test(r.label)));
+    assert(!plan.rows.some(situational));
+    const reopened = await openBackup(await saveBackup({ item, caseId: null, channel: 'paper', groups,
+      dossier: { '0-1': { status: 'skipped', files: [], reason: 'Đã có dữ liệu đất đai' } } }, 'Mật khẩu kiểm thử 9!'), 'Mật khẩu kiểm thử 9!', async () => item);
+    assert.deepEqual(reopened.groups, groups);
+  }
+  assert(!houseChoice(reviewGroups(lookup('2.000575'))!));
 });

@@ -43,10 +43,10 @@ const pages = {
   BugReports: lazy(() => import('@/pages/system/BugReports')),
   Profile: lazy(() => import('@/pages/system/Profile')),
   WorkApps: lazy(() => import('@/pages/system/WorkApps')),
-  ProcedureReview: lazy(() => import('@/pages/procedure-review/ProcedureReview')),
-  PublicHome: lazy(() => import('@/pages/public/PublicHome')),
   Procedures,
   PhoneScan: lazy(() => import('@/pages/procedures/identity').then(m => ({ default: m.PhoneScanPage }))),
+  ProcedureReview: lazy(() => import('@/pages/procedure-review/ProcedureReview')),
+  PublicHome: lazy(() => import('@/pages/public/PublicHome')),
   FeedbackPublic: lazy(() => import('@/pages/public/FeedbackPublic')),
   PublishedFeedback: lazy(() => import('@/pages/public/PublishedFeedback')),
   Schedule: lazy(() => import('@/pages/schedule/Schedule')),
@@ -83,9 +83,9 @@ const router = createBrowserRouter([
   {
     element: <Standalone />,
     children: [
-      { path: '/', element: <pages.PublicHome /> },
       { path: '/thu-tuc', element: <pages.Procedures /> },
       { path: '/quet-can-cuoc', element: <pages.PhoneScan /> },
+      { path: '/', element: <pages.PublicHome /> },
       { path: '/phan-anh', element: <pages.FeedbackPublic /> },
       { path: '/phan-anh/cong-khai/:code', element: <pages.PublishedFeedback /> },
       { path: '/lich-lam-viec', element: <pages.SchedulePublic /> },

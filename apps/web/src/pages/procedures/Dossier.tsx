@@ -59,7 +59,7 @@ export function Papers({ pick, focusRow, procedureUrl, rows, dossier, change, ed
   }, [focusRow, mode, group, filter]);
   const status = progress(rows, dossier);
   const groups = new Map<number, string>();
-  for (const row of rows) groups.set(row.group, row.groupName || 'Nhóm ' + (row.group + 1));
+  for (const row of rows) groups.set(row.group, row.groupName || (rows.every(r => r.group !== row.group || r.form) ? 'Tờ khai' : 'Giấy tờ chung'));
   const terms = normalizeCase(filter).split(' ').filter(Boolean);
   const visible = (mode === 'all' ? rows : status.pending).filter(row => {
     if (group !== undefined && row.group !== group) return false;
@@ -160,6 +160,7 @@ export function Papers({ pick, focusRow, procedureUrl, rows, dossier, change, ed
             <div className="ds-name">{row.label.length > 360 ?
               <details><summary>{row.label.slice(0, 175).replace(/\s+\S*$/, '')}… <span>Đọc đầy đủ</span></summary>
                 <p>{row.label}</p></details> : row.label}</div>
+            {row.audience && <p className="pc-muted">{row.audience}</p>}
             {row.locked && <p className="pc-muted">Chưa điền trực tiếp được tờ khai này. {row.locked}</p>}
             {row.blocked && <a href={procedureUrl} {...external}>Đối chiếu mục này trên Cổng Dịch vụ công</a>}
             {row.options && canEdit && <fieldset className="ds-alternatives" disabled={disabled}>
@@ -190,7 +191,7 @@ export function Papers({ pick, focusRow, procedureUrl, rows, dossier, change, ed
               <button disabled={disabled} aria-label={'Gỡ ' + file.name} title="Gỡ tệp" onClick={() => open(row, 'remove', file)}><X/></button>
             </div>)}
             {generated && <p className="pc-muted">{row.locked ? 'Tờ khai đã gắn được tạo trước khi mẫu ngừng dùng. Chỉ đối chiếu khi nơi tiếp nhận còn nhận mẫu này.' :
-              'Tờ khai đã gắn vào hồ sơ. Hãy kiểm tra, ký và bổ sung xác nhận hoặc ảnh theo mẫu trước khi nộp.'}</p>}
+              'Tờ khai mới nằm trên trang này, chưa nộp cho cơ quan. Hãy tải về, in, ký và bổ sung xác nhận hoặc ảnh theo mẫu trước khi nộp.'}</p>}
             <div className="ds-actions">
               {row.portal && <>
                 <Button href={procedureUrl} {...external}>Mở Cổng Dịch vụ công</Button>
@@ -215,7 +216,7 @@ export function Papers({ pick, focusRow, procedureUrl, rows, dossier, change, ed
                 {!hasFiles && row.canSkip && <Button type="text" disabled={disabled} onClick={() => open(row, 'skip')}>Không áp dụng</Button>}
               </>}
               {(skip || entry.status === 'selected' || entry.status === 'portal' || entry.status === 'recheck' || entry.status === 'paper' || entry.status === 'draft') &&
-                <Button disabled={disabled} onClick={() => open(row, 'reset')}>{skip ? 'Đưa vào lại' : entry.status === 'selected' ? 'Bỏ lựa chọn' : 'Bỏ xác nhận và dữ liệu'}</Button>}
+                <Button disabled={disabled} onClick={() => open(row, 'reset')}>{skip ? 'Đưa vào lại' : entry.status === 'selected' ? 'Bỏ lựa chọn' : entry.status === 'draft' ? 'Xóa bản nháp' : 'Bỏ xác nhận và dữ liệu'}</Button>}
               {entry.status === 'verified' && <Button disabled={disabled} onClick={() => change(row, { ...entry, status: 'attached' })}>Đối chiếu lại</Button>}
             </div>
           </div>

@@ -2,7 +2,7 @@ import type { Procedure } from '../types';
 import { formId, type Values } from './model';
 import { clean, scenario } from './scenarios';
 export { caseName, clean } from './scenarios';
-import { accessory, groupSummary, validGroups, type GroupSelection } from './groupReview';
+import { chosenHouse, accessory, groupSummary, validGroups, type GroupSelection } from './groupReview';
 import { matchingRows } from './readiness';
 import type { FormOption } from './declarations';
 import type { Declaration } from './schema';
@@ -19,6 +19,10 @@ export type Row = {
   locked?: string;
   /** Dòng có nhiều mẫu theo loại việc. Mẫu đang chọn nằm ở declaration. */
   options?: FormOption[];
+  /** Ai nộp hoặc khi nào nộp giấy này, khi nguồn không ghi. */
+  audience?: string;
+  /** Mọi người làm thủ tục đều nộp, dù nguồn viết kèm điều kiện. */
+  always?: boolean;
 };
 export type RecordState = {
   files: File[];
@@ -35,11 +39,41 @@ export const labels: Record<RecordState['status'], string> = {
   verified: 'Đã đối chiếu', paper: 'Đã có bản giấy', skipped: 'Không áp dụng',
 };
 const application = /^(?:\(?[\da-zđ][.)]\s*)?(?:Đơn|Tờ khai|(?:Giấy|Phiếu|Văn bản) (?:đề nghị|yêu cầu))\s/iu;
-const condition = /(?<!\p{L})(?:nếu|trường hợp)(?!\p{L})|^(?:đối với|khi)\s/iu;
-const interactive = /^mẫu (hộ tịch )?điện tử tương tác/iu;
+const condition = /(?<!\p{L})(?:nếu|trường hợp)(?!\p{L})|^(?:đối với|khi)\s|^(?:công dân|người|cá nhân)\s[^;.]*?\sphải (?:nộp|xuất trình)\s/iu;
+const interactive = /^(?:mẫu (?:hộ tịch )?|tờ khai [^.;(]*)điện tử tương tác/iu;
+/** Giấy tờ chính kèm câu quy định cho một hoàn cảnh, như Giấy chứng sinh; trường hợp không có thì nộp văn bản khác. */
+const fallback = /^(.{8,}?)[;.,]\s*(?=(?:trường hợp|nếu)\s(?:[^;.]|\.(?=\S))*?(?:\sthì\s|không có|không phải (?:nộp|xuất trình)|đã nộp|khai thác)|đối với\s[^;.]*?ủy quyền)/iu;
+/** Chỉ người nhờ người khác làm thay mới có, dù nguồn không ghi điều kiện. */
+const delegated = /^(?:bản sao )?văn bản ủy quyền (?:cho cá nhân thực hiện|của các thành viên hộ gia đình cho một thành viên|mẫu số|yêu cầu cấp)/iu;
 /** Giấy tờ mà nguồn chỉ yêu cầu trong một số hoàn cảnh. */
-export const situational = ({ canSkip, form, label }: Row) => canSkip && !form &&
-  (condition.test(label) || !application.test(label) && /(?<!\p{L})đối với\s/iu.test(label));
+export function situational({ canSkip, form, label, audience, always }: Row) {
+  if (always || audience) return !always;
+  const paper = fallback.exec(label)?.[1] ?? label;
+  return canSkip && !form && (delegated.test(label) || condition.test(paper) || !application.test(label) && /(?<!\p{L})đối với\s/iu.test(paper));
+}
+
+const measured = 'Chỉ nộp khi muốn đo lại để xác định kích thước, diện tích thửa đất.';
+/**
+ * Nguồn liệt kê chung giấy tờ của mọi trường hợp đăng ký biến động đất đai. Người nộp được ghi theo Phần B mục II của Quy định
+ * kèm theo Quyết định 44/2026/QĐ-UBND của Ủy ban nhân dân Thành phố; `true` là giấy ai cũng nộp.
+ */
+const land: Record<string, [RegExp, string | true][]> = {
+  '1.115924': [
+    [/^Giấy chứng nhận đã cấp/iu, true],
+    [/^Hợp đồng hoặc văn bản về việc chuyển quyền/iu, true],
+    [/^Giấy chứng nhận đăng ký doanh nghiệp/iu, 'Chỉ dành cho doanh nghiệp, tổ chức.'],
+    [/^Mảnh trích đo/iu, measured],
+    [/^Văn bản .*khoáng sản/iu, 'Chỉ nộp khi chuyển nhượng quyền khai thác khoáng sản.'],
+  ],
+  '1.115928': [
+    [/^mẫu Bản vẽ tách thửa đất/iu, 'Chỉ nộp khi phải tách thửa hoặc hợp thửa.'],
+    [/^Mảnh trích đo/iu, measured],
+  ],
+};
+function landUse(code: string, label: string): Pick<Row, 'always' | 'audience'> {
+  const use = land[code]?.find(([paper]) => paper.test(label))?.[1];
+  return use === true ? { always: true } : use ? { audience: use } : {};
+}
 /** Số nhóm giấy tờ dành cho từng trường hợp, người nộp chỉ cần nhóm của mình. */
 export const caseCount = (rows: Row[]) => new Set(rows.filter(r =>
   /(?<!\p{L})(?:nếu|trường hợp|đối với)(?!\p{L})|^TH\s*\d/iu.test(r.groupName)).map(r => r.group)).size;
@@ -86,12 +120,12 @@ function amounts(doc: { original: number | null; copy: number | null }) {
   return [doc.original && doc.original + ' bản chính', doc.copy && doc.copy + ' bản sao'].filter(Boolean).join(' · ');
 }
 
-/** Nhóm ghi cả tờ khai giấy lẫn mẫu điện tử tương tác: mỗi cách nộp chỉ dùng một loại. */
+/** Nhóm ghi cả tờ khai giấy lẫn mẫu điện tử tương tác: mỗi cách nộp chỉ dùng một loại. Mỗi mẫu giấy có một mẫu điện tử tương ứng. */
 function pair(documents: { name: string }[]) {
   const find = (pattern: RegExp) => documents.flatMap((doc, j) => pattern.test(clean(doc.name)) ? [j] : []);
   const online = find(interactive);
-  const written = find(/^tờ khai\s/iu);
-  return online.length && written.length === 1 ? { online, paper: written[0] } : undefined;
+  const papers = find(/^tờ khai\s/iu).filter(j => !online.includes(j));
+  return online.length && (papers.length === 1 || papers.length > 1 && papers.length === online.length) ? { online, papers } : undefined;
 }
 
 export function planFor(item: Procedure, selected: number | null, channel: Channel, groups?: GroupSelection) {
@@ -107,7 +141,9 @@ export function planFor(item: Procedure, selected: number | null, channel: Chann
   const review = plan.review;
   const scope = review && validGroups(review, groups) ? groupSummary(review, groups) : undefined;
   if (review?.mode === 'steps') attention.push('Các nhóm là những bước nối tiếp. Hãy kiểm tra giấy tờ của từng bước theo trách nhiệm của đơn vị thực hiện.');
-  if (scope) attention.push(scope.omitted.length
+  const house = scope && chosenHouse(review, groups);
+  if (house) attention.push(...scope.detail, 'Giấy tờ về đất đã có trên cơ sở dữ liệu quốc gia thì không phải nộp. Hỏi nơi tiếp nhận nếu nhà thuộc khu bảo vệ di sản.');
+  else if (scope) attention.push(scope.omitted.length
     ? 'Đã loại ' + scope.omitted.length + ' nhóm theo lựa chọn cá nhân. Kiểm tra lại giấy tờ kèm theo và các nhóm đã loại trước khi nộp.'
     : 'Đang giữ toàn bộ nhóm. Hãy đối chiếu các điều kiện áp dụng, bao gồm cả giấy tờ kèm theo.');
   if (plan.outdated) attention.push('Danh mục đã thay đổi. Đang hiển thị các nhóm theo nguồn, chưa thể tách theo trường hợp. Hãy kiểm tra trên Cổng Dịch vụ công.');
@@ -166,12 +202,12 @@ export function planFor(item: Procedure, selected: number | null, channel: Chann
       }
       const guidance = paperAlternative && !doc.original && !doc.copy &&
         /^(?:trường hợp (?:các thông tin cá nhân trong|giấy tờ tùy thân sử dụng|không khai thác được thông tin|gửi hồ sơ qua hệ thống bưu chính|cơ quan đăng ký hộ tịch khai thác được|người yêu cầu đã nộp bản điện tử)|người (?:có )?yêu cầu .+thực hiện việc nộp\/xuất trình)/iu.test(label);
-      if (guidance || note || /^(lưu ý|ghi chú)\s*:/iu.test(label) || /^người có yêu cầu .*(?:các )?giấy tờ sau$/iu.test(label)) {
+      if (guidance || note || /^(?:(?:lưu ý|ghi chú)\s*:|giá trị sử dụng của giấy tờ\s|người nộp thuế không phải nộp\s)/iu.test(label) || /^người có yêu cầu .*(?:các )?giấy tờ sau$/iu.test(label)) {
         notes.push(label);
         return;
       }
       const online = interactive.test(label);
-      const declared = target || pairs[i]?.paper === j;
+      const declared = target || pairs[i]?.papers.includes(j);
       const digital = pairs[i]?.online ?? [];
       if (paperAlternative && (online || declared)) {
         channels = true;
@@ -180,12 +216,12 @@ export function planFor(item: Procedure, selected: number | null, channel: Chann
       }
       if (online && digital.length > 1) {
         // Mỗi việc hộ tịch có một mẫu điện tử riêng, một hồ sơ chỉ kê khai một mẫu.
-        if (j === digital[0]) rows.push({ key, group: i, groupName: name, label: 'Mẫu điện tử tương tác của việc cần đăng ký',
+        if (j === digital[0]) rows.push({ key, group: i, groupName: name, label: 'Mẫu điện tử tương tác của việc cần làm',
           counts: 'Chọn 1 trong ' + digital.length, form: false, portal: true, canSkip: false,
           alternatives: digital.map(n => ({ label: clean(group.documents[n].name), counts: '' })) });
         return;
       }
-      if (/^trường hợp nộp hồ sơ trực tuyến thì thành phần hồ sơ/iu.test(label) ||
+      if (/^\p{L}{0,4}ờng hợp nộp hồ sơ trực tuyến thì thành phần hồ sơ/iu.test(label) ||
           /^công dân khai báo thông tin theo/iu.test(label)) {
         notes.push(label);
         return;
@@ -206,8 +242,8 @@ export function planFor(item: Procedure, selected: number | null, channel: Chann
         item.code === '1.115971' && j < 2 ||
         form === 'ct01' && /(tờ khai thay đổi thông tin cư trú \(của từng người\)|^văn bản đề nghị (gia hạn|đăng ký) tạm trú)/iu.test(label)
       );
-      const canSkip = !review?.proxies?.includes(i) && !core && !primary && !proxy && !portal && !rental && pairs[i]?.paper !== j && (!target || form === 18) && !(form === 'tk01' && /^ảnh mới chụp/iu.test(label));
-      rows.push({ key, label, group: i, groupName: name, counts: portal ? '' : counts, form: target, portal, canSkip });
+      const canSkip = !review?.proxies?.includes(i) && !core && !primary && !proxy && !portal && !rental && !(pairs[i]?.papers.length === 1 && declared) && (!target || form === 18) && !(form === 'tk01' && /^ảnh mới chụp/iu.test(label));
+      rows.push({ key, label, group: i, groupName: name, counts: portal ? '' : counts, form: target, portal, canSkip, ...landUse(item.code, label) });
     });
   });
   if (evidence) {
@@ -236,13 +272,17 @@ export function planFor(item: Procedure, selected: number | null, channel: Chann
   // Hồ sơ chỉ có một lá đơn và nguồn không ghi điều kiện thì đơn đó luôn phải nộp.
   const requests = rows.filter(r => application.test(r.label));
   if (!plan.outdated && requests.length === 1 && caseCount(rows) < 2 && !situational(requests[0])) requests[0].canSkip = false;
-  const visible = scope && groups ? rows.filter(r => groups.included.includes(r.group)) : rows;
+  const visible = scope && groups ? rows.filter(r => groups.included.includes(r.group)
+    && (!house || Object.hasOwn(house.papers, r.key.split('-')[1]))) : rows;
+  if (house) for (const row of visible) row.label = house.papers[Number(row.key.split('-')[1])] ?? row.label;
   if (review && review.mode !== 'steps') {
     const extras = new Set(review.sections.filter(accessory).map(s => s.index));
     for (const row of visible) if (extras.has(row.group)) row.accessory = true;
   }
   const leads = (r: Row) => Number(r.form || r.portal || first.has(r.key));
-  visible.sort((a, b) => leads(b) - leads(a));
+  // Trong một nhóm, giấy tờ ai cũng cần đứng trước giấy tờ chỉ dùng cho hoàn cảnh riêng.
+  const place = new Map([...new Set(visible.map(r => r.group))].map((group, i) => [group, i]));
+  visible.sort((a, b) => leads(b) - leads(a) || place.get(a.group)! - place.get(b.group)! || (evidence ? 0 : Number(situational(a)) - Number(situational(b))));
   return { rows: visible, review, scope, evidence, notes, groupOptions, channels, attention, references, authorization: plan.authorization, outdated: plan.outdated, target: visible.find(r => r.form) };
 }
 

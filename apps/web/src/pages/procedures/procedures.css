@@ -33,7 +33,7 @@
 .pc .pc-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--tint); }
 .pc-search > svg { flex: none; color: #52637a; }
 .pc-search .ant-input-affix-wrapper { padding: 4px 8px; min-width: 0; }
-.pc-search input.ant-input { color: var(--pub-heading) !important; font-size: 16px; }
+.pc-search input.ant-input { color: var(--pub-heading) !important; font-size: 16px; outline: none; }
 .pc-search input.ant-input::placeholder, .pc-search .ant-input-clear-icon { color: var(--sub) !important; }
 .pc-search .ant-btn { height: 44px; padding-inline: 26px; box-shadow: none; background: var(--navy); border-radius: 6px; color: white; font-weight: 600; }
 .pc .pc-hints { gap: 8px; flex-wrap: wrap; }

@@ -16,7 +16,25 @@ export type GroupReview = {
   mode: 'one' | 'combine' | 'steps';
   sections: Section[];
   proxies?: number[];
+  house?: House;
 };
+
+/** Nguồn nhắc nhà ở riêng lẻ ở tên và thời hạn nhưng không có nhóm giấy tờ riêng. Danh sách lấy từ nhóm công trình chung,
+ * bỏ mục chỉ dành cho dự án và ghi bản vẽ theo Điều 60, Điều 61 Nghị định 217/2026/NĐ-CP. */
+type House = { group: number; papers: Record<number, string | undefined>; at: string };
+const drawings = 'bản vẽ mặt bằng công trình trên lô đất kèm sơ đồ vị trí; mặt bằng các tầng, các mặt đứng và mặt cắt chính; mặt bằng móng và mặt cắt móng kèm sơ đồ đấu nối cấp nước, thoát nước, cấp điện; bản cam kết bảo đảm an toàn cho công trình liền kề. Kết quả thủ tục phòng cháy, chữa cháy và báo cáo thẩm tra thiết kế chỉ nộp khi pháp luật có yêu cầu.';
+const land = 'Một trong các giấy tờ hợp pháp về đất đai theo Điều 55 Nghị định 217/2026/NĐ-CP';
+const houses: Record<string, House> = {
+  '1.013225': { group: 0, at: 'Điều 60 Nghị định 217/2026/NĐ-CP',
+    papers: { 0: undefined, 1: land, 3: 'Bộ bản vẽ thiết kế xây dựng, gồm ' + drawings } },
+  '1.013229': { group: 0, at: 'Điều 60 và Điều 61 Nghị định 217/2026/NĐ-CP',
+    papers: { 0: undefined, 1: land, 2: undefined, 4: 'Hồ sơ thiết kế sửa chữa, cải tạo, gồm ' + drawings } },
+};
+export const houseReason = 'Nhà ở riêng lẻ của hộ gia đình, cá nhân';
+export const houseChoice = ({ house, version }: GroupReview): GroupSelection | undefined =>
+  house && { version, included: [house.group], reason: houseReason };
+export const chosenHouse = (review?: GroupReview, choice?: GroupSelection) =>
+  choice?.reason === houseReason && choice.included.length === 1 && choice.included[0] === review?.house?.group ? review?.house : undefined;
 
 const single: [RegExp, RegExp, string, string][] = [
   [/^cấp lại giấy chứng nhận (?:đã cấp do |do )?bị mất$/u, /^mất trang bổ sung$/u,
@@ -111,7 +129,7 @@ export function reviewGroups(item: Procedure): GroupReview | undefined {
   // If every group refers to other material, retain the whole source.
   if (!sections.some(s => s.role !== 'extra')) sections.forEach(s => { s.role = 'fixed'; });
   const proxies = sections.filter(s => s.role === 'extra' && s.title.startsWith('Ủy quyền'));
-  return { version, mode: sections.every(s => s.role === 'fixed') ? 'steps' : 'combine', sections,
+  return { version, house: houses[item.code], mode: sections.every(s => s.role === 'fixed') ? 'steps' : 'combine', sections,
     proxies: proxies.length === 4 && new Set(proxies.map(s => s.title)).size === 4 ? proxies.map(s => s.index) : undefined };
 }
 
@@ -137,6 +155,8 @@ export function validGroups(review: GroupReview, choice?: GroupSelection): choic
 
 export function groupSummary(review: GroupReview, selection: GroupSelection) {
   const omitted = review.sections.filter(s => !selection.included.includes(s.index));
+  const house = chosenHouse(review, selection);
+  if (house) return { title: houseReason, omitted, detail: ['Bản công bố chưa có nhóm giấy tờ riêng cho nhà ở. Danh sách bên dưới đối chiếu theo ' + house.at + '.'] };
   const title = 'Đã giữ ' + selection.included.length + '/' + review.sections.length + ' nhóm giấy tờ';
   const detail = review.sections.map(s => (omitted.includes(s) ? 'Không áp dụng' : 'Giữ lại') + ' · ' + (s.index + 1) + '. ' + s.label);
   if (omitted.length) detail.push('Lý do loại nhóm · ' + selection.reason);

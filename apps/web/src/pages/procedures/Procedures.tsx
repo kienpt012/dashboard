@@ -1,14 +1,14 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Button, Input, Skeleton } from 'antd';
 import { ArrowLeft, ChevronRight, ExternalLink, FilePenLine, FileSearch, FolderOpen, Landmark, Search, SlidersHorizontal } from 'lucide-react';
-import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useApi } from '@/hooks/useApi';
 import { errorText, http } from '@/lib/api';
 import { PublicShell } from '../public/PublicShell';
 import { containsIdentityData } from '../../../../api/src/procedures-source';
+import { DeskBar, readDesk } from './Desk';
 import type { Restored } from './forms/backup';
-import { hasOfficialForm } from './forms/model';
 import { clearLocation } from './reader/position';
 import { fold, type Query } from './query';
 import { SituationHint, SituationIndex, SituationView } from './Situations';
@@ -68,11 +68,15 @@ export default function Procedures() {
   const law = params.has('luat');
   const basis = params.get('can-cu');
   const event = params.get('viec');
+  const [desk] = useState(readDesk);
   const [unlock, setUnlock] = useState(false);
   const [restore, setRestore] = useState<Restored>();
+  const received = useCallback(() => setRestore(undefined), []);
   // Transfer once, without persisting the opened file in URL, history or query cache.
   useEffect(() => {
     if (!restore) return;
+    // Phần hồ sơ tải sau, chỉ bỏ dữ liệu khi trang hồ sơ đã nhận hoặc người dùng mở thủ tục khác.
+    if (itemId === restore.item.id) return;
     if (itemId) { setRestore(undefined); return; }
     const timer = window.setTimeout(() => setRestore(undefined), 5000);
     return () => clearTimeout(timer);
@@ -129,10 +133,10 @@ export default function Procedures() {
   </button>;
 
   return <PublicShell title="Tra cứu thủ tục và văn bản" width={docId ? 1520 : 1390}>
-    <div className="pc">
+    <div className={desk ? 'pc pc-desk' : 'pc'}>
       {itemId && <div className="pub-container pc-page" hidden={!!(docId || basis)}>
         {!(docId || basis) && header}
-        <Suspense fallback={loading}><ProcedureView key={itemId} id={itemId} search={criteria.q} restored={restore?.item.id === itemId ? restore : undefined}/></Suspense>
+        <Suspense fallback={loading}><ProcedureView key={itemId} id={itemId} search={criteria.q} restored={restore?.item.id === itemId ? restore : undefined} received={received}/></Suspense>
       </div>}
       {docId ? <div className="pub-container pc-page pc-reading">
         <div className="pc-links">{header}{itemId && <Link to={'?ho-so=' + itemId}>Về hồ sơ đang chuẩn bị</Link>}</div>
@@ -185,6 +189,7 @@ export default function Procedures() {
                     ? 'Đã lưu chi tiết cho toàn bộ danh mục này.'
                     : 'Đã lưu chi tiết ' + fmt(info.detailed) + ' thủ tục. Các thủ tục khác được tải khi mở.'}</span>
                   <a href={info.source} {...external}>Cổng Dịch vụ công quốc gia <ExternalLink size={13}/></a>
+                  {!desk && <a href="/thu-tuc?quay=1">Dùng trên máy đặt tại quầy</a>}
                 </>}
               </div>}
             </aside>
@@ -213,7 +218,7 @@ export default function Procedures() {
                 : <div className="pc-list">{data.items.map(row => <Link className="pc-row" key={row.id} to={locationFor(row)}>
                   <div>
                     <div className="pc-meta"><span>{'name' in row ? row.categories[0] : row.kind}</span>{row.code}
-                      {'name' in row && hasOfficialForm(row.code, row.name) && <strong><FilePenLine size={14}/> Điền tờ khai</strong>}
+                      {'name' in row && row.form && <strong><FilePenLine size={14}/> Điền tờ khai</strong>}
                     </div>
                     <h3>{'name' in row ? row.short ?? row.name : row.title || row.code}</h3>
                     {'name' in row && row.short && <p className="pc-official">{row.name}</p>}
@@ -234,5 +239,6 @@ export default function Procedures() {
         </div>
       </>}
     </div>
+    {desk && <DeskBar/>}
   </PublicShell>;
 }

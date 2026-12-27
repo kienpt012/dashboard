@@ -23,6 +23,9 @@
 
 .pf-session {
   scroll-margin-top: 100px;
+}
+
+.pf-session.pf-session:focus-visible {
   outline: none;
 }
 
@@ -171,13 +174,17 @@
   color: var(--ioc-color-error-text, var(--ioc-color-error));
 }
 
+.pf-fields small span {
+  display: block;
+  color: var(--ioc-color-text-secondary);
+}
+
 .pf-fields [aria-invalid=true] {
   border-color: var(--ioc-color-error);
 }
 
 .pf-actions {
   margin-top: 20px;
-  background: var(--ioc-color-bg-container);
   padding: 15px 0 0;
   border-top: 1px solid var(--ioc-color-border-secondary);
 }
@@ -257,6 +264,11 @@
   max-height: min(48dvh, 520px);
   overflow-y: auto;
   padding-right: 6px;
+}
+
+/* Điện thoại cuộn cả hộp thoại, không lồng thêm một vùng cuộn che mất nút. */
+@media (max-width: 620px) {
+  .pf-review .pf-summary-scroll { max-height: none; padding-right: 0; }
 }
 
 .pf-review .pf-actions {

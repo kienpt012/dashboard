@@ -4,6 +4,8 @@ import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { caseCount, listing, planFor, progress, situational, type Dossier } from './dossier';
 import type { Procedure } from '../types';
+import type { Declaration } from './schema';
+import { attachForms } from './useDeclarations';
 
 const { items }: { items: Procedure[] } = JSON.parse(gunzipSync(readFileSync('apps/api/data/procedures/catalog.json.gz')).toString());
 const lookup = (code: string) => items.find(i => i.code === code)!;
@@ -75,10 +77,65 @@ test('đơn duy nhất luôn phải nộp, giấy tờ có điều kiện đư�
   assert.match(request.label, /^Đơn đăng ký biến động/);
   assert(!request.canSkip && !situational(request));
   assert.equal(progress(rows, { [request.key]: { status: 'skipped', files: [], reason: 'thử' } }).skipped, 0);
-  for (const row of others) if (/trường hợp|nếu có/.test(row.label)) assert(situational(row), row.label);
+  for (const row of others) if (/trường hợp|nếu có/.test(row.label) && !row.always) assert(situational(row), row.label);
   assert(others.some(row => !situational(row)));
   // Mỗi nhóm một đơn riêng thì người khai vẫn được loại nhóm không dùng.
   const split = planFor(lookup('1.001699'), null, 'paper').rows;
   assert.equal(caseCount(split), 2);
   assert(split.every(row => row.canSkip));
+});
+
+test('sang tên nhà đất: đơn, giấy chứng nhận và hợp đồng là giấy chính, giấy khác ghi rõ khi nào nộp', () => {
+  const { rows } = planFor(lookup('1.115924'), null, 'paper');
+  assert.deepEqual(rows.filter(row => !situational(row)).map(row => row.label.split(' ').slice(0, 4).join(' ')),
+    ['Đơn đăng ký biến', 'Giấy chứng nhận đã', 'Hợp đồng hoặc văn']);
+  for (const start of ['Giấy chứng nhận đăng ký doanh nghiệp', 'Mảnh trích đo', 'Văn bản của cơ quan có thẩm quyền']) {
+    assert(rows.find(row => row.label.startsWith(start))?.audience, start);
+  }
+});
+
+test('câu quy định cho một hoàn cảnh không biến giấy chính thành giấy tùy trường hợp', () => {
+  const flagged = (code: string, start: string) => {
+    const row = planFor(lookup(code), null, 'paper').rows.find(item => item.label.startsWith(start));
+    assert(row, code + ' ' + start);
+    return situational(row);
+  };
+  for (const [code, start] of [['1.115978', 'Giấy khám sức khỏe'], ['2.000884', '+ Giấy tờ, văn bản'], ['1.014036', 'Bản chính tờ khai']]) {
+    assert.equal(flagged(code, start), false, code);
+  }
+  for (const [code, start] of [['3.000333', 'Văn bản ủy quyền'], ['2.000575', 'Bản sao văn bản ủy quyền'], ['2.000806', 'Công dân Việt Nam là công chức']]) {
+    assert.equal(flagged(code, start), true, code);
+  }
+});
+
+test('câu nói rõ không phải nộp là ghi chú, không phải giấy tờ', () => {
+  const { rows, notes } = planFor(lookup('1.007695'), null, 'paper');
+  assert(!rows.some(row => /không phải nộp/.test(row.label)) && notes.some(note => /không phải nộp Giấy chứng nhận/.test(note)));
+});
+
+test('phiếu lý lịch tư pháp chỉ hiện mẫu của cách nộp đang chọn', () => {
+  const forms = (channel: 'paper' | 'online') => planFor(lookup('3.000333'), null, channel).rows.filter(row => /^(?:Tờ khai|Mẫu điện tử)/.test(row.label));
+  const [own, proxy, ...rest] = forms('paper');
+  assert(/Mẫu số 01/.test(own.label) && !situational(own) && situational(proxy) && !rest.length);
+  const online = forms('online');
+  assert(online.length === 1 && online[0].portal && online[0].alternatives?.length === 2);
+});
+
+test('giấy chứng sinh và giấy báo tử là giấy tờ chính dù nguồn kèm cách thay thế', () => {
+  const find = (code: string, start: string) => planFor(lookup(code), null, 'paper').rows.find(row => row.label.startsWith(start))!;
+  assert(!situational(find('1.001193', 'Giấy chứng sinh')));
+  assert(!situational(find('1.000656', 'Giấy báo tử')));
+  assert(situational(find('1.001193', 'Văn bản ủy quyền')));
+  assert.match(planFor(lookup('1.001193'), null, 'paper').rows[1].label, /^Giấy chứng sinh/);
+  assert(situational(find('1.001193', 'Giấy tờ có giá trị chứng minh thông tin về cư trú')));
+});
+
+test('trợ cấp xã hội có hai tờ khai cho hai người, chỉ cần tờ của mình', () => {
+  const item = lookup('1.116909');
+  const { rows } = planFor(item, null, 'paper');
+  const forms = new Map(rows.map((row, i) => [row.key, { id: 'tgxh-' + (i + 1) } as Declaration]));
+  const attached = attachForms(rows, { forms, locked: new Map(), reasons: [], failed: false }, {}, {}, false, item.code);
+  assert.equal(attached.length, 2);
+  assert(attached.every(row => row.form && row.canSkip && row.audience && situational(row)));
+  assert(attachForms(rows, { forms, locked: new Map(), reasons: [], failed: false }, {}).every(row => !row.canSkip));
 });

@@ -1,5 +1,5 @@
 import { Alert, Button, Empty, Modal, Skeleton, Tabs } from 'antd';
-import { ArrowUpRight, Download, ListChecks, Search, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Download, ListChecks, Printer, Search, ShieldCheck } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useBlocker } from 'react-router-dom';
 import { useApi } from '@/hooks/useApi';
@@ -7,6 +7,7 @@ import { errorText } from '@/lib/api';
 import { BASE, date, external, type Detail, type Procedure } from './types';
 import type { Restored, Snapshot } from './forms/backup';
 import { statusTitle } from './forms/paperEvidence';
+import { GuideSheet, idleLimit, sessionOver } from './Desk';
 import { GroupPicker } from './GroupPicker';
 import { ReportError } from './ReportError';
 import { Summary } from './Summary';
@@ -48,10 +49,12 @@ function DetailError({ error, retry }: { error: unknown; retry: () => void }) {
   return <Alert type="warning" showIcon title={errorText(error)} action={<Button onClick={retry}>Thử lại</Button>}/>;
 }
 
-export function ProcedureView({ id, restored, search }: { id: string; search: string; restored?: Restored }) {
+export function ProcedureView({ id, restored, received, search }: { id: string; search: string; restored?: Restored; received: () => void }) {
   const [seed] = useState(() => restored?.item);
   const [active, setActive] = useState(!!restored);
   const page = useApi<Procedure>(BASE + '/' + encodeURIComponent(id), { enabled: !seed && !active, staleTime: 300000 });
+  const [opened] = useState(restored);
+  useEffect(received, [received]);
   const [session, setSession] = useState(0);
   const [expired, setExpired] = useState(false);
   const [warning, setWarning] = useState(false);
@@ -59,6 +62,7 @@ export function ProcedureView({ id, restored, search }: { id: string; search: st
   const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty &&
     (currentLocation.pathname !== nextLocation.pathname || new URLSearchParams(nextLocation.search).get('ho-so') !== id));
   const last = useRef(Date.now());
+  const [limit] = useState(idleLimit);
   useEffect(() => {
     if (!active) return;
     const clear = () => {
@@ -69,11 +73,11 @@ export function ProcedureView({ id, restored, search }: { id: string; search: st
     };
     const check = () => {
       const elapsed = Date.now() - last.current;
-      if (elapsed >= 300000) clear();
-      else setWarning(elapsed >= 270000);
+      if (elapsed >= limit) clear();
+      else setWarning(elapsed >= limit - 30_000);
     };
     const renew = () => {
-      if (Date.now() - last.current >= 300000) clear();
+      if (Date.now() - last.current >= limit) clear();
       last.current = Date.now();
       setWarning(false);
     };
@@ -88,10 +92,10 @@ export function ProcedureView({ id, restored, search }: { id: string; search: st
       window.removeEventListener('pagehide', clear);
       document.removeEventListener('visibilitychange', check);
     };
-  }, [active]);
+  }, [active, limit]);
   useEffect(() => {
     if (!dirty) return;
-    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = true; };
+    const warn = (event: BeforeUnloadEvent) => { if (sessionOver()) return; event.preventDefault(); event.returnValue = true; };
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
@@ -104,7 +108,7 @@ export function ProcedureView({ id, restored, search }: { id: string; search: st
       <p>Tiến độ, bản nháp và các tệp trong phiên này sẽ bị xóa. Bạn có thể quay lại để tải tệp trước khi rời trang.</p>
     </Modal>}
     {expired && <Alert showIcon type="info" title="Đã xóa hồ sơ và tệp cục bộ của phiên trước."/>}
-    <Workspace key={session} search={search} initial={session === 0 ? restored : undefined} item={item} onDirty={setDirty} activate={() => {
+    <Workspace key={session} search={search} initial={session === 0 ? opened : undefined} item={item} onDirty={setDirty} activate={() => {
       setActive(true); setExpired(false); last.current = Date.now();
     }}/>
     {warning && <div className="pf-expiry" role="alert">Dữ liệu hồ sơ sắp tự xóa.
@@ -126,6 +130,16 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
   const [feedback, setFeedback] = useState(initial ? 'Đã mở bản lưu. Hãy kiểm tra lại tờ khai và xác nhận từng giấy tờ trước khi rà soát hồ sơ.' : '');
   const [confirm, setConfirm] = useState<{ message: string; apply: () => void }>();
   const [version, setVersion] = useState(0);
+  const [printing, setPrinting] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  // Trên điện thoại danh sách nằm dưới phần tóm tắt; về đầu trang là người dùng phải tìm lại từ đầu.
+  const toPapers = () => requestAnimationFrame(() => {
+    panel.current?.scrollIntoView({ block: 'start' });
+    panel.current?.focus({ preventScroll: true });
+  });
+  // Mở thủ tục từ danh sách: đường dẫn vừa bấm không còn, đưa tiêu điểm tới tên thủ tục để trình đọc màn hình đọc tiếp.
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true }); }, []);
   const { rows: planned, groupOptions, channels, target, notes, attention, authorization, references, outdated, review, scope, evidence } = planFor(item, caseId, channel, groups);
   const { rows, reasons, failed, pick, reload } = useDeclarations(item, planned, outdated, dossier);
   const combining = review?.mode === 'combine' && (!scope || revising);
@@ -134,7 +148,7 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
     const apply = () => {
       activate(); setGroups(next); setRevising(false);
       setDossier(Object.fromEntries(Object.entries(dossier).filter(([k]) => !removed.includes(k))));
-      setFocusRow(undefined); setFeedback(''); setVersion(v => v + 1); window.scrollTo(0, 0);
+      setFocusRow(undefined); setFeedback(''); setVersion(v => v + 1); toPapers();
     };
     if (removed.length) setConfirm({ message: 'Đổi nhóm sẽ xóa dữ liệu và tệp của ' + removed.length +
       ' mục đã loại. Các mục còn lại được giữ nguyên.', apply });
@@ -163,14 +177,17 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
       setFocusRow(undefined); setDossier({}); setFeedback(''); setEditing(undefined); setTab('papers');
       if (!after) { setGroups(undefined); setRevising(false); }
       after?.();
-      window.scrollTo(0, 0);
+      if (after) toPapers(); else window.scrollTo(0, 0);
     };
     if (Object.keys(dossier).length) setConfirm({ message: after ?
       'Đổi trường hợp sẽ xóa các tệp, tờ khai và tiến độ của trường hợp đang mở.' :
       'Các tệp, tờ khai và tiến độ trong phiên này sẽ được xóa. Tệp đã tải xuống vẫn còn trên thiết bị.', apply });
     else apply();
   };
-  const close = () => { setEditing(undefined); window.scrollTo(0, 0); };
+  const close = () => {
+    setEditing(undefined);
+    if (editing && editing !== 'personal') setFocusRow({ key: editing.key }); else toPapers();
+  };
   const edit = (row: Row | 'personal') => {
     activate(); setEditing(row); setTab('papers'); setFeedback(''); window.scrollTo(0, 0);
     // Mẫu có thể vừa bị khoá trong lúc trang đang mở.
@@ -192,14 +209,14 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
   const fileLinks = detail?.forms.filter(f => /^https:\/\/(?:[a-z0-9-]+\.)+gov\.vn\//i.test(f.url)) ?? [];
   return <article className="pc-doc ds">
     <div className="pc-meta"><b>{item.categories.join(', ')}</b><span>Mã thủ tục {code}</span></div>
-    <h1>{item.short ?? title}</h1>
+    <h1 ref={heading} tabIndex={-1}>{item.short ?? title}</h1>
     {item.short && <p className="ps-official">{title}</p>}
     {!editing && <Summary item={item} papers={combining || choosing ? <>
       <p><b>Tùy trường hợp</b></p><p className="ps-note">Chọn trường hợp ở mục Hồ sơ bên dưới để xem danh sách.</p>
     </> : cases > 1 ? <>
       <p><b>Tùy trường hợp</b></p><p className="ps-note">Nguồn chia {cases} nhóm giấy tờ. Xem nhóm đúng với bạn ở mục Hồ sơ bên dưới.</p>
     </> : rows.length ? <>
-      <p><b>{optional ? 'Tối đa ' + rows.length + ' mục' : rows.length + ' mục cần chuẩn bị'}</b></p>
+      <p><b>{optional === rows.length ? 'Tùy trường hợp' : optional ? 'Tối đa ' + rows.length + ' mục' : rows.length + ' mục cần chuẩn bị'}</b></p>
       <p className="ps-note">{optional > 0 && optional + ' mục chỉ cần trong một số trường hợp. '}{rows.some(r => r.form) ? 'Tờ khai điền được trên trang này.' : 'Danh sách ở mục Hồ sơ bên dưới.'}</p>
     </> : evidence ? <>
       <p><b>{option ? 'Không có mục cần chuẩn bị' : 'Chưa có danh sách giấy tờ'}</b></p><p className="ps-note">Xem kết quả đối chiếu ở mục Hồ sơ bên dưới.</p>
@@ -237,9 +254,10 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
             {detail && <span>Cập nhật {date(detail.fetchedAt)}</span>}
           </div>
         </details>
+        <Button block icon={<Printer size={16}/>} onClick={() => setPrinting(true)}>In phiếu hướng dẫn</Button>
         <a className="ds-source" href={item.url} {...external}>Mở Cổng Dịch vụ công <ArrowUpRight size={15}/></a>
       </aside>
-      <div className="pc-panel pc-content">
+      <div className="pc-panel pc-content" ref={panel} tabIndex={-1}>
         {detail ? <Tabs activeKey={tab} onChange={setTab} items={[
           { key: 'papers', label: 'Hồ sơ', children: <>
             {evidence && <div className="gs-evidence">
@@ -288,7 +306,7 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
               {evidence && !rows.length ? (option && <p className="pc-muted">Không có mục cần đánh dấu trong trường hợp này. Kiểm tra điều kiện miễn nộp tại nguồn.</p>) :
                 <Papers key={version} focusRow={focusRow} procedureUrl={item.url} rows={rows} change={change} dossier={dossier} edit={edit} pick={pick}/>}
               {!mapped && !!rows.length && !rows.some(r => r.form) && <Button icon={<ListChecks size={16}/>} onClick={() => edit('personal')}>Lập phiếu chuẩn bị</Button>}
-              {!!rows.length && <div className="ds-privacy"><ShieldCheck size={17}/><span>Hồ sơ trên trang tự xóa khi rời hồ sơ, tải lại hoặc sau 5 phút không thao tác. Để làm tiếp lần sau, hãy lưu tệp .hoso có mật khẩu. Các tệp tải xuống vẫn còn trên thiết bị. Chấp nhận PDF, Word (.docx), JPG và PNG, tối đa 15 MB mỗi tệp, tổng 50 MB.</span></div>}
+              {!!rows.length && <div className="ds-privacy"><ShieldCheck size={17}/><span>Hồ sơ trên trang tự xóa khi rời hồ sơ, tải lại hoặc sau {idleLimit() / 60_000} phút không thao tác. Để làm tiếp lần sau, hãy lưu tệp .hoso có mật khẩu. Các tệp tải xuống vẫn còn trên thiết bị. Chấp nhận PDF, Word (.docx), JPG và PNG, tối đa 15 MB mỗi tệp, tổng 50 MB.</span></div>}
             </>}
             {!!fileLinks.length && <details className="pc-block"><summary>Biểu mẫu gốc ({fileLinks.length})</summary>
               {fileLinks.map(f => <a className="pc-download" key={f.url} href={f.url} {...external}><Download size={16}/>{f.name}</a>)}
@@ -303,6 +321,8 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
           <a href={item.url} {...external}>Xem trực tiếp trên Cổng Dịch vụ công quốc gia</a>}/>}
       </div>
     </div>}
+    {printing && <GuideSheet item={item} selection={choosing || combining ? undefined : selection} close={() => setPrinting(false)}
+      papers={choosing || combining || !rows.length ? undefined : rows.map(r => ({ text: r.label.replace(/[;.,\s]+$/, '') + (r.counts ? ' (' + r.counts + ')' : '') + (r.audience ? '. ' + r.audience : ''), sometimes: situational(r) }))}/>}
     {!editing && <ReportError code={code}/>}
     {snapshot && <Suspense><BackupDialog snapshot={snapshot} close={() => setSnapshot(undefined)}/></Suspense>}
     {!!confirm && <Modal title="Xác nhận thay đổi" open okText="Tiếp tục" cancelText="Giữ nguyên" okButtonProps={{ danger: true }}

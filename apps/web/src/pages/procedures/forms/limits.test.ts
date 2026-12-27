@@ -162,10 +162,12 @@ test('bản lưu của dòng nhiều mẫu mở lại đúng mẫu đã chọn',
 });
 
 test('nhóm có cả tờ khai giấy và mẫu điện tử tương tác thì chỉ chuẩn bị một loại theo cách nộp', () => {
-  const digital = /^[\s*•–-]*mẫu (?:hộ tịch )?điện tử tương tác/iu;
+  const digital = /^[\s*•–-]*(?:mẫu (?:hộ tịch )?|tờ khai [^.;(]*)điện tử tương tác/iu;
+  const written = (label: string) => /^[\s*•–-]*tờ khai/iu.test(label) && !digital.test(label);
+  const shared = (rows: Row[]) => rows.slice(1).filter(r => !written(r.label)).map(r => r.key);
   let paired = 0;
   for (const each of items) {
-    const both = each.detail?.dossiers.some(g => g.documents.some(d => digital.test(d.name)) && g.documents.some(d => /^[\s*•–-]*tờ khai/iu.test(d.name)));
+    const both = each.detail?.dossiers.some(g => g.documents.some(d => digital.test(d.name)) && g.documents.some(d => written(d.name)));
     const paper = planFor(each, null, 'paper');
     assert.equal(paper.channels, !!both, each.code);
   
@@ -178,12 +180,12 @@ test('nhóm có cả tờ khai giấy và mẫu điện tử tương tác thì c
     const [lead] = paper.rows;
     assert.match(lead.label, /^Tờ khai/, each.code);
     assert(online.rows[0].portal && !online.rows[0].canSkip, each.code);
-    assert.deepEqual(paper.rows.slice(1).map(r => r.key), online.rows.slice(1).map(r => r.key), each.code);
+    assert.deepEqual(shared(paper.rows), shared(online.rows), each.code);
     assert.deepEqual(paper.notes, online.notes, each.code);
-    // Tờ khai giấy là mục chính. Riêng cấp bản sao trích lục, tổ chức dùng văn bản thay tờ khai.
-    if (each.code !== '2.000635') assert(!lead.canSkip, each.code);
+    // Tờ khai giấy là mục chính. Riêng cấp bản sao trích lục, tổ chức dùng văn bản thay tờ khai; phiếu lý lịch tư pháp có tờ khai riêng cho người được ủy quyền.
+    if (!['2.000635', '3.000330', '3.000333'].includes(each.code)) assert(!lead.canSkip, each.code);
   }
-  assert(paired >= 8);
+  assert(paired >= 10);
 });
 
 test('ghi vào sổ hộ tịch việc khác: năm mẫu điện tử là năm lựa chọn, chỉ kê khai một', () => {

@@ -1,14 +1,15 @@
 import { Alert, Button, Checkbox, Input, Modal } from 'antd';
 import { Download, ExternalLink, FileCheck2, LockKeyhole, Printer, Trash2, X } from 'lucide-react';
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { idleLimit } from '../Desk';
 import { IdentityScan } from '../identity';
 import { FormError } from './declarations';
-import { declaredEditor, mappedEditor } from './editor';
+import { declaredEditor, mappedEditor, type Editor } from './editor';
 import type { Declaration } from './schema';
 import { checkUpload, downloadFile } from './localFiles';
 import { addressFields, formId, insertResidence, sharedRole, today, type Values } from './model';
-import { MonthYear, PartialDate } from './PartialDate';
+import { MonthYear, Note, PartialDate } from './PartialDate';
 import { dateWords } from './word';
 import './form.css';
 
@@ -25,12 +26,40 @@ type Props = {
   discard: () => void;
 };
 
-type BoxProps = ComponentProps<typeof Input> & { 'data-field': string; long: boolean; put: (key: string, value: string) => void };
+type Shown = ReturnType<Editor['view']>['sections'][number]['fields'][number];
+type BoxProps = { field: Shown; value: string; issue?: string; put: (key: string, value: string) => void };
+const same = (a: Shown, b: Shown) => (Object.keys({ ...a, ...b }) as (keyof Shown)[]).every(k => a[k] === b[k] ||
+  k === 'choices' && a.choices?.length === b.choices?.length && !!a.choices?.every((c, i) => c === b.choices![i]));
+
 /** Mỗi lần gõ chỉ vẽ lại ô đang gõ; tờ khai dài có hơn trăm ô. */
-const TextBox = memo(function TextBox({ long, put, ...props }: BoxProps) {
-  const onChange = (e: { target: { value: string } }) => put(props['data-field'], e.target.value);
-  return long ? <Input.TextArea {...props as ComponentProps<typeof Input.TextArea>} rows={3} onChange={onChange}/> : <Input {...props} onChange={onChange}/>;
-});
+const FieldBox = memo(function FieldBox({ field: f, value, issue, put }: BoxProps) {
+  const { key, label, choices, kind, hint } = f;
+  if (f.fixed) return <div className={'pf-fixed' + (f.wide ? ' pf-wide' : '')}>
+    <span>{label}</span><b data-field={key} tabIndex={-1}>{f.fixed}</b>
+  </div>;
+  if (f.partial || kind === 'month') {
+    const Box = f.partial ? PartialDate : MonthYear;
+    return <Box field={f} value={value} issue={issue} onChange={next => put(key, next)} />;
+  }
+  const common = {
+    value, 'data-field': key, 'aria-invalid': !!issue, 'aria-label': label, 'aria-required': f.needed,
+    'aria-describedby': issue || hint ? 'pf-note-' + key : undefined, autoComplete: 'off',
+    onChange: (e: { target: { value: string } }) => put(key, e.target.value),
+  };
+  const numeric = kind === 'id' || kind === 'count' || kind === 'money' || kind === 'year';
+  return <label className={f.wide ? 'pf-wide' : undefined}>
+    <span>{label}</span>
+    {choices ? <select {...common}>
+      <option value="">Chọn</option>
+      {choices.map(c => <option key={c}>{c}</option>)}
+    </select> : kind === 'long' ? <Input.TextArea {...common} rows={3} maxLength={1000} spellCheck={false} /> :
+      <Input {...common} spellCheck={false}
+        type={kind === 'date' || kind === 'time' ? kind : 'text'} max={kind === 'date' && !f.allowFuture ? today() : undefined}
+        inputMode={numeric ? 'numeric' : kind === 'phone' || key === 'phone' ? 'tel' : kind === 'email' || key === 'email' ? 'email' : 'text'}
+        maxLength={kind === 'id' ? 12 : kind === 'year' ? 4 : 600} />}
+    <Note id={key} issue={issue} hint={hint}/>
+  </label>;
+}, (a, b) => a.value === b.value && a.issue === b.issue && a.put === b.put && same(a.field, b.field));
 
 export function ProcedureForm(props: Props) {
   const [session, setSession] = useState(0);
@@ -214,36 +243,10 @@ function FormSession({ declaration, locked, recheck, code, title, sourceUrl, ini
     </div>;
   }
 
-  function field(f: typeof fields[number]) {
-    const { key, label, choices, kind, hint } = f;
-    const value = v[key] ?? (key === 'childWords' ? dateWords(self === 'child' ? v.applicantDate : v.childDate) : '');
-    if (f.fixed) return <div key={key} className={'pf-fixed' + (f.wide ? ' pf-wide' : '')}>
-      <span>{label}</span><b data-field={key} tabIndex={-1}>{f.fixed}</b>
-    </div>;
-    const invalid = view.error(f);
-    const issue = invalid || (tried ? view.missing(f) : undefined);
-    const text = issue || hint;
-    const common = {
-      value, 'data-field': key, 'aria-invalid': !!issue, 'aria-label': label, 'aria-required': f.needed,
-      'aria-describedby': text ? 'pf-note-' + key : undefined, autoComplete: 'off',
-    };
-    if (f.partial || kind === 'month') {
-      const Box = f.partial ? PartialDate : MonthYear;
-      return <Box key={key} field={f} value={value} issue={issue} onChange={next => change(editor.change(v, key, next))} />;
-    }
-    const numeric = kind === 'id' || kind === 'count' || kind === 'money' || kind === 'year';
-    return <label key={key} className={f.wide ? 'pf-wide' : undefined}>
-      <span>{label}</span>
-      {choices ? <select {...common} onChange={e => put(key, e.target.value)}>
-        <option value="">Chọn</option>
-        {choices.map(c => <option key={c}>{c}</option>)}
-      </select> : kind === 'long' ? <TextBox {...common} long put={put} maxLength={1000} spellCheck={false} /> :
-        <TextBox {...common} long={false} put={put} spellCheck={false}
-          type={kind === 'date' || kind === 'time' ? kind : 'text'} max={kind === 'date' && !f.allowFuture ? today() : undefined}
-          inputMode={numeric ? 'numeric' : kind === 'phone' || key === 'phone' ? 'tel' : kind === 'email' || key === 'email' ? 'email' : 'text'}
-          maxLength={kind === 'id' ? 12 : kind === 'year' ? 4 : 600} />}
-      {text && <small id={'pf-note-' + key} className={issue ? 'pf-error' : undefined}>{text}</small>}
-    </label>;
+  function field(f: Shown) {
+    const value = v[f.key] ?? (f.key === 'childWords' ? dateWords(self === 'child' ? v.applicantDate : v.childDate) : '');
+    return <FieldBox key={f.key} field={f} value={value} put={put}
+      issue={f.fixed ? undefined : view.error(f) || (tried ? view.missing(f) : undefined)}/>;
   }
 
   return <div ref={container} tabIndex={-1} className="pf-session">
@@ -258,7 +261,7 @@ function FormSession({ declaration, locked, recheck, code, title, sourceUrl, ini
       <a href={source.url} target="_blank" rel="noreferrer">{source.label} <ExternalLink size={13} /></a>
       {source.note && ' ' + source.note}
     </p> : <p>Thủ tục này chưa hỗ trợ điền trực tiếp tờ khai. Phiếu dưới đây chỉ để đối chiếu khi chuẩn bị giấy tờ.</p>}
-    <p>{(!declaration || !!declaration.people.length) && 'Quét thẻ hoặc nhập tay. '}Thông tin trên biểu mẫu tự xóa sau 5 phút không thao tác. Hãy xóa trước khi đổi người.</p>
+    <p>{(!declaration || !!declaration.people.length) && 'Quét thẻ hoặc nhập tay. '}Thông tin trên biểu mẫu tự xóa sau {idleLimit() / 60_000} phút không thao tác. Hãy xóa trước khi đổi người.</p>
     {attach && <div className="ds-form-tip">
       <b>{issues.length ? 'Còn ' + issues.length + ' mục chính cần kiểm tra' : 'Đã điền các mục chính'}</b>
       <span>Kiểm tra và gắn tờ khai để cập nhật danh sách hồ sơ. Bạn có thể lưu nháp và điền tiếp trong phiên này.</span>

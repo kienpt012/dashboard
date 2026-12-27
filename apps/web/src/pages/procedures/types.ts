@@ -10,6 +10,8 @@ type Near = { id: string; code: string; name: string };
 export type Updating = 'place' | 'due' | 'time' | 'fee';
 export type Procedure = Published & {
   reviewing?: boolean; updating?: Updating[];
+  /** Có mẫu tờ khai điền được trên trang. */
+  form?: true;
   short?: string; place?: Place; placeNote?: string; receiver?: string; summary?: { due?: Answer; time: Answer; fee: Answer; channels: string[] };
   replacedBy?: Near; confuse?: (Near & { why: string })[]; events?: { id: string; title: string }[];
 };

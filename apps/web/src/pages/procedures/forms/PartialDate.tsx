@@ -14,12 +14,16 @@ const attributes = ({ field, issue }: Props) => ({
   'aria-describedby': issue || field.hint ? 'pf-note-' + field.key : undefined,
 });
 
+/** Lỗi đứng trên gợi ý, không thay gợi ý, vì lúc bị nhắc là lúc cần xem ví dụ nhất. */
+export function Note({ id, issue, hint }: { id: string; issue?: string; hint?: string }) {
+  return issue || hint ? <small id={'pf-note-' + id} className={issue ? 'pf-error' : undefined}>{issue}{issue && hint ? <span> {hint}</span> : hint}</small> : null;
+}
+
 function Frame({ field: { key, label, hint, wide }, issue, children }: Pick<Props, 'field' | 'issue'> & { children: ReactNode }) {
-  const text = issue || hint;
   return <div className={'pf-partial' + (wide ? ' pf-wide' : '')} role="group" aria-label={label}>
     <span aria-hidden="true">{label}</span>
     {children}
-    {text && <small id={'pf-note-' + key} className={issue ? 'pf-error' : undefined}>{text}</small>}
+    <Note id={key} issue={issue} hint={hint}/>
   </div>;
 }
 

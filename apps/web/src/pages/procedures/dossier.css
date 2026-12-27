@@ -2,11 +2,13 @@
 .ds .pc-meta span { color: var(--sub); }
 .ds .pc-detail { grid-template-columns: minmax(245px,280px) minmax(0,1fr); gap: 24px; }
 .ds .pc-detail > aside { display: grid; gap: 14px; min-width: 0; }
-.ds .pc-content { padding-top: 0; }
+.ds .pc-content { padding-top: 0; scroll-margin-top: 84px; }
+.ds .pc-content:focus-visible, .ds h1:focus-visible { outline: none; }
 .ds .pc-content .ant-tabs-nav { margin-bottom: 20px; }
 .ds .pc-content .ant-tabs-tab { padding: 16px 0; }
 .ds .pc-content .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn { color: var(--accent); }
 .ds .ant-btn-primary, .ds .ant-btn-primary:hover { background: var(--navy); box-shadow: none; }
+.ds .ant-btn-primary.ant-btn-variant-solid:not(:disabled):not(.ant-btn-disabled):is(:hover, :active) { background: var(--navy); }
 .ds .ant-btn-primary:not(:disabled):hover { filter: brightness(1.15); }
 .ds .ant-btn { font-weight: 550; }
 .ds .ant-btn-primary:disabled { color: var(--sub); background: var(--paper); }
