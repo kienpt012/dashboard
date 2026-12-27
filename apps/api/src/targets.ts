@@ -891,11 +891,10 @@ export class TargetsController {
               id,
               version: baseVersion,
               isArchived: false,
-              ...(actor.role === Role.STAFF ? { assigneeId: actor.id } : {}),
               ...(departmentId ? { departmentId } : {}),
             },
           });
-          if (!currentTarget) {
+          if (!currentTarget || currentTarget.assigneeId !== target.assigneeId) {
             throw new ConflictException('Dữ liệu chỉ tiêu vừa thay đổi. Vui lòng tải lại trước khi gửi báo cáo.');
           }
           const existing = await tx.progressUpdate.findFirst({
