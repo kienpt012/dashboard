@@ -3513,14 +3513,18 @@
     ]
   },
   "1.001308": {
-    "place": "nuoc-ngoai",
-    "basis": {
-      "field": "issuer",
-      "quote": "Bộ Ngoại giao"
-    },
+    "place": "trung-uong",
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "basis": {
+      "field": "reviewed",
+      "quote": "Nộp tại Sở Ngoại vụ Thành phố Hồ Chí Minh hoặc Cục Lãnh sự, không phải cơ quan đại diện ở nước ngoài."
+    },
+    "at": {
+      "name": "Sở Ngoại vụ Thành phố Hồ Chí Minh hoặc Cục Lãnh sự",
+      "quote": "Tại Sở Ngoại vụ Thành phố Hồ Chí Minh"
+    }
   },
   "1.001312": {
     "place": "thanh-pho",
@@ -3810,7 +3814,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Cơ quan Quản lý xuất nhập cảnh, Công an Thành phố",
+      "quote": "Cơ quan Quản lý xuất nhập cảnh Công an cấp tỉnh"
+    }
   },
   "1.001471": {
     "place": "trung-uong",
@@ -4431,7 +4439,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Trường công lập đang học; học trường tư thục thì nộp Ủy ban nhân dân phường hoặc Sở Giáo dục và Đào tạo",
+      "quote": "nộp một bộ hồ sơ theo quy định cho cơ sở giáo dục công lập người khuyết tật đang học"
+    }
   },
   "1.001729": {
     "place": "trung-uong",
@@ -17212,14 +17224,14 @@
     ]
   },
   "1.010803": {
-    "place": "thanh-pho",
-    "basis": {
-      "field": "steps",
-      "quote": "28 Nghị định số 131/2021/NĐ-CP gửi Sở Nội vụ."
-    },
+    "place": "phuong",
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "basis": {
+      "field": "reviewed",
+      "quote": "Nộp tại Trung tâm Phục vụ hành chính, UBND cấp xã kiểm tra, xác nhận rồi chuyển Sở Nội vụ."
+    }
   },
   "1.010804": {
     "place": "thanh-pho",
@@ -17461,7 +17473,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Sở Nội vụ nơi đang quản lý hồ sơ",
+      "quote": "(nay là Sở Nội vụ) nơi quản lý hồ sơ"
+    }
   },
   "1.010828": {
     "place": "thanh-pho",
@@ -29173,7 +29189,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Trường nơi bạn đang học",
+      "quote": "gửi cơ sở giáo dục nghề nghiệp, cơ sở giáo dục đại học"
+    }
   },
   "1.014334": {
     "place": "thanh-pho",
@@ -42876,6 +42896,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Trình tự riêng cấp tỉnh xử lý đính chính sổ."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công",
+      "quote": "nộp hồ sơ theo quy định tại Trung tâm Phục vụ hành chính công"
     }
   },
   "1.115916": {
@@ -42887,6 +42911,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Nhánh thu hồi sổ cấp sai thuộc thẩm quyền cấp tỉnh."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115917": {
@@ -42968,7 +42996,14 @@
     ],
     "basis": {
       "field": "reviewed",
-      "quote": "Chi nhánh giải quyết sang tên. Các bước có nêu cá nhân dù danh sách đối tượng thiếu nhóm này."
+      "quote": "Chi nhánh giải quyết sang tên. Quyết định 44/2026/QĐ-UBND quy định cả trường hợp cá nhân, danh sách đối tượng ghi thiếu nhóm này."
+    },
+    "missed": [
+      "Cá nhân"
+    ],
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115925": {
@@ -43002,6 +43037,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Chi nhánh đăng ký nhà, tài sản hoặc thay đổi trên thửa đã có sổ."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115928": {
@@ -43013,6 +43052,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Chi nhánh đăng ký biến động theo thỏa thuận gia đình, bản án hoặc quyết định liên quan."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115929": {
@@ -43024,6 +43067,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Chi nhánh đăng ký đất đai khu vực xóa thông tin ghi nợ trên sổ."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115930": {
@@ -43035,6 +43082,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Chi nhánh ghi nhận thay đổi mục đích thuộc diện không phải xin phép."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115931": {
@@ -43046,6 +43097,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Chi nhánh đăng ký đất đai khu vực cấp đổi sổ."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115932": {
@@ -43057,6 +43112,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Tách, hợp thửa do Chi nhánh Văn phòng đăng ký đất đai khu vực xử lý."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115933": {
@@ -43068,6 +43127,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Chi nhánh xử lý cấp lại sổ mất, phường chỉ niêm yết."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115934": {
@@ -43079,6 +43142,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Chi nhánh giải quyết chuyển quyền cũ, cấp xã niêm yết thông báo."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.115935": {
@@ -43338,14 +43405,15 @@
     ]
   },
   "1.115978": {
-    "place": "cong-an-phuong",
-    "basis": {
-      "field": "steps",
-      "quote": "quốc gia thì nộp hồ sơ trực tiếp tại Công an cấp xã nơi bố trí điểm tiếp nhận hoặc Phòng Cảnh sát giao thông. b) Giải quyết TTHC: - Phòng Cảnh sát giao thông hoặc Công a"
-    },
+    "place": "truc-tuyen",
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "basis": {
+      "field": "reviewed",
+      "quote": "Thông tư 108/2026/TT-BCA, Điều 21 khoản 3: nộp trực tuyến; chỉ nộp trực tiếp khi chưa có định danh mức 2, chưa có dữ liệu giấy phép lái xe hoặc hệ thống lỗi."
+    },
+    "note": "Chưa có định danh mức 2, chưa có dữ liệu giấy phép lái xe hoặc Cổng bị lỗi thì nộp trực tiếp tại điểm tiếp nhận của Công an cấp xã hoặc Phòng Cảnh sát giao thông."
   },
   "1.115979": {
     "place": "cong-an-phuong",
@@ -49903,6 +49971,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Chi nhánh đăng ký đất đai xử lý điểm a, cấp xã phối hợp niêm yết."
+    },
+    "at": {
+      "name": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai",
+      "quote": "Trung tâm Phục vụ hành chính công hoặc Chi nhánh Văn phòng đăng ký đất đai"
     }
   },
   "1.116623": {
@@ -62070,15 +62142,15 @@
     ]
   },
   "2.002165": {
-    "place": "trung-uong",
-    "basis": {
-      "field": "steps",
-      "quote": "trực tiếp quản lý người thi hành công vụ gây thiệt hại phải lập hồ sơ đề nghị cấp kinh phí bồi thường đến Bộ Tài chính để đề nghị cấp kinh phí bồi thường và chi trả tiền"
-    },
+    "place": "phuong",
     "who": [
       "ca-nhan",
       "to-chuc"
-    ]
+    ],
+    "basis": {
+      "field": "reviewed",
+      "quote": "Cơ quan trực tiếp quản lý người thi hành công vụ cấp xã giải quyết, tức Ủy ban nhân dân phường."
+    }
   },
   "2.002166": {
     "place": "thanh-pho",
@@ -65631,7 +65703,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Trường trung học cơ sở nơi đăng ký học",
+      "quote": "tổ chức việc đăng ký tuyển sinh, tiếp nhận"
+    }
   },
   "3.000188": {
     "place": "trung-uong",
@@ -66091,8 +66167,9 @@
     ],
     "basis": {
       "field": "reviewed",
-      "quote": "Bước 1 của trình tự: người yêu cầu nộp trên Cổng Dịch vụ công quốc gia hoặc ứng dụng VNeID."
-    }
+      "quote": "Thông tư 101/2026/TT-BCA: Điều 12 nộp trực tuyến, Điều 13 nộp trực tiếp hoặc qua bưu chính; nơi nhận theo Nghị định 216/2026/NĐ-CP, Điều 22 khoản 5, khoản 6."
+    },
+    "note": "Chưa có định danh mức 2 hoặc ủy quyền cho người khác thì nộp trực tiếp tại Công an Thành phố, hoặc gửi bưu chính tới Công an cấp tỉnh nơi thường trú. Xin cho cha, mẹ, vợ, chồng, con thì chọn cách nào cũng được."
   },
   "3.000336": {
     "place": "trung-uong",
@@ -66135,7 +66212,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Cơ sở đào tạo lái xe, hoặc Phòng Cảnh sát giao thông",
+      "quote": "nộp qua cơ sở đào tạo lái xe"
+    }
   },
   "3.000351": {
     "place": "cong-an-phuong",

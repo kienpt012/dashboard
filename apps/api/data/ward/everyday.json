@@ -314,11 +314,11 @@
   "confuse": [
    {
     "code": "1.001570",
-    "why": "Đóng hẳn hộ kinh doanh; nghỉ có thời hạn thì đăng ký tạm ngừng."
+    "why": "Nghỉ có thời hạn rồi bán lại thì đăng ký tạm ngừng."
    },
    {
     "code": "1.014035",
-    "why": "Chấm dứt hộ đang hoạt động; thủ tục kia là rút hồ sơ đang nộp chưa được duyệt."
+    "why": "Chỉ rút hồ sơ đang nộp, chưa được duyệt thì xem thủ tục rút hồ sơ."
    }
   ]
  },
@@ -371,7 +371,7 @@
   ]
  },
  "1.001570": {
-  "short": "Tạm nghỉ bán hoặc bán lại (hộ kinh doanh)",
+  "short": "Tạm nghỉ bán hoặc mở lại (hộ kinh doanh)",
   "say": [
    "Tui nghỉ bán vài tháng về quê thì báo ở đâu",
    "Tạm đóng cửa tiệm để sửa nhà có phải khai không",
@@ -393,7 +393,7 @@
   "confuse": [
    {
     "code": "1.001266",
-    "why": "Tạm ngưng rồi còn bán lại; dẹp hẳn thì làm chấm dứt hoạt động."
+    "why": "Nghỉ hẳn thì làm chấm dứt hoạt động."
    }
   ]
  },
@@ -420,7 +420,7 @@
   "confuse": [
    {
     "code": "2.000720",
-    "why": "Mở mới khi chưa có giấy; đã có giấy mà đổi thông tin thì làm đăng ký thay đổi."
+    "why": "Đã có giấy đăng ký mà đổi thông tin thì làm đăng ký thay đổi."
    }
   ]
  },
@@ -447,7 +447,7 @@
   "confuse": [
    {
     "code": "2.000605",
-    "why": "Lãnh một lần rồi thôi; đủ điều kiện hưu thì làm hưởng lương hằng tháng."
+    "why": "Đủ điều kiện nghỉ hưu thì làm hưởng lương hằng tháng."
    }
   ]
  },
@@ -474,7 +474,7 @@
   "confuse": [
    {
     "code": "1.014337",
-    "why": "Đây là tiền ăn trưa, không phải chi phí học tập."
+    "why": "Chi phí học tập là khoản hỗ trợ khác với tiền ăn trưa."
    },
    {
     "code": "1.003702",
@@ -530,7 +530,7 @@
   "confuse": [
    {
     "code": "2.000693",
-    "why": "Thủ tục này gộp ốm đau, dưỡng sức, thai sản; chỉ hỏi tiền sinh con, khám thai thì xem thủ tục thai sản."
+    "why": "Chỉ hỏi tiền sinh con, khám thai thì xem thủ tục thai sản."
    }
   ]
  },
@@ -642,7 +642,7 @@
   "confuse": [
    {
     "code": "2.000605",
-    "why": "Đã hoặc đang chờ hưởng, chỉ đổi cách nhận; làm chế độ hưu lần đầu là thủ tục kia."
+    "why": "Làm chế độ hưu lần đầu thì xem thủ tục hưởng lương hưu."
    }
   ]
  },
@@ -723,7 +723,7 @@
   "confuse": [
    {
     "code": "1.002759",
-    "why": "Đăng ký đóng và cấp thẻ cho người chỉ mua BHYT; có thẻ rồi bị mất, sai thì xin cấp lại, điều chỉnh."
+    "why": "Đã có thẻ mà bị mất, hỏng hoặc sai thông tin thì xin cấp lại, điều chỉnh."
    }
   ]
  },
@@ -800,7 +800,7 @@
   "confuse": [
    {
     "code": "1.001939",
-    "why": "Đã có sổ, thẻ cần cấp lại hoặc sửa; chưa có, muốn mua thẻ thì đăng ký đóng BHYT."
+    "why": "Chưa có thẻ, muốn mua bảo hiểm y tế thì đăng ký đóng."
    }
   ]
  },
@@ -902,7 +902,7 @@
    },
    {
     "code": "1.014337",
-    "why": "Đây là chính sách riêng theo dân tộc, không theo loại trường tư."
+    "why": "Học sinh trường tư có khoản hỗ trợ chi phí học tập riêng, không xét theo dân tộc."
    }
   ]
  },
@@ -1541,7 +1541,7 @@
   "confuse": [
    {
     "code": "1.010386",
-    "why": "Đây là giấy thông hành vùng biên, không phải cuốn hộ chiếu."
+    "why": "Mất hộ chiếu thì trình báo theo thủ tục riêng."
    }
   ]
  },
@@ -1568,7 +1568,7 @@
   "confuse": [
    {
     "code": "1.001456",
-    "why": "Đây chỉ là báo mất; xin cuốn mới là thủ tục cấp hộ chiếu."
+    "why": "Cần cuốn hộ chiếu mới thì làm thủ tục cấp hộ chiếu."
    },
    {
     "code": "1.010055",
@@ -1624,7 +1624,7 @@
   "confuse": [
    {
     "code": "1.010833",
-    "why": "Xin lại giấy chứng nhận bị mất, hư; cần giấy xác nhận quan hệ người nhà là thủ tục khác."
+    "why": "Cần giấy xác nhận quan hệ với người có công thì xem xác nhận thân nhân."
    }
   ]
  },
@@ -1672,7 +1672,7 @@
   "confuse": [
    {
     "code": "1.010833",
-    "why": "Làm chế độ khi người có công đã mất; chỉ cần giấy chứng minh quan hệ thì xin xác nhận thân nhân."
+    "why": "Chỉ cần giấy chứng minh quan hệ thì xin xác nhận thân nhân."
    }
   ]
  },
@@ -1699,7 +1699,7 @@
   "confuse": [
    {
     "code": "1.013750",
-    "why": "Đây là chuyển hài cốt về an táng; chỉ đi viếng mộ thì làm thủ tục thăm viếng."
+    "why": "Chỉ đi viếng mộ thì xem hỗ trợ thăm viếng."
    }
   ]
  },
@@ -1726,7 +1726,7 @@
   "confuse": [
    {
     "code": "1.010814",
-    "why": "Xác nhận mối quan hệ thân nhân; mất hoặc hư giấy chứng nhận đã cấp thì xin cấp lại."
+    "why": "Mất hoặc hư giấy chứng nhận đã cấp thì xin cấp lại."
    }
   ]
  },
@@ -2007,7 +2007,7 @@
   "confuse": [
    {
     "code": "1.012085",
-    "why": "Đây là xin ra lệnh cấm, không phải gỡ lệnh."
+    "why": "Đã có quyết định cấm tiếp xúc mà muốn gỡ thì xin hủy."
    }
   ]
  },
@@ -2034,7 +2034,7 @@
   "confuse": [
    {
     "code": "1.012084",
-    "why": "Đây là xin gỡ lệnh cấm đã ban hành."
+    "why": "Muốn xin ra quyết định cấm tiếp xúc thì xem thủ tục cấm tiếp xúc."
    }
   ]
  },
@@ -2212,7 +2212,7 @@
   "confuse": [
    {
     "code": "1.115923",
-    "why": "Đây là tổ chức làm sổ lần đầu; đất đã có giấy rồi thay đổi do sáp nhập, chia tách thì đăng ký biến động."
+    "why": "Đất đã có giấy, nay thay đổi do sáp nhập, chia tách thì đăng ký biến động."
    }
   ]
  },
@@ -2766,7 +2766,7 @@
    },
    {
     "code": "1.013140",
-    "why": "Quân nhân chống Mỹ trước mốc này xem hồ sơ khác."
+    "why": "Quân nhân tham gia kháng chiến chống Mỹ có hồ sơ riêng."
    }
   ]
  },
@@ -3667,7 +3667,7 @@
   "confuse": [
    {
     "code": "1.010830",
-    "why": "Chỉ đi viếng mộ; muốn dời hài cốt về nghĩa trang thì làm thủ tục di chuyển."
+    "why": "Muốn dời hài cốt về nghĩa trang thì làm thủ tục di chuyển."
    }
   ]
  },
@@ -4006,7 +4006,7 @@
   "confuse": [
    {
     "code": "1.115923",
-    "why": "Áp dụng cho thỏa thuận hộ, vợ chồng, bản án, thế chấp, tài sản công; tổ chức sáp nhập, chia tách thì xem thủ tục kia."
+    "why": "Tổ chức sáp nhập, chia tách, chuyển đổi có thủ tục biến động riêng."
    }
   ]
  },
@@ -4093,7 +4093,7 @@
   "confuse": [
    {
     "code": "2.000720",
-    "why": "Chỉ bổ sung, sửa thông tin ngoài tên hộ, địa chỉ, chủ hộ, thành viên, vốn, ngành nghề, thuế."
+    "why": "Đổi tên hộ, địa chỉ, chủ hộ, thành viên, vốn, ngành nghề, thông tin thuế thì đăng ký thay đổi."
    }
   ]
  },
@@ -4120,7 +4120,7 @@
   "confuse": [
    {
     "code": "1.001266",
-    "why": "Rút hồ sơ chưa được duyệt; đã có hộ rồi muốn đóng thì làm chấm dứt hoạt động."
+    "why": "Hộ đang hoạt động mà muốn đóng hẳn thì làm chấm dứt hoạt động."
    }
   ]
  },
@@ -4451,7 +4451,7 @@
   "confuse": [
    {
     "code": "1.014337",
-    "why": "Đây là học phí bậc nghề, đại học; bậc mầm non, phổ thông là hỗ trợ chi phí học tập."
+    "why": "Bậc mầm non, phổ thông thì xem hỗ trợ chi phí học tập."
    }
   ]
  },
@@ -4478,7 +4478,7 @@
   "confuse": [
    {
     "code": "1.014335",
-    "why": "Đây là chi phí học tập bậc mầm non đến THCS, không phải học phí đại học, nghề."
+    "why": "Học phí bậc nghề, đại học thì xem miễn, giảm học phí."
    },
    {
     "code": "1.001622",
@@ -5080,11 +5080,11 @@
   "confuse": [
    {
     "code": "1.013980",
-    "why": "Dành cho tổ chức chia tách, sáp nhập, chuyển đổi và dự án; vợ chồng, hộ, bản án xem thủ tục kia."
+    "why": "Vợ chồng, hộ gia đình thỏa thuận hoặc theo bản án có thủ tục riêng."
    },
    {
     "code": "1.012753",
-    "why": "Đất đã có giấy, nay biến động; tổ chức chưa được cấp giấy lần nào thì làm đăng ký lần đầu."
+    "why": "Tổ chức chưa được cấp giấy lần nào thì đăng ký lần đầu."
    }
   ]
  },
@@ -5637,7 +5637,7 @@
   "confuse": [
    {
     "code": "1.115978",
-    "why": "Thủ tục này chỉ cho bằng do quân đội, công an cấp."
+    "why": "Bằng lái dân sự thì xem đổi, cấp lại thông thường."
    }
   ]
  },
@@ -6147,7 +6147,7 @@
   "confuse": [
    {
     "code": "1.116841",
-    "why": "Đây là mở mới; ngưng hoạt động là giải thể."
+    "why": "Ngừng hẳn hoạt động thì làm thủ tục giải thể."
    }
   ]
  },
@@ -6174,7 +6174,7 @@
   "confuse": [
    {
     "code": "1.116839",
-    "why": "Đây là đóng nhóm lớp; mở mới là thủ tục cho phép thành lập."
+    "why": "Mở nhóm, lớp mới thì xin cho phép thành lập."
    }
   ]
  },
@@ -6752,7 +6752,7 @@
   "confuse": [
    {
     "code": "2.000720",
-    "why": "Xin lại hoặc đổi tờ giấy; muốn sửa nội dung kinh doanh thì đăng ký thay đổi."
+    "why": "Muốn sửa nội dung kinh doanh thì đăng ký thay đổi."
    }
   ]
  },
@@ -6779,11 +6779,11 @@
   "confuse": [
    {
     "code": "1.001613",
-    "why": "Hưu là lãnh hằng tháng; rút một cục là thủ tục BHXH một lần."
+    "why": "Muốn rút một lần thì xem bảo hiểm xã hội một lần."
    },
    {
     "code": "1.001742",
-    "why": "Đây là xin hưởng lần đầu; đã hưởng rồi chỉ đổi nơi, cách nhận thì làm thủ tục kia."
+    "why": "Đang hưởng mà chỉ đổi nơi nhận, cách nhận tiền thì xem thủ tục thay đổi."
    }
   ]
  },
@@ -6815,7 +6815,7 @@
   "confuse": [
    {
     "code": "1.004884",
-    "why": "Đăng ký lại khai sinh khác với xin bản sao từ dữ liệu đã có."
+    "why": "Mất giấy khai sinh và không còn sổ lưu thì xem đăng ký lại."
    },
    {
     "code": "1.004746",
@@ -6850,7 +6850,7 @@
   "confuse": [
    {
     "code": "1.001667",
-    "why": "Riêng chế độ thai sản; nghỉ ốm, dưỡng sức sau ốm, tai nạn lao động thì xem thủ tục gộp."
+    "why": "Nghỉ ốm, dưỡng sức sau ốm, tai nạn lao động thì xem thủ tục gộp."
    }
   ]
  },
@@ -6877,11 +6877,11 @@
   "confuse": [
    {
     "code": "1.014034",
-    "why": "Đổi tên, địa chỉ, chủ, vốn, ngành nghề thì ở đây; thủ tục kia chỉ bổ sung, hiệu đính thông tin khác."
+    "why": "Chỉ bổ sung, hiệu đính thông tin khác, không đổi tên, địa chỉ, chủ hộ, vốn, ngành nghề."
    },
    {
     "code": "2.000575",
-    "why": "Đổi nội dung kinh doanh thì ở đây; mất, rách giấy thì xin cấp lại."
+    "why": "Mất, rách giấy thì xin cấp lại."
    }
   ]
  },
@@ -7388,7 +7388,7 @@
   "confuse": [
    {
     "code": "2.001263",
-    "why": "Chỉ dành cho việc đã đăng ký mà mất hoặc hỏng giấy và sổ."
+    "why": "Nhận con nuôi lần đầu thì xem đăng ký nuôi con nuôi."
    }
   ]
  },
@@ -7415,7 +7415,7 @@
   "confuse": [
    {
     "code": "2.001255",
-    "why": "Đây là nhận nuôi lần đầu, không phải làm lại giấy đã mất."
+    "why": "Đã đăng ký nuôi con nuôi mà mất giấy và sổ thì xin đăng ký lại."
    }
   ]
  },
@@ -8002,6 +8002,12 @@
    "Tiền mai táng",
    "Khai tử, cắt khẩu",
    "Bệnh viện cấp giấy báo tử rồi, làm tiếp trên mạng thế nào"
+  ],
+  "confuse": [
+   {
+    "code": "1.000656",
+    "why": "Chỉ khai tử hoặc muốn nộp hồ sơ giấy tại phường thì chọn thủ tục khai tử."
+   }
   ]
  },
  "2.002914": {
@@ -8261,7 +8267,7 @@
   "confuse": [
    {
     "code": "3.000284",
-    "why": "Đây là khóa; mở lại là thủ tục mở khóa."
+    "why": "Muốn mở lại tài khoản thì xem thủ tục mở khóa."
    }
   ]
  },
@@ -8288,7 +8294,7 @@
   "confuse": [
    {
     "code": "3.000283",
-    "why": "Đây là mở lại; chặn tài khoản là thủ tục khóa."
+    "why": "Muốn chặn tài khoản thì xem thủ tục khóa."
    }
   ]
  },
@@ -8436,7 +8442,7 @@
   "confuse": [
    {
     "code": "1.115978",
-    "why": "Đã có bằng, chỉ đổi hoặc làm lại thì không thuộc thủ tục thi."
+    "why": "Đã có bằng mà cần đổi hoặc làm lại thì xem đổi, cấp lại."
    }
   ]
  },
@@ -8582,6 +8588,12 @@
    "Bé mới sanh",
    "Nhập khẩu em bé",
    "Có giấy chứng sinh bệnh viện rồi thì nộp tờ khai ra sao"
+  ],
+  "confuse": [
+   {
+    "code": "1.001193",
+    "why": "Chỉ làm khai sinh hoặc muốn nộp hồ sơ giấy tại phường thì chọn thủ tục khai sinh."
+   }
   ]
  }
 }

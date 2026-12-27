@@ -33,6 +33,19 @@ test('mức giảm có thời hạn trở về mức thường sau ngày kết t
   assert.ok(next.includes('70.000 đồng') && !next.includes('35.000 đồng'));
 });
 
+test('miễn phí cho công dân số chỉ hiện đến hết 28/02/2027', () => {
+  const codes = ['1.116788', '1.116789', '1.116410', '1.115978', '1.115979', '3.000351', '3.000333', '2.000635', '1.115970', '1.001456', '1.115924'];
+  for (const code of codes) {
+    const during = of(code, '2027-02-28').fee, after = of(code, '2027-03-01').fee;
+    assert.match(during.note ?? '', /28\/02\/2027/, code);
+    assert.ok(during.basis?.some(b => b.code === '117/2026/TT-BTC'), code);
+    assert.ok(after.rows.length && !/2027/.test(after.note ?? ''), code);
+    assert.ok(!after.basis?.some(b => b.code === '117/2026/TT-BTC'), code);
+  }
+  assert.deepEqual(values(of('1.001456', '2026-12-31').fee), ['100.000 đồng', '200.000 đồng']);
+  assert.deepEqual(values(of('1.001456', '2027-01-01').fee), ['200.000 đồng', '400.000 đồng']);
+});
+
 test('thủ tục không có phần bổ sung chỉ dùng bản công bố', () => {
   const detail = { ...items.find(i => i.code === '1.001193')!.detail!, steps: [], methods: [
     { name: 'Trực tiếp', time: '05 ngày làm việc', description: '', fees: ['20.000 Đồng'] }, { name: 'Trực tuyến', time: '05 ngày làm việc', description: '', fees: ['10.000 Đồng'] },

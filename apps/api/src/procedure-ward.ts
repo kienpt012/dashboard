@@ -10,7 +10,11 @@ export type Place = 'phuong' | 'cong-an-phuong' | 'quan-su-phuong' | 'cong-chung
   | 'tinh-khac' | 'nuoc-ngoai' | 'noi-bo';
 export type WardScope = { place: Place; who: string[]; border?: boolean; basis: { field: string; quote: string };
   /** Nơi nhận hồ sơ khi không phải bộ phận một cửa: trường học, cơ sở y tế, trung tâm dịch vụ việc làm. `quote` lấy từ trình tự đã công bố. */
-  at?: { name: string; quote: string } };
+  at?: { name: string; quote: string };
+  /** Lời dặn khi vẫn có trường hợp nộp nơi khác, lấy theo bản công bố hoặc văn bản. */
+  note?: string;
+  /** Đối tượng mà văn bản có quy định, danh sách của bản công bố ghi thiếu. */
+  missed?: string[] };
 // Bản công bố chung có khi ghi cơ quan của một tỉnh khác.
 const ELSEWHERE = /^(.*?)[\s,.–-]*(?:(?:tỉnh|thành phố|tp\.?)[\s–-]*)*(?:Hà Nội|Huế|Đà Nẵng|Hải Phòng|Cần Thơ|Đồng Nai|Cao Bằng|Lạng Sơn|Quảng Ninh|Lai Châu|Điện Biên|Sơn La|Thanh Hóa|Nghệ An|Hà Tĩnh|Tuyên Quang|Lào Cai|Thái Nguyên|Phú Thọ|Bắc Ninh|Hưng Yên|Ninh Bình|Quảng Trị|Quảng Ngãi|Gia Lai|Khánh Hòa|Lâm Đồng|Đắk Lắk|Tây Ninh|Vĩnh Long|Đồng Tháp|Cà Mau|An Giang|Bình Dương|Bà Rịa[\s–-]*Vũng Tàu)\.?$/iu;
 export type Everyday = { short: string; say: string[]; confuse?: { code: string; why: string }[] };
@@ -153,7 +157,8 @@ export function quantize(vector: number[]) {
 
 const length = (v: Int8Array) => { let sum = 0; for (const x of v) sum += x * x; return Math.sqrt(sum) || 1; };
 
-export type Signals = { words: Hit[]; meaning: Hit[]; similarity: number; coverage: number; event?: Hit; wordsEvent?: Hit };
+/** `rival` là điểm từ khoá cao nhất của một thủ tục; câu không nhắc người nước ngoài thì không tính bản dành cho người nước ngoài. */
+export type Signals = { words: Hit[]; meaning: Hit[]; similarity: number; coverage: number; event?: Hit; wordsEvent?: Hit; rival: number };
 
 // `gap`, `share`: thủ tục kém câu giống nhất quá mức này thì không hiện.
 // Trọng số và ngưỡng chọn bằng cách che từng câu mẫu và nhóm câu ngoài phạm vi: scripts/ward/tune.ts.
@@ -278,13 +283,15 @@ export class WardLayer {
     }))];
   }
 
-  describe(code: string, departments?: string[]) {
+  describe(code: string, departments?: string[], targets?: string[]) {
     const parts = this.updating(code), reviewing = parts.length > 0, scope = parts.includes('place') ? undefined : this.scope[code];
     const said = this.everyday[code] ?? this.data.everyday[code];
+    const placeNote = scope?.note ?? (scope?.place === 'cong-chung' ? scope.basis.quote : undefined);
     return {
       ...(reviewing && { reviewing }), ...(scope && { place: scope.place }), ...(said && { short: said.short }),
-      ...(scope?.place === 'cong-chung' && { placeNote: scope.basis.quote }),
+      ...(placeNote && { placeNote }),
       ...(scope?.at && { receiver: scope.at.name }), ...(departments && { departments: this.local(code, departments) }),
+      ...(targets && scope?.missed && { targets: [...scope.missed, ...targets] }),
     };
   }
 
@@ -347,6 +354,7 @@ export class WardLayer {
     return {
       words: words.filter(procedure), meaning: meaning.filter(procedure), similarity, coverage,
       event: meaning.find(h => !procedure(h)), wordsEvent: words.find(h => !procedure(h)),
+      rival: words.find(h => procedure(h) && !(home && this.abroad.has(h.code)))?.best ?? 0,
     };
   }
 
@@ -372,14 +380,14 @@ export class WardLayer {
       codes.splice(2, 0, intent[0]);
     }
     const [value, sure, near] = similarity ? [similarity, tuning.sure, tuning.near] : [coverage, tuning.wordsSure, tuning.wordsNear];
-    // Có mô hình thì từ điển tình huống chỉ nâng mức khi câu hỏi đã gần đúng; không có mô hình thì được coi là gần đúng.
-    const known = !similarity && intent.includes(codes[0]);
-    const match: Match = !codes.length || value < near && !known ? 'none' : value >= sure || (similarity && intent.includes(codes[0])) ? 'sure' : 'near';
+    // Tình huống nhận ra từ câu hỏi thì ít nhất là gần đúng, trừ mẫu câu rộng khi đã có mô hình; câu đã gần đúng thì thành đúng.
+    const known = intent.includes(codes[0]) && !(similarity && broad);
+    const match: Match = !codes.length || value < near && !known ? 'none' : value >= sure || (similarity && value >= near && intent.includes(codes[0])) ? 'sure' : 'near';
     return { codes, match };
   }
 
   /** Câu hỏi về cả một việc, không phải một thủ tục: gần câu mẫu của việc đó hơn mọi thủ tục. */
-  eventFor(query: string, { event, similarity, words, wordsEvent }: Signals, tuning = TUNING) {
+  eventFor(query: string, { event, similarity, wordsEvent, rival }: Signals, tuning = TUNING) {
     const said = plain(query), named = this.events.find(e => [e.title, ...e.say].some(text => plain(text) === said));
     if (named) return { ...named, whole: true };
     // Câu dài đã kể rõ hoàn cảnh thì không hỏi lại.
@@ -387,7 +395,7 @@ export class WardLayer {
     const allowed = (hit: Hit) => this.events.find(e => EVENT + e.id === hit.code && !(e.ask && long));
     // Không có mô hình: câu của việc đó phải khớp từ khoá hơn hẳn mọi thủ tục.
     if (!similarity) {
-      const near = wordsEvent && wordsEvent.best >= tuning.eventWords * (words[0]?.best ?? 0) && allowed(wordsEvent);
+      const near = wordsEvent && wordsEvent.best >= tuning.eventWords * rival && allowed(wordsEvent);
       return near ? { ...near, whole: !near.group } : undefined;
     }
     const found = event && event.best >= tuning.sure && event.best >= similarity - tuning.event && allowed(event);

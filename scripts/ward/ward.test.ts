@@ -28,10 +28,29 @@ test('thủ tục của tỉnh khác không lẫn vào kết quả nhưng vẫn 
   assert.equal(find('1.012749').items[0]?.code, '1.012749');
 });
 
+test('lọc theo công dân vẫn thấy thủ tục mà bản công bố ghi thiếu đối tượng cá nhân', () => {
+  const row = find('sang tên sổ đỏ', { audience: 'citizen' }).items[0];
+  assert.equal(row?.code, '1.115924');
+  assert.equal(row.targets[0], 'Cá nhân');
+  assert.equal(find('1.115924', { audience: 'citizen' }).items[0]?.code, '1.115924');
+});
+
 test('việc đã chuyển cho công chứng có ghi rõ nơi làm và căn cứ', () => {
   const row = find('2.001035').items[0] as { place?: string; placeNote?: string };
   assert.equal(row.place, 'cong-chung');
   assert.match(row.placeNote ?? '', /21\/2026\/QĐ-UBND/);
+});
+
+test('thủ tục nộp trực tuyến nói rõ người chưa có định danh mức 2 nộp ở đâu', () => {
+  const row = find('1.115978').items[0] as { place?: string; placeNote?: string };
+  assert.equal(row.place, 'truc-tuyen');
+  assert.match(row.placeNote ?? '', /định danh mức 2.*Công an cấp xã/);
+});
+
+test('chỉ có từ khoá thì hỏi ly hôn vẫn ra thẻ của tòa án, đổi thông tin hộ kinh doanh không ra thủ tục mở mới', () => {
+  for (const q of ['muốn ly dị chồng', 'ly dị vợ', 'đơn ly dị']) assert.equal(find(q).event?.id, 'ly-hon', q);
+  assert.equal(find('ly hôn ở nước ngoài về ghi sổ').items[0]?.code, '2.000554');
+  assert.equal(find('đổi thông tin hộ kinh doanh').items[0]?.code, '2.000720');
 });
 
 test('câu ngoài phạm vi không được coi là khớp chắc', () => {

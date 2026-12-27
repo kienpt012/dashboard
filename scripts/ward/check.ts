@@ -6,7 +6,7 @@ import type { Supplement } from '../../apps/api/src/procedure-summary';
 import type { Procedure } from '../../apps/api/src/procedures-source';
 import { rowsKey, WardLayer, wardRows, type Everyday, type LifeEvent } from '../../apps/api/src/procedure-ward';
 import { generic } from './questions';
-import { catalogue, dir, excluded, places, readData, type Review, type Scope } from './scope';
+import { catalogue, dir, excluded, places, readData, receives, type Review, type Scope } from './scope';
 
 const store = join(__dirname, '../../legal-data/content.sqlite'), flat = (text: string) => text.replace(/\s+/g, ' ').trim();
 
@@ -19,20 +19,23 @@ function supplement({ laws, due = [], time, fee }: Supplement, known: Map<string
     for (const [key, { id }] of Object.entries(laws)) {
       const row = read.get(id) as { text: Uint8Array } | undefined;
       if (row) bodies.set(key, flat(gunzipSync(row.text).toString('utf8')));
-      else if (quoted.has(key)) found.push(key + ': kho không có nội dung văn bản');
+      // Bản chụp trên Cổng Chính phủ (mã cp-) không có phần chữ để đối chiếu.
+      else if (quoted.has(key) && !id.startsWith('cp-')) found.push(key + ': kho không có nội dung văn bản');
     }
     db.close();
   }
   for (const [kind, rules] of Object.entries({ due, time, fee })) {
-    const used = new Set<string>();
+    const used = new Map<string, string>();
     for (const { codes, rows, basis, until } of rules) {
       const where = kind + ' ' + codes[0];
       if (!rows.length || rows.some(r => !r.value.trim()) || !basis.length) found.push(where + ': thiếu mức hoặc căn cứ');
       if (until && !/^\d{4}-\d{2}-\d{2}$/.test(until)) found.push(where + ': ngày hết hạn không đúng dạng');
       for (const code of codes) {
-        const key = code + (until ? ' có hạn' : '');
-        if (!known.has(code) || used.has(key)) found.push(where + ': mã lạ hoặc trùng ' + code);
-        used.add(key);
+        if (!known.has(code)) found.push(where + ': mã lạ ' + code);
+        // Mức còn hiệu lực đứng trước được dùng, nên mức hết hạn sớm phải đứng trên.
+        const last = used.get(code), end = until ?? '9999-12-31';
+        if (last && last >= end) found.push(where + ': trùng hoặc sai thứ tự ngày hết hạn ' + code);
+        used.set(code, end);
       }
       for (const { law, at, quote } of basis) {
         if (law === 'cong-bo') {
@@ -54,13 +57,15 @@ export function problems() {
   const everyday = readData<Record<string, Everyday>>('everyday'), scope = readData<Record<string, Scope>>('scope');
   const reviews = readData<Record<string, Review>>('scope-reviewed'), questions = readData<Record<string, string[]>>('questions');
   for (const { code } of items) if (!scope[code]) found.push(code + ': chưa phân loại nơi nộp');
-  for (const [code, { place, basis }] of Object.entries(scope)) {
+  for (const [code, { place, basis, at }] of Object.entries(scope)) {
     if (!byCode.has(code)) found.push(code + ': không còn trong danh mục');
     if (!places.includes(place)) found.push(code + ': nơi nộp lạ ' + place);
     if (!basis.quote.trim()) found.push(code + ': thiếu căn cứ phân loại');
+    if (at && !receives(byCode.get(code)?.detail?.steps, at.quote)) found.push(code + ': nơi nhận không có trong trình tự');
   }
-  for (const [code, { reason }] of Object.entries(reviews)) {
+  for (const [code, { reason, note }] of Object.entries(reviews)) {
     if (reason.trim().length < 20) found.push(code + ': lý do rà soát quá ngắn');
+    if (note !== undefined && !/^\S.{19,}\.$/u.test(note)) found.push(code + ': lời dặn nơi nộp phải là câu đầy đủ');
     if (byCode.has(code) && excluded(byCode.get(code)!)) found.push(code + ': thủ tục tỉnh khác hoặc nội bộ nhưng có rà soát riêng');
   }
   for (const [code, { short, say, confuse = [] }] of Object.entries(everyday)) {
@@ -70,6 +75,8 @@ export function problems() {
     if (say.length < 12 || new Set(say.map(s => s.toLowerCase())).size !== say.length) found.push(code + ': thiếu câu mẫu hoặc câu trùng');
     if (say.some(s => /\d{7}/.test(s))) found.push(code + ': câu mẫu có dãy số giống giấy tờ hoặc điện thoại');
     for (const other of confuse) if (!byCode.has(other.code) || other.code === code) found.push(code + ': mã dễ nhầm không đúng ' + other.code);
+    // Câu phân biệt đứng cạnh tên thủ tục kia nên phải nói khi nào chọn thủ tục kia.
+    for (const { code: other, why } of confuse) if (/^(?:đây là|thủ tục này)/iu.test(why)) found.push(code + ': câu phân biệt với ' + other + ' đang nói về chính thủ tục này');
   }
   for (const [code, lines] of Object.entries(questions)) {
     if (!byCode.has(code) || everyday[code]) found.push(code + ': câu hỏi sinh sẵn không còn cần');

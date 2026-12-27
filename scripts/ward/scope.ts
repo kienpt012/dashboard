@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import type { Procedure, ProcedureCatalog } from '../../apps/api/src/procedures-source';
+import type { WardScope } from '../../apps/api/src/procedure-ward';
 
 export const places = ['phuong', 'cong-an-phuong', 'quan-su-phuong', 'cong-chung', 'truc-tuyen', 'thanh-pho', 'trung-uong', 'tinh-khac', 'nuoc-ngoai', 'noi-bo'] as const;
 export const audiences = ['ca-nhan', 'ho-kinh-doanh', 'to-chuc'] as const;
@@ -9,8 +10,8 @@ export type Place = typeof places[number];
 type Audience = typeof audiences[number];
 type Field = 'issuer' | 'departments' | 'steps' | 'methods' | 'reviewed';
 type Basis = { field: Field; quote: string };
-export type Review = { place: Place; who: Audience[]; border?: boolean; reason: string };
-export type Scope = Omit<Review, 'reason'> & { basis: Basis };
+export type Review = { place: Place; who: Audience[]; missed?: string[]; border?: boolean; note?: string; reason: string };
+export type Scope = Omit<Review, 'reason'> & { basis: Basis; at?: WardScope['at'] };
 export const dir = join(__dirname, '../../apps/api/data/ward');
 export function readData<T>(name: string): T {
   return JSON.parse(readFileSync(join(dir, name + '.json'), 'utf8'));
@@ -97,12 +98,15 @@ function locate(item: Procedure): Pick<Scope, 'place' | 'basis'> {
   return byIssuer('trung-uong');
 }
 
+export const receives = (steps: string[] = [], quote: string) => steps.join(' ').replace(/\s+/g, ' ').includes(quote);
+
 export function classify(item: Procedure, review?: Review): Scope {
   const fixed = excluded(item);
   const border = (review?.border ?? borderOnly.test(item.name)) ? { border: true as const } : {};
   if (fixed) return { place: fixed, who: audience(item), basis: snippet('issuer', item.issuer), ...border };
   if (review) {
-    return { place: review.place, who: review.who, basis: snippet('reviewed', review.reason), ...border };
+    return { place: review.place, who: review.who, basis: snippet('reviewed', review.reason), ...border, ...(review.missed && { missed: review.missed }),
+      ...(review.note && { note: review.note }) };
   }
   return { ...locate(item), who: audience(item), ...border };
 }
@@ -112,7 +116,13 @@ export function generate(items: Procedure[], reviews: Record<string, Review>): R
 }
 
 if (require.main === module) {
-  const scope = generate(catalogue(), readData('scope-reviewed'));
+  const items = catalogue(), scope = generate(items, readData('scope-reviewed')), before = readData<Record<string, Scope>>('scope');
+  // Nơi nhận riêng ghi tay: giữ lại khi trình tự đang công bố vẫn còn câu trích.
+  for (const { code, detail } of items) {
+    const at = before[code]?.at;
+    if (at && receives(detail?.steps, at.quote)) scope[code].at = at;
+    else if (at) console.log('Bỏ nơi nhận của %s: trình tự không còn câu "%s"', code, at.quote);
+  }
   writeFileSync(join(dir, 'scope.json'), JSON.stringify(scope, null, 2) + '\n');
   console.log('Đã phân loại %d thủ tục.', Object.keys(scope).length);
 }

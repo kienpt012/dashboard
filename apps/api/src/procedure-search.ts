@@ -197,7 +197,7 @@ function scenario(q: string): Suggestion | undefined {
     if (/\b(chuyen doi|doi tu)\b/.test(q) && /\b(doanh nghiep|cong ty)\b/.test(q)) return ['chuyển đổi hộ kinh doanh thành doanh nghiệp', '2.001999', business];
     if (loss || /\b(cap lai|cap doi|lam lai)\b/.test(q)) return ['cấp lại, cấp đổi giấy chứng nhận đăng ký hộ kinh doanh', '2.000575', business];
     if (/\b(sai|hieu din|hieu dinh|dinh chinh|cap nhat|bo sung (thong tin|email|so dien thoai)|khai bo sung)\b/.test(q)) return ['hiệu đính, cập nhật thông tin đăng ký hộ kinh doanh', '1.014034', business];
-    if (/\b(thay doi|doi ten|doi chu|doi dia chi|chuyen dia diem|chuyen dia chi|doi dia diem|doi nganh|them nganh|bo sung nganh|tang von|giam von|doi von|doi tru so|chuyen tru so)\b/.test(q)) return ['thay đổi nội dung đăng ký hộ kinh doanh', '2.000720', business];
+    if (/\b(thay doi|doi thong tin|(sua|doi) noi dung|doi ten|doi chu|doi dia chi|chuyen dia diem|chuyen dia chi|doi dia diem|doi nganh|them nganh|bo sung nganh|tang von|giam von|doi von|doi tru so|chuyen tru so)\b/.test(q)) return ['thay đổi nội dung đăng ký hộ kinh doanh', '2.000720', business];
     return ['đăng ký thành lập hộ kinh doanh', '1.001612', business];
   }
   if (/\b(so do|so hong|giay dat|so dat|giay to dat|quyen su dung dat|dang ky dat dai)\b/.test(q)) {
@@ -416,11 +416,12 @@ export class ProcedureSearch {
     const weights = words.map(word => Math.log(1 + this.entries.length / (1 + (this.frequency.get(word) || 0))));
     const candidates: { item: Procedure; score: number; named: boolean }[] = [];
     const target = normalize(intent);
+    const citizen = ({ code, targets }: Procedure) => targets.includes('Công dân Việt Nam') || Boolean(ward?.scope[code]?.missed);
     for (const { item, exactOnly, code, title, terms, extra } of this.entries) {
       if (exactOnly && code !== codeQuery) continue;
       if (input.issuer && input.issuer !== item.issuer) continue;
       if (input.category && !item.categories.includes(input.category)) continue;
-      if (input.audience === 'citizen' && !item.targets.includes('Công dân Việt Nam')) continue;
+      if (input.audience === 'citizen' && !citizen(item)) continue;
       if (input.audience === 'local' && !item.departments.some(d => /(?:cấp|công an|ủy ban nhân dân|ubnd) (?:xã|phường|đặc khu)/i.test(d))) continue;
       if (input.audience !== 'all' && item.type === 'STANDARD_INTERNAL' && !codeQuery) continue;
       if (ward && input.audience !== 'all' && !input.issuer && !codeQuery && !(ward.applies(item.code) && ward.current(item.code) === item.code)) continue;
@@ -466,7 +467,7 @@ export class ProcedureSearch {
         if (items.length) match = 'near';
       } else {
         const first = ranked.codes.flatMap(code => this.byCode.get(code) ?? [])
-          .filter(item => ward.applies(item.code) && (input.audience !== 'citizen' || item.targets.includes('Công dân Việt Nam')));
+          .filter(item => ward.applies(item.code) && (input.audience !== 'citizen' || citizen(item)));
         // Câu chung chung thì các trường hợp cần phân biệt đứng đầu.
         if (event?.ask) {
           first.unshift(...event.items.flatMap(({ code }) => this.byCode.get(ward.current(code)) ?? []));
@@ -479,7 +480,7 @@ export class ProcedureSearch {
     return {
       total: items.length, page: input.page, intent: codeQuery ? '' : intent, match: items.length ? match : 'none' as Match,
       items: items.slice((input.page - 1) * PAGE_SIZE, input.page * PAGE_SIZE)
-        .map(({ detail, ...info }) => ({ ...info, ...ward?.describe(info.code, info.departments) })),
+        .map(({ detail, ...info }) => ({ ...info, ...ward?.describe(info.code, info.departments, info.targets) })),
       ...(ward && !event?.whole && !codeQuery && input.page === 1 && match !== 'none' && this.choices(items, ward)),
       ...(ward && event && input.page === 1 && { event: { ...this.situation(event, ward), whole: event.whole, ...(event.ask && { ask: true }) } }),
     };

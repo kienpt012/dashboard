@@ -64,6 +64,11 @@
     "when": "Chuyển trường"
    },
    {
+    "code": "1.014336",
+    "when": "Hỗ trợ chi phí học tập cho trẻ mồ côi cả cha mẹ, khuyết tật hoặc hộ nghèo, học trường công lập",
+    "short": "Hỗ trợ chi phí học tập tại trường công lập"
+   },
+   {
     "code": "1.014337",
     "when": "Hỗ trợ chi phí học tập cho trẻ mồ côi cả cha mẹ, khuyết tật hoặc hộ nghèo, học trường tư thục"
    },
@@ -115,7 +120,7 @@
    },
    {
     "code": "1.004746",
-    "when": "Đăng ký lại việc kết hôn"
+    "when": "Đã đăng ký trước năm 2016, mất cả giấy và sổ hộ tịch"
    }
   ]
  },
@@ -402,7 +407,7 @@
    },
    {
     "code": "1.115978",
-    "when": "Giấy phép lái xe"
+    "when": "Giấy phép lái xe còn hạn"
    },
    {
     "code": "1.115970",
@@ -414,7 +419,7 @@
    },
    {
     "code": "1.004884",
-    "when": "Khai sinh mất cả sổ gốc và bản chính"
+    "when": "Khai sinh trước năm 2016, mất cả giấy và sổ hộ tịch"
    },
    {
     "code": "1.115933",
@@ -500,11 +505,11 @@
    },
    {
     "code": "2.000884",
-    "when": "Chứng thực chữ ký"
+    "when": "Chứng thực chữ ký, giấy ủy quyền nộp hộ, nhận hộ"
    },
    {
     "code": "2.001008",
-    "when": "Tự dịch giấy tờ của mình"
+    "when": "Tự dịch giấy tờ của mình, có bằng đại học ngoại ngữ đó"
    },
    {
     "code": "2.000942",
@@ -512,7 +517,7 @@
    },
    {
     "code": "2.001035",
-    "when": "Hợp đồng nhà đất, xe, giấy ủy quyền"
+    "when": "Hợp đồng nhà đất, xe, ủy quyền mua bán tài sản"
    },
    {
     "code": "2.001019",
@@ -554,6 +559,11 @@
     "when": "Sao y giấy tờ"
    },
    {
+    "code": "1.001308",
+    "when": "Giấy tờ phải chứng nhận để dùng ở nước ngoài",
+    "short": "Chứng nhận lãnh sự, hợp pháp hóa lãnh sự"
+   },
+   {
     "code": "1.013734",
     "when": "Tự ký hợp đồng lao động ở nước ngoài",
     "short": "Đăng ký hợp đồng lao động tự ký ở nước ngoài"
@@ -587,11 +597,11 @@
    },
    {
     "code": "1.115978",
-    "when": "Đổi, làm lại giấy phép lái xe"
+    "when": "Giấy phép lái xe còn hạn, cần đổi hoặc làm lại"
    },
    {
     "code": "3.000346",
-    "when": "Thi giấy phép lái xe"
+    "when": "Thi giấy phép lái xe, hoặc giấy phép ô tô đã quá hạn từ 30 ngày"
    },
    {
     "code": "3.000351",
@@ -619,7 +629,7 @@
   "items": [
    {
     "code": "2.001035",
-    "when": "Lập hợp đồng mua bán, tặng cho, ủy quyền"
+    "when": "Lập hợp đồng mua bán, tặng cho, ủy quyền mua bán"
    },
    {
     "code": "1.115924",
@@ -640,6 +650,10 @@
    {
     "code": "1.011441",
     "when": "Thế chấp nhà đất để vay vốn"
+   },
+   {
+    "code": "1.011443",
+    "when": "Đã trả hết nợ, xóa thế chấp"
    }
   ]
  },
@@ -742,7 +756,7 @@
    },
    {
     "code": "1.013229",
-    "when": "Sửa chữa, cải tạo"
+    "when": "Sửa chữa làm đổi kết cấu, công năng hoặc mặt ngoài giáp đường"
    },
    {
     "code": "1.013226",
@@ -751,6 +765,10 @@
    {
     "code": "1.013227",
     "when": "Giấy phép sắp hết hạn"
+   },
+   {
+    "code": "1.013228",
+    "when": "Giấy phép bị mất hoặc rách, nát"
    },
    {
     "code": "1.116222",
@@ -785,7 +803,7 @@
    },
    {
     "code": "1.013967",
-    "when": "Đề nghị Chủ tịch phường giải quyết"
+    "when": "Hòa giải không thành, đề nghị Chủ tịch phường giải quyết"
    }
   ]
  },
@@ -821,7 +839,7 @@
    },
    {
     "code": "1.001570",
-    "when": "Tạm nghỉ hoặc bán lại"
+    "when": "Tạm nghỉ từ 15 ngày hoặc mở lại trước hạn"
    },
    {
     "code": "1.001266",
@@ -858,6 +876,10 @@
    {
     "code": "1.014749",
     "when": "Báo tìm việc hằng tháng"
+   },
+   {
+    "code": "1.014753",
+    "when": "Đang hưởng, chuyển sang tỉnh, thành phố khác"
    },
    {
     "code": "1.014746",
@@ -1006,15 +1028,20 @@
   "items": [
    {
     "code": "1.011607",
-    "when": "Đề nghị xét hộ nghèo, cận nghèo ngoài đợt định kỳ"
+    "when": "Đề nghị xét hộ nghèo, cận nghèo trong năm 2026"
    },
    {
     "code": "1.116215",
-    "when": "Xét hộ nghèo, cận nghèo trong năm, giai đoạn 2027–2030"
+    "when": "Đề nghị xét hộ nghèo, cận nghèo từ năm 2027"
    },
    {
     "code": "1.116909",
     "when": "Xin trợ cấp xã hội hằng tháng"
+   },
+   {
+    "code": "1.014336",
+    "when": "Hỗ trợ chi phí học tập cho trẻ mồ côi cả cha mẹ, khuyết tật hoặc hộ nghèo, học trường công lập",
+    "short": "Hỗ trợ chi phí học tập tại trường công lập"
    },
    {
     "code": "1.014337",
@@ -1062,6 +1089,16 @@
    {
     "code": "1.010824",
     "when": "Người có công qua đời"
+   },
+   {
+    "code": "1.010803",
+    "when": "Thờ cúng liệt sĩ",
+    "short": "Trợ cấp thờ cúng liệt sĩ"
+   },
+   {
+    "code": "1.010827",
+    "when": "Chuyển nơi thường trú sang tỉnh, thành phố khác",
+    "short": "Chuyển hồ sơ người có công"
    },
    {
     "code": "1.001257",
@@ -1210,7 +1247,7 @@
    },
    {
     "code": "1.004884",
-    "when": "Mất giấy và sổ hộ tịch cũng không còn"
+    "when": "Đăng ký trước năm 2016, mất giấy và sổ hộ tịch cũng không còn"
    },
    {
     "code": "1.004859",
@@ -1317,7 +1354,11 @@
    },
    {
     "code": "1.011607",
-    "when": "Hộ khó khăn muốn được xét hộ nghèo, cận nghèo"
+    "when": "Hộ khó khăn muốn được xét hộ nghèo, cận nghèo trong năm 2026"
+   },
+   {
+    "code": "1.116215",
+    "when": "Hộ khó khăn muốn được xét hộ nghèo, cận nghèo từ năm 2027"
    },
    {
     "code": "1.014748",
@@ -1344,11 +1385,11 @@
   "items": [
    {
     "code": "3.000346",
-    "when": "Chưa có bằng, phải thi sát hạch"
+    "when": "Chưa có bằng, hoặc bằng ô tô đã quá hạn từ 30 ngày, phải thi sát hạch"
    },
    {
     "code": "1.115978",
-    "when": "Đã có bằng, cần đổi hoặc làm lại"
+    "when": "Bằng còn hạn, cần đổi hoặc làm lại vì mất, hỏng"
    },
    {
     "code": "3.000351",
@@ -1374,16 +1415,21 @@
   ],
   "items": [
    {
+    "code": "1.014336",
+    "when": "Hỗ trợ chi phí học tập cho trẻ mồ côi cả cha mẹ, khuyết tật hoặc hộ nghèo, học trường công lập",
+    "short": "Hỗ trợ chi phí học tập tại trường công lập"
+   },
+   {
     "code": "1.014337",
     "when": "Hỗ trợ chi phí học tập cho trẻ mồ côi cả cha mẹ, khuyết tật hoặc hộ nghèo, học trường tư thục"
    },
    {
     "code": "1.014335",
-    "when": "Trường nghề, đại học tư thục"
+    "when": "Miễn, giảm học phí trường nghề, đại học tư thục"
    },
    {
     "code": "1.014333",
-    "when": "Trường nghề, đại học công lập",
+    "when": "Miễn, giảm học phí trường nghề, đại học công lập",
     "short": "Miễn giảm học phí trường nghề, đại học công"
    },
    {
@@ -1455,7 +1501,11 @@
    },
    {
     "code": "1.115978",
-    "when": "Giấy phép lái xe"
+    "when": "Giấy phép lái xe còn hạn"
+   },
+   {
+    "code": "3.000346",
+    "when": "Giấy phép lái xe ô tô đã quá hạn từ 30 ngày"
    },
    {
     "code": "1.117178",

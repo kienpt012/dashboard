@@ -22,3 +22,14 @@ test('nơi nhận riêng có câu trích nằm trong trình tự đã công bố
     assert.equal(ward.describe(code).receiver, name);
   }
 });
+
+test('đối tượng ghi thiếu ở bản công bố được bổ sung theo văn bản, các thủ tục khác giữ nguyên', () => {
+  const rows = items.filter(item => ward.scope[item.code]?.missed);
+  assert.deepEqual(rows.map(({ code }) => code), ['1.115924']);
+  for (const { code, targets } of rows) {
+    const shown = ward.describe(code, undefined, targets).targets!;
+    assert.deepEqual(shown, ['Cá nhân', ...targets]);
+    assert.equal(new Set(shown).size, shown.length);
+  }
+  assert.equal(ward.describe('1.001193', undefined, ['Công dân Việt Nam']).targets, undefined);
+});

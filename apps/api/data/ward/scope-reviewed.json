@@ -14,6 +14,13 @@
   ],
   "reason": "Tên thủ tục ghi thực hiện tại cấp tỉnh; Hội đồng tuyển chọn do Công an tỉnh, thành phố thành lập."
  },
+ "1.001308": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nộp tại Sở Ngoại vụ Thành phố Hồ Chí Minh hoặc Cục Lãnh sự, không phải cơ quan đại diện ở nước ngoài."
+ },
  "1.001623": {
   "place": "phuong",
   "who": [
@@ -387,6 +394,13 @@
    "ca-nhan"
   ],
   "reason": "Có nhánh UBND cấp xã nơi thường trú nhận đơn và xác minh bia ghi danh, các nhánh khác qua Sở Nội vụ."
+ },
+ "1.010803": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nộp tại Trung tâm Phục vụ hành chính, UBND cấp xã kiểm tra, xác nhận rồi chuyển Sở Nội vụ."
  },
  "1.011471": {
   "place": "phuong",
@@ -1745,7 +1759,10 @@
    "ca-nhan",
    "to-chuc"
   ],
-  "reason": "Chi nhánh giải quyết sang tên. Các bước có nêu cá nhân dù danh sách đối tượng thiếu nhóm này."
+  "missed": [
+   "Cá nhân"
+  ],
+  "reason": "Chi nhánh giải quyết sang tên. Quyết định 44/2026/QĐ-UBND quy định cả trường hợp cá nhân, danh sách đối tượng ghi thiếu nhóm này."
  },
  "1.115925": {
   "place": "thanh-pho",
@@ -1899,6 +1916,14 @@
    "ca-nhan"
   ],
   "reason": "Phiếu xét tuyển nộp tại địa điểm của cơ quan tuyển dụng theo thông báo, có nhiều cấp tuyển."
+ },
+ "1.115978": {
+  "place": "truc-tuyen",
+  "who": [
+   "ca-nhan"
+  ],
+  "note": "Chưa có định danh mức 2, chưa có dữ liệu giấy phép lái xe hoặc Cổng bị lỗi thì nộp trực tiếp tại điểm tiếp nhận của Công an cấp xã hoặc Phòng Cảnh sát giao thông.",
+  "reason": "Thông tư 108/2026/TT-BCA, Điều 21 khoản 3: nộp trực tuyến; chỉ nộp trực tiếp khi chưa có định danh mức 2, chưa có dữ liệu giấy phép lái xe hoặc hệ thống lỗi."
  },
  "1.116214": {
   "place": "phuong",
@@ -2295,6 +2320,14 @@
   ],
   "reason": "Nội quy doanh nghiệp do cơ quan nội vụ cấp tỉnh nhận, cấp xã chỉ nhận nếu được ủy quyền."
  },
+ "2.002165": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ quan trực tiếp quản lý người thi hành công vụ cấp xã giải quyết, tức Ủy ban nhân dân phường."
+ },
  "2.002307": {
   "place": "phuong",
   "who": [
@@ -2509,7 +2542,8 @@
   "who": [
    "ca-nhan"
   ],
-  "reason": "Bước 1 của trình tự: người yêu cầu nộp trên Cổng Dịch vụ công quốc gia hoặc ứng dụng VNeID."
+  "note": "Chưa có định danh mức 2 hoặc ủy quyền cho người khác thì nộp trực tiếp tại Công an Thành phố, hoặc gửi bưu chính tới Công an cấp tỉnh nơi thường trú. Xin cho cha, mẹ, vợ, chồng, con thì chọn cách nào cũng được.",
+  "reason": "Thông tư 101/2026/TT-BCA: Điều 12 nộp trực tuyến, Điều 13 nộp trực tiếp hoặc qua bưu chính; nơi nhận theo Nghị định 216/2026/NĐ-CP, Điều 22 khoản 5, khoản 6."
  },
  "3.000412": {
   "place": "phuong",

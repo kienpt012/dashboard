@@ -1,5 +1,5 @@
 {
- "reviewed": "2026-12-24",
+ "reviewed": "2026-12-27",
  "laws": {
   "luat-ho-tich": {
    "code": "60/2014/QH13",
@@ -194,6 +194,13 @@
    "code": "71/2016/NQ-HĐND9",
    "name": "Nghị quyết 71/2016/NQ-HĐND9 của tỉnh Bình Dương",
    "id": "117989"
+  },
+  "tt-117": {
+   "code": "117/2026/TT-BTC",
+   "name": "Thông tư 117/2026/TT-BTC miễn, giảm phí, lệ phí cho công dân số",
+   "id": "cp-219230",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=219230&classid=1",
+   "until": "2027-02-28"
   }
  },
  "due": [
@@ -905,7 +912,11 @@
    ],
    "codes": [
     "2.000913",
-    "2.000927"
+    "2.000927",
+    "2.001035",
+    "2.001406",
+    "2.001016",
+    "2.001019"
    ]
   },
   {
@@ -1987,6 +1998,54 @@
    ]
   },
   {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "2% giá chuyển nhượng",
+     "label": "Thuế thu nhập cá nhân, bên chuyển nhượng nộp"
+    },
+    {
+     "value": "0,5% giá tính lệ phí",
+     "label": "Lệ phí trước bạ, bên nhận nộp"
+    }
+   ],
+   "note": "Miễn thuế thu nhập cá nhân khi chuyển nhượng, thừa kế, tặng cho giữa vợ chồng, cha mẹ và con, ông bà và cháu, anh chị em ruột, hoặc khi chỉ có một nhà ở, đất ở duy nhất. Cơ quan thuế thông báo số tiền phải nộp. Đến hết 28/02/2027, người nhận chuyển nhượng được giảm 10% lệ phí trước bạ, mỗi năm một lần, nếu cả hai bên đã tích hợp đủ giấy tờ cơ bản trên VNeID.",
+   "basis": [
+    {
+     "law": "luat-tncn",
+     "at": "Điều 14 khoản 1",
+     "quote": "của cá nhân cư trú được xác định bằng giá chuyển nhượng nhân (x) với thuế suất 2%."
+    },
+    {
+     "law": "luat-tncn",
+     "at": "Điều 4 khoản 1, khoản 2",
+     "quote": "Thu nhập từ chuyển nhượng, nhận thừa kế, quà tặng là bất động sản giữa vợ với chồng; cha đẻ, mẹ đẻ với con đẻ"
+    },
+    {
+     "law": "luat-tncn",
+     "at": "Điều 4 khoản 1, khoản 2",
+     "quote": "trong trường hợp cá nhân chỉ có một nhà ở, đất ở duy nhất tại Việt Nam"
+    },
+    {
+     "law": "nd-10",
+     "at": "Điều 8 khoản 1"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 1",
+     "quote": "Giảm 10% mức thu lệ phí trước bạ đối với nhà, đất nhận chuyển nhượng khi đăng ký quyền sở hữu, quyền sử dụng"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.115924"
+   ]
+  },
+  {
    "rows": [
     {
      "value": "2% giá chuyển nhượng",
@@ -2061,6 +2120,44 @@
    ]
   },
   {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "10.000 đồng",
+     "label": "Nộp qua Cổng dịch vụ công; tách hộ 5.000 đồng"
+    },
+    {
+     "value": "20.000 đồng",
+     "label": "Nộp trực tiếp; tách hộ 10.000 đồng"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử. Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "tt-75",
+     "at": "Biểu mức thu"
+    },
+    {
+     "law": "tt-75",
+     "at": "Điều 4",
+     "quote": "Trẻ em theo quy định tại Luật Trẻ em; người cao tuổi theo quy định tại Luật Người cao tuổi; người khuyết tật theo quy định tại Luật Người khuyết tật."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 3",
+     "quote": "Miễn lệ phí đăng ký cư trú quy định tại Biểu mức thu lệ phí đăng ký cư trú ban hành kèm theo Thông tư số 75/2022/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.116788"
+   ]
+  },
+  {
    "rows": [
     {
      "value": "10.000 đồng",
@@ -2125,6 +2222,44 @@
    ]
   },
   {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "7.000 đồng",
+     "label": "Nộp qua Cổng dịch vụ công; đăng ký theo danh sách 5.000 đồng mỗi người"
+    },
+    {
+     "value": "15.000 đồng",
+     "label": "Nộp trực tiếp; đăng ký theo danh sách 10.000 đồng mỗi người"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử. Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "tt-75",
+     "at": "Biểu mức thu"
+    },
+    {
+     "law": "tt-75",
+     "at": "Điều 4",
+     "quote": "Trẻ em theo quy định tại Luật Trẻ em; người cao tuổi theo quy định tại Luật Người cao tuổi; người khuyết tật theo quy định tại Luật Người khuyết tật."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 3",
+     "quote": "Miễn lệ phí đăng ký cư trú quy định tại Biểu mức thu lệ phí đăng ký cư trú ban hành kèm theo Thông tư số 75/2022/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.116789"
+   ]
+  },
+  {
    "rows": [
     {
      "value": "7.000 đồng",
@@ -2171,7 +2306,7 @@
      "label": "Cấp lại thẻ bị mất hoặc hỏng không dùng được"
     }
    ],
-   "note": "Mức thu đã giảm 50%, áp dụng đến hết 31/12/2026. Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "note": "Mức thu đã giảm 50%, áp dụng đến hết 31/12/2026. Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo. Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử.",
    "basis": [
     {
      "law": "luat-can-cuoc",
@@ -2197,6 +2332,63 @@
      "law": "tt-73",
      "at": "Điều 5",
      "quote": "Miễn lệ phí cấp đổi, cấp lại thẻ căn cước đối với các trường hợp sau"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 4",
+     "quote": "Miễn lệ phí cấp đổi, cấp lại thẻ căn cước quy định tại khoản 1 Điều 4 Thông tư số 73/2024/TT-BTC"
+    }
+   ],
+   "codes": [
+    "1.116410"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "Miễn lệ phí",
+     "label": "Làm thẻ lần đầu; đổi thẻ khi đủ 14, 25, 40, 60 tuổi hoặc do sắp xếp đơn vị hành chính"
+    },
+    {
+     "value": "30.000 đồng",
+     "label": "Đổi thẻ căn cước công dân sang thẻ căn cước"
+    },
+    {
+     "value": "50.000 đồng",
+     "label": "Đổi thẻ căn cước do thay đổi thông tin hoặc theo yêu cầu"
+    },
+    {
+     "value": "70.000 đồng",
+     "label": "Cấp lại thẻ bị mất hoặc hỏng không dùng được"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử. Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 38",
+     "quote": "Công dân không phải nộp lệ phí khi được cấp thẻ căn cước lần đầu."
+    },
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 38",
+     "quote": "Cấp đổi thẻ căn cước theo quy định tại điểm a và điểm đ khoản 1 Điều 24 của Luật này"
+    },
+    {
+     "law": "tt-73",
+     "at": "Điều 4 khoản 1",
+     "quote": "Cấp lại thẻ căn cước đối với các trường hợp quy định tại khoản 2 Điều 24 Luật Căn cước: 70.000 đồng/thẻ căn cước."
+    },
+    {
+     "law": "tt-73",
+     "at": "Điều 5",
+     "quote": "Miễn lệ phí cấp đổi, cấp lại thẻ căn cước đối với các trường hợp sau"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 4",
+     "quote": "Miễn lệ phí cấp đổi, cấp lại thẻ căn cước quy định tại khoản 1 Điều 4 Thông tư số 73/2024/TT-BTC"
     }
    ],
    "codes": [
@@ -2253,10 +2445,80 @@
    "until": "2026-12-31",
    "rows": [
     {
+     "value": "57.500 đồng",
+     "label": "Cấp bằng, đã giảm 50% đến hết 31/12/2026"
+    },
+    {
+     "value": "60.000 đồng",
+     "label": "Thi lý thuyết hạng A1, A, B1; thi thực hành 70.000 đồng"
+    },
+    {
+     "value": "100.000 đồng",
+     "label": "Thi lý thuyết ô tô; mô phỏng 100.000 đồng, trong hình 350.000 đồng, trên đường 80.000 đồng"
+    }
+   ],
+   "note": "Phí thi nộp theo từng phần, mỗi lần thi.",
+   "basis": [
+    {
+     "law": "tt-29",
+     "at": "Điều 1 khoản 1",
+     "quote": "Bằng 50% mức thu lệ phí quy định tại Số thứ tự 2 Biểu mức thu phí, lệ phí ban hành kèm theo Thông tư số 154/2025/TT-BTC"
+    },
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 1",
+     "quote": "Đối với thi sát hạch lái xe các hạng xe A1, A, B1:"
+    },
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 2",
+     "quote": "Cấp, đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế)"
+    }
+   ],
+   "codes": [
+    "3.000346"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "115.000 đồng",
+     "label": "Cấp bằng"
+    },
+    {
+     "value": "60.000 đồng",
+     "label": "Thi lý thuyết hạng A1, A, B1; thi thực hành 70.000 đồng"
+    },
+    {
+     "value": "100.000 đồng",
+     "label": "Thi lý thuyết ô tô; mô phỏng 100.000 đồng, trong hình 350.000 đồng, trên đường 80.000 đồng"
+    }
+   ],
+   "note": "Phí thi nộp theo từng phần, mỗi lần thi.",
+   "basis": [
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 1",
+     "quote": "Đối với thi sát hạch lái xe các hạng xe A1, A, B1:"
+    },
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 2",
+     "quote": "Cấp, đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế)"
+    }
+   ],
+   "codes": [
+    "3.000346"
+   ]
+  },
+  {
+   "until": "2026-12-31",
+   "rows": [
+    {
      "value": "57.500 đồng"
     }
    ],
-   "note": "Mức thu đã giảm 50%, áp dụng đến hết 31/12/2026.",
+   "note": "Mức thu đã giảm 50%, áp dụng đến hết 31/12/2026. Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và giấy phép lái xe.",
    "basis": [
     {
      "law": "tt-29",
@@ -2267,6 +2529,16 @@
      "law": "tt-154",
      "at": "Biểu mức thu, mục 2",
      "quote": "Cấp, đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế)"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 6",
+     "quote": "đối với các trường hợp đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế) quy định tại Số TT 2 Biểu mức thu phí, lệ phí ban hành kèm theo Thông tư số 154/2025/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
     }
    ],
    "codes": [
@@ -2274,6 +2546,37 @@
     "1.115979",
     "3.000351"
    ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "115.000 đồng"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 2",
+     "quote": "Cấp, đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế)"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 6",
+     "quote": "đối với các trường hợp đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế) quy định tại Số TT 2 Biểu mức thu phí, lệ phí ban hành kèm theo Thông tư số 154/2025/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.115978",
+    "1.115979",
+    "3.000351"
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và giấy phép lái xe."
   },
   {
    "rows": [
@@ -2292,6 +2595,44 @@
     "1.115978",
     "1.115979",
     "3.000351"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "200.000 đồng/lần/người"
+    },
+    {
+     "value": "100.000 đồng/lần/người",
+     "label": "Học sinh từ đủ 16 tuổi, sinh viên, người có công, thân nhân liệt sĩ"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và thông tin lý lịch tư pháp. Miễn cho trẻ em, người cao tuổi, người khuyết tật, hộ nghèo, hộ cận nghèo. Từ phiếu thứ 3 trong một lần yêu cầu thu thêm 5.000 đồng mỗi phiếu.",
+   "basis": [
+    {
+     "law": "tt-16",
+     "at": "Điều 4 khoản 1",
+     "quote": "Phí cung cấp thông tin lý lịch tư pháp của học sinh từ đủ 16 tuổi trở lên, sinh viên, người có công với cách mạng, thân nhân liệt sỹ"
+    },
+    {
+     "law": "tt-16",
+     "at": "Điều 5",
+     "quote": "Người thuộc hộ nghèo, hộ cận nghèo theo quy định của pháp luật về chuẩn nghèo."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 5",
+     "quote": "Miễn phí cung cấp thông tin lý lịch tư pháp quy định tại khoản 1 Điều 4 Thông tư số 16/2025/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "3.000333"
    ]
   },
   {
@@ -2322,6 +2663,35 @@
    ]
   },
   {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "Theo biểu mức thu của Bộ Tài chính"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-155",
+     "at": "Điều 5 và biểu kèm theo",
+     "quote": "Mức thu lệ phí cấp chứng nhận đăng ký xe và biển số xe cơ giới quy định tại Biểu mức thu lệ phí ban hành kèm theo Thông tư này."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 7",
+     "quote": "Miễn lệ phí đăng ký, cấp biển phương tiện giao thông đối với các trường hợp đổi chứng nhận đăng ký xe và biển số xe cơ giới"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.115970"
+   ],
+   "note": "Đến hết 28/02/2027, đổi, cấp lại đăng ký và biển số, đăng ký tạm thời khi nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và chứng nhận đăng ký xe."
+  },
+  {
    "rows": [
     {
      "value": "Theo biểu mức thu của Bộ Tài chính"
@@ -2339,15 +2709,91 @@
    ]
   },
   {
+   "until": "2026-12-31",
    "rows": [
     {
-     "value": "Theo biểu mức thu của Bộ Tài chính"
+     "value": "100.000 đồng",
+     "label": "Cấp mới"
+    },
+    {
+     "value": "200.000 đồng",
+     "label": "Cấp lại do hỏng hoặc mất"
+    }
+   ],
+   "note": "Mức thu đã giảm 50%, áp dụng đến hết 31/12/2026. Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và hộ chiếu.",
+   "basis": [
+    {
+     "law": "tt-64",
+     "at": "Điều 1 khoản 1, số thứ tự 24",
+     "quote": "Lệ phí cấp hộ chiếu, giấy thông hành, giấy phép xuất cảnh, tem AB"
+    },
+    {
+     "law": "tt-28",
+     "at": "Biểu mức thu, mục I"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 8",
+     "quote": "Cấp hộ chiếu phổ thông trong nước theo quy định tại Số TT 1 mục I Biểu mức thu phí, lệ phí."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.001456"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "200.000 đồng",
+     "label": "Cấp mới"
+    },
+    {
+     "value": "400.000 đồng",
+     "label": "Cấp lại do hỏng hoặc mất"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và hộ chiếu.",
+   "basis": [
+    {
+     "law": "tt-28",
+     "at": "Biểu mức thu, mục I"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 8",
+     "quote": "Cấp hộ chiếu phổ thông trong nước theo quy định tại Số TT 1 mục I Biểu mức thu phí, lệ phí."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.001456"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "200.000 đồng",
+     "label": "Cấp mới"
+    },
+    {
+     "value": "400.000 đồng",
+     "label": "Cấp lại do hỏng hoặc mất"
     }
    ],
    "basis": [
     {
      "law": "tt-28",
-     "at": "Biểu mức thu"
+     "at": "Biểu mức thu, mục I"
     }
    ],
    "codes": [
@@ -2489,6 +2935,35 @@
     "2.000992",
     "2.001008"
    ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "8.000 đồng/bản sao"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-281",
+     "at": "Điều 4",
+     "quote": "Phí khai thác, sử dụng thông tin trong cơ sở dữ liệu hộ tịch"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 2",
+     "quote": "Miễn phí khai thác, sử dụng thông tin trong cơ sở dữ liệu hộ tịch quy định tại STT 4 Biểu mức thu tại Điều 4 Thông tư số 281/2016/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "2.000635"
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử."
   },
   {
    "rows": [
