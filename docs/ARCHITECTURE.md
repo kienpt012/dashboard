@@ -107,3 +107,11 @@ Trước mỗi job trích xuất, worker kiểm tra `OllamaService.isAvailable()
 - **IOC Copilot** (đã triển khai): truy vấn dữ liệu qua công cụ có schema và kiểm soát quyền; hành động duyệt hàng loạt phải qua bước xem trước, xác nhận và ghi `AgentAction`/audit. LLM không được sinh SQL tự do để thực thi.
 - **PROGRESS_UPDATE từ báo cáo** (giai đoạn 9): enum `CandidateKind.PROGRESS_UPDATE` đã có sẵn trong schema, luồng trích xuất giá trị thực hiện và duyệt tạo ProgressUpdate chưa hiện thực.
 - **Speech-to-text tiếng Việt** (giai đoạn 10): đánh giá whisper.cpp/faster-whisper local.
+
+## Hỏi đáp thủ tục hành chính
+
+`PublicShell` mở khung hỏi đáp trên các trang người dân. Khi mở, web kiểm tra `GET /api/public/tthc-chat/health`. Nếu dịch vụ chưa sẵn sàng, người dân có thể chuyển sang trang phản ánh. Lịch sử lưu trong phiên của tab trình duyệt.
+
+`POST /api/public/tthc-chat` và đường dẫn tương thích `/api/chatbot/chat` dùng chung hạn mức mỗi IP (10 câu/phút, 60 câu/giờ). NestJS kiểm tra đầu vào, chuyển tối đa 20 mục lịch sử sang FastAPI và trả về câu trả lời, gợi ý, trạng thái hội thoại. Trạng thái (`state`) chỉ chứa mã thủ tục và tên nội dung; trình duyệt gửi lại nó trong lịch sử để chatbot hiểu các câu ngắn như "lệ phí bao nhiêu". FastAPI bỏ mã không có trong kho và tự tra lại tên thủ tục. `POST /api/chatbot/classify` yêu cầu JWT.
+
+Dịch vụ [Python](../services/tthc-chatbot/README.md) dùng embedding đa ngôn ngữ MiniLM để tra cứu ChromaDB và gọi Qwen qua Ollama. Kho thủ tục độc lập với dữ liệu văn bản của IOC. Chatbot có thể ngừng hoạt động mà các chức năng khác vẫn chạy.

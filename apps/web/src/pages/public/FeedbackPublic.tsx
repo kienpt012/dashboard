@@ -148,7 +148,6 @@ function CopyValue({ value, label }: { value: string; label: string }) {
 type Created = { code: string; lookupSecret: string; status: string; version: number; createdAt: string; fileError?: string | null; fileCount?: number };
 
 type SubmitValues = {
-  category: FeedbackCategory;
   title: string;
   content: string;
   address?: string;
@@ -293,9 +292,6 @@ function SubmitTab({ receipt: created, onCreated, onAgain, onTrack }: {
       <Col xs={24} lg={16}>
         <Form form={form} layout="vertical" requiredMark="optional" onFinish={values => void submit(values)} initialValues={{ preferredContact: 'PHONE' }} scrollToFirstError={{ block: 'center' }}>
           <Card title={<span className="fbp-step-title"><b>1</b> Nội dung phản ánh</span>} className="fbp-gap">
-            <Form.Item name="category" label="Lĩnh vực" rules={[{ required: true, message: 'Chọn lĩnh vực' }]}>
-              <Select options={options(FEEDBACK_CATEGORY)} placeholder="Chọn lĩnh vực" />
-            </Form.Item>
             <Form.Item name="title" label="Tiêu đề" extra="Ví dụ: Đèn chiếu sáng hẻm 12 đường Nguyễn Trãi bị hỏng." rules={[{ required: true, whitespace: true, message: 'Nhập tiêu đề' }, { min: 8, transform: (value?: string) => value?.trim(), message: 'Tiêu đề cần ít nhất 8 ký tự' }]}>
               <Input maxLength={200} showCount placeholder="Tóm tắt vấn đề cần phản ánh" />
             </Form.Item>

@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { agencyLines, localityInitials, localityTitle, useLocality } from '@/app/locality';
 import { BackToTop } from '@/components/Scroll';
 import { currentYear } from '@/lib/format';
+import { TthcChatbot } from './TthcChatbot';
 import './public.css';
 
 const LINKS = [
@@ -94,6 +95,7 @@ export function PublicShell({ children, title, width, footer = true }: { childre
       </footer>
       )}
       <BackToTop />
+      <TthcChatbot />
     </div>
   );
 }

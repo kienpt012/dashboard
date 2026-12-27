@@ -73,6 +73,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { path: '/admin/kho-du-lieu', label: 'Kho dữ liệu', icon: <DatabaseOutlined />, roles: ALL, screen: 'DL-01', keywords: 'kho du lieu bang du lieu' },
       { path: '/admin/documents', label: 'Kho văn bản', icon: <FileTextOutlined />, roles: ALL, screen: 'DL-02', keywords: 'van ban tai lieu trich xuat' },
+      { path: '/admin/kho-thu-tuc', label: 'Kho thủ tục hành chính', icon: <FileDoneOutlined />, roles: ALL, screen: 'DL-05', keywords: 'thu tuc hanh chinh chatbot cap nhat du lieu' },
       { path: '/admin/imports', label: 'Nhập số liệu Excel', scopedLabel: 'Nộp báo cáo Excel', icon: <FileExcelOutlined />, roles: IMPORTERS, screen: 'DL-03', keywords: 'nhap excel tai len' },
     ],
   },
