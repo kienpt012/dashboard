@@ -34,3 +34,12 @@ Tổng kết kinh nghiệm thiết kế dưới ràng buộc thực tế: riêng
 
 - **[đã có bằng chứng]** chuỗi quyết định D-001…D-008 kèm căn cứ trong [nhật ký quyết định](DECISIONS.md); số đo hiệu năng nền tảng E-001/E-002.
 - **[chờ thí nghiệm]** đánh giá hiệu quả nghiệp vụ (RQ4) và đánh giá định lượng IOC Copilot (RQ5).
+
+## 6. Tra cứu thủ tục và điền tờ khai cho người dân từ nguồn công bố chính thức
+
+Danh mục thủ tục quốc gia viết cho cơ quan quản lý: tên dài, nơi nhận và khoản thu nằm rải trong phần trình tự. Đề tài giữ nguyên bản công bố và đặt thêm một lớp dữ liệu của phường (cách gọi đời thường, nơi nộp, thời hạn, khoản thu), mỗi mục mang căn cứ và câu trích để máy đối chiếu lại được. Tìm kiếm gộp từ khóa, nghĩa của câu và từ điển tình huống; mô hình chỉ mã hóa câu hỏi trên máy chủ của phường, không sinh câu trả lời. Tờ khai mô tả bằng tệp khai báo và điền ngay trong trình duyệt, thông tin người khai không gửi về máy chủ. Văn bản mới được đọc theo lịch, đối chiếu số hiệu với căn cứ của từng thủ tục rồi lập việc rà soát cho cán bộ, không tự sửa nội dung đang công bố.
+
+- **[đã có bằng chứng]** 7.161 thủ tục tra cứu được; 321 thủ tục hay gặp ở phường đều có nơi nộp và giấy tờ, 295 có thời hạn, 113 có mức thu kèm căn cứ ([nghiep-vu-thu-tuc-hanh-chinh.md](nghiep-vu-thu-tuc-hanh-chinh.md)).
+- **[đã có bằng chứng]** bộ câu hỏi giữ riêng 140 câu, chạy một lần sau khi chốt dữ liệu: đúng ngay 89,3%, nằm trong ba dòng đầu 95,7%; chỉ dùng từ khóa là 81,4% và 92,1% ([kien-truc-thu-tuc.md](kien-truc-thu-tuc.md)).
+- **[đã có bằng chứng]** 46 mẫu tờ khai điền được cho 82 thủ tục; bộ kiểm trên trình duyệt xác nhận không có yêu cầu mạng nào mang nội dung người khai nhập (`npm run qa:forms`).
+- **[chờ thí nghiệm]** thử với người dân và cán bộ tại quầy; phường xác nhận các mức thu, nơi nhận đang ghi theo phân công của địa phương.

@@ -11,7 +11,7 @@ Mở [trang tra cứu trên máy này](http://127.0.0.1:4179/thu-tuc). Khi chưa
 5. Sau khi kiểm tra thông tin chính và xác nhận đúng mẫu, bấm **Tạo và gắn vào hồ sơ**. Hệ thống tạo tệp Word và cập nhật đúng một dòng thuộc trường hợp đang mở. Nếu cần, dùng **Sửa tờ khai**. Lưu lại dưới dạng nháp sẽ mở lại mục đó. Nếu tờ khai thay đổi, các tệp đã đối chiếu cần kiểm tra lại và các xác nhận bản giấy hoặc bỏ qua cũng phải làm lại. Chương trình đối chiếu các mốc ngày, tên, vai trò, trùng số định danh và một số dữ liệu liên quan trước khi gắn tờ khai. Luôn đối chiếu mẫu đang áp dụng, bổ sung các mục còn thiếu, ảnh, chữ ký và xác nhận cần thiết.
 6. Với giấy tờ khác, chọn **Gắn tệp**, mở xem và bấm **Đối chiếu tệp**. Hệ thống chỉ kiểm tra giới hạn dung lượng, định dạng cơ bản và tệp trùng. Người kê khai kiểm tra nội dung, bản chính và số lượng. Có thể xác nhận đã có bản giấy. Các mục có lựa chọn **Không áp dụng** yêu cầu lý do. Dòng hướng dẫn không tính vào tiến độ.
 7. **Rà soát hồ sơ** hiển thị mục còn thiếu, mục bỏ qua và tệp đính kèm. Chọn **Đến mục cần xử lý** để quay về đúng giấy tờ. Chỉ có thể xác nhận đã rà soát khi còn ít nhất một mục áp dụng và đã chuẩn bị hết các mục đó. Gỡ tệp hoặc thay đổi trạng thái sẽ yêu cầu rà soát lại. Dùng **In danh sách** hoặc **Tải bộ hồ sơ** để lấy ZIP chứa các tệp đã gắn và danh sách. Gói ZIP có thể bao gồm tệp chờ đối chiếu. Hệ thống chưa nộp hồ sơ cho cơ quan nhà nước.
-8. Chọn **Xóa dữ liệu hồ sơ** trước khi đổi người. Dữ liệu trong trang tự xóa sau 5 phút không thao tác, khi đổi trường hợp, rời thủ tục hoặc tải lại trang. Tệp đã tải, ảnh có sẵn, hàng đợi in và lịch sử tải về vẫn thuộc thiết bị. Không để lại tệp cá nhân trên máy dùng chung.
+8. Chọn **Xóa dữ liệu hồ sơ** trước khi đổi người. Dữ liệu trong trang tự xóa sau 30 phút không thao tác (3 phút khi mở theo chế độ tại quầy `/thu-tuc?quay=1`), khi đổi trường hợp, rời thủ tục hoặc tải lại trang. Tệp đã tải, ảnh có sẵn, hàng đợi in và lịch sử tải về vẫn thuộc thiết bị. Không để lại tệp cá nhân trên máy dùng chung.
 
 ### Chọn đúng trường hợp và giấy tờ thay thế
 
@@ -49,16 +49,15 @@ Khi sửa số định danh đã quét, các trường lấy từ lần quét đ
 
 Với **TK01**, chọn **Nơi thường trú**, **Nơi tạm trú** hoặc **Nơi ở hiện tại** dưới địa chỉ trên thẻ. Có thể chọn nhiều ô nếu đúng cùng địa chỉ. Chương trình giữ các ô đã có nội dung. Kiểm tra phần họ và chữ đệm, nhất là với họ ghép. Bản Word để người kê khai bổ sung ảnh, lựa chọn gắn chíp, tài khoản hoàn lệ phí nếu có và chữ ký. Với người chưa đủ 14 tuổi, dùng mẫu TK01a trong thành phần hồ sơ.
 
-### Tờ khai đã ánh xạ
+### Tờ khai điền được
 
-| Mẫu | Thủ tục |
-|---|---|
-| Mẫu TK01, Thông tư 69/2026/TT-BCA | Cấp hộ chiếu phổ thông ở trong nước cho người từ đủ 14 tuổi, thực hiện tại cấp tỉnh hoặc cấp trung ương |
-| Tám mẫu hộ tịch số 1, 2, 3, 14, 15, 16, 18, 19, Phụ lục 5 Thông tư 04/2024/TT-BTP | Đăng ký khai sinh, kết hôn, khai tử và đăng ký lại ba loại trên, cấp bản sao trích lục hộ tịch hoặc bản sao giấy khai sinh, cấp giấy xác nhận tình trạng hôn nhân |
-| Mẫu CT01, Thông tư 116/2026/TT-BCA | Đăng ký tạm trú, thường trú, xác nhận thông tin về cư trú, khai báo thông tin về cư trú đối với người chưa đủ điều kiện đăng ký thường trú hoặc tạm trú |
-| [Mẫu số 1 đến Mẫu số 5, Phụ lục II, Thông tư 68/2025/TT-BTC](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-28-2026-vbhn-tt-btc-470421.htm) | Đăng ký thành lập, thay đổi nội dung đăng ký, tạm ngừng hoặc tiếp tục kinh doanh, chấm dứt hoạt động, cấp lại và cấp đổi giấy chứng nhận đăng ký hộ kinh doanh |
+46 mẫu, dùng cho 82 thủ tục: hộ tịch, cư trú, hộ chiếu, hộ kinh doanh, trợ giúp xã hội, khuyết tật, hộ nghèo, học phí, người có công, giấy
+phép xây dựng, vỉa hè và đường bộ, an ninh trật tự. Bảng mẫu theo văn bản ban hành nằm ở [mục 7 tài liệu nghiệp vụ](nghiep-vu-thu-tuc-hanh-chinh.md#7-phạm-vi-tờ-khai).
+Cách khai báo một mẫu mới ở [mục 5 tài liệu kiến trúc](kien-truc-thu-tuc.md#5-mẫu-tờ-khai-dạng-khai-báo).
 
-Ứng dụng chỉ mở mẫu khi mã và tên thủ tục khớp. Mẫu hộ kinh doanh còn được đối chiếu ngày hiệu lực và đúng dòng giấy tờ, mẫu bị khóa thì không có nút điền và ghi rõ lý do. Mẫu số 2 chỉ hỏi các nội dung được chọn, bản Word vẫn giữ đủ trang của mẫu. Một số trường hợp cần mẫu khác, ví dụ CT02. Với thủ tục chưa ánh xạ, **Lập phiếu chuẩn bị** cho phép in thông tin đối chiếu và chọn giấy tờ cần mang. Phiếu này không thay thế tờ khai của cơ quan tiếp nhận.
+Trang chỉ mở mẫu khi mã, tên thủ tục, dòng giấy tờ và ngày hiệu lực của mẫu đều khớp. Mẫu bị khóa thì không có nút điền và ghi rõ lý do. Bản Word
+giữ đủ trang và chữ của mẫu gốc. Với thủ tục chưa có mẫu, **Lập phiếu chuẩn bị** cho phép in thông tin đối chiếu; phiếu này không thay cho mẫu của
+cơ quan có thẩm quyền.
 
 ## Điện thoại và bảo vệ thông tin
 
@@ -100,7 +99,7 @@ Công cụ `extract.py` dùng PDFium để lấy lớp chữ của tệp đầu 
 Đặt `PROCEDURE_UPDATES_ENABLED=true` để API tự đọc Công báo Chính phủ và Công báo Thành phố 6 giờ một lần, Cổng văn bản Chính phủ mỗi ngày. Mặc định tắt. Văn bản lấy được nằm trong bảng `LegalNotice`, tìm và mở được sau khoảng nửa phút, không cần khởi động lại.
 
 - Lần đầu, mỗi nguồn quét dần từ mới về đầu năm, mỗi lượt tối đa 150 văn bản. Với nhịp 6 giờ, việc quét kéo dài nhiều ngày. Phần mới trong ngày luôn được đọc trước.
-- Mỗi lượt có một dòng ở `ProcedureSyncRun`: số mục đã liệt kê, đã tải, thay đổi, lỗi, số thiếu đã bù. Lượt lỗi báo cho quản trị và giữ nguyên dữ liệu đang dùng. Mã lỗi thường gặp: `NETWORK`, `TIMEOUT` là đứt mạng; `HOST_NOT_ALLOWED` là nguồn chuyển sang máy chủ lạ; `BAD_FORMAT`, `TOO_MANY_ERRORS` là nguồn đổi cấu trúc trang hoặc hỏng nhiều trang; `FILES_UNAVAILABLE` là máy chủ tệp hỏng; `INTERRUPTED` là máy chủ tắt giữa chừng.
+- Mỗi lượt có một dòng ở `ProcedureSyncRun`: số mục đã liệt kê, đã tải, thay đổi, lỗi, số thiếu đã bù. Lượt lỗi báo cho quản trị và giữ nguyên dữ liệu đang dùng. Mã lỗi thường gặp: `NETWORK`, `TIMEOUT` là đứt mạng; `HOST_NOT_ALLOWED` là nguồn chuyển sang máy chủ lạ; `BAD_FORMAT`, `TOO_MANY_ERRORS` là nguồn đổi cấu trúc trang hoặc hỏng nhiều trang; `INTERRUPTED` là máy chủ tắt giữa chừng. Máy chủ tệp ngừng thì lượt vẫn hoàn thành: văn bản được ghi thiếu phần chữ, các lượt sau lấy lại tệp, tối đa 28 lần.
 - Số hiệu còn thiếu của năm nằm ở `LegalGap`. Số còn thiếu không có nghĩa là văn bản không tồn tại: có văn bản không đăng công khai.
 - Đầu năm, khai ngày nghỉ Tết Âm lịch, Giỗ Tổ, ngày liền kề Quốc khánh và nghỉ bù vào `PROCEDURE_HOLIDAYS`, ngày làm bù vào `PROCEDURE_WORKDAYS`, dạng `YYYY-MM-DD`, cách nhau bằng dấu phẩy. Thiếu phần này thì hạn rà sớm hơn thực tế.
 

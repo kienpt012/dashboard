@@ -56,3 +56,14 @@
 19. Mới kiểm thử với máy chủ giả lập; chưa gọi LGSP thật. Cấu hình từng nguồn phải điền theo đặc tả dịch vụ khi phường
     được cấp tài khoản kết nối.
 20. Access token LGSP giữ trong bộ nhớ từng tiến trình API; chạy nhiều bản API thì mỗi bản xin token riêng.
+
+## Thủ tục hành chính
+
+21. Trang giúp chuẩn bị hồ sơ, chưa nộp hồ sơ trực tuyến và chưa đăng nhập VNeID. Muốn nộp qua mạng, người dân sang Cổng Dịch vụ
+    công quốc gia.
+22. Chưa phải thủ tục nào của phường cũng có mẫu điền trên trang; thủ tục chưa có mẫu vẫn xem được giấy tờ và tải biểu mẫu gốc.
+23. Lấy cập nhật từ Cổng Dịch vụ công quốc gia cần máy chủ có đường mạng tới được cổng này. Không tới được thì danh mục giữ bản đang
+    dùng và lượt lấy ghi lỗi ở `Nguồn cập nhật`.
+24. Địa chỉ, điện thoại, giờ làm việc của nơi tiếp nhận và một số mức lệ phí cần địa phương xác nhận trước khi mở cho người dân, xem mục 9
+    của [nghiệp vụ thủ tục hành chính](nghiep-vu-thu-tuc-hanh-chinh.md).
+25. Quét QR căn cước chỉ giúp điền nhanh, không xác thực danh tính. Đọc chip cần đầu đọc riêng, chưa hỗ trợ.

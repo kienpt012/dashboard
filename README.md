@@ -1,7 +1,5 @@
 # IOC — Trung tâm điều hành thông minh cấp xã
 
-[Tra cứu thủ tục, văn bản pháp luật và điền tờ khai bằng QR căn cước](docs/tra-cuu-thu-tuc.md) · `/thu-tuc`
-
 Hệ thống điều hành cho UBND xã, phường, đặc khu theo hướng **"từ dữ liệu đến trách nhiệm"**: số liệu được lấy từ kho
 dữ liệu nghiệp vụ hoặc do cán bộ báo cáo kèm minh chứng, gom thành các bộ chỉ tiêu, hiển thị trên màn hình điều hành,
 và mọi việc chờ đều có hạn, có người chịu trách nhiệm. Cài cho địa phương nào cũng được: tên đơn vị, cơ cấu tổ chức
@@ -32,6 +30,9 @@ và bộ chỉ tiêu được chọn qua trình thiết lập, không viết c�
   duyệt để quá hạn (ghi trách nhiệm), nhắc việc, yêu cầu giải trình, thông báo, màn hình trách nhiệm người đứng đầu.
 - **Đề xuất chỉ tiêu** từ AI (trích xuất văn bản, OCR, chạy cục bộ) và từ cán bộ; kết quả AI phải có người rà soát và trình.
 - **Lịch làm việc của lãnh đạo** theo tuần, công khai cho người dân trên cổng thông tin (kèm bản PDF đã ký).
+- **Thủ tục hành chính cho người dân** (`/thu-tuc`, không cần đăng nhập): tìm bằng lời nói hằng ngày, có dấu hoặc không dấu;
+  xem nơi nộp, giấy tờ, thời hạn, lệ phí kèm căn cứ; điền tờ khai ngay trên trình duyệt, quét được mã QR căn cước, rồi tải
+  tệp Word đúng mẫu ban hành. Công báo được đọc hằng ngày: mẫu hết hiệu lực tự ngừng, thay đổi thành việc rà cho cán bộ.
 - Phản ánh của người dân, cổng công khai, Public Dashboard Studio, xuất Excel, nhật ký hệ thống, nút **góp ý, báo lỗi**
   kèm địa chỉ trang trên mọi màn hình; khôi phục mật khẩu qua thư công vụ hoặc tin nhắn (khi đơn vị có cổng SMS).
 
@@ -39,9 +40,10 @@ và bộ chỉ tiêu được chọn qua trình thiết lập, không viết c�
 
 Tài liệu nghiệp vụ bản 2: [phân tích yêu cầu](docs/requirements/01-phan-tich-yeu-cau-khach-hang.md) ·
 [thiết kế](docs/requirements/02-thiet-ke-ioc-v2.md) · [góp ý sau báo cáo 10/2026](docs/requirements/05-gop-y-sau-bao-cao-2026-10.md) ·
-[quyết định D-009…D-039](docs/DECISIONS.md). Tài liệu theo mảng: [bàn làm việc số](docs/digital-workspace.md) ·
+[quyết định D-009…D-050](docs/DECISIONS.md). Tài liệu theo mảng: [bàn làm việc số](docs/digital-workspace.md) ·
 [văn bản chỉ đạo](docs/van-ban-chi-dao.md) · [dự báo và quyền xem](docs/du-bao-va-quyen-xem.md) ·
-[kết nối dữ liệu ngoài](docs/ket-noi-du-lieu.md).
+[kết nối dữ liệu ngoài](docs/ket-noi-du-lieu.md) · thủ tục hành chính: [nghiệp vụ](docs/nghiep-vu-thu-tuc-hanh-chinh.md),
+[kiến trúc](docs/kien-truc-thu-tuc.md), [tra cứu và điền tờ khai](docs/tra-cuu-thu-tuc.md).
 
 ## Cài đặt
 

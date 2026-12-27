@@ -16,10 +16,12 @@ Hệ thống gồm hai khu vực:
 
 | Khu vực | Địa chỉ | Người dùng |
 |---|---|---|
-| Cổng thông tin công khai | `http://<địa-chỉ-máy-chủ>` | Người dân: xem kết quả thực hiện, gửi và tra cứu phản ánh |
+| Cổng thông tin công khai | `http://<địa-chỉ-máy-chủ>` | Người dân: tra cứu thủ tục, điền tờ khai, xem kết quả thực hiện, gửi và tra cứu phản ánh |
 | Khu vực quản trị | `http://<địa-chỉ-máy-chủ>/admin` | Cán bộ, công chức có tài khoản |
 
 > Địa chỉ cụ thể do quản trị viên cung cấp. Khi cài trên một máy tính, địa chỉ mặc định là `http://localhost:8080`.
+
+Ảnh trong tài liệu chụp trên dữ liệu mẫu; tên cán bộ và số liệu trong ảnh không phải số liệu của địa phương đang dùng.
 
 ## 1.2 Vai trò người dùng
 

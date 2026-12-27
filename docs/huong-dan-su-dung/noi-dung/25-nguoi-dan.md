@@ -212,7 +212,7 @@ Dùng để theo dõi thay đổi của thủ tục hành chính và văn bản 
 
 ![Danh sách việc cần rà](anh/nd-03.png)
 
-1. **Các thẻ** — `Việc cần rà`, `Tờ khai`, `Nội dung của phường`, `Nguồn cập nhật`, `Báo từ người dân`. Số trong ngoặc là việc chờ rà, mẫu đang ngừng và nội dung chờ xử lý.
+1. **Các thẻ** — `Việc cần rà`, `Tờ khai`, `Nội dung của phường`, `Nguồn cập nhật`, `Báo từ người dân`, `Nhu cầu tra cứu`. Số trong ngoặc là việc chờ rà, mẫu đang ngừng và nội dung chờ xử lý.
 2. **Tìm kiếm và bộ lọc** — tìm theo tên hoặc mã thủ tục, không cần gõ dấu; lọc theo trạng thái và mức.
 3. **Danh sách** — việc chờ rà xếp theo hạn, việc quá hạn ghi chữ đỏ; bấm một dòng để xem khác biệt.
 
@@ -277,3 +277,13 @@ Thẻ `Nguồn cập nhật` ghi từng lần lấy dữ liệu: nguồn, kết 
 1. Ở cuối trang mỗi thủ tục, người dân bấm `Báo nội dung chưa đúng`, chọn `Mục chưa đúng`, `Vấn đề`, ghi chú nếu cần rồi bấm `Gửi`. Hệ thống không hỏi thông tin liên hệ và không nhận ghi chú có số giấy tờ hoặc số điện thoại.
 2. Cán bộ mở thẻ `Báo từ người dân`, bấm một dòng, dùng `Mở trang thủ tục` để đối chiếu và `Xem nội dung của phường` nếu phải sửa.
 3. Nhập `Kết quả xử lý` từ 5 đến 500 ký tự, bấm `Đã xử lý`.
+
+#### Xem nhu cầu tra cứu
+
+![Số lượt tra cứu và thủ tục được mở nhiều](anh/nd-03-nhu-cau.png)
+
+1. **Khoảng thời gian** — `7 ngày`, `30 ngày` hoặc `90 ngày` tính đến hôm nay.
+2. **Số lượt** — tra cứu, không tìm thấy, mở thủ tục, tạo tờ khai.
+3. **Thủ tục được mở nhiều** — thủ tục người dân cần nhất; nhãn `Chưa có mẫu điền` cho biết tờ khai của thủ tục chưa điền được trên trang.
+
+Dùng bảng này để chọn thủ tục cần soạn `Nội dung của phường` trước. Hệ thống chỉ đếm số lượt theo ngày, không lưu câu hỏi hay thông tin của người tra cứu; số dưới 5 không hiện con số đúng.

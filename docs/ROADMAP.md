@@ -11,5 +11,6 @@ Ký hiệu: ☑ xong · ◐ đang làm · ☐ kế hoạch. Bằng chứng cho c
 | 8 | IOC Copilot | Truy vấn có kiểm soát quyền; duyệt hàng loạt qua preview, xác nhận và `AgentAction`; hội thoại đa lượt và bộ đánh giá RQ5 còn tiếp tục | ◐ chức năng chính đã có |
 | 9 | Cập nhật số liệu từ báo cáo | Trích xuất giá trị thực hiện, khớp Target (enum PROGRESS_UPDATE đã có sẵn), duyệt tạo ProgressUpdate PENDING theo luồng review hiện có | ☐ kế hoạch |
 | 10 | Giọng nói & mở rộng | Speech-to-text tiếng Việt local (whisper.cpp/faster-whisper), màn hình quản lý model/theo dõi job/chất lượng dữ liệu, CI, hướng dẫn backup/restore | ☐ kế hoạch |
+| 11 | Thủ tục hành chính cho người dân | Tra cứu theo cách nói hằng ngày, tờ khai điền trên trình duyệt, theo dõi văn bản mới, rà soát, chế độ tại quầy | ◐ chức năng chính đã có; chờ phường xác nhận các nội dung ở mục 9 [tài liệu nghiệp vụ](nghiep-vu-thu-tuc-hanh-chinh.md) |
 
 Nguyên tắc chuyển giai đoạn: chỉ tiến khi giai đoạn trước có bằng chứng chạy được qua test, QA hoặc số đo tái lập; mọi thay đổi kiến trúc quan trọng được ghi trong [nhật ký quyết định](DECISIONS.md).

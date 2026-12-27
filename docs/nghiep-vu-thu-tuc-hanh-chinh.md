@@ -171,7 +171,8 @@ tờ khai tự tắt; trang vẫn hiện nội dung và lý do; việc rà mẫu
 **TK-08. Ưu tiên biểu mẫu quốc gia.** Người chọn nộp trực tuyến được dẫn sang đúng thủ tục trên Cổng quốc gia; tờ khai soạn tại
 đây dùng để đối chiếu khi khai.
 
-**TK-09. Máy dùng chung.** Chế độ tại quầy xóa phiên khi bấm xong hoặc khi không thao tác. *Thông tư 13/2026/TT-BTP, Điều 8.*
+**TK-09. Máy dùng chung.** Chế độ tại quầy xóa phiên khi bấm xong hoặc sau 3 phút không thao tác. Trên máy riêng, hồ sơ được giữ
+30 phút để người dân kịp tìm giấy tờ. *Thông tư 13/2026/TT-BTP, Điều 8.*
 
 ### 5.3. Dữ liệu cá nhân
 
@@ -268,47 +269,61 @@ Người dân chọn chỗ sai và lý do trong danh sách; ghi thêm là tùy c
 chuyển thành việc rà gấp. Sai ở bản công bố thì phường chuyển cơ quan công bố; cơ quan đó chỉnh lý trong 5 ngày làm việc.
 *Thông tư 22/2026/TT-BTP, Điều 21 khoản 3.*
 
-## 7. Phạm vi tờ khai đợt đầu
+## 7. Phạm vi tờ khai
 
-| Nhóm | Tờ khai | Thủ tục |
-| --- | --- | --- |
-| Hộ tịch (đã có) | Khai sinh, kết hôn, khai tử, đăng ký lại, trích lục, tình trạng hôn nhân | 1.001193, 1.000894, 1.000656, 1.004884, 1.004746, 1.005461, 2.000635, 1.004873 |
-| Cư trú, hộ chiếu (đã có) | CT01, TK01 | 1.116788, 1.116789, 1.010041, 1.001456 |
-| Hộ tịch (thêm) | Nhận cha mẹ con, cải chính, giám hộ, ghi chú ly hôn | 1.001022, 1.004859, 1.004837, 2.000554 |
-| Hộ kinh doanh | Mẫu số 1 đến 5, Thông tư 68/2025/TT-BTC | 1.001612, 2.000720, 1.001570, 1.001266, 2.000575 |
-| Trợ giúp xã hội | Mẫu số 01, 02, 03, Nghị định 335/2026/NĐ-CP | 1.014027, 1.116909, 1.014028, 1.116910 |
-| Khuyết tật, hộ nghèo | Mẫu số 01 Thông tư 01/2019; Mẫu số 01 Thông tư 25/2026/TT-BNNMT | 1.001699, 1.001653, 1.116214, 1.116215 |
-| Nhà ở, đất đai | Đơn cấp phép xây dựng; đơn hòa giải; đơn đăng ký biến động | 1.013225, 1.013229, 1.012812, 1.115928 |
-| Khác | Sử dụng tạm vỉa hè; mất hộ chiếu; lý lịch tư pháp | 1.013274, 1.010386, 3.000333 |
+46 mẫu điền được trên trang, dùng cho 82 thủ tục:
+
+| Nhóm | Mẫu | Văn bản ban hành | Số thủ tục |
+| --- | --- | --- | --- |
+| Hộ tịch | Tờ khai số 1 đến số 19 | Thông tư 04/2024/TT-BTP, Phụ lục 5 | 36 |
+| Cư trú | Mẫu CT01; Mẫu số 01, 02 | Thông tư 116/2026/TT-BCA; Nghị định 58/2026/NĐ-CP, Phụ lục IV | 6 |
+| Hộ chiếu | Mẫu TK01, TK05 | Thông tư 69/2026/TT-BCA | 6 |
+| Hộ kinh doanh | Mẫu số 1 đến số 5 | Thông tư 68/2025/TT-BTC, Phụ lục II | 5 |
+| Trợ giúp xã hội | Mẫu số 01 đến số 04 | Nghị định 335/2026/NĐ-CP | 6 |
+| Khuyết tật | Mẫu số 01 | Thông tư 01/2019/TT-BLĐTBXH, bản sửa đổi năm 2023 | 2 |
+| Hộ nghèo, hộ cận nghèo | Mẫu số 01 | Thông tư 25/2026/TT-BNNMT, Phụ lục I | 2 |
+| Học phí, chi phí học tập | Ba mẫu đơn | Nghị định 238/2025/NĐ-CP, Phụ lục II, III, IV | 5 |
+| Người có công | Mẫu số 32 | Nghị định 131/2021/NĐ-CP, Phụ lục I | 2 |
+| Giấy phép xây dựng | Mẫu số 01, 02 | Nghị định 217/2026/NĐ-CP, Phụ lục II | 6 |
+| Vỉa hè, đường bộ | Bốn mẫu đơn | Nghị định 241/2026/NĐ-CP, Phụ lục III, IV, VI | 3 |
+| An ninh, trật tự | Mẫu số 03 | Nghị định 58/2026/NĐ-CP, Phụ lục I | 3 |
 
 Một mẫu chỉ được đưa vào khi có tệp hoặc trang gốc của văn bản ban hành, còn hiệu lực, và đã so bản điền với mẫu gốc.
+Danh sách thủ tục của từng mẫu nằm ở mục `uses` trong tệp khai báo của mẫu.
+
+Chưa làm: mười hai mẫu của Nghị định 131/2021/NĐ-CP dành cho người có công, đơn hòa giải và đăng ký biến động đất đai, tờ khai lý lịch tư
+pháp, tờ khai bảo hiểm xã hội.
 
 ## 8. Nghiệm thu
 
-| Tiêu chí | Mức hiện có | Mức phải đạt |
-| --- | --- | --- |
-| Thủ tục đúng đứng đầu, 140 câu hỏi giữ riêng | 41% | từ 80% |
-| Thủ tục đúng trong 3 kết quả đầu | 43% | từ 92% |
-| Câu hỏi trong phạm vi không ra kết quả | 36% | không quá 2% |
-| Thủ tục tỉnh khác trong kết quả | có | không có |
-| Câu hỏi ngoài phạm vi vẫn đưa thủ tục | 2 trên 10 | không quá 1 trên 10 |
-| Thủ tục thiết yếu có đủ năm câu trả lời kèm nguồn | chưa có | 100%, thiếu thì ghi rõ thiếu |
-| Tuổi dữ liệu thủ tục thiết yếu | cập nhật tay | không quá 24 giờ |
-| Số văn bản thiếu trong năm, chưa có lý do | không đo | có danh sách, giảm dần |
-| Yêu cầu mạng mang dữ liệu tờ khai | chưa kiểm tự động | 0 |
-| Dùng được bằng bàn phím, màn hình 360 px, nền tối | đạt phần lớn | WCAG 2.1 mức AA cho luồng chính |
+| Tiêu chí | 23/12/2026 | 27/12/2026 | Mức phải đạt |
+| --- | --- | --- | --- |
+| Thủ tục đúng đứng đầu, 140 câu hỏi giữ riêng | 41% | 89% | từ 80% |
+| Thủ tục đúng trong 3 kết quả đầu | 43% | 96% | từ 92% |
+| Câu hỏi trong phạm vi không ra kết quả | 36% | 2 câu (1,4%) | không quá 2% |
+| Thủ tục tỉnh khác trong kết quả | có | không có | không có |
+| Câu hỏi ngoài phạm vi vẫn đưa thủ tục như khớp hẳn | 2 trên 10 | 1 trên 10 | không quá 1 trên 10 |
+| 321 thủ tục thiết yếu có nơi nộp, giấy tờ | chưa có | 321 | tất cả |
+| Có thời hạn trả kết quả; có mức phí, lệ phí | chưa có | 295; 113 | bản công bố không nêu thì trang ghi rõ và chỉ nơi hỏi |
+| Tuổi dữ liệu văn bản | cập nhật tay | Công báo 6 giờ một lần, Cổng văn bản mỗi ngày | không quá 24 giờ |
+| Tuổi dữ liệu thủ tục | cập nhật tay | bản chụp ngày 22/12/2026, cập nhật bằng lệnh | không quá 24 giờ |
+| Số văn bản thiếu trong năm, chưa có lý do | không đo | có danh sách ở trang rà soát | giảm dần |
+| Yêu cầu mạng mang dữ liệu tờ khai | chưa kiểm tự động | 0, kiểm ở mọi mẫu | 0 |
+| Dùng được bằng bàn phím, màn hình 360 px, nền tối | đạt phần lớn | luồng chính đạt | WCAG 2.1 mức AA cho luồng chính |
 
-Đo ngày 23/12/2026 sau khi có lớp dữ liệu của phường (đúng ngay / trong 3 kết quả đầu):
+Tuổi dữ liệu thủ tục chưa đạt vì danh mục còn lấy bằng lệnh `npm run procedures:sync -- --refresh --details=all`. Đơn vị vận hành đặt lịch
+chạy lệnh này trên máy mở được Cổng Dịch vụ công quốc gia; máy đi qua WARP hoặc VPN không mở được cổng.
 
-| Bộ câu hỏi | Trước | Sau |
+Kết quả tìm khi có và không có mô hình ngữ nghĩa, đo ngày 27/12/2026 (đúng ngay / trong 3 kết quả đầu):
+
+| Bộ câu hỏi | Có mô hình | Chỉ dùng từ khoá |
 |---|---|---|
-| 140 câu giữ riêng, thủ tục thường gặp | 41% / 43% | 87% / 99% |
-| 42 câu tự viết, thủ tục ít gặp | 12% / 14% | 50% / 79% |
-| 308 câu sinh từ tên thủ tục, nhóm có câu mẫu | 8% / 9% | 44% / 67% |
-| 226 câu sinh từ tên thủ tục, nhóm chưa có câu mẫu | 1% / 2% | 22% / 36% |
+| 140 câu giữ riêng | 89% / 96% | 81% / 92% |
+| 102 câu kiểm, gồm câu không dấu, chữ tắt, từ địa phương | 90% / 98% | 81% / 90% |
+| 132 câu bổ sung | 95% / 98% | 84% / 97% |
 
-Với 140 câu giữ riêng, không còn câu nào không ra kết quả và không còn thủ tục của tỉnh khác. Trong 10 câu ngoài phạm vi, 1 câu còn bị coi là khớp chắc, 4 câu hiện dưới dạng thủ tục gần nhất.
-Danh sách thủ tục cần viết câu mẫu có tham khảo mã trong bộ 140 câu, nên số của bộ này cao hơn thực tế. Cần đo lại bằng câu hỏi thật thu tại phường.
+Bộ giữ riêng chạy một lần sau khi đã chốt dữ liệu và cấu hình. Danh sách thủ tục cần viết câu mẫu có tham khảo mã trong bộ này nên số
+có thể cao hơn thực tế; cần đo lại bằng câu hỏi thật thu tại phường.
 
 Kịch bản kiểm tra với người dùng, mỗi kịch bản làm trọn từ câu hỏi đến tờ khai hoặc nơi nộp:
 
@@ -338,11 +353,13 @@ Kịch bản kiểm tra với người dùng, mỗi kịch bản làm trọn t�
 
 ## 10. Lộ trình
 
-| Mốc | Kết quả |
-| --- | --- |
-| 24/12 | Lớp dữ liệu của phường, tìm theo cách nói đời thường, thẻ tóm tắt |
-| 25/12 | Tờ khai dạng khai báo; chuyển 10 mẫu đang có; thêm hộ kinh doanh, trợ giúp xã hội |
-| 26/12 | Cập nhật tự động, màn hình rà soát, theo dõi số văn bản thiếu |
-| 27/12 | Chế độ tại quầy, thống kê nhu cầu, kiểm thử 12 kịch bản, rà bảo mật |
-| 28/12 | Khoá mã, dựng bản triển khai, hướng dẫn sử dụng |
-| Sau bảo vệ | Hỏi đáp có trích nguồn, thêm tờ khai, chuyển theo Luật Hộ tịch mới trước 01/03/2027 |
+Đã có: lớp dữ liệu của phường, tìm theo cách nói đời thường, thẻ tóm tắt, tờ khai dạng khai báo, đọc văn bản mới, màn hình rà soát, theo
+dõi số văn bản thiếu, chế độ tại quầy, phiếu hướng dẫn, thống kê nhu cầu.
+
+| Thứ tự | Việc | Điều kiện |
+| --- | --- | --- |
+| 1 | Phường xác nhận các nội dung ở mục 9, nhập giờ và quầy tiếp nhận | Có người phụ trách từng lĩnh vực |
+| 2 | Chuyển nội dung theo Luật Hộ tịch 03/2026/QH16 | Trước 01/03/2027 |
+| 3 | Thêm mẫu tờ khai còn thiếu ở mục 7 | Có tệp mẫu gốc |
+| 4 | Lấy dữ liệu thủ tục qua kết nối chính thức | Tài khoản kết nối do Thành phố cấp |
+| 5 | Hỏi đáp có trích nguồn theo mục 5.4 | Bộ câu hỏi thật để đánh giá |

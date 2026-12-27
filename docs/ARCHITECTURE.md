@@ -107,3 +107,10 @@ Trước mỗi job trích xuất, worker kiểm tra `OllamaService.isAvailable()
 - **IOC Copilot** (đã triển khai): truy vấn dữ liệu qua công cụ có schema và kiểm soát quyền; hành động duyệt hàng loạt phải qua bước xem trước, xác nhận và ghi `AgentAction`/audit. LLM không được sinh SQL tự do để thực thi.
 - **PROGRESS_UPDATE từ báo cáo** (giai đoạn 9): enum `CandidateKind.PROGRESS_UPDATE` đã có sẵn trong schema, luồng trích xuất giá trị thực hiện và duyệt tạo ProgressUpdate chưa hiện thực.
 - **Speech-to-text tiếng Việt** (giai đoạn 10): đánh giá whisper.cpp/faster-whisper local.
+
+## 8. Thủ tục hành chính cho người dân
+
+Trang công khai `/thu-tuc` và màn hình rà soát `/admin/ra-soat-thu-tuc` dùng chung API và PostgreSQL với phần điều hành. Dữ liệu
+gồm phần gốc đóng trong ảnh Docker (`apps/api/data`) và phần thay đổi trong CSDL; API ghép hai phần trong bộ nhớ và thay nguyên khối
+khi có bản mới. Tờ khai do trình duyệt điền vào tệp Word, máy chủ chỉ phát mẫu trống và khai báo ô.
+Chi tiết: [kiến trúc phần thủ tục hành chính](kien-truc-thu-tuc.md).

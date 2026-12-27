@@ -69,6 +69,22 @@ chuyên viên). Mật khẩu theo `.env` (`DEMO_USER_PASSWORD`).
   từ thư viện → thời hạn trách nhiệm → áp dụng. Tên ứng dụng, tiêu đề, email, tệp Excel đổi theo ngay.
 - Nút **Báo lỗi** nổi ở mọi màn hình: tự ghi địa chỉ trang, mã màn hình, thời điểm, dán được ảnh chụp.
 
+### 10. Thủ tục hành chính cho người dân (`/thu-tuc` không đăng nhập, `/admin/ra-soat-thu-tuc` mã ND-03)
+
+Chuẩn bị: ảnh mã QR căn cước giả lập trên máy, một thủ tục có tờ khai điền được (khai sinh), một mẫu đang dùng để khoá thử.
+
+- Gõ như lời nói, không dấu: `be moi sinh can lam giay to gi`, `xin giay doc than`, `mo tiem tap hoa`. Mở kết quả đầu: thẻ tóm tắt trả
+  lời bốn câu người dân hỏi trước tiên là nộp ở đâu, giấy tờ gì, bao lâu, bao nhiêu tiền, kèm căn cứ. *Talking point*: người dân không
+  cần biết tên thủ tục.
+- Bấm `Điền tờ khai`, quét ảnh QR giả lập, điền vài ô, bấm `Kiểm tra và tải Word`. Mở tệp Word: đúng mẫu ban hành, chữ đã điền
+  vào đúng chỗ. *Talking point*: tờ khai do trình duyệt điền, máy chủ không nhận nội dung nào của người dân.
+- Bấm `Lưu hồ sơ có mật khẩu`, tải lại trang, `Mở hồ sơ đã lưu`: làm tiếp được từ chỗ đang dở.
+- Đăng nhập `van.thu`, mở `Rà soát thủ tục`: việc cần rà do văn bản mới, câu trong văn bản và hạn xử lý. Đăng nhập `chu.tich`, thẻ
+  `Tờ khai`, khoá một mẫu kèm lý do: trang người dân mất nút điền và hiện lý do; mở lại thì dùng được ngay. *Talking point*: văn bản
+  đổi thì mẫu cũ tự ngừng, không chờ ai nhớ ra.
+- Thẻ `Nhu cầu tra cứu`: thủ tục người dân mở nhiều, câu không ra kết quả, thủ tục chưa có mẫu điền. *Talking point*: phường biết cần
+  soạn gì trước, chỉ đếm số lượt, không lưu câu hỏi.
+
 ### Thông điệp chốt
 
 - **Dữ liệu → chỉ tiêu → trách nhiệm** khép kín: mọi con số truy được nguồn, mọi việc chờ đều có hạn và có người chịu

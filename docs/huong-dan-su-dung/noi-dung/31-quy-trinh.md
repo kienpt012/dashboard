@@ -196,7 +196,7 @@ Quy trình áp dụng cho phản ánh, kiến nghị người dân gửi qua c�
 Trạng thái chính của hồ sơ lần lượt là `Mới tiếp nhận` → `Đã phân công` → `Đang xử lý` → `Chờ duyệt kết quả` → `Đã có kết quả` → `Đã đóng`. Các nhánh phụ gồm `Chờ người dân bổ sung` (bước 5), `Không tiếp nhận` (sau bước 2) và `Xem xét lại` (bước 10). Trong quy trình này, Quản trị hệ thống có cùng quyền với Lãnh đạo UBND. "Cán bộ xử lý" là chuyên viên hoặc trưởng phòng được chọn tại ô `Cán bộ xử lý`.
 
 #### Bước 1. Người dân gửi phản ánh
-1. Trên cổng thông tin công khai, bấm `Gửi và tra cứu phản ánh` trên thanh menu, chọn thẻ `Gửi phản ánh`.
+1. Trên cổng thông tin công khai, bấm `Phản ánh, kiến nghị` trên thanh menu, chọn thẻ `Gửi phản ánh`.
 2. Chọn `Lĩnh vực`, nhập `Tiêu đề`, `Nội dung`, `Địa điểm`. Nếu có ảnh hoặc tệp PDF thì đính kèm (tối đa 5 tệp, mỗi tệp không quá 10 MB).
 3. Nhập thông tin liên hệ. Muốn nhận thư báo tiến độ thì nhập `Email`, rồi chọn `Email` tại `Nhận thông báo qua`.
 4. Đánh dấu `Nội dung không phải khiếu nại, tố cáo` và `Đồng ý cho cơ quan sử dụng thông tin liên hệ để xử lý phản ánh`, rồi bấm `Gửi phản ánh`.
@@ -242,7 +242,7 @@ Trưởng phòng chỉ phân công được trong phòng mình. Chỉ văn thư,
 
 #### Bước 5. Yêu cầu người dân bổ sung thông tin
 1. Cán bộ xử lý bấm `Yêu cầu bổ sung`, nhập `Nội dung cần người dân bổ sung`, bấm `Xác nhận`. Hồ sơ chuyển sang `Chờ người dân bổ sung`, và hệ thống đặt `Hạn bổ sung` (mặc định 7 ngày).
-2. Người dân mở thẻ `Tra cứu hồ sơ` (mục 2.6), nhập `Mã phản ánh`, `Mã bảo mật`, bấm `Tra cứu`. Người dân nhập thông tin vào khung `Trao đổi` rồi bấm `Gửi`; nếu cần gửi thêm tệp thì bấm `Chọn tệp`, sau đó bấm `Gửi tệp`.
+2. Người dân mở thẻ `Tra cứu phản ánh` (mục 2.6), nhập `Mã phản ánh`, `Mã bảo mật`, bấm `Tra cứu`. Người dân nhập thông tin vào khung `Trao đổi` rồi bấm `Gửi`; nếu cần gửi thêm tệp thì bấm `Chọn tệp`, sau đó bấm `Gửi tệp`.
 3. Khi người dân gửi nội dung ở khung `Trao đổi`, hồ sơ tự trở lại `Đang xử lý`. `Hạn xử lý` được cộng thêm đúng khoảng thời gian đã chờ người dân. Nếu người dân chỉ gửi tệp hoặc trả lời qua điện thoại, hồ sơ vẫn ở `Chờ người dân bổ sung`.
 4. Nếu hết `Hạn bổ sung` mà người dân không phản hồi, hồ sơ có nhãn `Quá hạn bổ sung` và hiện trong bộ lọc `Quá hạn bổ sung`. Trưởng phòng hoặc lãnh đạo bấm `Kết thúc do quá hạn bổ sung`, nhập `Ghi chú` nếu cần, rồi bấm `Xác nhận`. Hồ sơ chuyển sang `Đã đóng` và người dân thấy thông báo kết thúc khi tra cứu.
 

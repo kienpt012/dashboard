@@ -54,6 +54,17 @@ Kiểm tra trình duyệt bao phủ các luồng chính ở cổng công khai v�
 
 Kịch bản trình diễn chuẩn được mô tả tại [DEMO_SCRIPT.md](DEMO_SCRIPT.md). Ảnh chụp và dữ liệu QA theo từng lần chạy là artefact cục bộ, không phải tài liệu nguồn của dự án.
 
+Phần thủ tục hành chính có các lệnh riêng:
+
+| Lệnh | Phạm vi |
+|---|---|
+| `npm run test:procedures` | Danh mục, khai báo tờ khai, điền tệp Word, chọn trường hợp, lưu và mở lại hồ sơ |
+| `npm run test:ward` | Phạm vi cấp phường, câu mẫu và ngưỡng tìm kiếm |
+| `npm run qa:procedures` | Trọn luồng của người dân trên trình duyệt: tìm, chuẩn bị giấy tờ, quét QR giả lập, tải tệp, mở lại hồ sơ |
+| `npm run qa:forms` | Điền từng mẫu tờ khai trên trình duyệt, so tệp Word với mẫu gốc, kiểm dữ liệu không rời trang |
+
+Kiểm thử phần rà soát và cập nhật cần PostgreSQL: đặt `PROCEDURE_DB_TEST=1` rồi chạy `test/procedure-*.test.ts` trong `apps/api`.
+
 ## 5. Benchmark AI/OCR
 
 Benchmark dùng dataset có version trong `eval/dataset-v1/` để so sánh `rule`, `llm` và `hybrid`. Script chạy trực tiếp trên module API đã build, sau đó xuất JSON và CSV gồm precision, recall, F1, độ chính xác từng trường và thời gian xử lý.

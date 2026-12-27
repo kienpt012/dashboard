@@ -68,6 +68,17 @@ Không có endpoint công khai nào chạm tới tài liệu/ứng viên.
 - Dữ liệu nguồn không đáng tin: qua cùng bước kiểm tra từng dòng với nhập Excel trước khi ghi; nhật ký kết nối không lưu
   thân phản hồi. Chi tiết: [kết nối dữ liệu ngoài](ket-noi-du-lieu.md).
 
+## 6b. Thủ tục hành chính cho người dân
+
+- Nội dung tờ khai, ảnh và mã QR căn cước chỉ xử lý trong trình duyệt. `npm run qa:forms` điền từng mẫu bằng giá trị đánh dấu rồi
+  kiểm mọi yêu cầu mạng, bộ nhớ trình duyệt và địa chỉ trang để chắc các giá trị đó không rời trang.
+- Quét bằng điện thoại: hai máy trao đổi gói đã mã hoá đầu cuối, máy chủ chỉ giữ gói trong bộ nhớ, dùng một lần, hết hạn sau 3 phút.
+- Tệp `.hoso` mã hoá trên thiết bị bằng AES-GCM 256 bit, khoá suy từ mật khẩu qua PBKDF2-SHA-256. Hệ thống không giữ mật khẩu.
+- Cổng báo nội dung chưa đúng không hỏi thông tin liên hệ, không lưu địa chỉ mạng, từ chối ghi chú có số giấy tờ hoặc số điện thoại.
+- Bộ lấy văn bản mới chỉ gọi máy chủ trong danh sách cho phép, kiểm lại sau mỗi lần chuyển hướng, giới hạn dung lượng và thời gian,
+  kiểm đúng loại tệp. Nội dung tải về là dữ liệu, không tự đổi trang của người dân: thay đổi chỉ mở việc rà hoặc ngừng mẫu.
+- Nội dung của phường phải có người thứ hai công bố; mọi lần công bố, khoá, mở mẫu đều có nhật ký.
+
 ## 7. An toàn nền tảng kế thừa
 
 Lớp AI đứng sau toàn bộ cơ chế sẵn có: JWT 8h + `tokenVersion` revocation, bcrypt, kiểm tra lại vai trò/trạng thái tài khoản mỗi request, rate limit, optimistic locking 2 tầng cho Target, dịch lỗi P2002/P2025/P2034 thành 409 tiếng Việt.
