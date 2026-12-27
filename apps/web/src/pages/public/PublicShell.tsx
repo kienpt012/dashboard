@@ -7,6 +7,7 @@ import { useThemeMode } from '@/app/theme';
 import { BrandMark } from '@/components/BrandMark';
 import { BackToTop } from '@/components/Scroll';
 import { currentYear } from '@/lib/format';
+import { readDesk } from '@/pages/procedures/Desk';
 import { TthcChatbot } from './TthcChatbot';
 import './public.css';
 
@@ -97,7 +98,7 @@ export function PublicShell({ children, title, width, footer = true }: { childre
         </footer>
       )}
       <BackToTop />
-      <TthcChatbot />
+      {!readDesk() && <TthcChatbot />}
     </div>
   );
 }

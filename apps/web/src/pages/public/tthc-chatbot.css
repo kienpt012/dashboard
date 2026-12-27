@@ -6,8 +6,14 @@
   box-shadow: 0 4px 16px rgb(15 23 42 / 18%);
 }
 
-.to-top.show + .tthc-launch.ant-btn {
+.pub:has(.tthc-launch, .dk-bar) .to-top {
   bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 620px) {
+  .pub:has(.dk-bar) .to-top {
+    bottom: calc(116px + env(safe-area-inset-bottom));
+  }
 }
 
 .tthc-drawer {

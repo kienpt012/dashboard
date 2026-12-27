@@ -142,8 +142,9 @@ export function TthcChatbot() {
           <Flex gap={8} role="status"><Spin size="small" />Đang kết nối…</Flex>
         ) : !ready ? (
           <div role="status">
-            Dịch vụ tra cứu thủ tục tạm thời chưa sẵn sàng. Vui lòng thử lại sau hoặc{' '}
-            <Link to="/phan-anh" onClick={() => setOpen(false)}>gửi phản ánh</Link> để được hỗ trợ.
+            Hỏi đáp tạm thời chưa sẵn sàng.{' '}
+            <Link reloadDocument to="/thu-tuc">Tra cứu thủ tục</Link> hoặc{' '}
+            <Link to="/phan-anh" onClick={() => setOpen(false)}>gửi phản ánh</Link>.
           </div>
         ) : (
           <>
