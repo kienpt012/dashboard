@@ -89,20 +89,7 @@ Các màn hình AI sau đăng nhập:
 
 `GET /api/health` chủ ý chỉ kiểm tra API và kết nối cơ sở dữ liệu để cơ chế hạ cấp khi Ollama tạm dừng vẫn hoạt động. `npm run start:ioc` và `start-ioc.cmd` kiểm tra thêm khả năng container API kết nối Ollama cũng như sự hiện diện của `vie`, `eng` trong Tesseract.
 
-## 3. Kiến trúc AI Docker hiện tại và hướng RAG
-
-**Kết nối Ollama từ container API** dùng mô hình Ollama chạy trên host để tận dụng trực tiếp GPU Windows; Compose không tạo một container Ollama thứ hai. Launcher một chạm chịu trách nhiệm khởi động Ollama và kiểm tra model trước khi bàn giao hệ thống ở trạng thái sẵn sàng.
-
-**pgvector (giai đoạn RAG — quyết định D-005)**: đổi image `postgres:17-alpine` → `pgvector/pgvector:pg17` là thao tác **phá vỡ volume hiện có** (musl → glibc làm sai lệch collation index). Quy trình bắt buộc: `pg_dump` toàn bộ dữ liệu → dừng stack → xóa/tạo volume mới → khởi động image pgvector → `restore` → chạy migration bật extension + thêm cột vector cho `DocumentChunk`. Chỉ thực hiện cùng lúc với giai đoạn 7, kèm hướng dẫn chi tiết tại thời điểm đó.
-
-## 4. Lưu ý vận hành
-
-- Worker trích xuất chạy trong tiến trình API: restart API giữa chừng thì job được claim lại sau lease 10 phút (an toàn nhưng chậm — KNOWN_ISSUES #13).
-- Tesseract được tiến trình API gọi theo từng job; không chạy `tesseract serve` và không cần mở thêm cổng.
-- Tài liệu lưu Bytes trong Postgres (≤25MB/tệp, D-008): sao lưu DB là sao lưu luôn kho văn bản; production nên chuyển object storage.
-- Đổi `JWT_SECRET`, mật khẩu Postgres, `PASSWORD_RESET_PEPPER` trước khi triển khai thật (xem `README.md`); không commit `.env`.
-
-## 5. Thủ tục hành chính cho người dân
+### Thủ tục hành chính cho người dân
 
 Trang `/thu-tuc` chạy ngay sau khi cài: danh mục, chi tiết thủ tục, tờ khai và nội dung của phường nằm trong ảnh API. Phần dưới đây là
 tuỳ chọn.
@@ -120,3 +107,16 @@ tuỳ chọn.
   phiên về cùng một tiến trình API.
 - Máy đặt tại quầy mở `/thu-tuc?quay=1`.
 - Sau khi đổi tệp trong `apps/api/data` phải dựng lại ảnh API. Văn bản lấy tự động nằm trong cơ sở dữ liệu nên giữ nguyên khi dựng lại.
+
+## 3. Kiến trúc AI Docker hiện tại và hướng RAG
+
+**Kết nối Ollama từ container API** dùng mô hình Ollama chạy trên host để tận dụng trực tiếp GPU Windows; Compose không tạo một container Ollama thứ hai. Launcher một chạm chịu trách nhiệm khởi động Ollama và kiểm tra model trước khi bàn giao hệ thống ở trạng thái sẵn sàng.
+
+**pgvector (giai đoạn RAG — quyết định D-005)**: đổi image `postgres:17-alpine` → `pgvector/pgvector:pg17` là thao tác **phá vỡ volume hiện có** (musl → glibc làm sai lệch collation index). Quy trình bắt buộc: `pg_dump` toàn bộ dữ liệu → dừng stack → xóa/tạo volume mới → khởi động image pgvector → `restore` → chạy migration bật extension + thêm cột vector cho `DocumentChunk`. Chỉ thực hiện cùng lúc với giai đoạn 7, kèm hướng dẫn chi tiết tại thời điểm đó.
+
+## 4. Lưu ý vận hành
+
+- Worker trích xuất chạy trong tiến trình API: restart API giữa chừng thì job được claim lại sau lease 10 phút (an toàn nhưng chậm — KNOWN_ISSUES #13).
+- Tesseract được tiến trình API gọi theo từng job; không chạy `tesseract serve` và không cần mở thêm cổng.
+- Tài liệu lưu Bytes trong Postgres (≤25MB/tệp, D-008): sao lưu DB là sao lưu luôn kho văn bản; production nên chuyển object storage.
+- Đổi `JWT_SECRET`, mật khẩu Postgres, `PASSWORD_RESET_PEPPER` trước khi triển khai thật (xem `README.md`); không commit `.env`.
