@@ -6,7 +6,7 @@ import { audit, SYSTEM_ACTOR } from '../access';
 import type { MappedForm } from '../procedure-forms';
 import { readCatalog } from '../procedure-catalog';
 import { identity } from './parse';
-import type { Relation } from './relations';
+import { number, type Relation } from './relations';
 import { alertRoles, type Tx, vietnamTime } from './shared';
 import { dueAfter } from './workdays';
 
@@ -50,8 +50,7 @@ async function readWatch(): Promise<Watch> {
   return { procedures, forms };
 }
 
-const reference = /\d{1,5}\s*\/\s*(?:\d{4}\s*\/\s*)?[\p{L}][\p{L}\d.-]*(?:\/[\p{L}\d.-]+)*/gu;
-const first = (value: string) => value.match(reference)?.[0].replace(/[.,-]+$/, '');
+const first = (value: string) => value.match(number)?.[0].replace(/[.,-]+$/, '');
 const dated = (key: string | undefined) => key && !key.includes('|') ? key : undefined;
 const keyOf = (code: string | undefined) => code ? dated(identity(code, '')) : undefined;
 /** Căn cứ của thủ tục ứng với số hiệu đã cho. */
@@ -106,7 +105,7 @@ export function impacts(watch: Watch, notices: Notice[], now: Date) {
         put(procedure.code, { field: 'legalBases', action: link.action, level, code: link.code, evidence: link.evidence, by });
       }
       for (const form of forms.get(key) ?? []) {
-        if ([...form.known.matchAll(reference)].some(match => keyOf(match[0]) === own)) continue;
+        if ([...form.known.matchAll(number)].some(match => keyOf(match[0]) === own)) continue;
         const effective = by.effective?.split('/').reverse().join('-');
         const ends = link.action === 'REPLACE' || link.action === 'REPEAL';
         const level = !ends || !effective ? 'VERIFY' : effective <= today ? 'LOCK' : 'URGENT';

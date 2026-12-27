@@ -1,10 +1,11 @@
-import { Controller, Get, Inject, Injectable, Logger, type OnModuleDestroy, type OnModuleInit, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Inject, Injectable, Logger, type OnModuleDestroy, type OnModuleInit, Query, UseGuards, UseInterceptors } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { Type } from 'class-transformer';
 import { IsIn, IsOptional } from 'class-validator';
 import { PROCEDURE_ROLES } from './access';
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
 import { PrismaService } from './prisma.service';
+import { NoStoreInterceptor } from './procedure-public';
 import { ProcedureStore } from './procedure-store';
 import { loadWatch } from './procedure-updates/changes';
 import { vietnamTime } from './procedure-updates/shared';
@@ -72,6 +73,7 @@ export class ProcedureDemandQueryDto {
 const shown = (count: number) => count && count < DEMAND_FLOOR ? null : count;
 
 @Controller('procedure-admin/demand')
+@UseInterceptors(NoStoreInterceptor)
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(...PROCEDURE_ROLES['procedures:read'])
 export class ProcedureDemandController {

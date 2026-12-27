@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Get, Header, HttpCode, Inject, Logger, NotFoundException, OnModuleDestroy, OnModuleInit, Optional, Param, Post, Req, Res, ServiceUnavailableException, StreamableFile } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Header, HttpCode, Inject, Logger, NotFoundException, OnModuleDestroy, OnModuleInit, Optional, Param, Post, Req, Res, ServiceUnavailableException, StreamableFile, UseFilters } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { createReadStream, existsSync, lstatSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -8,8 +8,10 @@ import { Worker } from 'node:worker_threads';
 import { gunzipSync } from 'node:zlib';
 import { getClientIp, RateLimitService } from './rate-limit';
 import { readCatalog } from './procedure-catalog';
+import { cacheable, FRESH, RetryAfterFilter, spend } from './procedure-public';
 import { containsIdentityData, type Detail, fetchProcedureDetail, type Procedure } from './procedures-source';
 import { DemandCounter } from './procedure-demand';
+import { formKey, ProcedureFormRegistry } from './procedure-forms';
 import { interpret, normalize, ProcedureSearch, type SearchInput } from './procedure-search';
 import { summarize } from './procedure-summary';
 import { OllamaService } from './ollama';
@@ -170,6 +172,7 @@ class LawLibrary {
 }
 
 @Controller('public/procedures')
+@UseFilters(RetryAfterFilter)
 export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   private library = new LawLibrary();
   private index?: ProcedureSearch;
@@ -184,7 +187,8 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   private wardEdits: { code: string; content: WardContent; reviewedHash: string }[] = [];
 
   constructor(private readonly rate: RateLimitService, @Optional() private readonly ollama?: OllamaService,
-    @Optional() private readonly db?: PrismaService, @Optional() store?: ProcedureStore, @Optional() @Inject(DemandCounter) private readonly demand?: DemandCounter) {
+    @Optional() private readonly db?: PrismaService, @Optional() store?: ProcedureStore, @Optional() @Inject(DemandCounter) private readonly demand?: DemandCounter,
+    @Optional() @Inject(ProcedureFormRegistry) private readonly forms = new ProcedureFormRegistry()) {
     store?.attach({ find: code => this.lookup(code), law: id => this.library.call('detail', id), refresh: () => this.refreshWard() });
   }
 
@@ -233,9 +237,11 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   }
 
   @Get('catalogue')
-  async stats() {
+  async stats(@Req() req?: Request, @Res({ passthrough: true }) res?: Response) {
+    spend(this.rate, req, 'read');
     const { categories, issuers } = this.catalogue();
     const laws = await this.library.call<LawStats>('stats').catch(() => null);
+    cacheable(res, laws ? FRESH * 5 : 0);
     return { ...this.info, categories, issuers, laws };
   }
 
@@ -243,29 +249,59 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')
   async search(@Req() req: Request, @Body() body: unknown) {
-    this.rate.consume('search-procedures', getClientIp(req), { limit: 90, windowMs: 60000 });
+    spend(this.rate, req, 'search');
     const input = searchInput(body), index = this.catalogue();
     const said = this.ward?.readable(input.q) ?? input.q;
-    const found = index.search(input, this.ward, await this.meaning(said), said);
+    const found = this.found(index, input, await this.meaning(said), said);
     if (input.q && input.page === 1) {
       this.demand?.add('search');
       if (found.match !== 'sure') this.demand?.add(found.match);
     }
+    const fillable = this.fillable();
+    return { ...found, items: found.items.map(item => fillable(item.code) ? { ...item, form: true } : item) };
+  }
+
+  private stoppedForms = new Set<string>();
+  /** Danh sách chỉ báo trước; trang thủ tục hỏi lại trạng thái từng mẫu trước khi cho điền. */
+  private fillable(): (code: string) => boolean {
+    try {
+      const { fillable } = this.forms.current();
+      return code => !!fillable.get(code)?.some(key => !this.stoppedForms.has(key));
+    } catch { return () => false; }
+  }
+
+  async refreshForms() {
+    const rows = await this.db!.procedureFormState.findMany({ where: { status: { not: 'ACTIVE' } }, select: { formId: true, formVersion: true } });
+    this.stoppedForms = new Set(rows.map(row => formKey(row.formId, row.formVersion)));
+  }
+
+  private results = { index: undefined as ProcedureSearch | undefined, ward: undefined as WardLayer | undefined, rows: new Map<string, ReturnType<ProcedureSearch['search']>>() };
+  /** Nhiều người tìm cùng một câu ("làm khai sinh"), mỗi lần chấm điểm cả danh mục mất khoảng 10 ms. Chỉ giữ trong bộ nhớ, bỏ khi danh mục hoặc phần phường đổi. */
+  private found(index: ProcedureSearch, input: SearchInput, vector: Int8Array | undefined, said: string) {
+    const { ward } = this;
+    if (this.results.index !== index || this.results.ward !== ward) this.results = { index, ward, rows: new Map() };
+    const { rows } = this.results, key = JSON.stringify([input, said, !!vector]), known = rows.get(key);
+    if (known) return known;
+    const found = index.search(input, ward, vector, said);
+    if (rows.size >= 500) rows.delete(rows.keys().next().value!);
+    rows.set(key, found);
     return found;
   }
 
   @Get('events')
-  events(@Req() req: Request) {
-    this.rate.consume('read-procedures', getClientIp(req), { limit: 90, windowMs: 60000 });
+  events(@Req() req: Request, @Res({ passthrough: true }) res?: Response) {
+    spend(this.rate, req, 'read');
     this.catalogue();
+    cacheable(res, FRESH);
     return this.ward!.events.filter(e => e.group).map(({ id, group, title, items }) => ({ id, group, title, count: items.length }));
   }
 
   @Get('events/:event')
-  event(@Req() req: Request, @Param('event') id: string) {
-    this.rate.consume('read-procedures', getClientIp(req), { limit: 90, windowMs: 60000 });
+  event(@Req() req: Request, @Param('event') id: string, @Res({ passthrough: true }) res?: Response) {
+    spend(this.rate, req, 'read');
     const index = this.catalogue(), event = this.ward!.events.find(e => e.id === id);
     if (!event) throw new NotFoundException('Không tìm thấy nội dung này');
+    cacheable(res, FRESH);
     return index.situation(event, this.ward!);
   }
 
@@ -277,7 +313,7 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
       return found && { id: found.id, code: found.code, name: ward.name(found.code) };
     };
     return {
-      ...item, ...ward.describe(code, item.departments), ...(updating.length && { updating }), detail,
+      ...item, ...ward.describe(code, item.departments, item.targets), ...(updating.length && { updating }), detail,
       ...(detail && { summary: summarize(detail, code, ward.supplement) }),
       ...(ward.current(code) !== code && { replacedBy: link(code) }),
       confuse: (ward.everyday[code]?.confuse ?? []).flatMap(({ code: other, why }) => {
@@ -292,8 +328,13 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
     this.warm();
     // Nạp trước khi nhận yêu cầu, để người đầu tiên không phải chờ và máy chủ không đứng giữa chừng.
     try { this.catalogue(); } catch { this.log.warn('Chưa nạp được danh mục thủ tục.'); }
+    this.fillable();
     if (!this.db) return;
-    const refresh = () => { if (!this.wardBuild) void this.refreshWard(); return this.refreshLaws(); };
+    const refresh = () => {
+      if (!this.wardBuild) void this.refreshWard();
+      void this.refreshForms().catch(() => undefined);
+      return this.refreshLaws();
+    };
     void refresh().then(() => this.library.call('stats')).catch(() => undefined);
     this.lawTimer = setInterval(refresh, 15_000);
     this.lawTimer.unref();
@@ -337,6 +378,7 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
     this.nextLearn = Date.now() + 60000;
     const vectors = await this.ollama.embed(texts, { timeoutMs: 8000, keepAlive: '30m' }).catch(() => []);
     vectors.forEach((vector, i) => { if (vector.length === DIMENSION) ward!.learn(texts[i], quantize(vector)); });
+    this.results.rows.clear();
   }
 
   private lawTimer?: NodeJS.Timeout;
@@ -368,17 +410,20 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   }
 
   private nextWarm = 0;
+  /** Lần gọi gần nhất có trả lời kịp hay không. */
+  private responsive = true;
   /** Nạp sẵn mô hình tìm theo nghĩa; mỗi phút thử nhiều nhất một lần. */
   private warm() {
     if (!this.ollama || Date.now() < this.nextWarm) return;
     this.nextWarm = Date.now() + 60000;
-    void this.ollama.embed(['khởi động'], { timeoutMs: 90000, keepAlive: '30m' }).catch(() => undefined);
+    void this.ollama.embed(['khởi động'], { timeoutMs: 90000, keepAlive: '30m' }).then(() => { this.responsive = true; }, () => undefined);
   }
 
-  /** Mô hình chưa sẵn sàng hoặc trả lời chậm thì tìm bằng từ khoá. */
+  /** Mô hình chưa sẵn sàng hoặc trả lời chậm thì tìm bằng từ khoá, và không bắt các lượt sau chờ thêm cho tới khi mô hình chạy lại. */
   private async meaning(q: string) {
     if (!this.ward?.semantic || !this.ollama || q.trim().length < 3) return undefined;
-    const vectors = await this.ollama.embed([q], { timeoutMs: 400, keepAlive: '30m' }).catch(() => { this.warm(); return null; });
+    if (!this.responsive) { this.warm(); return undefined; }
+    const vectors = await this.ollama.embed([q], { timeoutMs: 400, keepAlive: '30m' }).catch(() => { this.responsive = false; this.warm(); return null; });
     return vectors?.[0]?.length === DIMENSION ? quantize(vectors[0]) : undefined;
   }
 
@@ -386,7 +431,7 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')
   async laws(@Req() req: Request, @Body() body: unknown) {
-    this.rate.consume('search-laws', getClientIp(req), { limit: 45, windowMs: 60000 });
+    spend(this.rate, req, 'laws');
     const input = searchInput(body);
     const { raw, law } = interpret(input.q);
     const key = legalKey(input.q);
@@ -397,12 +442,13 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   }
 
   @Get('laws/:id')
-  async law(@Req() req: Request, @Param('id') id: string) {
-    this.rate.consume('read-laws', getClientIp(req), { limit: 60, windowMs: 60000 });
+  async law(@Req() req: Request, @Param('id') id: string, @Res({ passthrough: true }) res?: Response) {
+    spend(this.rate, req, 'read');
     if (!/^[a-zA-Z0-9_-]{1,60}$/.test(id)) throw invalid();
     const item = await this.library.call<{ code: string; scope: string; kind: string; ambiguous: boolean; files?: string[] }>('detail', id);
     if (!item) throw new NotFoundException('Không tìm thấy văn bản');
     this.catalogue();
+    cacheable(res, FRESH);
     // Different provinces can issue documents with the same number.
     const refs = !item.ambiguous && item.scope === 'Trung ương' && item.kind !== 'Bản dịch văn bản'
       ? this.links.get(legalKey(item.code)) ?? [] : [];
@@ -434,10 +480,9 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   }
 
   private streamFile(req: Request, res: Response | undefined, hash: string, extension: keyof typeof types) {
-    const ip = getClientIp(req);
     const range = extension === 'pdf' && req.method === 'GET' ? req.headers.range : undefined;
     // A single long PDF may require hundreds of small requests. Full downloads keep the lower limit.
-    this.rate.consume('law-file-requests', ip, { limit: 2400, windowMs: 60000 });
+    spend(this.rate, req, 'fileParts');
     const file = governmentFile(hash);
     if (!file || file.extension !== extension) throw new NotFoundException('Chưa có tệp đính kèm.');
     const { size, modified } = file;
@@ -456,7 +501,7 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
     }
     const length = end - start + 1;
     if (!partial || length > 1024 * 1024 || length === size) {
-      this.rate.consume('law-download', ip, { limit: 30, windowMs: 60000 });
+      spend(this.rate, req, 'file');
     }
     if (partial) {
       res?.status(206);
@@ -477,19 +522,20 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   }
 
   @Get(':id')
-  async procedure(@Req() req: Request, @Param('id') id: string) {
-    const ip = getClientIp(req);
-    this.rate.consume('read-procedures', ip, { limit: 90, windowMs: 60000 });
+  async procedure(@Req() req: Request, @Param('id') id: string, @Res({ passthrough: true }) res?: Response) {
+    spend(this.rate, req, 'read');
     const item = this.catalogue().byId.get(id);
     if (!item) throw new NotFoundException('Không tìm thấy thủ tục');
     this.demand?.add('view', item.code);
+    // Bản lấy từ Cổng khi danh mục chưa có chi tiết có thể còn thiếu nên không cho giữ lại.
+    cacheable(res, item.detail ? FRESH : 0);
     if (item.detail) return this.enrich(item, item.detail);
     const cached = this.details.get(id);
     if (cached && cached.until > Date.now()) return this.enrich(item, cached.value);
     if (!this.loading.has(id)) {
       // Only public IDs present in the snapshot are sent upstream. Collapse concurrent lookups.
       if (this.loading.size >= 4) return this.enrich(item, null);
-      this.rate.consume('load-procedure', ip, { limit: 20, windowMs: 60000 });
+      this.rate.consume('load-procedure', getClientIp(req), { limit: 20, windowMs: 60000 });
       this.rate.consume('load-procedure', 'portal', { limit: 45, windowMs: 60000 });
       this.loading.set(id, fetchProcedureDetail(id, item.code).catch(() => null).then(value => {
         this.loading.delete(id);

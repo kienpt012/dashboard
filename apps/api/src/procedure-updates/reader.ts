@@ -13,6 +13,8 @@ const DAY = 24 * 3600_000;
 /** Đã quét hết năm mà vẫn thiếu thì một tuần sau mới quét lại. */
 const RESWEEP = 7 * DAY;
 const MAX_TRIES = 4;
+/** Kho tệp có khi ngừng nhiều ngày trong lúc trang danh sách vẫn mở, nên hỏi lại lâu hơn. */
+const MAX_FILE_TRIES = 28;
 
 type Cursor = { page?: string; year?: number; sweptAt?: string; seen?: number; retry?: { item: Item; tries: number }[] };
 export type Limits = { pages: number; details: number };
@@ -41,23 +43,26 @@ export function noticeReader(db: PrismaService, source: NoticeSource, options: {
     const pending = new Set<string>();
     let left = limits.details, broken = 0, failed = 0, missingFiles = 0;
 
-    function again(item: Item) {
+    function again(item: Item, limit = MAX_TRIES) {
       const tries = attempts.get(item.id) ?? 0;
-      if (tries < MAX_TRIES) retry.push({ item, tries: tries + 1 });
-      return tries < MAX_TRIES;
+      if (tries < limit) retry.push({ item, tries: tries + 1 });
+      return tries < limit;
     }
 
     /** Máy chủ tệp báo lỗi thì vẫn ghi văn bản, giữ bản chữ đã có nếu có, các lượt sau lấy lại tệp. */
     async function fileText(item: Item, files: string[]) {
-      try { return await noticeText(http, files); }
-      catch (error) {
-        if (!(error instanceof SourceError) || !/^HTTP_5/.test(error.code)) throw error;
-        counts.errors++;
-        if (++missingFiles > Math.max(10, tried.size * 0.2)) throw new SourceError('FILES_UNAVAILABLE');
-        if (again(item)) pending.add(item.id);
-        const stored = await db.legalNotice.findUnique({ where: { source_sourceId: { source: source.source, sourceId: item.id } }, select: { text: true } });
-        return stored?.text ?? undefined;
+      // Lỗi hàng loạt là kho tệp đang ngừng: thôi hỏi trong lượt này, phần thông tin vẫn được ghi.
+      if (!files.length || missingFiles <= Math.max(10, tried.size * 0.2)) {
+        try { return await noticeText(http, files); }
+        catch (error) {
+          if (!(error instanceof SourceError) || !/^HTTP_5/.test(error.code)) throw error;
+          missingFiles++;
+        }
       }
+      counts.errors++;
+      if (again(item, MAX_FILE_TRIES)) pending.add(item.id);
+      const stored = await db.legalNotice.findUnique({ where: { source_sourceId: { source: source.source, sourceId: item.id } }, select: { text: true } });
+      return stored?.text ?? undefined;
     }
 
     /** Trả false khi hết phần được đọc của lượt này, mục còn lại để lượt sau. */
@@ -116,7 +121,7 @@ export function noticeReader(db: PrismaService, source: NoticeSource, options: {
       }
       if (!cursor.page) cursor.sweptAt = now().toISOString();
     }
-    cursor.retry = retry.slice(0, 50);
+    cursor.retry = retry.slice(0, 200);
     await prepareInventory();
     const watch = await loadWatch();
 

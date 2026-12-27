@@ -120,6 +120,32 @@ test('điều khoản thi hành: danh sách hết hiệu lực, bỏ phần kể
   assert.deepEqual(rows.map(row => [row.code, row.action]), [['3/2024/TT-BTP', 'AMEND'], ['4/2020/TT-BTP', 'REPEAL'], ['5/2021/TT-BTP', 'CHECK'], ['6/2022/TT-BTP', 'REPEAL']]);
 });
 
+test('bãi bỏ một phần, văn bản chỉ được nhắc trong tên và số hiệu có dấu chấm', () => {
+  const found = (...texts: string[]) => relationships('1/2027/NĐ-CP', ...texts).map(({ action, code }) => action + ' ' + code);
+  assert.deepEqual(found('Bãi bỏ Chương XXIV của Nghị định số 14/2026/NĐ-CP ngày 13 tháng 01 năm 2026 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 125/2015/NĐ-CP'),
+    ['CHECK 14/2026/NĐ-CP', 'CHECK 125/2015/NĐ-CP']);
+  assert.deepEqual(found('Bãi bỏ Thứ tự A.1 tại danh mục ban hành kèm theo Quyết định số 3337/QĐ-UBND', 'Thay thế biểu mẫu ban hành kèm theo Nghị định số 99/2016/NĐ-CP'),
+    ['CHECK 3337/QĐ-UBND', 'CHECK 99/2016/NĐ-CP']);
+  assert.deepEqual(found('Bãi bỏ Luật Tổ chức cơ quan điều tra hình sự số 99/2015/QH13'), ['REPEAL 99/2015/QH13']);
+  assert.deepEqual(found('Bãi bỏ Chỉ thị số 16/2012/CT-UBND ngày 16 tháng 5 năm 2012 về thực hiện Quyết định số 62/2011/QĐ-TTg, Thông tư số 5/2020/TT-BYT hướng dẫn Nghị định số 6/2019/NĐ-CP và Thông tư số 7/2021/TT-BYT'),
+    ['REPEAL 16/2012/CT-UBND', 'REPEAL 5/2020/TT-BYT', 'REPEAL 7/2021/TT-BYT']);
+  assert.deepEqual(found('Sửa đổi, bổ sung một số điều của Nghị định số 118/2025/NĐ-CP và Nghị định số 63/2024/NĐ-CP'), ['AMEND 118/2025/NĐ-CP', 'AMEND 63/2024/NĐ-CP']);
+  assert.deepEqual(found('Áp dụng văn bản sửa đổi, bổ sung hoặc thay thế đó phù hợp với Nghị định số 374/2026/NĐ-CP'), []);
+  assert.deepEqual(found('Sửa đổi, bổ sung Nghị quyết số 66.7/2025/NQ-CP'), ['AMEND 66.7/2025/NQ-CP']);
+  assert.equal(identity('66.7/2025/NQ-CP', '15/11/2025'), '66-7-2025-nq-cp');
+});
+
+test('bản chữ từ PDF ngắt dòng giữa câu vẫn nhận đủ văn bản hết hiệu lực', () => {
+  const text = ['Điều 4. Hiệu lực thi hành', '1. Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 7 năm 2026.', '2. Thông tư số 59/2025/TT-BYT sửa đổi, bổ sung một số điều của Thông tư',
+    'số 05/2022/TT-BYT quy định chi tiết thi hành một số điều của Nghị định số', '98/2021/NĐ-CP về quản lý thiết bị y tế hết hiệu lực kể từ ngày Thông tư này có', 'hiệu lực thi hành.',
+    '3. Thông tư này thay thế Thông tư số 12/2021/TT-BXD, Thông tư số', '12', '7 CÔNG BÁO TP.HCM/Số 191+192/Ngày 15-6-2026 39', '09/2024/TT-BXD.',
+    'Điều 5. Điều khoản tham chiếu', 'Nơi nhận:', 'Danh mục bãi bỏ kèm theo Quyết định số 1/2020/QĐ-TTg'].join('\n');
+  assert.deepEqual(relationships('24/2026/TT-BYT', ...provisions(text)).map(({ action, code }) => action + ' ' + code),
+    ['REPEAL 59/2025/TT-BYT', 'REPLACE 12/2021/TT-BXD', 'REPLACE 9/2024/TT-BXD']);
+  const two = 'Điều 19. Hiệu lực thi hành\n2. Thông tư số 19/2019/TT-BYT ngày 30 tháng 7 năm 2019 quy định thực hành tốt nuôi trồng dược liệu và Thông tư số 21/2026/TT-BYT quy định về phân cấp hết hiệu lực kể từ ngày Thông tư này có hiệu lực.';
+  assert.deepEqual(relationships('63/2026/TT-BYT', ...provisions(two)).map(({ action, code }) => action + ' ' + code), ['REPEAL 19/2019/TT-BYT', 'REPEAL 21/2026/TT-BYT']);
+});
+
 test('tệp quá lớn hoặc hỏng thì văn bản vẫn được ghi, chỉ thiếu bản chữ', async () => {
   const url = 'https://g7.cdnchinhphu.vn/api/download/stream?Url=a&file_name=a.docx';
   assert.equal(await noticeText(client({ [url]: Buffer.alloc(10 * 1024 ** 2 + 1) }), [url]), undefined);
@@ -209,6 +235,20 @@ test('máy chủ tệp lỗi thì vẫn ghi văn bản, lấy lại phần chữ
   assert.equal(stored.mark, '1');
   assert(stored.text);
   assert.equal((await once(tx, source, http)).downloaded, 0);
+}));
+
+test('kho tệp ngừng hẳn: ghi đủ thông tin, thôi hỏi tệp trong lượt, lượt sau hỏi lại', { skip }, () => rolledBack(async tx => {
+  const items = Array.from({ length: 30 }, (_, i) => ({ id: 'k' + i, code: 9900 - i + '/2026/NĐ-CP', title: 'Quy định thử', issued: '20/12/2026', url: cb + '/van-ban/k-' + i + '.htm' }));
+  const source: NoticeSource = { ...gazette, latest: async () => ({ items }), list: async () => ({ items: [], next: null }),
+    detail: async (_, item) => ({ sourceId: item.id, code: item.code, title: item.title, issued: item.issued, url: item.url, files: ['https://g7.cdnchinhphu.vn/' + item.id + '.docx'],
+      relations: ['Bãi bỏ 12/2025/NĐ-CP'] }) };
+  let asked = 0;
+  const http = client({}, [], async () => { asked++; return { status: 503, headers: { 'retry-after': '300' }, body: Buffer.alloc(0) }; });
+  const first = await once(tx, source, http);
+  assert.deepEqual([first.changed, first.errors, first.cursor.retry.length, asked], [30, 30, 30, 11]);
+  assert.equal(await tx.legalNotice.count({ where: { text: null, NOT: { relations: { path: ['links'], equals: [] } } } }), 30);
+  const second = await once(tx, source, http);
+  assert.deepEqual([second.changed, second.downloaded, second.cursor.retry.length, asked], [0, 30, 30, 22]);
 }));
 
 test('đứt mạng, chuyển hướng ra ngoài hoặc hỏng hàng loạt thì bỏ cả lượt', { skip }, () => rolledBack(async tx => {

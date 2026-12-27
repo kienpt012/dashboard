@@ -1,4 +1,4 @@
-import { BadRequestException, Body, ConflictException, Controller, Get, Header, Inject, Logger, NotFoundException, Param, Post, Query, Req, ServiceUnavailableException, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, ConflictException, Controller, Get, Header, Inject, Logger, NotFoundException, Param, Post, Query, Req, ServiceUnavailableException, UseFilters, UseGuards, UseInterceptors } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { Transform, Type } from 'class-transformer';
 import { IsIn, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
@@ -7,6 +7,7 @@ import { audit, getActor, PROCEDURE_ROLES, SYSTEM_ACTOR } from './access';
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
 import { fold } from './datasets';
 import { PrismaService } from './prisma.service';
+import { NoStoreInterceptor, RetryAfterFilter } from './procedure-public';
 import { ProcedureStore } from './procedure-store';
 import { alertRoles, plain, settle, stale, type Tx, write } from './procedure-updates/shared';
 import { dueAfter } from './procedure-updates/workdays';
@@ -77,6 +78,7 @@ async function escalate(tx: Tx, code: string, name: string, field: string, now: 
 
 /** Người dân báo nội dung chưa đúng. Không lưu địa chỉ mạng, không nhận thông tin liên hệ. */
 @Controller('public/procedures/reports')
+@UseFilters(RetryAfterFilter)
 export class ProcedureReportsController {
   private readonly log = new Logger(ProcedureReportsController.name);
   constructor(@Inject(RateLimitService) private readonly rate: RateLimitService, @Inject(PrismaService) private readonly db: PrismaService,
@@ -111,6 +113,7 @@ export class ProcedureReportsController {
 }
 
 @Controller('procedure-admin/reports')
+@UseInterceptors(NoStoreInterceptor)
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(...PROCEDURE_ROLES['procedures:read'])
 export class ProcedureReportReviewController {

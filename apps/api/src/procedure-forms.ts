@@ -1,12 +1,13 @@
-import { Controller, Get, HttpException, HttpStatus, Inject, NotFoundException, Optional, Param, Query, Req, Res, ServiceUnavailableException } from '@nestjs/common';
+import { Controller, Get, HttpException, HttpStatus, Inject, NotFoundException, Optional, Param, Query, Req, Res, ServiceUnavailableException, UseFilters } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { DemandCounter } from './procedure-demand';
 import { readCatalog } from './procedure-catalog';
+import { RetryAfterFilter, spend } from './procedure-public';
 import type { Procedure } from './procedures-source';
-import { getClientIp, RateLimitService } from './rate-limit';
+import { RateLimitService } from './rate-limit';
 
 export const PROCEDURE_FORM_STATE = Symbol('PROCEDURE_FORM_STATE');
 export type ProcedureFormState = { state: 'active' | 'locked' | 'review'; reason?: string };
@@ -78,9 +79,14 @@ function loadForm(path: string, id: string, version: string, day: string): Entry
   return { form, json, reason: 'Tệp mẫu hoặc văn bản gốc chưa khớp với khai báo.' };
 }
 
-/** Giữ đúng tệp đã kiểm băm. Dựng lại khi sang ngày mới hoặc thay danh mục. */
+export const formKey = (id: string, version: string) => id + '@' + version;
+
+/**
+ * Giữ đúng tệp đã kiểm băm. Dựng lại khi sang ngày mới hoặc thay danh mục.
+ * `fillable` là các mẫu dùng được của từng mã thủ tục, chưa xét mẫu bị khoá khi rà soát.
+ */
 export class ProcedureFormRegistry {
-  private snapshot?: { day: string; modified: number; entries: Entry[]; mapped: MappedForm[]; items: Map<string, Procedure> };
+  private snapshot?: { day: string; modified: number; entries: Entry[]; mapped: MappedForm[]; items: Map<string, Procedure>; fillable: Map<string, string[]> };
 
   constructor(private readonly data = join(__dirname, '../data'), private readonly date = today) {}
 
@@ -109,13 +115,22 @@ export class ProcedureFormRegistry {
       if (codes.size) {
         for (const item of readCatalog(file).items) if (codes.has(item.code)) items.set(item.code, item);
       }
-      return this.snapshot = { day, modified, entries, mapped, items };
+      const fillable = new Map<string, string[]>();
+      const add = (code: string, id: string, version: string) => fillable.set(code, [...fillable.get(code) ?? [], formKey(id, version)]);
+      for (const { form: { id, version, uses }, reason } of entries) {
+        for (const code of reason ? [] : new Set(uses.map(use => use.procedure))) {
+          if (matchingRows(items.get(code), uses.filter(use => use.procedure === code)).length) add(code, id, version);
+        }
+      }
+      for (const { id, version, procedures } of mapped) for (const code of procedures) add(code, id, version);
+      return this.snapshot = { day, modified, entries, mapped, items, fillable };
     } catch {
       throw new ServiceUnavailableException('Chưa đối chiếu được danh mục thủ tục.');
     }
   }
 }
 
+/** Mẫu có thể bị khoá bất cứ lúc nào nên lần nào cũng hỏi lại; tệp không đổi thì chỉ trả 304. */
 function send(req: Request, res: Response, bytes: Buffer, type: string) {
   const tag = '"' + sha256(bytes) + '"';
   res.setHeader('Cache-Control', 'no-cache, must-revalidate');
@@ -132,6 +147,7 @@ function send(req: Request, res: Response, bytes: Buffer, type: string) {
 }
 
 @Controller('public/procedures/forms')
+@UseFilters(RetryAfterFilter)
 export class ProcedureFormsController {
   constructor(
     @Inject(RateLimitService) private readonly rate: RateLimitService,
@@ -162,7 +178,7 @@ export class ProcedureFormsController {
   /** `word` là mẫu ánh xạ sắp được điền: tệp Word của mẫu nằm cùng trang web nên đếm lượt dùng ở đây. */
   @Get('for/:code')
   async list(@Req() req: Request, @Res() res: Response, @Param('code') code: string, @Query('word') word?: string) {
-    this.rate.consume('procedure-forms', getClientIp(req), { limit: 90, windowMs: 60000 });
+    spend(this.rate, req, 'read');
     const { entries, mapped, items } = this.registry.current();
     const relevant = entries.filter(entry => entry.form.uses.some(use => use.procedure === code));
     const forms = await Promise.all(relevant.map(entry => this.status(entry, code, items.get(code))));
@@ -187,7 +203,7 @@ export class ProcedureFormsController {
   }
 
   private async serve(req: Request, res: Response, id: string, code: string | undefined, word: boolean) {
-    this.rate.consume('procedure-forms', getClientIp(req), { limit: 90, windowMs: 60000 });
+    spend(this.rate, req, word ? 'template' : 'read');
     const { entries, items } = this.registry.current();
     const entry = entries.find(e => e.form.id === id);
     if (!entry || code !== undefined && !entry.form.uses.some(use => use.procedure === code)) {

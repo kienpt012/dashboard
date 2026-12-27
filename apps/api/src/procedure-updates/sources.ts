@@ -1,7 +1,7 @@
 import type { ProcedureSource } from '@prisma/client';
 import { SourceError, type SourceHttp } from './http';
 import type { NoticeData } from './notices';
-import { attributes, day, decode, feed, page, plain, slug, yearOf } from './parse';
+import { attributes, day, decode, feed, page, plain, slug, yearly, yearOf } from './parse';
 import { clean, vietnamTime } from './shared';
 
 /** Mục trên trang danh sách. `mark` đổi thì phải đọc lại trang chi tiết; danh sách rút gọn không có `mark`. */
@@ -25,7 +25,7 @@ const required = (value: string | undefined) => {
 const topic = /thủ tục hành chính|dịch vụ công|bãi bỏ|thay thế/iu;
 
 /** Văn bản quy phạm có năm hoặc khoá trong số hiệu. Văn bản khác chỉ lấy khi liên quan thủ tục hoặc hiệu lực. */
-export const relevant = (item: Item) => /^\d+-(?:19|20)\d\d-|-(?:qh|ubtvqh)\d+$/.test(slug(item.code)) || topic.test(item.title);
+export const relevant = (item: Item) => yearly.test(slug(item.code)) || topic.test(item.title);
 
 const MAX_ISSUES = 8;
 /** Số Công báo mới hơn mốc, cũ trước mới sau, mỗi lượt có giới hạn. */

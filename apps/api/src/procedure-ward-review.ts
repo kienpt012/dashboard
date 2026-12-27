@@ -1,4 +1,4 @@
-import { Body, ConflictException, Controller, ForbiddenException, Get, Inject, NotFoundException, Param, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, ConflictException, Controller, ForbiddenException, Get, Inject, NotFoundException, Param, Post, Put, Query, Req, UseGuards, UseInterceptors } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { Transform, Type } from 'class-transformer';
 import { IsIn, IsInt, IsObject, IsOptional, IsString, Max, MaxLength, Min, MinLength } from 'class-validator';
@@ -6,6 +6,7 @@ import { audit, getActor, PROCEDURE_ROLES } from './access';
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
 import { fold } from './datasets';
 import { PrismaService } from './prisma.service';
+import { NoStoreInterceptor } from './procedure-public';
 import { ProcedureStore } from './procedure-store';
 import { bump, plain, stale, write } from './procedure-updates/shared';
 import type { WardContent } from './procedure-ward';
@@ -45,6 +46,7 @@ const superseded = (draft: { updatedAt: Date }, last?: { publishedAt: Date } | n
 const json = (value: object) => value as unknown as Prisma.InputJsonValue;
 
 @Controller('procedure-admin/wards')
+@UseInterceptors(NoStoreInterceptor)
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(...PROCEDURE_ROLES['procedures:read'])
 export class ProcedureWardController {

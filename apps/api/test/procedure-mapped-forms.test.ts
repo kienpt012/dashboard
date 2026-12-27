@@ -6,6 +6,7 @@ import type { MappedForm } from '../src/procedure-forms';
 import { loadWatch, openChanges } from '../src/procedure-updates/changes';
 import { saveNotices } from '../src/procedure-updates/notices';
 import { write } from '../src/procedure-updates/shared';
+import { ProceduresController } from '../src/procedures';
 import { serve, temporary } from './procedure-app';
 
 const mapped: MappedForm[] = JSON.parse(readFileSync(join(__dirname, '../data/mapped-forms.json'), 'utf8'));
@@ -65,6 +66,10 @@ test('văn bản mới làm ngừng mẫu có sẵn, rà xong thì mở lại, k
     const both = await Promise.all([call('MANAGER', '/procedure-admin/forms/ht-1/state', lock), call('LEADER', '/procedure-admin/forms/ht-1/state', lock)]);
     assert.deepEqual(both.map(item => item.status).sort(), [201, 409]);
     assert.deepEqual((await listed('1.001193')).map(item => [item.id, item.reason]), [['ht-1', 'Mẫu có lỗi in']]);
+    const labelled = async (code: string) => ((await (await fetch(root + '/public/procedures/search', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: code }) })).json()) as any).items.find((item: any) => item.code === code)?.form;
+    await app.get(ProceduresController).refreshForms();
+    assert.deepEqual([await labelled('1.001193'), await labelled('1.001612')], [undefined, true], 'mẫu bị khoá thì danh sách thôi báo điền được');
     // Tệp của mẫu có sẵn không đi qua máy chủ này.
     assert.equal((await fetch(root + '/public/procedures/forms/ht-1')).status, 404);
   } finally { await app.close(); }

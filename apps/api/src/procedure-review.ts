@@ -1,4 +1,4 @@
-import { BadRequestException, Body, ConflictException, Controller, Get, Inject, NotFoundException, Param, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, ConflictException, Controller, Get, Inject, NotFoundException, Param, Post, Query, Req, UseGuards, UseInterceptors } from '@nestjs/common';
 import { type Prisma, ProcedureLevel, ProcedureSource } from '@prisma/client';
 import { Transform, Type } from 'class-transformer';
 import { IsIn, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
@@ -10,6 +10,7 @@ import { fold } from './datasets';
 import { PrismaService } from './prisma.service';
 import { PROCEDURE_FORM_STATE, ProcedureFormRegistry, type ReadProcedureFormState } from './procedure-forms';
 import { type ChangeField, citedBasis, holdsForm, loadWatch } from './procedure-updates/changes';
+import { NoStoreInterceptor } from './procedure-public';
 import { reportedIn } from './procedure-reports';
 import { plain, stale, write } from './procedure-updates/shared';
 import { readCatalog } from './procedure-catalog';
@@ -89,6 +90,7 @@ export function compareDetails(before: Partial<Detail> | undefined, after: Parti
 }
 
 @Controller('procedure-admin')
+@UseInterceptors(NoStoreInterceptor)
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(...PROCEDURE_ROLES['procedures:read'])
 export class ProcedureReviewController {

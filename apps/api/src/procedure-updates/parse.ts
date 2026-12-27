@@ -76,8 +76,10 @@ export function slug(code: string) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/^0+(?=\d)/, '');
 }
 
+/** Số hiệu có năm hoặc khoá Quốc hội là duy nhất, kể cả dạng 66.7/2025/NQ-CP. */
+export const yearly = /^\d+(?:-\d+)?-(?:19|20)\d\d-|-(?:qh|ubtvqh)\d+$/;
 /** Số hiệu không ghi năm có thể lặp lại, phải kèm ngày ban hành. */
 export function identity(code: string, issued: string) {
   const key = slug(code);
-  return /^\d+-(?:19|20)\d\d-|-(?:qh|ubtvqh)\d+$/.test(key) ? key : key + '|' + issued;
+  return yearly.test(key) ? key : key + '|' + issued;
 }
