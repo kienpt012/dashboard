@@ -74,18 +74,16 @@ function normalizeText(value: string) {
   return value.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
-/** Mọi cách đọc một số trong văn bản: kiểu Việt ("3.450", "95,5") và kiểu Anh ("3,450", "95.5"). */
+/**
+ * Mọi cách đọc một số trong văn bản: kiểu Việt ("3.450", "95,5") và kiểu Anh ("3,450", "95.5"). Dấu chấm, phẩy chỉ là dấu
+ * phân nhóm khi mỗi nhóm sau nó đủ 3 chữ số: "1,18" chỉ đọc là 1,18, không đọc là 118.
+ */
 export function numberReadings(token: string): number[] {
-  const values = new Set<number>();
   const compact = token.replace(/\s/g, '');
-  const vietnamese = Number(compact.replace(/\./g, '').replace(',', '.'));
-  if (Number.isFinite(vietnamese)) values.add(vietnamese);
-  const english = Number(compact.replace(/,/g, ''));
-  if (Number.isFinite(english)) values.add(english);
-  if (/^\d+[.,]\d+$/.test(compact)) {
-    const decimal = Number(compact.replace(',', '.'));
-    if (Number.isFinite(decimal)) values.add(decimal);
-  }
+  const values = new Set<number>();
+  if (/^\d+(?:[.,]\d+)?$/.test(compact)) values.add(Number(compact.replace(',', '.')));
+  if (/^[1-9]\d{0,2}(?:[.\s]\d{3})+(?:,\d+)?$/.test(token)) values.add(Number(compact.replace(/\./g, '').replace(',', '.')));
+  if (/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/.test(compact)) values.add(Number(compact.replace(/,/g, '')));
   return [...values];
 }
 
@@ -224,6 +222,11 @@ export function validateRecord(record: ValidationRecord, sourceText?: string | n
     flags.push({ rule: 'ten_chi_tieu', message: 'Tên chỉ tiêu không khớp câu trích dẫn, có thể lấy nhầm tên của chỉ tiêu bên cạnh.' });
   }
 
+  if (quote && !record.task && record.targetValue !== null && record.targetValue !== undefined && normalizeUnit(record.unit) === '%' && !editedAny(record, ['name'])) {
+    const subject = subjectMissingFromName(name, quote, record.targetValue);
+    if (subject) flags.push({ rule: 'ten_chi_tieu', message: `Tên chưa nói tỷ lệ tính trên "${subject}", cần bổ sung.` });
+  }
+
   // Loại thông tin: số liệu nền (kết quả kỳ trước, hiện trạng) và câu giao việc không ghi mức cần đạt không phải
   // chỉ tiêu kế hoạch. Chỉ nhắc người duyệt, không tự bỏ bản ghi.
   if (quote && !record.task && record.targetValue !== null && record.targetValue !== undefined && !editedAny(record, ['targetValue'])) {
@@ -243,6 +246,48 @@ export function validateRecord(record: ValidationRecord, sourceText?: string | n
     }
   }
   return flags;
+}
+
+// Con số viết bằng chữ. Bỏ "năm", "một" (thường là năm lịch, mạo từ) và "tỷ" trong "tỷ lệ", "tỷ trọng".
+const NUMBER_WORD = /(?<![\p{L}])(?:hai|ba|bốn|sáu|bảy|tám|chín|mười|mươi|trăm|nghìn|ngàn|triệu|tỷ(?!\s+(?:lệ|trọng|suất))|nửa|đôi|rưỡi)(?![\p{L}])/iu;
+const IMPLIED_VALUE = new Map<number, RegExp>([
+  [0, /(?<![\p{L}])(?:không|chấm\s+dứt|xóa|xoá)(?![\p{L}])/iu],
+  [1, /(?<![\p{L}])một(?![\p{L}])/iu],
+  [5, /(?<![\p{L}])năm(?![\p{L}])/iu],
+  [100, /(?<![\p{L}])(?:toàn\s+bộ|toàn\s+thể|tất\s+cả|mọi|đầy\s+đủ|hoàn\s+thành|hoàn\s+thiện)(?![\p{L}])/iu],
+]);
+
+/**
+ * Con số do model tự điền: câu trích không có chữ số nào ("xuất khẩu tăng cao hơn nhập khẩu" → 0%) và cũng không nói con số
+ * đó bằng chữ ("không để xảy ra", "toàn bộ", "ba trường"). Nếu con số vẫn có trong đoạn nguồn thì có thể model chỉ cắt câu
+ * trích quá ngắn: giữ lại cho người duyệt, trừ khi một bản ghi khác của đoạn đã trích đúng con số đó.
+ */
+export function inventedValue(
+  record: Pick<ValidationRecord, 'targetValue' | 'sourceQuote'>,
+  sourceText: string,
+  siblings: readonly Pick<ValidationRecord, 'targetValue' | 'sourceQuote'>[] = [],
+): boolean {
+  const { targetValue: value, sourceQuote: quote } = record;
+  if (value === null || !quote?.trim() || /\d/.test(quote)) return false;
+  if (NUMBER_WORD.test(quote) || IMPLIED_VALUE.get(value)?.test(quote)) return false;
+  const has = (text: string) => numbersInText(text).some(number => sameNumber(number, value));
+  return !has(sourceText) || siblings.some(other => other.targetValue === value && has(other.sourceQuote));
+}
+
+/**
+ * Đối tượng của tỷ lệ đứng sau con số mà tên không nhắc: "tham gia bảo hiểm xã hội đạt ít nhất 58% lực lượng lao động trong
+ * độ tuổi" → "lực lượng lao động trong độ tuổi". Trả null khi không có hoặc tên đã nói tới quá nửa cụm đó.
+ */
+export function subjectMissingFromName(name: string, quote: string, value: number): string | null {
+  for (const match of quote.matchAll(/(\d+(?:[.,]\d+)*)\s*%\s+([^,;.\d]+)/gu)) {
+    if (!numberReadings(match[1]).some(number => sameNumber(number, value))) continue;
+    const subject = match[2].split(/(?<![\p{L}])(?:so\s+với|trở\s+lên|trở\s+xuống|trên\s+địa\s+bàn|trong\s+năm|mỗi\s+năm|vào|được|đạt|và|để|theo|do|của\s+năm)(?![\p{L}])/iu)[0].trim();
+    const words = normalizeText(subject).split(' ').filter(Boolean);
+    if (words.length < 3) continue;
+    const inName = new Set(normalizeText(name).split(/[^\p{L}]+/u));
+    if (words.filter(word => inName.has(word)).length * 2 < words.length) return subject;
+  }
+  return null;
 }
 
 /** Hạ độ tin cậy khi trượt luật tên chỉ tiêu (theo B10) hoặc bám nguồn. */

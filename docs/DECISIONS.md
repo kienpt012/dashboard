@@ -595,3 +595,13 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   (tên, giá trị, cách ghi mức, đơn vị, số thứ tự, chiều, năm, kỳ báo cáo, hạn, phòng phụ trách, lĩnh vực) và tỷ lệ bị loại,
   chia theo nguồn (Qwen, đọc bảng, luật, biểu mẫu). Sửa khung chỉ tiêu, loại chỉ tiêu là phân loại, không tính.
 - **Dùng**: so model trước/sau khi đổi trên dữ liệu thật sau một thời gian chạy; chọn đoạn cần đưa vào dữ liệu huấn luyện.
+
+## D-048 · 2026-12-27 · Bỏ con số Qwen tự điền, sửa cách đọc số thập phân, sửa tên bị cụt
+
+- **Bối cảnh**: chạy cả QĐ 333 gốc, "1,18 triệu tỷ đồng" bị đọc thành 118 mà không có cờ vì cách đọc kiểu Anh bỏ mọi dấu
+  phẩy; câu không ghi số ("xuất khẩu tăng cao hơn nhập khẩu") bị điền 0%. So với PL1: tên PCI, PAPI cụt ở chữ "xếp", dòng 37,7% mất "Trung học phổ thông".
+- **Chọn**: dấu chấm, phẩy chỉ là dấu phân nhóm khi theo sau đủ 3 chữ số. Bản ghi Qwen có giá trị mà câu trích không có chữ số,
+  không nói con số bằng chữ thì bỏ, đếm vào `stats.droppedUnsupported`; con số vẫn có trong đoạn mà chưa bản ghi nào trích
+  thì giữ (có thể câu trích bị cắt ngắn). Cắt cả cụm "xếp hạng" khỏi đuôi tên.
+  Câu trích dạng "A … B 37,7%" mà tên chỉ là A thì tên thành "A — B". Đối tượng đứng sau tỷ lệ ("58% lực lượng lao động
+  trong độ tuổi") mà tên không nhắc thì gắn cờ `ten_chi_tieu`, không tự ghép.
