@@ -5,6 +5,8 @@ dữ liệu nghiệp vụ hoặc do cán bộ báo cáo kèm minh chứng, gom t
 và mọi việc chờ đều có hạn, có người chịu trách nhiệm. Cài cho địa phương nào cũng được: tên đơn vị, cơ cấu tổ chức
 và bộ chỉ tiêu được chọn qua trình thiết lập, không viết cứng trong mã nguồn.
 
+[Bảng kiểm chung trong 60 phút](docs/KIEM_TRA_CHUNG.md) · [Phân quyền theo tác nhân](docs/PHAN-QUYEN-THEO-TAC-NHAN.md)
+
 ## Tính năng
 
 - **Bàn làm việc số**: trang vào của mỗi cán bộ — hôm nay và ngày mai làm gì (lịch lãnh đạo, hạn báo cáo, nhiệm vụ), nhắc
@@ -83,9 +85,12 @@ cp .env.example .env
 Trong `.env`, đặt `POSTGRES_PASSWORD`, `JWT_SECRET` (tối thiểu 32 ký tự), `DEMO_ADMIN_PASSWORD` và `DEMO_USER_PASSWORD` (tối thiểu 12 ký tự, gồm chữ hoa, chữ thường, số, ký tự đặc biệt; không dùng `$` và `#`). Sau đó:
 
 ```bash
-docker compose up -d --build
+docker compose up -d --build postgres api web
 docker compose exec api ./docker-entrypoint.sh seed   # chỉ chạy một lần
 ```
+
+Hỏi đáp và gợi ý xử lý phản ánh dùng dịch vụ riêng. Khi đã chuẩn bị kho dữ liệu và đặt `TTHC_DATA_DIR`, chạy
+`docker compose up -d --build chatbot`. Nếu dịch vụ chưa sẵn sàng, người dân vẫn tra cứu ở `/thu-tuc` và cán bộ vẫn phân loại thủ công.
 
 ## Tài khoản mẫu
 

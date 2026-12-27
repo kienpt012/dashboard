@@ -4,6 +4,7 @@ Tài liệu được chia theo mục đích sử dụng để tránh dồn nội
 
 ## Tổng quan và nghiệp vụ
 
+- [Bảng kiểm chung trong 60 phút](KIEM_TRA_CHUNG.md)
 - [Tầm nhìn dự án](PROJECT_VISION.md)
 - [Nghiệp vụ hệ thống](NGHIEP_VU_HE_THONG.md)
 - [Nghiệp vụ thủ tục hành chính cho người dân](nghiep-vu-thu-tuc-hanh-chinh.md)
