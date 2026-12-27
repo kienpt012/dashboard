@@ -4,6 +4,7 @@ import {
   Controller,
   Get,
   HttpCode,
+  Optional,
   Post,
   Query,
   Req,
@@ -18,6 +19,7 @@ import { Type, Transform } from 'class-transformer';
 import type { Request } from 'express';
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
 import { getClientIp, RateLimitService } from './rate-limit';
+import { ProcedureStore } from './procedure-store';
 
 const Trim = () =>
   Transform(({ value }: { value: unknown }) =>
@@ -108,7 +110,11 @@ class ClassifyDto {
 export class ChatbotProxyController {
   private readonly baseUrl: string;
 
-  constructor(config: ConfigService, private readonly rateLimit: RateLimitService) {
+  constructor(
+    config: ConfigService,
+    private readonly rateLimit: RateLimitService,
+    @Optional() private readonly procedures?: ProcedureStore,
+  ) {
     this.baseUrl = (config.get<string>('CHATBOT_API_URL') || 'http://127.0.0.1:8001').replace(/\/+$/, '');
   }
 
@@ -140,13 +146,35 @@ export class ChatbotProxyController {
     if (typeof result?.answer !== 'string' || !result.answer.trim()) {
       throw new ServiceUnavailableException('Chưa nhận được câu trả lời. Vui lòng thử lại sau.');
     }
+    const state = result.state && typeof result.state === 'object' ? result.state : null;
+    const procedureCodes = this.publicCodes(result.answer, state, dto.history);
     return {
       answer: result.answer,
+      ...(procedureCodes.length ? { procedureCodes } : {}),
       suggestions: Array.isArray(result.suggestions)
         ? result.suggestions.filter((item: unknown) => typeof item === 'string')
         : [],
-      state: result.state && typeof result.state === 'object' ? result.state : null,
+      state,
     };
+  }
+
+  private publicCodes(answer: string, state: ChatStateDto | null, history: HistoryItemDto[] = []) {
+    // Một câu trả lời có thể dẫn nhiều nguồn. Danh sách lựa chọn khi hỏi lại chưa phải kết quả.
+    const codes = new Set<string>();
+    for (const match of answer.matchAll(/mã thủ tục:\s*(\d\.\d{6})(?=\s|$|[),;]|\.(?:\s|$))/giu)) {
+      codes.add(match[1]);
+    }
+    const selected = state?.procedure;
+    if (!codes.size && typeof selected === 'string' && /^\d\.\d{6}$/.test(selected)
+      && !state?.options?.length && !history.some(turn => turn.state?.procedure === selected)) {
+      codes.add(selected);
+    }
+    try {
+      return [...codes].filter(code => this.procedures?.find(code));
+    } catch {
+      // Kho công khai chưa nạp được thì vẫn trả nguyên nội dung hỏi đáp.
+      return [];
+    }
   }
 
   @Post('chatbot/classify')

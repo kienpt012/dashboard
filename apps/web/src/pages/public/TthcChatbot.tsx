@@ -19,7 +19,7 @@ const EXAMPLES = [
 ];
 
 // state: trạng thái hội thoại của dịch vụ AI, giao diện chỉ giữ và gửi lại nguyên vẹn.
-type Reply = { answer: string; suggestions?: string[]; state?: object | null };
+type Reply = { answer: string; suggestions?: string[]; state?: object | null; procedureCodes?: string[] };
 type Turn = Reply & { question: string };
 
 function loadTurns(): Turn[] {
@@ -104,10 +104,10 @@ export function TthcChatbot() {
       { role: 'assistant', content: turn.answer.slice(0, 4000), state: turn.state },
     ]);
     try {
-      const { answer, suggestions, state } = await http.post<Reply>(ENDPOINT, { message: question, history });
+      const { answer, suggestions, state, procedureCodes } = await http.post<Reply>(ENDPOINT, { message: question, history });
       if (id !== requestId.current) return;
       if (!answer?.trim()) throw new Error();
-      setTurns([...turns, { question, answer, suggestions, state }].slice(-10));
+      setTurns([...turns, { question, answer, suggestions, state, procedureCodes }].slice(-10));
     } catch (reason) {
       if (id !== requestId.current) return;
       setError(reason instanceof ApiError ? reason.message : 'Chưa tra cứu được thủ tục. Vui lòng thử lại.');
@@ -154,6 +154,13 @@ export function TthcChatbot() {
                 <article key={index}>
                   <div className="tthc-question">{turn.question}</div>
                   <Markdown className="tthc-answer" text={formatAnswer(turn.answer)} />
+                  {Array.isArray(turn.procedureCodes) && turn.procedureCodes.map(code =>
+                    typeof code === 'string' && /^\d\.\d{6}$/.test(code) && (
+                      <div key={code}>
+                        <Link reloadDocument to={'/thu-tuc?ho-so=' + code}>Xem hồ sơ thủ tục {code}</Link>
+                      </div>
+                    )
+                  )}
                 </article>
               ))}
               {pending ? (
