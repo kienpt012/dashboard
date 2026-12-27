@@ -7,9 +7,11 @@ import { chromium, type Browser, type Locator, type Page } from 'playwright-core
 import QRCode from 'qrcode';
 import { applicable, narrow } from '../../apps/web/src/pages/procedures/forms/declarations';
 import { planFor } from '../../apps/web/src/pages/procedures/forms/dossier';
+import { mappedEditor } from '../../apps/web/src/pages/procedures/forms/editor';
 import { evaluate, fillWord, only, parseForm } from '../../apps/web/src/pages/procedures/forms/engine';
 import { isoDate } from '../../apps/web/src/pages/procedures/forms/schema';
-import { today, type Values } from '../../apps/web/src/pages/procedures/forms/model';
+import { formId, today, type Values } from '../../apps/web/src/pages/procedures/forms/model';
+import { fillTemplate } from '../../apps/web/src/pages/procedures/forms/word';
 import type { Procedure } from '../../apps/web/src/pages/procedures/types';
 import { preview } from './preview';
 
@@ -20,7 +22,8 @@ import { preview } from './preview';
  */
 const password = 'mat-khau-dau-vet-2026';
 const root = join(__dirname, '../../apps/api/data/forms');
-const ids = readdirSync(root);
+const mapped: { id: string; procedures: string[] }[] = JSON.parse(readFileSync(join(root, '../mapped-forms.json'), 'utf8'));
+const ids = [...readdirSync(root), ...mapped.map(form => form.id)];
 const pick = (name: string) => {
   const [, id, code, sample] = /^([a-z0-9-]+)(?:@([\d.]+))?(?:#(\d+))?$/.exec(name) ?? [];
   return ids.includes(id) ? { id, code, index: sample ? Number(sample) - 1 : undefined } : undefined;
@@ -72,6 +75,40 @@ function locate(form: Form, code?: string) {
     }
   }
   throw new Error('Không thủ tục nào có dòng giấy tờ dùng mẫu ' + form.id);
+}
+
+/** Mẫu ánh xạ bằng mã không có bộ dữ liệu riêng: điền giá trị đánh dấu vào từng ô, theo đúng cách trang thêm bớt ô. */
+const dates: Record<string, Values> = {
+  tk01: { fatherDate: '1960-03-04', motherDate: '1960-03-04' },
+  'ht-1': { childDate: '2026-12-01', regDate: '2020-05-06' },
+  'ht-3': { deathDate: '2026-11-20', regDate: '2026-11-20' },
+};
+function markMapped(id: string, code: string) {
+  const item = items.find(i => i.code === code)!;
+  const { groupOptions } = planFor(item, null, 'paper');
+  for (const option of groupOptions.length ? groupOptions : [undefined]) {
+    const row = planFor(item, option?.index ?? null, 'paper').rows.find(r => r.form);
+    if (!row) continue;
+    const editor = mappedEditor(code, item.name, option?.label);
+    const order: string[] = [];
+    let values: Values = {};
+    for (;;) {
+      const fields = editor.view(values).sections.flatMap(section => section.fields);
+      const next = fields.find(f => !order.includes(f.key));
+      if (!next) break;
+      const { key, kind, choices } = next;
+      order.push(key);
+      // Người yêu cầu có số định danh, người khác dùng giấy tờ khác để các ô địa chỉ, dân tộc, quốc tịch cùng hiện.
+      if (kind === 'id' && key !== 'applicantId' && fields.some(f => f.key === key.replace(/Id$/, 'Other'))) continue;
+      values = editor.change(values, key, choices ? key === 'members' ? '1' : choices.at(-1)!
+        : kind === 'date' ? dates[id]?.[key] ?? { signDate: today(), childDate: '2009-12-01', deathDate: '2009-11-20', regDate: '2010-05-06', passportIssued: '2021-06-15' }[key] ?? '1985-03-04'
+          : kind === 'time' ? '08:30' : kind === 'count' ? '2' : kind === 'id' ? '0999' + String(order.length).padStart(8, '0')
+            : key === 'phone' ? '0999888777' : key === 'email' ? 'dauvet@example.invalid' : 'Dauvet ' + key.replace(/\d/g, n => 'abcdefghij'[Number(n)]));
+    }
+    assert.deepEqual(editor.view(values).issues, [], id);
+    return { place: { item, code, row: row.key, option: option && groupOptions.indexOf(option) + 1 }, editor, order, values };
+  }
+  throw new Error('Không có dòng giấy tờ dùng mẫu ' + id);
 }
 
 /** Mỗi nhóm mẫu dùng phiên trình duyệt riêng, chung một máy chủ xem thử. */
@@ -191,8 +228,52 @@ async function check(browser: Browser, url: string, forms: string[]) {
     }
   };
 
+  /** Tải bản nháp Word, so với tệp dựng riêng rồi gắn tờ khai vào hồ sơ. */
+  const finish = async (id: string, row: string, filled: () => Promise<ArrayBuffer>) => {
+    await button(page, 'Kiểm tra và tải Word').click();
+    const dialog = page.getByRole('dialog');
+    const downloaded = page.waitForEvent('download');
+    await button(dialog, 'Tải bản nháp Word').click();
+    const file = await downloaded;
+    assert.equal(file.suggestedFilename(), 'To-khai-' + id + '.docx');
+    const read = async (data: Buffer | ArrayBuffer) => (await JSZip.loadAsync(data)).file('word/document.xml')!.async('string');
+    const xml = await read(readFileSync(await file.path()));
+    assert(xml.includes('Dauvet') || xml.includes('DAUVET'), 'Tệp Word chưa có dữ liệu');
+    assert.equal(xml, await read(await filled()));
+    await dialog.getByRole('checkbox').check();
+    await button(dialog, 'Tạo và gắn vào hồ sơ').click();
+    await page.locator('[data-row="' + row + '"][data-state="generated"]').waitFor();
+    await storage();
+  };
+
   for (const name of forms) {
     const { id, code, index } = pick(name)!;
+    const old = mapped.find(form => form.id === id);
+    if (old) {
+      const { place, editor, order, values } = markMapped(id, code ?? old.procedures[0]);
+      const shown = editor.view(values).sections.flatMap(section => section.fields);
+      for (const { key, kind, choices } of shown) {
+        if (values[key] && !choices && !['date', 'time', 'count'].includes(kind ?? '')) secrets.add(values[key]);
+      }
+      await button(await visit(place), 'Điền tờ khai').click();
+      await page.locator('.pf-session').waitFor();
+      for (const key of order) {
+        const f = shown.find(x => x.key === key);
+        if (!f || !values[key]) continue;
+        if (f.choices) await field(key).selectOption(values[key]);
+        else await field(key).fill(values[key]);
+      }
+      for (const { key } of shown) assert.equal(await field(key).inputValue(), values[key] ?? '', id + ' ' + key);
+      await layout();
+      await page.setViewportSize({ width: 390, height: 844 });
+      await layout();
+      await shot(id + '-390');
+      await page.setViewportSize({ width: 1280, height: 900 });
+      const template = readFileSync(join(__dirname, '../../apps/web/public/procedure-forms', id + '.docx'));
+      await finish(id, place.row, () => fillTemplate(Uint8Array.from(template).buffer, formId(place.code, place.item.name), values));
+      console.log(id, 'đạt');
+      continue;
+    }
     const { form: full, samples, template } = load(id);
     const place = locate(full, code);
     const form = narrow(full, place.item, place.row);
@@ -250,20 +331,7 @@ async function check(browser: Browser, url: string, forms: string[]) {
     await shot(id + '-390');
     await page.setViewportSize({ width: 1280, height: 900 });
 
-    await button(page, 'Kiểm tra và tải Word').click();
-    const dialog = page.getByRole('dialog');
-    const downloaded = page.waitForEvent('download');
-    await button(dialog, 'Tải bản nháp Word').click();
-    const file = await downloaded;
-    assert.equal(file.suggestedFilename(), 'To-khai-' + id + '.docx');
-    const xml = await (await JSZip.loadAsync(readFileSync(await file.path()))).file('word/document.xml')!.async('string');
-    const expected = await JSZip.loadAsync(await fillWord(form, template, values));
-    assert(xml.includes('Dauvet') || xml.includes('DAUVET'), 'Tệp Word chưa có dữ liệu');
-    assert.equal(xml, await expected.file('word/document.xml')!.async('string'));
-    await dialog.getByRole('checkbox').check();
-    await button(dialog, 'Tạo và gắn vào hồ sơ').click();
-    await page.locator('[data-row="' + place.row + '"][data-state="generated"]').waitFor();
-    await storage();
+    await finish(id, place.row, () => fillWord(form, template, values));
 
     if (id === 'hkd-1') {
       await button(page, 'Lưu hồ sơ có mật khẩu').click();

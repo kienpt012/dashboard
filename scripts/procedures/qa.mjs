@@ -131,7 +131,7 @@ async function exercise(width) {
     assert.equal(await field('request').inputValue(), '');
     await page.evaluate(() => {
       const time = Date.now();
-      Date.now = () => time + 301000;
+      Date.now = () => time + 1801000;
       document.dispatchEvent(new Event('visibilitychange'));
     });
     await page.getByText('Đã xóa hồ sơ và tệp cục bộ của phiên trước.').waitFor();
@@ -251,6 +251,29 @@ async function exercise(width) {
     await button('Xóa bộ lọc').click();
     assert.equal(await page.locator('.ds-paper').count(), count);
     await layout();
+    await visit('1.013229');
+    await choose('Nhà ở riêng lẻ');
+    await page.locator('[data-row="0-4"]').waitFor();
+    assert.equal(await page.locator('.ds-paper').count(), 4);
+
+    // Máy tại quầy: xong một người thì xóa sạch, không hỏi lại; bỏ đi thì tự xóa sau 3 phút.
+    await page.goto(base + '?quay=1');
+    let asked = 0;
+    page.on('dialog', box => { asked++; void box.accept(); });
+    for (const leave of ['button', 'idle']) {
+      await visit('1.001193');
+      await button('Điền tờ khai').first().click();
+      await field('applicantName').fill('NGƯỜI THỬ');
+      if (leave === 'button') await button('Xong, người tiếp theo').click();
+      else await page.evaluate(() => { const time = Date.now(); Date.now = () => time + 181000; });
+      await page.locator('.pc-row').first().waitFor();
+      assert.equal(await page.locator('.procedure-form').count(), 0);
+      assert.equal(new URL(page.url()).search, '');
+      await layout();
+    }
+    assert.equal(asked, 0);
+    await button('Thoát').click();
+    await page.locator('.dk-bar').waitFor({ state: 'detached' });
     assert.deepEqual(problems, []);
     console.log('Đạt kiểm tra hồ sơ trên trình duyệt ở chiều rộng', width);
   } finally {
