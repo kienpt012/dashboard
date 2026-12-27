@@ -245,11 +245,11 @@ export class DocumentsController {
    */
   @Get('quality')
   async quality(@Req() req: any, @Query('days') daysRaw?: string) {
-    getActor(req);
+    const scope = visibleDocuments(getActor(req));
     const days = Math.min(365, Math.max(1, Number.parseInt(daysRaw ?? '', 10) || 90));
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1_000);
     const jobs = await this.prisma.extractionJob.findMany({
-      where: { status: ExtractionJobStatus.COMPLETED, finishedAt: { gte: since } },
+      where: { document: scope, status: ExtractionJobStatus.COMPLETED, finishedAt: { gte: since } },
       select: {
         id: true, kind: true, stats: true, documentId: true, finishedAt: true, model: true,
         document: { select: { code: true, title: true, parserVersion: true, pageCount: true } },
@@ -258,7 +258,7 @@ export class DocumentsController {
       take: 1000,
     });
     const candidates = await this.prisma.indicatorCandidate.findMany({
-      where: { createdAt: { gte: since }, origin: 'AI' },
+      where: { document: scope, createdAt: { gte: since }, origin: 'AI' },
       select: { documentId: true, extractionMethod: true, promptVersion: true, validationFlags: true, matchClass: true, status: true, humanEdited: true, editedFields: true, warnings: true },
       take: 20_000,
     });

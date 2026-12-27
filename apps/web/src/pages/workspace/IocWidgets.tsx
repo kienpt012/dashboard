@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Button, Empty, Progress, Select, Tag, Tooltip } from 'antd';
 import { DeleteOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
+import { APPROVERS, can } from '@/lib/roles';
 import { useMe } from '@/app/session';
 import { Chart } from '@/components/Chart';
 import { DocumentViewer } from '@/components/DocumentViewer';
@@ -88,7 +89,7 @@ export function OverviewWidget({ kind }: { kind: 'alerts' | 'departments' | 'act
 
 export function ApprovalWidget() {
   const user = useMe();
-  const allowed = ['ADMIN', 'LEADER', 'MANAGER'].includes(user.role);
+  const allowed = can(user, APPROVERS);
   const query = useApi<PendingUpdate[]>(allowed ? '/targets/pending-updates' : null, { refetchInterval: 60_000 });
   if (!allowed) return <div className="ws-widget-state">Không có quyền duyệt báo cáo</div>;
   const rows = query.data?.filter(item => item.canReview) ?? [];

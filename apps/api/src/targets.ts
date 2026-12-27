@@ -500,6 +500,7 @@ export class TargetsController {
   @Roles(...LEADERSHIP_ROLES, Role.MANAGER)
   async create(@Req() req: any, @Body() dto: CreateTargetDto) {
     const actor = getActor(req);
+    if (actor.role === Role.ADMIN && dto.assigneeId) throw new ForbiddenException('Quản trị hệ thống không được giao chuyên viên phụ trách');
     await assertTargetDefinitionAccess(this.prisma, actor, dto);
     const departmentId = dto.departmentId;
     if (!departmentId) throw new BadRequestException('Vui lòng chọn phòng ban phụ trách');
@@ -844,6 +845,7 @@ export class TargetsController {
     assertCanEnterProgress(actor);
     const target = await this.targetInScope(actor, id);
     if (!target) throw new NotFoundException('Không tìm thấy chỉ tiêu');
+    if (actor.role === Role.STAFF && target.assigneeId !== actor.id) throw new ForbiddenException('Chỉ được báo cáo chỉ tiêu được giao');
     if (target.isArchived) throw new ConflictException('Chỉ tiêu đã được lưu trữ và không còn nhận báo cáo mới');
     if (target.valueSource === ValueSource.COMPUTED) {
       throw new BadRequestException('Chỉ tiêu này tự tính từ kho dữ liệu. Hãy cập nhật bảng dữ liệu nguồn thay vì nhập số.');
@@ -886,6 +888,7 @@ export class TargetsController {
               id,
               version: baseVersion,
               isArchived: false,
+              ...(actor.role === Role.STAFF ? { assigneeId: actor.id } : {}),
               ...(departmentId ? { departmentId } : {}),
             },
           });

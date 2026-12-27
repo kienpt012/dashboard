@@ -595,5 +595,5 @@ export class IocController {
 }
 
 function canReview(actor: Actor) {
-  return isLeadership(actor) || actor.role === Role.MANAGER;
+  return actor.role === Role.LEADER || actor.role === Role.MANAGER;
 }
