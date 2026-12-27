@@ -45,6 +45,7 @@ export class OllamaService {
   private readonly logger = new Logger(OllamaService.name);
   readonly baseUrl: string;
   readonly extractModel: string;
+  readonly chatModel: string;
   readonly embedModel: string;
   readonly requestTimeoutMs: number;
   readonly numCtx: number;
@@ -59,7 +60,8 @@ export class OllamaService {
 
   constructor(config: ConfigService) {
     this.baseUrl = (config.get<string>('OLLAMA_BASE_URL') || 'http://127.0.0.1:11434').replace(/\/+$/, '');
-    this.extractModel = config.get<string>('OLLAMA_EXTRACT_MODEL') || 'qwen3:4b-instruct-2507-q4_K_M';
+    this.extractModel = config.get<string>('OLLAMA_EXTRACT_MODEL') || 'qwen3:4b_chitieu';
+    this.chatModel = config.get<string>('OLLAMA_CHAT_MODEL') || 'qwen3:4b-instruct-2507-q4_K_M';
     this.embedModel = config.get<string>('OLLAMA_EMBED_MODEL') || 'bge-m3';
     // Trên GPU 4GB (~10 tok/s), một chunk nhiều chỉ tiêu có thể cần sinh >2000 token
     // (~4 phút). Job chạy nền nên timeout dài là an toàn; lời gọi ngắn (Copilot định
@@ -126,8 +128,8 @@ export class OllamaService {
           model,
           stream: true,
           format: schema,
-          ...(this.keepAlive ? { keep_alive: this.keepAlive } : {}),
-          ...(this.think !== null ? { think: this.think } : {}),
+          ...(model === this.extractModel && this.keepAlive ? { keep_alive: this.keepAlive } : {}),
+          ...(model === this.extractModel && this.think !== null ? { think: this.think } : {}),
           options: {
             temperature: options?.temperature ?? 0.1,
             num_ctx: options?.numCtx ?? this.numCtx,

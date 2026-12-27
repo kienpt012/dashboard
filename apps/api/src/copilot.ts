@@ -263,7 +263,7 @@ export class CopilotController {
             { role: 'user', content: dto.message },
           ],
           INTENT_SCHEMA as unknown as Record<string, unknown>,
-          { temperature: 0, timeoutMs: 15_000 },
+          { model: this.ollama.chatModel, temperature: 0, timeoutMs: 15_000 },
         );
         const llmPlan = sanitizePlan(JSON.parse(result.content));
         if (llmPlan) {
