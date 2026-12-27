@@ -71,11 +71,12 @@ function mirrorFixture() {
   };
   const source: any = { id: 'report-a', reviewStatus: ProgressReviewStatus.APPROVED, mirroredFromId: null, periodKey: '2026-M09', targetId: 'a', target: sourceTarget, userId: 'staff', value: 96, valueText: '96%', reviewedBy: 'manager', reviewedAt: new Date('2026-10-01'), autoApproved: false };
   const peer = { ...sourceTarget, id: 'b', targetValue: 97, currentValue: 90, departmentId: 'd1', version: 4 };
-  const created: any[] = [], events: any[] = [], audits: any[] = [], targets: any[] = [], revisions: any[] = [];
+  const created: any[] = [], events: any[] = [], audits: any[] = [], targets: any[] = [], revisions: any[] = [], approvedPeriods: string[] = [];
   const tx: any = {
     progressUpdate: {
       findUnique: async (args: any) => args.where.id ? source : created.find(row => row.targetId === args.where.targetId_mirroredFromId.targetId && row.mirroredFromId === args.where.targetId_mirroredFromId.mirroredFromId) ?? null,
       create: async ({ data }: any) => { const row = { id: `mirror-${created.length}`, ...data }; created.push(row); return row; },
+      findMany: async () => approvedPeriods.map(periodKey => ({ periodKey })),
       updateMany: async (args: any) => { revisions.push(args); return { count: 0 }; },
     },
     target: { findMany: async () => [peer], updateMany: async ({ data }: any) => { targets.push(data); return { count: 1 }; } },
@@ -83,7 +84,7 @@ function mirrorFixture() {
     workEvent: { create: async ({ data }: any) => { events.push(data); return data; } },
     auditLog: { create: async ({ data }: any) => { audits.push(data); return data; } },
   };
-  return { tx, source, peer, created, events, audits, targets, revisions };
+  return { tx, source, peer, created, events, audits, targets, revisions, approvedPeriods };
 }
 
 test('duyệt đồng bộ cùng kỳ/giá trị, mức giao riêng, đủ báo cáo kỳ và chạy lại không nhân đôi', async () => {
@@ -114,6 +115,14 @@ test('tự thông qua cũng đồng bộ; báo cáo mới giữ lịch sử bả
   assert.equal(f.created[0].value, 96);
   assert.equal(f.created[1].value, 98);
   assert.equal(f.targets[1].status, 'COMPLETED');
+});
+
+test('chỉ tiêu liên kết đã có số của kỳ sau thì bản đồng bộ của kỳ trước chỉ vào lịch sử', async () => {
+  const f = mirrorFixture();
+  f.approvedPeriods.push('2026-M08', '2026-M10');
+  assert.deepEqual(await mirrorApprovedReport(f.tx, f.source.id, actor(Role.LEADER)), ['b']);
+  assert.equal(f.created[0].periodKey, '2026-M09');
+  assert.deepEqual(f.targets, [{ version: { increment: 1 } }]);
 });
 
 test('không đồng bộ báo cáo chưa duyệt, bản đồng bộ, thiếu kỳ hoặc nguồn có con', async () => {

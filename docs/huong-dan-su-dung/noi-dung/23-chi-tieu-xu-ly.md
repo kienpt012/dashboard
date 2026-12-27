@@ -159,6 +159,8 @@ Danh sách tự tải lại mỗi phút; bấm biểu tượng `Tải lại` khi
 
 Số được duyệt trở thành kết quả chính thức của chỉ tiêu; hệ thống cập nhật tình trạng và thông báo cho người gửi. Báo cáo rời danh sách chờ.
 
+Nếu chỉ tiêu đã có số được duyệt của kỳ sau, số vừa duyệt chỉ ghi vào kỳ của báo cáo; số hiện tại không đổi. Hộp `Duyệt số liệu` khi đó có thêm dòng `Sau khi duyệt` nêu số hiện tại giữ theo kỳ nào.
+
 > Báo cáo do chính tài khoản đang dùng gửi hiển thị `Báo cáo của bạn`; không được tự duyệt hoặc tự trả lại. Cần người có quyền khác xử lý.
 
 #### Trả lại báo cáo cần chỉnh sửa

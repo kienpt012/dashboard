@@ -67,7 +67,9 @@ Giá trị `0` của chỉ tiêu “càng thấp càng tốt” chỉ là kết 
 1. Xem hàng đợi đúng phạm vi.
 2. Đối chiếu giá trị hiện tại, giá trị đề xuất, nguồn số liệu và phiên bản.
 3. Không được tự duyệt hoặc tự từ chối báo cáo do chính mình gửi; báo cáo của lãnh đạo đơn vị cần quản trị viên xử lý.
-4. Duyệt: cập nhật kết quả chính thức, tăng phiên bản, lưu người/thời gian duyệt.
+4. Duyệt: cập nhật kết quả chính thức, tăng phiên bản, lưu người/thời gian duyệt. Số hiện tại của chỉ tiêu là số của kỳ
+   mới nhất đã duyệt: báo cáo bổ sung hoặc thay thế cho kỳ trước chỉ vào lịch sử của kỳ đó, dòng thời gian ghi rõ số hiện
+   tại vẫn theo kỳ nào. Quy tắc áp dụng cả khi hệ thống tự thông qua, quản trị ghi nhận và đồng bộ chỉ tiêu liên kết.
 5. Từ chối: bắt buộc nêu lý do để người gửi sửa và báo cáo lại.
 6. Nếu chỉ tiêu đã thay đổi sau lúc gửi, hệ thống chặn duyệt để tránh ghi đè số liệu mới.
 

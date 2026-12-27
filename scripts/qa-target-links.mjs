@@ -73,9 +73,19 @@ try {
   assert.equal(peer.reports.filter(item => item.periodKey === '2026-M09').length, 2);
   assert.equal(peer.status, 'COMPLETED');
   checks.push('Duyệt báo cáo mới đồng bộ 98, giữ bản 96 làm lịch sử');
+  const [beforeA, beforeB] = await Promise.all([a, b].map(id => prisma.target.findUniqueOrThrow({ where: { id } })));
+  await request(`/targets/${a}/progress`, tokens.admin, 'POST', { value: 60, periodKey: '2026-M08', baseVersion: beforeA.version, note: 'Bổ sung số tháng 8' }, [201]);
+  const [afterA, afterB] = await Promise.all([a, b].map(id => prisma.target.findUniqueOrThrow({ where: { id }, include: { updates: true } })));
+  for (const [before, after] of [[beforeA, afterA], [beforeB, afterB]]) {
+    assert.equal(after.currentValue, 98);
+    assert.equal(after.status, before.status);
+    assert.equal(after.version, before.version + 1);
+    assert.ok(after.updates.some(item => item.periodKey === '2026-M08' && item.value === 60));
+  }
+  checks.push('Bổ sung số của kỳ trước: có trong lịch sử hai chỉ tiêu, số hiện tại vẫn là 98');
   await request(`/target-links/targets/${a}`, tokens.manager, 'DELETE');
   assert.equal((await prisma.target.findUniqueOrThrow({ where: { id: b } })).linkGroupId, null);
-  assert.equal(await prisma.progressUpdate.count({ where: { targetId: b } }), 2);
+  assert.equal(await prisma.progressUpdate.count({ where: { targetId: b } }), 3);
   checks.push('Bỏ liên kết nhóm hai chỉ tiêu; giữ lịch sử đồng bộ');
   console.log(JSON.stringify({ result: 'PASS', checks }, null, 2));
 } finally {
