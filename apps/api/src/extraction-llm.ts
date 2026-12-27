@@ -214,13 +214,30 @@ export function cleanIndicatorDisplayName(name: string): string {
     const before = cleaned;
     cleaned = cleaned
       .replace(/\s*\d{1,3}(?:\.\d{3})*(?:,\d+)?\s*$/u, '')
+      // "xếp hạng", "từ hạng" cắt cả cụm trước, nếu không bước cắt đơn vị lấy mất chữ "hạng" và để lại "(PCI) xếp".
+      .replace(/(?:\s*(?:xếp hạng|từ hạng))+\s*$/iu, '')
       .replace(/\s*(?:%\/GRDP|m2\/người|m²\/người|%|căn|hạng|lần|usd\/người)\s*$/iu, '')
-      .replace(/\s*(?:đạt|chiếm từ|chiếm|khoảng|xếp hạng|từ hạng|tối thiểu|ít nhất|duy trì ổn định)\s*$/iu, '')
+      .replace(/\s*(?:đạt|chiếm từ|chiếm|khoảng|tối thiểu|ít nhất|duy trì ổn định)\s*$/iu, '')
       .replace(/[\s—–-]+$/u, '')
       .trim();
     if (cleaned === before) break;
   }
   return cleaned.length >= 5 ? cleaned : name.trim();
+}
+
+/**
+ * Mục đánh số bị cắt sang đoạn sau được bộ chia đoạn mang theo phần tên: "Tỉ lệ trường đạt chuẩn quốc gia … Trung học phổ
+ * thông đạt tỉ lệ 37,7%". Model hay chỉ lấy phần trước dấu "…" làm tên: ghép thành phần đứng sau vào, bỏ chữ tự thêm.
+ */
+export function nameWithContinuedPart(name: string, quote: string): string {
+  const match = /^(?:\(\d{1,3}\)\s*)?([^\d…]{5,200}?)[\s:]*…\s*([^\d…]+?)\s*\d/u.exec(quote.trim());
+  if (!match) return name;
+  const head = match[1].trim();
+  const part = match[2].replace(/(?:\s+(?:đạt|t[ỉỷ]\s+lệ|chiếm|là|từ|trên|khoảng|ít\s+nhất|tối\s+thiểu|[≥≤<>]))+$/iu, '').trim();
+  const flat = normalizeQuoteForComparison(name);
+  // Chỉ sửa khi tên đúng là phần đứng trước dấu "…" và chưa nói tới thành phần.
+  if (part.split(/\s+/).length < 2 || !flat.includes(normalizeQuoteForComparison(head)) || flat.includes(normalizeQuoteForComparison(part))) return name;
+  return `${head} — ${part}`.slice(0, 250);
 }
 
 // Ô tiêu đề bảng bị model tưởng là chỉ tiêu — lọc tất định trước khi ghi.
@@ -310,6 +327,7 @@ export function sanitizeLlmIndicators(
 
     const warnings: string[] = [];
     const quoteFound = normalizedChunk.includes(normalizeQuoteForComparison(sourceQuote));
+    if (quoteFound) name = nameWithContinuedPart(name, sourceQuote);
     if (!quoteFound) {
       warnings.push('Câu trích dẫn không khớp nguyên văn với tài liệu, cần đối chiếu thủ công.');
     }

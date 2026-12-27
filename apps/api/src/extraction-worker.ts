@@ -49,7 +49,7 @@ import {
   pickCategoryByScore,
   STANDARD_CATEGORIES,
 } from './extraction-structure';
-import { adjustedConfidence, validateConsistency, validateRecord, type ValidationFlag, type ValidationRecord } from './extraction-validation';
+import { adjustedConfidence, inventedValue, validateConsistency, validateRecord, type ValidationFlag, type ValidationRecord } from './extraction-validation';
 import { dot, IndicatorMatcher, normalizeVector } from './indicator-matching';
 import { diceSimilarity, matchDepartmentByName } from './matching';
 import { detectThreshold } from './target-threshold';
@@ -1327,6 +1327,12 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         stats.droppedUnsupported += 1;
         continue;
       }
+      // Tên khớp câu trích nhưng con số do Qwen tự điền (câu không ghi số nào): cũng bỏ.
+      if (item.method === ExtractionMethod.LLM && !validationInputs[index].task
+        && inventedValue(validationInputs[index], chunkBody(item.chunk.text), validationInputs.filter((_, other) => other !== index && unique[other].chunk === item.chunk))) {
+        stats.droppedUnsupported += 1;
+        continue;
+      }
       for (const rule of rules) ruleCounts[rule] = (ruleCounts[rule] ?? 0) + 1;
       const departmentMatch = payload.responsibleDepartmentName
         ? matchDepartmentByName(payload.responsibleDepartmentName, departments)
@@ -1428,7 +1434,7 @@ export class ExtractionWorker implements OnApplicationBootstrap, OnModuleDestroy
         ? `Còn ${missingNotes.length} mục đánh số có số liệu nhưng chưa có đề xuất, cần đối chiếu với văn bản: ${missingNotes.slice(0, 8).join('; ')}${missingNotes.length > 8 ? '; …' : ''}.`
         : null,
       stats.droppedUnsupported
-        ? `Bỏ ${stats.droppedUnsupported} bản ghi Qwen có tên không khớp câu trích và giá trị không có trong câu trích.`
+        ? `Bỏ ${stats.droppedUnsupported} bản ghi Qwen có giá trị không có trong câu trích (câu không ghi con số nào, hoặc tên cũng không khớp).`
         : null,
       stats.taskCandidates
         ? `Văn bản loại ${profile.label}: bóc thêm ${stats.taskCandidates} nhiệm vụ từ câu giao việc (bằng luật, cần đối chiếu đơn vị và hạn).`
