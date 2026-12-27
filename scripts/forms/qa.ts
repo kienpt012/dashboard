@@ -182,7 +182,7 @@ async function check(browser: Browser, url: string, forms: string[]) {
     const response = await page.request.post(url + '/api/public/procedures/search', { data: { q: code } });
     const item = (await response.json()).items[0];
     assert.equal(item.code, code);
-    await page.goto(url + '/thu-tuc?ho-so=' + item.id);
+    await page.goto(url + '/thu-tuc?ho-so=' + code);
     await page.locator('.ds-option > button, .ds-paper, .gs-picker').first().waitFor();
     if (option) await page.locator('.ds-option > button').filter({ hasText: new RegExp('^' + String(option).padStart(2, '0')) }).click();
     const picker = page.locator('.gs-picker');

@@ -313,13 +313,13 @@ liệu bằng tay, quay lại một bản công bố, ghi chú số văn bản t
 ## 8. Màn hình
 
 - **Trang chính** `/thu-tuc`: ô tìm, việc cần làm, thủ tục hay làm. Kết quả hiện nơi nộp ngay trên dòng.
-- **Trang thủ tục**: thẻ tóm tắt đứng đầu; dưới là chọn trường hợp, giấy tờ, tờ khai. Câu hỏi về người đi nộp thay chỉ hiện khi
-  người dân chọn "Tôi làm thay người khác".
+- **Trang thủ tục** `/thu-tuc?ho-so=<mã thủ tục>`: thẻ tóm tắt đứng đầu; dưới là chọn trường hợp, giấy tờ, tờ khai. Câu hỏi về người đi nộp
+  thay chỉ hiện khi người dân chọn "Tôi làm thay người khác". Mọi liên kết tới thủ tục dùng mã (`/thu-tuc?ho-so=1.001193`), không dùng định danh
+  của Cổng vì Cổng đổi định danh mỗi lần công bố lại; mở bằng định danh thì địa chỉ được đổi sang mã.
 - **Trang việc cần làm** `/thu-tuc?viec=<mã>`: các bước theo thứ tự, mỗi bước một nơi nộp.
 - **Chế độ tại quầy** `/thu-tuc?quay=1` (`Desk.tsx`): chữ lớn, thanh `Xong, người tiếp theo` ở cuối màn hình. Kết thúc phiên hoặc 3 phút không
   thao tác thì tải lại trang để bỏ mọi dữ liệu trong bộ nhớ và xoá `sessionStorage` của thẻ, kể cả phần của trang khác. Máy riêng của người dân giữ hồ sơ 30 phút.
 - **Phiếu hướng dẫn** in từ trang thủ tục: nơi nộp, hạn, lệ phí, giấy tờ của trường hợp đã chọn, mã QR về trang thủ tục; không có dữ liệu cá nhân.
-  Liên kết dùng mã thủ tục (`/thu-tuc?ho-so=1.001193`) vì Cổng đổi định danh mỗi lần công bố lại. Trang khác dẫn sang một thủ tục cũng dùng dạng này.
 - **Rà soát thủ tục** `/admin/ra-soat-thu-tuc` (nội bộ, mã ND-03), thẻ chọn bằng `?muc=`: việc cần rà theo hạn (`id` mở một việc) và
   so từng mục; `to-khai` khoá, mở mẫu; `phuong` nội dung của phường (`ma` mở một thủ tục); `nguon` lần cập nhật và số văn bản thiếu;
   `bao-sai` nội dung người dân báo; `nhu-cau` số lượt tra cứu, mở thủ tục, tạo tờ khai. Lỗi 409 giữ nguyên phần đang nhập và hiện nút

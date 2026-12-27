@@ -34,11 +34,11 @@ function Steps({ detail }: { detail: Detail }) {
   </>;
 }
 
-function Laws({ detail, id }: { detail: Detail; id: string }) {
+function Laws({ detail, code }: { detail: Detail; code: string }) {
   return <>
     <p className="pc-muted">Danh sách theo Cổng Dịch vụ công quốc gia. Chọn số hiệu để đối chiếu với kho văn bản.</p>
     {detail.legalBases.map((basis, i) => <div className="pc-method" key={i}>
-      {basis.code && <Link to={'?' + new URLSearchParams({ 'ho-so': id, 'can-cu': basis.code })}>{basis.code} <Search size={14}/></Link>}
+      {basis.code && <Link to={'?' + new URLSearchParams({ 'ho-so': code, 'can-cu': basis.code })}>{basis.code} <Search size={14}/></Link>}
       <p>{basis.name}</p>
     </div>)}
     {!detail.legalBases.length && <Empty description="Chưa có căn cứ pháp lý trong bản dữ liệu."/>}
@@ -49,10 +49,15 @@ function DetailError({ error, retry }: { error: unknown; retry: () => void }) {
   return <Alert type="warning" showIcon title={errorText(error)} action={<Button onClick={retry}>Thử lại</Button>}/>;
 }
 
-export function ProcedureView({ id, restored, received, search }: { id: string; search: string; restored?: Restored; received: () => void }) {
+export function ProcedureView({ id, restored, received, rename, search }: {
+  id: string; search: string; restored?: Restored; received: () => void; rename: (item: Procedure) => void;
+}) {
   const [seed] = useState(() => restored?.item);
   const [active, setActive] = useState(!!restored);
   const page = useApi<Procedure>(BASE + '/' + encodeURIComponent(id), { enabled: !seed && !active, staleTime: 300000 });
+  const item = seed ?? page.data;
+  // Đổi trước khi người dân kịp điền: liên kết trong hồ sơ mang mã, khác địa chỉ thì bị coi là rời hồ sơ.
+  useEffect(() => { if (item && item.code !== id) rename(item); }, [item, id, rename]);
   const [opened] = useState(restored);
   useEffect(received, [received]);
   const [session, setSession] = useState(0);
@@ -99,7 +104,6 @@ export function ProcedureView({ id, restored, received, search }: { id: string; 
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
-  const item = seed ?? page.data;
   if (!item) return page.error ? <DetailError error={page.error} retry={() => void page.refetch()}/> : <Skeleton active paragraph={{ rows: 8 }}/>;
   return <>
     {blocker.state === 'blocked' && <Modal open title="Rời hồ sơ đang chuẩn bị?"
@@ -316,7 +320,7 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
               {notes.map((note, i) => <p key={i}>{note}</p>)}</details>}
           </> },
           { key: 'steps', label: 'Cách thực hiện', children: <Steps detail={detail}/> },
-          { key: 'laws', label: 'Căn cứ pháp lý', children: <Laws detail={detail} id={item.id}/> },
+          { key: 'laws', label: 'Căn cứ pháp lý', children: <Laws detail={detail} code={item.code}/> },
         ]}/> : <Alert type="warning" showIcon title="Chưa tải được chi tiết thủ tục" description={
           <a href={item.url} {...external}>Xem trực tiếp trên Cổng Dịch vụ công quốc gia</a>}/>}
       </div>

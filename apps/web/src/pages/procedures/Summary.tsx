@@ -43,7 +43,7 @@ export function Summary({ item, papers }: { item: Procedure; papers: ReactNode }
     bases.set(law.code, known);
   }
   return <section className="ps" aria-label="Tóm tắt thủ tục">
-    {replacedBy && <p className="ps-replaced">Thành phố Hồ Chí Minh đã công bố thủ tục riêng thay cho bản này: <Link to={'?ho-so=' + replacedBy.id}>{replacedBy.name}</Link></p>}
+    {replacedBy && <p className="ps-replaced">Thành phố Hồ Chí Minh đã công bố thủ tục riêng thay cho bản này: <Link to={'?ho-so=' + replacedBy.code}>{replacedBy.name}</Link></p>}
     {!!updating.length && <p className="ps-updating" role="note"><b>Đang cập nhật {join(updating.map(part => partNames[part]), 'và')}.</b> Bản công bố của thủ tục vừa đổi, phường chưa rà xong.
       Phần bên dưới lấy theo bản công bố mới. Hãy hỏi nơi tiếp nhận trước khi đi nộp.</p>}
     <div className="pc-panel ps-card">
@@ -64,18 +64,18 @@ export function Summary({ item, papers }: { item: Procedure; papers: ReactNode }
     </div>
     <div className="ps-more">
       {!!confuse.length && <details><summary>Dễ nhầm với thủ tục khác ({confuse.length})</summary>
-        <ul>{confuse.map(c => <li key={c.code}><Link to={'?ho-so=' + c.id}>{c.name}</Link><span>{c.why}</span></li>)}</ul></details>}
+        <ul>{confuse.map(c => <li key={c.code}><Link to={'?ho-so=' + c.code}>{c.name}</Link><span>{c.why}</span></li>)}</ul></details>}
       {!!bases.size && <details><summary>Căn cứ của các mốc thời gian và lệ phí</summary>
         <ul>{[...bases.values()].map(({ law, at }) => {
           const name = law.name.includes(law.code) ? law.name : law.name + ' ' + law.code;
           return <li key={law.code}>
-            {law.id ? <Link to={'?' + new URLSearchParams({ 'ho-so': item.id, 'van-ban': law.id })}>{name}</Link>
+            {law.id ? <Link to={'?' + new URLSearchParams({ 'ho-so': item.code, 'van-ban': law.id })}>{name}</Link>
               : law.url ? <a href={law.url} {...external}>{name}</a> : <b>{name}</b>}
             {!!at.length && <span>{at.join('; ')}</span>}</li>;
         })}</ul></details>}
       {place !== 'cong-chung' && place !== 'nuoc-ngoai' && <details><summary>Khi bị yêu cầu bổ sung, từ chối hoặc trễ hẹn</summary>
         <ul>{rights.map(([when, text, at]) => <li key={when}><b>{when}</b><span>{text} <em>{at}</em></span></li>)}</ul>
-        <p>Căn cứ: <Link to={'?' + new URLSearchParams({ 'ho-so': item.id, 'van-ban': '178283' })}>Nghị định 118/2025/NĐ-CP</Link></p></details>}
+        <p>Căn cứ: <Link to={'?' + new URLSearchParams({ 'ho-so': item.code, 'van-ban': '178283' })}>Nghị định 118/2025/NĐ-CP</Link></p></details>}
       {!!events.length && <p>Thường làm khi: {events.map((e, i) => <span key={e.id}>{i > 0 && ', '}<Link to={'?viec=' + e.id}>{e.title}</Link></span>)}</p>}
     </div>
   </section>;

@@ -52,7 +52,7 @@ export function Demand() {
     <Table rowKey="code" size="middle" loading={report.isPlaceholderData} dataSource={data.procedures} pagination={{ pageSize: 10, hideOnSinglePage: true, showSizeChanger: false }}
       locale={{ emptyText: <NoData text="Chưa có lượt mở thủ tục nào trong khoảng này"/> }}
       columns={[
-        { title: 'Thủ tục', key: 'name', render: (_, row) => <><TitleCell title={<a href={publicLink(row.id)} target="_blank" rel="noreferrer">{row.short ?? row.name}</a>}
+        { title: 'Thủ tục', key: 'name', render: (_, row) => <><TitleCell title={<a href={publicLink(row.code)} target="_blank" rel="noreferrer">{row.short ?? row.name}</a>}
           sub={row.short ? row.code + ' · ' + row.name : row.code}/>
           {mobile && <div className="rv-mobile">{count(row.views)} lượt mở {!row.fillable && <Tag color="orange">Chưa có mẫu điền</Tag>}</div>}</> },
         { title: 'Lượt mở', key: 'views', width: 110, align: 'right', hidden: mobile, render: (_, row) => count(row.views) },

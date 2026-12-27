@@ -31,7 +31,7 @@ function ReportDrawer({ report, close, openWard }: { report: Report; close: () =
             { key: 'result', label: 'Kết quả xử lý', children: report.resolution }]),
         ]}/>
         <Flex gap={8} wrap style={{ marginBlock: 16 }}>
-          {report.procedureId && <Link to={publicLink(report.procedureId)} target="_blank"><Button>Mở trang thủ tục</Button></Link>}
+          {report.procedureId && <Link to={publicLink(report.code)} target="_blank"><Button>Mở trang thủ tục</Button></Link>}
           <Button onClick={() => openWard(report.code)}>Xem nội dung của phường</Button>
         </Flex>
         {open && <Form form={form} layout="vertical" requiredMark={false} onFinish={act.run}>

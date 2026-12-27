@@ -19,7 +19,7 @@ export function SituationIndex() {
 }
 
 function Items({ event }: { event: Situation }) {
-  return <div className="pc-list">{event.items.map(row => <Link className="pc-row" key={row.id} to={'?' + new URLSearchParams({ viec: event.id, 'ho-so': row.id })}>
+  return <div className="pc-list">{event.items.map(row => <Link className="pc-row" key={row.id} to={'?' + new URLSearchParams({ viec: event.id, 'ho-so': row.code })}>
     <div>
       <div className="pc-meta"><span>{row.when}</span></div>
       <h3>{row.short ?? row.name}</h3>
@@ -58,7 +58,7 @@ export function SituationHint({ event }: { event: Situation & { whole: boolean }
     <summary>{event.title}{!outside && <span>{event.items.length} thủ tục có thể cần</span>}</summary>
     <Outside event={event}/>
     {!outside && <ul>{event.items.slice(0, 5).map(row => <li key={row.id}>
-      <span>{row.when}</span><Link to={'?' + new URLSearchParams({ viec: event.id, 'ho-so': row.id })}>{row.short ?? row.name}</Link></li>)}</ul>}
+      <span>{row.when}</span><Link to={'?' + new URLSearchParams({ viec: event.id, 'ho-so': row.code })}>{row.short ?? row.name}</Link></li>)}</ul>}
     {event.items.length > 5 && <Link className="pv-go" to={'?viec=' + event.id}>Xem đủ {event.items.length} thủ tục <ArrowRight size={15}/></Link>}
   </details>;
 }

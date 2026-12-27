@@ -76,7 +76,7 @@ export default function Procedures() {
   useEffect(() => {
     if (!restore) return;
     // Phần hồ sơ tải sau, chỉ bỏ dữ liệu khi trang hồ sơ đã nhận hoặc người dùng mở thủ tục khác.
-    if (itemId === restore.item.id) return;
+    if (itemId === restore.item.code) return;
     if (itemId) { setRestore(undefined); return; }
     const timer = window.setTimeout(() => setRestore(undefined), 5000);
     return () => clearTimeout(timer);
@@ -89,16 +89,14 @@ export default function Procedures() {
   const client = useQueryClient();
   useEffect(() => {
     if (!itemId) return;
-    let current = true;
     const path = BASE + '/' + encodeURIComponent(itemId);
-    client.fetchQuery({ queryKey: [path], queryFn: ({ signal }) => http.get<Procedure>(path, signal), staleTime: 300000 }).then(item => {
-      if (!current || item.id === itemId) return;
-      // Liên kết trên phiếu in dùng mã thủ tục, các bước sau dùng định danh của bản đang có.
-      client.setQueryData([BASE + '/' + item.id], item);
-      setParams(prev => { const next = new URLSearchParams(prev); next.set('ho-so', item.id); return next; }, { replace: true });
-    }, () => undefined);
-    return () => { current = false; };
-  }, [client, itemId, setParams]);
+    void client.prefetchQuery({ queryKey: [path], queryFn: ({ signal }) => http.get<Procedure>(path, signal), staleTime: 300000 });
+  }, [client, itemId]);
+  // Cổng đổi định danh mỗi lần công bố lại nên địa chỉ luôn giữ mã thủ tục, liên kết chép ra dùng được lâu dài.
+  const rename = useCallback((item: Procedure) => {
+    client.setQueryData([BASE + '/' + encodeURIComponent(item.code)], item);
+    setParams(prev => { const next = new URLSearchParams(prev); next.set('ho-so', item.code); return next; }, { replace: true });
+  }, [client, setParams]);
   const mode = law || !!basis;
   const blockedBasis = !!basis && containsIdentityData(basis);
   const query = basis ? { ...empty, q: blockedBasis ? '' : basis, page: Number(params.get('trang')) || 1 } : criteria;
@@ -131,7 +129,8 @@ export default function Procedures() {
   const locationFor = (row: Procedure | Law) => {
     const next = new URLSearchParams(params);
     clearLocation(next);
-    next.set('name' in row ? 'ho-so' : 'van-ban', row.id);
+    if ('name' in row) next.set('ho-so', row.code);
+    else next.set('van-ban', row.id);
     return '?' + next.toString();
   };
   const data = blockedBasis ? undefined : results.data;
@@ -143,7 +142,7 @@ export default function Procedures() {
     <div className={desk ? 'pc pc-desk' : 'pc'}>
       {itemId && <div className="pub-container pc-page" hidden={!!(docId || basis)}>
         {!(docId || basis) && header}
-        <Suspense fallback={loading}><ProcedureView key={itemId} id={itemId} search={criteria.q} restored={restore?.item.id === itemId ? restore : undefined} received={received}/></Suspense>
+        <Suspense fallback={loading}><ProcedureView key={itemId} id={itemId} search={criteria.q} restored={restore?.item.code === itemId ? restore : undefined} received={received} rename={rename}/></Suspense>
       </div>}
       {docId ? <div className="pub-container pc-page pc-reading">
         <div className="pc-links">{header}{itemId && <Link to={'?ho-so=' + itemId}>Về hồ sơ đang chuẩn bị</Link>}</div>
@@ -159,7 +158,7 @@ export default function Procedures() {
               {!mode && <Button icon={<FolderOpen size={16}/>} onClick={() => setUnlock(true)}>Mở hồ sơ đã lưu</Button>}
             </div>
             {unlock && !mode && <Suspense><BackupDialog close={() => setUnlock(false)} onOpen={data => {
-              setUnlock(false); setRestore(data); setParams({ 'ho-so': data.item.id });
+              setUnlock(false); setRestore(data); setParams({ 'ho-so': data.item.code });
             }}/></Suspense>}
             <div className="pc-modes" role="group" aria-label="Phạm vi tìm kiếm">
               <button aria-pressed={!mode} onClick={() => switchMode(false)}>Thủ tục hành chính</button>

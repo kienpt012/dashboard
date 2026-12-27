@@ -111,7 +111,7 @@ function WardPanel({ ward, close, openWard }: { ward: Ward; close: () => void; o
     >
       <div className="rv" ref={top}>
         <Typography.Title level={4}>{ward.name}</Typography.Title>
-        <p><Link to={publicLink(ward.id)} target="_blank">Mở trang thủ tục <ExternalLink size={14}/></Link></p>
+        <p><Link to={publicLink(ward.code)} target="_blank">Mở trang thủ tục <ExternalLink size={14}/></Link></p>
         {ward.replacedBy && <Alert type="warning" showIcon title={'Thành phố đã công bố thủ tục riêng, mã ' + ward.replacedBy + '.'}
           action={<Button size="small" onClick={() => openWard(ward.replacedBy!)}>Mở thủ tục đó</Button>}/>}
         {live?.outdated && !editing && <Alert type="warning" showIcon title="Bản công bố đã đổi sau lần duyệt gần nhất. Nơi nộp, thời hạn, lệ phí của phường đang tạm ẩn."/>}

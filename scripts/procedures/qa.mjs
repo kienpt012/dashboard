@@ -35,6 +35,12 @@ async function exercise(width) {
     await button('Xác nhận', dialog).click();
   };
   const layout = async () => assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  // Địa chỉ và mọi liên kết tới thủ tục dùng mã, vì Cổng đổi định danh mỗi lần công bố lại.
+  const address = () => new URL(page.url()).searchParams.get('ho-so');
+  const links = async root => {
+    const found = await page.locator(root + ' a[href*="ho-so="]').evaluateAll(all => all.map(a => new URL(a.href).searchParams.get('ho-so')));
+    assert(found.length && found.every(code => /^\d\.\d{6}/.test(code)), root + ': ' + found.join(' '));
+  };
   try {
     await page.goto(base);
     const q = page.getByRole('textbox', { name: 'Nội dung tra cứu' });
@@ -48,6 +54,7 @@ async function exercise(width) {
     await q.press('Enter');
     const first = page.locator('.pc-row').first();
     await first.getByText('Đăng ký tạm trú', { exact: true }).waitFor();
+    await links('.pc-list');
     await first.click();
     await page.getByRole('button', { name: /do thuê, mượn/ }).click();
     await button('Điền tờ khai').click();
@@ -90,6 +97,18 @@ async function exercise(width) {
     await state('3-1', 'attached');
     await button('Đối chiếu tệp').click();
     await confirm();
+    await state('3-1', 'verified');
+    // Mở văn bản căn cứ khi hồ sơ đang dở: không bị hỏi rời trang, quay lại còn nguyên hồ sơ.
+    const code = address();
+    await links('.ps');
+    await page.locator('.ps-more summary').last().click();
+    await page.locator('.ps-more a[href*="van-ban="]').last().click();
+    await page.getByRole('link', { name: 'Về hồ sơ đang chuẩn bị' }).click();
+    await page.getByRole('tab', { name: 'Căn cứ pháp lý' }).click();
+    await page.locator('a[href*="can-cu="]').first().click();
+    await button('Về hồ sơ thủ tục').click();
+    assert.equal(address(), code);
+    await page.getByRole('tab').first().click();
     await state('3-1', 'verified');
     await button('Rà soát hồ sơ').click();
     await button('Đã rà soát').click();
@@ -138,8 +157,19 @@ async function exercise(width) {
     assert.equal(await page.locator('.ds-file, .procedure-form').count(), 0);
     assert(!await page.evaluate(() => /000000000000|qa-attachment|test-local-backup/.test(JSON.stringify([localStorage, sessionStorage, history.state]))));
 
-    await page.goto(base + '?ho-so=1.001193');
-    await page.waitForURL(/ho-so=[0-9a-f]{8}-/);
+    const events = await (await page.request.get(origin + '/api/public/procedures/events')).json();
+    await page.goto(base + '?viec=' + events[0].id);
+    await page.locator('.pv .pc-row').first().waitFor();
+    await links('.pv');
+    const known = await (await page.request.get(origin + '/api/public/procedures/1.001193')).json();
+    // Mở bằng định danh, kể cả khi lần tải đầu hỏng và phải thử lại, thì địa chỉ được đổi sang mã.
+    const source = '**/procedures/' + known.id;
+    await page.route(source, route => route.fulfill({ status: 429, json: { message: 'Quá nhiều lượt' } }));
+    await page.goto(base + '?ho-so=' + known.id);
+    await button('Thử lại').waitFor();
+    await page.unroute(source);
+    await button('Thử lại').click();
+    await page.waitForURL(url => url.searchParams.get('ho-so') === '1.001193');
     await page.getByLabel('Hình thức nộp', { exact: true }).selectOption('online');
     const row = page.locator('.ds-paper').first();
     await button('Đã kê khai trên cổng', row).waitFor();
@@ -154,7 +184,7 @@ async function exercise(width) {
       const response = await page.request.post(origin + '/api/public/procedures/search', { data: { q: code } });
       const result = (await response.json()).items[0];
       assert.equal(result.code, code);
-      await page.goto(base + '?ho-so=' + result.id);
+      await page.goto(base + '?ho-so=' + code);
     };
     const choose = text => page.locator('.ds-option > button').filter({ hasText: text }).first().click();
     await visit('1.001612');

@@ -1,7 +1,7 @@
 /** Reconcile the original two review queues against the current local package. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { type Procedure, UUID } from '../../apps/api/src/procedures-source.ts';
+import type { Procedure } from '../../apps/api/src/procedures-source.ts';
 import { planFor } from '../../apps/web/src/pages/procedures/forms/dossier.ts';
 import { statusTitle } from '../../apps/web/src/pages/procedures/forms/paperEvidence.ts';
 
@@ -33,7 +33,7 @@ const rows = codes.map(code => {
   const source = evidence?.source ?? item?.url ?? '';
   const official = /^https:\/\/(?:(?:[a-z0-9-]+\.)+gov\.vn|(?:www\.)?evn\.com\.vn|luatvietnam\.vn)\//i.test(source)
     ? link(source, evidence?.location ?? 'Cổng Dịch vụ công') : '';
-  const local = item && UUID.test(item.id) ? link('http://127.0.0.1:4179/thu-tuc?ho-so=' + item.id, code) : escape(code);
+  const local = item ? link('http://127.0.0.1:4179/thu-tuc?ho-so=' + encodeURIComponent(code), code) : escape(code);
   return '<tr data-kind="' + status + '"><td>' + local + '</td><td><details><summary>' + escape(item?.name ?? 'Thiếu mã trong bản mới') +
     '</summary><p>' + escape(info) + '</p><ul>' + lines.map(line => '<li>' + escape(line) + '</li>').join('') +
     '</ul></details><small>' + escape(item?.issuer ?? '') + '</small></td><td>' + escape(names[status]) + '<small>' + amount +

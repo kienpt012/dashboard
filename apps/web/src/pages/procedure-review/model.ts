@@ -147,6 +147,6 @@ export const WARD_LABEL: Record<WardField, string> = {
 
 export const options = <T extends string>(labels: Record<T, string | Badge>) =>
   (Object.entries(labels) as [T, string | Badge][]).map(([value, label]) => ({ value, label: typeof label === 'string' ? label : label.label }));
-export const publicLink = (id: string) => '/thu-tuc?ho-so=' + encodeURIComponent(id);
+export const publicLink = (code: string) => '/thu-tuc?ho-so=' + encodeURIComponent(code);
 /** Ngày dạng yyyy-mm-dd của văn bản. */
 export const day = (value?: string | null) => value?.split('-').reverse().join('/') ?? '';

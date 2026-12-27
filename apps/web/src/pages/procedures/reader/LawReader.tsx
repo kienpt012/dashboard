@@ -209,7 +209,7 @@ export function LawView({ id }: { id: string }) {
         </details>
         {!!doc.procedures?.length && <details className="lr-info pc-refs">
           <summary>Thủ tục dẫn chiếu văn bản ({doc.procedures.length})</summary>
-          {doc.procedures.map(p => <Link key={p.id} to={'?ho-so=' + p.id}>{p.name}</Link>)}
+          {doc.procedures.map(p => <Link key={p.id} to={'?ho-so=' + p.code}>{p.name}</Link>)}
         </details>}
         {!!doc.related.length && <details className="lr-info">
           <summary>Văn bản liên quan ({doc.related.length})</summary>
