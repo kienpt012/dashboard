@@ -66,8 +66,8 @@ export function planWithUnit(text: string, unit: string | null | undefined) {
   return bare && unit && !text.includes(unit) ? `${text} ${unit}` : text;
 }
 
-export function candidatePlan(item: { targetText?: string | null; targetValue?: number | null; unit?: string | null }) {
-  const text = item.targetText?.trim();
+export function candidatePlan(item: { targetText?: string | null; planText?: string | null; targetValue?: number | null; unit?: string | null }) {
+  const text = item.targetText?.trim() || item.planText;
   if (text) return planWithUnit(text, item.unit);
   return item.targetValue == null ? '—' : withUnit(item.targetValue, item.unit);
 }

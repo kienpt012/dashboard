@@ -1,8 +1,8 @@
 import { VerificationInbox } from './Verification';
 import { CloudUploadOutlined, DashboardOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileSearchOutlined, InboxOutlined, MoreOutlined, SearchOutlined } from '@ant-design/icons';
-import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Grid, Input, InputNumber, Modal, Select, Switch, Table, Tag, Tooltip, Upload, type UploadFile } from 'antd';
+import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Grid, Input, InputNumber, Modal, Radio, Select, Switch, Table, Tag, Tooltip, Upload } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
 import { TitleCell } from '@/components/Data';
@@ -15,6 +15,7 @@ import { currentYear, date, dateTime, fileSize, fromNow, num } from '@/lib/forma
 import { ADMINS, can, WORKING } from '@/lib/roles';
 import { documentTypeLabels, type DocumentStatus, type DocumentType, type SourceDocument } from '@/types/core';
 import { QualityPanel } from './QualityPanel';
+import './upload.css';
 
 export const DOC_STATUS: Record<DocumentStatus, { label: string; badge: 'default' | 'processing' | 'success' | 'error' }> = {
   UPLOADED: { label: 'Chờ xử lý', badge: 'default' },
@@ -28,12 +29,27 @@ const ACCEPT = '.pdf,.docx,.doc,.odt,.rtf,.xlsx,.xls,.ods,.png,.jpg,.jpeg,.webp,
 const MAX = 25 * 1024 * 1024;
 
 /** Các trường thông tin văn bản dùng chung cho tải lên và sửa thông tin. */
-function DocumentFields() {
+function DocumentFields({ upload = false }: { upload?: boolean }) {
   const departments = useDepartments();
+  const issuer = (
+    <Form.Item name="issuedBy" label="Cơ quan ban hành">
+      <Input maxLength={200} />
+    </Form.Item>
+  );
+  const other = (
+    <>
+      <Form.Item name="departmentId" label="Phòng liên quan">
+        <Select allowClear options={departmentOptions(departments.data)} />
+      </Form.Item>
+      <Form.Item name="description" label="Ghi chú" className="span-2">
+        <Input.TextArea autoSize={{ minRows: 2, maxRows: 4 }} maxLength={1000} />
+      </Form.Item>
+    </>
+  );
   return (
     <>
       <Form.Item name="title" label="Trích yếu" className="span-2" rules={[{ min: 3, max: 300, whitespace: true, message: 'Từ 3 đến 300 ký tự' }]}>
-        <Input />
+        <Input maxLength={300} placeholder={upload ? 'Tự điền từ tên tệp, có thể chỉnh sửa' : undefined} />
       </Form.Item>
       <Form.Item name="docType" label="Loại văn bản">
         <Select allowClear placeholder="Chưa phân loại" options={(Object.keys(documentTypeLabels) as DocumentType[]).map(key => ({ value: key, label: documentTypeLabels[key] }))} />
@@ -41,21 +57,19 @@ function DocumentFields() {
       <Form.Item name="docNumber" label="Số hiệu">
         <Input maxLength={80} placeholder="125/KH-UBND" />
       </Form.Item>
-      <Form.Item name="issuedBy" label="Cơ quan ban hành">
-        <Input maxLength={200} />
-      </Form.Item>
+      {!upload && issuer}
       <Form.Item name="issuedDate" label="Ngày ban hành">
         <DatePicker format="DD/MM/YYYY" style={{ width: '100%' }} />
       </Form.Item>
       <Form.Item name="year" label="Năm áp dụng">
         <InputNumber min={2000} max={2100} style={{ width: '100%' }} />
       </Form.Item>
-      <Form.Item name="departmentId" label="Phòng liên quan">
-        <Select allowClear options={departmentOptions(departments.data)} />
-      </Form.Item>
-      <Form.Item name="description" label="Ghi chú" className="span-2">
-        <Input.TextArea autoSize={{ minRows: 2, maxRows: 4 }} maxLength={1000} />
-      </Form.Item>
+      {upload ? (
+        <details className="span-2 upload-more">
+          <summary>Thông tin bổ sung <span>· Cơ quan ban hành, phòng liên quan, ghi chú</span></summary>
+          <div className="form-grid">{issuer}{other}</div>
+        </details>
+      ) : other}
     </>
   );
 }
@@ -129,14 +143,16 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
   const navigate = useNavigate();
   const { message } = App.useApp();
   const [form] = Form.useForm();
+  const titleEdited = useRef(false);
   const [file, setFile] = useState<File | null>(null);
   useEffect(() => {
     if (open) {
+      titleEdited.current = false;
       form.resetFields();
       form.setFieldsValue({ year: currentYear(), departmentId: user.departmentId ?? undefined, docNumber, autoExtract: true, verificationRequired: user.role === 'CLERK' });
       setFile(null);
     }
-  }, [open, form, user.departmentId, docNumber]);
+  }, [open, form, user.departmentId, user.role, docNumber]);
 
   const upload = useAction(
     (values: Record<string, unknown>) => {
@@ -158,66 +174,95 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
     },
   );
 
-  const list: UploadFile[] = file ? [{ uid: '1', name: file.name, size: file.size, status: 'done' }] : [];
+  function chooseFile(next: File | null) {
+    setFile(next);
+    if (!titleEdited.current) {
+      const name = next?.name.replace(/\.[^.]+$/, '').trim() ?? '';
+      form.setFieldValue('title', name.length >= 3 ? name : '');
+    }
+  }
 
+  const extract = Form.useWatch('autoExtract', form);
+  const verify = Form.useWatch('verificationRequired', form);
+  const pending = upload.isPending;
   return (
     <Modal
       title="Tải văn bản lên"
       open={open}
+      centered
+      className="document-upload"
       onCancel={onClose}
-      onOk={() => {
-        if (!file) {
-          message.warning('Chọn tệp văn bản');
-          return;
-        }
-        form.submit();
-      }}
-      okText="Tải lên"
-      confirmLoading={upload.isPending}
-      width={680}
+      onOk={() => form.submit()}
+      cancelText="Hủy"
+      okText={pending ? 'Đang tải…' : extract ? 'Tải và trích xuất' : 'Tải lên và lưu'}
+      okButtonProps={{ disabled: !file, icon: <CloudUploadOutlined /> }}
+      confirmLoading={pending}
+      cancelButtonProps={{ disabled: pending }}
+      closable={!pending}
+      width={760}
       destroyOnHidden
       mask={{ closable: false }}
     >
       <Upload.Dragger
         accept={ACCEPT}
         maxCount={1}
-        fileList={list}
-        beforeUpload={value => {
-          if (value.size > MAX) {
-            message.warning('Tệp vượt quá 25MB');
+        disabled={pending}
+        showUploadList={false}
+        beforeUpload={(value, files) => {
+          if (files.length > 1 || !value.size || value.size > MAX) {
+            if (value === files[0]) message.warning(files.length > 1 ? 'Mỗi lần chỉ chọn một tệp' :
+              !value.size ? 'Tệp trống' : 'Tệp vượt quá 25 MB');
+            chooseFile(null);
             return Upload.LIST_IGNORE;
           }
-          setFile(value);
-          const name = value.name.replace(/\.[^.]+$/, '').trim();
-          if (!form.getFieldValue('title') && name.length >= 3) form.setFieldValue('title', name);
+          chooseFile(value);
           return false;
         }}
-        onRemove={() => setFile(null)}
-        style={{ marginBottom: 16 }}
       >
-        <p className="ant-upload-drag-icon">
+        <div className="upload-file">
           <InboxOutlined />
-        </p>
-        <p className="ant-upload-text">Kéo tệp vào đây hoặc bấm để chọn</p>
-        <p className="ant-upload-hint">PDF, Word, Excel hoặc ảnh chụp (JPG, PNG, TIFF); tối đa 25MB</p>
+          <div>
+            <strong>{file?.name ?? 'Kéo thả tệp vào đây hoặc bấm để chọn'}</strong>
+            <div>{file ? `${fileSize(file.size)} · Bấm để thay tệp` : 'Một tệp PDF, Word, Excel, ODT, ODS, RTF hoặc ảnh · Tối đa 25 MB'}</div>
+          </div>
+        </div>
       </Upload.Dragger>
-      <Form form={form} layout="vertical" onFinish={values => upload.mutate(values)} className="form-grid">
-        <DocumentFields />
-        {user.role === 'CLERK' && (
-          <Form.Item name="verificationRequired" label="Đối chiếu theo đơn vị" valuePropName="checked"
-            className="span-2" extra="Trình Lãnh đạo Văn phòng, giao chuyên viên đối chiếu rồi Thủ trưởng chốt từng bảng Excel.">
-            <Switch />
-          </Form.Item>
-        )}
-        <Form.Item
-          name="autoExtract"
-          label="Đề xuất chỉ tiêu từ văn bản"
-          tooltip="Tắt nếu chỉ lưu để tra cứu; có thể trích xuất sau"
-          valuePropName="checked"
-          className="span-2"
-        >
-          <Switch checkedChildren="Có" unCheckedChildren="Không" />
-        </Form.Item>
+      <Form form={form} layout="vertical" disabled={pending} scrollToFirstError
+        onValuesChange={changes => {
+          if ('title' in changes) titleEdited.current = !!changes.title?.trim();
+        }}
+        onFinish={values => { if (file && !pending) upload.mutate(values); }}>
+        <div className="upload-heading">
+          <strong>Cách xử lý văn bản</strong>
+          {file && <Button type="link" danger size="small" onClick={() => chooseFile(null)}>Bỏ tệp</Button>}
+        </div>
+        <div className="upload-options">
+          <div className="upload-option">
+            <div>
+              <label htmlFor="autoExtract">Trích xuất chỉ tiêu</label>
+              <div>{extract ? 'AI đề xuất chỉ tiêu để bạn rà soát.' : 'Chỉ đọc nội dung, không chạy AI.'}</div>
+            </div>
+            <Form.Item name="autoExtract" valuePropName="checked" noStyle>
+              <Switch aria-label="Trích xuất chỉ tiêu" />
+            </Form.Item>
+          </div>
+          {user.role === 'CLERK' && (
+            <div className="upload-route">
+              <Form.Item name="verificationRequired" noStyle>
+                <Radio.Group aria-label="Quy trình kiểm tra">
+                  <Radio value={true}>Qua Văn phòng</Radio>
+                  <Radio value={false}>Gửi trực tiếp</Radio>
+                </Radio.Group>
+              </Form.Item>
+              <div>{verify ? 'Trình Văn phòng phân công đối chiếu theo đơn vị.'
+                : 'Kho chung · Chọn Lãnh đạo UBND hoặc Thủ trưởng đơn vị sau khi rà soát.'}</div>
+            </div>
+          )}
+        </div>
+        <div className="upload-heading"><strong>Thông tin văn bản</strong><span>Không bắt buộc</span></div>
+        <div className="form-grid">
+          <DocumentFields upload />
+        </div>
       </Form>
     </Modal>
   );

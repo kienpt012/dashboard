@@ -129,6 +129,20 @@ export function thresholdText(threshold: Threshold | null): string | null {
   return `${threshold.operator} ${value}`;
 }
 
+/**
+ * Kế hoạch hiển thị như phụ lục giao chỉ tiêu: "> 10", "2 - 3", "≥ 95". Chỉ lấy ký hiệu văn bản có ghi; số trần, "đạt 35"
+ * và ký hiệu suy theo chiều đánh giá trả null để giao diện hiện số trần. Ô kế hoạch người dùng đã sửa thì giữ nguyên.
+ */
+export function sourcePlanText(item: {
+  targetText?: string | null; targetValue?: number | null; sourceQuote?: string | null; direction?: ThresholdDirection | null; editedFields?: unknown;
+}): string | null {
+  if (item.targetText?.trim()) return item.targetText.trim();
+  if (Array.isArray(item.editedFields) && item.editedFields.some(field => field === 'targetValue' || field === 'targetText')) return null;
+  const threshold = detectThreshold(item.sourceQuote, item.targetValue, item.direction);
+  if (!threshold || threshold.inferred || threshold.operator === '=') return null;
+  return thresholdText(threshold)!.replace('>=', '≥').replace('<=', '≤');
+}
+
 /** Dùng chung khi nhập báo cáo trên web và khi máy chủ duyệt giá trị. */
 export function meetsTarget(
   target: { targetValue: number; targetText?: string | null; direction?: string | null },
