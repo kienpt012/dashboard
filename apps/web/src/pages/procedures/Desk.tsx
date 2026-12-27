@@ -57,7 +57,7 @@ function PaperList({ title, papers }: { title: string; papers: Paper[] }) {
 /** Phiếu một trang để người dân mang về: nơi nộp, giấy tờ, mã QR về trang thủ tục. Không có dữ liệu cá nhân. */
 export function GuideSheet({ item, selection, papers, close }: { item: Procedure; selection?: string; papers?: Paper[]; close: () => void }) {
   const [qr, setQr] = useState<string>();
-  const link = location.origin + '/thu-tuc?ho-so=' + encodeURIComponent(item.id);
+  const link = location.origin + '/thu-tuc?ho-so=' + encodeURIComponent(item.code);
   useEffect(() => {
     let current = true;
     void import('qrcode').then(({ default: QRCode }) => QRCode.toDataURL(link, { width: 260, margin: 1 })).catch(() => '')

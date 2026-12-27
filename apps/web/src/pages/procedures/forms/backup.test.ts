@@ -30,8 +30,8 @@ test('bản lưu mã hóa cả tên tệp, khôi phục tờ khai ở dạng nh�
   assert.match(sealed.name, /^Ho-so-\d{4}-\d{2}-\d{2}\.hoso$/);
   for (const text of [item.id, item.name, item.code, ...Object.values(values), file.name, 'manifest']) assert(!buf.includes(text));
   assert(!buf.includes(Buffer.from(bytes)));
-  const loaded = await openBackup(sealed, pass.normalize('NFD'), async id => {
-    assert.equal(id, item.id);
+  const loaded = await openBackup(sealed, pass.normalize('NFD'), async code => {
+    assert.equal(code, item.code);
     return { ...item, detail: { ...item.detail!, fetchedAt: new Date().toISOString() } };
   });
   assert.equal(loaded.caseId, 3);
@@ -66,6 +66,7 @@ test('từ chối gắn lại khi thay tờ khai, điều kiện hoặc trườn
   await assert.rejects(openBackup(saved, pass, async () => changed), /đã thay đổi/);
   const next = { ...item, detail: { ...item.detail!, requirements: 'Đã thay đổi' } };
   await assert.rejects(openBackup(saved, pass, async () => next), /đã thay đổi/);
+  await assert.rejects(openBackup(saved, pass, async () => ({ ...item, code: '1.001193' })), /đã thay đổi/);
   await assert.rejects(saveBackup({ ...sample, caseId: 1 }, pass), /đã thay đổi/);
   await assert.rejects(saveBackup({ ...sample, dossier: {
     '3-1': { status: 'attached', files: [new File(['html'], 'loi.jpg')] },
@@ -118,4 +119,14 @@ test('đổi thông tin tờ khai, gỡ hoặc thay bằng bản giấy đều p
     assert(!progress(rows, after).ready);
   }
   assert(progress(rows, sample.dossier).ready);
+});
+
+test('Cổng công bố lại chỉ đổi định danh thì bản lưu vẫn mở được, trừ thủ tục có cách chia trường hợp phải rà lại', async () => {
+  const id = '01a2966c-53cb-7678-bdfc-2be9d9342cfd', birth = lookup('1.001193');
+  const { key } = planFor(birth, null, 'paper').rows.find(row => !row.form && !row.portal && !row.alternatives)!;
+  const saved = await saveBackup({ item: birth, caseId: null, channel: 'paper', dossier: { [key]: { status: 'paper', files: [] } } }, pass);
+  const opened = await openBackup(saved, pass, async () => ({ ...birth, id }));
+  assert.equal(opened.item.id, id);
+  assert.equal(opened.dossier[key].status, 'recheck');
+  await assert.rejects(openBackup(await saveBackup(sample, pass), pass, async () => ({ ...item, id })), /yêu cầu giấy tờ đã thay đổi/);
 });

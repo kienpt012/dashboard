@@ -522,10 +522,13 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   }
 
   @Get(':id')
-  async procedure(@Req() req: Request, @Param('id') id: string, @Res({ passthrough: true }) res?: Response) {
+  async procedure(@Req() req: Request, @Param('id') key: string, @Res({ passthrough: true }) res?: Response) {
     spend(this.rate, req, 'read');
-    const item = this.catalogue().byId.get(id);
+    // Cổng đổi định danh mỗi lần công bố lại, mã thủ tục thì giữ nguyên. Liên kết trên phiếu in và bản lưu dùng mã.
+    const { byId, byCode } = this.catalogue();
+    const item = byId.get(key) ?? byCode.get(key);
     if (!item) throw new NotFoundException('Không tìm thấy thủ tục');
+    const { id } = item;
     this.demand?.add('view', item.code);
     // Bản lấy từ Cổng khi danh mục chưa có chi tiết có thể còn thiếu nên không cho giữ lại.
     cacheable(res, item.detail ? FRESH : 0);

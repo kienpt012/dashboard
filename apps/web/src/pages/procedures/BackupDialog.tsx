@@ -50,8 +50,8 @@ export function BackupDialog({ snapshot, close, onOpen }: Props) {
         downloadFile(saved);
         close();
       } else if (file) {
-        const opened = await openBackup(file, password, async id => {
-          const response = await fetch(apiBaseUrl + BASE + '/' + id, {
+        const opened = await openBackup(file, password, async code => {
+          const response = await fetch(apiBaseUrl + BASE + '/' + encodeURIComponent(code), {
             credentials: 'omit', signal: controller.signal, referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error',
           });
           if (!response.ok) throw new Error('Chưa đối chiếu được thủ tục hiện tại. Kiểm tra kết nối và mở lại tệp.');

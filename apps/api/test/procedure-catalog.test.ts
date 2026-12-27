@@ -19,6 +19,16 @@ function freeze(value: unknown): number {
   return Object.values(value).reduce((sum: number, item) => sum + freeze(item), 1);
 }
 
+test('mở thủ tục được bằng định danh của Cổng hoặc bằng mã thủ tục', async t => {
+  const rate = new RateLimitService(), controller = new ProceduresController(rate, undefined, undefined, new ProcedureStore());
+  t.after(() => { controller.onModuleDestroy(); rate.onModuleDestroy(); });
+  const req = { ip: '127.0.0.1', method: 'GET', headers: {} } as any;
+  const byCode = await controller.procedure(req, '1.001193');
+  assert.equal(byCode.code, '1.001193');
+  assert.deepEqual(await controller.procedure(req, byCode.id), byCode);
+  await assert.rejects(controller.procedure(req, '9.999999'), /Không tìm thấy thủ tục/);
+});
+
 test('không đường đọc nào sửa danh mục dùng chung', async t => {
   const path = join(__dirname, '../data/procedures/catalog.json.gz'), catalog = readCatalog(path);
   const hash = () => createHash('sha256').update(JSON.stringify(catalog)).digest('hex'), before = hash();

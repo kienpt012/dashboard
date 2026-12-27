@@ -138,7 +138,8 @@ async function exercise(width) {
     assert.equal(await page.locator('.ds-file, .procedure-form').count(), 0);
     assert(!await page.evaluate(() => /000000000000|qa-attachment|test-local-backup/.test(JSON.stringify([localStorage, sessionStorage, history.state]))));
 
-    await page.goto(base + '?ho-so=019d2bfd-3fe0-70ac-b9d6-5e9e20d6eef7');
+    await page.goto(base + '?ho-so=1.001193');
+    await page.waitForURL(/ho-so=[0-9a-f]{8}-/);
     await page.getByLabel('Hình thức nộp', { exact: true }).selectOption('online');
     const row = page.locator('.ds-paper').first();
     await button('Đã kê khai trên cổng', row).waitFor();

@@ -287,7 +287,7 @@ bằng một địa chỉ. Quá mức trả 429 kèm `Retry-After`. Trình duy�
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `POST /public/procedures/search` | Kết quả kèm `event`, `clarify`, `confident` |
-| `GET /public/procedures/:id` | Bản công bố kèm lớp của phường: `short`, `place`, `placeNote`, `summary`, `reviewing`, `updating`, `replacedBy`, `confuse`, `events` |
+| `GET /public/procedures/:id` (định danh của Cổng hoặc mã thủ tục) | Bản công bố kèm lớp của phường: `short`, `place`, `placeNote`, `summary`, `reviewing`, `updating`, `replacedBy`, `confuse`, `events` |
 | `GET /public/procedures/events` và `/events/:id` | Các việc cần làm; thủ tục của một việc theo thứ tự làm |
 | `GET /public/procedures/forms/for/:code` | Mẫu ứng với từng dòng giấy tờ của thủ tục, kèm lý do nếu đang khoá |
 | `GET /public/procedures/forms/:id` và `/template` | Khai báo và tệp mẫu đang dùng; mẫu khoá trả 423 |
@@ -319,6 +319,7 @@ liệu bằng tay, quay lại một bản công bố, ghi chú số văn bản t
 - **Chế độ tại quầy** `/thu-tuc?quay=1` (`Desk.tsx`): chữ lớn, thanh `Xong, người tiếp theo` ở cuối màn hình. Kết thúc phiên hoặc 3 phút không
   thao tác thì tải lại trang để bỏ mọi dữ liệu trong bộ nhớ. Máy riêng của người dân giữ hồ sơ 30 phút.
 - **Phiếu hướng dẫn** in từ trang thủ tục: nơi nộp, hạn, lệ phí, giấy tờ của trường hợp đã chọn, mã QR về trang thủ tục; không có dữ liệu cá nhân.
+  Liên kết dùng mã thủ tục (`/thu-tuc?ho-so=1.001193`) vì Cổng đổi định danh mỗi lần công bố lại. Trang khác dẫn sang một thủ tục cũng dùng dạng này.
 - **Rà soát thủ tục** `/admin/ra-soat-thu-tuc` (nội bộ, mã ND-03), thẻ chọn bằng `?muc=`: việc cần rà theo hạn (`id` mở một việc) và
   so từng mục; `to-khai` khoá, mở mẫu; `phuong` nội dung của phường (`ma` mở một thủ tục); `nguon` lần cập nhật và số văn bản thiếu;
   `bao-sai` nội dung người dân báo; `nhu-cau` số lượt tra cứu, mở thủ tục, tạo tờ khai. Lỗi 409 giữ nguyên phần đang nhập và hiện nút

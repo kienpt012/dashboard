@@ -89,9 +89,16 @@ export default function Procedures() {
   const client = useQueryClient();
   useEffect(() => {
     if (!itemId) return;
+    let current = true;
     const path = BASE + '/' + encodeURIComponent(itemId);
-    void client.prefetchQuery({ queryKey: [path], queryFn: ({ signal }) => http.get<Procedure>(path, signal), staleTime: 300000 });
-  }, [client, itemId]);
+    client.fetchQuery({ queryKey: [path], queryFn: ({ signal }) => http.get<Procedure>(path, signal), staleTime: 300000 }).then(item => {
+      if (!current || item.id === itemId) return;
+      // Liên kết trên phiếu in dùng mã thủ tục, các bước sau dùng định danh của bản đang có.
+      client.setQueryData([BASE + '/' + item.id], item);
+      setParams(prev => { const next = new URLSearchParams(prev); next.set('ho-so', item.id); return next; }, { replace: true });
+    }, () => undefined);
+    return () => { current = false; };
+  }, [client, itemId, setParams]);
   const mode = law || !!basis;
   const blockedBasis = !!basis && containsIdentityData(basis);
   const query = basis ? { ...empty, q: blockedBasis ? '' : basis, page: Number(params.get('trang')) || 1 } : criteria;

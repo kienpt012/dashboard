@@ -66,7 +66,7 @@ function cipher(header: Uint8Array<ArrayBuffer>) {
   return { name: 'AES-GCM', iv: header.subarray(headerSize - 12), additionalData: header, tagLength: 128 };
 }
 
-// A mere refresh timestamp should not invalidate a draft. Changes to case, order, paper
+// A mere refresh timestamp or a new portal ID should not invalidate a draft. Changes to case, order, paper
 // requirements, conditional rows or the linked template do require a new review.
 async function revision(item: Procedure, rows: Row[], selection: string, groups?: GroupSelection) {
   const forms = item.detail?.forms.map(f => [f.name.trim(), f.url.trim()]).sort();
@@ -181,7 +181,7 @@ export async function saveBackup({ item, dossier, caseId, channel, groups }: Sna
   return new File([header, sealed], 'Ho-so-' + manifest.savedAt.slice(0, 10) + '.hoso', { type: 'application/octet-stream' });
 }
 
-export async function openBackup(file: File, password: string, lookup: (id: string) => Promise<Procedure>,
+export async function openBackup(file: File, password: string, lookup: (code: string) => Promise<Procedure>,
   load: typeof declarations = declarations): Promise<Restored> {
   if (file.size <= headerSize + 20 || file.size > headerSize + maxManifest + maxPayload + 20) throw invalid();
   const header = new Uint8Array(await file.slice(0, headerSize).arrayBuffer());
@@ -194,13 +194,14 @@ export async function openBackup(file: File, password: string, lookup: (id: stri
   let data: Manifest;
   try { data = JSON.parse(utf8.decode(new Uint8Array(plain, 4, length))); } catch { throw invalid(); }
   if (!isBag(data) || typeof data.id !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(data.id) ||
+      typeof data.code !== 'string' || !/^\d\.\d{6,9}(?:-\w{1,8})?$/.test(data.code) ||
       typeof data.savedAt !== 'string' || !Number.isFinite(Date.parse(data.savedAt)) ||
       !Array.isArray(data.entries) || !data.entries.length) throw invalid();
-  const item = await lookup(data.id);
-  if (!item || item.id !== data.id || item.code !== data.code) throw stale();
+  const item = await lookup(data.code);
+  if (!item || item.code !== data.code) throw stale();
   const { caseId, channel, groups, savedAt } = data;
   const { rows, selection } = select(item, caseId, channel, groups);
-  if (data.entries.length > rows.length || data.revision !== await revision(item, rows, selection, groups)) throw stale();
+  if (data.entries.length > rows.length || data.revision !== await revision({ ...item, id: data.id }, rows, selection, groups)) throw stale();
   const current = data.entries.some(entry => isBag(entry) && entry.form) ? await load(item) : undefined;
   if (current?.failed) throw new Error('Chưa đối chiếu được mẫu tờ khai hiện tại. Kiểm tra kết nối và mở lại tệp.');
   const dossier: Dossier = {};
