@@ -155,7 +155,7 @@ export function TthcChatbot() {
                   <div className="tthc-question">{turn.question}</div>
                   <Markdown className="tthc-answer" text={formatAnswer(turn.answer)} />
                   {Array.isArray(turn.procedureCodes) && turn.procedureCodes.map(code =>
-                    typeof code === 'string' && /^\d\.\d{6}$/.test(code) && (
+                    typeof code === 'string' && /^\d\.\d{6,9}(?:-Xoa)?$/.test(code) && (
                       <div key={code}>
                         <Link reloadDocument to={'/thu-tuc?ho-so=' + code}>Xem hồ sơ thủ tục {code}</Link>
                       </div>

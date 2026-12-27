@@ -62,3 +62,13 @@ test('kho công khai chưa sẵn sàng vẫn nhận được câu trả lời', 
   t.mock.method(globalThis, 'fetch', async () => Response.json(result));
   assert.deepEqual(await controller.chat(question, request), result);
 });
+
+test('đối chiếu nguyên mã ngoại lệ của nguồn, không cắt về sáu chữ số', async t => {
+  const controller = setup(t, false);
+  const codes = ['2.009182739', '1.014955-Xoa', '1.0133611'];
+  t.mock.method(ProcedureStore.prototype, 'find', (code: string) =>
+    codes.includes(code) ? { current: code } as StoredProcedure : undefined);
+  const result = { answer: codes.map(code => '📌 Mã thủ tục: ' + code).join('\n') };
+  t.mock.method(globalThis, 'fetch', async () => Response.json(result));
+  assert.deepEqual((await controller.chat(question, request)).procedureCodes, codes);
+});

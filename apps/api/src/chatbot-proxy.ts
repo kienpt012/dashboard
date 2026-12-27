@@ -161,11 +161,11 @@ export class ChatbotProxyController {
   private publicCodes(answer: string, state: ChatStateDto | null, history: HistoryItemDto[] = []) {
     // Một câu trả lời có thể dẫn nhiều nguồn. Danh sách lựa chọn khi hỏi lại chưa phải kết quả.
     const codes = new Set<string>();
-    for (const match of answer.matchAll(/mã thủ tục:\s*(\d\.\d{6})(?=\s|$|[),;]|\.(?:\s|$))/giu)) {
+    for (const match of answer.matchAll(/mã thủ tục:\s*(\d\.\d{6,9}(?:-Xoa)?)(?=\s|$|[),;]|\.(?:\s|$))/giu)) {
       codes.add(match[1]);
     }
     const selected = state?.procedure;
-    if (!codes.size && typeof selected === 'string' && /^\d\.\d{6}$/.test(selected)
+    if (!codes.size && typeof selected === 'string' && /^\d\.\d{6,9}(?:-Xoa)?$/.test(selected)
       && !state?.options?.length && !history.some(turn => turn.state?.procedure === selected)) {
       codes.add(selected);
     }
