@@ -3,8 +3,9 @@ import type { Request, Response } from 'express';
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { gunzipSync } from 'node:zlib';
-import type { Procedure, ProcedureCatalog } from './procedures-source';
+import { DemandCounter } from './procedure-demand';
+import { readCatalog } from './procedure-catalog';
+import type { Procedure } from './procedures-source';
 import { getClientIp, RateLimitService } from './rate-limit';
 
 export const PROCEDURE_FORM_STATE = Symbol('PROCEDURE_FORM_STATE');
@@ -106,8 +107,7 @@ export class ProcedureFormRegistry {
       const codes = new Set(entries.flatMap(e => e.form.uses.map(use => use.procedure)));
       const items = new Map<string, Procedure>();
       if (codes.size) {
-        const catalog: ProcedureCatalog = JSON.parse(gunzipSync(readFileSync(file)).toString('utf8'));
-        for (const item of catalog.items) if (codes.has(item.code)) items.set(item.code, item);
+        for (const item of readCatalog(file).items) if (codes.has(item.code)) items.set(item.code, item);
       }
       return this.snapshot = { day, modified, entries, mapped, items };
     } catch {
@@ -137,6 +137,7 @@ export class ProcedureFormsController {
     @Inject(RateLimitService) private readonly rate: RateLimitService,
     @Optional() @Inject(PROCEDURE_FORM_STATE) private readonly readState?: ReadProcedureFormState,
     @Optional() @Inject(ProcedureFormRegistry) private readonly registry = new ProcedureFormRegistry(),
+    @Optional() @Inject(DemandCounter) private readonly demand?: DemandCounter,
   ) {}
 
   private async status(entry: Entry, code: string, item?: Procedure): Promise<Summary> {
@@ -158,16 +159,19 @@ export class ProcedureFormsController {
     } catch { return 'Chưa kiểm tra được trạng thái tờ khai.'; }
   }
 
+  /** `word` là mẫu ánh xạ sắp được điền: tệp Word của mẫu nằm cùng trang web nên đếm lượt dùng ở đây. */
   @Get('for/:code')
-  async list(@Req() req: Request, @Res() res: Response, @Param('code') code: string) {
+  async list(@Req() req: Request, @Res() res: Response, @Param('code') code: string, @Query('word') word?: string) {
     this.rate.consume('procedure-forms', getClientIp(req), { limit: 90, windowMs: 60000 });
     const { entries, mapped, items } = this.registry.current();
     const relevant = entries.filter(entry => entry.form.uses.some(use => use.procedure === code));
     const forms = await Promise.all(relevant.map(entry => this.status(entry, code, items.get(code))));
     // Trang điền đã có sẵn mẫu ánh xạ, chỉ cần biết khi mẫu ngừng dùng.
     for (const { id, version, title, procedures } of mapped) {
-      const reason = procedures.includes(code) ? await this.closed(id, version, code) : undefined;
+      if (!procedures.includes(code)) continue;
+      const reason = await this.closed(id, version, code);
       if (reason) forms.push({ id, title, rows: [], mapped: true, reason });
+      else if (id === word) this.demand?.add('form', code);
     }
     send(req, res, Buffer.from(JSON.stringify(forms)), jsonType);
   }
@@ -197,7 +201,10 @@ export class ProcedureFormsController {
     }
     // Kiểm tra lại trước khi trả cả phản hồi 304.
     if (reason || !entry.template) throw new HttpException(reason || 'Mẫu đang bị khoá.', HttpStatus.LOCKED);
-    if (word) res.setHeader('Content-Disposition', 'attachment; filename="' + id + '.docx"');
+    if (word) {
+      if (code) this.demand?.add('form', code);
+      res.setHeader('Content-Disposition', 'attachment; filename="' + id + '.docx"');
+    }
     send(req, res, word ? entry.template : entry.json, word ? wordType : jsonType);
   }
 }

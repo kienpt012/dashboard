@@ -1,4 +1,5 @@
 import { needsExactCode, type Procedure } from './procedures-source';
+import { foreigner, overseas } from './procedure-search-words';
 import { summarize } from './procedure-summary';
 import type { LifeEvent, Match, WardLayer } from './procedure-ward';
 
@@ -18,7 +19,7 @@ const phrases: [RegExp, string, string, string][] = [
   [/\b(nghi ban hang|dong cua hang|dong quan|nghi kinh doanh|ngung buon ban|giai the ho kinh doanh)\b/, 'chấm dứt hoặc tạm ngừng hộ kinh doanh', '1.001266 1.001570', 'hộ kinh doanh'],
   [/\b(sua|dinh chinh|cai chinh|doi ten|doi ho|sai (ten|ngay sinh|ho))\b.*\b(khai sinh|ho tich)\b|\bkhai sinh\b.*\b(bi sai|sai ten|doi ho)\b/, 'cải chính hộ tịch', '1.004859', 'hộ tịch'],
   [/\b(nhan cha|nhan con|nhan me|nhan bo|them ten (cha|bo))\b.*\bkhai sinh\b|\bkhai sinh\b.*\bnhan cha\b/, 'đăng ký khai sinh kết hợp đăng ký nhận cha mẹ con', '1.000689 1.001022', 'hộ tịch'],
-  [/\b(nhan cha|nhan con|nhan me|nhan bo|nhan lai con)\b/, 'đăng ký nhận cha mẹ con', '1.001022', 'hộ tịch'],
+  [/(?<!\b(xac|than|ca) )\b(nhan (cha|con|me|bo)(?! nuoi)|nhan lai con)\b/, 'đăng ký nhận cha mẹ con', '1.001022', 'hộ tịch'],
   [/\b(chung thuc chu ky|xac nhan chu ky|cong chung chu ky)\b/, 'chứng thực chữ ký', '1.001590', 'chứng thực'],
   [/\b(tro cap nguoi gia|tro cap nguoi cao tuoi|huu tri xa hoi|tro cap tuoi gia)\b/, 'trợ cấp hưu trí xã hội', '1.014027', 'hưu trí xã hội'],
   [/\b(sua nha|cai tao nha|sua chua nha)\b/, 'giấy phép xây dựng sửa chữa', '1.013229', 'xây dựng'],
@@ -60,7 +61,7 @@ function insurance(q: string, loss: boolean, central: boolean): Suggestion | und
   if (/\b(duong suc (sau|phuc hoi)|che do om dau|nghi om (huong )?bhxh)\b/.test(q)) {
     return ['chế độ ốm đau, dưỡng sức', '1.001667', bhxh];
   }
-  if (/\b(che do thai san|huong thai san|tien thai san|nghi thai san|tro cap thai san|bhxh thai san)\b/.test(q)) {
+  if (/\b(che do thai san|(huong|lanh|nhan) thai san|tien thai san|nghi thai san|tro cap thai san|bhxh thai san)\b/.test(q)) {
     return ['giải quyết hưởng chế độ thai sản', '2.000693 1.001667', bhxh];
   }
   if (!social && !health) {
@@ -102,12 +103,63 @@ function insurance(q: string, loss: boolean, central: boolean): Suggestion | und
   if (social && /\b(dang ky|dong|tham gia|lam so|cap so)\b/.test(q)) return ['tham gia BHXH', '1.002051 1.002179', bhxh];
 }
 
+// "Chứng", "sao y" là việc cần làm; loại giấy tờ đi kèm chỉ là đối tượng.
+function certify(q: string): Suggestion | undefined {
+  const law = 'chứng thực';
+  const verb = /\b(cong chung|chung thuc|chung giay|co chung|ra chung|chung (o|tai) phuong)\b/.test(q);
+  if (/\b(sao y|photo cong chung|chung thuc ban sao|cong chung (ban sao|giay to|photo))\b/.test(q) || verb && /\b(photo|ban sao|can cuoc|cccd|cmnd|bang (cap|dai hoc|tot nghiep)|hoc ba)\b/.test(q)) {
+    return /\bban sao (hop dong|giao dich)\b/.test(q) ? undefined : ['chứng thực bản sao từ bản chính', '2.000815', law];
+  }
+  if (/\b(cong tac vien|ctv|phien dich)\b/.test(q) && /\bchu ky\b/.test(q)) return ['chứng thực chữ ký người dịch', '2.000992', law];
+  if (/\b(chung|chung thuc|xac nhan) chu ky\b/.test(q) || /\bso yeu ly lich\b/.test(q)) {
+    return ['chứng thực chữ ký', /\b(dich|tieng (anh|trung|nhat|han|phap))\b/.test(q) ? '2.001008' : '2.000884', law];
+  }
+  if (verb && /\b(hop dong|mua ban|tang cho|cho tang|chuyen nhuong)\b/.test(q) && !/\b(xong|ban sao|sao|sua|huy|nham|thieu|them|dieu chinh|xe)\b/.test(q)) return ['chứng thực giao dịch', '2.001035', law];
+}
+
 function scenario(q: string): Suggestion | undefined {
-  const foreign = /\b(nguoi nuoc ngoai|nguoi ngoai quoc|khach nuoc ngoai|khach tay|nguoi nuoc khac|yeu to nuoc ngoai|nguoi co quoc tich nuoc ngoai)\b/.test(q);
-  const abroad = /\b(o nuoc ngoai|tai nuoc ngoai|dai su quan|lanh su quan)\b/.test(q);
+  const certified = certify(q);
+  if (certified) return certified;
+  if (/\b(an toan (ve sinh )?thuc pham|ve sinh thuc pham|vsattp|attp)\b/.test(q)) return ['giấy chứng nhận an toàn thực phẩm', /\b(nong san|thuy san|rau|thit)\b/.test(q) ? '2.001827 1.013855' : '1.013855', 'an toàn thực phẩm'];
+  if (/\b(the chap|cam (co )?so|giai chap)\b/.test(q)) {
+    return /\b(xoa|go|giai chap|tat toan|tra (het|xong))\b/.test(q) ? ['xóa đăng ký thế chấp', '1.011443', 'đất đai']
+      : /\b(thay|doi|sua|bo sung|dieu chinh|rut bot)\b/.test(q) ? ['thay đổi đăng ký thế chấp', '1.011442', 'đất đai']
+      : /\bhop dong mua\b/.test(q) ? undefined : ['đăng ký thế chấp', '1.011441', 'đất đai'];
+  }
+  if (/\b(mai tang|ma chay|dam tang|chon cat|an tang|hoa tang|thieu xac)\b/.test(q) && !/\bvia he\b/.test(q)) {
+    const money = 'bảo trợ xã hội';
+    if (/\bhuu tri xa hoi|tuoi gia\b/.test(q)) return ['mai táng người hưởng trợ cấp hưu trí xã hội', '1.014028', money];
+    if (/\b(bao tro|tro cap xa hoi|khuyet tat)\b/.test(q)) return ['mai táng đối tượng bảo trợ xã hội', '1.116910', money];
+    if (/\bcuu chien binh\b/.test(q)) return ['mai táng cựu chiến binh', '2.002307', 'người có công'];
+    if (/\b(hoa tang|thieu xac)\b/.test(q)) return ['hỗ trợ chi phí hỏa táng', '1.014036', money];
+  }
+  if (/\b(that nghiep|bhtn)\b/.test(q)) {
+    const work = 'bảo hiểm thất nghiệp';
+    if (/\b(hoc nghe|doi nghe|dao tao|ky nang)\b/.test(q)) return ['hỗ trợ học nghề', '1.014747', work];
+    if (/\b(gioi thieu viec|tu van|nho tim viec|tuyen dung|ket noi viec)\b/.test(q)) return ['tư vấn, giới thiệu việc làm', '1.014746', work];
+    if (/\b(chuyen|doi) (noi|tinh|ve|sang)\b/.test(q)) return ['chuyển nơi hưởng trợ cấp thất nghiệp', '1.014753', work];
+    if (/\b(cham dut|thoi (huong|nhan)|co viec (moi|lai))\b/.test(q)) return ['chấm dứt hưởng trợ cấp thất nghiệp', '1.014752', work];
+    if (/\b(tiep tuc|nhan lai|huong lai)\b/.test(q)) return ['tiếp tục hưởng trợ cấp thất nghiệp', '1.014751', work];
+    if (/\b(tam dung|bi cat|bi dung)\b/.test(q)) return ['tạm dừng hưởng trợ cấp thất nghiệp', '1.014750', work];
+    if (/\b(hang thang|moi thang|thang thu)\b/.test(q) && /\b(bao|khai|ky|trinh dien|tim viec)\b/.test(q) || /\b(trinh dien|den hen)\b/.test(q)) return ['thông báo tìm việc làm hằng tháng', '1.014749', work];
+    return ['hưởng trợ cấp thất nghiệp', '1.014748', work];
+  }
+  if (/\b(via he|le duong|long duong)\b/.test(q)) return ['sử dụng tạm thời lòng đường, vỉa hè', '1.013274', 'đường bộ'];
+  if (/\bdi chuc\b/.test(q) && !/\bkhong (de lai|co) di chuc\b/.test(q)) return ['chứng thực di chúc', '2.001019', 'chứng thực'];
+  if (/\b(tu choi|khong (muon )?nhan)\b/.test(q) && /\b(thua ke|di san|tai san)\b/.test(q)) return ['chứng thực văn bản từ chối nhận di sản', '2.001016', 'chứng thực'];
+  if (/\b(chia|phan chia|thoa thuan)\b/.test(q) && /\b(thua ke|di san|tai san)\b/.test(q)) return ['chứng thực văn bản phân chia di sản', '2.001406', 'chứng thực'];
+  if (/\b(liet si|thuong binh|benh binh|nguoi co cong|lao thanh cach mang)\b/.test(q) && /\b((vua|moi|da) (mat|qua doi|chet)|qua doi|chet|mai tang)\b/.test(q)) return ['trợ cấp khi người có công từ trần', '1.010824', 'người có công'];
+  if (/\bthue (nha dat|dat)\b/.test(q) && /\b(dong|khai|nop|mien|giam|phi nong nghiep)\b/.test(q)) return ['khai thuế đất', '1.007695', 'thuế'];
+  if (/\bmo coi\b/.test(q) && /\b(tien|tro cap|ho tro)\b/.test(q)) return ['trợ cấp xã hội hằng tháng', '1.116909', 'bảo trợ xã hội'];
+  if (/\bnghia vu( quan su)?\b/.test(q) && !/\bcong an\b/.test(q)) {
+    if (/\b(vang mat|tam vang|bao vang|di hoc xa|di xa|xuat khau lao dong)\b/.test(q)) return ['đăng ký nghĩa vụ quân sự tạm vắng', '1.013138', 'nghĩa vụ quân sự'];
+    if (/\b(chuyen|doi)\b/.test(q) && /\b(den|len|ve) (day|phuong)\b/.test(q)) return ['đăng ký nghĩa vụ quân sự chuyển đến', '1.013137', 'nghĩa vụ quân sự'];
+    if (/\bchuyen (di|noi|cho)\b/.test(q)) return ['đăng ký nghĩa vụ quân sự khi chuyển nơi cư trú', '1.013134 1.013137', 'nghĩa vụ quân sự'];
+  }
+  const foreign = foreigner(q), abroad = overseas(q);
   const central = /\b(trung uong|tai cuc|o cuc|len cuc|cuc quan ly xuat nhap canh)\b/.test(q);
   const provincial = /\b(cap tinh|tai tinh|o tinh|cong an tinh|tai phong)\b/.test(q);
-  const loss = /\b(mat|that lac|danh roi|lam roi|bi roi|bi trom|bi lay cap)\b/.test(q.replace(/\b(khong (bi )?mat|mat (bao lau|may ngay|bao nhieu|phi|thoi gian|may tien))\b/g, ''));
+  const loss = /\b(mat|that lac|danh roi|lam roi|bi roi|bi trom|bi lay cap|bi (giat|giut|cuop|lac)|rot|lam lac)\b/.test(q.replace(/\b(khong (bi )?mat|mat (bao lau|may ngay|bao nhieu|phi|thoi gian|may tien))\b/g, ''));
   if (/\b(ho chieu|passport|tk01a?|tk04|tk05)\b/.test(q)) {
     if (abroad) return ['hộ chiếu tại cơ quan đại diện ở nước ngoài', '1.010094 1.010103', 'xuất cảnh'];
     if (/\b(khoi phuc|tim lai|tim thay|nhat lai|tk04)\b/.test(q)) {
@@ -140,11 +192,11 @@ function scenario(q: string): Suggestion | undefined {
     const business = 'hộ kinh doanh';
     if (/\b(dung (thuc hien )?thu tuc|rut (lai )?ho so|huy (ho so|don) dang ky)\b/.test(q)) return ['dừng thực hiện thủ tục đăng ký hộ kinh doanh', '1.014035', business];
     if (/\b(khai thue|thong bao doanh thu)\b/.test(q)) return ['khai thuế hộ kinh doanh', '1.011022', business];
-    if (/\b(tam ngung|tam nghi|tam dung|nghi tam|kinh doanh tro lai|tiep tuc kinh doanh|mo lai|hoat dong tro lai|hoat dong lai)\b/.test(q)) return ['tạm ngừng hoặc tiếp tục kinh doanh', '1.001570', business];
-    if (/\b(dong cua|cham dut|giai the|dong ho|ngung han|dung han|nghi han|xoa ho)\b/.test(q)) return ['chấm dứt hoạt động hộ kinh doanh', '1.001266', business];
+    if (/\b(tam ngung|tam nghi|tam dung|nghi tam|dong cua (tiem )?(\d+|may|vai) (ngay|tuan|thang)|kinh doanh tro lai|tiep tuc kinh doanh|mo lai|hoat dong tro lai|hoat dong lai)\b/.test(q)) return ['tạm ngừng hoặc tiếp tục kinh doanh', '1.001570', business];
+    if (/\b(dong cua|cham dut|giai the|dong ho|ngung han|dung han|nghi han|nghi luon|xoa ho|tra (lai )?giay|khong (ban|lam|kinh doanh) nua)\b/.test(q)) return ['chấm dứt hoạt động hộ kinh doanh', '1.001266', business];
     if (/\b(chuyen doi|doi tu)\b/.test(q) && /\b(doanh nghiep|cong ty)\b/.test(q)) return ['chuyển đổi hộ kinh doanh thành doanh nghiệp', '2.001999', business];
     if (loss || /\b(cap lai|cap doi|lam lai)\b/.test(q)) return ['cấp lại, cấp đổi giấy chứng nhận đăng ký hộ kinh doanh', '2.000575', business];
-    if (/\b(sai|hieu dinh|dinh chinh|cap nhat thong tin|bo sung thong tin)\b/.test(q)) return ['hiệu đính, cập nhật thông tin đăng ký hộ kinh doanh', '1.014034', business];
+    if (/\b(sai|hieu din|hieu dinh|dinh chinh|cap nhat|bo sung (thong tin|email|so dien thoai)|khai bo sung)\b/.test(q)) return ['hiệu đính, cập nhật thông tin đăng ký hộ kinh doanh', '1.014034', business];
     if (/\b(thay doi|doi ten|doi chu|doi dia chi|chuyen dia diem|chuyen dia chi|doi dia diem|doi nganh|them nganh|bo sung nganh|tang von|giam von|doi von|doi tru so|chuyen tru so)\b/.test(q)) return ['thay đổi nội dung đăng ký hộ kinh doanh', '2.000720', business];
     return ['đăng ký thành lập hộ kinh doanh', '1.001612', business];
   }
@@ -153,32 +205,44 @@ function scenario(q: string): Suggestion | undefined {
     if (/\b(ghi sai|bi sai|sai ten|sai thong tin|sai dien tich|dinh chinh)\b/.test(q)) return ['đính chính giấy chứng nhận đã cấp', '1.012790 1.012796', 'đất đai'];
     if (/\b(thua ke|duoc tang|tang cho|cho tang|bo me cho|sang ten|chuyen nhuong)\b/.test(q)) return ['đăng ký biến động quyền sử dụng đất', '1.013831', 'đất đai'];
     if (/\b(doi ten|thay doi thong tin|cap nhat thong tin)\b/.test(q)) return ['thay đổi thông tin người sử dụng đất', '1.013833', 'đất đai'];
+    if (/\b(lan dau|chua (co|lam|duoc cap) (so|giay))\b/.test(q) && !/\b(cong ty|doanh nghiep|to chuc)\b/.test(q)) return ['đăng ký đất đai lần đầu', '1.013978', 'đất đai'];
     if (loss) return ['cấp lại giấy chứng nhận do bị mất', '1.012786', 'đất đai'];
     if (/\b(doi|rach|hong|hu hai|o nhoe|mo chu|cu nat)\b/.test(q)) return ['cấp đổi giấy chứng nhận quyền sử dụng đất', '1.012783', 'đất đai'];
     if (/\b(cong ty|doanh nghiep|to chuc)\b/.test(q) && /\blan dau\b/.test(q)) return ['đăng ký đất đai lần đầu cho tổ chức', '1.012753', 'đất đai'];
   }
-  if (/\b(giay phep xay dung|gp xay dung|gpxd)\b/.test(q)) {
-    if (/\bgia han\b/.test(q)) return ['gia hạn giấy phép xây dựng', '1.013227', 'xây dựng'];
+  if (/\b(giay phep xay (dung|nha)|phep xay (dung|nha)|gp xay dung|gpxd)\b/.test(q)) {
+    if (/\b(gia han|het han)\b/.test(q)) return ['gia hạn giấy phép xây dựng', '1.013227', 'xây dựng'];
     if (loss || /\bcap lai\b/.test(q)) return ['cấp lại giấy phép xây dựng', '1.013228', 'xây dựng'];
-    if (/\bdieu chinh\b/.test(q)) return ['điều chỉnh giấy phép xây dựng', '1.013226', 'xây dựng'];
+    if (/\b(dieu chinh|thay doi|(sua|doi|chinh) (ban ve|thiet ke|giay phep|noi dung))\b/.test(q)) return ['điều chỉnh giấy phép xây dựng', '1.013226', 'xây dựng'];
   }
 
-  if (/\b(tien an tien su|ly lich tu phap|lltp|giay tu phap)\b/.test(q)) {
+  if (/\b(co tien an|tien an tien su|an tich|(khong|chua) pham toi|ly lich tu phap|lltp|giay tu phap)\b/.test(q)) {
     if (/\bkhong xac dinh\b/.test(q)) return ['lý lịch tư pháp khi không xác định được nơi cư trú', '3.000330', 'lý lịch tư pháp'];
     return ['cấp phiếu lý lịch tư pháp', '3.000333', 'lý lịch tư pháp'];
   }
   const civil = 'hộ tịch';
   const birth = /\b(khai sinh|giay sinh|tre so sinh|moi sinh con|be moi sinh|chao doi|moi sinh em be|vua sinh con|tre (em )?duoi (6|sau) tuoi)\b/.test(q);
   const death = /\b(khai tu|bao tu|qua doi|tu tran)\b/.test(q);
+  if (!birth && /\b(chu lot|ten lot|ten dem)\b/.test(q)) return ['cải chính, thay đổi hộ tịch', '1.004859', civil];
   const marriage = /\b(ket hon|hon thu|lay chong|lay vo|dang ky cuoi|giay cuoi)\b/.test(q);
+  const visit = /\b(luu dong|ngoai tru so|kho di lai|khong (the |the nao )?(den|len|ra) (phuong|xa|uy ban)( \w+)? duoc|khong the (den|len|ra)|tai noi o|tan (noi|nha)|(toi|den|xuong) (tan )?nha|(lam|dang ky|nhan) .*\btai nha)\b/.test(q) && !/\b(ve|do) (toi|den) nha\b/.test(q);
+  if (visit && (birth || death || marriage)) return birth ? ['đăng ký khai sinh lưu động', '1.003583', civil]
+    : death ? ['đăng ký khai tử lưu động', '1.000419', civil] : ['đăng ký kết hôn lưu động', '1.000593', civil];
   if (birth || death || marriage) {
     if (birth && !loss && /\b(lien thong|3 trong 1|bhyt|bao hiem y te|nhap ho khau|nhap khau|dang ky thuong tru)\b/.test(q)
       && !/\b(cap lai|mat the|doi the|lam lai the|sua thong tin)\b/.test(q)) return ['liên thông khai sinh, thường trú và cấp thẻ cho trẻ', '3.000722', civil];
     if (death && /\b(lien thong|mai tang phi|tu tuat|xoa (dang ky )?thuong tru)\b/.test(q)) return ['liên thông khai tử, xóa thường trú, mai táng phí, tử tuất', '2.002913', civil];
+    if (birth && loss && /\b(so goc|so bo|(khong|cung khong|chang) con (so|luu)|khong (tim|thay) (ra |thay )?so|lan so)\b/.test(q)) return ['đăng ký lại khai sinh', foreign ? '2.000522' : '1.004884', civil];
+    if ((marriage || death) && !foreign && /\b(mat (ca )?so|(khong|chang) con (so|luu|ho so)|khong trich luc duoc|dang ky lai|lap lai)\b/.test(q)) {
+      return marriage ? ['đăng ký lại kết hôn', '1.004746', civil] : ['đăng ký lại khai tử', '1.005461', civil];
+    }
     if (/\b(trich luc|ban sao|sao luc)\b/.test(q) || (birth && /\bcap lai giay khai sinh\b/.test(q))) return ['bản sao trích lục hộ tịch', '2.000635', civil];
-    if (/\b(sai ten|sai ngay sinh|ghi sai|bi sai|dinh chinh|cai chinh|sua ten|sua ngay sinh|doi ho|doi ten)\b/.test(q)) return ['cải chính, thay đổi hộ tịch', foreign ? '2.000748' : '1.004859', civil];
-    if (birth && /\b(nhan cha|nhan con|them ten cha)\b/.test(q)) return ['khai sinh kết hợp nhận cha, mẹ, con', foreign ? '1.001695' : '1.000689 1.001022', civil];
-    if (marriage && /\b(ghi chu|ghi vao so)\b/.test(q) && /\bnuoc ngoai\b/.test(q)) return ['ghi vào sổ việc kết hôn đã giải quyết ở nước ngoài', '2.002189 1.000736', civil];
+    if (/\b(sai|ghi lon|lon (ten|chu|ngay|nam)|dinh chinh|cai chinh|sua (ten|ngay|lai|ho|chu)|doi ho|doi ten|chu lot|ten dem|bo sung (que quan|thong tin))\b/.test(q)) return ['cải chính, thay đổi hộ tịch', foreign ? '2.000748' : '1.004859', civil];
+    if (birth && /\b(chua (tung |bao gio )?(co |lam |dang ky )?(giay )?khai sinh|khai sinh lan dau)\b/.test(q) && /\b(giay to|cmnd|can cuoc|cccd|ho so|hoc ba|di hoc|nguoi lon|lon tuoi)\b/.test(q)) {
+      return ['khai sinh cho người đã có hồ sơ, giấy tờ cá nhân', foreign || /\bnuoc ngoai\b/.test(q) ? '1.000893' : '1.004772', civil];
+    }
+    if (birth && /\b(nhan (cha|con|me|ba|bo)|(co|them|ghi|du) (ca )?(ten )?(cha|ba|bo)(?! (quoc tich|nguoi|tay|la|me|ma))|ngoai gia thu|(chua|khong) (dang ky|co giay|co) ket hon)\b/.test(q)) return ['khai sinh kết hợp nhận cha, mẹ, con', foreign ? '1.001695' : '1.000689 1.001022', civil];
+    if (marriage && (/\bnuoc ngoai\b/.test(q) || abroad) && /\b(ghi chu|ghi (vao |vo )?so|ve (viet nam|vn|nuoc))\b/.test(q)) return ['ghi vào sổ việc kết hôn đã giải quyết ở nước ngoài', '2.002189 1.000736', civil];
     if (marriage && /\b(doc than|tinh trang hon nhan)\b/.test(q)) return ['xác nhận tình trạng hôn nhân', '1.004873', civil];
     if (abroad && !foreign) {
       if (birth) return ['khai sinh cho trẻ sinh ra ở nước ngoài', '1.001020 2.000528', civil];
@@ -187,17 +251,26 @@ function scenario(q: string): Suggestion | undefined {
     }
     if (foreign || /\b(bien gioi|chong tay|vo tay)\b/.test(q)) {
       const border = /\bbien gioi\b/.test(q);
-      const again = /\bdang ky lai\b/.test(q);
+      const again = /\b(dang ky lai|lam lai|lap lai|tai lap|khoi phuc|mat ca|(khong|chang) con (luu|so))\b/.test(q);
       if (birth) return ['khai sinh có yếu tố nước ngoài', border ? '1.000110' : again ? '2.000522' : '2.000528', civil];
       if (death) return ['khai tử có yếu tố nước ngoài', border ? '1.004827' : again ? '2.000497' : '1.001766', civil];
       return ['kết hôn có yếu tố nước ngoài', border ? '1.000094' : again ? '2.000513' : '2.000806', civil];
     }
+  }
+  if (/\bly (hon|di)\b/.test(q) && (abroad || /\bnuoc ngoai\b/.test(q))) return ['ghi vào sổ việc ly hôn đã giải quyết ở nước ngoài', '2.000554', civil];
+  if (/\bgiam ho\b/.test(q)) {
+    const end = /\b(cham dut|ket thuc|thoi|ngung|dung|xoa|huy|khong (lam|can)|du tuoi|du 18)\b/.test(q), other = foreign || /\b(nuoc ngoai|khac quoc tich)\b/.test(q);
+    if (/\bgiam sat\b/.test(q)) return ['giám sát việc giám hộ', end ? '3.000322' : '3.000323', civil];
+    if (end) return ['chấm dứt giám hộ', other ? '2.000756' : '1.004845', civil];
+    return ['đăng ký giám hộ', other ? '1.001669' : '1.004837', civil];
   }
   const benefits = insurance(q, loss, central);
   if (benefits) return benefits;
   if (/\b(doc than|chua (co |ket )?(vo|chong|hon)|tinh trang hon nhan|giay xac nhan hon nhan)\b/.test(q)) {
     return ['xác nhận tình trạng hôn nhân', abroad ? '2.000689' : '1.004873', civil];
   }
+  if (/\bcan cuoc dien tu\b/.test(q) && /\bkhoa\b/.test(q)) return /\b(mo|bi|nham) (khoa|lai)\b/.test(q)
+    ? ['mở khóa căn cước điện tử', '3.000286', 'căn cước'] : ['khóa căn cước điện tử', '3.000285', 'căn cước'];
   if (/\b(vneid|dinh danh dien tu|can cuoc dien tu)\b/.test(q)) {
     if (/\b(mo khoa|bi khoa|khoa nham)\b/.test(q)) return ['mở khóa tài khoản định danh điện tử', '3.000284 3.000275', 'định danh điện tử'];
     if (/\bkhoa\b/.test(q)) return ['khóa tài khoản định danh điện tử', '3.000283 3.000274', 'định danh điện tử'];
@@ -206,17 +279,17 @@ function scenario(q: string): Suggestion | undefined {
     if (/\bmuc (do )?(0?1|mot)\b/.test(q)) return ['định danh điện tử mức độ 01', '1.011410', 'định danh điện tử'];
     if (/\bmuc (do )?(0?2|hai)\b/.test(q)) return ['định danh điện tử mức độ 02', '3.000228', 'định danh điện tử'];
   }
-  if (/\bxac nhan (so )?(chung minh nhan dan|cmnd|so dinh danh)\b/.test(q)) return ['xác nhận số chứng minh nhân dân, số định danh cá nhân', '1.012566', 'căn cước'];
+  if (/\bxac nhan (so )?(chung minh nhan dan|cmnd|so dinh danh)\b/.test(q) || /\b(cmnd|chung minh (nhan dan|cu))\b/.test(q) && /\b(xac nhan|khong khop|(la|cung) (1|mot) nguoi|doi chieu|noi so|truoc day|quen so)\b/.test(q)) return ['xác nhận số chứng minh nhân dân, số định danh cá nhân', '1.012566', 'căn cước'];
   const card = /\b(cccd|can cuoc|cmnd)\b/.test(q) && !/\bcan cuoc dien tu\b/.test(q);
-  if (card && /\b(tich hop|dieu chinh|cap nhat)\b/.test(q) && /\b(tren the|tren cccd)\b/.test(q)) return ['cập nhật thông tin trên thẻ căn cước', '1.014060', 'căn cước'];
-  if (card && (loss || /\b(cap lai|cap doi|lam lai|lan dau|lam cccd|doi cccd|lam (the )?can cuoc|doi (the )?can cuoc|doi ten tren)\b/.test(q))) {
+  if (card && /\b(tich hop|dieu chinh|cap nhat|dua|gan)\b/.test(q) && /\b(tren the|(tren|vo|vao|len) (the )?(cccd|can cuoc))\b/.test(q)) return ['cập nhật thông tin trên thẻ căn cước', '1.014060', 'căn cước'];
+  if (card && (loss || /\b(tray|mo|gay|nut|hu|hong|rach|het han|cap lai|cap doi|lam lai|lan dau|lam cccd|doi cccd|lam (the )?can cuoc|doi (the )?can cuoc|doi ten tren)\b/.test(q))) {
     return ['cấp, cấp đổi, cấp lại thẻ căn cước', central ? '1.116405' : provincial ? '1.116407' : '1.116410 1.116407 1.116405', 'căn cước'];
   }
   const residence = 'cư trú';
   if (/\b(tach (so )?(ho khau|khau|ho)|tach rieng (ho|khau))\b/.test(q) && !/\bho kinh doanh\b/.test(q)) return ['tách hộ', '1.116788', residence];
   // When a person mentions their current address as background, keep the civil action.
   if (birth || marriage || death) return undefined;
-  if (/\b(tam tru|thuong tru|luu tru|o tro|thue tro|phong tro)\b/.test(q) && (foreign || /\bthe (tam|thuong) tru\b/.test(q))) {
+  if (/\b(tam tru|thuong tru|luu tru|o tro|thue tro|phong tro|nha tro|chu tro|khach san|nha nghi|homestay|o lai|qua dem)\b/.test(q) && (foreign || /\bthe (tam|thuong) tru\b/.test(q))) {
     const levels = (province: string, ministry: string) => central ? ministry : provincial ? province : province + ' ' + ministry;
     if (/\bthuong tru\b/.test(q)) {
       if (loss || /\b(cap lai|lam lai)\b/.test(q)) return ['cấp lại thẻ thường trú', levels('2.000460', '1.116248'), 'người nước ngoài'];
@@ -227,7 +300,9 @@ function scenario(q: string): Suggestion | undefined {
     if (/\bthe tam tru\b/.test(q)) return ['cấp thẻ tạm trú cho người nước ngoài', levels('1.003460', '1.003358'), 'người nước ngoài'];
     return ['khai báo tạm trú cho người nước ngoài', '1.000253', 'người nước ngoài'];
   }
-  if (/\b(ct07|giay cu tru)\b/.test(q) || (/\b(xac nhan|xac minh)\b/.test(q) && /\b(tam tru|thuong tru|cu tru|noi o|ho khau)\b/.test(q))) return ['xác nhận thông tin về cư trú', '1.010041', residence];
+  if (/\bkhong (co )?(noi |dang ky )?(thuong tru|ho khau|tam tru)\b/.test(q) && /\b(khong (co )?(noi )?tam tru|hay tam tru|duoc|khai (o dau|sao|bao))\b/.test(q)) return ['khai báo thông tin về cư trú', '1.010040', residence];
+  if (/\b(thay|khong con|bo) (cuon )?so ho khau\b/.test(q)) return ['xác nhận thông tin về cư trú', '1.010041', residence];
+  if (/\b(ct07|giay cu tru)\b/.test(q) || (/\b(xac nhan|xac minh)\b/.test(q) && /\b(tam tru|thuong tru|cu tru|noi o|ho khau|o dia phuong|dang (o|song|sinh song))\b/.test(q))) return ['xác nhận thông tin về cư trú', '1.010041', residence];
   if (/\b(chua du dieu kien|khong du dieu kien)\b/.test(q) && /\b(tam tru|thuong tru|cu tru)\b/.test(q)) return ['khai báo thông tin về cư trú', '1.010040', residence];
   if (/\btam vang\b/.test(q) && !/\btam tru\b/.test(q)) return ['khai báo tạm vắng', '1.003677', residence];
   if (/\b(luu tru|khach ngu qua dem|khach o qua dem|o nho qua dem)\b/.test(q)) return ['thông báo lưu trú', '2.001159', residence];
@@ -256,7 +331,7 @@ function aliases(raw: string) {
     .replace(/\b(thuongtru|thuong truu)\b/g, 'thuong tru')
     .replace(/\b(ct 0?7|ct7)\b/g, 'ct07').replace(/\bct 01\b/g, 'ct01')
     .replace(/\b(vn eid|vne id|vnid)\b/g, 'vneid')
-    .replace(/\b(sohong|sodo)\b/g, 'so do')
+    .replace(/\b(sohong|sodo|so hong)\b/g, 'so do')
     .replace(/\b(banglai|bang lai xe may|bang dieu khien xe)\b/g, 'bang lai')
     .replace(/\boto\b/g, 'o to')
     .replace(/\b(nguoi han quoc|nguoi nhat ban|nguoi my|nguoi trung quoc|nguoi dai loan|nguoi phap)\b/g, 'nguoi nuoc ngoai');
@@ -269,7 +344,7 @@ export function interpret(query: string) {
   const selected = scenario(terms);
   const rule = selected ? undefined : phrases.find(([test]) => test.test(terms));
   const [intent, codes, law] = selected ?? (rule ? [rule[1], rule[2], rule[3]] : ['', '', '']);
-  return { raw, text, intent, codes: codes.split(' ').filter(Boolean), law };
+  return { raw, text, intent, codes: codes.split(' ').filter(Boolean), law, broad: Boolean(rule) };
 }
 
 export interface SearchInput {
@@ -328,10 +403,10 @@ export class ProcedureSearch {
     return word.slice(0, i) + word[i + 1] + word[i] + word.slice(i + 2) === candidate ? candidate : word;
   }
 
-  /** Có lớp của phường thì chỉ xét thủ tục áp dụng tại phường, trừ khi chọn cơ quan công bố hoặc gõ mã. */
-  search(input: SearchInput, ward?: WardLayer, vector?: Int8Array) {
+  /** `said` là câu đã dùng để tạo véc-tơ. Có lớp của phường thì chỉ xét thủ tục áp dụng tại phường, trừ khi chọn cơ quan công bố hoặc gõ mã. */
+  search(input: SearchInput, ward?: WardLayer, vector?: Int8Array, said = input.q) {
     const fixed = normalize(input.q).split(' ').map(w => this.correct(w)).join(' ');
-    const { raw, text, intent, codes: listed } = interpret(fixed);
+    const { raw, text, intent, codes: listed, broad } = interpret(fixed);
     const codes = ward ? listed.map(code => ward.current(code)) : listed;
     // Codes may be prefixed with "mã TTHC" or pasted alongside a title.
     // Keep digits intact and support the few legacy suffixed identifiers in the snapshot.
@@ -379,26 +454,46 @@ export class ProcedureSearch {
     let items = candidates.map(c => c.item);
     let match: Match = 'sure', event: (LifeEvent & { whole: boolean }) | undefined;
     if (ward && raw && !codeQuery && !input.category && !input.issuer && input.audience !== 'all' && input.audience !== 'local') {
-      const ranked = ward.rank(input.q, vector, codes);
+      const ranked = ward.rank(input.q, vector, codes, said, broad);
       match = ranked.match;
       event = ranked.event;
-      if (match === 'none') {
+      if (event?.whole && !event.group && !event.ask) {
+        // Việc nơi khác giải quyết: chỉ nêu nơi cần đến, không kèm thủ tục na ná.
+        items = [];
+      } else if (match === 'none' && !event?.ask) {
         // Câu lạ chỉ giữ thủ tục có đúng cụm từ đó trong tên.
         items = candidates.filter(c => c.named).map(c => c.item);
         if (items.length) match = 'near';
       } else {
         const first = ranked.codes.flatMap(code => this.byCode.get(code) ?? [])
           .filter(item => ward.applies(item.code) && (input.audience !== 'citizen' || item.targets.includes('Công dân Việt Nam')));
+        // Câu chung chung thì các trường hợp cần phân biệt đứng đầu.
+        if (event?.ask) {
+          first.unshift(...event.items.flatMap(({ code }) => this.byCode.get(ward.current(code)) ?? []));
+          match = 'sure';
+        }
         const seen = new Set(first);
-        items = [...first, ...items.filter(item => !seen.has(item))];
+        items = [...seen, ...items.filter(item => !seen.has(item))];
       }
     }
     return {
       total: items.length, page: input.page, intent: codeQuery ? '' : intent, match: items.length ? match : 'none' as Match,
       items: items.slice((input.page - 1) * PAGE_SIZE, input.page * PAGE_SIZE)
-        .map(({ detail, ...info }) => ({ ...info, ...ward?.describe(info.code) })),
-      ...(ward && event && input.page === 1 && { event: { ...this.situation(event, ward), whole: event.whole } }),
+        .map(({ detail, ...info }) => ({ ...info, ...ward?.describe(info.code, info.departments) })),
+      ...(ward && !event?.whole && !codeQuery && input.page === 1 && match !== 'none' && this.choices(items, ward)),
+      ...(ward && event && input.page === 1 && { event: { ...this.situation(event, ward), whole: event.whole, ...(event.ask && { ask: true }) } }),
     };
+  }
+
+  /** Thủ tục đầu dễ nhầm với một trong hai thủ tục kế tiếp thì trả kèm câu phân biệt đã rà của phường. */
+  private choices(items: Procedure[], ward: WardLayer) {
+    const [first, ...next] = items.slice(0, 3), told = ({ code }: Procedure, other: Procedure) =>
+      ward.everyday[code]?.confuse?.find(c => ward.current(c.code) === other.code)?.why;
+    if (!first) return {};
+    const near = next.flatMap(item => { const why = told(first, item); return why ? [{ item, why }] : []; });
+    if (!near.length) return {};
+    return { choices: [{ item: first, why: near.map(({ item }) => told(item, first)).find(Boolean) }, ...near]
+      .map(({ item, why }) => ({ id: item.id, code: item.code, name: ward.name(item.code), ...(why && { why }) })) };
   }
 
   /** Các thủ tục của một việc trong đời sống, giữ thứ tự người dân cần làm. */

@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Get, Header, HttpCode, Logger, NotFoundException, OnModuleDestroy, OnModuleInit, Optional, Param, Post, Req, Res, ServiceUnavailableException, StreamableFile } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Header, HttpCode, Inject, Logger, NotFoundException, OnModuleDestroy, OnModuleInit, Optional, Param, Post, Req, Res, ServiceUnavailableException, StreamableFile } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { createReadStream, existsSync, lstatSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -7,7 +7,9 @@ import { join, resolve } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { gunzipSync } from 'node:zlib';
 import { getClientIp, RateLimitService } from './rate-limit';
-import { containsIdentityData, type Detail, fetchProcedureDetail, type Procedure, type ProcedureCatalog } from './procedures-source';
+import { readCatalog } from './procedure-catalog';
+import { containsIdentityData, type Detail, fetchProcedureDetail, type Procedure } from './procedures-source';
+import { DemandCounter } from './procedure-demand';
 import { interpret, normalize, ProcedureSearch, type SearchInput } from './procedure-search';
 import { summarize } from './procedure-summary';
 import { OllamaService } from './ollama';
@@ -182,7 +184,7 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   private wardEdits: { code: string; content: WardContent; reviewedHash: string }[] = [];
 
   constructor(private readonly rate: RateLimitService, @Optional() private readonly ollama?: OllamaService,
-    @Optional() private readonly db?: PrismaService, @Optional() store?: ProcedureStore) {
+    @Optional() private readonly db?: PrismaService, @Optional() store?: ProcedureStore, @Optional() @Inject(DemandCounter) private readonly demand?: DemandCounter) {
     store?.attach({ find: code => this.lookup(code), law: id => this.library.call('detail', id), refresh: () => this.refreshWard() });
   }
 
@@ -195,8 +197,7 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
     this.nextCheck = Date.now() + 60000;
     const { mtimeMs } = statSync(path);
     if (!this.index || mtimeMs !== this.lastUpdate) {
-      const bytes = readFileSync(path);
-      const { fetchedAt, source, items }: ProcedureCatalog = JSON.parse(gunzipSync(bytes).toString('utf8'));
+      const { fetchedAt, source, items } = readCatalog(path);
       this.info = { fetchedAt, source, total: items.length, detailed: items.filter(i => i.detail).length };
       this.index = new ProcedureSearch(items);
       const directory = join(data, 'ward');
@@ -244,7 +245,13 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
   async search(@Req() req: Request, @Body() body: unknown) {
     this.rate.consume('search-procedures', getClientIp(req), { limit: 90, windowMs: 60000 });
     const input = searchInput(body), index = this.catalogue();
-    return index.search(input, this.ward, await this.meaning(input.q));
+    const said = this.ward?.readable(input.q) ?? input.q;
+    const found = index.search(input, this.ward, await this.meaning(said), said);
+    if (input.q && input.page === 1) {
+      this.demand?.add('search');
+      if (found.match !== 'sure') this.demand?.add(found.match);
+    }
+    return found;
   }
 
   @Get('events')
@@ -270,7 +277,7 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
       return found && { id: found.id, code: found.code, name: ward.name(found.code) };
     };
     return {
-      ...item, ...ward.describe(code), ...(updating.length && { updating }), detail,
+      ...item, ...ward.describe(code, item.departments), ...(updating.length && { updating }), detail,
       ...(detail && { summary: summarize(detail, code, ward.supplement) }),
       ...(ward.current(code) !== code && { replacedBy: link(code) }),
       confuse: (ward.everyday[code]?.confuse ?? []).flatMap(({ code: other, why }) => {
@@ -283,9 +290,11 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
 
   onModuleInit() {
     this.warm();
+    // Nạp trước khi nhận yêu cầu, để người đầu tiên không phải chờ và máy chủ không đứng giữa chừng.
+    try { this.catalogue(); } catch { this.log.warn('Chưa nạp được danh mục thủ tục.'); }
     if (!this.db) return;
-    const refresh = () => { void this.refreshLaws(); if (!this.wardBuild) void this.refreshWard(); };
-    refresh();
+    const refresh = () => { if (!this.wardBuild) void this.refreshWard(); return this.refreshLaws(); };
+    void refresh().then(() => this.library.call('stats')).catch(() => undefined);
     this.lawTimer = setInterval(refresh, 15_000);
     this.lawTimer.unref();
   }
@@ -473,6 +482,7 @@ export class ProceduresController implements OnModuleInit, OnModuleDestroy {
     this.rate.consume('read-procedures', ip, { limit: 90, windowMs: 60000 });
     const item = this.catalogue().byId.get(id);
     if (!item) throw new NotFoundException('Không tìm thấy thủ tục');
+    this.demand?.add('view', item.code);
     if (item.detail) return this.enrich(item, item.detail);
     const cached = this.details.get(id);
     if (cached && cached.until > Date.now()) return this.enrich(item, cached.value);

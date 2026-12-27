@@ -38,8 +38,9 @@ export async function embed(texts: string[]) {
 }
 
 async function main() {
-  const rows = wardRows(WardLayer.read(dir), new Map(catalogue().map(i => [i.code, i.name])));
-  const vectors = await embed(rows.map(r => r.text));
+  const data = WardLayer.read(dir), names = new Map(catalogue().map(i => [i.code, i.name])), rows = wardRows(data, names);
+  // Câu mẫu không dấu được thêm dấu như câu hỏi lúc chạy.
+  const ward = new WardLayer(data, names), vectors = await embed(rows.map(r => ward.readable(r.text)));
   writeFileSync(join(dir, 'vectors.bin.gz'), gzipSync(Buffer.concat([rowsKey(rows), ...vectors.map(v => Buffer.from(v.buffer, v.byteOffset, v.length))])));
   console.log('Đã dựng véc-tơ cho %d câu.', rows.length);
 }

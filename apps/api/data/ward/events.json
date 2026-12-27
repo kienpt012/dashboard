@@ -21,6 +21,10 @@
     "when": "Làm gộp một lần cho trẻ dưới 6 tuổi, nộp qua mạng"
    },
    {
+    "code": "1.014331",
+    "when": "Trẻ sinh ngoài cơ sở y tế nhưng có nhân viên y tế đỡ: xin giấy chứng sinh trước khi khai sinh"
+   },
+   {
     "code": "1.001193",
     "when": "Chỉ đăng ký khai sinh"
    },
@@ -31,10 +35,6 @@
    {
     "code": "2.000528",
     "when": "Cha hoặc mẹ là người nước ngoài"
-   },
-   {
-    "code": "1.014331",
-    "when": "Trẻ sinh ngoài cơ sở y tế"
    },
    {
     "code": "2.000693",
@@ -65,7 +65,7 @@
    },
    {
     "code": "1.014337",
-    "when": "Hỗ trợ chi phí học tập, trường tư thục"
+    "when": "Hỗ trợ chi phí học tập cho trẻ mồ côi cả cha mẹ, khuyết tật hoặc hộ nghèo, học trường tư thục"
    },
    {
     "code": "1.014335",
@@ -73,7 +73,7 @@
    },
    {
     "code": "1.001622",
-    "when": "Hỗ trợ ăn trưa cho trẻ mẫu giáo"
+    "when": "Tiền ăn trưa cho trẻ mẫu giáo hộ nghèo, cận nghèo, khuyết tật hoặc con người có công"
    },
    {
     "code": "1.001714",
@@ -176,8 +176,12 @@
     "when": "Nhận cha, mẹ, con ruột"
    },
    {
+    "code": "2.001944",
+    "when": "Ông bà, cô chú, người thân nhận chăm sóc thay cha mẹ"
+   },
+   {
     "code": "1.004941",
-    "when": "Chăm sóc thay thế trẻ em"
+    "when": "Người không phải họ hàng nhận chăm sóc trẻ"
    },
    {
     "code": "1.004845",
@@ -209,6 +213,11 @@
    {
     "code": "1.000656",
     "when": "Chỉ đăng ký khai tử"
+   },
+   {
+    "code": "2.000821",
+    "when": "Người mất đang hưởng lương hưu hoặc có đóng bảo hiểm xã hội",
+    "short": "Trợ cấp mai táng, tuất từ bảo hiểm xã hội"
    },
    {
     "code": "1.014028",
@@ -382,7 +391,9 @@
    "cháy nhà mất hết giấy tờ",
    "làm lại giấy tờ bị mất",
    "mat bop mat giay to",
-   "bị trộm lấy hết giấy tờ"
+   "bị trộm lấy hết giấy tờ",
+   "mất giấy tờ",
+   "bị mất giấy tờ"
   ],
   "items": [
    {
@@ -435,7 +446,9 @@
    "giấy khai sinh và căn cước không giống nhau",
    "chỉnh thông tin trên giấy tờ",
    "giấy tờ sai chữ lót",
-   "muốn đổi thông tin cá nhân"
+   "muốn đổi thông tin cá nhân",
+   "giấy tờ bị sai",
+   "sửa giấy tờ"
   ],
   "items": [
    {
@@ -598,7 +611,10 @@
    "các bước sang tên nhà",
    "tặng nhà cho con",
    "mua ban nha dat lam giay gi",
-   "chuyển nhượng nhà đất gồm những bước nào"
+   "chuyển nhượng nhà đất gồm những bước nào",
+   "sang tên nhà",
+   "sang tên nhà đất",
+   "sang tên sổ"
   ],
   "items": [
    {
@@ -669,7 +685,10 @@
    "muốn làm giấy tờ cho miếng đất",
    "đất ông bà để lại chưa có giấy",
    "sổ hồng cần chỉnh lại",
-   "giấy tờ nhà đất ở Lái Thiêu"
+   "giấy tờ nhà đất ở Lái Thiêu",
+   "làm lại sổ đỏ",
+   "làm lại sổ hồng",
+   "làm sổ nhà đất"
   ],
   "items": [
    {
@@ -999,7 +1018,7 @@
    },
    {
     "code": "1.014337",
-    "when": "Hỗ trợ chi phí học tập cho con"
+    "when": "Hỗ trợ chi phí học tập cho trẻ mồ côi cả cha mẹ, khuyết tật hoặc hộ nghèo, học trường tư thục"
    },
    {
     "code": "1.014632",
@@ -1107,7 +1126,8 @@
    "ly hôn đơn phương cần gì",
    "vợ chồng thuận tình ly hôn",
    "làm đơn ly hôn",
-   "xin ly dị chồng"
+   "xin ly dị chồng",
+   "giành quyền nuôi con khi ly hôn"
   ],
   "items": []
  },
@@ -1126,7 +1146,9 @@
    "đóng phạt vi phạm giao thông",
    "nộp phạt vượt đèn đỏ",
    "tra lỗi vi phạm của xe",
-   "nhận giấy báo phạt nguội thì làm gì"
+   "nhận giấy báo phạt nguội thì làm gì",
+   "coi phạt nguội theo biển số",
+   "nộp phạt vi phạm giao thông"
   ],
   "items": []
  },
@@ -1146,7 +1168,9 @@
    "đèn đường bị hỏng",
    "báo ngập nước trước nhà",
    "nhà bên xả nước thải ra đường",
-   "muốn góp ý với phường"
+   "muốn góp ý với phường",
+   "ổ gà trên đường",
+   "đèn đường không sáng"
   ],
   "items": []
  },
@@ -1161,8 +1185,376 @@
    "nhà bên đang cháy",
    "bị cướp giật thì báo ai",
    "có người bị tai nạn cần cấp cứu",
-   "tố giác tội phạm ở đâu"
+   "tố giác tội phạm ở đâu",
+   "mất trộm xe máy",
+   "nhà bị trộm đột nhập",
+   "có người bị cướp giật"
   ],
   "items": []
+ },
+ {
+  "id": "lam-lai-khai-sinh",
+  "group": "",
+  "ask": true,
+  "title": "Làm lại giấy khai sinh",
+  "say": [
+   "làm lại giấy khai sinh",
+   "xin cấp lại giấy khai sinh",
+   "giấy khai sinh bị mất hoặc bị sai",
+   "muốn có giấy khai sinh mới"
+  ],
+  "items": [
+   {
+    "code": "2.000635",
+    "when": "Mất giấy, sổ hộ tịch hoặc dữ liệu vẫn còn"
+   },
+   {
+    "code": "1.004884",
+    "when": "Mất giấy và sổ hộ tịch cũng không còn"
+   },
+   {
+    "code": "1.004859",
+    "when": "Giấy còn nhưng thông tin bị sai, muốn sửa"
+   },
+   {
+    "code": "1.004772",
+    "when": "Có giấy tờ cá nhân nhưng chưa từng đăng ký khai sinh"
+   }
+  ],
+  "note": "Chọn theo tình trạng của giấy và sổ hộ tịch."
+ },
+ {
+  "id": "giay-doc-than",
+  "group": "",
+  "ask": true,
+  "title": "Giấy xác nhận độc thân",
+  "say": [
+   "giấy độc thân",
+   "giấy xác nhận tình trạng hôn nhân",
+   "giấy chứng nhận độc thân",
+   "xin giấy độc thân ở đâu"
+  ],
+  "items": [
+   {
+    "code": "1.004873",
+    "when": "Đang cư trú trong nước"
+   },
+   {
+    "code": "2.000689",
+    "when": "Đang cư trú ở nước ngoài",
+    "short": "Xin giấy độc thân tại cơ quan đại diện ở nước ngoài"
+   },
+   {
+    "code": "2.000554",
+    "when": "Đã ly hôn ở nước ngoài, chưa ghi vào sổ hộ tịch"
+   }
+  ],
+  "note": "Chọn theo nơi đang cư trú và việc hôn nhân trước đây."
+ },
+ {
+  "id": "tien-mai-tang",
+  "group": "",
+  "ask": true,
+  "title": "Tiền mai táng",
+  "say": [
+   "tiền mai táng",
+   "xin tiền mai táng phí",
+   "trợ cấp mai táng",
+   "hỗ trợ tiền ma chay"
+  ],
+  "items": [
+   {
+    "code": "1.014028",
+    "when": "Người mất đang hưởng trợ cấp hưu trí xã hội"
+   },
+   {
+    "code": "1.116910",
+    "when": "Người mất thuộc diện bảo trợ xã hội"
+   },
+   {
+    "code": "2.000821",
+    "when": "Người mất đang hưởng lương hưu hoặc có đóng bảo hiểm xã hội",
+    "short": "Trợ cấp mai táng, tuất từ bảo hiểm xã hội"
+   },
+   {
+    "code": "1.010824",
+    "when": "Người mất là người có công"
+   },
+   {
+    "code": "2.002307",
+    "when": "Người mất là cựu chiến binh"
+   },
+   {
+    "code": "2.002913",
+    "when": "Làm gộp với khai tử, xóa thường trú, tử tuất"
+   },
+   {
+    "code": "1.014036",
+    "when": "Gia đình chọn hỏa táng"
+   }
+  ],
+  "note": "Chọn theo chế độ người mất đang hưởng."
+ },
+ {
+  "id": "xin-tro-cap",
+  "group": "",
+  "ask": true,
+  "title": "Xin trợ cấp",
+  "say": [
+   "xin trợ cấp",
+   "xin tiền trợ cấp hằng tháng",
+   "làm hồ sơ hưởng trợ cấp",
+   "nhà nước hỗ trợ tiền hằng tháng"
+  ],
+  "items": [
+   {
+    "code": "1.014027",
+    "when": "Người cao tuổi hỏi trợ cấp hưu trí xã hội"
+   },
+   {
+    "code": "1.116909",
+    "when": "Thuộc nhóm bảo trợ xã hội khác, như người khuyết tật"
+   },
+   {
+    "code": "1.011607",
+    "when": "Hộ khó khăn muốn được xét hộ nghèo, cận nghèo"
+   },
+   {
+    "code": "1.014748",
+    "when": "Người vừa nghỉ việc"
+   },
+   {
+    "code": "1.010824",
+    "when": "Người có công vừa qua đời"
+   }
+  ],
+  "note": "Chọn theo hoàn cảnh của người cần trợ cấp."
+ },
+ {
+  "id": "bang-lai",
+  "group": "",
+  "ask": true,
+  "title": "Bằng lái xe",
+  "say": [
+   "làm bằng lái",
+   "bằng lái xe",
+   "giấy phép lái xe",
+   "xin cấp bằng lái xe"
+  ],
+  "items": [
+   {
+    "code": "3.000346",
+    "when": "Chưa có bằng, phải thi sát hạch"
+   },
+   {
+    "code": "1.115978",
+    "when": "Đã có bằng, cần đổi hoặc làm lại"
+   },
+   {
+    "code": "3.000351",
+    "when": "Bằng do nước ngoài cấp"
+   },
+   {
+    "code": "1.115979",
+    "when": "Bằng do quân đội, công an cấp"
+   }
+  ],
+  "note": "Chọn theo bằng đang có."
+ },
+ {
+  "id": "hoc-phi",
+  "group": "",
+  "ask": true,
+  "title": "Học phí, hỗ trợ đi học",
+  "say": [
+   "miễn học phí",
+   "miễn giảm học phí",
+   "hỗ trợ tiền học cho con",
+   "xin giảm tiền học"
+  ],
+  "items": [
+   {
+    "code": "1.014337",
+    "when": "Hỗ trợ chi phí học tập cho trẻ mồ côi cả cha mẹ, khuyết tật hoặc hộ nghèo, học trường tư thục"
+   },
+   {
+    "code": "1.014335",
+    "when": "Trường nghề, đại học tư thục"
+   },
+   {
+    "code": "1.014333",
+    "when": "Trường nghề, đại học công lập",
+    "short": "Miễn giảm học phí trường nghề, đại học công"
+   },
+   {
+    "code": "1.001622",
+    "when": "Tiền ăn trưa cho trẻ mẫu giáo hộ nghèo, cận nghèo, khuyết tật hoặc con người có công"
+   },
+   {
+    "code": "1.001714",
+    "when": "Người khuyết tật đi học",
+    "short": "Chính sách giáo dục cho người khuyết tật"
+   },
+   {
+    "code": "1.010821",
+    "when": "Con của người có công"
+   }
+  ],
+  "note": "Chọn theo bậc học và loại trường."
+ },
+ {
+  "id": "bao-hiem",
+  "group": "",
+  "ask": true,
+  "title": "Bảo hiểm y tế, bảo hiểm xã hội",
+  "say": [
+   "bảo hiểm",
+   "làm bảo hiểm",
+   "thẻ bảo hiểm",
+   "hồ sơ bảo hiểm"
+  ],
+  "items": [
+   {
+    "code": "1.001939",
+    "when": "Chưa có thẻ, muốn mua bảo hiểm y tế"
+   },
+   {
+    "code": "1.002759",
+    "when": "Mất, hỏng, sai sổ hoặc thẻ"
+   },
+   {
+    "code": "1.001613",
+    "when": "Rút bảo hiểm xã hội một lần"
+   },
+   {
+    "code": "2.000693",
+    "when": "Hưởng thai sản"
+   },
+   {
+    "code": "1.014748",
+    "when": "Hưởng trợ cấp thất nghiệp"
+   }
+  ],
+  "note": "Chọn theo việc cần làm."
+ },
+ {
+  "id": "gia-han-giay-phep",
+  "group": "",
+  "ask": true,
+  "title": "Gia hạn giấy phép",
+  "say": [
+   "gia hạn giấy phép",
+   "giấy phép hết hạn",
+   "xin gia hạn giấy phép",
+   "giấy phép sắp hết hạn"
+  ],
+  "items": [
+   {
+    "code": "1.013227",
+    "when": "Giấy phép xây dựng nhà ở"
+   },
+   {
+    "code": "1.115978",
+    "when": "Giấy phép lái xe"
+   },
+   {
+    "code": "1.117178",
+    "when": "Giấy phép lao động của người nước ngoài"
+   }
+  ],
+  "note": "Chọn theo loại giấy phép."
+ },
+ {
+  "id": "kien-dan-su",
+  "group": "",
+  "title": "Đòi nợ, kiện dân sự",
+  "say": [
+   "đòi nợ không trả",
+   "kiện người ta quỵt nợ",
+   "cho mượn tiền không trả",
+   "nộp đơn khởi kiện dân sự",
+   "bị giật hụi",
+   "tranh chấp hợp đồng thì kiện ở đâu"
+  ],
+  "items": [],
+  "note": "Tòa án nhân dân khu vực giải quyết tranh chấp dân sự. Phường không nhận đơn này.",
+  "basis": {
+   "name": "Luật 85/2025/QH15",
+   "id": "179420",
+   "at": "Điều 1 khoản 2"
+  }
+ },
+ {
+  "id": "dien-luc",
+  "group": "",
+  "title": "Điện sinh hoạt",
+  "say": [
+   "tiền điện tăng bất thường",
+   "khiếu nại tiền điện",
+   "cúp điện",
+   "mất điện cả xóm",
+   "điện lực tính sai",
+   "gắn đồng hồ điện",
+   "bị cắt điện",
+   "xin điện kế mới"
+  ],
+  "items": [
+   {
+    "code": "3.000001",
+    "when": "Cần gắn điện kế mới",
+    "short": "Cấp điện mới từ lưới điện hạ áp"
+   },
+   {
+    "code": "3.000290",
+    "when": "Đã bị ngừng cấp điện",
+    "short": "Cấp điện trở lại"
+   },
+   {
+    "code": "3.000099",
+    "when": "Đổi người đứng tên hợp đồng điện",
+    "short": "Đổi chủ hợp đồng mua bán điện"
+   }
+  ],
+  "note": "Đơn vị bán điện giải quyết, phường không nhận. Đơn vị bán điện phải tiếp nhận yêu cầu thương lượng của khách hàng.",
+  "basis": {
+   "name": "Luật 19/2023/QH15",
+   "id": "161263",
+   "at": "Điều 56"
+  }
+ },
+ {
+  "id": "dang-kiem",
+  "group": "",
+  "title": "Đăng kiểm xe",
+  "say": [
+   "đăng kiểm xe ô tô",
+   "xe hết hạn đăng kiểm",
+   "kiểm định xe",
+   "đi đăng kiểm ở đâu",
+   "kiểm định khí thải xe máy"
+  ],
+  "items": [
+   {
+    "code": "1.005103",
+    "when": "Kiểm định lần đầu hoặc định kỳ",
+    "short": "Kiểm định, cấp tem đăng kiểm cho ô tô"
+   },
+   {
+    "code": "1.013089",
+    "when": "Xe được miễn kiểm định",
+    "short": "Cấp giấy, tem cho ô tô được miễn kiểm định"
+   },
+   {
+    "code": "1.013092",
+    "when": "Giấy, tem kiểm định bị hỏng hoặc sai thông tin",
+    "short": "Cấp lại giấy, tem kiểm định"
+   },
+   {
+    "code": "1.013101",
+    "when": "Xe máy kiểm định khí thải",
+    "short": "Kiểm định khí thải xe máy"
+   }
+  ],
+  "note": "Cơ sở đăng kiểm giải quyết. Phường không nhận hồ sơ này."
  }
 ]

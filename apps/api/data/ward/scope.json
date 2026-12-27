@@ -4059,7 +4059,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Cơ quan bảo hiểm xã hội",
+      "quote": "nộp đến cơ quan BHXH"
+    }
   },
   "1.001614": {
     "place": "trung-uong",
@@ -4100,7 +4104,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Trường mầm non nơi con đang học",
+      "quote": "cơ sở giáo dục mầm non"
+    }
   },
   "1.001623": {
     "place": "phuong",
@@ -29137,6 +29145,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Cơ sở y tế quản lý người đỡ đẻ hoặc nơi sinh trong trường hợp mang thai hộ tiếp nhận."
+    },
+    "at": {
+      "name": "Cơ sở y tế quản lý người đỡ đẻ, hoặc nơi sinh nếu mang thai hộ",
+      "quote": "cơ sở khám bệnh, chữa bệnh"
     }
   },
   "1.014332": {
@@ -29147,6 +29159,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Nơi đã cấp giấy chứng sinh lần đầu nhận đề nghị cấp lại của cha mẹ hoặc người được ủy quyền."
+    },
+    "at": {
+      "name": "Cơ sở y tế đã cấp giấy chứng sinh",
+      "quote": "cơ sở khám bệnh, chữa bệnh"
     }
   },
   "1.014333": {
@@ -29177,7 +29193,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Trường nơi bạn đang học",
+      "quote": "gửi cơ sở giáo dục nghề nghiệp, cơ sở giáo dục đại học"
+    }
   },
   "1.014336": {
     "place": "thanh-pho",
@@ -29187,7 +29207,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Trường nơi con đang học",
+      "quote": "gửi cơ sở giáo dục"
+    }
   },
   "1.014337": {
     "place": "phuong",
@@ -29197,7 +29221,11 @@
     },
     "who": [
       "ca-nhan"
-    ]
+    ],
+    "at": {
+      "name": "Trường nơi con đang học",
+      "quote": "gửi cơ sở giáo dục"
+    }
   },
   "1.014338": {
     "place": "thanh-pho",
@@ -32324,6 +32352,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Người lao động gửi phiếu tư vấn đến tổ chức dịch vụ việc làm công, quy trình áp dụng cấp tỉnh."
+    },
+    "at": {
+      "name": "Trung tâm dịch vụ việc làm công",
+      "quote": "tổ chức dịch vụ việc làm công"
     }
   },
   "1.014747": {
@@ -32334,6 +32366,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Người lao động xin hỗ trợ đào tạo qua tổ chức dịch vụ việc làm công theo quy trình cấp tỉnh."
+    },
+    "at": {
+      "name": "Trung tâm dịch vụ việc làm công",
+      "quote": "tổ chức dịch vụ việc làm công"
     }
   },
   "1.014748": {
@@ -32344,6 +32380,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Nộp tại tổ chức dịch vụ việc làm công nơi muốn hưởng, phường chỉ xác nhận một số trường hợp đặc biệt."
+    },
+    "at": {
+      "name": "Trung tâm dịch vụ việc làm công nơi bạn muốn hưởng trợ cấp",
+      "quote": "tổ chức dịch vụ việc làm công"
     }
   },
   "1.014749": {
@@ -32354,6 +32394,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Mẫu 24 thông báo tìm việc gửi tổ chức dịch vụ việc làm công nơi đang hưởng trợ cấp."
+    },
+    "at": {
+      "name": "Trung tâm dịch vụ việc làm công nơi bạn đang hưởng trợ cấp",
+      "quote": "tổ chức dịch vụ việc làm công nơi đang hưởng trợ cấp thất nghiệp"
     }
   },
   "1.014750": {
@@ -32364,6 +32408,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Tổ chức dịch vụ việc làm trình Giám đốc Sở Nội vụ quyết định tạm dừng khi thiếu thông báo tìm việc."
+    },
+    "at": {
+      "name": "Trung tâm dịch vụ việc làm công nơi bạn đang hưởng trợ cấp",
+      "quote": "tổ chức dịch vụ việc làm công"
     }
   },
   "1.014751": {
@@ -32374,6 +32422,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Dịch vụ việc làm trình tiếp tục hưởng sau khi người còn thời gian hưởng thông báo tìm việc trở lại."
+    },
+    "at": {
+      "name": "Trung tâm dịch vụ việc làm công nơi bạn đang hưởng trợ cấp",
+      "quote": "tổ chức dịch vụ việc làm công"
     }
   },
   "1.014752": {
@@ -32384,6 +32436,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Thông báo chấm dứt gửi tổ chức dịch vụ việc làm công nơi đang hưởng, trình tự không giới hạn tỉnh thành."
+    },
+    "at": {
+      "name": "Trung tâm dịch vụ việc làm công nơi bạn đang hưởng trợ cấp",
+      "quote": "tổ chức dịch vụ việc làm công"
     }
   },
   "1.014753": {
@@ -32394,6 +32450,10 @@
     "basis": {
       "field": "reviewed",
       "quote": "Người đã hưởng ít nhất một tháng xin chuyển nơi hưởng tại tổ chức dịch vụ việc làm."
+    },
+    "at": {
+      "name": "Trung tâm dịch vụ việc làm công nơi bạn đang hưởng trợ cấp",
+      "quote": "tổ chức dịch vụ việc làm công nơi đang hưởng trợ cấp thất nghiệp"
     }
   },
   "1.014754": {

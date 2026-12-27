@@ -2,10 +2,8 @@ import { BadRequestException, Body, ConflictException, Controller, Get, Inject, 
 import { type Prisma, ProcedureLevel, ProcedureSource } from '@prisma/client';
 import { Transform, Type } from 'class-transformer';
 import { IsIn, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
-import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { isDeepStrictEqual, promisify } from 'node:util';
-import { gunzip } from 'node:zlib';
+import { isDeepStrictEqual } from 'node:util';
 import { audit, getActor, PROCEDURE_ROLES } from './access';
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
 import { fold } from './datasets';
@@ -14,7 +12,8 @@ import { PROCEDURE_FORM_STATE, ProcedureFormRegistry, type ReadProcedureFormStat
 import { type ChangeField, citedBasis, holdsForm, loadWatch } from './procedure-updates/changes';
 import { reportedIn } from './procedure-reports';
 import { plain, stale, write } from './procedure-updates/shared';
-import { containsIdentityData, type Detail, type ProcedureCatalog } from './procedures-source';
+import { readCatalog } from './procedure-catalog';
+import { containsIdentityData, type Detail } from './procedures-source';
 
 const Trim = () => Transform(({ value }: { value: unknown }) => typeof value === 'string' ? plain(value) : value);
 const STATUSES = ['OPEN', 'APPROVED', 'REJECTED'] as const;
@@ -78,10 +77,8 @@ const legalFields = (value: Prisma.JsonValue) => (Array.isArray(value) ? value :
   .filter(row => !!row && typeof row === 'object' && 'by' in row) as unknown as ChangeField[];
 
 /** Bản gốc đi kèm bản cài, không nằm trong bảng phiên bản. */
-async function packaged(code: string) {
-  const file = join(__dirname, '../data/procedures/catalog.json.gz');
-  const catalog: ProcedureCatalog = JSON.parse((await promisify(gunzip)(await readFile(file))).toString('utf8'));
-  return catalog.items.find(item => item.code === code)?.detail;
+function packaged(code: string) {
+  return readCatalog(join(__dirname, '../data/procedures/catalog.json.gz')).items.find(item => item.code === code)?.detail;
 }
 
 export function compareDetails(before: Partial<Detail> | undefined, after: Partial<Detail> | undefined) {

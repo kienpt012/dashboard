@@ -15,7 +15,7 @@ async function main() {
   const rows = wardRows(WardLayer.read(dir), names).map(r => ({ ...r, code: ward.current(r.code) })), step = Math.max(1, Math.floor(rows.length / 900));
   const said = rows.map((row, i) => ({ ...row, i })).filter(({ code, text }) => ward.everyday[code]?.say.includes(text)).filter((_, i) => i % step === 0);
   const outside = readFileSync(join(__dirname, 'outside.txt'), 'utf8').split(/\r?\n/).filter(Boolean);
-  const vectors = await embed([...said.map(r => r.text), ...outside]);
+  const vectors = await embed([...said.map(r => r.text), ...outside].map(q => ward.readable(q)));
   const inside = said.map((r, i) => ({ code: r.code, intent: interpret(r.text).codes.map(c => ward.current(c)), signals: ward.signals(r.text, vectors[i], r.i) }));
   const strange = outside.map((q, i) => ward.signals(q, vectors[said.length + i]));
 
@@ -50,7 +50,7 @@ async function main() {
 
   // Câu hỏi về cả một việc phải ra đúng việc đó; câu hỏi về một thủ tục không nên bị thay bằng việc khác.
   const about = ward.events.flatMap(e => e.say.map(text => ({ id: e.id, text, i: rows.findIndex(r => r.code === 'viec/' + e.id && r.text === text) })));
-  const asked = await embed(about.map(a => a.text)), whole = about.map((a, i) => ({ ...a, signals: ward.signals(a.text, asked[i], a.i) }));
+  const asked = await embed(about.map(a => ward.readable(a.text))), whole = about.map((a, i) => ({ ...a, signals: ward.signals(a.text, asked[i], a.i) }));
   for (const event of [-.02, 0, .02, .04, .06]) {
     const limits = { ...TUNING, event }, found = whole.map(w => ward.eventFor('', w.signals, limits)?.id === w.id), single = inside.map(x => ({ x, e: ward.eventFor('', x.signals, limits) })).filter(r => r.e);
     console.log('  việc trong đời sống, ngưỡng %s: ra đúng việc %s; câu về một thủ tục hiện thêm việc %s, trong đó không chứa thủ tục cần tìm %d', event,

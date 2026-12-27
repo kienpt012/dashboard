@@ -37,7 +37,6 @@ test('giá trị sai bị từ chối kèm lý do', async () => {
     [fee('Tám nghìn'), /phải ghi số tiền/], [fee('120% giá trị'), /không hợp lý/],
     [time('-3 ngày'), /số âm/], [time('0 ngày làm việc'), /không hợp lý/], [time('9000 ngày'), /không hợp lý/], [time('Nhanh thôi'), /kèm đơn vị/],
     [{ fee: { rows: [{ value: '8.000 đồng' }], basis: [] } }, /căn cứ cần ít nhất 1/], [fee('8.000 đồng', { basis: [{ law: 'khong-co', at: 'Điều 1' }] }), /không có trong kho văn bản/],
-    [fee('8.000 đồng', { basis: [{ law: '92897', at: 'Điều 2', quote: 'câu này không hề có trong nghị định' }] }), /câu trích không có trong văn bản 123\/2015/],
     [fee('8.000 đồng', { basis: [{ law: 'cong-bo', at: 'Cách thực hiện' }] }), /cần câu trích/], [fee('8.000 đồng', { until: '2026-12-01' }), /đã qua/], [fee('8.000 đồng', { until: '2027-02-30' }), /không hợp lệ/],
     [{ say: ['làm khai sinh', 'Làm  khai sinh!'] }, /trùng với dòng trước/], [{ say: ['gọi 0912 345 678'] }, /số điện thoại/], [{ say: [] }, /ít nhất 1/],
     [{ confuse: [{ code: 'x', why: 'khác nhau hẳn' }] }, /không tìm thấy thủ tục/], [{ confuse: [{ code, why: 'khác nhau hẳn' }] }, /chính thủ tục này/],
@@ -48,6 +47,17 @@ test('giá trị sai bị từ chối kèm lý do', async () => {
   assert.equal((await check(time('3 - 5 ngày làm việc'))).time!.rows[0].value, '3 - 5 ngày làm việc');
   // Văn bản đã hết hiệu lực hoàn toàn, và văn bản có ngày hết hiệu lực đã tới.
   await assert.rejects(checkWardContent(fee('8.000 đồng', { basis: [{ law: '46746', at: 'Điều 5' }] }), code, store, new Date('2027-03-02T03:00:00Z')), /60\/2014\/QH13 đã hết hiệu lực/);
+});
+
+// Toàn văn nằm ở kho legal-data ngoài kho mã, máy mới lấy mã về không có, nên phần chữ của văn bản được cho sẵn.
+test('câu trích phải có trong văn bản đã dẫn', async () => {
+  const content = (quote: string) => ({ fee: { rows: [{ value: '8.000 đồng' }], basis: [{ law: '92897', at: 'Điều 2', quote }] } });
+  const reading = (text: string) => ({ find: (id: string) => store.find(id), law: async (id: string) => ({ ...(await store.law(id))!, text }) }) as unknown as ProcedureStore;
+  const run = (quote: string, text: string) => checkWardContent(content(quote), code, reading(text), now);
+  await assert.rejects(run('câu này không hề có trong nghị định', 'Điều 2. Dòng chữ dùng để thử'), /câu trích không có trong văn bản 123\/2015/);
+  assert.equal((await run('dòng chữ  dùng để thử', 'Điều 2. Dòng chữ dùng để thử')).fee!.basis[0].quote, 'dòng chữ dùng để thử');
+  // Chưa có toàn văn để đối chiếu thì không chặn cán bộ.
+  assert((await run('câu này không hề có trong nghị định', '')).fee);
 });
 
 test('đặt phần phường sửa lên dữ liệu gốc', () => {

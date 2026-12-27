@@ -2,11 +2,9 @@ import type { Prisma, ProcedureLevel } from '@prisma/client';
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { promisify } from 'node:util';
-import { gunzip } from 'node:zlib';
 import { audit, SYSTEM_ACTOR } from '../access';
 import type { MappedForm } from '../procedure-forms';
-import type { ProcedureCatalog } from '../procedures-source';
+import { readCatalog } from '../procedure-catalog';
 import { identity } from './parse';
 import type { Relation } from './relations';
 import { alertRoles, type Tx, vietnamTime } from './shared';
@@ -33,8 +31,7 @@ export function loadWatch() {
 
 async function readWatch(): Promise<Watch> {
   const everyday = JSON.parse(await readFile(join(data, 'ward/everyday.json'), 'utf8')) as Record<string, unknown>;
-  const catalog = JSON.parse((await promisify(gunzip)(await readFile(join(data, 'procedures/catalog.json.gz')))).toString('utf8')) as ProcedureCatalog;
-  const procedures = catalog.items.filter(item => item.code in everyday)
+  const procedures = readCatalog(join(data, 'procedures/catalog.json.gz')).items.filter(item => item.code in everyday)
     .map(item => ({ code: item.code, name: item.name, bases: item.detail?.legalBases ?? [] }));
   const mapped = JSON.parse(await readFile(join(data, 'mapped-forms.json'), 'utf8')) as MappedForm[];
   const forms: FormSource[] = mapped.map(({ id, version, title, issuedBy, procedures }) =>

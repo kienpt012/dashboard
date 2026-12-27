@@ -2,16 +2,24 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
+import { Accents, bare, foreigner, overseas, plain } from './procedure-search-words';
 import type { Row as Line, Rule, Supplement } from './procedure-summary';
 import type { Detail } from './procedures-source';
 
 export type Place = 'phuong' | 'cong-an-phuong' | 'quan-su-phuong' | 'cong-chung' | 'truc-tuyen' | 'thanh-pho' | 'trung-uong'
   | 'tinh-khac' | 'nuoc-ngoai' | 'noi-bo';
-export type WardScope = { place: Place; who: string[]; border?: boolean; basis: { field: string; quote: string } };
+export type WardScope = { place: Place; who: string[]; border?: boolean; basis: { field: string; quote: string };
+  /** Nơi nhận hồ sơ khi không phải bộ phận một cửa: trường học, cơ sở y tế, trung tâm dịch vụ việc làm. `quote` lấy từ trình tự đã công bố. */
+  at?: { name: string; quote: string } };
+// Bản công bố chung có khi ghi cơ quan của một tỉnh khác.
+const ELSEWHERE = /^(.*?)[\s,.–-]*(?:(?:tỉnh|thành phố|tp\.?)[\s–-]*)*(?:Hà Nội|Huế|Đà Nẵng|Hải Phòng|Cần Thơ|Đồng Nai|Cao Bằng|Lạng Sơn|Quảng Ninh|Lai Châu|Điện Biên|Sơn La|Thanh Hóa|Nghệ An|Hà Tĩnh|Tuyên Quang|Lào Cai|Thái Nguyên|Phú Thọ|Bắc Ninh|Hưng Yên|Ninh Bình|Quảng Trị|Quảng Ngãi|Gia Lai|Khánh Hòa|Lâm Đồng|Đắk Lắk|Tây Ninh|Vĩnh Long|Đồng Tháp|Cà Mau|An Giang|Bình Dương|Bà Rịa[\s–-]*Vũng Tàu)\.?$/iu;
 export type Everyday = { short: string; say: string[]; confuse?: { code: string; why: string }[] };
-/** Việc trong đời sống kéo theo nhiều thủ tục; `when` nói khi nào cần thủ tục đó. Không có `group` là việc nơi khác giải quyết. */
+/**
+ * Việc trong đời sống kéo theo nhiều thủ tục; `when` nói khi nào cần thủ tục đó. Không có `group` là việc nơi khác giải quyết;
+ * có thêm `ask` là câu hỏi chung chung, người dân phải chọn trường hợp.
+ */
 export type LifeEvent = {
-  id: string; group: string; title: string; say: string[]; items: { code: string; when: string; short?: string }[];
+  id: string; group: string; ask?: true; title: string; say: string[]; items: { code: string; when: string; short?: string }[];
   note?: string; link?: { text: string; to: string }; basis?: { name: string; id: string; at: string };
 };
 export type WardData = {
@@ -115,7 +123,7 @@ const fold = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p
 
 /** Từ đơn có nghĩa và cặp từ liền nhau; cặp từ giữ cả từ dừng để phân biệt "cho con" với "con cho". */
 function terms(value: string) {
-  const words = fold(value).split(' ').filter(Boolean);
+  const words = plain(value).split(' ').filter(Boolean);
   return [...words.filter(w => !STOP.has(w)), ...words.slice(1).map((w, i) => words[i] + '_' + w)];
 }
 
@@ -145,12 +153,12 @@ export function quantize(vector: number[]) {
 
 const length = (v: Int8Array) => { let sum = 0; for (const x of v) sum += x * x; return Math.sqrt(sum) || 1; };
 
-export type Signals = { words: Hit[]; meaning: Hit[]; similarity: number; coverage: number; event?: Hit };
+export type Signals = { words: Hit[]; meaning: Hit[]; similarity: number; coverage: number; event?: Hit; wordsEvent?: Hit };
 
 // `gap`, `share`: thủ tục kém câu giống nhất quá mức này thì không hiện.
 // Trọng số và ngưỡng chọn bằng cách che từng câu mẫu và nhóm câu ngoài phạm vi: scripts/ward/tune.ts.
 // `sure` và `near` là ngưỡng độ giống theo nghĩa; `wordsSure`, `wordsNear` dùng khi không có mô hình.
-export const TUNING = { base: 10, words: 1, meaning: 3, intent: 1, keep: .45, limit: 6, gap: .12, share: .5, sure: .715, near: .657, wordsSure: .794, wordsNear: .416, event: .02, whole: .03 };
+export const TUNING = { base: 10, words: 1, meaning: 3, intent: 1, keep: .45, limit: 6, gap: .12, share: .5, sure: .717, near: .68, wordsSure: .794, wordsNear: .416, event: .02, whole: .03, eventWords: 1.25, askWords: 5, broad: .5 };
 
 export type Match = 'sure' | 'near' | 'none';
 
@@ -158,10 +166,17 @@ export class WardLayer {
   private readonly rows: Row[];
   private readonly postings = new Map<string, [number, number][]>();
   private readonly lengths: number[] = [];
+  /** Số thứ tự thủ tục của từng câu và câu nào thuộc việc trong đời sống. */
+  private readonly owner: Int32Array;
+  private readonly owners: string[] = [];
+  private readonly whole: Uint8Array;
   private average = 1;
   private vectors?: { data: Int8Array; norms: Float64Array };
   /** Câu chưa có véc-tơ và các dòng dùng câu đó; chờ nhúng thì tìm bằng từ khoá. */
   private readonly waiting = new Map<string, number[]>();
+  private readonly accents: Accents;
+  /** Thủ tục riêng cho việc có yếu tố nước ngoài; câu hỏi không nhắc tới thì xếp sau bản trong nước. */
+  private readonly abroad: Set<string>;
 
   readonly scope: Record<string, WardScope>;
   readonly everyday: Record<string, Everyday>;
@@ -176,12 +191,20 @@ export class WardLayer {
     this.everyday = { ...data.everyday, ...Object.fromEntries(Object.entries(replaced)
       .filter(([old, code]) => data.everyday[old] && !data.everyday[code]).map(([old, code]) => [code, data.everyday[old]])) };
     this.rows = rows.map(row => ({ ...row, code: this.current(row.code) }));
+    const order = new Map<string, number>();
+    this.owner = Int32Array.from(this.rows, ({ code }) => {
+      if (!order.has(code)) { order.set(code, order.size); this.owners.push(code); }
+      return order.get(code)!;
+    });
+    this.whole = Uint8Array.from(this.rows, ({ code }) => code.startsWith(EVENT) ? 1 : 0);
     this.rows.forEach((row, i) => {
       const counts = new Map<string, number>();
       for (const t of terms(row.text)) counts.set(t, (counts.get(t) ?? 0) + 1);
       this.lengths.push([...counts.values()].reduce((a, b) => a + b, 0));
       counts.forEach((n, t) => { const list = this.postings.get(t); if (list) list.push([i, n]); else this.postings.set(t, [[i, n]]); });
     });
+    this.accents = new Accents(rows.map(row => row.text));
+    this.abroad = new Set([...names].filter(([, name]) => /nước ngoài/i.test(name)).map(([code]) => code));
     this.average = this.lengths.reduce((a, b) => a + b, 0) / (this.lengths.length || 1);
     // Tệp véc-tơ của bộ câu khác thì bỏ, tìm bằng từ khoá vẫn chạy.
     const source = base === data ? rows : wardRows(base, names);
@@ -193,7 +216,7 @@ export class WardLayer {
         rows.forEach(({ text }, i) => {
           const vector = known.get(text);
           if (vector) bytes.set(vector, i * DIMENSION);
-          else this.waiting.set(text, [...this.waiting.get(text) ?? [], i]);
+          else { const said = this.readable(text); this.waiting.set(said, [...this.waiting.get(said) ?? [], i]); }
         });
       }
       this.vectors = { data: bytes, norms: Float64Array.from(rows, (_, i) => length(bytes.subarray(i * DIMENSION, (i + 1) * DIMENSION))) };
@@ -232,6 +255,9 @@ export class WardLayer {
   /** Mã đang dùng tại phường: bản của Thành phố thay cho bản chung nếu có. */
   current(code: string) { return this.data.replaced?.[code] ?? code; }
 
+  /** Câu hỏi viết đủ dấu và đủ chữ tắt, dùng để tạo véc-tơ. */
+  readable(query: string) { return this.accents.restore(query); }
+
   get semantic() { return Boolean(this.vectors); }
 
   /** Thủ tục của tỉnh khác và thủ tục nội bộ không dành cho người dân của phường. */
@@ -243,12 +269,22 @@ export class WardLayer {
   /** Mục của phường đang ẩn vì bản công bố đã đổi, chờ rà lại. */
   updating(code: string) { return this.data.reviewing?.get(code) ?? []; }
 
-  describe(code: string) {
+  /** Cơ quan thực hiện với người dân của phường: sở của tỉnh khác đọc là sở của Thành phố, cơ quan khác của tỉnh khác thì bỏ. */
+  private local(code: string, departments: string[]) {
+    if (this.scope[code]?.place === 'tinh-khac') return departments;
+    return [...new Set(departments.flatMap(name => {
+      const base = ELSEWHERE.exec(name)?.[1];
+      return base === undefined ? [name] : /^sở /i.test(base) ? [base + ' Thành phố Hồ Chí Minh'] : [];
+    }))];
+  }
+
+  describe(code: string, departments?: string[]) {
     const parts = this.updating(code), reviewing = parts.length > 0, scope = parts.includes('place') ? undefined : this.scope[code];
     const said = this.everyday[code] ?? this.data.everyday[code];
     return {
       ...(reviewing && { reviewing }), ...(scope && { place: scope.place }), ...(said && { short: said.short }),
       ...(scope?.place === 'cong-chung' && { placeNote: scope.basis.quote }),
+      ...(scope?.at && { receiver: scope.at.name }), ...(departments && { departments: this.local(code, departments) }),
     };
   }
 
@@ -260,87 +296,108 @@ export class WardLayer {
   private keywords(query: string, skip: number) {
     const total = this.rows.length, scores = new Float64Array(total);
     let mass = 0;
-    const hit = new Map<number, number>();
+    const hit = new Float64Array(total);
     for (const t of new Set(terms(query))) {
       const list = this.postings.get(t);
       const idf = Math.log(1 + (total - (list?.length ?? 0) + .5) / ((list?.length ?? 0) + .5));
-      if (!t.includes('_')) mass += idf;
+      const single = !t.includes('_');
+      if (single) mass += idf;
       for (const [i, n] of list ?? []) {
         if (i === skip) continue;
         scores[i] += idf * n * 2.2 / (n + 1.2 * (.25 + .75 * this.lengths[i] / this.average));
-        if (!t.includes('_') && !this.rows[i].code.startsWith(EVENT)) hit.set(i, (hit.get(i) ?? 0) + idf);
+        if (single && !this.whole[i]) hit[i] += idf;
       }
     }
-    return { scores, coverage: mass ? Math.max(0, ...hit.values()) / mass : 0 };
+    return { scores, coverage: mass ? hit.reduce((a, b) => Math.max(a, b), 0) / mass : 0 };
   }
 
   /** Điểm của thủ tục là câu giống nhất, cộng nhẹ hai câu kế tiếp cùng thủ tục. */
-  private group(scores: Float64Array, skip: number): Hit[] {
-    const best = new Map<string, number[]>();
-    this.rows.forEach(({ code }, i) => {
-      if (i === skip || scores[i] <= 0) return;
-      const list = best.get(code) ?? [];
-      list.push(scores[i]);
-      best.set(code, list);
-    });
-    return [...best].map(([code, list]) => {
-      const [a, b = 0, c = 0] = list.sort((x, y) => y - x);
-      return { code, score: a + .15 * b + .07 * c, best: a };
+  private group(scores: Float64Array, skip: number, abroad: number): Hit[] {
+    const size = this.owners.length, first = new Float64Array(size), second = new Float64Array(size), third = new Float64Array(size);
+    for (let i = 0; i < scores.length; i++) {
+      const v = scores[i], at = this.owner[i];
+      if (i === skip || v <= third[at]) continue;
+      if (v > first[at]) { third[at] = second[at]; second[at] = first[at]; first[at] = v; }
+      else if (v > second[at]) { third[at] = second[at]; second[at] = v; }
+      else third[at] = v;
+    }
+    return this.owners.flatMap((code, at) => {
+      const best = first[at], score = best + .15 * second[at] + .07 * third[at];
+      return best > 0 ? [{ code, score: this.abroad.has(code) ? score * abroad : score, best }] : [];
     }).sort((x, y) => y.score - x.score);
   }
 
   /** Điểm thô theo từ khoá và theo nghĩa; `skip` bỏ một câu khỏi chỉ mục khi đo. */
   signals(query: string, vector?: Int8Array, skip = -1) {
-    const { scores, coverage } = this.keywords(query, skip);
+    const { scores, coverage } = this.keywords(query, skip), said = plain(query), home = !/\bnuoc ngoai\b/.test(said) && !foreigner(said) && !overseas(said);
     let similarity = 0, meaning: Hit[] = [];
     if (vector && this.vectors) {
       const { data, norms } = this.vectors, size = length(vector), near = new Float64Array(this.rows.length);
       for (let i = 0; i < near.length; i++) {
         let dot = 0;
-        for (let j = 0, k = i * DIMENSION; j < DIMENSION; j++, k++) dot += vector[j] * data[k];
+        for (let j = 0, k = i * DIMENSION; j < DIMENSION; j += 4, k += 4) {
+          dot += vector[j] * data[k] + vector[j + 1] * data[k + 1] + vector[j + 2] * data[k + 2] + vector[j + 3] * data[k + 3];
+        }
         near[i] = dot / (size * norms[i]);
-        if (i !== skip && near[i] > similarity && !this.rows[i].code.startsWith(EVENT)) similarity = near[i];
+        if (i !== skip && near[i] > similarity && !this.whole[i]) similarity = near[i];
       }
-      meaning = this.group(near, skip);
+      meaning = this.group(near, skip, home ? .92 : 1);
     }
-    const words = this.group(scores, skip), procedure = (h: Hit) => !h.code.startsWith(EVENT);
+    const words = this.group(scores, skip, home ? .6 : 1), procedure = (h: Hit) => !h.code.startsWith(EVENT);
     return {
       words: words.filter(procedure), meaning: meaning.filter(procedure), similarity, coverage,
-      event: meaning.find(h => !procedure(h)),
+      event: meaning.find(h => !procedure(h)), wordsEvent: words.find(h => !procedure(h)),
     };
   }
 
-  /** Trộn các bảng xếp hạng theo thứ hạng (RRF). `intent` là mã do từ điển tình huống nhận ra. */
-  fuse({ words, meaning, similarity, coverage }: Signals, intent: string[] = [], tuning = TUNING) {
+  /** Trộn các bảng xếp hạng theo thứ hạng (RRF). `intent` là mã do từ điển tình huống nhận ra; `broad` là mẫu câu rộng nên nhẹ hơn. */
+  fuse({ words, meaning, similarity, coverage }: Signals, intent: string[] = [], tuning = TUNING, broad = false) {
     const merged = new Map<string, number>();
     const add = (codes: string[], weight: number) => codes.slice(0, 60)
       .forEach((code, i) => merged.set(code, (merged.get(code) ?? 0) + weight / (tuning.base + i)));
     add(words.map(h => h.code), tuning.words);
     add(meaning.map(h => h.code), tuning.meaning);
-    add(intent, tuning.intent);
-    // Không có mô hình thì thủ tục do từ điển tình huống nhận ra luôn được giữ.
-    const related = new Set([...(similarity ? [] : intent), ...[
+    add(intent, broad ? tuning.broad : tuning.intent);
+    // Thủ tục do từ điển tình huống nhận ra luôn được giữ, trừ mẫu câu rộng khi đã có mô hình.
+    const related = new Set([...(!similarity ? intent : broad ? [] : intent.slice(0, 1)), ...[
       ...meaning.filter(h => h.best >= similarity - tuning.gap),
       ...(similarity ? words.slice(0, 1) : words.filter(h => h.best >= words[0].best * tuning.share)),
     ].map(h => h.code)]);
     const ordered = [...merged].filter(([code]) => related.has(code)).sort((a, b) => b[1] - a[1]);
     const codes = ordered.filter(([, score]) => score >= ordered[0][1] * tuning.keep).slice(0, tuning.limit).map(([code]) => code);
+    // Tình huống nhận ra rõ thì thủ tục đó luôn ở trong ba dòng đầu.
+    if (similarity && intent.length && !broad && !codes.slice(0, 3).includes(intent[0])) {
+      const at = codes.indexOf(intent[0]);
+      if (at >= 0) codes.splice(at, 1);
+      codes.splice(2, 0, intent[0]);
+    }
     const [value, sure, near] = similarity ? [similarity, tuning.sure, tuning.near] : [coverage, tuning.wordsSure, tuning.wordsNear];
-    // Từ điển tình huống chỉ nâng mức khi câu hỏi đã gần đúng.
-    const match: Match = !codes.length || value < near ? 'none' : value >= sure || (similarity && intent.includes(codes[0])) ? 'sure' : 'near';
+    // Có mô hình thì từ điển tình huống chỉ nâng mức khi câu hỏi đã gần đúng; không có mô hình thì được coi là gần đúng.
+    const known = !similarity && intent.includes(codes[0]);
+    const match: Match = !codes.length || value < near && !known ? 'none' : value >= sure || (similarity && intent.includes(codes[0])) ? 'sure' : 'near';
     return { codes, match };
   }
 
   /** Câu hỏi về cả một việc, không phải một thủ tục: gần câu mẫu của việc đó hơn mọi thủ tục. */
-  eventFor(query: string, { event, similarity }: Signals, tuning = TUNING) {
-    const said = fold(query), named = this.events.find(e => [e.title, ...e.say].some(text => fold(text) === said));
+  eventFor(query: string, { event, similarity, words, wordsEvent }: Signals, tuning = TUNING) {
+    const said = plain(query), named = this.events.find(e => [e.title, ...e.say].some(text => plain(text) === said));
     if (named) return { ...named, whole: true };
-    const found = event && event.best >= tuning.sure && event.best >= similarity - tuning.event && this.events.find(e => EVENT + e.id === event.code);
-    return found ? { ...found, whole: event.best >= similarity + tuning.whole } : undefined;
+    // Câu dài đã kể rõ hoàn cảnh thì không hỏi lại.
+    const long = terms(query).filter(t => !t.includes('_')).length > tuning.askWords;
+    const allowed = (hit: Hit) => this.events.find(e => EVENT + e.id === hit.code && !(e.ask && long));
+    // Không có mô hình: câu của việc đó phải khớp từ khoá hơn hẳn mọi thủ tục.
+    if (!similarity) {
+      const near = wordsEvent && wordsEvent.best >= tuning.eventWords * (words[0]?.best ?? 0) && allowed(wordsEvent);
+      return near ? { ...near, whole: !near.group } : undefined;
+    }
+    const found = event && event.best >= tuning.sure && event.best >= similarity - tuning.event && allowed(event);
+    const whole = Boolean(event && event.best >= similarity + tuning.whole);
+    return found && (whole || !found.ask) ? { ...found, whole } : undefined;
   }
 
-  rank(query: string, vector?: Int8Array, intent: string[] = []) {
-    const signals = this.signals(query, vector);
-    return { ...this.fuse(signals, intent.map(code => this.current(code))), event: this.eventFor(query, signals) };
+  /** `said` là câu đã dùng để tạo véc-tơ; véc-tơ của câu không dấu không đáng tin nên bỏ. */
+  rank(query: string, vector?: Int8Array, intent: string[] = [], said = query, broad = false) {
+    const signals = this.signals(query, bare(said) ? undefined : vector);
+    return { ...this.fuse(signals, intent.map(code => this.current(code)), TUNING, broad), event: this.eventFor(query, signals) };
   }
 }
