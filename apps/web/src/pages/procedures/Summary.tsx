@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { external, placeNames, type Answer, type Basis, type Procedure, type Updating } from './types';
+import { external, where, type Answer, type Basis, type Procedure, type Updating } from './types';
 
 const ways: Record<string, string> = { 'Trực tiếp': 'trực tiếp', 'Trực tuyến': 'trực tuyến', 'Qua bưu chính': 'qua bưu chính' };
 const join = (list: string[], word = 'hoặc') => list.length > 1 ? list.slice(0, -1).join(', ') + ' ' + word + ' ' + list.at(-1) : list[0] ?? '';
@@ -52,7 +52,7 @@ export function Summary({ item, papers }: { item: Procedure; papers: ReactNode }
       {due.note && <p className="ps-note">{due.note}</p>}</div></div>}
     <dl className="ps-grid">
       <Part title="Nộp ở đâu" updating={updating.includes('place')}>
-        <p><b>{(place && placeNames[place]) || item.departments.slice(0, 2).join(', ') || item.issuer}</b></p>
+        <p><b>{where(item)}</b></p>
         {placeNote && <p className="ps-note">{placeNote}</p>}
         {!!channels.length && place !== 'truc-tuyen' && <p className="ps-note">Nộp {join(channels.map(c => ways[c] ?? c))}.</p>}
         {(channels.includes('Trực tuyến') || place === 'truc-tuyen') && <a href={item.url} {...external}>Nộp trực tuyến <ArrowUpRight size={14}/></a>}

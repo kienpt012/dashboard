@@ -41,7 +41,7 @@ export async function getTemplate(d: Declaration, code: string, signal: AbortSig
 
 /** Mẫu ánh xạ bằng mã là tệp tĩnh nên phải hỏi trạng thái ngay trước khi điền. */
 export async function checkMapped(id: string, code: string, signal: AbortSignal) {
-  const list: Listing[] = await (await read('for/' + encodeURIComponent(code), signal)).json();
+  const list: Listing[] = await (await read('for/' + encodeURIComponent(code) + '?word=' + encodeURIComponent(id), signal)).json();
   const reason = list.find(entry => entry.mapped && entry.id === id)?.reason;
   if (reason) throw new FormError(stopped(reason), true);
 }

@@ -5,7 +5,6 @@ import { Link, useBlocker } from 'react-router-dom';
 import { useApi } from '@/hooks/useApi';
 import { errorText } from '@/lib/api';
 import { BASE, date, external, type Detail, type Procedure } from './types';
-import { BackupDialog } from './BackupDialog';
 import type { Restored, Snapshot } from './forms/backup';
 import { statusTitle } from './forms/paperEvidence';
 import { GroupPicker } from './GroupPicker';
@@ -16,9 +15,9 @@ import { CaseChoice, Papers, ReviewPanel } from './Dossier';
 import { amend, caseName, caseCount, listing, planFor, situational, type Dossier, type Channel, type Row, type RecordState } from './forms/dossier';
 import { hasOfficialForm, type Values } from './forms/model';
 import { useDeclarations } from './forms/useDeclarations';
-export { LawView } from './reader/LawReader';
 
 const ProcedureForm = lazy(() => import('./forms').then(m => ({ default: m.ProcedureForm })));
+const BackupDialog = lazy(() => import('./BackupDialog').then(m => ({ default: m.BackupDialog })));
 
 function Steps({ detail }: { detail: Detail }) {
   return <>
@@ -305,7 +304,7 @@ function Workspace({ item, initial, activate, onDirty, search }: { item: Procedu
       </div>
     </div>}
     {!editing && <ReportError code={code}/>}
-    {snapshot && <BackupDialog snapshot={snapshot} close={() => setSnapshot(undefined)}/>}
+    {snapshot && <Suspense><BackupDialog snapshot={snapshot} close={() => setSnapshot(undefined)}/></Suspense>}
     {!!confirm && <Modal title="Xác nhận thay đổi" open okText="Tiếp tục" cancelText="Giữ nguyên" okButtonProps={{ danger: true }}
       onCancel={() => setConfirm(undefined)} onOk={() => { confirm.apply(); setConfirm(undefined); }}><p>{confirm.message}</p></Modal>}
   </article>;

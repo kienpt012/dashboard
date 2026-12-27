@@ -4,6 +4,8 @@ import { Loading, PageSkeleton } from '@/components/States';
 import { ADMINS, ALL, APPROVERS, IMPORTERS, LEADERSHIP, SUPERVISORS, WORKING } from '@/lib/roles';
 import type { Role } from '@/types/auth';
 import { RequireAuth, RequireRole } from './guards';
+// Người dân vào thẳng trang này bằng điện thoại: nạp cùng gói chính để bớt một lượt chờ mạng.
+import Procedures from '@/pages/procedures/Procedures';
 
 const AdminLayout = lazy(() => import('./layout/AdminLayout'));
 const Login = lazy(() => import('@/pages/auth/Login'));
@@ -43,7 +45,7 @@ const pages = {
   WorkApps: lazy(() => import('@/pages/system/WorkApps')),
   ProcedureReview: lazy(() => import('@/pages/procedure-review/ProcedureReview')),
   PublicHome: lazy(() => import('@/pages/public/PublicHome')),
-  Procedures: lazy(() => import('@/pages/procedures/Procedures')),
+  Procedures,
   PhoneScan: lazy(() => import('@/pages/procedures/identity').then(m => ({ default: m.PhoneScanPage }))),
   FeedbackPublic: lazy(() => import('@/pages/public/FeedbackPublic')),
   PublishedFeedback: lazy(() => import('@/pages/public/PublishedFeedback')),

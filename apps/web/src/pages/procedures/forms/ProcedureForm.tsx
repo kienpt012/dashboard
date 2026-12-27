@@ -1,6 +1,6 @@
 import { Alert, Button, Checkbox, Input, Modal } from 'antd';
 import { Download, ExternalLink, FileCheck2, LockKeyhole, Printer, Trash2, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
 import { createPortal } from 'react-dom';
 import { IdentityScan } from '../identity';
 import { FormError } from './declarations';
@@ -25,14 +25,22 @@ type Props = {
   discard: () => void;
 };
 
+type BoxProps = ComponentProps<typeof Input> & { 'data-field': string; long: boolean; put: (key: string, value: string) => void };
+/** Mỗi lần gõ chỉ vẽ lại ô đang gõ; tờ khai dài có hơn trăm ô. */
+const TextBox = memo(function TextBox({ long, put, ...props }: BoxProps) {
+  const onChange = (e: { target: { value: string } }) => put(props['data-field'], e.target.value);
+  return long ? <Input.TextArea {...props as ComponentProps<typeof Input.TextArea>} rows={3} onChange={onChange}/> : <Input {...props} onChange={onChange}/>;
+});
+
 export function ProcedureForm(props: Props) {
   const [session, setSession] = useState(0);
   const [message, setMessage] = useState('');
+  const quiet = useCallback(() => setMessage(''), []);
   return <div className="procedure-form">
     {message && <div role="status">{message}</div>}
     <FormSession {...props} key={session} initial={session ? undefined : props.initial}
       onClear={() => { props.discard(); setSession(n => n + 1); setMessage('Đã xóa dữ liệu tờ khai.'); }}
-      onEdit={() => setMessage('')} />
+      onEdit={quiet} />
   </div>;
 }
 
@@ -93,6 +101,13 @@ function FormSession({ declaration, locked, recheck, code, title, sourceUrl, ini
     onEdit();
     setNotice('');
   }
+
+  const put = useCallback((key: string, value: string) => {
+    setConfirmed(false);
+    setValues(old => editor.change(old, key, value));
+    onEdit();
+    setNotice('');
+  }, [editor, onEdit]);
 
   function openReview() {
     setTried(true);
@@ -210,8 +225,7 @@ function FormSession({ declaration, locked, recheck, code, title, sourceUrl, ini
     const text = issue || hint;
     const common = {
       value, 'data-field': key, 'aria-invalid': !!issue, 'aria-label': label, 'aria-required': f.needed,
-      'aria-describedby': text ? 'pf-note-' + key : undefined,
-      onChange: (e: { target: { value: string } }) => change(editor.change(v, key, e.target.value)),
+      'aria-describedby': text ? 'pf-note-' + key : undefined, autoComplete: 'off',
     };
     if (f.partial || kind === 'month') {
       const Box = f.partial ? PartialDate : MonthYear;
@@ -220,11 +234,11 @@ function FormSession({ declaration, locked, recheck, code, title, sourceUrl, ini
     const numeric = kind === 'id' || kind === 'count' || kind === 'money' || kind === 'year';
     return <label key={key} className={f.wide ? 'pf-wide' : undefined}>
       <span>{label}</span>
-      {choices ? <select {...common} autoComplete="off">
+      {choices ? <select {...common} onChange={e => put(key, e.target.value)}>
         <option value="">Chọn</option>
         {choices.map(c => <option key={c}>{c}</option>)}
-      </select> : kind === 'long' ? <Input.TextArea {...common} autoComplete="off" maxLength={1000} rows={3} spellCheck={false} /> :
-        <Input {...common} autoComplete="off" spellCheck={false}
+      </select> : kind === 'long' ? <TextBox {...common} long put={put} maxLength={1000} spellCheck={false} /> :
+        <TextBox {...common} long={false} put={put} spellCheck={false}
           type={kind === 'date' || kind === 'time' ? kind : 'text'} max={kind === 'date' && !f.allowFuture ? today() : undefined}
           inputMode={numeric ? 'numeric' : kind === 'phone' || key === 'phone' ? 'tel' : kind === 'email' || key === 'email' ? 'email' : 'text'}
           maxLength={kind === 'id' ? 12 : kind === 'year' ? 4 : 600} />}

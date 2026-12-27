@@ -49,8 +49,9 @@ export function until(value?: string | null) {
 
 export const msUntil = (value?: string | null) => (value ? dayjs(value).diff(dayjs()) : Number.POSITIVE_INFINITY);
 
+/** Năm hiện tại ở Việt Nam. Không đi qua bảng múi giờ vì chân trang công khai gọi ngay lúc mở, máy yếu chậm thấy rõ. */
 export function currentYear() {
-  return vn().year();
+  return new Date(Date.now() + 7 * 3600_000).getUTCFullYear();
 }
 
 export function fileSize(bytes?: number | null) {

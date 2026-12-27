@@ -141,7 +141,7 @@ test('mẫu có sẵn bị khoá thì dòng tờ khai ngừng điền, nội dun
   // Tải Word hỏi trạng thái trước, bị khoá thì không lấy tệp mẫu.
   calls.length = 0;
   await assert.rejects(mappedEditor(item.code, item.name, undefined).word({}, signal), (error: unknown) => error instanceof FormError && error.closed && error.message === reason + advice);
-  assert.deepEqual(calls.map(c => c.path), ['for/1.001193']);
+  assert.deepEqual(calls.map(c => c.path), ['for/1.001193?word=ht-1']);
   routes['for/1.001193'] = json([]);
   await checkMapped('ht-1', '1.001193', signal);
   delete routes['for/1.001193'];
