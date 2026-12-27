@@ -265,11 +265,13 @@ async function exercise(width) {
       await visit('1.001193');
       await button('Điền tờ khai').first().click();
       await field('applicantName').fill('NGƯỜI THỬ');
+      await page.evaluate(() => sessionStorage.setItem('trang-khac', 'NGƯỜI THỬ'));
       if (leave === 'button') await button('Xong, người tiếp theo').click();
       else await page.evaluate(() => { const time = Date.now(); Date.now = () => time + 181000; });
       await page.locator('.pc-row').first().waitFor();
       assert.equal(await page.locator('.procedure-form').count(), 0);
       assert.equal(new URL(page.url()).search, '');
+      assert.deepEqual(await page.evaluate(() => Object.keys(sessionStorage)), ['ioc_tai_quay']);
       await layout();
     }
     assert.equal(asked, 0);

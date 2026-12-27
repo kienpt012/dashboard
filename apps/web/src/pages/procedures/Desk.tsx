@@ -23,9 +23,13 @@ export const idleLimit = () => readDesk() ? IDLE.desk : IDLE.own;
 
 let over = false;
 export const sessionOver = () => over;
-/** Tải lại trang để bỏ mọi dữ liệu đang giữ trong bộ nhớ, không hỏi lại. */
+/** Tải lại trang để bỏ mọi dữ liệu đang giữ trong bộ nhớ, xóa cả phần các trang khác giữ trong thẻ trình duyệt, không hỏi lại. */
 function endSession(target = '/thu-tuc') {
   over = true;
+  try {
+    sessionStorage.clear();
+    sessionStorage.setItem(KEY, '1');
+  } catch { /* Trình duyệt chặn bộ nhớ thì không có gì được giữ lại. */ }
   location.replace(target);
 }
 

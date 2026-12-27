@@ -317,7 +317,7 @@ liệu bằng tay, quay lại một bản công bố, ghi chú số văn bản t
   người dân chọn "Tôi làm thay người khác".
 - **Trang việc cần làm** `/thu-tuc?viec=<mã>`: các bước theo thứ tự, mỗi bước một nơi nộp.
 - **Chế độ tại quầy** `/thu-tuc?quay=1` (`Desk.tsx`): chữ lớn, thanh `Xong, người tiếp theo` ở cuối màn hình. Kết thúc phiên hoặc 3 phút không
-  thao tác thì tải lại trang để bỏ mọi dữ liệu trong bộ nhớ. Máy riêng của người dân giữ hồ sơ 30 phút.
+  thao tác thì tải lại trang để bỏ mọi dữ liệu trong bộ nhớ và xoá `sessionStorage` của thẻ, kể cả phần của trang khác. Máy riêng của người dân giữ hồ sơ 30 phút.
 - **Phiếu hướng dẫn** in từ trang thủ tục: nơi nộp, hạn, lệ phí, giấy tờ của trường hợp đã chọn, mã QR về trang thủ tục; không có dữ liệu cá nhân.
   Liên kết dùng mã thủ tục (`/thu-tuc?ho-so=1.001193`) vì Cổng đổi định danh mỗi lần công bố lại. Trang khác dẫn sang một thủ tục cũng dùng dạng này.
 - **Rà soát thủ tục** `/admin/ra-soat-thu-tuc` (nội bộ, mã ND-03), thẻ chọn bằng `?muc=`: việc cần rà theo hạn (`id` mở một việc) và
