@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Chạy qua stop-ioc.cmd ở thư mục gốc. Mặc định dừng hết, không hỏi lại:
-    1. Container web, API và PostgreSQL của IOC (không xoá volume dữ liệu).
+    1. Các container IOC, gồm dịch vụ hỏi đáp nếu có (không xoá volume dữ liệu).
     2. Tiến trình chạy từ thư mục dự án và các worktree của nó: máy chủ dev, Vite,
        kiểm thử, Prisma, trình duyệt chụp màn hình, script Python; Word chạy ngầm còn sót
        lại của bước xuất PDF hướng dẫn. Word đang mở cửa sổ không bị đụng tới.
@@ -58,7 +58,6 @@ $env:Path = @(
 $composeRoot = $repoRoot
 $envPath = Join-Path $repoRoot '.env'
 $ollamaUrl = 'http://127.0.0.1:11434'
-$ollamaModels = @('qwen3:4b-instruct-2507-q4_K_M', 'bge-m3:latest')
 # API dev, Vite dev và Vite preview khi chạy ngoài Docker.
 $devPorts = @(3100, 5173, 4173)
 # com.docker.service là dịch vụ quyền SYSTEM, chỉ nằm chờ nên không tính là còn chạy.
@@ -190,7 +189,7 @@ function Test-IocProjectText([string]$Text, [string[]]$Roots) {
 # mang tên thư mục dự án; nhận ra chúng qua thư mục đang đứng. Chỉ xét khi dòng lệnh trỏ vào
 # mã nguồn, để tiến trình của công cụ khác tình cờ mở ở thư mục này không bị dừng nhầm.
 $relativeExecutables = @('node.exe', 'python.exe', 'pythonw.exe', 'py.exe', 'esbuild.exe')
-$relativePattern = '(^|[\s"''=\\])(\.\\)?(apps|scripts|docs|deploy|dist|src|test|prisma|node_modules)\\\S'
+$relativePattern = '(^|[\s"''=\\])(\.\\)?(apps|scripts|services|docs|deploy|dist|src|test|prisma|node_modules)\\\S'
 $workingFolderSource = @'
 using System; using System.Runtime.InteropServices; using System.Text;
 public static class IocWorkingFolder {
@@ -278,7 +277,7 @@ function Format-IocProcessGroups($Processes) {
 }
 
 function Stop-IocContainers {
-  Write-Step 'Dừng web, API và PostgreSQL của IOC'
+  Write-Step 'Dừng web, API, PostgreSQL và các dịch vụ tùy chọn của IOC'
 
   if (-not (Test-DockerEngine)) {
     if (@(Get-DockerDesktopProcesses).Count -gt 0) {
@@ -291,7 +290,7 @@ function Stop-IocContainers {
 
   # PostgreSQL dừng nhanh khi nhận tín hiệu dừng (image đặt STOPSIGNAL SIGINT); 20 giây là
   # đủ để ghi xong dữ liệu mà không bắt người dùng chờ lâu.
-  $code = if (Test-Path -LiteralPath $envPath) { Invoke-IocCompose $composeRoot @('stop', '--timeout', '20') } else { 1 }
+  $code = if (Test-Path -LiteralPath $envPath) { Invoke-IocCompose $composeRoot @('--profile', '*', 'stop', '--timeout', '20') } else { 1 }
   if ($code -ne 0) {
     # Compose không đọc được cấu hình (thường do .env bị xoá). Dừng thẳng theo nhãn dự
     # án. KHÔNG dùng "compose down": xoá container sẽ mất luôn bản cấu hình duy nhất
@@ -365,8 +364,9 @@ function Stop-OllamaRuntime {
   $running = @(Get-OllamaProcesses).Count -gt 0
   $ollama = Get-Command ollama.exe -ErrorAction SilentlyContinue
   if ($ollama -and (Test-IocEndpoint "$ollamaUrl/api/version" 2)) {
-    foreach ($model in $ollamaModels) {
-      $null = Invoke-IocNative $ollama.Source @('stop', $model)
+    $models = Get-IocModels (Read-IocDotEnv $envPath) -IncludeChatbot
+    foreach ($model in $models) {
+      $null = Invoke-IocNative $ollama.Source @('stop', $model.Name)
     }
   }
 

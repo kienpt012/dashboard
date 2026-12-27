@@ -76,11 +76,6 @@ $envPath = Join-Path $repoRoot '.env'
 $envTemplatePath = Join-Path $repoRoot '.env.example'
 $ollamaUrl = 'http://127.0.0.1:11434'
 $dockerDownloadUrl = 'https://www.docker.com/products/docker-desktop/'
-$requiredModels = @(
-  [pscustomobject]@{ Name = 'qwen3:4b-instruct-2507-q4_K_M'; Size = '2,5 GB'; Purpose = 'trích xuất chỉ tiêu và Copilot' },
-  [pscustomobject]@{ Name = 'bge-m3:latest'; Size = '1,2 GB'; Purpose = 'tìm kiếm ngữ nghĩa' }
-)
-
 # Mã thoát: 0 = sẵn sàng, 1 = lỗi, 2 = cần người dùng làm một bước rồi chạy lại.
 $script:exitCode = 0
 $script:aiState = 'chưa kiểm tra'
@@ -1132,17 +1127,26 @@ function ConvertTo-ModelName([string]$Name) {
   return "${Name}:latest"
 }
 
-function Get-MissingModels {
+function Test-IocChatbotData($Settings) {
+  $url = Get-IocSetting $Settings 'CHATBOT_API_URL' 'http://chatbot:8001'
+  if ($url.TrimEnd('/') -ne 'http://chatbot:8001') { return $false }
+  $data = Get-IocSetting $Settings 'TTHC_DATA_DIR' './services/tthc-chatbot'
+  try {
+    if (-not [IO.Path]::IsPathRooted($data)) { $data = Join-Path $repoRoot $data }
+    # Hai kho độc lập. Vẫn cho phép dùng riêng phần phân loại phản ánh.
+    foreach ($folder in @('huong_dan_thu_tuc\chroma_db', 'huong_dan_thu_tuc\data', 'phan_anh\data', 'phan_anh\chroma_phan_anh')) {
+      $path = Join-Path $data $folder
+      if ((Test-Path -LiteralPath $path -PathType Container) -and
+          (Get-ChildItem -LiteralPath $path -File -ErrorAction Stop | Select-Object -First 1)) { return $true }
+    }
+  } catch { return $false }
+  return $false
+}
+
+function Get-MissingModels($Models) {
   $tags = Invoke-RestMethod -Uri "$ollamaUrl/api/tags" -TimeoutSec 10 -UseBasicParsing
   $installed = @($tags.models | ForEach-Object { ConvertTo-ModelName ([string]$_.name) })
-  $chatbotModel = $env:QWEN_MODEL_NAME
-  if (-not $chatbotModel) {
-    $chatbotModel = Get-IocSetting (Read-IocDotEnv $envPath) 'QWEN_MODEL_NAME' 'qwen3.5:4b'
-  }
-  $models = $requiredModels + @(
-    [pscustomobject]@{ Name = $chatbotModel; Size = 'tùy model'; Purpose = 'chatbot và phân loại phản ánh' }
-  )
-  return @($models | Where-Object { (ConvertTo-ModelName $_.Name) -notin $installed })
+  return @($Models | Where-Object { (ConvertTo-ModelName $_.Name) -notin $installed })
 }
 
 function Start-Ollama {
@@ -1230,7 +1234,9 @@ function Start-OllamaCore {
   }
   Write-Ok 'Ollama đang chạy'
 
-  $missing = @(Get-MissingModels)
+  $settings = Read-IocDotEnv $envPath
+  $requiredModels = @(Get-IocModels $settings -IncludeChatbot:(Test-IocChatbotData $settings))
+  $missing = @(Get-MissingModels $requiredModels)
   if ($missing.Count -eq 0) {
     Write-Ok "Đủ model: $(($requiredModels | ForEach-Object { $_.Name }) -join ', ')"
     $script:aiState = 'sẵn sàng'
@@ -1238,9 +1244,14 @@ function Start-OllamaCore {
   }
 
   foreach ($model in $missing) {
-    Write-Caution "Thiếu model $($model.Name) ($($model.Size), dùng cho $($model.Purpose))"
+    Write-Caution "Thiếu mô hình $($model.Name) dùng cho $($model.Purpose)."
   }
-  if ($CheckOnly -or $SkipModelPull) {
+  # Mô hình trích xuất của đơn vị được cài cục bộ, không có trên kho công cộng.
+  $downloadable = @($missing | Where-Object { $_.Name -ne 'qwen3:4b_chitieu' })
+  if ($downloadable.Count -lt $missing.Count) {
+    Write-Note 'Cần nạp qwen3:4b_chitieu từ bộ mô hình của đơn vị hoặc đặt OLLAMA_EXTRACT_MODEL.'
+  }
+  if ($CheckOnly -or $SkipModelPull -or $downloadable.Count -eq 0) {
     $script:aiState = "thiếu model: $(($missing | ForEach-Object { $_.Name }) -join ', ')"
     return
   }
@@ -1249,7 +1260,7 @@ function Start-OllamaCore {
     return
   }
 
-  foreach ($model in $missing) {
+  foreach ($model in $downloadable) {
     Write-Note "Đang tải $($model.Name)..."
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
@@ -1264,7 +1275,7 @@ function Start-OllamaCore {
     }
   }
 
-  $stillMissing = @(Get-MissingModels)
+  $stillMissing = @(Get-MissingModels $requiredModels)
   if ($stillMissing.Count -eq 0) {
     Write-Ok 'Đã tải xong model'
     $script:aiState = 'sẵn sàng'
@@ -1322,12 +1333,17 @@ function Start-IocStack {
     throw 'File docker-compose.yml hoặc .env không hợp lệ.'
   }
 
+  $profiles = (Get-IocSetting (Read-IocDotEnv $envPath) 'COMPOSE_PROFILES' '') -split '\s*,\s*'
+  $services = @('postgres', 'api', 'web')
+  foreach ($profile in @('ocr', 'backup')) {
+    if ($profiles -contains $profile -or $profiles -contains '*') { $services += $profile }
+  }
   if ($SkipBuild -and -not $script:codeUpdated) {
     Write-Note 'Dùng image đã build từ lần trước (-SkipBuild).'
-    $code = Invoke-IocCompose $repoRoot @('up', '--detach', 'postgres', 'api', 'web')
+    $code = Invoke-IocCompose $repoRoot (@('up', '--detach') + $services)
   } else {
     Write-Note 'Lần build đầu tiên có thể mất 5–10 phút; các lần sau nhanh hơn nhiều nhờ bộ nhớ đệm.'
-    $code = Invoke-IocCompose $repoRoot @('up', '--detach', '--build', 'postgres', 'api', 'web')
+    $code = Invoke-IocCompose $repoRoot (@('up', '--detach', '--build') + $services)
   }
 
   if ($code -ne 0) {
@@ -1566,15 +1582,20 @@ function Test-ContainerDependencies {
 
 function Start-TthcChatbot {
   if ($NoAI) { return }
-  Write-Step 'Khởi động chatbot thủ tục hành chính'
+  if (-not (Test-IocChatbotData (Read-IocDotEnv $envPath))) {
+    Write-Note 'Bỏ qua dịch vụ hỏi đáp cục bộ. Kiểm tra TTHC_DATA_DIR nếu cần.'
+    return
+  }
+  Write-Step 'Khởi động dịch vụ hỏi đáp và phân loại phản ánh'
   $composeArgs = @('up', '--detach', '--no-deps')
   if (-not $SkipBuild -or $script:codeUpdated) { $composeArgs += '--build' }
   $composeArgs += 'chatbot'
-  if ((Invoke-IocCompose $repoRoot $composeArgs) -ne 0) {
-    Write-Caution 'Không khởi động được chatbot. Xem lỗi Docker Compose ở trên.'
+  try { $result = Invoke-IocCompose $repoRoot $composeArgs } catch { $result = 1 }
+  if ($result -ne 0) {
+    Write-Caution 'Dịch vụ hỏi đáp chưa sẵn sàng. IOC vẫn hoạt động.'
     return
   }
-  Write-Note 'Chatbot đang nạp dữ liệu và mô hình. Xem nhật ký bằng docker compose logs chatbot.'
+  Write-Note 'Đang nạp dữ liệu và mô hình. Xem nhật ký bằng ioc.cmd logs chatbot.'
 }
 
 function Show-Summary {

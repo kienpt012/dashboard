@@ -188,6 +188,22 @@ function Get-IocSetting($Settings, [string]$Key, [string]$Default) {
 }
 
 # ---------------------------------------------------------------------------
+#  Mô hình dùng chung cho trình khởi động và trình dừng
+# ---------------------------------------------------------------------------
+
+function Get-IocModels($Settings, [switch]$IncludeChatbot) {
+  $models = @(
+    [pscustomobject]@{ Name = Get-IocSetting $Settings 'OLLAMA_EXTRACT_MODEL' 'qwen3:4b_chitieu'; Purpose = 'bóc tách chỉ tiêu' },
+    [pscustomobject]@{ Name = Get-IocSetting $Settings 'OLLAMA_CHAT_MODEL' 'qwen3:4b-instruct-2507-q4_K_M'; Purpose = 'điều hành' },
+    [pscustomobject]@{ Name = Get-IocSetting $Settings 'OLLAMA_EMBED_MODEL' 'bge-m3'; Purpose = 'tìm kiếm ngữ nghĩa' }
+  )
+  if ($IncludeChatbot) {
+    $models += [pscustomobject]@{ Name = Get-IocSetting $Settings 'QWEN_MODEL_NAME' 'qwen3.5:4b'; Purpose = 'hỏi đáp và phân loại phản ánh' }
+  }
+  return $models | Sort-Object -Property Name -Unique
+}
+
+# ---------------------------------------------------------------------------
 #  Bí mật ngẫu nhiên
 #
 #  Dùng bộ sinh số ngẫu nhiên mật mã học và loại bỏ mẫu lệch để mọi ký tự có xác

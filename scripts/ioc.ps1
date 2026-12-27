@@ -11,8 +11,8 @@
     ioc.cmd status                    Trạng thái chi tiết, có kiểm tra bản mới trên GitHub
     ioc.cmd start [-SkipBuild] [-NoUpdate] [-NoAI] [-NoBrowser]
     ioc.cmd stop [-KeepDocker] [-KeepAI] [-NoAutostart] [-CheckOnly]
-    ioc.cmd restart [api|web|db]      Khởi động lại một dịch vụ hoặc cả hệ thống
-    ioc.cmd logs [api|web|db] [-Lines 200] [-Follow]
+    ioc.cmd restart [api|web|db|chatbot]      Khởi động lại một dịch vụ hoặc cả hệ thống
+    ioc.cmd logs [api|web|db|chatbot] [-Lines 200] [-Follow]
     ioc.cmd backup                    Sao lưu cơ sở dữ liệu vào thư mục backups
     ioc.cmd backups                   Danh sách bản sao lưu
     ioc.cmd restore [tệp] [-Yes]      Khôi phục cơ sở dữ liệu từ một bản sao lưu
@@ -66,7 +66,8 @@ $backupDir = Join-Path $repoRoot 'backups'
 $opsLogPath = Join-Path $backupDir 'nhat-ky-van-hanh.log'
 $migrationsDir = Join-Path $repoRoot 'apps\api\prisma\migrations'
 $migrationsGitPath = 'apps/api/prisma/migrations'
-$serviceNames = [ordered]@{ postgres = 'Cơ sở dữ liệu'; api = 'API'; web = 'Web' }
+$coreServices = @('postgres', 'api', 'web')
+$serviceNames = [ordered]@{ postgres = 'Cơ sở dữ liệu'; api = 'API'; web = 'Web'; chatbot = 'Hỏi đáp và phân loại phản ánh' }
 $backupReasons = @{
   'thu-cong' = 'thủ công'
   'truoc-khoi-phuc' = 'tự động, trước khi khôi phục'
@@ -282,10 +283,11 @@ function Get-IocSystemSummary {
     return $summary
   }
   $states = Get-IocServiceStates
-  $running = @($states.Values | Where-Object { $_.State -eq 'running' }).Count
-  $healthy = @($states.Values | Where-Object { $_.State -eq 'running' -and $_.Health -in @('healthy', '') }).Count
-  $total = $serviceNames.Count
-  if ($running -eq 0) {
+  # Dịch vụ hỏi đáp có trạng thái riêng, không ảnh hưởng kết quả kiểm tra ba dịch vụ chính.
+  $running = @($coreServices | Where-Object { $states[$_] -and $states[$_].State -eq 'running' })
+  $healthy = @($running | Where-Object { $states[$_].Health -in @('healthy', '') }).Count
+  $total = $coreServices.Count
+  if ($running.Count -eq 0) {
     $summary.Text = 'đang dừng'
   } elseif ($healthy -eq $total) {
     $summary.Text = "đang chạy, ổn định ($healthy/$total dịch vụ)"
@@ -319,19 +321,32 @@ function Resolve-IocService([string]$Name) {
     '^(all)?$' { return '' }
     '^api$' { return 'api' }
     '^web$' { return 'web' }
+    '^chatbot$' { return 'chatbot' }
     '^(db|postgres|database)$' { return 'postgres' }
   }
-  throw "Không có dịch vụ '$Name'. Dùng: api, web, db (bỏ trống là cả hệ thống)."
+  throw "Không có dịch vụ '$Name'. Dùng api, web, db, chatbot hoặc bỏ trống để chọn cả hệ thống."
+}
+
+function Assert-IocChatbotCreated([string]$Service) {
+  if ($Service -eq 'chatbot' -and -not (Get-IocServiceStates)['chatbot']) {
+    throw 'Chưa tạo dịch vụ hỏi đáp. Kiểm tra TTHC_DATA_DIR và khởi động lại IOC.'
+  }
 }
 
 function Restart-IocService([string]$Name) {
   Assert-IocDockerRunning
   $service = Resolve-IocService $Name
+  Assert-IocChatbotCreated $service
   $label = switch ($service) { '' { 'cả hệ thống' } 'postgres' { 'cơ sở dữ liệu' } default { $serviceNames[$service] } }
   Write-Step "Khởi động lại $label"
   $arguments = @('restart')
   if ($service) { $arguments += $service }
   if ((Invoke-IocCompose $repoRoot $arguments) -ne 0) { throw 'Docker Compose không khởi động lại được (xem thông báo ở trên).' }
+  if ($service -eq 'chatbot') {
+    Write-IocOpsLog "Khởi động lại $label"
+    Write-Note 'Đã gửi lệnh khởi động lại. Xem trạng thái bằng ioc.cmd status.'
+    return
+  }
   if (-not (Wait-IocReady 3)) {
     throw 'Hệ thống chưa sẵn sàng sau 3 phút. Xem nhật ký API (mục Nhật ký dịch vụ).'
   }
@@ -342,6 +357,7 @@ function Restart-IocService([string]$Name) {
 function Show-IocLogs([string]$Name, [int]$Count, [bool]$Live) {
   Assert-IocDockerRunning
   $service = Resolve-IocService $Name
+  Assert-IocChatbotCreated $service
   $arguments = @('logs', '--no-color', '--tail', "$Count")
   if ($Live) { $arguments += '--follow' }
   if ($service) { $arguments += $service }
@@ -353,6 +369,7 @@ function Show-IocLogs([string]$Name, [int]$Count, [bool]$Live) {
 function Open-IocLogWindow([string]$Name) {
   Assert-IocDockerRunning
   $service = Resolve-IocService $Name
+  Assert-IocChatbotCreated $service
   $label = if ($service) { $service } else { 'tat ca' }
   [void](Resolve-IocDocker)
   $argumentLine = "/k title IOC - nhat ky $label & docker compose logs --follow --tail 100 $service"
@@ -1106,8 +1123,8 @@ function Show-IocUsage {
   Write-Host '  ioc.cmd status                    Trạng thái chi tiết'
   Write-Host '  ioc.cmd start [-SkipBuild] [-NoUpdate] [-NoAI] [-NoBrowser]'
   Write-Host '  ioc.cmd stop [-KeepDocker] [-KeepAI] [-NoAutostart] [-CheckOnly]'
-  Write-Host '  ioc.cmd restart [api|web|db]      Khởi động lại dịch vụ'
-  Write-Host '  ioc.cmd logs [api|web|db] [-Lines 200] [-Follow]'
+  Write-Host '  ioc.cmd restart [api|web|db|chatbot]      Khởi động lại dịch vụ'
+  Write-Host '  ioc.cmd logs [api|web|db|chatbot] [-Lines 200] [-Follow]'
   Write-Host '  ioc.cmd backup                    Sao lưu cơ sở dữ liệu'
   Write-Host '  ioc.cmd backups                   Danh sách bản sao lưu'
   Write-Host '  ioc.cmd restore [tệp] [-Yes]      Khôi phục từ bản sao lưu'
@@ -1183,9 +1200,9 @@ function Invoke-IocMenuAction([string]$Choice) {
       return 'pause'
     }
     '2' {
-      $pick = Read-IocChoice 'Khởi động lại' @('Cả hệ thống', 'API', 'Web', 'Cơ sở dữ liệu')
+      $pick = Read-IocChoice 'Khởi động lại' @('Cả hệ thống', 'API', 'Web', 'Cơ sở dữ liệu', $serviceNames['chatbot'])
       if ($pick -eq 0) { return 'redraw' }
-      Restart-IocService (@('', 'api', 'web', 'postgres')[$pick - 1])
+      Restart-IocService (@('', 'api', 'web', 'postgres', 'chatbot')[$pick - 1])
       return 'pause'
     }
     '3' {
@@ -1205,9 +1222,9 @@ function Invoke-IocMenuAction([string]$Choice) {
     }
     '4' { Show-IocStatus -Fetch; return 'pause' }
     '5' {
-      $pick = Read-IocChoice 'Nhật ký dịch vụ' @('API', 'Web', 'Cơ sở dữ liệu', 'Tất cả')
+      $pick = Read-IocChoice 'Nhật ký dịch vụ' @('API', 'Web', 'Cơ sở dữ liệu', 'Tất cả', $serviceNames['chatbot'])
       if ($pick -eq 0) { return 'redraw' }
-      $service = @('api', 'web', 'postgres', '')[$pick - 1]
+      $service = @('api', 'web', 'postgres', '', 'chatbot')[$pick - 1]
       $mode = Read-IocChoice 'Cách xem' @('200 dòng gần nhất', 'Theo dõi liên tục trong cửa sổ riêng')
       if ($mode -eq 0) { return 'redraw' }
       if ($mode -eq 1) { Show-IocLogs $service 200 $false } else { Open-IocLogWindow $service }
