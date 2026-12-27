@@ -202,7 +202,11 @@ export class TargetsController {
   private async targetInScope(actor: Actor, id: string) {
     const departmentId = resolveDepartmentScope(actor);
     return this.prisma.target.findFirst({
-      where: { id, ...(departmentId ? { departmentId } : {}) },
+      where: {
+        id,
+        ...(departmentId ? { departmentId } : {}),
+        ...(actor.role === Role.STAFF ? { assigneeId: actor.id } : {}),
+      },
     });
   }
 
@@ -845,7 +849,6 @@ export class TargetsController {
     assertCanEnterProgress(actor);
     const target = await this.targetInScope(actor, id);
     if (!target) throw new NotFoundException('Không tìm thấy chỉ tiêu');
-    if (actor.role === Role.STAFF && target.assigneeId !== actor.id) throw new ForbiddenException('Chỉ được báo cáo chỉ tiêu được giao');
     if (target.isArchived) throw new ConflictException('Chỉ tiêu đã được lưu trữ và không còn nhận báo cáo mới');
     if (target.valueSource === ValueSource.COMPUTED) {
       throw new BadRequestException('Chỉ tiêu này tự tính từ kho dữ liệu. Hãy cập nhật bảng dữ liệu nguồn thay vì nhập số.');
