@@ -23,6 +23,8 @@ try {
       }
     }
   }
+  # Không ghi tên người lưu vào thuộc tính tệp.
+  $document.RemovePersonalInformation = $true
   $document.Save()
   # 17 = wdExportFormatPDF; tạo dấu trang theo đề mục để PDF có mục lục bên trái.
   $document.ExportAsFixedFormat($Pdf, 17, $false, 0, 0, 0, 0, 0, $true, $true, 1, $true, $true, $false)

@@ -658,6 +658,8 @@ def main() -> int:
     core.title = f"{TITLE.capitalize()} — {SUBTITLE}"
     core.subject = TAGLINE
     core.language = "vi-VN"
+    core.author = "IOC"
+    core.comments = ""
 
     cover(document, version)
     header_footer(document)
