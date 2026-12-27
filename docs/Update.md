@@ -43,6 +43,12 @@ Phát triển cùng Claude trên nhánh `claude/quy-trinh-xu-ly-van-ban-v2`, tí
 - Chuyên viên rà soát được các dòng AI đề xuất cho đơn vị mình.
 - Chỉnh giao diện tải văn bản lên.
 
+### 1.4. Sửa lỗi bóc tách (27/12, D-048)
+
+- Đọc đúng số thập phân: `1,18` không còn bị hiểu là `118`.
+- Bỏ con số mô hình tự điền khi câu trích không ghi số.
+- Bổ sung phần tên chỉ tiêu bị cụt, cảnh báo khi tên chưa rõ tỷ lệ tính trên đối tượng nào.
+
 ## 2. Phân quyền
 
 - Quản trị hệ thống không còn duyệt đề xuất chỉ tiêu, duyệt báo cáo kỳ, giao chuyên viên hay đánh giá kỳ.
