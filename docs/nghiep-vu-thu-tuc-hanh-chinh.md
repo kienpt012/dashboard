@@ -298,7 +298,7 @@ pháp, tờ khai bảo hiểm xã hội.
 
 | Tiêu chí | 23/12/2026 | 27/12/2026 | Mức phải đạt |
 | --- | --- | --- | --- |
-| Thủ tục đúng đứng đầu, 140 câu hỏi giữ riêng | 41% | 89% | từ 80% |
+| Thủ tục đúng đứng đầu, bộ đánh giá 140 câu hỏi | 41% | 89% | từ 80% |
 | Thủ tục đúng trong 3 kết quả đầu | 43% | 96% | từ 92% |
 | Câu hỏi trong phạm vi không ra kết quả | 36% | 2 câu (1,4%) | không quá 2% |
 | Thủ tục tỉnh khác trong kết quả | có | không có | không có |
@@ -318,12 +318,12 @@ Kết quả tìm khi có và không có mô hình ngữ nghĩa, đo ngày 27/12/
 
 | Bộ câu hỏi | Có mô hình | Chỉ dùng từ khoá |
 |---|---|---|
-| 140 câu giữ riêng | 89% / 96% | 81% / 92% |
+| 140 câu đánh giá | 89% / 96% | 81% / 92% |
 | 102 câu kiểm, gồm câu không dấu, chữ tắt, từ địa phương | 90% / 98% | 81% / 90% |
 | 132 câu bổ sung | 95% / 98% | 84% / 97% |
 
-Bộ giữ riêng chạy một lần sau khi đã chốt dữ liệu và cấu hình. Danh sách thủ tục cần viết câu mẫu có tham khảo mã trong bộ này nên số
-có thể cao hơn thực tế; cần đo lại bằng câu hỏi thật thu tại phường.
+Số trên là của lượt chạy sau khi đã chốt dữ liệu và cấu hình. Bộ đánh giá đã được đo nhiều lượt trong lúc làm, danh sách thủ tục cần viết
+câu mẫu cũng có tham khảo mã trong bộ này, nên số có thể cao hơn thực tế; cần đo lại bằng câu hỏi thật thu tại phường.
 
 Kịch bản kiểm tra với người dùng, mỗi kịch bản làm trọn từ câu hỏi đến tờ khai hoặc nơi nộp:
 

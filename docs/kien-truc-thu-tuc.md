@@ -100,21 +100,24 @@ Trọng số và ngưỡng nằm ở `TUNING` trong `apps/api/src/procedure-ward
 lại, không dùng bộ câu hỏi đánh giá. Thủ tục chưa có câu mẫu dùng câu hỏi sinh sẵn trong `questions.json`; các câu này chỉ để tìm,
 không hiển thị.
 
-Kết quả đo ngày 27/12/2026. Bộ giữ riêng không dùng khi chỉnh và chỉ chạy một lần sau khi đã chốt dữ liệu; hai bộ kia đã dùng trong
-lúc làm.
+Kết quả đo ngày 27/12/2026, sau khi đã chốt dữ liệu và cấu hình. Cả ba bộ đều đã dùng trong lúc làm: bộ Chỉnh để tìm nguyên nhân sai và
+sửa; bộ Kiểm để xem kết quả có giữ được ở câu hỏi khác; bộ Đánh giá, soạn trước khi sửa tìm kiếm, để đo mốc ban đầu, so các cách tìm và
+theo dõi thay đổi trong hai ngày 23 và 24/12/2026. Vì vậy không coi bộ nào là bộ kiểm tra độc lập; cần đo lại bằng câu hỏi thật.
 
 | Bộ câu hỏi | Số câu | Có mô hình: đúng ngay / trong ba dòng | Chỉ từ khoá: đúng ngay / trong ba dòng |
 | --- | --- | --- | --- |
-| Giữ riêng | 140 | 89,3% / 95,7% | 81,4% / 92,1% |
+| Đánh giá | 140 | 89,3% / 95,7% | 81,4% / 92,1% |
 | Kiểm | 102 | 90,2% / 98,0% | 81,4% / 90,2% |
 | Chỉnh | 284 | 96,1% / 98,9% | 87,3% / 97,9% |
 
-Bộ giữ riêng còn 10 câu ngoài phạm vi: có mô hình thì 5 câu trả lời không có, 4 câu báo gần đúng, 1 câu vẫn báo khớp; chỉ từ khoá thì
+Mốc ban đầu của bộ Đánh giá, đo ngày 23/12/2026 trên bản tìm thẳng trong danh mục quốc gia: 41,4% / 42,9% (58 và 60 câu).
+
+Bộ Đánh giá còn 10 câu ngoài phạm vi: có mô hình thì 5 câu trả lời không có, 4 câu báo gần đúng, 1 câu vẫn báo khớp; chỉ từ khoá thì
 2 câu trả lời không có, 8 câu báo gần đúng. Thời gian mỗi câu, gồm cả mã hoá câu hỏi trên máy phát triển: giữa 36 ms, 95% dưới 79 ms,
 lâu nhất 328 ms; chỉ từ khoá là 12, 15 và 16 ms.
 
 Sau lần đo này có sửa hai quy tắc từ khoá (hỏi ly hôn, đổi thông tin hộ kinh doanh). Đo lại hai bộ Kiểm và Chỉnh khi chỉ dùng từ khoá,
-kết quả không đổi; bộ giữ riêng không chạy lại.
+kết quả không đổi; bộ Đánh giá không chạy lại.
 
 Sửa dữ liệu trong `apps/api/data/ward` thì chạy lần lượt `ward:scope`, `ward:questions`, `ward:vectors`, `ward:check`, `test:ward`. Đổi
 cách tính điểm thì chạy thêm `ward:tune`.
@@ -329,7 +332,7 @@ liệu bằng tay, quay lại một bản công bố, ghi chú số văn bản t
 
 | Lớp | Cách kiểm |
 | --- | --- |
-| Tìm kiếm | Bộ câu hỏi giữ riêng; chạy trong CI bằng từ khoá; ngưỡng ở mục 8 tài liệu nghiệp vụ |
+| Tìm kiếm | Bộ Chỉnh (`scripts/ward/spoken.txt`) chạy trong CI bằng từ khoá; bộ Đánh giá để ngoài kho, chạy tay; ngưỡng ở mục 8 tài liệu nghiệp vụ |
 | Mẫu tờ khai | Lược đồ JSON; băm tệp; mọi khoá trong tệp Word đều có nguồn; bản điền bỏ giá trị trùng mẫu gốc; bản điền mới trùng bản cũ của 10 mẫu đã có |
 | Cập nhật | Bản ghi nguồn lưu sẵn: đổi giấy tờ, đổi phí, đổi mẫu, vắng khỏi nguồn, bãi bỏ, danh sách bị cắt, lỗi 30%, chuyển hướng ra ngoài |
 | Quyền riêng tư | Chạy trọn luồng tờ khai trên trình duyệt với giá trị đánh dấu; không yêu cầu mạng, nhật ký hay bộ nhớ trình duyệt nào chứa giá trị đó |
