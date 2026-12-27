@@ -68,7 +68,7 @@ export const WORKING_ROLES: readonly Role[] = [Role.ADMIN, Role.LEADER, Role.CLE
 // Rà soát thủ tục hành chính: người làm việc đều xem được, chỉ người có thẩm quyền duyệt mới kết luận và khoá, mở mẫu.
 export const PROCEDURE_ROLES = {
   'procedures:read': WORKING_ROLES,
-  'procedures:review': [Role.ADMIN, Role.LEADER, Role.MANAGER],
+  'procedures:review': [Role.LEADER, Role.MANAGER],
 } satisfies Record<string, readonly Role[]>;
 
 export function isGlobalRole(role: Role): boolean {

@@ -121,8 +121,9 @@ test('quyền, hai người cùng duyệt, khoá mẫu có hiệu lực ngay', {
       assert(found.some((item: any) => item.id === target.id), q);
     }
     assert.equal((await call('STAFF', 'changes?q=khongcogi')).body.total, 0);
-    for (const role of ['STAFF', 'CLERK', 'VIEWER']) {
+    for (const role of ['STAFF', 'CLERK', 'VIEWER', 'ADMIN']) {
       assert.equal((await call(role, 'changes/' + target.id + '/approve', { expectedVersion: 1 })).status, 403);
+      assert.equal((await call(role, 'changes/' + target.id + '/reject', { expectedVersion: 1, reason: 'Văn bản không chạm mẫu này' })).status, 403);
       assert.equal((await call(role, 'forms/hkd-1/state', { formVersion: form.version, status: 'ACTIVE', reason: 'Đã rà xong', expectedVersion: 1 })).status, 403);
     }
 
@@ -152,7 +153,7 @@ test('quyền, hai người cùng duyệt, khoá mẫu có hiệu lực ngay', {
 
     const rest = (await db.procedureChange.findMany({ where: { status: 'OPEN' } })).filter(row => JSON.stringify(row.fields).includes('hkd-1@'));
     for (const row of rest) {
-      const result = await call('ADMIN', 'changes/' + row.id + '/reject', { expectedVersion: row.version, reason: 'Văn bản không chạm mẫu này' });
+      const result = await call('LEADER', 'changes/' + row.id + '/reject', { expectedVersion: row.version, reason: 'Văn bản không chạm mẫu này' });
       assert.deepEqual([result.status, result.body.status], [201, 'REJECTED']);
     }
 
@@ -172,11 +173,12 @@ test('quyền, hai người cùng duyệt, khoá mẫu có hiệu lực ngay', {
 
     // Mẫu chưa có dòng trạng thái: hai người cùng khoá thì một người thắng.
     const lock = { formVersion: watch.forms.find(item => item.id === 'hn-1')!.version, status: 'LOCKED', reason: 'Đang đối chiếu', expectedVersion: 0 };
-    const first = await Promise.all([call('MANAGER', 'forms/hn-1/state', lock), call('ADMIN', 'forms/hn-1/state', lock)]);
+    assert.equal((await call('ADMIN', 'forms/hn-1/state', lock)).status, 403);
+    const first = await Promise.all([call('MANAGER', 'forms/hn-1/state', lock), call('LEADER', 'forms/hn-1/state', lock)]);
     assert.deepEqual(first.map(item => item.status).sort(), [201, 409]);
 
     // Văn bản mới khác, có hiệu lực từ ngày sắp tới, vẫn làm ngừng mẫu đang mở.
-    assert.equal((await call('ADMIN', 'forms/hkd-1/state', { ...open, expectedVersion: 3 })).status, 201);
+    assert.equal((await call('LEADER', 'forms/hkd-1/state', { ...open, expectedVersion: 3 })).status, 201);
     await arrive('902/2026/TT-BTC', '01/03/2027');
     assert.match((await (await publicForm()).json() as any).message, /902\/2026/);
     assert.equal(await db.auditLog.count({ where: { action: 'PROCEDURE_FORM_HELD', entityId: 'hkd-1@' + form.version } }), 2);
