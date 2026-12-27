@@ -129,7 +129,7 @@ function ActionModal({ item, action, onClose }: { item: Feedback; action: Action
       destroyOnHidden
     >
       <Typography.Paragraph type="secondary">
-        {item.title}
+        {item.code} · {item.title}
       </Typography.Paragraph>
       <Form
         form={form}
@@ -318,7 +318,7 @@ function FeedbackDrawer({ id, onClose }: { id: string | null; onClose: () => voi
       open={Boolean(id)}
       onClose={onClose}
       size={760}
-      title={item?.title ?? 'Phản ánh'}
+      title={item ? item.code : 'Phản ánh'}
       extra={item && <Tag color={FEEDBACK_STATUS[item.status].color}>{FEEDBACK_STATUS[item.status].label}</Tag>}
       footer={
         buttons.length > 0 && (

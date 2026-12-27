@@ -3,6 +3,7 @@ import { SearchOutlined } from '@ant-design/icons';
 import { Card, DatePicker, Descriptions, Input, Select, Table, Tag, Typography } from 'antd';
 import type { Dayjs } from 'dayjs';
 import { useState } from 'react';
+import { serialColumn } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
@@ -509,6 +510,7 @@ export default function AuditLogs() {
               setPage(1);
             }}
             columns={[
+              serialColumn<Log>(page, pageSize),
               {
                 title: 'Thời điểm',
                 key: 'createdAt',
@@ -539,7 +541,7 @@ export default function AuditLogs() {
                     <div><Tag>{ENTITY[row.entityType] ?? row.entityType}</Tag></div>
                     {row.metadata?.code ? <span className="secondary" style={{ overflowWrap: 'anywhere' }}>{String(row.metadata.code)}</span> : null}
                     {row.entityId ? (
-                      <Typography.Paragraph type="secondary" copyable={{ text: row.entityId }} style={{ margin: 0, maxWidth: '100%', fontSize: 12, overflowWrap: 'anywhere' }}>
+                      <Typography.Paragraph type="secondary" copyable={{ text: row.entityId, tooltips: ['Sao chép mã nội bộ', 'Đã sao chép'] }} style={{ margin: 0, maxWidth: '100%', fontSize: 12, overflowWrap: 'anywhere' }}>
                         {row.entityId}
                       </Typography.Paragraph>
                     ) : <span>Toàn hệ thống</span>}
