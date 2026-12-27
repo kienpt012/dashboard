@@ -1,0 +1,71 @@
+.ant-modal.document-upload .ant-modal-body {
+  max-height: calc(100dvh - 156px);
+  padding: 2px 6px 2px 2px;
+}
+
+.document-upload .upload-file,
+.document-upload .upload-heading,
+.document-upload .upload-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.document-upload .upload-file {
+  justify-content: center;
+  padding: 0 14px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.document-upload .upload-file > .anticon {
+  color: var(--ioc-color-primary);
+  font-size: 32px;
+}
+
+.document-upload .upload-heading {
+  min-height: 26px;
+  margin: 10px 0 6px;
+}
+
+.document-upload .upload-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 10px;
+}
+
+.document-upload .upload-route,
+.document-upload .upload-option {
+  padding: 10px 12px;
+  border: 1px solid var(--ioc-color-border);
+  border-radius: 10px;
+}
+
+.document-upload .upload-option:has(.ant-switch-checked) {
+  border-color: var(--ioc-color-primary-border);
+  background: color-mix(in srgb, var(--ioc-color-primary) 5%, transparent);
+}
+
+.document-upload .upload-option label {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.document-upload .upload-file strong + div,
+.document-upload .upload-route > div:last-child,
+.document-upload .upload-option label + div,
+.document-upload .upload-heading span,
+.document-upload .upload-more span {
+  font-size: 13px;
+  color: var(--ioc-color-text-secondary);
+}
+
+.document-upload .form-grid .ant-form-item { margin-bottom: 10px; }
+.document-upload .form-grid .ant-form-item-label { padding-bottom: 4px; }
+.document-upload .upload-more summary {
+  cursor: pointer;
+  color: var(--ioc-color-primary);
+  padding-block: 6px;
+}
+.document-upload .upload-more .form-grid { margin-top: 6px; }

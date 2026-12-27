@@ -1,0 +1,241 @@
+/* Hai khung cuộn độc lập, cùng chừa chỗ cho tiêu đề và thanh thao tác. */
+.sheet-review {
+  --sheet-height: clamp(400px, calc(100dvh - 330px), 960px);
+}
+
+.sheet-review > .ant-col,
+.sheet-review .ant-card-body,
+.sheet-grid {
+  min-width: 0;
+}
+
+.sheet-review .review-pdf,
+.sheet-review .doc-text.is-structured {
+  height: var(--sheet-height);
+  min-height: 0;
+  max-height: none;
+}
+
+.sheet-review .doc-viewer .ant-card-head-title {
+  padding-block: 6px;
+}
+
+.sheet-review .card-flush > .ant-card-body { padding: 0; }
+
+@media (min-width: 992px) {
+  .sheet-review .doc-viewer {
+    position: sticky;
+    top: 72px;
+  }
+}
+
+.sheet-actions { margin-bottom: 12px; }
+.sheet-card + .sheet-verification { margin-top: 16px; }
+.sheet-card .card-filter { padding: 7px 10px; }
+.sheet-incomplete { margin-top: 6px; font-size: 13px; color: var(--ioc-color-warning-text); }
+
+.sheet-grid {
+  --sheet-rule: 1px solid var(--ioc-color-border);
+  --sheet-paper: var(--ioc-color-bg-container);
+  --sheet-heading: color-mix(in srgb, var(--ioc-color-text) 5%, var(--sheet-paper));
+  --sheet-active: color-mix(in srgb, var(--ioc-color-primary) 13%, var(--sheet-paper));
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ioc-color-text);
+}
+
+.sheet-bar {
+  padding: 6px 10px;
+  min-height: 40px;
+  border-bottom: var(--sheet-rule);
+}
+
+.sheet-address {
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--ioc-color-primary-text);
+  background: var(--ioc-color-primary-bg);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.sheet-content {
+  flex: 1;
+  min-width: 0;
+  height: 2.9em;
+  align-content: safe center;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sheet-state {
+  color: var(--ioc-color-success-text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sheet-bar .sheet-warning {
+  color: var(--ioc-color-warning-text);
+  background: var(--ioc-color-warning-bg);
+  border-color: var(--ioc-color-warning-border);
+}
+
+.sheet-error {
+  background: var(--ioc-color-error-bg);
+  color: var(--ioc-color-error-text);
+  padding: 6px 10px;
+}
+
+.sheet-scroll {
+  height: calc(var(--sheet-height) - 92px);
+  width: 100%;
+  overflow: auto;
+  scroll-padding: 84px 2px 2px 46px;
+  border-end-start-radius: 12px;
+  border-end-end-radius: 12px;
+  isolation: isolate;
+}
+
+.sheet-scroll table {
+  table-layout: fixed;
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  font: inherit;
+}
+
+.sheet-scroll :is(th, td) {
+  border-right: var(--sheet-rule);
+  border-bottom: var(--sheet-rule);
+  height: 37px;
+  padding: 7px 9px;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.sheet-scroll th {
+  font-weight: 600;
+  text-align: center;
+  background: var(--sheet-heading);
+}
+
+.sheet-scroll thead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.sheet-scroll thead th {
+  height: 34px;
+  overflow-wrap: normal;
+}
+
+.sheet-scroll .sheet-letters th,
+.sheet-scroll tbody th:first-child {
+  padding: 3px;
+  height: 25px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ioc-color-text-secondary);
+}
+
+.sheet-scroll tr > th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.sheet-scroll .sheet-letters .is-current,
+.sheet-scroll .is-current th:first-child {
+  background: var(--sheet-active);
+  color: var(--ioc-color-primary-text);
+}
+
+.sheet-scroll .sheet-group th {
+  height: 32px;
+  background: var(--sheet-active);
+  color: var(--ioc-color-primary-text);
+}
+
+.sheet-scroll .sheet-group th + th { text-align: left; }
+.sheet-group span { position: sticky; left: 53px; }
+.sheet-scroll .sheet-parent td { font-weight: 500; cursor: default; }
+
+.sheet-scroll td {
+  position: relative;
+  background: var(--sheet-paper);
+  cursor: cell;
+}
+
+.sheet-scroll td:is([data-field="ordinal"], [data-field="unit"], [data-field="plan"], [data-field="frequency"], [data-field="page"]) { text-align: center; }
+.sheet-scroll td:is([data-field="plan"], [data-field="deadline"]) { font-variant-numeric: tabular-nums; }
+.sheet-scroll td[data-field="deadline"] { text-align: right; }
+.sheet-scroll td[data-field="deadline"][aria-readonly="false"] { padding-right: 30px; }
+.sheet-scroll td:is([data-field="page"], [data-field="status"]) { color: var(--ioc-color-text-secondary); }
+.sheet-scroll :is(tr:hover, tr.is-current) td { background: color-mix(in srgb, var(--ioc-color-primary) 4%, var(--sheet-paper)); }
+.sheet-scroll tr td.is-missing { background: var(--ioc-color-warning-bg); }
+.sheet-scroll tr td.has-error { background: var(--ioc-color-error-bg); box-shadow: inset 0 0 0 1px var(--ioc-color-error); }
+
+.sheet-scroll td:is([aria-selected="true"], :focus, :focus-within) {
+  outline: 2px solid var(--ioc-color-primary);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.sheet-scroll td:focus-visible { outline-width: 3px; outline-offset: -3px; }
+.sheet-value { white-space: pre-wrap; }
+
+.sheet-pencil,
+.sheet-pending {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  background: var(--sheet-paper);
+  color: var(--ioc-color-primary);
+  border-radius: 4px;
+}
+
+.sheet-pencil {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 1px solid var(--ioc-color-primary-border);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.sheet-scroll td:is(:hover, [aria-selected="true"], :focus-within) .sheet-pencil { opacity: 1; }
+.sheet-pencil:hover { background: var(--ioc-color-primary-bg); }
+.sheet-pending { top: auto; bottom: 3px; pointer-events: none; }
+
+.sheet-scroll td:has(.sheet-editor) { padding: 3px; background: var(--sheet-paper); }
+.sheet-editor {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 5px;
+  background: var(--sheet-paper);
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  border: none;
+  outline: none;
+  resize: vertical;
+}
+
+/* Màn hình rộng: giữ cột tên chỉ tiêu khi cuộn ngang, như cố định cột trong Excel. */
+@media (min-width: 1600px) {
+  .sheet-scroll { scroll-padding-left: 304px; }
+  .sheet-scroll :is(td[data-field="name"], thead th:nth-child(3)) { position: sticky; left: 44px; z-index: 1; }
+  .sheet-scroll td[data-field="name"]:is([aria-selected="true"], :focus, :focus-within) { z-index: 2; }
+}
+
+@media (max-width: 767px) {
+  .sheet-bar { flex-wrap: wrap; }
+  .sheet-content { min-width: 100px; }
+  .sheet-actions .ant-btn { white-space: normal; height: auto; min-height: 32px; }
+}

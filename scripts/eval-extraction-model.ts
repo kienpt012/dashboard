@@ -241,6 +241,8 @@ async function main() {
       OLLAMA_NUM_CTX: process.env.OLLAMA_NUM_CTX ?? '8192',
       OLLAMA_TIMEOUT_MS: process.env.OLLAMA_TIMEOUT_MS ?? '1800000',
       OLLAMA_NUM_GPU: process.env.OLLAMA_NUM_GPU ?? '',
+      // Model có bước suy nghĩ (qwen3.5, gemma4): đặt OLLAMA_THINK=false như production, nếu không mỗi đoạn sinh thêm rất nhiều token.
+      OLLAMA_THINK: process.env.OLLAMA_THINK ?? '',
       OLLAMA_KEEP_ALIVE: '10m',
     });
     const extractor = new LlmIndicatorExtractor(new OllamaService(config));

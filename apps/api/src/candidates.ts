@@ -53,6 +53,7 @@ import {
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
 import { validateRecord, type ValidationFlag } from './extraction-validation';
 import { sectionKind } from './target-signal';
+import { sourcePlanText } from './target-threshold';
 import { catalogEntries } from './indicator-matching';
 import { PrismaService } from './prisma.service';
 import { type DispatchSetting, dispatcherIds, dispatchSetting, dispatchScope, isDispatcher } from './dispatch';
@@ -366,6 +367,7 @@ export class CandidatesController {
     const names = new Map(proposers.map(user => [user.id, user.fullName]));
     return rows.map(row => ({
       ...row,
+      planText: sourcePlanText(row),
       proposedByName: row.proposedById ? names.get(row.proposedById) ?? null : null,
       canEdit: canChangeDraft(actor, row) && (row.status === CandidateStatus.PROPOSED || row.status === CandidateStatus.SUBMITTED) && canEditCandidate(actor, row, setting),
       canDecide: !row.document?.verificationRequired && (row.status === CandidateStatus.PROPOSED || row.status === CandidateStatus.SUBMITTED) && canDecideCandidate(actor, row, setting),
@@ -798,11 +800,18 @@ export async function approveCandidateById(
   id: string,
   options: { expectedVersion?: number; weight?: number; auto?: boolean },
 ) {
+  return approvalTransaction(prisma, tx => approveCandidateInTransaction(tx, actor, id, options));
+}
+
+// Khi trùng mã hoặc xung đột, thử lại toàn bộ lượt duyệt, kể cả khi duyệt một bảng.
+export async function approvalTransaction<T>(
+  prisma: PrismaService,
+  approve: (tx: Prisma.TransactionClient) => Promise<T>,
+  timeout?: number,
+) {
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      return await prisma.$transaction(async (tx) => {
-        return approveCandidateInTransaction(tx, actor, id, options);
-      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+      return await prisma.$transaction(approve, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, timeout });
     } catch (error) {
       if ((isTargetCodeAllocationError(error) || isConcurrencyError(error)) && attempt < 3) continue;
       if (isConcurrencyError(error) || isTargetCodeAllocationError(error)) {
@@ -821,6 +830,8 @@ export async function approveCandidateInTransaction(
     expectedVersion?: number;
     weight?: number;
     auto?: boolean;
+    notify?: boolean;
+    setting?: DispatchSetting;
     sheet?: { id: string; departmentId: string; assigneeId: string };
   },
 ) {
@@ -837,8 +848,11 @@ export async function approveCandidateInTransaction(
   } else {
     requireIndividualFlow(candidate);
   }
-  if (!options.auto && !canDecideCandidate(actor, candidate, await dispatchSetting(tx))) {
-    throw new ForbiddenException('Chỉ lãnh đạo UBND hoặc trưởng phòng phụ trách được duyệt đề xuất này');
+  if (!options.auto) {
+    const setting = options.setting === undefined ? await dispatchSetting(tx) : options.setting;
+    if (!canDecideCandidate(actor, candidate, setting)) {
+      throw new ForbiddenException('Chỉ lãnh đạo UBND hoặc trưởng phòng phụ trách được duyệt đề xuất này');
+    }
   }
   const normalizedTask = await taskCandidateFields(tx, candidate);
   Object.assign(candidate, normalizedTask);
@@ -932,7 +946,7 @@ export async function approveCandidateInTransaction(
       humanEdited: candidate.humanEdited,
     },
   });
-  if (!options.sheet) {
+  if (!options.sheet && options.notify !== false) {
     const recipients = [candidate.proposedById, candidate.submittedById, ...await departmentManagerIds(tx, created.departmentId)];
     await notifyUsers(tx, recipients, {
       kind: options.auto ? 'PROPOSAL_AUTO_APPROVED' : 'PROPOSAL_APPROVED',

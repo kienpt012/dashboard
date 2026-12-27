@@ -10,25 +10,32 @@ import { ScrollBox } from '@/components/Scroll';
 import { LoadError, PageSkeleton } from '@/components/States';
 import { invalidate, useAction, useApi } from '@/hooks/useApi';
 import { ApiError, errorText, http, saveBlob } from '@/lib/api';
-import { candidatePlan, date, dateTime, fileSize, fromNow, msUntil, num, pct, until } from '@/lib/format';
+import { candidatePlan, date, fileSize, fromNow, msUntil, num, pct, until } from '@/lib/format';
 import { frequencyLabel } from '@/lib/periods';
-import { can, WORKING } from '@/lib/roles';
+import { APPROVERS, can, WORKING } from '@/lib/roles';
 import { documentTypeLabels, type DocumentTextResponse, type IndicatorCandidate, type SourceDocumentDetail } from '@/types/core';
 import { ApproveModal, ProposalForm, type Proposal } from '../proposals/Proposals';
 import { DOC_STATUS } from './Documents';
 import { LegalBasis } from '@/components/LegalBasis';
-import { DocText, scrollIntoBox } from '@/components/DocText';
+import { DocText, findQuote, scrollIntoBox } from '@/components/DocText';
 import { LazyDocxViewer } from '@/components/docx/LazyDocxViewer';
 import { LazyPdfViewer } from '@/components/pdf/LazyPdfViewer';
 import type { Box } from '@/components/pdf/PdfViewer';
 import { VerificationPanel } from './Verification';
 import { CandidateSheetActions } from './CandidateSheet';
+import { SheetGrid, useSheetEdits, type SheetRow } from './SheetGrid';
 import { CandidateSignals, flagCountTag, matchTag, methodTag } from './ReviewSignals';
 
 type Location = { pageNumber: number; box: Box | null; matchBox: Box | null; quote: string; score: number };
 type Original = 'pdf' | 'docx' | 'image' | null;
 
 const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+type SourceRow = Pick<IndicatorCandidate, 'id' | 'name' | 'sourceQuote' | 'pageNumber'>;
+
+function quoteOf(item: SourceRow) {
+  const quote = item.sourceQuote?.trim();
+  return quote && quote.length >= 6 ? quote.slice(0, 1000) : item.name;
+}
 
 function originalKind(mimeType?: string): Original {
   if (mimeType === 'application/pdf') return 'pdf';
@@ -55,7 +62,6 @@ const STATUS: Record<string, { label: string; color: string }> = {
 };
 
 const JOB_LABEL: Record<string, string> = { DOCUMENT_PARSE: 'Đọc văn bản', INDICATOR_EXTRACT: 'Trích xuất chỉ tiêu' };
-const JOB_STATUS: Record<string, string> = { PENDING: 'đang chờ', PROCESSING: 'đang chạy', COMPLETED: 'hoàn tất', FAILED: 'lỗi', DEAD_LETTER: 'lỗi, đã dừng thử lại', CANCELLED: 'đã dừng' };
 
 type GroupBy = 'section' | 'category' | 'none';
 
@@ -80,29 +86,6 @@ function confidenceColor(value: number) {
   return value >= 0.8 ? 'green' : value >= 0.6 ? 'gold' : 'red';
 }
 
-/** Tóm tắt một lượt xử lý từ số liệu job (bộ đọc, Qwen đọc bao nhiêu đoạn, đoạn bỏ qua, cờ kiểm tra). */
-function jobSummary(job: SourceDocumentDetail['jobs'][number]) {
-  const stats = (job.stats ?? {}) as Record<string, number | string | Record<string, number> | undefined>;
-  const n = (key: string) => (typeof stats[key] === 'number' ? (stats[key] as number) : 0);
-  if (job.kind === 'DOCUMENT_PARSE') {
-    const parts = [
-      n('pages') ? `${n('pages')} trang` : null,
-      n('ocrPages') ? `${n('ocrPages')} trang OCR` : null,
-      n('ocrElements') ? `${n('ocrFlaggedElements')}/${n('ocrElements')} dòng OCR cần rà soát` : null,
-      n('msPerPage') ? `${(n('msPerPage') / 1000).toFixed(1)} giây/trang` : null,
-      stats.parser === 'fallback' ? 'bộ đọc dự phòng' : null,
-    ];
-    return parts.filter(Boolean).join(' · ');
-  }
-  const parts = [
-    n('llmChunks') ? `Qwen đọc ${n('llmSucceeded')}/${n('llmChunks')} đoạn` : null,
-    n('skipped') ? `bỏ qua ${n('skipped')} đoạn không có số liệu` : null,
-    n('formChunks') ? `${n('formChunks')} đoạn biểu mẫu` : null,
-    n('flaggedCandidates') ? `${n('flaggedCandidates')} đề xuất có cờ kiểm tra` : null,
-  ];
-  return parts.filter(Boolean).join(' · ');
-}
-
 function CandidateCard({ item, active, screen, onSelect, onEdit, onApprove, onReject }: { item: IndicatorCandidate; active: boolean; screen: boolean; onSelect: () => void; onEdit: () => void; onApprove: () => void; onReject: () => void }) {
   const { modal } = App.useApp();
   const submit = useAction(() => http.post(`/candidates/${item.id}/submit`, { expectedVersion: item.version }), { success: 'Đã trình đề xuất', refresh: ['/candidates', '/my-work', '/documents'] });
@@ -124,6 +107,7 @@ function CandidateCard({ item, active, screen, onSelect, onEdit, onApprove, onRe
     });
   };
   const target = candidatePlan(item);
+  const allowEdit = item.canEdit && (item.status !== 'SUBMITTED' || item.canDecide);
   return (
     <div className={`candidate${active ? ' active' : ''}`} onClick={onSelect} role="button" tabIndex={0} onKeyDown={event => event.key === 'Enter' && onSelect()}>
       <Flex justify="space-between" gap={8} align="flex-start">
@@ -166,7 +150,7 @@ function CandidateCard({ item, active, screen, onSelect, onEdit, onApprove, onRe
       />
       {item.warnings?.length ? <Alert type="warning" showIcon title={item.warnings.join('; ')} style={{ marginTop: 6 }} /> : null}
       {active || item.validationFlags?.length || item.ocrReadings?.length || item.similarTargets?.items.length || item.mergedTarget ? (
-        <CandidateSignals item={item} onMerge={confirmMerge} onUseCode={code => applyCode.mutate(code)} merging={merge.isPending} usingCode={applyCode.isPending} />
+        <CandidateSignals item={item} onMerge={confirmMerge} onUseCode={allowEdit ? code => applyCode.mutate(code) : undefined} merging={merge.isPending} usingCode={applyCode.isPending} />
       ) : null}
       {item.matchedTarget && !item.similarTargets?.items.length && !item.mergedTarget && (
         <div className="entry-meta" style={{ marginTop: 6 }}>
@@ -190,9 +174,9 @@ function CandidateCard({ item, active, screen, onSelect, onEdit, onApprove, onRe
         </div>
       )}
       {item.reviewNote && item.status === 'REJECTED' && <div className="entry-meta tone-bad" style={{ marginTop: 6 }}>{item.reviewNote}</div>}
-      {(item.canEdit || item.canDecide || screen) && (
+      {(allowEdit || item.canDecide || screen) && (
         <Flex gap={6} wrap justify="flex-end" style={{ marginTop: 10 }} onClick={event => event.stopPropagation()}>
-          {item.canEdit && (
+          {allowEdit && (
             <Button size="small" icon={<EditOutlined />} onClick={onEdit}>
               Sửa
             </Button>
@@ -220,6 +204,11 @@ function CandidateCard({ item, active, screen, onSelect, onEdit, onApprove, onRe
 
 export default function DocumentReview() {
   const { id = '' } = useParams();
+  return <ReviewContent key={id} id={id} />;
+}
+
+function ReviewContent({ id }: { id: string }) {
+  const edits = useSheetEdits(id);
   const user = useMe();
   const { message, modal } = App.useApp();
   const client = useQueryClient();
@@ -236,11 +225,16 @@ export default function DocumentReview() {
     }
   }, [processing, watching, client, id]);
   const text = useApi<DocumentTextResponse>(detail && detail.status === 'PROCESSED' ? `/documents/${id}/text` : null);
-  const candidates = useApi<IndicatorCandidate[]>(`/candidates?documentId=${id}`, { refetchInterval: processing ? 5000 : false });
-  const [filter, setFilter] = useState('OPEN');
+  const candidates = useApi<SheetRow[]>(`/candidates?documentId=${id}`, { refetchInterval: processing ? 5000 : false });
+  const [mode, setMode] = useState<'grid' | 'cards'>('grid');
+  const [chosenFilter, setFilter] = useState<string>();
+  const submitted = useMemo(() => !detail?.verificationRequired && can(user, APPROVERS)
+    ? (candidates.data ?? []).filter(item => item.status === 'SUBMITTED' && item.canDecide && !item.verificationSheetId)
+    : [], [detail?.verificationRequired, candidates.data, user]);
+  const filter = chosenFilter === 'SUBMITTED' && !submitted.length ? 'APPROVED' :
+    chosenFilter ?? (submitted.length ? 'SUBMITTED' : 'OPEN');
   const [groupBy, setGroupBy] = useState<GroupBy>('section');
   const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
-  type SourceRow = Pick<IndicatorCandidate, 'id' | 'name' | 'sourceQuote' | 'pageNumber'>;
   const [snapshot, setSnapshot] = useState<SourceRow | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -248,6 +242,7 @@ export default function DocumentReview() {
   const [approving, setApproving] = useState<Proposal | null>(null);
   const [rejecting, setRejecting] = useState<IndicatorCandidate | null>(null);
   const textRef = useRef<HTMLDivElement>(null);
+  const originalRef = useRef<HTMLDivElement>(null);
   // PDF, Word, ảnh: xem bản gốc (PDF tô đúng dòng của đề xuất) hoặc chữ hệ thống đã đọc.
   const original = originalKind(detail?.mimeType);
   const isPdf = original === 'pdf';
@@ -278,13 +273,13 @@ export default function DocumentReview() {
   });
 
   const list = useMemo(
-    () =>
-      (candidates.data ?? []).filter(item =>
-        filter === 'ALL' ? true : filter === 'OPEN' ? item.status === 'PROPOSED' || item.status === 'SUBMITTED' : item.status === filter,
-      ),
-    [candidates.data, filter],
+    () => filter === 'SUBMITTED' ? submitted : (candidates.data ?? []).filter(item =>
+      filter === 'ALL' ? true : filter === 'OPEN' ? item.status === 'PROPOSED' || item.status === 'SUBMITTED' : item.status === filter,
+    ),
+    [candidates.data, submitted, filter],
   );
-  const groups = useMemo(() => groupCandidates(list, groupBy), [list, groupBy]);
+  const grouping = mode === 'grid' ? 'section' : groupBy;
+  const groups = useMemo(() => groupCandidates(list, grouping), [list, grouping]);
   const toggleGroup = (key: string) => setCollapsed(current => {
     const next = new Set(current);
     if (next.has(key)) next.delete(key);
@@ -292,10 +287,9 @@ export default function DocumentReview() {
     return next;
   });
   const selected = snapshot ?? (candidates.data ?? []).find(item => item.id === selectedId) ?? null;
-  const quoteOf = (item: SourceRow) => (item.sourceQuote?.trim().length ?? 0) >= 6 ? item.sourceQuote!.trim().slice(0, 1000) : item.name;
   const located = useQuery({
     queryKey: [`/documents/${id}/locate`, selected?.id, selected?.sourceQuote, selected?.name],
-    enabled: Boolean(isPdf && selected && detail?.status === 'PROCESSED'),
+    enabled: Boolean(isPdf && selected && quoteOf(selected) && detail?.status === 'PROCESSED'),
     staleTime: Infinity,
     queryFn: () => http.post<{ location: Location | null }>(`/documents/${id}/locate`, { text: quoteOf(selected!), pageNumber: selected!.pageNumber ?? undefined }),
   });
@@ -307,14 +301,33 @@ export default function DocumentReview() {
       : null;
   const pages = text.data?.pages ?? [];
   const current = pages.find(item => item.pageNumber === page) ?? pages[0];
+  const textQuote = useMemo(() => {
+    if (!selected || !current || (selected.pageNumber && selected.pageNumber !== current.pageNumber)) return null;
+    const quote = quoteOf(selected);
+    return findQuote(current.text, quote) ? quote : selected.name;
+  }, [current, selected]);
+
+  function focusSource(row: SourceRow) {
+    if (selectedId === row.id) scrollIntoBox(originalRef.current?.querySelector('.pdf-mark, .pdf-mark-text, .docx-hit'));
+    setSnapshot({ id: row.id, name: row.name, sourceQuote: row.sourceQuote, pageNumber: row.pageNumber });
+    setSelectedId(row.id);
+    if (original === 'image' && pages.length) setView('text');
+  }
 
   useEffect(() => {
-    if (selected?.pageNumber) setPage(selected.pageNumber);
-  }, [selected?.id, selected?.pageNumber]);
+    if (!selected) return;
+    const sourcePage = selected.pageNumber ?? location?.pageNumber;
+    if (sourcePage) setPage(sourcePage);
+    else if (!original || view === 'text') {
+      const quote = quoteOf(selected);
+      const match = text.data?.pages.find(item => findQuote(item.text, quote));
+      if (match) setPage(match.pageNumber);
+    }
+  }, [selected, location?.pageNumber, original, view, text.data]);
 
   useEffect(() => {
     scrollIntoBox(textRef.current?.querySelector('.quote-mark'));
-  }, [selectedId, page, snapshot]);
+  }, [selectedId, current, snapshot, view, textQuote]);
 
   if (doc.error && !doc.data) {
     if (doc.error instanceof ApiError && doc.error.status === 404)
@@ -338,6 +351,8 @@ export default function DocumentReview() {
   const counts = (candidates.data ?? []).reduce<Partial<Record<string, number>>>((acc, item) => ({ ...acc, [item.status]: (acc[item.status] ?? 0) + 1 }), {});
   const clerk = user.role === 'CLERK';
   const canProcess = can(user, WORKING) && (!detail.verificationRequired || (clerk && !detail.hasVerificationSheets));
+  const showProposals = !detail.verificationRequired || clerk;
+  const sheetEnabled = !processing && detail.status === 'PROCESSED' && (detail.verificationRequired ? clerk : can(user, WORKING));
 
   async function download() {
     try {
@@ -373,7 +388,7 @@ export default function DocumentReview() {
           <Button icon={<DownloadOutlined />} onClick={() => void download()}>
             Tệp gốc
           </Button>
-          {(detail.verificationRequired ? clerk : can(user, WORKING) && (candidates.data?.length ?? 0) > 0) && <CandidateSheetActions verification={detail.verificationRequired} documentId={id!} documentCode={detail.code} />}
+
           {can(user, WORKING) && extractJob && (
             <Button
               icon={<PauseCircleOutlined />}
@@ -444,13 +459,20 @@ export default function DocumentReview() {
       )}
       {detail.status === 'FAILED' && <Alert type="error" showIcon title="Không xử lý được văn bản" description={detail.processingError} style={{ marginBottom: 16 }} />}
 
-      <Row gutter={[16, 16]}>
-        <Col xs={24} xl={13}>
+      {sheetEnabled && (
+        <CandidateSheetActions verification={detail.verificationRequired} documentId={detail.id}
+          documentCode={detail.code} candidates={filter === 'OPEN' || filter === 'ALL' ? candidates.data ?? [] : []}
+          submitted={filter === 'SUBMITTED' ? submitted : []} busy={edits.busy}
+          onApproved={() => setFilter('APPROVED')} onApplied={() => { setMode('grid'); setFilter('OPEN'); }} />
+      )}
+      <Row gutter={[16, 16]} className="sheet-review">
+        <Col xs={24} lg={showProposals ? 9 : 12} xxl={showProposals ? 10 : 12}>
           <Card
+            size="small"
             className="card-flush doc-viewer"
-            title="Nội dung văn bản"
-            extra={
-              <Flex gap={8} align="center">
+            title={
+              <Flex gap={8} align="center" wrap>
+                <span style={{ marginRight: 'auto' }}>Nội dung văn bản</span>
                 {original && (
                   <Segmented
                     size="small"
@@ -467,7 +489,7 @@ export default function DocumentReview() {
             }
           >
             {original && view === 'original' ? (
-              <div className={`doc-preview is-pdf review-pdf${original === 'pdf' ? '' : ` is-${original}`}`}>
+              <div ref={originalRef} className={`doc-preview is-pdf review-pdf${original === 'pdf' ? '' : ` is-${original}`}`}>
                 {!bytes ? (
                   <PageSkeleton />
                 ) : original === 'pdf' ? (
@@ -487,34 +509,39 @@ export default function DocumentReview() {
                     Nhận dạng ảnh{current.ocrConfidence ? ` · độ tin cậy ${pct(current.ocrConfidence)}` : ''}
                   </Tag>
                 )}
-                <DocText text={current.text} quote={selected && selected.pageNumber === current.pageNumber ? selected.sourceQuote : selected?.pageNumber ? null : selected?.sourceQuote} />
+                <DocText text={current.text} quote={textQuote} />
               </ScrollBox>
             ) : (
               <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={processing ? 'Đang đọc văn bản' : 'Chưa có nội dung'} style={{ padding: 32 }} />
             )}
           </Card>
         </Col>
-        <Col xs={24} xl={11}>
-          {detail.verificationRequired && <VerificationPanel documentId={id!} candidates={candidates.data ?? []}
-            onAdd={() => setEditing(null)} onFocus={row => { setSnapshot(row); setSelectedId(row.id); }} />}
-          {(!detail.verificationRequired || clerk) && (
+        <Col xs={24} lg={showProposals ? 15 : 12} xxl={showProposals ? 14 : 12}>
+          {showProposals && (
           <Card
-            className="card-flush"
+            className="card-flush sheet-card"
+            size="small"
+            loading={candidates.isLoading}
             title={`Đề xuất trích xuất (${num(candidates.data?.length ?? detail.counts.candidates)})`}
+            extra={<Segmented size="small" value={mode} disabled={edits.busy}
+              onChange={value => setMode(value as 'grid' | 'cards')}
+              options={[{ value: 'grid', label: 'Bảng' }, { value: 'cards', label: 'Thẻ' }]} />}
           >
             <Flex className="card-filter" gap={8} wrap>
               <Segmented
                 size="small"
                 value={filter}
+                disabled={edits.busy}
                 onChange={value => setFilter(String(value))}
                 options={[
+                  ...(submitted.length ? [{ value: 'SUBMITTED', label: `Chờ tôi duyệt ${submitted.length}` }] : []),
                   { value: 'OPEN', label: `Chờ xử lý ${(counts.PROPOSED ?? 0) + (counts.SUBMITTED ?? 0)}` },
                   { value: 'APPROVED', label: `Đã duyệt ${counts.APPROVED ?? 0}` },
                   { value: 'REJECTED', label: `Từ chối ${counts.REJECTED ?? 0}` },
                   { value: 'ALL', label: 'Tất cả' },
                 ]}
               />
-              <Segmented
+              {mode === 'cards' && <Segmented
                 size="small"
                 value={groupBy}
                 onChange={value => setGroupBy(value as GroupBy)}
@@ -523,13 +550,15 @@ export default function DocumentReview() {
                   { value: 'category', label: 'Theo lĩnh vực' },
                   { value: 'none', label: 'Không nhóm' },
                 ]}
-              />
+              />}
             </Flex>
-            <ScrollBox bodyClassName="candidate-list">
-              {candidates.error && !candidates.data ? (
-                <LoadError error={candidates.error} retry={() => void candidates.refetch()} />
-              ) : list.length ? (
-                groups.map(group => {
+            {candidates.error && !candidates.data ? (
+              <LoadError error={candidates.error} retry={() => void candidates.refetch()} />
+            ) : list.length ? mode === 'grid' ? (
+              <SheetGrid key={filter} groups={groups} selectedId={selectedId} onSelect={focusSource} edits={edits} readonly={!sheetEnabled || edits.state === 'stale'} />
+            ) : (
+              <ScrollBox bodyClassName="candidate-list">
+                {groups.map(group => {
                   const open = !collapsed.has(group.key);
                   return (
                     <div key={group.key || 'all'} className="candidate-group">
@@ -554,37 +583,16 @@ export default function DocumentReview() {
                       ))}
                     </div>
                   );
-                })
-              ) : (
-                <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={processing ? 'Đang trích xuất' : 'Không có đề xuất'} style={{ padding: 32 }} />
-              )}
-            </ScrollBox>
+                })}
+              </ScrollBox>
+            ) : (
+              <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={processing ? 'Đang trích xuất' : 'Không có đề xuất'} style={{ padding: 32 }} />
+            )}
           </Card>
           )}
-          {detail.jobs.length > 0 && (
-            <Card size="small" title="Lượt xử lý" style={{ marginTop: 16 }}>
-              <Flex vertical gap={6}>
-                {detail.jobs.slice(0, 6).map(job => (
-                  <Flex key={job.id} justify="space-between" gap={12} wrap className="entry-meta">
-                    <span>
-                      {JOB_LABEL[job.kind] ?? job.kind} · {JOB_STATUS[job.status] ?? job.status}
-                      {job.model ? ` · ${job.model}` : ''}
-                    </span>
-                    <span>{dateTime(job.finishedAt ?? job.startedAt ?? job.createdAt)}</span>
-                    {job.status === 'COMPLETED' && jobSummary(job) && <Typography.Text type="secondary" style={{ flexBasis: '100%', fontSize: 12 }}>{jobSummary(job)}</Typography.Text>}
-                    {job.note && (
-                      <Typography.Text
-                        type={(job.stats as { degraded?: boolean } | null)?.degraded ? 'danger' : 'secondary'}
-                        style={{ flexBasis: '100%', fontSize: 12 }}
-                      >
-                        {job.note}
-                      </Typography.Text>
-                    )}
-                  </Flex>
-                ))}
-              </Flex>
-            </Card>
-          )}
+          {detail.verificationRequired && <div className="sheet-verification" inert={edits.busy}>
+            <VerificationPanel documentId={id} candidates={candidates.data ?? []} onAdd={() => setEditing(null)} onFocus={focusSource} />
+          </div>}
         </Col>
       </Row>
       <ProposalForm sourceId={editing === null ? id : undefined} open={editing !== undefined} item={editing} onClose={() => setEditing(undefined)} />

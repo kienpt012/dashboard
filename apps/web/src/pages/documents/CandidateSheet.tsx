@@ -1,9 +1,12 @@
-import { FileExcelOutlined, UploadOutlined } from '@ant-design/icons';
-import { Alert, App, Button, Checkbox, Descriptions, Flex, Modal, Typography } from 'antd';
+import { CheckOutlined, FileExcelOutlined, SendOutlined, UploadOutlined } from '@ant-design/icons';
+import { Alert, App, Button, Card, Descriptions, Flex, Modal, Radio, Table, Tag, Typography } from 'antd';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
+import { useMe } from '@/app/session';
+import { candidatePlan, date } from '@/lib/format';
 import { invalidate } from '@/hooks/useApi';
-import { errorText, http, saveBlob } from '@/lib/api';
+import { ApiError, errorText, http, saveBlob } from '@/lib/api';
+import { canEditSheetRow, missingCells, type SheetRow } from './SheetGrid';
 
 type Issue = { row: number; message: string };
 type SheetResult = {
@@ -17,8 +20,6 @@ type SheetResult = {
   errors: Issue[];
   warnings: Issue[];
   totalRows: number;
-  submitted?: number;
-  incomplete?: { id: string; name: string; missing: string[] }[];
 };
 
 const FIELD_LABELS: Record<string, string> = {
@@ -65,37 +66,99 @@ function NameList({ title, items }: { title: string; items: { key: string; text:
   );
 }
 
-/**
- * Bảng chỉ tiêu theo khuôn Phụ lục 1: chuyên viên tải về, chuẩn hoá trong Excel, tải lên lại; hệ thống hiện trước các
- * thay đổi rồi mới ghi, và có thể trình luôn để từng phòng chủ trì nhận đề xuất của phòng mình.
- */
-export function CandidateSheetActions({ documentId, documentCode, verification }: { documentId: string; documentCode: string; verification?: boolean }) {
-  const { message, modal } = App.useApp();
+function incomplete(rows: SheetRow[]) {
+  const count = rows.reduce((total, row) => total + missingCells(row).length, 0);
+  const noYear = rows.find(row => !row.targetYear);
+  return [
+    count ? `Còn thiếu ${count} ô bắt buộc. Chọn số ô thiếu trong bảng để kiểm tra.` : '',
+    noYear ? `Bổ sung năm kế hoạch cho “${noYear.name || 'Chỉ tiêu chưa có tên'}” trong mục Thẻ.` : '',
+  ].filter(Boolean).join(' ');
+}
+
+type Review = { action: 'submit' | 'choose' | 'approve'; rows: SheetRow[] };
+
+export function CandidateSheetActions({ documentId, documentCode, verification, candidates, submitted, busy, onApplied, onApproved }: {
+  documentId: string;
+  documentCode: string;
+  verification?: boolean;
+  candidates: SheetRow[];
+  submitted: SheetRow[];
+  busy: boolean;
+  onApplied: () => void;
+  onApproved: () => void;
+}) {
+  const user = useMe();
+  const { message } = App.useApp();
   const client = useQueryClient();
   const input = useRef<HTMLInputElement>(null);
-  const [downloading, setDownloading] = useState(false);
+  const [downloading, setDownloading] = useState<'draft' | 'submitted' | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<SheetResult | null>(null);
   const [checking, setChecking] = useState(false);
   const [applying, setApplying] = useState(false);
-  const [sendImmediately, setSubmit] = useState(true);
-  const submit = !verification && sendImmediately;
+  const [recipient, setRecipient] = useState<'LEADER' | 'MANAGER'>('LEADER');
+  const [sending, setSending] = useState(false);
+  const [review, setReview] = useState<Review | null>(null);
+  const [picked, setPicked] = useState<React.Key[]>([]);
+  const drafts = candidates.filter(row => row.status === 'PROPOSED' && canEditSheetRow(row, user));
+  const ready = drafts.filter(row => row.humanEdited);
+  const approving = review?.action === 'approve';
+  const selection = review?.rows.filter(row => !picked.length || picked.includes(row.id)) ?? [];
+  const reason = incomplete(submitted.length ? submitted : drafts);
+  const selectionIssue = incomplete(selection);
+  const locked = busy || checking || applying || sending;
+  const path = `/documents/${documentId}/candidate-sheet`;
 
-  async function download() {
-    setDownloading(true);
+  function confirmReview(action: Review['action'], rows: SheetRow[]) {
+    setPicked([]);
+    setRecipient('LEADER');
+    setReview({ action, rows });
+  }
+
+  async function sendReview() {
+    if (!review || !selection.length || locked || selectionIssue) return;
+    setSending(true);
+    const rows = selection.map(({ id, version }) => ({ id, version }));
     try {
-      saveBlob(await http.blob(`/documents/${documentId}/candidate-sheet`), `Bang_chi_tieu_${documentCode}.xlsx`);
+      if (approving) {
+        const result = await http.post<{ approved: number }>(`${path}/approve`, { rows });
+        message.success(`Đã duyệt ${result.approved} chỉ tiêu.`);
+      } else {
+        const result = await http.post<{ submitted: number }>(`${path}/submit`, {
+          recipient, rows, ...(review.action === 'submit' ? { confirmed: true } : {}),
+        });
+        message.success(`Đã gửi ${result.submitted} chỉ tiêu đến ${recipient === 'LEADER' ? 'Lãnh đạo UBND' : 'Thủ trưởng đơn vị'}.`);
+      }
+      await invalidate(client, ['/documents', '/candidates', '/my-work', '/workspace', '/notifications', ...(approving ? ['/targets', '/ioc'] : [])]);
+      if (approving) onApproved();
+      setReview(null);
+    } catch (error) {
+      message.error(errorText(error, approving ? 'Không duyệt được bảng' : 'Không gửi được bảng'));
+      if (error instanceof ApiError && error.status === 409) {
+        setReview(null);
+        await invalidate(client, ['/candidates', '/documents']);
+      }
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function download(sent = false) {
+    setDownloading(sent ? 'submitted' : 'draft');
+    try {
+      const blob = await http.blob(path + (sent ? '?status=SUBMITTED' : ''));
+      saveBlob(blob, `${sent ? 'Bang_da_gui' : 'Phu_luc_chi_tieu'}_${documentCode}.xlsx`);
     } catch (error) {
       message.error(errorText(error, 'Không tạo được bảng chỉ tiêu'));
     } finally {
-      setDownloading(false);
+      setDownloading(null);
     }
   }
 
   async function send(chosen: File, apply: boolean) {
     const body = new FormData();
     body.append('file', chosen);
-    return http.post<SheetResult>(`/documents/${documentId}/candidate-sheet?apply=${apply ? 1 : 0}&submit=${apply && submit ? 1 : 0}`, body);
+    return http.post<SheetResult>(`${path}?apply=${apply ? 1 : 0}`, body);
   }
 
   async function check(chosen: File) {
@@ -123,24 +186,9 @@ export function CandidateSheetActions({ documentId, documentCode, verification }
         `${result.updates.length} chỉ tiêu được sửa`,
         `${result.creates.length} chỉ tiêu thêm mới`,
         `${result.drops.length} chỉ tiêu bị loại`,
-        ...(result.submitted !== undefined && submit ? [`${result.submitted} đề xuất đã trình đến phòng chủ trì`] : []),
       ];
-      if (result.incomplete?.length) {
-        modal.warning({
-          title: 'Đã cập nhật bảng chỉ tiêu',
-          content: (
-            <>
-              <p>{parts.join(', ')}.</p>
-              <p>{result.incomplete.length} đề xuất chưa trình vì còn thiếu thông tin:</p>
-              <ul style={{ paddingLeft: 18, maxHeight: 200, overflow: 'auto' }}>
-                {result.incomplete.map(item => <li key={item.id}>{item.name}: thiếu {item.missing.join(', ')}</li>)}
-              </ul>
-            </>
-          ),
-        });
-      } else {
-        message.success(`Đã cập nhật: ${parts.join(', ')}.`);
-      }
+      onApplied();
+      message.success(`Đã cập nhật: ${parts.join(', ')}.`);
     } catch (error) {
       message.error(errorText(error, 'Không cập nhật được bảng'));
     } finally {
@@ -149,15 +197,76 @@ export function CandidateSheetActions({ documentId, documentCode, verification }
   }
 
   const blocked = Boolean(preview?.errors.length);
-  const nothing = preview && !preview.updates.length && !preview.creates.length && !preview.drops.length && !preview.reordered;
   return (
-    <>
-      <Button icon={<FileExcelOutlined />} loading={downloading} onClick={() => void download()}>
-        Tải bảng chỉ tiêu
-      </Button>
-      <Button icon={<UploadOutlined />} loading={checking} onClick={() => input.current?.click()}>
-        Tải bảng đã chuẩn hoá
-      </Button>
+    <Card size="small" className="sheet-actions">
+      <Flex wrap gap={8} align="center" justify="space-between">
+        <Flex wrap gap={8}>
+          <Button icon={<FileExcelOutlined />} disabled={busy || !!downloading} loading={downloading === 'draft'}
+            onClick={() => void download()}>Tải phụ lục Excel</Button>
+          <Button icon={<UploadOutlined />} disabled={locked} loading={checking} onClick={() => input.current?.click()}
+            title="Chọn “Bỏ” ở cột Xử lý trong tệp Excel để loại dòng. Bạn sẽ được xem trước thay đổi.">
+            Nhập Excel đã kiểm tra
+          </Button>
+        </Flex>
+        {verification ? <Typography.Text type="secondary">Trình từng đơn vị ở mục Đối chiếu chỉ tiêu theo đơn vị.</Typography.Text>
+          : submitted.length ? (
+            <Flex wrap gap={8}>
+              <Button icon={<FileExcelOutlined />} disabled={busy || !!downloading} loading={downloading === 'submitted'}
+                onClick={() => void download(true)}>Tải Excel bảng đã gửi</Button>
+              <Button type="primary" icon={<CheckOutlined />} disabled={locked || !!reason}
+                onClick={() => confirmReview('approve', submitted)}>Duyệt toàn bảng ({submitted.length} chỉ tiêu)</Button>
+            </Flex>
+          ) : drafts.length > 0 && (
+            <Flex wrap gap={8}>
+              {ready.length > 0 && <Button disabled={locked} onClick={() => confirmReview('choose', ready)}>
+                Gửi theo dòng ({ready.length})
+              </Button>}
+              <Button type="primary" icon={<SendOutlined />} disabled={locked || !!reason}
+                onClick={() => confirmReview('submit', drafts)}>Hoàn thành và gửi Lãnh đạo UBND</Button>
+            </Flex>
+          )}
+      </Flex>
+      {!verification && reason && <div role="status" className="sheet-incomplete">
+        {submitted.length ? 'Chưa thể duyệt.' : 'Chưa thể gửi toàn bảng.'} {reason}
+      </div>}
+      <Modal open={!!review} title={approving ? 'Duyệt toàn bảng chỉ tiêu' : 'Gửi chỉ tiêu kiểm tra'}
+        width={review?.action === 'choose' ? 940 : 580} okText={approving ? 'Xác nhận duyệt' : 'Xác nhận gửi'} cancelText="Hủy"
+        okButtonProps={{ disabled: locked || !selection.length || !!selectionIssue }}
+        onCancel={() => !sending && setReview(null)} onOk={() => void sendReview()} confirmLoading={sending} destroyOnHidden>
+        <Flex vertical gap={12}>
+          {!approving && (
+            <Radio.Group value={recipient} disabled={sending} onChange={event => setRecipient(event.target.value)}>
+              <Radio value="LEADER">Lãnh đạo UBND</Radio>
+              <Radio value="MANAGER">Thủ trưởng đơn vị</Radio>
+            </Radio.Group>
+          )}
+          <strong>{approving ? `Xác nhận duyệt toàn bộ ${selection.length} chỉ tiêu đã gửi?` :
+            `Xác nhận đã rà soát và gửi ${selection.length} chỉ tiêu đến ${recipient === 'LEADER' ? 'Lãnh đạo UBND' : 'Thủ trưởng đơn vị'}?`}</strong>
+          {!approving && recipient === 'MANAGER' && <div>Mỗi Thủ trưởng nhận các dòng thuộc đơn vị chủ trì của mình.</div>}
+          {review?.action === 'choose' ? (
+            <>
+              <Typography.Text type="secondary">Chọn từng dòng để gửi riêng. Để trống để gửi tất cả các dòng đã cập nhật.</Typography.Text>
+              <Table<SheetRow> rowKey="id" size="small" dataSource={review.rows}
+                rowSelection={{ selectedRowKeys: picked, onChange: keys => setPicked(keys), getCheckboxProps: () => ({ disabled: sending }) }}
+                scroll={{ x: 860 }} pagination={{ defaultPageSize: 10, hideOnSinglePage: true }}
+                columns={[
+                  { title: 'STT', width: 60, render: (_, row) => row.ordinal || review.rows.indexOf(row) + 1 },
+                  { title: 'Chỉ tiêu', dataIndex: 'name' },
+                  { title: 'Kế hoạch', width: 140, render: (_, row) => candidatePlan(row) },
+                  { title: 'Đơn vị chủ trì', width: 170, render: (_, row) => row.responsibleDepartment?.name ?? row.responsibleDepartmentName ?? '—' },
+                  { title: 'Hạn', width: 110, render: (_, row) => row.deadline ? date(row.deadline) : '—' },
+                  { title: 'Trang gốc', dataIndex: 'pageNumber', width: 90 },
+                  { title: 'Trạng thái', width: 135, render: () => <Tag color="green">Đã cập nhật</Tag> },
+                ]} />
+              {selectionIssue && <Alert type="warning" showIcon title={selectionIssue} />}
+            </>
+          ) : (
+            <ol style={{ margin: 0, maxHeight: 260, overflow: 'auto' }}>
+              {selection.map(row => <li key={row.id}>{row.name} · {candidatePlan(row)} · {row.responsibleDepartment?.name ?? 'Chưa chọn đơn vị'}</li>)}
+            </ol>
+          )}
+        </Flex>
+      </Modal>
       <input
         ref={input}
         type="file"
@@ -172,9 +281,9 @@ export function CandidateSheetActions({ documentId, documentCode, verification }
         open={Boolean(preview)}
         title="Xem trước thay đổi từ bảng chỉ tiêu"
         width={720}
-        onCancel={() => { setPreview(null); setFile(null); }}
-        okText={submit ? 'Cập nhật và trình' : 'Cập nhật'}
-        okButtonProps={{ disabled: blocked || (Boolean(nothing) && !submit), loading: applying }}
+        onCancel={() => { if (applying) return; setPreview(null); setFile(null); }}
+        okText="Xác nhận cập nhật bảng"
+        okButtonProps={{ disabled: blocked || !preview?.totalRows, loading: applying }}
         onOk={() => void apply()}
         destroyOnHidden
       >
@@ -208,12 +317,10 @@ export function CandidateSheetActions({ documentId, documentCode, verification }
                 description={'Muốn loại chỉ tiêu, hãy chọn "Bỏ" ở cột Xử lý thay vì xoá hàng.'}
               />
             )}
-            {!verification && <Checkbox checked={submit} onChange={event => setSubmit(event.target.checked)}>
-              Trình luôn các đề xuất đủ thông tin; mỗi phòng chủ trì nhận đề xuất của phòng mình để duyệt
-            </Checkbox>}
+            <Typography.Text type="secondary">Các dòng xác nhận sẽ thay thế dữ liệu nháp tương ứng. Chưa gửi cho người duyệt.</Typography.Text>
           </Flex>
         )}
       </Modal>
-    </>
+    </Card>
   );
 }

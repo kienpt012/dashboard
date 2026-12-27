@@ -409,6 +409,8 @@ export type CandidateFieldConfidence={
 
 export type IndicatorCandidate={
   targetText?:string|null;
+  /** Kế hoạch kèm ký hiệu văn bản ghi ("> 10", "2 - 3"); null thì hiện số trần. */
+  planText?:string|null;
   verificationSheetId?:string|null;
   id:string;
   documentId:string;
