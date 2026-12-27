@@ -11,8 +11,8 @@ Chuẩn bị hai tệp Excel khác nhau. Dòng đầu gồm **STT**, **Tên ch�
 | Tính năng | Vai | Mở ở đâu | Thao tác | Kết quả phải thấy | Đạt |
 |---|---|---|---|---|---|
 | Bóc tách | Văn thư | Kho văn bản → Tải văn bản lên | Chọn tệp đầu, Gửi trực tiếp, bật Trích xuất chỉ tiêu, bấm Tải và trích xuất | Có hai dòng đúng số, đơn vị tính và nguồn | ☐ |
-| Sửa ô | Văn thư | Văn bản vừa tải → Bảng chỉ tiêu | Điền kỳ Quý, hạn cuối năm kế hoạch, đơn vị chủ trì và các ô còn thiếu. Tải lại trang | Giá trị đã lưu còn đủ, mở được tệp gốc | ☐ |
-| Trình bảng | Văn thư | Bảng chỉ tiêu | Chọn Hoàn thành và gửi Lãnh đạo UBND → Xác nhận gửi | Cả hai dòng chờ duyệt. Kiểm tra quyền Quản trị ở mục 2 trước khi duyệt | ☐ |
+| Sửa ô | Văn thư | Văn bản vừa tải → Đề xuất trích xuất → Bảng | Điền kỳ Quý, hạn cuối năm kế hoạch, đơn vị chủ trì và các ô còn thiếu. Tải lại trang | Giá trị đã lưu còn đủ, mở được tệp gốc | ☐ |
+| Trình bảng | Văn thư | Văn bản vừa tải | Chọn Hoàn thành và gửi Lãnh đạo UBND → Xác nhận gửi | Cả hai dòng chờ duyệt. Kiểm tra quyền Quản trị ở mục 2 trước khi duyệt | ☐ |
 | Duyệt bảng | Lãnh đạo UBND | Thông báo → Văn bản vừa trình | Tải Excel bảng đã gửi, đối chiếu rồi chọn Duyệt toàn bảng → Xác nhận duyệt | Danh mục có hai chỉ tiêu, mỗi dòng chỉ tạo một lần | ☐ |
 | Đối chiếu | Văn thư → Lãnh đạo Văn phòng | Kho văn bản → Tệp thứ hai | Chọn Qua Văn phòng, trích xuất, điền đủ như trên, Trình bảng. Đổi vai và Duyệt chuyển | Đơn vị chủ trì nhận đúng bảng. Kiểm tra phạm vi đơn vị ở mục 2 trước khi chốt | ☐ |
 | Phân công và chốt | Thủ trưởng → Chuyên viên → Thủ trưởng | Thông báo → Đối chiếu chỉ tiêu theo đơn vị | Xác nhận tiếp nhận, Phân công, ghi phạm vi và hạn tương lai. Chuyên viên đối chiếu từng dòng với nguồn, xác nhận và Gửi kết quả. Thủ trưởng Chốt danh sách | Khi các dòng khớp và đủ, bảng chuyển sang Đã chốt | ☐ |
