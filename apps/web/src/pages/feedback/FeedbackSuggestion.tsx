@@ -42,17 +42,17 @@ export function FeedbackSuggestion({ id, action, onSuggestedCategory, onSuggeste
 
   if (query.isError || data?.state === 'unavailable') {
     return <Flex align="center" wrap gap={8} style={{ marginBottom: 12 }}>
-      <Typography.Text type="secondary">Chưa có gợi ý AI. Bạn vẫn có thể xử lý thủ công.</Typography.Text>
+      <Typography.Text type="secondary">Chưa có gợi ý. Có thể phân loại thủ công.</Typography.Text>
       <Button size="small" loading={query.isFetching} onClick={() => void query.refetch()}>Thử lại</Button>
     </Flex>;
   }
   if (data?.state !== 'ready') return <Flex gap={8} style={{ marginBottom: 12 }}>
-    <Spin size="small" /> AI đang phân tích. Bạn có thể tiếp tục xử lý.
+    <Spin size="small" /> Đang phân tích phản ánh.
   </Flex>;
 
   return <Alert showIcon type={data.review ? 'warning' : 'info'} style={{ marginBottom: action ? 16 : 0 }}
     title={<Flex align="center" wrap gap={6}>
-      <strong>AI đề xuất · {data.label}</strong>
+      <strong>Gợi ý · {data.label}</strong>
       <Tag>Độ tin cậy {Math.round(data.confidence * 100)}%</Tag>
       {data.review && <Tag color="orange">Cần rà soát</Tag>}
     </Flex>}

@@ -34,10 +34,18 @@ export default function ProcedureCatalog() {
   const [search, setSearch] = useState('');
   const catalog = useQuery({
     queryKey: [endpoint],
-    queryFn: ({ signal }) => http.get<Catalog>(endpoint, signal),
-    refetchInterval: query => query.state.data?.update.state === 'running' ? 3000 : false,
+    queryFn: ({ signal }) => http.get<Catalog | { unavailable: true }>(endpoint + '?optional=1', signal),
+    refetchInterval: query => query.state.data && 'update' in query.state.data && query.state.data.update.state === 'running' ? 3000 : false,
   });
   const sync = useAction(() => http.post(endpoint + '/update', {}), { refresh: [endpoint] });
+  if (catalog.data && 'unavailable' in catalog.data) {
+    return (
+      <Page title="Kho thủ tục hành chính">
+        <Alert showIcon type="warning" title="Kho thủ tục tạm thời chưa sẵn sàng."
+          action={<Button loading={catalog.isFetching} onClick={() => void catalog.refetch()}>Thử lại</Button>} />
+      </Page>
+    );
+  }
   const update = catalog.data?.update;
   const items = catalog.data?.items ?? [];
   const term = searchable(search.trim());
@@ -63,7 +71,7 @@ export default function ProcedureCatalog() {
       <Flex vertical gap={16}>
         {catalog.isError && <LoadError error={catalog.error} retry={() => void catalog.refetch()} />}
         {update?.state === 'running' && (
-          <Alert showIcon type="info" title="Đang đồng bộ danh mục và nạp thay đổi vào chatbot." />
+          <Alert showIcon type="info" title="Đang cập nhật kho hỏi đáp." />
         )}
         {update?.state === 'failed' && <Alert showIcon type="error" title={update.error} />}
         {update?.state === 'completed' && (

@@ -5,6 +5,7 @@ import {
   Get,
   HttpCode,
   Post,
+  Query,
   Req,
   ServiceUnavailableException,
   UseGuards,
@@ -156,8 +157,13 @@ export class ChatbotProxyController {
 
   @Get('tthc-data')
   @UseGuards(JwtAuthGuard)
-  catalog() {
-    return this.requestCatalog('/catalog', 'GET');
+  async catalog(@Query('optional') optional?: string) {
+    try {
+      return await this.requestCatalog('/catalog', 'GET');
+    } catch (error) {
+      if (optional === '1' && error instanceof ServiceUnavailableException) return { unavailable: true };
+      throw error;
+    }
   }
 
   @Post('tthc-data/update')
