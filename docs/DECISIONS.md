@@ -3,6 +3,8 @@
 Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa chọn → căn cứ. Quyết định chỉ được
 đảo ngược khi có bằng chứng mới, ghi rõ lý do và tác động migration.
 
+Các số D-043 đến D-047 dành cho phần trích xuất văn bản đang làm ở nhánh `dev/khang`.
+
 ## D-001 · 2026-07-26 · Modular monolith, không tách microservice ở giai đoạn prototype
 
 - **Phương án**: (a) giữ NestJS monolith mở rộng thêm module; (b) tách AI service Python/FastAPI; (c) microservices đầy đủ.
@@ -301,3 +303,38 @@ Mỗi quyết định: bối cảnh → phương án đã cân nhắc → lựa 
   hay bản sao lưu không lộ mật khẩu của tài khoản kết nối. Chi tiết: [kết nối dữ liệu ngoài](ket-noi-du-lieu.md).
 - **Câu hỏi mở**: kiểm tra chữ ký số XML (XML-DSig) khi có chứng thư và quy định của từng dịch vụ; token giữ trong bộ nhớ
   từng tiến trình API.
+
+## D-048 · 2026-12-23 · Thủ tục hành chính: lớp dữ liệu của phường trên dữ liệu quốc gia, mẫu tờ khai là dữ liệu, thay đổi có người rà
+
+- **Bối cảnh**: trang tra cứu thủ tục đọc danh mục quốc gia đóng gói sẵn, đồng bộ bằng lệnh chạy tay, tờ khai viết cứng trong mã.
+  Đo ngày 23/12/2026: 41% trong 140 câu hỏi đời thường cho đúng thủ tục ở vị trí đầu, 36% không ra kết quả; 679 trong 1.099
+  thủ tục cấp xã là của tỉnh khác; kho văn bản có 327 trong 447 số nghị định năm 2026 mà không có cảnh báo. Dữ liệu quốc gia
+  ghi UBND cấp xã chứng thực giao dịch, trong khi Quyết định 21/2026/QĐ-UBND đã chuyển việc này của phường Lái Thiêu sang tổ
+  chức hành nghề công chứng từ 27/04/2026.
+- **Phương án**: (a) giữ danh mục quốc gia, cải thiện từ điển tìm kiếm; (b) chép danh mục thành bản riêng của phường và biên tập
+  trực tiếp; (c) giữ nguyên bản công bố, phủ một lớp dữ liệu của phường lên trên.
+- **Chọn**: (c). Bốn lớp: bản công bố, lớp của phường, mẫu tờ khai, văn bản; mỗi lớp gồm phần gốc trong ảnh Docker và phần
+  thay đổi trong PostgreSQL. Bản công bố mới hiện ngay vì là nguồn chính thức; phần do phường soạn gắn "đang cập nhật" đến khi
+  có người rà. Tìm kiếm chạy song song từ khoá và theo nghĩa trên cách gọi đời thường, gộp bằng RRF; thiếu mô hình thì chỉ dùng
+  từ khoá. Mẫu tờ khai là khai báo JSON kèm tệp Word lấy từ Công báo, điền trên trình duyệt.
+- **Không chọn**: (a) — không sửa được nơi nhận sai và thủ tục của tỉnh khác; (b) — phường không có thẩm quyền sửa thủ tục do bộ,
+  Thành phố công bố (Nghị định 385/2026, Điều 16), và mỗi lần nguồn đổi phải gộp tay.
+- **Căn cứ**: cập nhật không phải dựng lại ảnh; quay lại bản trước bằng một thao tác; thêm tờ khai không sửa mã; dữ liệu tờ khai
+  không rời máy người dân. Chi tiết: [nghiệp vụ](nghiep-vu-thu-tuc-hanh-chinh.md), [kiến trúc](kien-truc-thu-tuc.md).
+- **Câu hỏi mở**: kết nối chính thức tới cơ sở dữ liệu quốc gia về thủ tục hành chính thay cho đọc phần công khai; địa chỉ, giờ
+  làm việc, mức lệ phí của phường; chuyển mẫu hộ tịch theo Luật Hộ tịch 03/2026/QH16 trước 01/03/2027.
+
+## D-049 · 2026-12-25 · Mười mẫu tờ khai viết bằng mã được theo dõi và khoá như mẫu khai báo; khoá mẫu không làm mất nội dung đang điền
+
+- **Bối cảnh**: CT01, TK01 và tám mẫu hộ tịch có trước bộ máy khai báo, ánh xạ ô nằm trong mã của trang điền. Văn bản ban hành các mẫu này
+  bị thay thế thì phần cập nhật không mở việc rà cho mẫu, người duyệt cũng không khoá được, dù đây là mẫu của các việc hằng ngày như
+  khai sinh, kết hôn, cư trú.
+- **Phương án**: (a) viết lại mười mẫu thành khai báo; (b) giữ nguyên trang điền, khai riêng số hiệu văn bản, phụ lục, thủ tục dùng mẫu để
+  theo dõi và khoá; (c) khoá bằng cách phát hành bản mới của trang.
+- **Chọn**: (b), ở `apps/api/data/mapped-forms.json`. Trang rà soát, việc rà và `ProcedureFormState` dùng chung cho cả hai loại. API chỉ nhắc
+  tới mẫu ánh xạ khi mẫu đang ngừng dùng; không hỏi được trạng thái thì coi như ngừng. Trang điền kiểm lại lúc mở và lúc tạo tệp Word;
+  mẫu ngừng dùng thì giữ nội dung đã điền để xem lại, nêu lý do, không tạo tệp Word.
+- **Không chọn**: (a) — mười mẫu có phần điền riêng trong `forms/word.ts` (bảng thành viên của CT01, chỗ chấm của TK01), viết lại phải đối chiếu
+  từng mẫu, nên làm dần khi mẫu thay đổi; (c) — chậm, phải dựng lại ảnh, bản nháp đang mở không biết mẫu đã ngừng.
+- **Căn cứ**: người dân không nộp phải mẫu cũ; người đang điền không mất công. Tám mẫu hộ tịch sẽ được thay khi có thông tư hướng dẫn Luật
+  Hộ tịch 03/2026/QH16.

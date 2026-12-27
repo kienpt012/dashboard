@@ -80,7 +80,7 @@ API container kết nối Ollama `0.32.4` đang chạy trên Windows host qua `h
 - `EXTRACTION_MAX_LLM_CHUNKS=40`
 - `TESSERACT_LANGS=vie+eng`
 
-`qwen3:4b-instruct-2507-q4_K_M` đang được ứng dụng gọi cho cả trích xuất chỉ tiêu và IOC Copilot. `bge-m3:latest` đã cài và đã kiểm thử vector 1024 chiều, nhưng chưa được ứng dụng gọi cho đến giai đoạn RAG. Tesseract cùng dữ liệu `vie+eng` nằm trong image API và được gọi theo từng job, không phải service cần khởi động riêng.
+`qwen3:4b-instruct-2507-q4_K_M` đang được ứng dụng gọi cho cả trích xuất chỉ tiêu và IOC Copilot. `bge-m3` tạo véc-tơ cho câu hỏi ở trang tra cứu thủ tục; thiếu mô hình hoặc Ollama tạm dừng thì trang tìm bằng từ khoá. Tesseract cùng dữ liệu `vie+eng` nằm trong image API và được gọi theo từng job, không phải service cần khởi động riêng.
 
 Các màn hình AI sau đăng nhập:
 
@@ -88,6 +88,25 @@ Các màn hình AI sau đăng nhập:
 - IOC Copilot: `http://localhost:8080/admin/copilot`
 
 `GET /api/health` chủ ý chỉ kiểm tra API và kết nối cơ sở dữ liệu để cơ chế hạ cấp khi Ollama tạm dừng vẫn hoạt động. `npm run start:ioc` và `start-ioc.cmd` kiểm tra thêm khả năng container API kết nối Ollama cũng như sự hiện diện của `vie`, `eng` trong Tesseract.
+
+### Thủ tục hành chính cho người dân
+
+Trang `/thu-tuc` chạy ngay sau khi cài: danh mục, chi tiết thủ tục, tờ khai và nội dung của phường nằm trong ảnh API. Phần dưới đây là
+tuỳ chọn.
+
+| Thành phần | Cách bật | Khi không bật |
+|---|---|---|
+| Đọc văn bản mới | `PROCEDURE_UPDATES_ENABLED=true`. API đọc Công báo Chính phủ, Công báo Thành phố 6 giờ một lần, Cổng văn bản Chính phủ mỗi ngày | Dữ liệu dừng ở ngày đóng gói; trang ghi rõ ngày cập nhật |
+| Ngày nghỉ, ngày làm bù | `PROCEDURE_HOLIDAYS`, `PROCEDURE_WORKDAYS`, dạng `YYYY-MM-DD`, cách nhau bằng dấu phẩy; khai lại mỗi đầu năm | Hạn rà chỉ trừ thứ Bảy, Chủ nhật và 01/01, 30/4, 01/5, 02/9, 24/11 |
+| Nội dung văn bản pháp luật | Thư mục `legal-data` (`content.sqlite` khoảng 1,5 GB) gắn chỉ đọc vào `/app/legal-data`; cách dựng ở [tài liệu tra cứu](tra-cuu-thu-tuc.md) | Tra được theo tên, số hiệu; không đọc được toàn văn |
+| Tìm theo nghĩa | Ollama có mô hình `bge-m3` | Tìm bằng từ khoá |
+
+- Mạng ra: máy chủ cần mở được `congbao.chinhphu.vn`, `vanban.chinhphu.vn`, `congbao.hochiminhcity.gov.vn` và các máy chủ tệp của những trang này.
+  Người dân không gọi thẳng tới các địa chỉ đó.
+- Quét mã QR bằng máy ảnh cần HTTPS hoặc `localhost`. Quét bằng điện thoại khác cần hai thiết bị mở cùng một địa chỉ, và mọi yêu cầu của một
+  phiên về cùng một tiến trình API.
+- Máy đặt tại quầy mở `/thu-tuc?quay=1`.
+- Sau khi đổi tệp trong `apps/api/data` phải dựng lại ảnh API. Văn bản lấy tự động nằm trong cơ sở dữ liệu nên giữ nguyên khi dựng lại.
 
 ## 3. Kiến trúc AI Docker hiện tại và hướng RAG
 

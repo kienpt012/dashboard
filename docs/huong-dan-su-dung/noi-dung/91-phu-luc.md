@@ -131,3 +131,7 @@ lưu trước vào thư mục `backups`). Dữ liệu thật của địa phươ
 | Yêu cầu cập nhật lại | Đề nghị người phụ trách gửi lại số liệu của một kỳ đã duyệt; số cũ giữ hiệu lực tới khi bản thay thế được duyệt |
 | Dự báo | Ước tính khả năng chỉ tiêu không đạt mức giao khi hết hạn và giá trị cuối kỳ, tính từ số liệu các kỳ đã báo cáo (CT-06, HT-09) |
 | Lịch làm việc | Lịch theo tuần của lãnh đạo UBND, lập ở DH-08 và công khai cho người dân ở CC-06 |
+| Tờ khai điền trên trang | Mẫu tờ khai do cơ quan ban hành, người dân điền trên cổng thông tin rồi tải về tệp Word đúng mẫu (CC-07) |
+| Tệp `.hoso` | Tệp có mật khẩu lưu tờ khai và giấy tờ đang chuẩn bị trên thiết bị của người dân, dùng để làm tiếp lần sau (CC-07) |
+| Việc cần rà | Thay đổi của thủ tục hoặc văn bản căn cứ cần cán bộ đối chiếu và kết luận (ND-03) |
+| Nội dung của phường | Phần địa phương tự soạn cho một thủ tục: tên gọi ngắn, cách gọi, nơi nộp, thời hạn, lệ phí (ND-03) |

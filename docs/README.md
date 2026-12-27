@@ -6,7 +6,9 @@ Tài liệu được chia theo mục đích sử dụng để tránh dồn nội
 
 - [Tầm nhìn dự án](PROJECT_VISION.md)
 - [Nghiệp vụ hệ thống](NGHIEP_VU_HE_THONG.md)
+- [Nghiệp vụ thủ tục hành chính cho người dân](nghiep-vu-thu-tuc-hanh-chinh.md)
 - [Kiến trúc](ARCHITECTURE.md)
+- [Kiến trúc phần thủ tục hành chính](kien-truc-thu-tuc.md)
 - [Từ điển dữ liệu](DATA_DICTIONARY.md)
 
 ## Vận hành và triển khai
@@ -15,6 +17,7 @@ Tài liệu được chia theo mục đích sử dụng để tránh dồn nội
 - [Triển khai VPS và CI/CD](DEPLOYMENT_VPS.md)
 - [Vận hành Public Dashboard Studio](PUBLIC_DASHBOARD_STUDIO.md)
 - [Kết nối dữ liệu ngoài (LGSP, API, tệp)](ket-noi-du-lieu.md)
+- [Tra cứu thủ tục, văn bản pháp luật và điền tờ khai](tra-cuu-thu-tuc.md)
 - [Kịch bản demo](DEMO_SCRIPT.md)
 - [Bảo mật](SECURITY.md)
 - [Quản trị dữ liệu](DATA_GOVERNANCE.md)

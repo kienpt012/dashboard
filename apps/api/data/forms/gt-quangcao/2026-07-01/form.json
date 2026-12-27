@@ -1,0 +1,973 @@
+{
+  "id": "gt-quangcao",
+  "version": "2026-07-01",
+  "title": "Đơn đề nghị chấp thuận biển quảng cáo, biển thông tin cổ động, công trình hạ tầng trong phạm vi bảo vệ kết cấu hạ tầng đường bộ",
+  "number": "Mẫu số 01",
+  "issuedBy": {
+    "code": "241/2026/NĐ-CP",
+    "annex": "Phụ lục III",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-241-2026-nd-cp-469914.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwFbNEe4ULDc5xjFZue7f3YpwM_iStvYKYHQ4oON8dhVypKl2RkEV5sXdme9RVzr1kml-ry-cOd-eOGY8RmaaSbw~~&file_name=2026_392_241%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-06-26",
+    "note": "Áp dụng theo điểm a khoản 1 Điều 17 Nghị định số 165/2024/NĐ-CP, được sửa đổi tại khoản 1 Điều 7 Nghị định số 241/2026/NĐ-CP."
+  },
+  "validFrom": "2026-07-01",
+  "validTo": null,
+  "files": {
+    "source": "fcdce140ea6127ef4092756491b479e941af3a2124b79f63ca776df95a4b4f4b",
+    "template": "1173e1aeb6c5865c2b3adf4cc33a3be7a031346fab42688f45e0b2499d227e82"
+  },
+  "uses": [
+    {
+      "procedure": "2.001921",
+      "title": "Chấp thuận vị trí, quy mô, kích thước, phương án tổ chức thi công biển quảng cáo, biển thông tin cổ động, tuyên truyền chính trị; chấp thuận xây dựng, lắp đặt công trình hạ tầng, công trình hạ tầng kỹ thuật sử dụng chung trong phạm vi bảo vệ kết cấu hạ tầng đường bộ; chấp thuận gia cường công trình đường bộ khi cần thiết để cho phép xe quá khổ giới hạn, xe quá tải trọng, xe bánh xích lưu hành trên đường bộ",
+      "row": "Bản chính hoặc biểu mẫu điện tử đơn đề nghị theo quy định mẫu 01 Phụ lục III Nghị định 241/2026/NĐ-CP"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Cá nhân đề nghị",
+      "card": true,
+      "primary": true,
+      "scope": "address",
+      "addresses": [
+        "selfHome"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Người đề nghị",
+      "fields": [
+        {
+          "key": "who",
+          "label": "Đứng tên đơn với tư cách",
+          "kind": "choice",
+          "choices": [
+            "Cá nhân",
+            "Cá nhân dùng hộ chiếu",
+            "Cơ quan, tổ chức"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Hộ gia đình thì chọn Cá nhân."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Cá nhân đề nghị",
+      "when": {
+        "eq": [
+          "who",
+          "Cá nhân"
+        ]
+      },
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "selfHome",
+          "label": "Địa chỉ liên hệ",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "selfPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "selfEmail",
+          "label": "Email",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "foreign",
+      "title": "Cá nhân dùng hộ chiếu",
+      "when": {
+        "eq": [
+          "who",
+          "Cá nhân dùng hộ chiếu"
+        ]
+      },
+      "fields": [
+        {
+          "key": "passName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true,
+          "hint": "Ghi như trên hộ chiếu."
+        },
+        {
+          "key": "passNumber",
+          "label": "Số hộ chiếu",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "passHome",
+          "label": "Địa chỉ liên hệ",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "passPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "passEmail",
+          "label": "Email",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "org",
+      "title": "Cơ quan, tổ chức đề nghị",
+      "when": {
+        "eq": [
+          "who",
+          "Cơ quan, tổ chức"
+        ]
+      },
+      "fields": [
+        {
+          "key": "orgName",
+          "label": "Tên cơ quan, tổ chức",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "orgCode",
+          "label": "Mã số định danh của tổ chức",
+          "kind": "text",
+          "hint": "Mã dùng để đăng nhập VNeID, Cổng dịch vụ công. Chưa có thì để trống."
+        },
+        {
+          "key": "signerTitle",
+          "label": "Chức vụ người ký",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Giám đốc."
+        },
+        {
+          "key": "signerName",
+          "label": "Họ và tên người ký",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "orgHome",
+          "label": "Địa chỉ liên hệ",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "orgPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "orgEmail",
+          "label": "Email",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Nội dung đề nghị",
+      "fields": [
+        {
+          "key": "work",
+          "label": "Đề nghị chấp thuận",
+          "kind": "choice",
+          "choices": [
+            "Biển quảng cáo",
+            "Biển thông tin cổ động, tuyên truyền chính trị",
+            "Công trình hạ tầng",
+            "Công trình hạ tầng kỹ thuật sử dụng chung"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "workDetail",
+          "label": "Tên biển hoặc công trình",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ 1 biển tên cửa hàng, cột nước, trạm biến áp."
+        },
+        {
+          "key": "size",
+          "label": "Quy mô, kích thước",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ cao 6 m, mặt biển rộng 3 m, cao 2 m, một cột."
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "title": "Vị trí lắp đặt",
+      "fields": [
+        {
+          "key": "road",
+          "label": "Tên, số hiệu đường",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ đường Nguyễn Trãi, quốc lộ 13."
+        },
+        {
+          "key": "kmFrom",
+          "label": "Đoạn từ",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Km 1+200. Đường không có cột Km thì ghi số nhà, giao lộ gần nhất."
+        },
+        {
+          "key": "kmTo",
+          "label": "Đến",
+          "kind": "text",
+          "hint": "Để trống nếu chỉ ở một điểm."
+        },
+        {
+          "key": "side",
+          "label": "Phía nào của đường?",
+          "kind": "choice",
+          "choices": [
+            "Bên phải",
+            "Bên trái",
+            "Cả hai bên",
+            "Trong công trình đường bộ"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "papers",
+      "title": "Tài liệu kèm theo",
+      "note": "Tài liệu theo quy định gồm thuyết minh thiết kế, vị trí lắp đặt và các bản vẽ thiết kế. Biển quảng cáo trong hành lang an toàn đường bộ thì thêm phương án thi công; lắp vào cầu, hầm thì thêm kết quả tính toán khả năng chịu lực (khoản 1 Điều 17 Nghị định số 165/2024/NĐ-CP, được sửa đổi tại Điều 7 Nghị định số 241/2026/NĐ-CP).",
+      "fields": [
+        {
+          "key": "corridor",
+          "label": "Đặt trong hành lang an toàn đường bộ?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "work",
+              "Biển quảng cáo"
+            ]
+          },
+          "hint": "Dải đất dọc hai bên đường, ở đô thị tính đến chỉ giới đường đỏ (Điều 15 Luật Đường bộ)."
+        },
+        {
+          "key": "bearing",
+          "label": "Có lắp vào cầu, hầm không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "side",
+              "Trong công trình đường bộ"
+            ]
+          },
+          "hint": "Kể cả bộ phận chịu lực khác của đường."
+        },
+        {
+          "key": "docs",
+          "label": "Tài liệu gửi kèm",
+          "kind": "choice",
+          "choices": [
+            "Đủ tài liệu theo quy định",
+            "Ghi danh sách khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "docsDetail",
+          "label": "Các tài liệu gửi kèm",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "docs",
+              "Ghi danh sách khác"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "basis",
+          "label": "Căn cứ khác (nếu có)",
+          "kind": "text",
+          "wide": true,
+          "hint": "Ví dụ quyết định phê duyệt dự án, giấy phép xây dựng."
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "title": "Cách nhận kết quả",
+      "fields": [
+        {
+          "key": "receive",
+          "label": "Nhận kết quả bằng cách",
+          "kind": "choice",
+          "choices": [
+            "Nhận trực tiếp",
+            "Nhận trực tuyến",
+            "Nhận qua bưu chính"
+          ],
+          "required": true
+        },
+        {
+          "key": "postAddress",
+          "label": "Địa chỉ nhận qua bưu chính",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "receive",
+              "Nhận qua bưu chính"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "Số văn bản và nơi nhận",
+      "when": {
+        "eq": [
+          "who",
+          "Cơ quan, tổ chức"
+        ]
+      },
+      "collapsed": true,
+      "note": "Không bắt buộc. Chỉ ghi khi tổ chức phát hành văn bản có số.",
+      "fields": [
+        {
+          "key": "docNumber",
+          "label": "Số, ký hiệu văn bản",
+          "kind": "text",
+          "hint": "Ví dụ 12/CV-ABC."
+        },
+        {
+          "key": "copyFirst",
+          "label": "Nơi nhận thứ nhất",
+          "kind": "text"
+        },
+        {
+          "key": "copySecond",
+          "label": "Nơi nhận thứ hai",
+          "kind": "text",
+          "when": {
+            "filled": "copyFirst"
+          }
+        },
+        {
+          "key": "archive",
+          "label": "Chữ viết tắt đơn vị soạn thảo",
+          "kind": "text"
+        },
+        {
+          "key": "copies",
+          "label": "Số bản phát hành",
+          "kind": "count"
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi gửi và ngày lập",
+      "note": "Người đề nghị ký trên bản in. Cá nhân không phải đóng dấu.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Đường do xã, phường quản lý thì gửi Ủy ban nhân dân xã, phường nơi có đường, ví dụ Ủy ban nhân dân phường Lái Thiêu. Đường khác gửi Sở Xây dựng hoặc Khu Quản lý đường bộ."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [],
+  "fill": {
+    "orgName": {
+      "join": [
+        ": ",
+        {
+          "upper": "orgName"
+        }
+      ],
+      "when": {
+        "filled": "orgName"
+      }
+    },
+    "docNumber": {
+      "text": "docNumber",
+      "blank": "…"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "…"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "…."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "…."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "…"
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "……"
+    },
+    "agencyAgain": {
+      "text": "agency",
+      "blank": "…."
+    },
+    "decreeNumber": {
+      "join": [
+        "241"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "  "
+    },
+    "decreeDay": {
+      "join": [
+        "26"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "  "
+    },
+    "decreeMonth": {
+      "join": [
+        "6"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "  "
+    },
+    "applicant": {
+      "join": [
+        {
+          "text": "selfName"
+        },
+        {
+          "text": "passName"
+        },
+        {
+          "text": "orgName"
+        }
+      ],
+      "blank": "….."
+    },
+    "applicantAgain": {
+      "join": [
+        {
+          "text": "selfName"
+        },
+        {
+          "text": "passName"
+        },
+        {
+          "text": "orgName"
+        }
+      ],
+      "blank": "…"
+    },
+    "address": {
+      "join": [
+        {
+          "text": "selfHome"
+        },
+        {
+          "text": "passHome"
+        },
+        {
+          "text": "orgHome"
+        }
+      ],
+      "blank": "………………………"
+    },
+    "phone": {
+      "join": [
+        {
+          "text": "selfPhone"
+        },
+        {
+          "text": "passPhone"
+        },
+        {
+          "text": "orgPhone"
+        }
+      ],
+      "blank": "……………"
+    },
+    "email": {
+      "join": [
+        {
+          "text": "selfEmail"
+        },
+        {
+          "text": "passEmail"
+        },
+        {
+          "text": "orgEmail"
+        }
+      ],
+      "blank": "………"
+    },
+    "code": {
+      "join": [
+        {
+          "text": "selfId"
+        },
+        {
+          "join": [
+            "Hộ chiếu số ",
+            {
+              "text": "passNumber"
+            }
+          ],
+          "when": {
+            "filled": "passNumber"
+          }
+        },
+        {
+          "text": "orgCode"
+        }
+      ],
+      "blank": "…."
+    },
+    "postAddress": {
+      "join": [
+        "Địa chỉ nhận: ",
+        {
+          "text": "postAddress"
+        },
+        "."
+      ],
+      "when": {
+        "filled": "postAddress"
+      }
+    },
+    "direct": {
+      "tick": {
+        "eq": [
+          "receive",
+          "Nhận trực tiếp"
+        ]
+      },
+      "mark": "X",
+      "blank": ""
+    },
+    "online": {
+      "tick": {
+        "eq": [
+          "receive",
+          "Nhận trực tuyến"
+        ]
+      },
+      "mark": "X",
+      "blank": ""
+    },
+    "post": {
+      "tick": {
+        "eq": [
+          "receive",
+          "Nhận qua bưu chính"
+        ]
+      },
+      "mark": "X",
+      "blank": ""
+    },
+    "copyFirst": {
+      "text": "copyFirst",
+      "blank": "…………"
+    },
+    "copySecond": {
+      "text": "copySecond",
+      "blank": "…………"
+    },
+    "archive": {
+      "text": "archive",
+      "blank": "…"
+    },
+    "copies": {
+      "text": "copies",
+      "blank": "…"
+    },
+    "signerTitle": {
+      "join": [
+        ": ",
+        {
+          "upper": "signerTitle"
+        }
+      ],
+      "when": {
+        "filled": "signerTitle"
+      }
+    },
+    "signerName": {
+      "join": [
+        ": ",
+        {
+          "text": "selfName"
+        },
+        {
+          "text": "passName"
+        },
+        {
+          "text": "signerName"
+        }
+      ],
+      "when": {
+        "filled": "who"
+      }
+    },
+    "subject": {
+      "join": [
+        {
+          "join": [
+            "vị trí, quy mô, kích thước biển quảng cáo"
+          ],
+          "when": {
+            "eq": [
+              "work",
+              "Biển quảng cáo"
+            ]
+          }
+        },
+        {
+          "join": [
+            "vị trí, quy mô, kích thước biển thông tin cổ động, tuyên truyền chính trị"
+          ],
+          "when": {
+            "eq": [
+              "work",
+              "Biển thông tin cổ động, tuyên truyền chính trị"
+            ]
+          }
+        },
+        {
+          "join": [
+            "xây dựng, lắp đặt công trình hạ tầng"
+          ],
+          "when": {
+            "eq": [
+              "work",
+              "Công trình hạ tầng"
+            ]
+          }
+        },
+        {
+          "join": [
+            "xây dựng, lắp đặt công trình hạ tầng kỹ thuật sử dụng chung"
+          ],
+          "when": {
+            "eq": [
+              "work",
+              "Công trình hạ tầng kỹ thuật sử dụng chung"
+            ]
+          }
+        },
+        " trong phạm vi bảo vệ kết cấu hạ tầng đường bộ trên ",
+        {
+          "text": "road"
+        }
+      ],
+      "when": {
+        "filled": "work"
+      },
+      "blank": "...."
+    },
+    "basis": {
+      "text": "basis",
+      "blank": "…"
+    },
+    "content": {
+      "join": [
+        {
+          "join": [
+            "vị trí, quy mô, kích thước biển quảng cáo"
+          ],
+          "when": {
+            "eq": [
+              "work",
+              "Biển quảng cáo"
+            ]
+          }
+        },
+        {
+          "join": [
+            "vị trí, quy mô, kích thước biển thông tin cổ động, tuyên truyền chính trị"
+          ],
+          "when": {
+            "eq": [
+              "work",
+              "Biển thông tin cổ động, tuyên truyền chính trị"
+            ]
+          }
+        },
+        {
+          "join": [
+            "xây dựng, lắp đặt công trình hạ tầng"
+          ],
+          "when": {
+            "eq": [
+              "work",
+              "Công trình hạ tầng"
+            ]
+          }
+        },
+        {
+          "join": [
+            "xây dựng, lắp đặt công trình hạ tầng kỹ thuật sử dụng chung"
+          ],
+          "when": {
+            "eq": [
+              "work",
+              "Công trình hạ tầng kỹ thuật sử dụng chung"
+            ]
+          }
+        },
+        " (",
+        {
+          "text": "workDetail"
+        },
+        ", ",
+        {
+          "text": "size"
+        },
+        ") trong phạm vi bảo vệ kết cấu hạ tầng đường bộ ",
+        {
+          "join": [
+            {
+              "text": "road"
+            },
+            ", ",
+            {
+              "join": [
+                "đoạn từ ",
+                {
+                  "text": "kmFrom"
+                },
+                " đến ",
+                {
+                  "text": "kmTo"
+                }
+              ],
+              "when": {
+                "filled": "kmTo"
+              }
+            },
+            {
+              "join": [
+                {
+                  "text": "kmFrom"
+                }
+              ],
+              "when": {
+                "not": {
+                  "filled": "kmTo"
+                }
+              }
+            },
+            " (",
+            {
+              "join": [
+                "bên phải"
+              ],
+              "when": {
+                "eq": [
+                  "side",
+                  "Bên phải"
+                ]
+              }
+            },
+            {
+              "join": [
+                "bên trái"
+              ],
+              "when": {
+                "eq": [
+                  "side",
+                  "Bên trái"
+                ]
+              }
+            },
+            {
+              "join": [
+                "bên phải và bên trái"
+              ],
+              "when": {
+                "eq": [
+                  "side",
+                  "Cả hai bên"
+                ]
+              }
+            },
+            {
+              "join": [
+                "trong công trình đường bộ"
+              ],
+              "when": {
+                "eq": [
+                  "side",
+                  "Trong công trình đường bộ"
+                ]
+              }
+            },
+            ")"
+          ]
+        }
+      ],
+      "when": {
+        "filled": "work"
+      },
+      "blank": "…."
+    },
+    "docs": {
+      "join": [
+        {
+          "join": [
+            "thuyết minh thiết kế, vị trí xây dựng, lắp đặt; các bản vẽ thiết kế"
+          ],
+          "when": {
+            "eq": [
+              "docs",
+              "Đủ tài liệu theo quy định"
+            ]
+          }
+        },
+        {
+          "join": [
+            "; kết quả tính toán bảo đảm khả năng chịu lực của kết cấu khi lắp đặt"
+          ],
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "docs",
+                  "Đủ tài liệu theo quy định"
+                ]
+              },
+              {
+                "eq": [
+                  "bearing",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            "; phương án thi công bảo đảm an toàn giao thông, an toàn cho công trình đường bộ và công trình liền kề"
+          ],
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "docs",
+                  "Đủ tài liệu theo quy định"
+                ]
+              },
+              {
+                "eq": [
+                  "corridor",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "docsDetail",
+          "when": {
+            "eq": [
+              "docs",
+              "Ghi danh sách khác"
+            ]
+          }
+        }
+      ],
+      "blank": "…"
+    }
+  }
+}

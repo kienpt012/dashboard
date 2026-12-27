@@ -1,0 +1,2356 @@
+{
+  "1.117007": {
+    "short": "Xác nhận khó khăn để xin hỗ trợ tai nạn giao thông",
+    "say": [
+      "nhà có người bị xe đụng giờ túng thiếu",
+      "xin xác nhận khó khăn sau tai nạn đường bộ",
+      "gia đình nạn nhân không kham nổi viện phí",
+      "bị tai nạn xe nhà nghèo phường xác minh sao",
+      "chứng nhận hoàn cảnh để xin tiền quỹ giao thông",
+      "người nuôi cả nhà gặp tai nạn xe",
+      "phường có xác nhận cho hộ bị nạn giao thông không",
+      "hồ sơ quỹ tai nạn cần xác minh kinh tế",
+      "va chạm xe nhà lâm cảnh khó khăn",
+      "xác minh hộ có người gặp nạn trên đường",
+      "xin phường chứng nhận khó khăn do TNGT",
+      "má tôi bị xe tông xin xác nhận gia cảnh",
+      "nhà kẹt tiền vì tai nạn giao thông nhờ ai xác nhận",
+      "xét hoàn cảnh nạn nhân để quỹ giao thông giúp"
+    ],
+    "confuse": [
+      {
+        "code": "1.117005",
+        "why": "Lập hồ sơ xin hỗ trợ từ Quỹ là bước khác với xác minh hoàn cảnh."
+      }
+    ]
+  },
+  "2.002165": {
+    "short": "Yêu cầu bồi thường do người thi hành công vụ cấp xã",
+    "say": [
+      "cán bộ phường làm sai gây thiệt hại cho tôi",
+      "đòi bồi thường nhà nước ở xã",
+      "người thi hành công vụ phường gây thiệt hại",
+      "nộp đơn đòi bồi thường tại ủy ban phường",
+      "xin bồi thường vì quyết định sai ở xã",
+      "ai đền thiệt hại do cán bộ phường gây ra",
+      "bồi thường công vụ cấp cơ sở",
+      "làm hồ sơ yêu cầu xã bồi thường",
+      "gia đình bị thiệt hại do công chức xã",
+      "thương lượng tiền bồi thường với phường",
+      "cơ quan quản lý cán bộ xã có nhận đơn đòi bồi thường",
+      "xã xử lý sai tôi mất tiền",
+      "đơn bồi thường trách nhiệm nhà nước ở phường",
+      "yêu cầu đền bù do thi hành công vụ sai tại xã"
+    ],
+    "confuse": [
+      {
+        "code": "1.004335",
+        "why": "Khiếu nại hành vi của công an và yêu cầu bồi thường thiệt hại là hai việc khác nhau."
+      }
+    ]
+  },
+  "1.116414": {
+    "short": "Ghi nhận căn cước người gốc Việt chưa rõ quốc tịch",
+    "say": [
+      "gốc Việt mà chưa xác định được quốc tịch xin giấy căn cước",
+      "làm giấy chứng nhận căn cước cho người chưa rõ quốc tịch",
+      "người gốc Việt về ở lâu nay chưa có quốc tịch rõ ràng",
+      "khai thông tin dân cư khi chưa biết quốc tịch",
+      "đăng ký căn cước gốc Việt chưa xác định quốc tịch",
+      "ba má gốc Việt không rõ quốc tịch cần giấy tùy thân",
+      "giấy chứng nhận căn cước cho người gốc Việt làm ở đâu",
+      "bổ sung dữ liệu dân cư người chưa rõ quốc tịch",
+      "gốc Việt chưa xác định quốc tịch có được cấp chứng nhận không",
+      "người gốc Việt chưa có giấy tờ xác định quốc tịch",
+      "công an thu thập thông tin người gốc Việt ra sao",
+      "xin cấp lần đầu giấy chứng nhận căn cước gốc Việt",
+      "đưa tên người gốc Việt chưa rõ quốc tịch vào dữ liệu dân cư",
+      "gia đình gốc Việt muốn khai căn cước khi chưa rõ quốc tịch"
+    ],
+    "confuse": [
+      {
+        "code": "1.014066",
+        "why": "Nếu chỉ sửa dữ liệu đã có, xem thủ tục điều chỉnh theo đề nghị của người gốc Việt."
+      }
+    ]
+  },
+  "1.116413": {
+    "short": "Cập nhật ADN, giọng nói vào dữ liệu căn cước",
+    "say": [
+      "tích hợp ADN vào căn cước",
+      "muốn lưu giọng nói với hồ sơ cccd",
+      "nộp kết quả ADN cho công an ở đâu",
+      "đăng ký sinh trắc bằng giọng nói",
+      "cập nhật dữ liệu gen trong hồ sơ căn cước",
+      "tự nguyện cung cấp mẫu giọng nói",
+      "làm sao thêm thông tin ADN của con vào căn cước",
+      "bổ sung sinh trắc học giọng nói cho công an",
+      "đã có xét nghiệm ADN muốn cập nhật căn cước",
+      "dữ liệu giọng nói đưa vào hệ thống căn cước thế nào",
+      "ghi nhận ADN ở công an phường",
+      "hồ sơ thu thập giọng nói cá nhân",
+      "căn cước có lưu thông tin di truyền không",
+      "khai thông tin sinh trắc ADN"
+    ],
+    "confuse": [
+      {
+        "code": "1.014060",
+        "why": "Tích hợp thông tin chuyên ngành trên thẻ có thủ tục riêng."
+      }
+    ]
+  },
+  "1.116412": {
+    "short": "Xin thông tin từ cơ sở dữ liệu căn cước",
+    "say": [
+      "xin trích thông tin căn cước của mình",
+      "lấy dữ liệu hồ sơ cccd tại phường",
+      "cần văn bản cung cấp thông tin từ kho căn cước",
+      "muốn biết dữ liệu căn cước đang lưu gì",
+      "đơn xin khai thác hồ sơ căn cước",
+      "doanh nghiệp xin dữ liệu từ hệ thống căn cước",
+      "tra thông tin trong cơ sở dữ liệu cc",
+      "công an có cấp thông tin hồ sơ căn cước không",
+      "người gốc Việt xin tra dữ liệu căn cước",
+      "xin cho xem dữ liệu thẻ căn cước",
+      "đề nghị cung cấp thông tin căn cước ở đâu",
+      "lấy thông tin cá nhân từ CSDL căn cước",
+      "cơ quan cần đối chiếu hồ sơ thẻ căn cước",
+      "hỏi cách tiếp cận dữ liệu căn cước cá nhân"
+    ],
+    "confuse": [
+      {
+        "code": "1.116411",
+        "why": "Chọn dữ liệu dân cư nếu yêu cầu tra cứu từ cơ sở dữ liệu quốc gia về dân cư."
+      }
+    ]
+  },
+  "1.116411": {
+    "short": "Xin thông tin từ cơ sở dữ liệu dân cư",
+    "say": [
+      "tra dữ liệu dân cư của tôi",
+      "xin khai thác CSDL quốc gia về dân cư",
+      "xem thông tin cá nhân lưu trên hệ thống dân cư",
+      "cần văn bản cung cấp dữ liệu dân cư",
+      "lấy thông tin công dân từ kho dữ liệu quốc gia",
+      "đơn đề nghị tra cứu dân cư ở phường",
+      "công ty xin đối chiếu dữ liệu dân cư",
+      "người gốc Việt muốn tra thông tin dân cư",
+      "công an có cho xem hồ sơ dân cư không",
+      "xin trích xuất dữ liệu dân số cá nhân",
+      "muốn biết thông tin mình trong dữ liệu dân cư",
+      "làm sao lấy dữ liệu công dân đã lưu",
+      "khai thác cơ sở dữ liệu dân cư cần gì",
+      "tổ chức đề nghị cung cấp thông tin dân cư"
+    ],
+    "confuse": [
+      {
+        "code": "1.010041",
+        "why": "Xin giấy xác nhận cư trú CT07 thì chọn xác nhận thông tin về cư trú."
+      }
+    ]
+  },
+  "1.116410": {
+    "short": "Làm mới, đổi hoặc cấp lại thẻ căn cước tại phường",
+    "say": [
+      "mất cccd",
+      "làm căn cước lần đầu",
+      "con vừa tròn 14 tuổi cần làm thẻ",
+      "căn cước công dân hết hạn",
+      "đổi chứng minh nhân dân sang căn cước",
+      "thẻ bị gãy chip không đọc được",
+      "làm lại giấy căn cước bị mất ở đâu",
+      "đổi cccd sai ngày sinh",
+      "con chưa đủ 14 tuổi làm căn cước được không",
+      "tôi bị móc ví mất căn cước",
+      "thẻ cũ mờ hình xin đổi",
+      "đổi tên rồi có phải làm lại căn cước",
+      "làm căn cước cho em bé",
+      "cấp lại cccd online",
+      "đổi cmnd 9 số",
+      "đi chụp hình làm cccd ở phường",
+      "can cuoc cong dan bi mat",
+      "hẹn lịch đổi thẻ cc",
+      "thẻ căn cước sắp hết hạn",
+      "làm cccd gắn chip",
+      "bị trễ hạn đổi căn cước"
+    ],
+    "confuse": [
+      {
+        "code": "1.014060",
+        "why": "Nếu chỉ cập nhật dữ liệu tích hợp trên thẻ, xem mục tích hợp thông tin."
+      },
+      {
+        "code": "1.012566",
+        "why": "Xác nhận số chứng minh cũ có thủ tục riêng."
+      }
+    ]
+  },
+  "1.014066": {
+    "short": "Sửa dữ liệu cho người gốc Việt chưa rõ quốc tịch",
+    "say": [
+      "gốc Việt chưa rõ quốc tịch muốn sửa thông tin dân cư",
+      "dữ liệu căn cước sai tên người chưa xác định quốc tịch",
+      "người gốc Việt xin điều chỉnh hồ sơ căn cước",
+      "hồ sơ người gốc Việt ghi nhầm năm sinh",
+      "sai thông tin dân cư khi chưa rõ quốc tịch",
+      "xin đính chính căn cước người gốc Việt chưa rõ quốc tịch",
+      "chưa xác định quốc tịch muốn sửa họ trong dữ liệu",
+      "công an chỉnh dữ liệu gốc Việt ở đâu",
+      "người chưa rõ quốc tịch bị sai thông tin trên hệ thống",
+      "đề nghị sửa lỗi dữ liệu dân cư người gốc Việt",
+      "đã khai căn cước gốc Việt nhưng thông tin chưa đúng",
+      "hồ sơ gốc Việt bị lệch dữ liệu căn cước",
+      "thay đổi dữ liệu người gốc Việt chưa xác định quốc tịch",
+      "báo sai sót trong dữ liệu người gốc Việt"
+    ],
+    "confuse": [
+      {
+        "code": "1.116414",
+        "why": "Muốn khai dữ liệu và xin giấy chứng nhận căn cước, xem thủ tục thu thập thông tin."
+      }
+    ]
+  },
+  "1.014060": {
+    "short": "Tích hợp, cập nhật thông tin trên thẻ căn cước",
+    "say": [
+      "thêm giấy tờ vào căn cước",
+      "tích hợp bhyt vào cccd",
+      "cập nhật bằng lái trên thẻ căn cước",
+      "thông tin tích hợp bị sai",
+      "đưa dữ liệu giấy tờ vào chip căn cước",
+      "đổi thông tin đã tích hợp trên cccd",
+      "gắn thêm thông tin vào thẻ cc",
+      "căn cước chưa hiện bảo hiểm y tế",
+      "đồng bộ giấy tờ lên thẻ căn cước",
+      "tích hợp gplx ở công an phường",
+      "thẻ cccd thiếu thông tin cần bổ sung",
+      "dữ liệu trong chip không còn đúng",
+      "có thể cập nhật giấy tờ nào trên thẻ căn cước",
+      "tich hop thong tin cccd"
+    ],
+    "confuse": [
+      {
+        "code": "1.012564",
+        "why": "Sửa dữ liệu dân cư gốc thì chọn điều chỉnh thông tin dân cư."
+      }
+    ]
+  },
+  "1.012564": {
+    "short": "Sửa thông tin công dân trong dữ liệu dân cư",
+    "say": [
+      "dữ liệu dân cư sai ngày sinh",
+      "chỉnh lại họ tên trên hệ thống dân cư",
+      "thông tin của con không khớp dữ liệu quốc gia",
+      "khai sinh một đằng dữ liệu dân cư một nẻo",
+      "nhờ công an sửa dữ liệu dân cư",
+      "sai giới tính trong hồ sơ dân cư",
+      "đính chính thông tin cá nhân trong CSDL dân cư",
+      "dữ liệu trên hệ thống dân cư bị lỗi",
+      "thông tin ba má trong dữ liệu dân cư bị sai",
+      "muốn bổ sung thông tin công dân bị thiếu",
+      "tên trên VNeID lệch dữ liệu dân cư phải sửa đâu",
+      "cập nhật số liệu cá nhân trên hệ thống dân cư",
+      "sai quê quán trong dữ liệu công dân",
+      "đề nghị sửa hồ sơ dân cư online"
+    ],
+    "confuse": [
+      {
+        "code": "1.116788",
+        "why": "Nếu thay đổi chủ hộ hoặc địa chỉ thường trú, xem thủ tục thường trú."
+      },
+      {
+        "code": "1.014060",
+        "why": "Cập nhật thông tin tích hợp trên thẻ là việc riêng."
+      }
+    ]
+  },
+  "1.012566": {
+    "short": "Xác nhận số CMND 9 số hoặc số định danh cá nhân",
+    "say": [
+      "xin xác nhận cmnd cũ",
+      "giấy chứng minh cccd và chứng minh cũ là một người",
+      "ngân hàng cần xác nhận số chứng minh 9 số",
+      "quên số cmnd trước đây",
+      "làm giấy xác nhận số định danh cá nhân",
+      "cần đối chiếu căn cước mới với cmnd cũ",
+      "sổ đất ghi chứng minh cũ giờ đổi căn cước",
+      "xác nhận số cmt 9 số ở đâu",
+      "xin giấy nối số cmnd với cccd",
+      "mất chứng minh cũ cần chứng nhận số",
+      "mã QR không hiện số cmnd cũ",
+      "chứng nhận số định danh tại phường",
+      "hồ sơ vay dùng cmnd cũ xin giấy gì",
+      "xin xac nhan cmnd 9 so",
+      "xác nhận mã định danh của tôi"
+    ],
+    "confuse": [
+      {
+        "code": "1.116410",
+        "why": "Muốn đổi thẻ hoặc cấp lại thẻ bị mất, xem thủ tục cấp căn cước."
+      }
+    ]
+  },
+  "1.115406": {
+    "short": "Trợ cấp theo Quyết định 62 cho công an đã thôi phục vụ",
+    "say": [
+      "chế độ 62 cho công an",
+      "ba đi Campuchia ngành công an đã xuất ngũ",
+      "trợ cấp cựu công an giúp Lào",
+      "công nhân công an từng bảo vệ Tổ quốc đã nghỉ",
+      "cán bộ công an phục viên hỏi quyết định 62",
+      "trợ cấp cho thân nhân công an làm nhiệm vụ quốc tế",
+      "hồ sơ 62 nộp công an phường",
+      "từng sang K sau năm 75 bên công an",
+      "chiến sĩ công an thôi việc xin chế độ chiến tranh",
+      "công an phục viên từng chiến đấu biên giới",
+      "gia đình hỏi trợ cấp 62 của tía ngành công an",
+      "đi Lào về đã ra ngành công an",
+      "xin xét thời gian chiến đấu của công an xuất ngũ",
+      "chính sách 62 cho CAND làm nghĩa vụ quốc tế"
+    ],
+    "confuse": [
+      {
+        "code": "1.015027",
+        "why": "Với người đủ 20 năm công tác, xem riêng diện Nghị định 23."
+      }
+    ]
+  },
+  "1.015027": {
+    "short": "Trợ cấp diện chiến đấu cho công an đủ 20 năm công tác",
+    "say": [
+      "công an chiến đấu biên giới đủ hai mươi năm công tác",
+      "trợ cấp nghị định 23 cho cựu công an",
+      "ba từng truy quét Fulro có hơn 20 năm trong ngành",
+      "công an xuất ngũ trước tháng tư năm 2000 hỏi chế độ",
+      "nghỉ công an sau hai chục năm từng giúp Lào",
+      "cựu công an đi K đủ 20 năm công tác",
+      "thân nhân công an đánh biên giới Tây Nam trên 20 năm trong ngành",
+      "chính sách công an 20 năm từng bảo vệ phía Bắc",
+      "hồ sơ 23 nộp xã cho cán bộ công an nghỉ trước năm 2000",
+      "ba công tác công an đủ hai mươi năm từng đi Campuchia",
+      "NĐ 23 cho công an chiến đấu sau năm 75",
+      "trợ cấp công an thôi việc đủ 20 năm từng làm nhiệm vụ quốc tế",
+      "cựu chiến sĩ công an Tây Nguyên diện 20 năm",
+      "xét chế độ công an lâu năm theo nghị định 23"
+    ],
+    "confuse": [
+      {
+        "code": "1.115406",
+        "why": "Hồ sơ theo Quyết định 62 nộp tại công an cấp xã."
+      }
+    ]
+  },
+  "1.012538": {
+    "short": "Tai nạn, tử vong khi giữ an ninh cơ sở, chưa có BHXH",
+    "say": [
+      "tổ an ninh bị nạn chưa đóng bhxh",
+      "chồng tôi mất khi đi tuần khu phố",
+      "tổ viên an ninh cơ sở tử vong lúc làm nhiệm vụ",
+      "không có bảo hiểm xã hội bị tai nạn khi trực an ninh",
+      "thân nhân người giữ trật tự ở cơ sở bị chết",
+      "bảo vệ khu phố gặp nạn khi tuần tra",
+      "chế độ tai nạn cho tổ bảo vệ ANTT",
+      "người nhà qua đời khi làm an ninh ở cơ sở",
+      "tai nạn lúc hỗ trợ công an chưa có bhxh",
+      "tổ viên bảo vệ trật tự gặp tai nạn xin trợ cấp",
+      "lực lượng an ninh cơ sở chết khi làm nhiệm vụ được hỗ trợ gì",
+      "đi tuần giữ an ninh bị nạn không đóng bảo hiểm xã hội",
+      "xin hỗ trợ do mất người thân làm an ninh cơ sở",
+      "tổ bảo vệ khu phố chưa đóng bhxh bị thương"
+    ],
+    "confuse": [
+      {
+        "code": "1.012537",
+        "why": "Trường hợp ốm đau hoặc bị thương khi chưa có BHYT xem mục hỗ trợ y tế."
+      }
+    ]
+  },
+  "1.012537": {
+    "short": "Ốm, bị thương khi giữ an ninh cơ sở, chưa có BHYT",
+    "say": [
+      "tổ an ninh bị thương không có bhyt",
+      "đi tuần bảo vệ khu phố bị bệnh",
+      "xin hỗ trợ viện phí khi làm nhiệm vụ an ninh cơ sở",
+      "tổ viên trật tự bị tai nạn chưa mua bảo hiểm y tế",
+      "tiền khám bệnh cho người giữ an ninh khu phố",
+      "trực an ninh bị thương ai lo tiền thuốc",
+      "bảo vệ an ninh cơ sở ốm lúc làm nhiệm vụ",
+      "không có thẻ y tế bị nạn khi đi tuần tổ an ninh",
+      "tổ bảo vệ ANTT chưa tham gia bhyt",
+      "chồng bị thương lúc trực khu phố không có bảo hiểm y tế",
+      "hỗ trợ chi phí chữa bệnh cho lực lượng giữ trật tự",
+      "điều trị vết thương lúc giữ an ninh khu phố",
+      "tổ viên an ninh nhập viện chưa có thẻ bhyt",
+      "xin chế độ ốm đau cho người bảo vệ an ninh cơ sở"
+    ],
+    "confuse": [
+      {
+        "code": "1.012538",
+        "why": "Tai nạn hoặc tử vong khi chưa tham gia BHXH có thủ tục riêng."
+      }
+    ]
+  },
+  "2.001406": {
+    "short": "Chứng thực văn bản chia thừa kế nhà, đất, động sản",
+    "say": [
+      "anh em chia đất của ba để lại",
+      "chứng thực thỏa thuận chia thừa kế",
+      "má mất các con muốn chia nhà",
+      "làm giấy chia di sản ở phường",
+      "xác nhận văn bản phân chia tài sản thừa kế",
+      "chị em thống nhất chia sổ hồng của cha mẹ",
+      "công chứng giấy chia thừa kế tại xã được không",
+      "gia đình chia chiếc xe người mất để lại",
+      "hợp thức giấy chia đất hương hỏa",
+      "làm văn bản chia gia tài sau khi ba mất",
+      "chứng thực phân chia nhà thừa kế",
+      "ký giấy chia di sản trước ủy ban",
+      "các đồng thừa kế cần xác nhận thỏa thuận",
+      "xin đóng dấu giấy chia của người quá cố"
+    ],
+    "confuse": [
+      {
+        "code": "2.001016",
+        "why": "Nếu muốn từ chối phần thừa kế, xem văn bản từ chối nhận di sản."
+      }
+    ]
+  },
+  "2.001035": {
+    "short": "Chứng thực giao dịch về nhà ở, đất, động sản",
+    "say": [
+      "chứng thực hợp đồng mua bán nhà",
+      "ba má cho đất ký ở phường được không",
+      "làm giấy tặng cho nhà có chứng thực",
+      "chứng thực giấy bán xe máy",
+      "mua bán đất ra xã chứng hợp đồng",
+      "công chứng hợp đồng ở ủy ban được không",
+      "nhờ xác nhận giao dịch chuyển nhượng đất",
+      "tặng xe cho con chứng thực ở đâu",
+      "phường chứng hợp đồng về tài sản gì",
+      "hợp đồng liên quan tới quyền sử dụng đất cần chứng thực",
+      "ký giấy mua bán xe tại ủy ban",
+      "xin chứng thực hợp đồng nhà ở",
+      "phân biệt công chứng và chứng thực hợp đồng mua bán",
+      "thỏa thuận về động sản muốn chứng thực"
+    ],
+    "confuse": [
+      {
+        "code": "2.000884",
+        "why": "Chứng thực chữ ký khác với chứng thực giao dịch."
+      },
+      {
+        "code": "2.001406",
+        "why": "Văn bản phân chia di sản có mục riêng."
+      }
+    ]
+  },
+  "2.001019": {
+    "short": "Chứng thực bản di chúc",
+    "say": [
+      "muốn để lại căn nhà cho con khi mất",
+      "ba tôi muốn lập di chúc",
+      "xin phường chứng giấy di chúc",
+      "làm di chúc ở xã cần gì",
+      "má già muốn để lại đất cho cháu",
+      "công chứng di chúc tại phường được không",
+      "ký di chúc trước cán bộ tư pháp",
+      "lập chúc thư có xác nhận",
+      "làm giấy để lại tài sản sau khi qua đời",
+      "chứng di chúc tại nhà được không",
+      "ông ngoại muốn ghi di nguyện chia đất",
+      "di chúc điểm chỉ có được chứng thực",
+      "nhờ ủy ban xác nhận lời di chúc",
+      "lập di chúc để con khỏi tranh chấp"
+    ],
+    "confuse": [
+      {
+        "code": "2.001406",
+        "why": "Chia di sản giữa những người thừa kế là thủ tục khác."
+      }
+    ]
+  },
+  "2.001016": {
+    "short": "Chứng thực giấy từ chối thừa kế",
+    "say": [
+      "tôi không nhận phần đất ba để lại",
+      "làm giấy khước từ di sản",
+      "từ chối thừa kế ở phường",
+      "không lấy phần gia tài của cha mẹ",
+      "xin chứng thực đơn từ chối nhận nhà thừa kế",
+      "anh em có người không muốn nhận di sản",
+      "ký giấy từ chối quyền thừa kế ở xã",
+      "công chứng giấy từ chối tài sản của người mất",
+      "không muốn hưởng thừa kế làm sao",
+      "làm văn bản từ chối di sản cho má",
+      "xác nhận không nhận phần thừa kế",
+      "khước từ phần được hưởng theo di chúc",
+      "xin ủy ban chứng giấy không nhận di sản",
+      "bỏ phần thừa kế có cần chứng thực"
+    ],
+    "confuse": [
+      {
+        "code": "2.001406",
+        "why": "Thỏa thuận chia tài sản thừa kế dùng thủ tục phân chia di sản."
+      }
+    ]
+  },
+  "2.000942": {
+    "short": "Xin bản sao giao dịch đã được chứng thực",
+    "say": [
+      "xin sao hợp đồng đã chứng ở phường",
+      "lỡ mất bản giao dịch phường chứng thực",
+      "lấy lại bản sao giấy mua bán đã lưu tại xã",
+      "trích sao hợp đồng từ hồ sơ chứng thực",
+      "cần thêm bản hợp đồng phường từng đóng dấu",
+      "xin bản sao văn bản tặng cho đã chứng thực",
+      "phường có lưu giấy giao dịch cũ xin lại được không",
+      "sao lục hợp đồng đã chứng thực ở ủy ban",
+      "cần sao giấy chuyển nhượng từng chứng tại xã",
+      "tìm lại hồ sơ giao dịch có chứng thực",
+      "đề nghị sao từ hợp đồng lưu ở phường",
+      "xin thêm bản có dấu của giao dịch cũ",
+      "lấy bản sao giấy tờ giao dịch đã chứng ở đâu",
+      "sao hợp đồng đã được xã xác nhận"
+    ],
+    "confuse": [
+      {
+        "code": "2.000815",
+        "why": "Muốn sao y từ bản chính đang giữ, chọn chứng thực bản sao."
+      }
+    ]
+  },
+  "2.001008": {
+    "short": "Chứng chữ ký người tự dịch giấy tờ của mình",
+    "say": [
+      "tự dịch bằng tốt nghiệp xin chứng chữ ký",
+      "tôi dịch giấy tờ của mình phường có xác nhận được không",
+      "chứng thực bản tự dịch ở đâu",
+      "không phải cộng tác viên dịch thuật muốn chứng chữ ký",
+      "xin xác nhận chữ ký trên bản dịch của chính tôi",
+      "tự dịch khai sinh đi du học",
+      "biết ngoại ngữ tự dịch hồ sơ cá nhân được không",
+      "tự dịch giấy kết hôn rồi ra xã chứng",
+      "đích thân dịch tài liệu của mình cần gì",
+      "chứng chữ ký người dịch tự do cho giấy tờ bản thân",
+      "tự dịch văn bằng tiếng Anh sang tiếng Việt",
+      "phường có chứng giấy tờ tự dịch không",
+      "ký bản dịch hộ chiếu của mình tại ủy ban",
+      "xin chứng thực chữ ký bản dịch cá nhân"
+    ],
+    "confuse": [
+      {
+        "code": "2.000992",
+        "why": "Nếu người dịch là cộng tác viên dịch thuật, chọn mục dành cho cộng tác viên."
+      }
+    ]
+  },
+  "2.000992": {
+    "short": "Chứng thực chữ ký cộng tác viên dịch thuật",
+    "say": [
+      "cộng tác viên dịch thuật ký bản dịch ở đâu",
+      "chứng chữ ký phiên dịch của phường",
+      "xin xác nhận chữ ký cộng tác viên trên bản dịch",
+      "bản dịch do cộng tác viên dịch cần đóng dấu",
+      "dịch giấy tờ cho khách với tư cách cộng tác viên",
+      "chứng thực chữ ký CTV dịch thuật",
+      "nhờ cộng tác viên dịch bằng rồi chứng chữ ký",
+      "người dịch trong danh sách phường ký giấy tờ",
+      "hồ sơ cộng tác viên xin chứng bản dịch",
+      "công chứng bản dịch của cộng tác viên tại xã",
+      "ký xác nhận bản dịch cho khách tại ủy ban",
+      "đã đăng ký cộng tác dịch thuật cần chứng chữ ký",
+      "bản dịch có chữ ký cộng tác viên đem chứng ở đâu",
+      "dịch thuật viên cộng tác với phòng công chứng ký bản dịch"
+    ],
+    "confuse": [
+      {
+        "code": "2.001008",
+        "why": "Người tự dịch giấy tờ của mình và không là cộng tác viên xem mục tự dịch."
+      }
+    ]
+  },
+  "2.000913": {
+    "short": "Chứng thực sửa, bổ sung hoặc hủy giao dịch",
+    "say": [
+      "hủy hợp đồng đã chứng ở phường",
+      "thêm điều khoản vào giấy tặng cho có chứng thực",
+      "hai bên muốn sửa thỏa thuận đã chứng thực",
+      "xin hủy giấy mua bán xe tại xã",
+      "chứng thực phụ lục giao dịch cũ",
+      "đổi nội dung hợp đồng sau khi đã ký tại phường",
+      "rút lại giao dịch đã được chứng thực",
+      "bổ sung nội dung vào hợp đồng có dấu xã",
+      "các bên thống nhất hủy hợp đồng mua bán",
+      "làm văn bản sửa giao dịch đã chứng ở đâu",
+      "muốn thay đổi thỏa thuận đã ra phường ký",
+      "phường xác nhận hủy bỏ giao dịch cần gì",
+      "sửa hợp đồng nhà đất đã chứng thực",
+      "chứng thực việc điều chỉnh hợp đồng"
+    ],
+    "confuse": [
+      {
+        "code": "2.000927",
+        "why": "Nếu chỉ có lỗi ghi chép, xem thủ tục sửa sai sót."
+      }
+    ]
+  },
+  "2.000927": {
+    "short": "Sửa lỗi ghi trong giao dịch đã chứng thực",
+    "say": [
+      "hợp đồng phường chứng bị lỗi đánh máy",
+      "sai chính tả trên giấy mua bán đã chứng",
+      "chứng thực xong mới thấy nhầm tên",
+      "sửa lỗi ghi số trong văn bản giao dịch",
+      "hợp đồng chứng ở xã bị gõ sai",
+      "đính chính lỗi giấy tặng cho tại phường",
+      "ghi nhầm thông tin khi chứng hợp đồng",
+      "phát hiện sai sót trong giao dịch đã ký ở xã",
+      "xin sửa chữ bị sai trong hợp đồng có dấu phường",
+      "hợp đồng chứng thực ghi thiếu dấu tên",
+      "ai sửa lỗi in trên giấy giao dịch đã chứng thực",
+      "cần sửa số đánh nhầm trên hợp đồng",
+      "xã có sửa lỗi giấy giao dịch đã chứng không",
+      "nhầm một chữ trong hợp đồng đã chứng thực"
+    ],
+    "confuse": [
+      {
+        "code": "2.000913",
+        "why": "Nếu các bên muốn thay đổi thỏa thuận, chọn sửa đổi giao dịch."
+      }
+    ]
+  },
+  "2.000884": {
+    "short": "Chứng thực chữ ký, điểm chỉ trên giấy tờ",
+    "say": [
+      "nộp hồ sơ xin việc cần xác nhận lý lịch",
+      "công chứng sơ yếu lý lịch",
+      "xin dấu phường vào hồ sơ xin việc",
+      "chứng chữ ký trên tờ khai",
+      "xác nhận chữ ký giấy ủy quyền",
+      "lăn tay thay chữ ký nhờ phường chứng",
+      "công chứng chữ ký cá nhân",
+      "xin chứng thực điểm chỉ",
+      "hồ sơ đi làm cần chứng sơ yếu lí lịch",
+      "ký cam kết trước mặt cán bộ xã",
+      "chứng thực chữ ký ở Lái Thiêu",
+      "tay bị đau không ký được có chứng thực được không",
+      "xin xác nhận chữ ký trên đơn",
+      "đóng dấu lý lịch tự khai",
+      "chung thuc chu ky",
+      "cần ký tên tại phường để làm hồ sơ đi học"
+    ],
+    "confuse": [
+      {
+        "code": "2.000815",
+        "why": "Sao y là đối chiếu bản sao với bản chính."
+      },
+      {
+        "code": "2.001035",
+        "why": "Chứng thực giao dịch có thủ tục riêng, cần phân biệt với công chứng hợp đồng."
+      }
+    ]
+  },
+  "2.000815": {
+    "short": "Sao y giấy tờ từ bản chính",
+    "say": [
+      "photo công chứng",
+      "sao y bản chính",
+      "công chứng căn cước",
+      "chứng thực bản photo bằng tốt nghiệp",
+      "xin dấu sao y hồ sơ đi làm",
+      "phường có sao y giấy khai sanh không",
+      "công chứng giấy tờ xin việc",
+      "sao y cccd ở đâu",
+      "đem bản gốc ra xã sao mấy bộ hồ sơ",
+      "photocopy hộ chiếu cần xác nhận",
+      "chứng bản sao giấy tờ nước ngoài",
+      "sao y học bạ để nộp trường",
+      "bản chính bị rách có sao y được không",
+      "công chứng bản photo bao nhiêu tiền",
+      "sao i bản chính",
+      "sao y giấy đăng ký kinh doanh"
+    ],
+    "confuse": [
+      {
+        "code": "2.000884",
+        "why": "Xác nhận chữ ký trên sơ yếu lý lịch thì chọn chứng thực chữ ký."
+      },
+      {
+        "code": "2.000908",
+        "why": "Cấp bản sao từ sổ gốc do nơi giữ sổ thực hiện."
+      }
+    ]
+  },
+  "1.011441": {
+    "short": "Đăng ký thế chấp nhà đất, tài sản gắn với đất",
+    "say": [
+      "thế chấp sổ hồng vay ngân hàng",
+      "đăng ký giao dịch bảo đảm nhà đất",
+      "cầm sổ đỏ vay vốn đăng ký ở đâu",
+      "dùng quyền sử dụng đất bảo đảm khoản vay",
+      "mang căn nhà đi thế chấp",
+      "ngân hàng yêu cầu đăng ký thế chấp",
+      "làm thủ tục thế chấp căn hộ",
+      "vay tiền bằng sổ đất cần đăng ký gì",
+      "ghi thế chấp vào sổ hồng",
+      "thế chấp nhà đang xây",
+      "hồ sơ bảo đảm bằng đất của gia đình",
+      "nộp phiếu đăng ký thế chấp đất",
+      "thế chấp tài sản trên đất để vay",
+      "dùng đất làm tài sản bảo đảm"
+    ],
+    "confuse": [
+      {
+        "code": "1.011443",
+        "why": "Trả xong khoản vay và cần xóa đăng ký thì xem mục giải chấp."
+      }
+    ]
+  },
+  "1.011442": {
+    "short": "Thay đổi đăng ký thế chấp nhà đất",
+    "say": [
+      "sửa đăng ký thế chấp sổ hồng",
+      "thay đổi thông tin tài sản bảo đảm là nhà",
+      "bổ sung đất vào hồ sơ thế chấp",
+      "đổi bên nhận thế chấp nhà đất",
+      "cập nhật đăng ký giao dịch bảo đảm đất",
+      "sổ đất đang thế chấp có thay đổi",
+      "điều chỉnh thông tin thế chấp căn hộ",
+      "thay tài sản thế chấp đã đăng ký",
+      "đăng ký thay đổi bên thế chấp nhà",
+      "ngân hàng yêu cầu sửa thông tin thế chấp đất",
+      "chỉnh đăng ký bảo đảm quyền sử dụng đất",
+      "rút bớt tài sản nhà đất đang thế chấp",
+      "đổi nội dung thế chấp ghi trên sổ đỏ",
+      "bổ sung tài sản trên đất vào đăng ký bảo đảm"
+    ],
+    "confuse": [
+      {
+        "code": "1.011441",
+        "why": "Đăng ký khoản bảo đảm lần đầu xem mục đăng ký thế chấp."
+      }
+    ]
+  },
+  "1.011444": {
+    "short": "Đăng ký, sửa, xóa thông báo xử lý nhà đất bảo đảm",
+    "say": [
+      "đăng ký tin xử lý đất đang thế chấp",
+      "ngân hàng thông báo xử lý tài sản nhà đất",
+      "xóa thông báo xử lý nhà bảo đảm",
+      "thay đổi thông báo xử lý sổ đất thế chấp",
+      "nộp thông báo xử lý căn nhà đảm bảo khoản vay",
+      "đăng ký xử lý tài sản bảo đảm trên đất",
+      "rút thông báo xử lý tài sản là nhà",
+      "báo xử lý quyền sử dụng đất bảo đảm",
+      "sửa thông tin thông báo xử lý nhà thế chấp",
+      "đã gửi thông báo xử lý đất muốn hủy",
+      "thông báo xử lý căn hộ thế chấp đăng ký ở đâu",
+      "ngân hàng sắp xử lý nhà thế chấp cần đăng ký gì",
+      "hồ sơ điều chỉnh thông báo xử lý tài sản trên đất",
+      "xóa đăng ký việc báo xử lý đất thế chấp"
+    ],
+    "confuse": [
+      {
+        "code": "1.011443",
+        "why": "Xóa thông báo xử lý khác với xóa đăng ký thế chấp."
+      }
+    ]
+  },
+  "1.011443": {
+    "short": "Xóa đăng ký thế chấp nhà đất",
+    "say": [
+      "giải chấp sổ hồng",
+      "trả nợ ngân hàng xong lấy sổ về",
+      "xóa thế chấp trên sổ đỏ",
+      "xóa giao dịch bảo đảm căn hộ",
+      "tất toán khoản vay muốn gỡ thế chấp nhà",
+      "xóa ghi chú thế chấp trên giấy đất",
+      "ngân hàng trả sổ rồi làm gì tiếp",
+      "hồ sơ giải chấp đất",
+      "xóa đăng ký bảo đảm nhà ở",
+      "làm sao xóa thế chấp quyền sử dụng đất",
+      "cần gỡ thế chấp trước khi bán nhà",
+      "giải chấp tài sản trên đất ở đâu",
+      "ngân hàng đưa giấy giải chấp nộp cho ai",
+      "xoa the chap so hong sau khi tra het no"
+    ],
+    "confuse": [
+      {
+        "code": "1.011442",
+        "why": "Chỉ thay đổi nội dung bảo đảm thì xem mục thay đổi đăng ký."
+      }
+    ]
+  },
+  "1.011445": {
+    "short": "Chuyển tiếp thế chấp từ quyền theo hợp đồng mua nhà",
+    "say": [
+      "chuyển thế chấp hợp đồng mua căn hộ sang sổ hồng",
+      "nhà ra sổ rồi chuyển tiếp thế chấp",
+      "đang thế chấp quyền từ hợp đồng mua nhà",
+      "chuyển tiếp giao dịch bảo đảm căn hộ",
+      "vay mua nhà dự án giờ có sổ chuyển thế chấp sao",
+      "chuyển từ thế chấp quyền tài sản sang nhà ở",
+      "đăng ký nối tiếp thế chấp chung cư",
+      "ngân hàng yêu cầu chuyển tiếp thế chấp hợp đồng",
+      "đã thế chấp hợp đồng mua bán nay nhận nhà",
+      "hồ sơ chuyển tiếp thế chấp tài sản trên đất",
+      "cần chuyển đăng ký thế chấp quyền mua nhà",
+      "mua căn hộ thế chấp hợp đồng giờ có giấy chứng nhận",
+      "chuyển tiếp bảo đảm từ quyền phát sinh khi mua nhà",
+      "thế chấp quyền tài sản nay chuyển sang căn hộ"
+    ],
+    "confuse": [
+      {
+        "code": "1.011441",
+        "why": "Nếu chưa có đăng ký thế chấp cần chuyển tiếp, xem mục đăng ký ban đầu."
+      }
+    ]
+  },
+  "1.116789": {
+    "short": "Đăng ký, gia hạn hoặc xóa tạm trú",
+    "say": [
+      "tôi mới thuê trọ",
+      "mới chuyển về trọ",
+      "đăng kí tạm trú cho cả nhà",
+      "muốn đk tạm truu",
+      "chủ trọ khai báo cho người thuê phòng",
+      "làm KT3",
+      "đăng ký tạm trú online trên vneid",
+      "ở nhờ nhà dì muốn khai tạm trú",
+      "đi học ở ký túc xá khai chỗ ở sao",
+      "tạm trú hết hạn làm lại",
+      "gia hạn kt3",
+      "đã trả phòng muốn xóa tạm trú",
+      "trễ hạn khai tạm trú có làm được không",
+      "mới tới Lái Thiêu ở trọ đi làm",
+      "thuê nhà dài hạn cần khai gì với công an",
+      "đổi phòng trọ đăng ký lại ở đâu",
+      "ct01 cho người thuê nhà",
+      "khai tạm trú cho công nhân ở nhà trọ",
+      "đăng ký tạm trú theo danh sách",
+      "cắt tạm trú chỗ cũ",
+      "muốn ở tạm nhà người thân vài tháng",
+      "dọn về phòng trọ mới",
+      "tam tru sap het han"
+    ],
+    "confuse": [
+      {
+        "code": "2.001159",
+        "why": "Khách đến ở ngắn ngày xem thông báo lưu trú."
+      },
+      {
+        "code": "1.010041",
+        "why": "Nếu cần giấy xác nhận cư trú, chọn mục CT07."
+      },
+      {
+        "code": "1.000253",
+        "why": "Khách nước ngoài có thủ tục khai báo riêng."
+      }
+    ]
+  },
+  "1.116788": {
+    "short": "Đăng ký, xóa thường trú, tách hộ hoặc sửa dữ liệu cư trú",
+    "say": [
+      "nhập hộ khẩu",
+      "chuyển khẩu về Lái Thiêu",
+      "tách hộ sau ly hôn",
+      "vợ về nhà chồng nhập khẩu",
+      "đổi chủ hộ",
+      "đk hktt",
+      "mua nhà mới muốn chuyển thường trú",
+      "nhập khẩu cho con theo mẹ",
+      "cắt hộ khẩu người đã mất",
+      "xóa thường trú ở nhà cũ",
+      "thay đổi thông tin cư trú",
+      "địa chỉ thường trú bị sai",
+      "chuyển hộ khẩu khác tỉnh",
+      "tách khẩu cùng địa chỉ",
+      "làm hộ khẩu riêng",
+      "thường trú nhà thuê cần giấy gì",
+      "nhập hộ cho cha mẹ về ở chung",
+      "đổi tên chủ hộ sau khi ba mất",
+      "đăng kí thường trú qua vneid",
+      "sửa thông tin hộ khẩu",
+      "thủ tục chuyển hộ khẩu về nhà mới mua",
+      "xin thường truu ở nhà người thân",
+      "muốn tách hộ nhưng vẫn ở chung nhà",
+      "cập nhật hktt"
+    ],
+    "confuse": [
+      {
+        "code": "1.116789",
+        "why": "Chỉ đăng ký ở tạm xem mục tạm trú."
+      },
+      {
+        "code": "1.010041",
+        "why": "Cần giấy xác nhận nơi đã đăng ký, xem mục CT07."
+      },
+      {
+        "code": "3.000722",
+        "why": "Trẻ mới sinh có thể làm liên thông cùng khai sinh."
+      }
+    ]
+  },
+  "2.001159": {
+    "short": "Báo khách đến lưu trú",
+    "say": [
+      "khách ngủ qua đêm",
+      "bạn tới chơi ở lại một đêm",
+      "khai báo khách nhà nghỉ",
+      "người thân dưới quê lên ở vài bữa",
+      "báo lưu trú online",
+      "họ hàng tới ở cuối tuần có cần báo công an",
+      "khách sạn khai khách trong nước",
+      "khách đến khuya báo sao",
+      "thông báo có khách ở nhờ ngắn ngày",
+      "đăng ký lưu trú trên vneid",
+      "báo công an phường khách ở qua đêm",
+      "nhà có khách ở lại mấy hôm",
+      "khai lưu trú trễ giờ",
+      "chủ nhà nghỉ cần báo ai khi có khách",
+      "khách Việt nhận phòng tối nay"
+    ],
+    "confuse": [
+      {
+        "code": "1.116789",
+        "why": "Thuê trọ để sinh sống xem đăng ký tạm trú."
+      },
+      {
+        "code": "1.000253",
+        "why": "Khách nước ngoài có mục riêng."
+      }
+    ]
+  },
+  "1.013314": {
+    "short": "Xác nhận chỗ ở, diện tích nhà để đăng ký cư trú",
+    "say": [
+      "xác nhận diện tích nhà để nhập khẩu",
+      "xin giấy nhà đất không tranh chấp để thường trú",
+      "phường xác nhận tình trạng chỗ ở hợp pháp",
+      "ở nhờ cần chứng nhận đủ mét vuông",
+      "giấy xác nhận diện tích bình quân đầu người",
+      "thuê nhà muốn chứng minh đủ chỗ để nhập hộ",
+      "xác minh nhà không thuộc nơi cấm thường trú",
+      "mượn nhà cần xác nhận diện tích",
+      "tờ khai tình trạng nhà ở để đăng ký cư trú",
+      "xin xã xác nhận đất không tranh chấp làm hộ khẩu",
+      "giấy xác nhận chỗ ở để tạm trú",
+      "nhập hộ cần chứng minh diện tích ra sao",
+      "xác nhận nhà đủ điều kiện cư trú ở đâu",
+      "chứng nhận nhà ở hợp pháp khi thuê"
+    ],
+    "confuse": [
+      {
+        "code": "1.116788",
+        "why": "Xác nhận về chỗ ở chỉ là một phần có thể cần khi đăng ký thường trú."
+      }
+    ]
+  },
+  "1.013313": {
+    "short": "Xác nhận nơi đậu và việc dùng phương tiện để ở",
+    "say": [
+      "gia đình sống trên ghe xin xác nhận chỗ ở",
+      "làm hộ khẩu trên tàu cần xác nhận nơi đậu",
+      "xác minh bến ghe ở thường xuyên",
+      "ở trên thuyền xin giấy cư trú thế nào",
+      "phường xác nhận phương tiện làm nơi ở",
+      "đò là nhà của cả gia đình",
+      "xin chứng nhận chỗ neo tàu để đăng ký cư trú",
+      "chỗ đậu cố định của ghe nhà tôi",
+      "thuyền là nơi ở duy nhất xin xác nhận",
+      "đăng ký cư trú cần giấy phương tiện dùng để ở",
+      "ở trên sà lan nhờ xã xác nhận",
+      "tờ khai địa điểm thường đỗ phương tiện",
+      "xác nhận sử dụng tàu làm nhà",
+      "muốn làm thường trú trên ghe ai xác nhận bến"
+    ],
+    "confuse": [
+      {
+        "code": "1.013314",
+        "why": "Xác nhận diện tích nhà thuê hoặc ở nhờ có mục riêng."
+      }
+    ]
+  },
+  "1.010041": {
+    "short": "Xin giấy xác nhận cư trú (CT07)",
+    "say": [
+      "xin CT07",
+      "giấy xác nhận thông tin cư trú",
+      "xin xác nhận tạm trú",
+      "xác nhận hộ khẩu thường trú",
+      "xin giấy cư trú cho con đi học",
+      "ngân hàng đòi giấy thay sổ hộ khẩu",
+      "mẫu ct 07 lấy ở đâu",
+      "xin giấy xác nhận chỗ ở hiện tại",
+      "cần giấy xác nhận hktt",
+      "làm CT7 trên VNeID",
+      "công an xác nhận nhân khẩu trong hộ",
+      "giấy cư trú hết hạn xin lại",
+      "lấy xác nhận nơi ở để bổ sung hồ sơ",
+      "chứng minh nơi thường trú khi không còn sổ hộ khẩu",
+      "xac nhan cu tru online",
+      "xin xác nhận quá trình cư trú"
+    ],
+    "confuse": [
+      {
+        "code": "1.116789",
+        "why": "Đăng ký nơi ở tạm mới thì chọn tạm trú."
+      },
+      {
+        "code": "1.116788",
+        "why": "Đăng ký hoặc thay đổi nơi thường trú có mục riêng."
+      }
+    ]
+  },
+  "1.010040": {
+    "short": "Khai nơi ở khi chưa đủ điều kiện đăng ký cư trú",
+    "say": [
+      "không có hộ khẩu cũng không có tạm trú khai ở đâu",
+      "chưa đủ điều kiện thường trú lẫn tạm trú",
+      "khai báo nơi đang ở khi không đăng ký tạm trú được",
+      "chưa đăng ký được cư trú cần khai với ai",
+      "không có nơi thường trú hay tạm trú",
+      "người không đủ điều kiện nhập khẩu và ở tạm",
+      "công an hướng dẫn khai nơi ở thực tế",
+      "chưa đủ giấy tờ để đăng ký cư trú khai sao",
+      "chưa có thường trú tạm trú khai thông tin chỗ nào",
+      "khai chỗ ở cho người chưa đủ điều kiện cư trú",
+      "cả hai loại đăng ký cư trú đều chưa làm được",
+      "khai nơi ở hiện nay khi không có đăng ký cư trú",
+      "mẫu khai cư trú cho người chưa đủ điều kiện",
+      "không đăng ký được cả thường trú và tạm trú"
+    ],
+    "confuse": [
+      {
+        "code": "1.116789",
+        "why": "Nếu đủ điều kiện đăng ký tạm trú, xem thủ tục tạm trú."
+      }
+    ]
+  },
+  "1.003677": {
+    "short": "Khai báo khi tạm vắng khỏi nơi cư trú",
+    "say": [
+      "xin giấy tạm vắng",
+      "đi xa có phải báo công an không",
+      "khai tạm vắng online",
+      "báo rời nơi cư trú một thời gian",
+      "đi làm xa cần khai vắng mặt không",
+      "về quê dài ngày khai tạm vắng ở đâu",
+      "ai phải khai báo khi đi khỏi địa phương",
+      "mẫu khai tạm vắng",
+      "tạm vắng qua vneid",
+      "ra khỏi phường lâu ngày có cần khai",
+      "khai tạm vắng trễ phải làm sao",
+      "báo vắng mặt với công an phường",
+      "đi tỉnh khác khai tạm vắng thế nào",
+      "xin hướng dẫn khai tam vang"
+    ],
+    "confuse": [
+      {
+        "code": "1.116789",
+        "why": "Tạm trú là đăng ký tại nơi đến, tạm vắng là khai việc rời đi."
+      }
+    ]
+  },
+  "1.115971": {
+    "short": "Thu hồi cà vẹt, biển số xe",
+    "say": [
+      "bán xe cần rút hồ sơ",
+      "nộp lại biển số sau khi bán xe máy",
+      "thu hồi cà vẹt xe",
+      "tôi đã bán xe nhưng người mua chưa sang tên",
+      "rút biển số định danh",
+      "xe hư bỏ luôn báo hủy đăng ký",
+      "xin chứng nhận thu hồi đăng ký xe",
+      "thu hồi biển khi cho xe",
+      "xe hết niên hạn làm sao trả biển",
+      "xe bị mất lâu rồi muốn xóa đăng ký",
+      "bán ô tô nộp lại giấy xe ở đâu",
+      "thu hồi đăng ký xe bị mất cà vẹt",
+      "xe tháo máy có phải thu hồi biển",
+      "làm tờ khai rút biển xe trên VNeID",
+      "chủ cũ muốn rút đăng ký"
+    ],
+    "confuse": [
+      {
+        "code": "1.115970",
+        "why": "Người mua muốn đứng tên xe chọn đăng ký sang tên."
+      }
+    ]
+  },
+  "1.115970": {
+    "short": "Đăng ký, sang tên, đổi hoặc cấp lại cà vẹt và biển xe",
+    "say": [
+      "mua xe máy mới bấm biển ở đâu",
+      "sang tên xe cũ",
+      "làm cà vẹt xe",
+      "bị mất giấy đăng ký ô tô",
+      "cấp lại biển số xe bị rơi",
+      "đổi cavet xe máy bị rách",
+      "đăng ký xe lần đầu trên vneid",
+      "đăng ký xe tạm thời",
+      "mua xe khác tỉnh cần đổi chủ",
+      "cha cho xe muốn đứng tên",
+      "làm lại giấy xe bị mất",
+      "cà vẹt ghi sai thông tin",
+      "biển xe bị mờ xin đổi",
+      "đăng ký xe điện",
+      "mua xe qua nhiều đời chủ sang tên sao",
+      "đổi màu xe có đổi giấy xe không",
+      "xe mới mua muốn ra biển số",
+      "mất cà vet",
+      "sang tên đổi chủ ô tô",
+      "xin biển tạm chạy xe về nhà",
+      "đổi biển số xe máy",
+      "xe được thừa kế muốn sang tên",
+      "sang ten xe may cu",
+      "bấm biển số định danh"
+    ],
+    "confuse": [
+      {
+        "code": "1.115971",
+        "why": "Thu hồi biển và đăng ký của chủ cũ xem mục thu hồi."
+      },
+      {
+        "code": "1.115978",
+        "why": "Bằng lái bị mất có thủ tục riêng với đăng ký xe."
+      }
+    ]
+  },
+  "3.000285": {
+    "short": "Khóa căn cước điện tử tại phường",
+    "say": [
+      "tạm khóa căn cước trên điện thoại",
+      "báo mất máy muốn khóa căn cước điện tử",
+      "ngưng dùng căn cước số",
+      "khóa cc điện tử ở phường",
+      "sợ lộ thông tin muốn khóa căn cước trên app",
+      "nhờ công an chặn căn cước điện tử",
+      "xin khóa căn cước trên VNeID",
+      "mất điện thoại cần vô hiệu căn cước số",
+      "khóa khẩn cấp căn cước điện tử ở đâu",
+      "đề nghị khóa thẻ căn cước trong ứng dụng",
+      "nghi có người dùng căn cước điện tử của tôi",
+      "gửi yêu cầu khóa căn cước số thế nào",
+      "tắt căn cước điện tử tạm thời",
+      "khóa căn cước điện tử bằng mẫu gì"
+    ],
+    "confuse": [
+      {
+        "code": "3.000283",
+        "why": "Khóa tài khoản định danh theo đề nghị của cơ quan có thẩm quyền là việc khác."
+      }
+    ]
+  },
+  "3.000286": {
+    "short": "Mở khóa căn cước điện tử tại phường",
+    "say": [
+      "căn cước điện tử bị khóa",
+      "mở lại căn cước trên VNeID",
+      "tìm được điện thoại muốn mở lại căn cước số",
+      "xin công an gỡ khóa cc điện tử",
+      "căn cước trên app bị khóa nhầm",
+      "khôi phục sử dụng căn cước điện tử",
+      "đã yêu cầu khóa căn cước giờ muốn dùng lại",
+      "hủy khóa căn cước số",
+      "mở khóa căn cước điện tử nộp đâu",
+      "căn cước điện tử đang bị chặn",
+      "làm sao bật lại căn cước số đã khóa",
+      "xin mở khóa thẻ căn cước trong ứng dụng",
+      "đã khóa căn cước trên máy giờ cần mở",
+      "gỡ khóa căn cước điện tử online"
+    ],
+    "confuse": [
+      {
+        "code": "3.000284",
+        "why": "Đề nghị của cơ quan có thẩm quyền về tài khoản định danh có thủ tục riêng."
+      }
+    ]
+  },
+  "3.000226": {
+    "short": "Định danh điện tử mức 2 cho người nước ngoài",
+    "say": [
+      "chồng người nước ngoài làm VNeID",
+      "định danh mức 2 cho người Hàn",
+      "người nước ngoài đăng ký vn eid ở đâu",
+      "làm tài khoản điện tử cho chuyên gia ngoại quốc",
+      "VNeID cho người có quốc tịch khác",
+      "vợ người Nhật muốn định danh",
+      "khách nước ngoài đăng ký định danh tại thành phố",
+      "mức hai vneid cho lao động nước ngoài",
+      "người nước ngoài làm tài khoản định danh bằng hộ chiếu",
+      "lên mức 2 cho người ngoại quốc",
+      "trẻ quốc tịch nước ngoài đăng ký VNeID",
+      "làm định danh cho người nước ngoài ở phòng xuất nhập cảnh",
+      "bạn tôi là người nước ngoài cần vnid",
+      "người mang quốc tịch Mỹ xin tài khoản mức 2"
+    ],
+    "confuse": [
+      {
+        "code": "3.000228",
+        "why": "Công dân Việt Nam có thủ tục cấp mức 2 tại phường."
+      }
+    ]
+  },
+  "3.000228": {
+    "short": "Làm VNeID mức 2 và căn cước điện tử tại phường",
+    "say": [
+      "đăng ký VNeID mức 2",
+      "nâng định danh lên mức hai",
+      "làm định danh điện tử",
+      "kích hoạt vneid ở phường",
+      "đã có mức 1 muốn lên mức 2",
+      "làm tài khoản dịch vụ công mức 2",
+      "căn cước điện tử đăng ký ở đâu",
+      "tạo tài khoản vn eid",
+      "định danh cho con dưới 14 tuổi",
+      "làm vnid mức 2 cần gì",
+      "có cccd gắn chip rồi đăng ký định danh sao",
+      "đăng kí định danh cấp 2",
+      "đi lấy vân tay làm vneid",
+      "làm tài khoản định danh cho ba má",
+      "đk vne id mức 02",
+      "tài khoản mức thấp muốn nâng cấp để nộp hồ sơ",
+      "làm căn cước trên điện thoại"
+    ],
+    "confuse": [
+      {
+        "code": "1.011410",
+        "why": "Đăng ký mức 1 trên ứng dụng có mục riêng."
+      },
+      {
+        "code": "1.116410",
+        "why": "Làm thẻ căn cước vật lý xem mục cấp thẻ."
+      }
+    ]
+  },
+  "2.002080": {
+    "short": "Thanh toán tiền công hòa giải ở cơ sở",
+    "say": [
+      "tiền công hòa giải ở khu phố",
+      "xin thù lao sau vụ hòa giải",
+      "tổ trưởng lập hồ sơ thanh toán cho hòa giải viên",
+      "hòa giải xong nhận tiền ở đâu",
+      "chi tiền công tổ hòa giải",
+      "đề nghị trả thù lao hòa giải thành",
+      "hòa giải viên chưa được thanh toán",
+      "phường trả tiền hòa giải thế nào",
+      "đề nghị chi thù lao từng vụ hòa giải",
+      "hồ sơ nhận tiền hòa giải cơ sở",
+      "tôi đi hòa giải muốn hỏi tiền công",
+      "tổ hòa giải gửi yêu cầu thanh toán",
+      "xã xét tiền công hòa giải bao lâu",
+      "mức chi cho hòa giải viên khu phố"
+    ],
+    "confuse": [
+      {
+        "code": "2.000424",
+        "why": "Hỗ trợ tai nạn khi hòa giải có thủ tục riêng."
+      }
+    ]
+  },
+  "2.000950": {
+    "short": "Công nhận tổ trưởng tổ hòa giải ở cơ sở",
+    "say": [
+      "vừa được bầu đứng đầu tổ hòa giải",
+      "đề nghị công nhận trưởng tổ hòa giải",
+      "tổ hòa giải bầu tổ trưởng mới",
+      "biên bản bầu tổ trưởng hòa giải nộp đâu",
+      "Mặt trận đề nghị công nhận tổ trưởng hòa giải",
+      "xin quyết định làm tổ trưởng tổ hòa giải",
+      "đổi người phụ trách tổ hòa giải",
+      "kết quả bầu trưởng tổ hòa giải khu phố",
+      "phường duyệt tổ trưởng hòa giải bao lâu",
+      "công nhận người đứng đầu nhóm hòa giải",
+      "bầu xong tổ trưởng tổ hòa giải cần làm gì",
+      "ai ký công nhận tổ trưởng hòa giải",
+      "hồ sơ đề cử tổ trưởng tổ hòa giải sau bỏ phiếu",
+      "xin xác nhận chức danh trưởng tổ hòa giải"
+    ],
+    "confuse": [
+      {
+        "code": "1.002211",
+        "why": "Nếu chỉ công nhận thành viên, xem công nhận hòa giải viên."
+      }
+    ]
+  },
+  "2.000930": {
+    "short": "Thôi làm hòa giải viên tại khu dân cư",
+    "say": [
+      "xin nghỉ làm hòa giải viên",
+      "rút khỏi tổ hòa giải",
+      "thôi công tác hòa giải ở khu phố",
+      "xin ra khỏi tổ hòa giải ở phường",
+      "tổ trưởng đề nghị cho hòa giải viên nghỉ",
+      "không làm hòa giải viên nữa cần báo ai",
+      "đề nghị miễn nhiệm hòa giải viên",
+      "giải quyết nguyện vọng nghỉ hòa giải",
+      "thành viên tổ hòa giải xin thôi việc",
+      "quyết định thôi làm hòa giải viên ở đâu",
+      "xin dừng làm hòa giải ở cơ sở",
+      "tổ trưởng hòa giải muốn nghỉ",
+      "phường cho thôi nhiệm vụ hòa giải viên",
+      "thủ tục rời tổ hòa giải khu dân cư"
+    ],
+    "confuse": [
+      {
+        "code": "1.002211",
+        "why": "Công nhận người mới tham gia xem mục công nhận hòa giải viên."
+      }
+    ]
+  },
+  "2.000424": {
+    "short": "Hỗ trợ tai nạn, rủi ro khi làm nhiệm vụ hòa giải",
+    "say": [
+      "đi hòa giải gặp tai nạn",
+      "hòa giải viên bị thương lúc làm nhiệm vụ",
+      "người nhà mất khi đi hòa giải",
+      "hỗ trợ sức khỏe thành viên tổ hòa giải",
+      "hòa giải tranh chấp bị thương có chế độ gì",
+      "tai nạn của hòa giải viên khu phố",
+      "xin tiền hỗ trợ do bị nạn khi hòa giải",
+      "rủi ro trong lúc tham gia tổ hòa giải",
+      "gia đình hòa giải viên tử vong khi làm việc",
+      "hồ sơ hỗ trợ người bị thương lúc hòa giải",
+      "hòa giải viên gặp nạn báo phường thế nào",
+      "xin phường hỗ trợ hòa giải viên bị tai nạn",
+      "bị ảnh hưởng sức khỏe khi hòa giải ở cơ sở",
+      "người làm hòa giải bị nạn ai đề nghị giúp"
+    ],
+    "confuse": [
+      {
+        "code": "2.002080",
+        "why": "Tiền công hòa giải xem mục thanh toán thù lao."
+      }
+    ]
+  },
+  "1.002211": {
+    "short": "Công nhận hòa giải viên ở cơ sở",
+    "say": [
+      "vào tổ hòa giải khu phố",
+      "được bầu làm hòa giải viên cần làm gì",
+      "xin công nhận thành viên tổ hòa giải",
+      "danh sách bầu hòa giải viên gửi ai",
+      "đề nghị phường duyệt hòa giải viên",
+      "quyết định công nhận người làm hòa giải",
+      "biên bản bầu thành viên tổ hòa giải",
+      "mới trúng cử hòa giải viên cơ sở",
+      "bổ sung hòa giải viên ở khu dân cư",
+      "hồ sơ công nhận hòa giải viên tại xã",
+      "đề xuất công nhận sau khi bầu hòa giải viên",
+      "ai ra quyết định cho làm hòa giải viên",
+      "kết quả bỏ phiếu chọn hòa giải viên",
+      "Mặt trận gửi hồ sơ công nhận hòa giải viên"
+    ],
+    "confuse": [
+      {
+        "code": "2.000950",
+        "why": "Bầu người đứng đầu tổ hòa giải có mục riêng."
+      }
+    ]
+  },
+  "3.000323": {
+    "short": "Đăng ký người giám sát việc giám hộ",
+    "say": [
+      "cử người giám sát giám hộ cho cháu",
+      "đăng ký người coi sóc việc giám hộ",
+      "ai giám sát người giám hộ",
+      "nhờ phường ghi nhận giám sát giám hộ",
+      "làm giấy giám sát cho người được giám hộ",
+      "gia đình chọn người giám sát giám hộ rồi làm gì",
+      "đăng ký giám sát người quản lý tài sản cho cháu",
+      "hồ sơ người giám sát việc giám hộ",
+      "tôi muốn giám sát người đang giám hộ con",
+      "làm thủ tục giám sát giám hộ ở xã",
+      "xin trích lục đăng ký người giám sát giám hộ",
+      "chọn người theo dõi việc giám hộ",
+      "phường ghi sổ người giám sát giám hộ ở đâu",
+      "đề nghị đăng ký giám sát giám hộ trực tuyến"
+    ],
+    "confuse": [
+      {
+        "code": "1.004837",
+        "why": "Người giám hộ trực tiếp có thủ tục đăng ký riêng."
+      }
+    ]
+  },
+  "3.000322": {
+    "short": "Chấm dứt việc giám sát giám hộ",
+    "say": [
+      "xin thôi giám sát người giám hộ",
+      "ngừng việc giám sát giám hộ",
+      "kết thúc trách nhiệm giám sát giám hộ cho cháu",
+      "đã đăng ký người giám sát giám hộ nay muốn dừng",
+      "xóa đăng ký giám sát việc giám hộ",
+      "không tiếp tục làm người giám sát giám hộ",
+      "xin phường ghi nhận việc thôi giám sát giám hộ",
+      "dừng theo dõi người giám hộ cần làm gì",
+      "tôi không còn giám sát việc giám hộ",
+      "thủ tục thôi giám sát giám hộ tại phường",
+      "chấm dứt tư cách người giám sát giám hộ",
+      "người giám sát giám hộ xin nghỉ",
+      "trích lục chấm dứt giám sát người giám hộ",
+      "hồ sơ kết thúc giám sát giám hộ"
+    ],
+    "confuse": [
+      {
+        "code": "1.004845",
+        "why": "Muốn chấm dứt chính việc giám hộ thì chọn mục chấm dứt giám hộ."
+      }
+    ]
+  },
+  "2.002516": {
+    "short": "Xin xác nhận thông tin trong hồ sơ hộ tịch",
+    "say": [
+      "xác minh thông tin hộ tịch",
+      "xin giấy xác nhận dữ liệu hộ tịch",
+      "cần văn bản về thông tin đã ghi sổ hộ tịch",
+      "xác nhận nội dung khai sinh đã đăng ký",
+      "hộ tịch của tôi lưu thế nào xin xác nhận",
+      "phường chứng nhận thông tin trong sổ hộ tịch",
+      "giấy xác nhận việc hộ tịch của con",
+      "xin xác nhận thông tin hộ tịch điện tử",
+      "nộp đơn đối chiếu dữ liệu hộ tịch",
+      "lấy giấy xác nhận thông tin đã đăng ký hộ tịch",
+      "tôi cần văn bản xác nhận việc thay đổi hộ tịch",
+      "ủy quyền xác nhận thông tin hộ tịch được không",
+      "xác nhận dữ liệu khai sinh để làm hồ sơ",
+      "xin phường kiểm tra và xác nhận hồ sơ hộ tịch"
+    ],
+    "confuse": [
+      {
+        "code": "2.000635",
+        "why": "Nếu cần bản sao một giấy tờ hộ tịch cụ thể, chọn trích lục."
+      },
+      {
+        "code": "1.004873",
+        "why": "Xác nhận còn độc thân có thủ tục riêng."
+      }
+    ]
+  },
+  "2.002189": {
+    "short": "Ghi nhận kết hôn đã đăng ký ở nước ngoài",
+    "say": [
+      "ghi chú kết hôn",
+      "đã đăng ký cưới bên Hàn giờ về Việt Nam",
+      "hôn thú nước ngoài muốn ghi vào sổ Việt Nam",
+      "vợ chồng đăng ký kết hôn ở Mỹ cần báo phường",
+      "công nhận giấy kết hôn do nước ngoài cấp",
+      "kết hôn tại Nhật rồi về nước làm gì",
+      "làm ghi chú hôn nhân nước ngoài",
+      "đưa giấy hôn thú bên Úc vào hộ tịch",
+      "đã có giấy cưới nước ngoài có cần đăng ký lại không",
+      "cập nhật kết hôn ở nước ngoài vào hộ tịch",
+      "về nước hợp thức việc cưới ở nước ngoài",
+      "ghi sổ việc lấy chồng đã đăng ký bên Đài Loan",
+      "xin trích lục ghi chú kết hôn ở nước ngoài",
+      "hồ sơ ghi chú kết hôn nộp ở phường được không"
+    ],
+    "confuse": [
+      {
+        "code": "2.000806",
+        "why": "Chưa đăng ký kết hôn thì chọn đăng ký kết hôn có yếu tố nước ngoài."
+      }
+    ]
+  },
+  "2.000806": {
+    "short": "Đăng ký kết hôn có yếu tố nước ngoài",
+    "say": [
+      "lấy chồng nước ngoài",
+      "cưới người Hàn Quốc",
+      "đăng ký kết hôn với người Mỹ",
+      "làm giấy hôn thú với Việt kiều",
+      "chồng sắp cưới là người Nhật",
+      "muốn đăng ký cưới vợ người nước ngoài",
+      "kết hôn với người Đài Loan cần giấy tờ gì",
+      "lấy chồng Tây ở Việt Nam",
+      "đăng ký kết hôn khác quốc tịch",
+      "người nước ngoài lấy vợ Việt Nam",
+      "làm hôn thú với bạn trai quốc tịch Úc",
+      "tụi em một người quốc tịch nước ngoài muốn cưới",
+      "giấy khám sức khỏe kết hôn với người nước ngoài",
+      "kết hôn với người định cư ở nước ngoài",
+      "dang ky ket hon voi nguoi nuoc ngoai"
+    ],
+    "confuse": [
+      {
+        "code": "2.002189",
+        "why": "Đã đăng ký ở nước ngoài thì xem ghi chú kết hôn."
+      },
+      {
+        "code": "1.000894",
+        "why": "Hai công dân Việt Nam kết hôn trong nước xem mục kết hôn trong nước."
+      }
+    ]
+  },
+  "2.000756": {
+    "short": "Chấm dứt giám hộ có yếu tố nước ngoài",
+    "say": [
+      "dừng giám hộ cho trẻ nước ngoài",
+      "xin thôi làm giám hộ người ngoại quốc",
+      "người giám hộ nước ngoài muốn kết thúc trách nhiệm",
+      "chấm dứt giám hộ khi một bên mang quốc tịch khác",
+      "xóa đăng ký giám hộ có yếu tố ngoại quốc",
+      "con người nước ngoài không cần giám hộ nữa",
+      "kết thúc giám hộ cho cháu mang quốc tịch Mỹ",
+      "thôi giám hộ có người nước ngoài cần gì",
+      "xin giấy chấm dứt giám hộ trẻ quốc tịch khác",
+      "phường xử lý kết thúc giám hộ có yếu tố nước ngoài không",
+      "người giám hộ là Việt kiều muốn thôi",
+      "hồ sơ dừng giám hộ cho người nước ngoài",
+      "ngừng làm người giám hộ cho cháu ở nước ngoài",
+      "trích lục thôi giám hộ có yếu tố nước ngoài"
+    ],
+    "confuse": [
+      {
+        "code": "3.000322",
+        "why": "Chấm dứt giám sát khác với chấm dứt giám hộ."
+      },
+      {
+        "code": "1.004845",
+        "why": "Giám hộ trong nước có mục riêng."
+      }
+    ]
+  },
+  "2.000748": {
+    "short": "Sửa, bổ sung hộ tịch có yếu tố nước ngoài",
+    "say": [
+      "đổi tên cho con mang quốc tịch nước ngoài",
+      "cải chính khai sinh có cha người nước ngoài",
+      "giấy kết hôn với chồng ngoại quốc bị sai tên",
+      "sửa thông tin hộ tịch cho Việt kiều",
+      "bổ sung giấy khai sinh có yếu tố nước ngoài",
+      "đổi họ cho bé có mẹ người Hàn",
+      "người nước ngoài xin điều chỉnh hộ tịch ở Việt Nam",
+      "khai sinh con lai ghi nhầm ngày sinh",
+      "sửa tên chồng nước ngoài trên hôn thú",
+      "cập nhật hộ tịch có người mang hai quốc tịch",
+      "xác định lại dân tộc có yếu tố nước ngoài",
+      "sửa khai sanh cho con có ba quốc tịch Mỹ",
+      "đang định cư ở nước ngoài cần cải chính hộ tịch",
+      "điền thêm thông tin còn thiếu trong hộ tịch có yếu tố ngoại quốc"
+    ],
+    "confuse": [
+      {
+        "code": "1.004859",
+        "why": "Thông tin hộ tịch trong nước có mục riêng."
+      }
+    ]
+  },
+  "2.000779": {
+    "short": "Nhận cha, mẹ, con có yếu tố nước ngoài",
+    "say": [
+      "ba người nước ngoài muốn nhận con",
+      "nhận cha là người Hàn Quốc",
+      "xác nhận cha con khác quốc tịch",
+      "chồng ngoại quốc nhận con đã có khai sinh",
+      "người Việt ở nước ngoài về nhận con",
+      "thêm tên ba người nước ngoài cho bé đã khai sinh",
+      "nhận mẹ ruột là người nước ngoài",
+      "con quốc tịch Mỹ muốn nhận cha ở Việt Nam",
+      "ba người Đài Loan làm giấy nhận con",
+      "đăng ký quan hệ mẹ con có yếu tố nước ngoài",
+      "nhận con ngoài giá thú với người nước ngoài",
+      "cha ở nước ngoài về nhận con cần ADN không",
+      "người Nhật muốn nhận con tại phường",
+      "xin ghi nhận cha ruột người ngoại quốc"
+    ],
+    "confuse": [
+      {
+        "code": "1.001695",
+        "why": "Nếu làm khai sinh cùng lúc, chọn mục kết hợp khai sinh và nhận con."
+      }
+    ]
+  },
+  "2.000635": {
+    "short": "Xin bản sao khai sinh hoặc trích lục hộ tịch",
+    "say": [
+      "mất giấy khai sinh",
+      "xin lại giấy khai sanh",
+      "trích lục kết hôn",
+      "xin bản sao khai tử",
+      "sao lục giấy hôn thú",
+      "xin thêm bản khai sinh cho con đi học",
+      "giấy khai sinh gốc bị thất lạc",
+      "làm lại khai sinh bị mất còn sổ lưu",
+      "cần trích lục khai tử làm thừa kế",
+      "xin bản sao giấy chứng nhận kết hôn",
+      "trích luc hộ tịch online",
+      "giấy khai sanh bị rách muốn xin bản sao",
+      "lay ban sao khai sinh",
+      "mất giấy đăng ký kết hôn muốn trích lục",
+      "xin trích lục khai sinh khác tỉnh",
+      "sao giấy khai tử của ba",
+      "làm lại bản sao giấy sinh của con",
+      "trích lục nhận cha con",
+      "xin sao lục hồ sơ hộ tịch",
+      "xin nhiều bản khai sinh một lần",
+      "trích lục giấy khai sanh trên vneid"
+    ],
+    "confuse": [
+      {
+        "code": "1.004884",
+        "why": "Đăng ký lại khai sinh khác với xin bản sao từ dữ liệu đã có."
+      },
+      {
+        "code": "1.004746",
+        "why": "Mất giấy kết hôn và không còn sổ lưu thì xem đăng ký lại."
+      },
+      {
+        "code": "2.000815",
+        "why": "Sao y bản chính đang giữ xem chứng thực bản sao."
+      }
+    ]
+  },
+  "2.000522": {
+    "short": "Đăng ký lại khai sinh có yếu tố nước ngoài",
+    "say": [
+      "đăng ký lại khai sinh cho Việt kiều",
+      "mất khai sinh có yếu tố nước ngoài không còn sổ",
+      "lập lại giấy khai sinh cho con quốc tịch khác",
+      "định cư bên Mỹ về đăng ký lại khai sinh",
+      "sổ khai sinh có cha người nước ngoài bị thất lạc",
+      "khôi phục đăng ký khai sinh có yếu tố ngoại quốc",
+      "đã khai sinh ở Việt Nam giờ ở nước ngoài cần đăng ký lại",
+      "con có mẹ nước ngoài phải làm lại đăng ký khai sinh",
+      "mất cả bản chính và sổ khai sanh của Việt kiều",
+      "đăng kí lại khai sinh cho con lai",
+      "người nước ngoài muốn lập lại khai sinh ở Việt Nam",
+      "hồ sơ đăng ký lại khai sinh cho người đã định cư nước ngoài",
+      "không tìm thấy hộ tịch gốc xin khai sinh lại cho Việt kiều",
+      "xin tái lập khai sinh có yếu tố nước ngoài"
+    ],
+    "confuse": [
+      {
+        "code": "2.000635",
+        "why": "Nếu còn sổ hoặc dữ liệu, xem cấp bản sao."
+      },
+      {
+        "code": "2.000528",
+        "why": "Khai sinh lần đầu có yếu tố nước ngoài có mục riêng."
+      }
+    ]
+  },
+  "2.000554": {
+    "short": "Ghi nhận ly hôn hoặc hủy kết hôn ở nước ngoài",
+    "say": [
+      "ghi chú ly hôn",
+      "đã ly dị ở Mỹ về Việt Nam phải làm gì",
+      "ghi sổ quyết định ly hôn của tòa nước ngoài",
+      "cập nhật ly hôn bên Hàn vào hộ tịch",
+      "đã ly hôn ở nước ngoài giờ muốn cưới lại",
+      "hủy hôn ở nước ngoài cần báo phường",
+      "ghi nhận bản án ly hôn nước ngoài",
+      "đã ly dị chồng tại Nhật xin ghi chú",
+      "hợp thức giấy ly hôn bên Úc ở Việt Nam",
+      "đăng ký việc hủy kết hôn do nước ngoài giải quyết",
+      "xin trích lục ghi chú ly hôn",
+      "chia tay có quyết định ly hôn ở Đài Loan",
+      "muốn báo đã ly dị ở nước ngoài",
+      "thêm thông tin ly hôn bên nước ngoài vào sổ hộ tịch"
+    ],
+    "confuse": [
+      {
+        "code": "2.002189",
+        "why": "Ghi việc kết hôn ở nước ngoài có mục riêng."
+      }
+    ]
+  },
+  "2.000513": {
+    "short": "Đăng ký lại kết hôn có yếu tố nước ngoài",
+    "say": [
+      "làm lại đăng ký kết hôn với người ngoại quốc",
+      "mất sổ đăng ký hôn nhân với người nước ngoài",
+      "lập lại hôn thú với chồng người Mỹ",
+      "xin tái lập kết hôn có yếu tố nước ngoài",
+      "Việt kiều đăng ký lại kết hôn tại Việt Nam",
+      "mất giấy kết hôn với chồng Tây phường cũng không còn lưu",
+      "vợ quốc tịch khác cần đăng ký lại hôn nhân",
+      "không trích lục được hôn thú có người nước ngoài",
+      "đã đăng ký cưới với người Hàn nay mất cả sổ",
+      "khôi phục đăng ký kết hôn với người nước ngoài",
+      "mất bản chính hôn thú có yếu tố nước ngoài và sổ cũ",
+      "đăng kí kết hôn lại với chồng ngoại quốc",
+      "làm lại giấy cưới Việt kiều không còn sổ gốc",
+      "cặp vợ chồng khác quốc tịch cần đăng ký lại"
+    ],
+    "confuse": [
+      {
+        "code": "2.002189",
+        "why": "Đã kết hôn ở nước ngoài và muốn ghi vào sổ Việt Nam thì xem ghi chú kết hôn."
+      }
+    ]
+  },
+  "2.000528": {
+    "short": "Khai sinh cho trẻ có yếu tố nước ngoài",
+    "say": [
+      "khai sinh cho con có cha người nước ngoài",
+      "bé sinh ở Mỹ về Việt Nam chưa làm khai sinh",
+      "mẹ người Việt cha người Hàn khai sanh cho bé",
+      "trẻ sinh ở nước ngoài về nước làm giấy sinh",
+      "con lai đăng ký khai sinh ở đâu",
+      "ba là Việt kiều muốn khai sinh cho con",
+      "làm giấy cho con có mẹ người nước ngoài",
+      "chọn quốc tịch cho bé khi khai sinh",
+      "con của người ngoại quốc sinh tại Việt Nam",
+      "đăng ký khai sinh cho trẻ có cha mẹ khác quốc tịch",
+      "con mới sinh ba người Đài Loan",
+      "bé sinh tại Nhật chưa đăng ký khai sanh",
+      "khai sinh cho con có yếu tố nước ngoài ở phường",
+      "vợ chồng khác quốc tịch mới sinh em bé"
+    ],
+    "confuse": [
+      {
+        "code": "2.000547",
+        "why": "Đã khai sinh ở nước ngoài thì xem mục ghi vào sổ."
+      },
+      {
+        "code": "1.001695",
+        "why": "Nếu đồng thời nhận cha hoặc mẹ, xem thủ tục kết hợp."
+      }
+    ]
+  },
+  "2.000547": {
+    "short": "Ghi nhận việc hộ tịch khác đã giải quyết ở nước ngoài",
+    "say": [
+      "con đã có khai sinh nước ngoài muốn ghi sổ Việt Nam",
+      "ghi chú khai sinh",
+      "đã khai tử ở Mỹ muốn báo về Việt Nam",
+      "ghi sổ việc giám hộ đã làm ở nước ngoài",
+      "ghi nhận cha con đã được nước ngoài giải quyết",
+      "cập nhật thay đổi hộ tịch từ nước ngoài",
+      "bé có giấy khai sinh do Nhật cấp về nước làm gì",
+      "người nhà qua đời đã đăng ký ở nước ngoài",
+      "ghi chú khai tử có giấy nước ngoài",
+      "ghi nhận việc nhận con đã làm bên Hàn",
+      "đã có khai sinh bên Úc muốn ghi vào hộ tịch Việt Nam",
+      "xin ghi sổ việc hộ tịch do nước ngoài công nhận",
+      "ghi chú việc xác định cha mẹ con ở nước ngoài",
+      "công dân Việt Nam muốn ghi nhận hộ tịch đã làm tại nước ngoài"
+    ],
+    "confuse": [
+      {
+        "code": "2.002189",
+        "why": "Ghi kết hôn có mục riêng."
+      },
+      {
+        "code": "2.000554",
+        "why": "Ly hôn hoặc hủy kết hôn ở nước ngoài chọn ghi chú ly hôn."
+      }
+    ]
+  },
+  "2.000497": {
+    "short": "Đăng ký lại khai tử có yếu tố nước ngoài",
+    "say": [
+      "lập lại khai tử cho người nước ngoài",
+      "mất cả giấy tờ và sổ khai tử của Việt kiều",
+      "đăng kí lại chứng tử người ngoại quốc",
+      "khôi phục đăng ký khai tử có yếu tố nước ngoài",
+      "khai tử cho chồng người Mỹ rồi nhưng không còn sổ",
+      "cần làm lại đăng ký khai tử người quốc tịch khác",
+      "sổ gốc khai tử người nước ngoài bị mất",
+      "không trích lục được khai tử có yếu tố ngoại quốc",
+      "xin khai tử lại cho ba là Việt kiều",
+      "người nước ngoài đã khai tử ở Việt Nam cần đăng ký lại",
+      "mất hồ sơ chứng tử người nước ngoài muốn lập lại",
+      "đề nghị tái lập khai tử có yếu tố nước ngoài",
+      "làm lại khai tử có người nước ngoài tại phường",
+      "đăng ký lại việc mất của người nước ngoài"
+    ],
+    "confuse": [
+      {
+        "code": "1.001766",
+        "why": "Đăng ký khai tử lần đầu có yếu tố nước ngoài có mục riêng."
+      }
+    ]
+  },
+  "1.005461": {
+    "short": "Đăng ký lại việc khai tử trong nước",
+    "say": [
+      "đã khai tử rồi nhưng mất cả sổ lẫn bản chính",
+      "làm lại đăng ký khai tử cho ông nội",
+      "khôi phục giấy khai tử khi phường không còn lưu",
+      "bà mất lâu rồi đã khai mà thất lạc hồ sơ",
+      "không thể trích lục khai tử do mất sổ",
+      "xin lập lại khai tử của ba",
+      "đăng kí lại giấy chứng tử",
+      "sổ khai tử cũ bị cháy cần đăng ký lại",
+      "đã đăng ký người chết từ lâu nay không còn dữ liệu",
+      "làm thừa kế không tìm được sổ khai tử cũ",
+      "khai tử lại ở nơi mới được không",
+      "cần tái lập hồ sơ khai tử cho má",
+      "mất bản chính khai tử xã cũng không còn sổ",
+      "đăng ký lại việc người thân đã mất"
+    ],
+    "confuse": [
+      {
+        "code": "2.000635",
+        "why": "Muốn lấy thêm bản sao khi còn sổ, xem trích lục."
+      },
+      {
+        "code": "1.000656",
+        "why": "Chưa từng khai tử thì chọn đăng ký lần đầu."
+      }
+    ]
+  },
+  "1.004873": {
+    "short": "Xin giấy xác nhận tình trạng hôn nhân, độc thân",
+    "say": [
+      "xin giấy độc thân",
+      "giấy xác nhận chưa kết hôn",
+      "chứng nhận chưa có vợ",
+      "xác nhận độc thân để mua nhà",
+      "bán đất cần giấy tình trạng hôn nhân",
+      "xin giấy xác nhận chưa chồng",
+      "giấy độc thân để cưới",
+      "sau ly hôn xin giấy xác nhận độc thân",
+      "độc thân vay ngân hàng cần giấy gì",
+      "xin xác nhận tình trạng hôn nhân online",
+      "giấy độc thân hết hạn xin lại",
+      "giay doc than",
+      "chứng minh hiện tại không có vợ chồng",
+      "lấy chồng nước ngoài cần giấy độc thân",
+      "làm giấy xác nhận độc thân trên vneid",
+      "đã chuyển nhiều chỗ ở xin xác nhận độc thân đâu",
+      "xác nhận hôn nhân để làm sổ hồng",
+      "xin giấy còn độc thân tại phường"
+    ],
+    "confuse": [
+      {
+        "code": "1.000894",
+        "why": "Đăng ký để trở thành vợ chồng xem mục kết hôn."
+      },
+      {
+        "code": "2.000554",
+        "why": "Đã ly hôn ở nước ngoài xem ghi chú ly hôn."
+      }
+    ]
+  },
+  "1.004884": {
+    "short": "Đăng ký lại khai sinh trong nước",
+    "say": [
+      "tôi muốn đăng ký lại khai sinh",
+      "mất cả sổ gốc lẫn giấy khai sinh",
+      "xã cũ không còn lưu khai sinh làm lại sao",
+      "đã có khai sinh từ nhỏ nhưng sổ bị thất lạc",
+      "xin lập lại khai sanh",
+      "giấy khai sinh bị mất không trích lục được",
+      "phường không tìm thấy sổ khai sinh cũ",
+      "khôi phục đăng ký khai sinh cho má",
+      "làm lại giấy khai sinh cho người già mất sổ gốc",
+      "đã đăng ký khai sinh rồi nhưng không còn hồ sơ",
+      "đăng kí lại khai sinh ở nơi thường trú",
+      "tái lập khai sinh khi sổ bị cháy",
+      "không còn bản chính khai sinh và sổ hộ tịch",
+      "xin đăng ký lại giấy khai sinh trước đây",
+      "dang ky lai khai sanh"
+    ],
+    "confuse": [
+      {
+        "code": "2.000635",
+        "why": "Nếu chỉ mất giấy mà còn sổ hoặc dữ liệu thì xem bản sao trích lục."
+      },
+      {
+        "code": "1.004772",
+        "why": "Chưa từng đăng ký nhưng có hồ sơ cá nhân thì xem khai sinh cho người đã có giấy tờ."
+      }
+    ]
+  },
+  "1.004845": {
+    "short": "Đăng ký chấm dứt việc giám hộ",
+    "say": [
+      "cháu đã lớn muốn thôi giám hộ",
+      "xin ngừng làm người giám hộ",
+      "xóa đăng ký giám hộ",
+      "con đủ tuổi rồi giám hộ kết thúc thế nào",
+      "xin giấy thôi giám hộ cho cháu",
+      "không cần người giám hộ nữa",
+      "kết thúc việc giám hộ ở phường",
+      "người được giám hộ đã mất báo ai",
+      "thôi làm giám hộ cho em ruột",
+      "dừng trách nhiệm người giám hộ",
+      "đã đăng ký giám hộ giờ muốn chấm dứt",
+      "cần trích lục chấm dứt việc giám hộ",
+      "bà ngoại không tiếp tục giám hộ cháu",
+      "đề nghị ghi sổ việc kết thúc giám hộ"
+    ],
+    "confuse": [
+      {
+        "code": "3.000322",
+        "why": "Chỉ ngừng giám sát người giám hộ thì dùng mục chấm dứt giám sát."
+      }
+    ]
+  },
+  "1.004859": {
+    "short": "Đổi, sửa, bổ sung hộ tịch hoặc xác định lại dân tộc",
+    "say": [
+      "đổi tên cho con",
+      "đổi họ con sang họ mẹ",
+      "giấy khai sinh sai ngày sinh",
+      "cải chính hộ tịch",
+      "sửa tên trên giấy khai sanh",
+      "bổ sung thông tin còn thiếu trên khai sinh",
+      "xin đổi chữ lót",
+      "xác định lại dân tộc cho con",
+      "đính chính giấy kết hôn bị sai tên",
+      "sửa năm sinh trong sổ hộ tịch",
+      "khai sinh sai quê quán",
+      "ghi nhầm họ tên mẹ trên khai sinh",
+      "muốn đổi tên vì trùng tên người nhà",
+      "chỉnh lại giấy khai tử bị sai",
+      "đổi họ con theo ba",
+      "khai sinh bị thiếu tên đệm",
+      "cai chinh giay khai sinh",
+      "thay đổi từ họ cha sang họ mẹ sau ly hôn",
+      "giấy khai sinh chỉ có năm muốn bổ sung ngày tháng",
+      "tên con bị sai dấu"
+    ],
+    "confuse": [
+      {
+        "code": "2.000748",
+        "why": "Có yếu tố nước ngoài thì chọn mục riêng."
+      },
+      {
+        "code": "1.001022",
+        "why": "Nếu cần xác lập quan hệ cha con, xem đăng ký nhận con."
+      }
+    ]
+  },
+  "1.004837": {
+    "short": "Đăng ký người giám hộ trong nước",
+    "say": [
+      "đăng ký làm người giám hộ",
+      "cha mẹ mất ông bà nhận giám hộ cho cháu",
+      "xin giấy giám hộ cho em ruột",
+      "cử người giám hộ cho trẻ mồ côi",
+      "con làm giám hộ cho cha được không",
+      "giám hộ đương nhiên có cần đăng ký",
+      "bà ngoại muốn làm người giám hộ",
+      "làm giấy giám hộ cho người mất năng lực hành vi",
+      "phường chứng nhận người giám hộ thế nào",
+      "nhận giám hộ cho cháu chưa thành niên",
+      "gia đình thống nhất cử tôi làm giám hộ",
+      "xin trích lục đăng ký giám hộ",
+      "đăng kí giám hộ tại xã",
+      "thủ tục giám hộ cho người thân"
+    ],
+    "confuse": [
+      {
+        "code": "3.000323",
+        "why": "Nếu chỉ theo dõi việc giám hộ thì chọn đăng ký giám sát."
+      },
+      {
+        "code": "2.001263",
+        "why": "Nhận con nuôi là thủ tục khác."
+      }
+    ]
+  },
+  "1.004772": {
+    "short": "Khai sinh lần đầu khi đã có giấy tờ cá nhân",
+    "say": [
+      "lớn tuổi chưa từng làm khai sinh",
+      "có căn cước nhưng chưa đăng ký khai sinh",
+      "má tôi chỉ có chứng minh chưa khai sanh",
+      "đã đi học có học bạ mà chưa có khai sinh",
+      "người lớn khai sinh lần đầu",
+      "có giấy tờ tùy thân giờ mới làm khai sinh",
+      "ba tôi hồi nhỏ chưa được đăng ký khai sinh",
+      "trước giờ có hộ khẩu mà chưa khai sinh",
+      "dùng hồ sơ học tập làm khai sinh lần đầu",
+      "chỉ có hồ sơ cá nhân giờ xin giấy khai sinh",
+      "người già có cmnd chưa làm khai sanh",
+      "đã có bằng cấp nhưng chưa từng khai sinh",
+      "khai sinh muộn cho người có giấy tờ từ lâu",
+      "có thẻ cccd nay mới đi đăng ký khai sinh"
+    ],
+    "confuse": [
+      {
+        "code": "1.004884",
+        "why": "Đã đăng ký từ trước thì xem đăng ký lại khai sinh."
+      }
+    ]
+  },
+  "1.004746": {
+    "short": "Đăng ký lại việc kết hôn trong nước",
+    "say": [
+      "mất giấy cưới phường cũng mất sổ",
+      "đã đăng ký kết hôn giờ không còn hồ sơ gốc",
+      "xin đăng ký lại hôn thú",
+      "vợ chồng tôi cần lập lại đăng ký kết hôn",
+      "không trích lục được giấy kết hôn cũ",
+      "sổ gốc hôn nhân bị thất lạc",
+      "làm lại đăng ký kết hôn cho ba má",
+      "sổ hộ tịch mất phải đăng ký lại kết hôn",
+      "giấy hôn thú cũ bị cháy không còn lưu",
+      "khôi phục đăng ký kết hôn đã làm từ lâu",
+      "đăng kí lại việc cưới hồi xưa",
+      "không còn giấy kết hôn lẫn sổ tại xã",
+      "cần đăng ký lại giấy chứng nhận vợ chồng",
+      "thủ tục tái lập hôn thú"
+    ],
+    "confuse": [
+      {
+        "code": "2.000635",
+        "why": "Muốn lấy bản sao từ sổ còn lưu thì chọn trích lục."
+      },
+      {
+        "code": "1.000894",
+        "why": "Đăng ký kết hôn mới xem mục kết hôn."
+      }
+    ]
+  },
+  "1.003583": {
+    "short": "Đăng ký khai sinh lưu động tại nơi ở",
+    "say": [
+      "nhờ cán bộ đến nhà làm khai sinh",
+      "không đi lại được muốn khai sinh cho con tại nhà",
+      "xã có tới tận nơi đăng ký khai sanh không",
+      "khai sinh lưu động cho trẻ",
+      "gia đình không lên phường được để làm khai sinh",
+      "cán bộ tư pháp giúp khai sinh tận nhà",
+      "mẹ bệnh muốn làm khai sinh tại chỗ",
+      "xin hỗ trợ khai sinh tại nơi ở",
+      "ai được làm khai sinh lưu động",
+      "có thể khai sinh cho bé mà cán bộ đến nhà không",
+      "khó đi lại xin làm giấy khai sinh tại nhà",
+      "phường xuống nhà nhận hồ sơ khai sinh",
+      "nhờ hộ tịch lưu động làm giấy cho bé mới sinh",
+      "đề nghị đăng ký khai sanh ngoài trụ sở"
+    ],
+    "confuse": [
+      {
+        "code": "1.001193",
+        "why": "Tự nộp hồ sơ khai sinh thông thường thì xem khai sinh trong nước."
+      }
+    ]
+  },
+  "1.001766": {
+    "short": "Khai tử có yếu tố nước ngoài",
+    "say": [
+      "người nước ngoài mất tại Việt Nam",
+      "khai tử cho chồng ngoại quốc",
+      "khách người Hàn qua đời ở đây",
+      "Việt kiều mất ở Lái Thiêu",
+      "làm giấy chứng tử cho người quốc tịch Mỹ",
+      "ba có quốc tịch nước ngoài vừa mất",
+      "thủ tục báo tử người nước ngoài tại phường",
+      "công dân nước ngoài tử vong ở Việt Nam",
+      "người thân mang hộ chiếu ngoại quốc qua đời",
+      "vợ người nước ngoài mất xin trích lục khai tử lần đầu",
+      "đăng kí khai tử người có quốc tịch khác",
+      "báo tử cho người định cư nước ngoài mất ở nhà",
+      "khách nước ngoài mất tại chỗ trọ đăng ký khai tử đâu",
+      "giấy tờ khai tử có yếu tố ngoại quốc"
+    ],
+    "confuse": [
+      {
+        "code": "2.000547",
+        "why": "Đã đăng ký khai tử ở nước ngoài thì xem ghi vào sổ hộ tịch."
+      },
+      {
+        "code": "2.000497",
+        "why": "Nếu đăng ký lại, xem mục khai tử lại có yếu tố nước ngoài."
+      }
+    ]
+  },
+  "1.001695": {
+    "short": "Khai sinh kèm nhận cha, mẹ, con có yếu tố nước ngoài",
+    "say": [
+      "cha người nước ngoài nhận con lúc làm khai sinh",
+      "chưa kết hôn với người Hàn muốn khai sinh có tên cha",
+      "làm khai sanh và nhận con với bạn trai quốc tịch Mỹ",
+      "bé mới sinh ba người nước ngoài muốn nhận",
+      "con lai chưa khai sinh cần làm giấy cha con",
+      "khai sinh kèm nhận mẹ người nước ngoài",
+      "ba ngoại quốc chưa đăng ký cưới có đứng tên khai sinh được không",
+      "vừa khai sinh vừa xác nhận cha nước ngoài",
+      "đăng ký nhận con của Việt kiều cùng lúc khai sinh",
+      "làm hai thủ tục khai sinh và nhận con khác quốc tịch",
+      "chưa có hôn thú muốn khai sinh mang họ cha người Nhật",
+      "nhận cha ngoại quốc khi đăng ký khai sanh",
+      "kê khai sinh cho bé và nhận bố là người Đài Loan",
+      "con mới đẻ nhận cha người nước ngoài cùng hồ sơ khai sinh"
+    ],
+    "confuse": [
+      {
+        "code": "2.000779",
+        "why": "Đã khai sinh và chỉ cần nhận con, xem mục nhận cha mẹ con có yếu tố nước ngoài."
+      }
+    ]
+  },
+  "1.001669": {
+    "short": "Giám hộ có yếu tố nước ngoài",
+    "say": [
+      "đăng ký giám hộ cho trẻ nước ngoài",
+      "làm người giám hộ của cháu quốc tịch Mỹ",
+      "người nước ngoài nhận giám hộ trẻ Việt Nam",
+      "hồ sơ giám hộ khác quốc tịch",
+      "Việt kiều muốn làm giám hộ cho cháu",
+      "xin giấy giám hộ có yếu tố ngoại quốc",
+      "người giám hộ mang quốc tịch Úc",
+      "trẻ có hộ chiếu nước ngoài cần người giám hộ",
+      "cử người nước ngoài giám hộ có được không",
+      "bà ngoại giám hộ cháu có quốc tịch nước ngoài",
+      "giám hộ người nước ngoài ở phường",
+      "đăng kí làm giám hộ cho người ngoại quốc",
+      "giấy tờ giám hộ trẻ em định cư nước ngoài",
+      "xin ghi nhận giám hộ có bên nước ngoài"
+    ],
+    "confuse": [
+      {
+        "code": "1.004837",
+        "why": "Giám hộ trong nước có mục riêng."
+      },
+      {
+        "code": "2.000756",
+        "why": "Muốn kết thúc việc giám hộ có yếu tố nước ngoài thì xem chấm dứt giám hộ."
+      }
+    ]
+  },
+  "1.001193": {
+    "short": "Làm giấy khai sinh trong nước",
+    "say": [
+      "con tôi mới sinh",
+      "vợ em mới đẻ",
+      "làm khai sanh cho bé",
+      "đăng ký khai sinh trễ hạn",
+      "mới sinh con phải làm giấy gì",
+      "khai sinh online",
+      "em bé mới chào đời",
+      "làm giấy sinh cho con",
+      "sinh con tại nhà không có giấy chứng sinh",
+      "mẹ đơn thân làm khai sinh cho con",
+      "ông bà đi khai sinh cho cháu được không",
+      "khai sinh quá hạn cho trẻ",
+      "đăng kí khai sinh ở nơi tạm trú",
+      "giấy chứng sinh có rồi nộp ở đâu",
+      "nhà mới có em bé",
+      "đi khai sinh cần mang gì",
+      "khai snh cho bé",
+      "làm khai sinh trên vneid",
+      "em bé chưa có giấy khai sinh",
+      "làm giấy khai sanh lần đầu",
+      "sinh bé được mấy tháng chưa làm giấy",
+      "khai sinh con không có tên ba"
+    ],
+    "confuse": [
+      {
+        "code": "3.000722",
+        "why": "Muốn làm cùng thường trú, BHYT và căn cước thì xem liên thông."
+      },
+      {
+        "code": "1.000689",
+        "why": "Nếu nhận cha mẹ con cùng lúc, chọn thủ tục kết hợp."
+      },
+      {
+        "code": "2.000635",
+        "why": "Muốn lấy thêm bản sao của người đã khai sinh thì chọn trích lục."
+      }
+    ]
+  },
+  "1.000893": {
+    "short": "Khai sinh có yếu tố nước ngoài khi đã có hồ sơ cá nhân",
+    "say": [
+      "Việt kiều có hồ sơ nhưng chưa đăng ký khai sinh",
+      "đã có hộ chiếu nước ngoài muốn khai sinh lần đầu",
+      "người định cư nước ngoài có giấy tờ nhưng chưa khai sinh",
+      "khai sinh lần đầu cho người lớn có yếu tố nước ngoài",
+      "có giấy tờ cá nhân nay ở Mỹ chưa khai sanh",
+      "người gốc Việt ở nước ngoài có học bạ muốn khai sinh",
+      "có căn cước định cư nước ngoài giờ mới làm khai sinh",
+      "Việt kiều lớn tuổi chưa từng khai sinh có giấy tờ cũ",
+      "hồ sơ khai sinh lần đầu của người có giấy tờ ở nước ngoài",
+      "dùng hồ sơ cũ khai sinh cho người định cư nước ngoài",
+      "Việt kiều đã có cmnd mà chưa khai sinh",
+      "đã có giấy tờ cá nhân cần khai sinh có yếu tố ngoại quốc",
+      "về nước khai sinh lần đầu khi đã có hộ chiếu",
+      "đã đi học muốn khai sinh có yếu tố nước ngoài"
+    ],
+    "confuse": [
+      {
+        "code": "2.000522",
+        "why": "Nếu đã từng đăng ký khai sinh có yếu tố nước ngoài thì xem mục đăng ký lại."
+      }
+    ]
+  },
+  "1.000689": {
+    "short": "Khai sinh đồng thời nhận cha, mẹ, con",
+    "say": [
+      "chưa đăng ký kết hôn muốn khai sinh có tên cha",
+      "vừa làm giấy khai sanh vừa nhận con",
+      "ba nhận con ngay lúc khai sinh",
+      "sinh con trước khi cưới muốn ghi tên ba",
+      "không có giấy kết hôn làm khai sinh đủ cha mẹ",
+      "khai sinh con ngoài giá thú theo họ cha",
+      "làm giấy nhận cha cùng khai sinh",
+      "chưa cưới muốn cho bé mang họ ba",
+      "đăng ký khai sinh kết hợp nhận mẹ",
+      "bé mới sinh bố muốn làm giấy nhận con",
+      "chưa có hôn thú ba đứng tên khai sinh được không",
+      "thêm tên cha khi khai sinh lần đầu",
+      "nhận cha con và khai sanh một lượt",
+      "hồ sơ khai sinh kèm nhận con có cần ADN",
+      "tụi em chưa đăng kí cưới giờ sinh con muốn có cả tên ba"
+    ],
+    "confuse": [
+      {
+        "code": "1.001022",
+        "why": "Trẻ đã khai sinh thì xem đăng ký nhận cha mẹ con."
+      },
+      {
+        "code": "1.001695",
+        "why": "Có yếu tố nước ngoài xem mục kết hợp dành riêng."
+      }
+    ]
+  },
+  "1.000894": {
+    "short": "Đăng ký kết hôn trong nước",
+    "say": [
+      "muốn đăng ký cưới",
+      "làm giấy hôn thú",
+      "tụi em sắp đám cưới",
+      "đăng kí kết hôn",
+      "lấy chồng cần giấy tờ gì",
+      "hai đứa muốn ra phường ký giấy",
+      "làm giấy vợ chồng",
+      "cưới khác tỉnh đăng ký ở đâu",
+      "kết hôn lần hai sau ly hôn",
+      "đi đăng ký lấy vợ",
+      "làm giấy hôn thú online được không",
+      "đk kết hôn tại nơi tạm trú",
+      "sống chung lâu giờ mới làm giấy cưới",
+      "kết hôn cần cả hai cùng đi không",
+      "đăng ký hôn nhân trên vneid",
+      "làm hôn thú ở Lái Thiêu",
+      "giấy chứng nhận kết hôn lần đầu",
+      "đã làm đám cưới chưa đăng ký",
+      "dky ket hon",
+      "hai người khác quê muốn đăng ký kết hôn"
+    ],
+    "confuse": [
+      {
+        "code": "1.004873",
+        "why": "Cần chứng minh độc thân thì xem xác nhận tình trạng hôn nhân."
+      },
+      {
+        "code": "2.000806",
+        "why": "Nếu có yếu tố nước ngoài, chọn thủ tục kết hôn tương ứng."
+      }
+    ]
+  },
+  "1.000656": {
+    "short": "Đăng ký khai tử trong nước",
+    "say": [
+      "ba tôi vừa mất",
+      "má mới qua đời",
+      "tía mất ở nhà",
+      "làm giấy chứng tử",
+      "ông nội vừa qua đời cần làm gì",
+      "đi báo tử ở phường",
+      "người nhà mất cần khai gì",
+      "khai tử trễ hạn",
+      "bệnh viện cấp giấy báo tử rồi làm gì tiếp",
+      "bà ngoại mất lâu chưa khai tử",
+      "chồng mất cần đăng ký khai tử ở đâu",
+      "làm khai tử online",
+      "mẹ mất không có giấy báo tử",
+      "người thân từ trần",
+      "gia đình có tang cần làm giấy tờ",
+      "vợ tôi qua đời ở bệnh viện",
+      "dang ki khai tu",
+      "ông mất xin giấy khai tử để chia thừa kế",
+      "báo người chết tại nhà với ủy ban"
+    ],
+    "confuse": [
+      {
+        "code": "2.002913",
+        "why": "Nếu cần xóa thường trú và giải quyết chế độ liên quan thì xem liên thông."
+      },
+      {
+        "code": "2.000635",
+        "why": "Lấy lại bản sao đã đăng ký thì chọn trích lục."
+      }
+    ]
+  },
+  "1.001022": {
+    "short": "Đăng ký nhận cha, mẹ hoặc con ruột",
+    "say": [
+      "ba muốn nhận con",
+      "làm giấy nhận cha con",
+      "bổ sung tên cha vào khai sinh",
+      "giấy khai sinh bỏ trống mục cha",
+      "nhận lại con ruột",
+      "con ngoài giá thú muốn nhận cha",
+      "mẹ ruột nhận lại con",
+      "xác nhận quan hệ cha con ở phường",
+      "con đã có khai sinh giờ ba muốn nhận",
+      "nhận con có cần xét nghiệm ADN",
+      "làm giấy xác nhận mẹ con",
+      "tìm được cha ruột muốn nhận ba",
+      "chưa đăng ký kết hôn muốn nhận con",
+      "thêm tên bố vào giấy khai sanh đã làm",
+      "đăng kí nhận mẹ ruột",
+      "con nhận cha đã thất lạc"
+    ],
+    "confuse": [
+      {
+        "code": "1.000689",
+        "why": "Nếu trẻ chưa khai sinh và cần kết hợp nhận con, chọn hồ sơ kết hợp."
+      },
+      {
+        "code": "2.001263",
+        "why": "Nhận con nuôi theo thủ tục riêng."
+      }
+    ]
+  },
+  "1.000593": {
+    "short": "Đăng ký kết hôn lưu động tại nơi ở",
+    "say": [
+      "nhờ phường tới nhà đăng ký kết hôn",
+      "làm hôn thú tại nhà",
+      "người sắp cưới khó đi lại muốn cán bộ tới nhà",
+      "xã có làm giấy cưới lưu động không",
+      "xin hỗ trợ ký hôn thú tận nơi",
+      "không thể đến phường làm thủ tục kết hôn",
+      "đề nghị tư pháp đến nhà đăng kí cưới",
+      "kết hôn ngoài trụ sở ủy ban được không",
+      "đăng ký kết hôn lưu động cho người bệnh",
+      "ai được làm giấy kết hôn tại nhà",
+      "muốn cán bộ hộ tịch đến làm giấy vợ chồng",
+      "khó đi lại có được đăng ký cưới tận nhà",
+      "nhận giấy hôn thú theo diện lưu động",
+      "phường xuống tận nơi cho hai người ký kết hôn"
+    ],
+    "confuse": [
+      {
+        "code": "1.000894",
+        "why": "Đăng ký tại cơ quan hộ tịch xem mục kết hôn trong nước."
+      }
+    ]
+  },
+  "1.000419": {
+    "short": "Đăng ký khai tử lưu động tại nơi ở",
+    "say": [
+      "xin phường tới nhà làm khai tử",
+      "nhà không có người đi báo tử nhờ cán bộ tới",
+      "đăng ký người mất theo diện lưu động",
+      "làm giấy khai tử tại nhà được không",
+      "người nhà khó đi lại xin khai tử tận nơi",
+      "nhờ hộ tịch xuống nhà báo tử",
+      "ai được làm chứng tử lưu động",
+      "phường có đến nhà nhận hồ sơ khai tử không",
+      "gia đình không lên xã khai tử được",
+      "xin hỗ trợ làm giấy báo người mất tận nhà",
+      "cán bộ tư pháp đến tận nơi đăng ký khai tử",
+      "khai tử ngoài trụ sở ủy ban",
+      "liên hệ làm khai tử lưu động ở đâu",
+      "tổ chức đăng kí khai tử tại nơi ở"
+    ],
+    "confuse": [
+      {
+        "code": "1.000656",
+        "why": "Đăng ký trực tiếp tại cơ quan hộ tịch xem khai tử trong nước."
+      }
+    ]
+  }
+}

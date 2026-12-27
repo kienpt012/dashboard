@@ -56,7 +56,7 @@ export function BackToTop() {
     observer.observe(document.body);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
-    measure();
+    schedule();
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();

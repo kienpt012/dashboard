@@ -16,5 +16,7 @@ docs/qa
 .agents
 .codex-report-work*
 work
+legal-data
+tmp
 outputs
 backups

@@ -203,3 +203,87 @@ Nếu xuất hiện `Bản nháp đã thay đổi ở nơi khác`, đọc thông
 Để sửa tiêu đề hoặc trích yếu của bản công khai, bấm `Cập nhật`, sửa nội dung rồi bấm `Công khai`. Để ngừng cung cấp văn bản, bấm `Thu hồi` và xác nhận `Thu hồi`; liên kết công khai ngừng tải được ngay. Kiểm tra lại khối văn bản và công bố bố cục đã điều chỉnh khi cần.
 
 > Thư viện nhận văn bản đã xử lý hoàn tất, thuộc các định dạng PDF, Word (.docx), Excel (.xlsx), ảnh JPEG, PNG hoặc WebP. Không mặc nhiên công khai mọi tệp trong Kho văn bản. Cách người dân xem và tải văn bản được trình bày tại mục 2.6.
+
+### ND-03 · Rà soát thủ tục
+
+**Đường dẫn:** menu `Người dân` › `Rà soát thủ tục` (`/admin/ra-soat-thu-tuc`) · **Vai trò:** mọi vai trò trừ người xem. Kết luận việc cần rà, khoá, mở mẫu, công bố và quay lại bản cũ: quản trị, lãnh đạo, trưởng phòng.
+
+Dùng để theo dõi thay đổi của thủ tục hành chính và văn bản căn cứ, ngừng hoặc mở lại tờ khai điền trên trang, sửa phần nội dung do phường soạn và xử lý nội dung người dân báo chưa đúng.
+
+![Danh sách việc cần rà](anh/nd-03.png)
+
+1. **Các thẻ** — `Việc cần rà`, `Tờ khai`, `Nội dung của phường`, `Nguồn cập nhật`, `Báo từ người dân`, `Nhu cầu tra cứu`. Số trong ngoặc là việc chờ rà, mẫu đang ngừng và nội dung chờ xử lý.
+2. **Tìm kiếm và bộ lọc** — tìm theo tên hoặc mã thủ tục, không cần gõ dấu; lọc theo trạng thái và mức.
+3. **Danh sách** — việc chờ rà xếp theo hạn, việc quá hạn ghi chữ đỏ; bấm một dòng để xem khác biệt.
+
+| Mức | Ý nghĩa |
+|---|---|
+| `Khoá` | Văn bản ban hành mẫu tờ khai đã bị thay thế hoặc bãi bỏ. Tờ khai tự ngừng, chờ rà soát. |
+| `Rà gấp` | Văn bản căn cứ của thủ tục thay đổi, hoặc văn bản ban hành mẫu sắp hết hiệu lực. |
+| `Xác minh` | Chưa rõ phạm vi hoặc ngày hiệu lực, cần đối chiếu với văn bản gốc. |
+| `Rà thường` | Thay đổi khác cần xem, hạn dài hơn. |
+| `Tự ghi nhận` | Thay đổi không ảnh hưởng, chỉ lưu lịch sử. |
+
+#### Kết luận một việc cần rà
+
+![So nội dung đang dùng với văn bản mới|75](anh/nd-03-khac-biet.png)
+
+1. **Phần khác nhau** — nội dung đang dùng và nội dung mới. Bấm số hiệu văn bản mới để mở bản gốc.
+2. **Câu trong văn bản** — điều khoản làm phát sinh việc rà.
+3. **Kết luận** — `Từ chối` hoặc `Duyệt`; chuyên viên và văn thư xem được nhưng không có hai nút này.
+
+1. Mở việc cần rà, đối chiếu từng mục với văn bản gốc.
+2. Nếu phần do phường soạn phải sửa theo, bấm `Xem nội dung của phường` và sửa trước.
+3. Bấm `Duyệt`, ghi `Kết luận` nếu cần; hoặc bấm `Từ chối`, nhập `Lý do` từ 10 đến 1.000 ký tự.
+
+> Kết luận không tự mở lại tờ khai đang ngừng. Người duyệt mở mẫu riêng ở thẻ `Tờ khai`.
+
+#### Khoá hoặc mở mẫu tờ khai
+
+![Trạng thái các mẫu tờ khai](anh/nd-03-to-khai.png)
+
+1. **Trạng thái** — `Đang dùng`, `Chờ rà soát` hoặc `Đã khoá`. `Ngừng do tệp mẫu` là mẫu có tệp không hợp lệ, không mở được trên màn hình này.
+2. **Lý do** — người dân thấy lý do này thay cho nút `Điền tờ khai`.
+3. **Thao tác** — `Khoá` hoặc `Mở`.
+
+1. Bấm `Khoá` hoặc `Mở` ở dòng của mẫu.
+2. Nhập lý do từ 5 đến 200 ký tự, không ghi số giấy tờ hoặc số điện thoại.
+3. Bấm `Khoá mẫu` hoặc `Mở mẫu`. Trang thủ tục đổi theo từ lần mở kế tiếp.
+
+Mẫu còn việc cần rà mức `Khoá` hoặc `Rà gấp` chưa kết luận thì chưa mở được; thông báo ghi số thủ tục còn lại.
+
+#### Sửa nội dung của phường
+
+![Sửa lệ phí và căn cứ|75](anh/nd-03-phuong-sua.png)
+
+1. **Nguồn của mục** — `Dữ liệu gốc` giữ nội dung có sẵn; `Bản công bố` lấy theo bản công bố của thủ tục (chỉ có ở `Khi nào làm`, `Thời hạn`, `Lệ phí`); `Phường sửa` để nhập nội dung mới.
+2. **Mức** — nhập từng mức và trường hợp áp dụng, ví dụ `50.000 đồng`, `Miễn lệ phí`, `3 ngày làm việc`.
+3. **Căn cứ** — chọn văn bản trong kho, ghi điều khoản và câu trích đúng nguyên văn.
+4. **Lưu** — `Lưu bản nháp` chưa làm thay đổi trang của người dân.
+
+1. Mở thẻ `Nội dung của phường`, chọn thủ tục theo tên hoặc mã, bấm `Sửa nội dung`.
+2. Sửa các mục cần thiết: `Tên gọi ngắn`, `Cách gọi`, `Dễ nhầm`, `Nơi nộp`, `Khi nào làm`, `Thời hạn`, `Lệ phí`. Bấm `Lưu bản nháp`.
+3. Người duyệt mở thủ tục, đọc phần khác nhau giữa `Đang dùng` và `Bản nháp`, rồi bấm `Duyệt và công bố`. Người soạn không được tự công bố bản của mình.
+4. Khi cần dùng lại nội dung cũ, chọn `Các bản`, bấm `Quay lại bản này` hoặc `Quay lại dữ liệu gốc`, nhập lý do từ 10 ký tự.
+
+Hệ thống không nhận mức tiền hoặc thời hạn sai cách ghi, văn bản đã hết hoặc chưa có hiệu lực, câu trích không có trong văn bản. Nhãn `Cần rà lại` cho biết bản công bố của thủ tục đã đổi sau lần soạn; nơi nộp, thời hạn, lệ phí của phường tạm ẩn cho đến khi công bố bản mới.
+
+> Nếu xuất hiện `Dữ liệu đã thay đổi`, người khác vừa lưu trước. Chép lại phần đang nhập nếu cần, bấm `Tải lại` rồi sửa tiếp.
+
+#### Xem nguồn cập nhật
+Thẻ `Nguồn cập nhật` ghi từng lần lấy dữ liệu: nguồn, kết quả, số mục đã kiểm tra, đã tải, thay đổi, lỗi. Bảng `Số văn bản chưa thấy ở nguồn nào` tính theo ký hiệu và năm; bấm một dòng để xem các số còn thiếu.
+
+#### Xử lý nội dung người dân báo chưa đúng
+1. Ở cuối trang mỗi thủ tục, người dân bấm `Báo nội dung chưa đúng`, chọn `Mục chưa đúng`, `Vấn đề`, ghi chú nếu cần rồi bấm `Gửi`. Hệ thống không hỏi thông tin liên hệ và không nhận ghi chú có số giấy tờ hoặc số điện thoại.
+2. Cán bộ mở thẻ `Báo từ người dân`, bấm một dòng, dùng `Mở trang thủ tục` để đối chiếu và `Xem nội dung của phường` nếu phải sửa.
+3. Nhập `Kết quả xử lý` từ 5 đến 500 ký tự, bấm `Đã xử lý`.
+
+#### Xem nhu cầu tra cứu
+
+![Số lượt tra cứu và thủ tục được mở nhiều](anh/nd-03-nhu-cau.png)
+
+1. **Khoảng thời gian** — `7 ngày`, `30 ngày` hoặc `90 ngày` tính đến hôm nay.
+2. **Số lượt** — tra cứu, không tìm thấy, mở thủ tục, tạo tờ khai.
+3. **Thủ tục được mở nhiều** — thủ tục người dân cần nhất; nhãn `Chưa có mẫu điền` cho biết tờ khai của thủ tục chưa điền được trên trang.
+
+Dùng bảng này để chọn thủ tục cần soạn `Nội dung của phường` trước. Hệ thống chỉ đếm số lượt theo ngày, không lưu câu hỏi hay thông tin của người tra cứu; số dưới 5 không hiện con số đúng.

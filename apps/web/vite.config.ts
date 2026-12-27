@@ -46,9 +46,10 @@ export default defineConfig({
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
+        // Thành phần của trang công khai gom thành một nhóm nhỏ; phần còn lại của Ant Design Rollup chia theo trang.
         manualChunks: {
-          react: ['react', 'react-dom', 'react-router-dom'],
-          antd: ['antd', '@ant-design/icons'],
+          react: ['react', 'react-dom', 'react-dom/client', 'react-router-dom'],
+          ui: ['grid', 'input', 'space', 'tooltip', 'alert'].map(name => 'antd/es/' + name),
           echarts: ['echarts'],
         },
       },

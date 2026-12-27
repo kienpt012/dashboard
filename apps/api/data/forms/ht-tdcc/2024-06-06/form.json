@@ -1,0 +1,2539 @@
+{
+  "id": "ht-tdcc",
+  "version": "2024-06-06",
+  "title": "Tờ khai đăng ký việc thay đổi, cải chính, bổ sung thông tin hộ tịch, xác định lại dân tộc",
+  "number": "Tờ khai số 17",
+  "issuedBy": {
+    "code": "04/2024/TT-BTP",
+    "annex": "Phụ lục 5",
+    "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-04-2024-tt-btp-42054.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRhIoshbSM3VdEUWXXBZwz98pPeuzge-CS0M-g8rqHz4TzJmKltfyp2L4ixYXynMLxfKlHrbuXwdvp726q_M2IZQ~~&file_name=2024_741+%2b+742_04-2024-TT-BTP.doc",
+    "date": "2024-06-06"
+  },
+  "validFrom": "2024-06-06",
+  "validTo": null,
+  "files": {
+    "source": "15e81edc9485b38cc8c6a6cda403b96bf7c2f92e183a3e14706582862c81cbf8",
+    "template": "1ed2fdc8da372628ced068cb6298a714f8cdb9b634f4c2cf1221f5882b6e8c01"
+  },
+  "uses": [
+    {
+      "procedure": "1.004859",
+      "title": "Thủ tục thay đổi, cải chính, bổ sung thông tin hộ tịch, xác định lại dân tộc",
+      "row": "- Tờ khai đăng ký thay đổi, cải chính, bổ sung thông tin hộ tịch, xác định lại dân tộc theo mẫu (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp hoặc gửi hồ sơ qua hệ thống bưu chính);"
+    },
+    {
+      "procedure": "2.000748",
+      "title": "Thủ tục thay đổi, cải chính, bổ sung thông tin hộ tịch, xác định lại dân tộc có yếu tố nước ngoài",
+      "row": "- Tờ khai đăng ký thay đổi, cải chính, bổ sung thông tin hộ tịch, xác định lại dân tộc theo mẫu (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp);"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người khai",
+      "card": true,
+      "primary": true,
+      "scope": "civil"
+    },
+    {
+      "key": "subject",
+      "label": "Người được đăng ký",
+      "card": true,
+      "share": {
+        "when": {
+          "eq": [
+            "own",
+            "Có"
+          ]
+        },
+        "fields": {
+          "subjectName": "selfName",
+          "subjectDate": "selfDate",
+          "subjectPaper": "selfPaper",
+          "subjectId": "selfId",
+          "subjectPaperName": "selfPaperName",
+          "subjectNumber": "selfNumber",
+          "subjectIssued": "selfIssued",
+          "subjectPlace": "selfPlace",
+          "subjectHome": "selfHome"
+        }
+      },
+      "scope": "civil"
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Người khai và người được đăng ký",
+      "fields": [
+        {
+          "key": "own",
+          "label": "Người khai đề nghị cho chính mình?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "relation",
+          "label": "Quan hệ với người được đăng ký",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "own",
+              "Không"
+            ]
+          },
+          "hint": "Ví dụ khai cho con thì ghi: Mẹ đẻ."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Người khai",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "selfPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "selfNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "selfIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "selfPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "subject",
+      "title": "Người được thay đổi, cải chính, bổ sung, xác định lại dân tộc",
+      "person": "subject",
+      "fields": [
+        {
+          "key": "subjectName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "subjectDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "subjectPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Giấy khai sinh",
+            "Hộ chiếu",
+            "Giấy tờ khác",
+            "Chưa có giấy tờ"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "subjectId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "subjectPaper",
+                [
+                  "Giấy khai sinh",
+                  "Hộ chiếu",
+                  "Giấy tờ khác",
+                  "Chưa có giấy tờ"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "subjectPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "subjectPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "subjectNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "subjectBook",
+          "label": "Quyển số",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "subjectPaper",
+              "Giấy khai sinh"
+            ]
+          },
+          "hint": "Để trống nếu giấy không ghi."
+        },
+        {
+          "key": "subjectIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "subjectPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Chưa có giấy tờ"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "subjectPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "subjectPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Chưa có giấy tờ"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "subjectGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true,
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "subjectNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "subjectEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "in": [
+              "subjectNation",
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
+            ]
+          },
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "subjectHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "job",
+      "title": "Việc đề nghị",
+      "fields": [
+        {
+          "key": "work",
+          "label": "Loại việc",
+          "kind": "choice",
+          "choices": [
+            "Thay đổi họ, chữ đệm, tên",
+            "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi",
+            "Cải chính thông tin ghi sai",
+            "Bổ sung thông tin còn thiếu",
+            "Xác định lại dân tộc"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "workPart",
+          "label": "Phần cần thay đổi",
+          "kind": "choice",
+          "choices": [
+            "Họ",
+            "Chữ đệm",
+            "Tên",
+            "Họ và chữ đệm",
+            "Họ và tên",
+            "Chữ đệm và tên",
+            "Họ, chữ đệm, tên"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "work",
+              "Thay đổi họ, chữ đệm, tên"
+            ]
+          }
+        },
+        {
+          "key": "workName",
+          "label": "Họ, chữ đệm, tên mới",
+          "kind": "name",
+          "required": true,
+          "when": {
+            "eq": [
+              "work",
+              "Thay đổi họ, chữ đệm, tên"
+            ]
+          },
+          "hint": "Ghi đủ họ, chữ đệm, tên sau khi thay đổi."
+        },
+        {
+          "key": "workParent",
+          "label": "Thay đổi phần ghi về",
+          "kind": "choice",
+          "choices": [
+            "Cha",
+            "Mẹ",
+            "Cha và mẹ"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "work",
+              "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+            ]
+          }
+        },
+        {
+          "key": "workItem",
+          "label": "Thông tin ghi sai hoặc còn thiếu",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "work",
+              [
+                "Cải chính thông tin ghi sai",
+                "Bổ sung thông tin còn thiếu"
+              ]
+            ]
+          },
+          "hint": "Ví dụ năm sinh, nơi sinh, chữ đệm của người mẹ."
+        },
+        {
+          "key": "workFrom",
+          "label": "Nội dung đang ghi",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "work",
+              [
+                "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi",
+                "Cải chính thông tin ghi sai"
+              ]
+            ]
+          },
+          "hint": "Ghi đúng như giấy tờ hộ tịch đã cấp."
+        },
+        {
+          "key": "workTo",
+          "label": "Nội dung đề nghị ghi",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "work",
+              [
+                "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi",
+                "Cải chính thông tin ghi sai",
+                "Bổ sung thông tin còn thiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "workOld",
+          "label": "Dân tộc đang ghi",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "work",
+              "Xác định lại dân tộc"
+            ]
+          }
+        },
+        {
+          "key": "workNew",
+          "label": "Dân tộc đề nghị xác định lại",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "work",
+              "Xác định lại dân tộc"
+            ]
+          }
+        },
+        {
+          "key": "more",
+          "label": "Có đề nghị thêm một việc khác không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "title": "Việc đề nghị thứ hai",
+      "when": {
+        "eq": [
+          "more",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "also",
+          "label": "Loại việc",
+          "kind": "choice",
+          "choices": [
+            "Thay đổi họ, chữ đệm, tên",
+            "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi",
+            "Cải chính thông tin ghi sai",
+            "Bổ sung thông tin còn thiếu",
+            "Xác định lại dân tộc"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "alsoPart",
+          "label": "Phần cần thay đổi",
+          "kind": "choice",
+          "choices": [
+            "Họ",
+            "Chữ đệm",
+            "Tên",
+            "Họ và chữ đệm",
+            "Họ và tên",
+            "Chữ đệm và tên",
+            "Họ, chữ đệm, tên"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "also",
+              "Thay đổi họ, chữ đệm, tên"
+            ]
+          }
+        },
+        {
+          "key": "alsoName",
+          "label": "Họ, chữ đệm, tên mới",
+          "kind": "name",
+          "required": true,
+          "when": {
+            "eq": [
+              "also",
+              "Thay đổi họ, chữ đệm, tên"
+            ]
+          },
+          "hint": "Ghi đủ họ, chữ đệm, tên sau khi thay đổi."
+        },
+        {
+          "key": "alsoParent",
+          "label": "Thay đổi phần ghi về",
+          "kind": "choice",
+          "choices": [
+            "Cha",
+            "Mẹ",
+            "Cha và mẹ"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "also",
+              "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+            ]
+          }
+        },
+        {
+          "key": "alsoItem",
+          "label": "Thông tin ghi sai hoặc còn thiếu",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "also",
+              [
+                "Cải chính thông tin ghi sai",
+                "Bổ sung thông tin còn thiếu"
+              ]
+            ]
+          },
+          "hint": "Ví dụ năm sinh, nơi sinh, chữ đệm của người mẹ."
+        },
+        {
+          "key": "alsoFrom",
+          "label": "Nội dung đang ghi",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "also",
+              [
+                "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi",
+                "Cải chính thông tin ghi sai"
+              ]
+            ]
+          },
+          "hint": "Ghi đúng như giấy tờ hộ tịch đã cấp."
+        },
+        {
+          "key": "alsoTo",
+          "label": "Nội dung đề nghị ghi",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "also",
+              [
+                "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi",
+                "Cải chính thông tin ghi sai",
+                "Bổ sung thông tin còn thiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "alsoOld",
+          "label": "Dân tộc đang ghi",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "also",
+              "Xác định lại dân tộc"
+            ]
+          }
+        },
+        {
+          "key": "alsoNew",
+          "label": "Dân tộc đề nghị xác định lại",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "also",
+              "Xác định lại dân tộc"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "title": "Lý do",
+      "fields": [
+        {
+          "key": "reason",
+          "label": "Lý do",
+          "kind": "long",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi ngắn gọn, ví dụ: Khi đăng ký khai sinh ghi nhầm năm sinh."
+        }
+      ]
+    },
+    {
+      "id": "registered",
+      "title": "Việc hộ tịch đã đăng ký trước đây",
+      "fields": [
+        {
+          "key": "event",
+          "label": "Việc đã đăng ký",
+          "kind": "choice",
+          "choices": [
+            "Khai sinh",
+            "Kết hôn",
+            "Khai tử",
+            "Nhận cha, mẹ, con",
+            "Giám hộ",
+            "Việc khác"
+          ],
+          "required": true,
+          "hint": "Chọn loại giấy tờ hộ tịch có thông tin cần sửa."
+        },
+        {
+          "key": "eventName",
+          "label": "Tên việc đã đăng ký",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "event",
+              "Việc khác"
+            ]
+          }
+        },
+        {
+          "key": "eventPlace",
+          "label": "Nơi đã đăng ký",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi như trên giấy tờ hộ tịch, ví dụ UBND xã, huyện, tỉnh trước đây."
+        },
+        {
+          "key": "eventDate",
+          "label": "Ngày đăng ký",
+          "kind": "date",
+          "partial": true,
+          "hint": "Để trống nếu giấy tờ không ghi."
+        },
+        {
+          "key": "eventNumber",
+          "label": "Số",
+          "kind": "text",
+          "hint": "Để trống nếu giấy tờ không ghi."
+        },
+        {
+          "key": "eventBook",
+          "label": "Quyển số",
+          "kind": "text",
+          "hint": "Để trống nếu giấy tờ không ghi."
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "Ý kiến của cha, mẹ và người được đăng ký",
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "work",
+                      "Thay đổi họ, chữ đệm, tên"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "also",
+                      "Thay đổi họ, chữ đệm, tên"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "filled": "subjectDate"
+                  },
+                  {
+                    "not": {
+                      "ageAtLeast": [
+                        "subjectDate",
+                        18
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "own",
+                  "Không"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "any": [
+                          {
+                            "eq": [
+                              "work",
+                              "Thay đổi họ, chữ đệm, tên"
+                            ]
+                          },
+                          {
+                            "eq": [
+                              "also",
+                              "Thay đổi họ, chữ đệm, tên"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "ageAtLeast": [
+                          "subjectDate",
+                          9
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "any": [
+                          {
+                            "eq": [
+                              "work",
+                              "Xác định lại dân tộc"
+                            ]
+                          },
+                          {
+                            "eq": [
+                              "also",
+                              "Xác định lại dân tộc"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "ageAtLeast": [
+                          "subjectDate",
+                          15
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "filled": "subjectDate"
+                          },
+                          {
+                            "not": {
+                              "ageAtLeast": [
+                                "subjectDate",
+                                18
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "note": "Cha, mẹ ký khi đổi họ, chữ đệm, tên cho người dưới 18 tuổi. Người từ đủ 9 tuổi được đổi họ, chữ đệm, tên và người từ đủ 15 đến dưới 18 tuổi được xác định lại dân tộc cũng ghi ý kiến, ký tên.",
+      "fields": [
+        {
+          "key": "parentsOpinion",
+          "label": "Ý kiến của cha và mẹ (nếu ghi sẵn)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "work",
+                      "Thay đổi họ, chữ đệm, tên"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "also",
+                      "Thay đổi họ, chữ đệm, tên"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "filled": "subjectDate"
+                  },
+                  {
+                    "not": {
+                      "ageAtLeast": [
+                        "subjectDate",
+                        18
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ: Chúng tôi đồng ý. Để trống nếu cha, mẹ tự ghi trên bản in."
+        },
+        {
+          "key": "subjectOpinion",
+          "label": "Ý kiến của người được đăng ký (nếu ghi sẵn)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "own",
+                  "Không"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "any": [
+                          {
+                            "eq": [
+                              "work",
+                              "Thay đổi họ, chữ đệm, tên"
+                            ]
+                          },
+                          {
+                            "eq": [
+                              "also",
+                              "Thay đổi họ, chữ đệm, tên"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "ageAtLeast": [
+                          "subjectDate",
+                          9
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "any": [
+                          {
+                            "eq": [
+                              "work",
+                              "Xác định lại dân tộc"
+                            ]
+                          },
+                          {
+                            "eq": [
+                              "also",
+                              "Xác định lại dân tộc"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "ageAtLeast": [
+                          "subjectDate",
+                          15
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "filled": "subjectDate"
+                          },
+                          {
+                            "not": {
+                              "ageAtLeast": [
+                                "subjectDate",
+                                18
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ: Tôi đồng ý. Để trống nếu người đó tự ghi trên bản in."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người khai ký và ghi rõ họ, chữ đệm, tên trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "copy",
+          "label": "Có xin cấp bản sao trích lục không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "copyCount",
+          "label": "Số lượng bản sao",
+          "kind": "count",
+          "required": true,
+          "when": {
+            "eq": [
+              "copy",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "selfIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "selfIssued",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "subjectIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "subjectIssued",
+            "subjectDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "selfDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "own",
+              "Có"
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
+    },
+    {
+      "field": "event",
+      "when": {
+        "any": [
+          {
+            "any": [
+              {
+                "eq": [
+                  "work",
+                  "Thay đổi họ, chữ đệm, tên"
+                ]
+              },
+              {
+                "eq": [
+                  "also",
+                  "Thay đổi họ, chữ đệm, tên"
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "work",
+                  "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+                ]
+              },
+              {
+                "eq": [
+                  "also",
+                  "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "eq": [
+          "event",
+          "Khai sinh"
+        ]
+      },
+      "message": "Việc này áp dụng với nội dung khai sinh đã đăng ký, chọn Khai sinh (Điều 26 Luật Hộ tịch)."
+    },
+    {
+      "field": "eventDate",
+      "unless": {
+        "not": {
+          "before": [
+            "eventDate",
+            "subjectDate"
+          ]
+        }
+      },
+      "message": "Ngày đăng ký không được trước ngày sinh."
+    },
+    {
+      "field": "also",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "eq": [
+                    "work",
+                    "Thay đổi họ, chữ đệm, tên"
+                  ]
+                },
+                {
+                  "eq": [
+                    "also",
+                    "Thay đổi họ, chữ đệm, tên"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "work",
+                    "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+                  ]
+                },
+                {
+                  "eq": [
+                    "also",
+                    "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "work",
+                    "Xác định lại dân tộc"
+                  ]
+                },
+                {
+                  "eq": [
+                    "also",
+                    "Xác định lại dân tộc"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Việc này đã chọn ở trên."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "eventDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày đăng ký hộ tịch."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency"
+    },
+    "selfName": {
+      "text": "selfName"
+    },
+    "selfDate": {
+      "date": "selfDate"
+    },
+    "selfHome": {
+      "text": "selfHome"
+    },
+    "selfPaper": {
+      "join": [
+        {
+          "text": "selfPaper",
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "selfPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "selfId"
+        },
+        {
+          "text": "selfNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "selfPlace"
+            }
+          ],
+          "when": {
+            "filled": "selfPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "selfIssued"
+            }
+          ],
+          "when": {
+            "filled": "selfIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "selfPaper"
+      }
+    },
+    "relation": {
+      "join": [
+        {
+          "text": "relation"
+        },
+        {
+          "join": [
+            "Bản thân"
+          ],
+          "when": {
+            "eq": [
+              "own",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    "work": {
+      "join": [
+        {
+          "join": [
+            {
+              "join": [
+                "thay đổi ",
+                {
+                  "join": [
+                    {
+                      "join": [
+                        "họ"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Họ"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "chữ đệm"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Chữ đệm"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "tên"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Tên"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "họ và chữ đệm"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Họ và chữ đệm"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "họ và tên"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Họ và tên"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "chữ đệm và tên"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Chữ đệm và tên"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "họ, chữ đệm, tên"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Họ, chữ đệm, tên"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Thay đổi họ, chữ đệm, tên"
+                ]
+              }
+            },
+            {
+              "join": [
+                "thay đổi phần khai về ",
+                {
+                  "join": [
+                    {
+                      "join": [
+                        "người cha"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workParent",
+                          "Cha"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "người mẹ"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workParent",
+                          "Mẹ"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "người cha và người mẹ"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workParent",
+                          "Cha và mẹ"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+                ]
+              }
+            },
+            {
+              "join": [
+                "cải chính phần khai về ",
+                {
+                  "text": "workItem"
+                }
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Cải chính thông tin ghi sai"
+                ]
+              }
+            },
+            {
+              "join": [
+                "bổ sung phần khai về ",
+                {
+                  "text": "workItem"
+                }
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Bổ sung thông tin còn thiếu"
+                ]
+              }
+            },
+            {
+              "join": [
+                "xác định lại dân tộc"
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Xác định lại dân tộc"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "join": [
+            {
+              "join": [
+                {
+                  "join": [
+                    "thay đổi ",
+                    {
+                      "join": [
+                        {
+                          "join": [
+                            "họ"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Họ"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "chữ đệm"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Chữ đệm"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "tên"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Tên"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "họ và chữ đệm"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Họ và chữ đệm"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "họ và tên"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Họ và tên"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "chữ đệm và tên"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Chữ đệm và tên"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "họ, chữ đệm, tên"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Họ, chữ đệm, tên"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Thay đổi họ, chữ đệm, tên"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "thay đổi phần khai về ",
+                    {
+                      "join": [
+                        {
+                          "join": [
+                            "người cha"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoParent",
+                              "Cha"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "người mẹ"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoParent",
+                              "Mẹ"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "người cha và người mẹ"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoParent",
+                              "Cha và mẹ"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "cải chính phần khai về ",
+                    {
+                      "text": "alsoItem"
+                    }
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Cải chính thông tin ghi sai"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "bổ sung phần khai về ",
+                    {
+                      "text": "alsoItem"
+                    }
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Bổ sung thông tin còn thiếu"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "xác định lại dân tộc"
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Xác định lại dân tộc"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "when": {
+            "eq": [
+              "more",
+              "Có"
+            ]
+          }
+        }
+      ],
+      "separator": "; "
+    },
+    "subjectName": {
+      "text": "subjectName"
+    },
+    "subjectDate": {
+      "date": "subjectDate"
+    },
+    "subjectHome": {
+      "text": "subjectHome"
+    },
+    "subjectPaper": {
+      "join": [
+        {
+          "text": "subjectPaper",
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "subjectPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "subjectPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "subjectPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "subjectId"
+        },
+        {
+          "text": "subjectNumber"
+        },
+        {
+          "join": [
+            ", quyển số ",
+            {
+              "text": "subjectBook"
+            }
+          ],
+          "when": {
+            "filled": "subjectBook"
+          }
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "subjectPlace"
+            }
+          ],
+          "when": {
+            "filled": "subjectPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "subjectIssued"
+            }
+          ],
+          "when": {
+            "filled": "subjectIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "subjectPaper"
+      }
+    },
+    "subjectGender": {
+      "text": "subjectGender"
+    },
+    "subjectEthnic": {
+      "text": "subjectEthnic"
+    },
+    "subjectNation": {
+      "text": "subjectNation"
+    },
+    "event": {
+      "join": [
+        {
+          "join": [
+            {
+              "join": [
+                "khai sinh"
+              ],
+              "when": {
+                "eq": [
+                  "event",
+                  "Khai sinh"
+                ]
+              }
+            },
+            {
+              "join": [
+                "kết hôn"
+              ],
+              "when": {
+                "eq": [
+                  "event",
+                  "Kết hôn"
+                ]
+              }
+            },
+            {
+              "join": [
+                "khai tử"
+              ],
+              "when": {
+                "eq": [
+                  "event",
+                  "Khai tử"
+                ]
+              }
+            },
+            {
+              "join": [
+                "nhận cha, mẹ, con"
+              ],
+              "when": {
+                "eq": [
+                  "event",
+                  "Nhận cha, mẹ, con"
+                ]
+              }
+            },
+            {
+              "join": [
+                "giám hộ"
+              ],
+              "when": {
+                "eq": [
+                  "event",
+                  "Giám hộ"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "text": "eventName"
+        }
+      ]
+    },
+    "eventPlace": {
+      "text": "eventPlace"
+    },
+    "eventDay": {
+      "datePart": [
+        "eventDate",
+        "day"
+      ],
+      "blank": "........."
+    },
+    "eventMonth": {
+      "datePart": [
+        "eventDate",
+        "month"
+      ],
+      "blank": "........."
+    },
+    "eventYear": {
+      "datePart": [
+        "eventDate",
+        "year"
+      ],
+      "blank": "........."
+    },
+    "eventNumber": {
+      "text": "eventNumber",
+      "blank": ".............."
+    },
+    "eventBook": {
+      "text": "eventBook"
+    },
+    "content": {
+      "join": [
+        {
+          "join": [
+            {
+              "join": [
+                "Được thay đổi ",
+                {
+                  "join": [
+                    {
+                      "join": [
+                        "họ"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Họ"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "chữ đệm"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Chữ đệm"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "tên"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Tên"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "họ và chữ đệm"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Họ và chữ đệm"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "họ và tên"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Họ và tên"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "chữ đệm và tên"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Chữ đệm và tên"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "họ, chữ đệm, tên"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workPart",
+                          "Họ, chữ đệm, tên"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                " từ ",
+                {
+                  "text": "subjectName"
+                },
+                " thành ",
+                {
+                  "text": "workName"
+                }
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Thay đổi họ, chữ đệm, tên"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Được thay đổi phần khai về ",
+                {
+                  "join": [
+                    {
+                      "join": [
+                        "người cha"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workParent",
+                          "Cha"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "người mẹ"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workParent",
+                          "Mẹ"
+                        ]
+                      }
+                    },
+                    {
+                      "join": [
+                        "người cha và người mẹ"
+                      ],
+                      "when": {
+                        "eq": [
+                          "workParent",
+                          "Cha và mẹ"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                " từ ",
+                {
+                  "text": "workFrom"
+                },
+                " thành ",
+                {
+                  "text": "workTo"
+                }
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Được cải chính ",
+                {
+                  "text": "workItem"
+                },
+                " từ ",
+                {
+                  "text": "workFrom"
+                },
+                " thành ",
+                {
+                  "text": "workTo"
+                }
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Cải chính thông tin ghi sai"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Được bổ sung ",
+                {
+                  "text": "workItem"
+                },
+                " là ",
+                {
+                  "text": "workTo"
+                }
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Bổ sung thông tin còn thiếu"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Được xác định lại dân tộc",
+                " từ ",
+                {
+                  "text": "workOld"
+                },
+                " thành ",
+                {
+                  "text": "workNew"
+                }
+              ],
+              "when": {
+                "eq": [
+                  "work",
+                  "Xác định lại dân tộc"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "join": [
+            {
+              "join": [
+                {
+                  "join": [
+                    "Được thay đổi ",
+                    {
+                      "join": [
+                        {
+                          "join": [
+                            "họ"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Họ"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "chữ đệm"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Chữ đệm"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "tên"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Tên"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "họ và chữ đệm"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Họ và chữ đệm"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "họ và tên"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Họ và tên"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "chữ đệm và tên"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Chữ đệm và tên"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "họ, chữ đệm, tên"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoPart",
+                              "Họ, chữ đệm, tên"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    " từ ",
+                    {
+                      "text": "subjectName"
+                    },
+                    " thành ",
+                    {
+                      "text": "alsoName"
+                    }
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Thay đổi họ, chữ đệm, tên"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "Được thay đổi phần khai về ",
+                    {
+                      "join": [
+                        {
+                          "join": [
+                            "người cha"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoParent",
+                              "Cha"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "người mẹ"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoParent",
+                              "Mẹ"
+                            ]
+                          }
+                        },
+                        {
+                          "join": [
+                            "người cha và người mẹ"
+                          ],
+                          "when": {
+                            "eq": [
+                              "alsoParent",
+                              "Cha và mẹ"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    " từ ",
+                    {
+                      "text": "alsoFrom"
+                    },
+                    " thành ",
+                    {
+                      "text": "alsoTo"
+                    }
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Thay đổi thông tin cha, mẹ sau khi nhận con nuôi"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "Được cải chính ",
+                    {
+                      "text": "alsoItem"
+                    },
+                    " từ ",
+                    {
+                      "text": "alsoFrom"
+                    },
+                    " thành ",
+                    {
+                      "text": "alsoTo"
+                    }
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Cải chính thông tin ghi sai"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "Được bổ sung ",
+                    {
+                      "text": "alsoItem"
+                    },
+                    " là ",
+                    {
+                      "text": "alsoTo"
+                    }
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Bổ sung thông tin còn thiếu"
+                    ]
+                  }
+                },
+                {
+                  "join": [
+                    "Được xác định lại dân tộc",
+                    " từ ",
+                    {
+                      "text": "alsoOld"
+                    },
+                    " thành ",
+                    {
+                      "text": "alsoNew"
+                    }
+                  ],
+                  "when": {
+                    "eq": [
+                      "also",
+                      "Xác định lại dân tộc"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "when": {
+            "eq": [
+              "more",
+              "Có"
+            ]
+          }
+        }
+      ],
+      "separator": ". "
+    },
+    "reason": {
+      "text": "reason"
+    },
+    "copyYes": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyNo": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyCount": {
+      "text": "copyCount",
+      "blank": "........."
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "......"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "....."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "....."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "......"
+    },
+    "parentsOpinion": {
+      "text": "parentsOpinion",
+      "blank": ".............................................................."
+    },
+    "subjectOpinion": {
+      "text": "subjectOpinion",
+      "blank": ".............................................................."
+    }
+  }
+}

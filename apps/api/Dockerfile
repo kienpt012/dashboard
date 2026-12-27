@@ -17,6 +17,7 @@ RUN apk add --no-cache \
     tesseract-ocr-data-vie
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/apps/api/dist ./dist
+COPY --from=build /app/apps/api/data ./data
 COPY --from=build /app/apps/api/prisma ./prisma
 # Dữ liệu mẫu và trình thiết lập dùng chung thư viện bộ chỉ tiêu trong src (chạy bằng tsx).
 COPY --from=build /app/apps/api/src ./src

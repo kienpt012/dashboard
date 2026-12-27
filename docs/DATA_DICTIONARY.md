@@ -198,3 +198,9 @@ Giữ 300 lượt gần nhất của mỗi nguồn, cộng các lượt còn dò
 |---|---|
 | `sourceRunId` | Lượt lấy đã ghi dòng (SetNull khi gỡ nguồn — dòng trở thành dòng nhập tay). Có giá trị thì dòng chỉ đọc. |
 | `sourceKey` | Giá trị cột khoá của dòng ở nguồn (unique cùng `datasetId`) — cập nhật đúng dòng khi lấy lại theo khoá. Dòng nhập tay trùng khoá với bản ghi nguồn được gán `sourceRunId`, `sourceKey` (nguồn nhận về). |
+
+## 9. Thủ tục hành chính
+
+Các bảng `ProcedureVersion`, `ProcedureWard`, `ProcedureWardVersion`, `ProcedureFormState`, `ProcedureChange`, `ProcedureSyncRun`,
+`LegalNotice`, `LegalGap`, `ProcedureDemand`, `ProcedureReport` được mô tả ở mục 2 của
+[kiến trúc phần thủ tục hành chính](kien-truc-thu-tuc.md). Không bảng nào chứa nội dung người dân điền trong tờ khai.

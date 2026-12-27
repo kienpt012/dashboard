@@ -1,0 +1,309 @@
+{
+  "id": "hp-2",
+  "version": "2025-09-03",
+  "title": "Đơn đề nghị hỗ trợ chi phí học tập",
+  "number": "Mẫu đơn",
+  "issuedBy": {
+    "code": "238/2025/NĐ-CP",
+    "annex": "Phụ lục II",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-238-2025-nd-cp-46152.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbR42w9VHhu20wHXmimAK1c0afHp243zYXQAxbos8xPkR1PyuztNZu5_dPNPMLRa1ZtC-RtO8cSu11d69xt7GjNXw~~&file_name=2025_1347+%2b+1348_238-2025-N%c4%90-CP.doc",
+    "date": "2025-09-03"
+  },
+  "validFrom": "2025-09-03",
+  "validTo": null,
+  "files": {
+    "source": "0200e0a2b3cad410ff98623e7d4759102c0b56145cd147a3935b584b5e3d0a9b",
+    "template": "898f5f860715674a85bc31752c7d9144bc4f5443efe32d96df2a571dd0dc63af"
+  },
+  "uses": [
+    {
+      "procedure": "1.014337",
+      "title": "Đề nghị hỗ trợ chi phí học tập trong cơ sở giáo dục mầm non dân lập, tư thục; trường tiểu học tư thục, trường trung học cơ sở tư thục, cơ sở giáo dục thường xuyên tư thục; cơ sở giáo dục mầm non, trường tiểu học, trung học cơ sở trong các trường đại học, cao đẳng, viện nghiên cứu",
+      "row": "Đơn đề nghị hỗ trợ chi phí học tập theo mẫu tại Phụ lục II Nghị định số 238/2025/NĐ-CP"
+    },
+    {
+      "procedure": "1.014336",
+      "title": "Đề nghị hỗ trợ chi phí học tập trong cơ sở giáo dục mầm non công lập, cơ sở giáo dục phổ thông công lập, cơ sở giáo dục công lập thực hiện chương trình giáo dục phổ thông",
+      "row": "Đơn đề nghị hỗ trợ chi phí học tập theo mẫu tại Phụ lục II Nghị định số 238/2025/NĐ-CP",
+      "original": 1,
+      "copy": 1
+    },
+    {
+      "procedure": "1.014334",
+      "title": "Đề nghị hỗ trợ chi phí học tập trong trường trung học phổ thông tư thục, cơ sở giáo dục thường xuyên tư thục, trường trung học phổ thông trong các trường đại học, cao đẳng, viện nghiên cứu",
+      "row": "Đơn đề nghị hỗ trợ chi phí học tập theo mẫu tại Phụ lục II Nghị định số 238/2025/NĐ-CP"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người làm đơn",
+      "card": true,
+      "primary": true,
+      "scope": "owner"
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Người làm đơn",
+      "note": "Chỉ nộp một lần cho cả thời gian học. Người thuộc hộ nghèo nộp thêm giấy xác nhận hộ nghèo vào đầu mỗi học kỳ.",
+      "fields": [
+        {
+          "key": "writer",
+          "label": "Ai làm đơn?",
+          "kind": "choice",
+          "choices": [
+            "Cha hoặc mẹ",
+            "Người giám hộ",
+            "Học sinh, học viên"
+          ],
+          "required": true,
+          "hint": "Trẻ mầm non do cha, mẹ hoặc người giám hộ làm đơn."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Thông tin người làm đơn",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "hint": "Chưa có thẻ căn cước thì ghi số định danh trên giấy khai sinh."
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "title": "Việc học và đối tượng hưởng",
+      "fields": [
+        {
+          "key": "childName",
+          "label": "Họ và tên con hoặc người được giám hộ",
+          "kind": "name",
+          "required": true,
+          "when": {
+            "not": {
+              "eq": [
+                "writer",
+                "Học sinh, học viên"
+              ]
+            }
+          }
+        },
+        {
+          "key": "className",
+          "label": "Đang học lớp",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ 5A hoặc Lá 1."
+        },
+        {
+          "key": "school",
+          "label": "Trường",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "group",
+          "label": "Thuộc đối tượng nào?",
+          "kind": "choice",
+          "choices": [
+            "Mồ côi cả cha và mẹ",
+            "Người khuyết tật",
+            "Cha, mẹ hoặc ông, bà thuộc hộ nghèo",
+            "Thường trú và học ở thôn, xã đặc biệt khó khăn"
+          ],
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người làm đơn ký và ghi rõ họ tên trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi trường",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên trường hoặc cơ sở giáo dục nhận đơn, ví dụ Trường Tiểu học Mẫu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "writer",
+      "when": {
+        "eq": [
+          "group",
+          "Mồ côi cả cha và mẹ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "eq": [
+            "writer",
+            "Cha hoặc mẹ"
+          ]
+        }
+      },
+      "message": "Đã chọn đối tượng mồ côi cả cha và mẹ, hãy chọn lại người làm đơn."
+    }
+  ],
+  "fill": {
+    "decree": {
+      "join": [
+        "238"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "……"
+    },
+    "decreeDay": {
+      "join": [
+        "03"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "……"
+    },
+    "decreeMonth": {
+      "join": [
+        "9"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "……"
+    },
+    "agency": {
+      "join": [
+        ": ",
+        {
+          "text": "agency"
+        }
+      ],
+      "when": {
+        "filled": "agency"
+      }
+    },
+    "selfName": {
+      "text": "selfName"
+    },
+    "selfId": {
+      "text": "selfId"
+    },
+    "childName": {
+      "text": "childName"
+    },
+    "className": {
+      "text": "className"
+    },
+    "school": {
+      "text": "school"
+    },
+    "group": {
+      "join": [
+        {
+          "join": [
+            "người học mồ côi cả cha lẫn mẹ, khoản 1 Điều 17"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Mồ côi cả cha và mẹ"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người học là người khuyết tật, khoản 2 Điều 17"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Người khuyết tật"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người học có cha hoặc mẹ hoặc cả cha và mẹ hoặc ông bà (trong trường hợp ở với ông bà) thuộc diện hộ nghèo, khoản 3 Điều 17"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Cha, mẹ hoặc ông, bà thuộc hộ nghèo"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người học và cha hoặc mẹ hoặc người giám hộ (trong trường hợp ở với người giám hộ) có nơi thường trú tại thôn/bản đặc biệt khó khăn, xã khu vực III vùng đồng bào dân tộc thiểu số và miền núi, xã đặc biệt khó khăn vùng bãi ngang, ven biển và hải đảo, khoản 4 Điều 17"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Thường trú và học ở thôn, xã đặc biệt khó khăn"
+            ]
+          }
+        }
+      ]
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "..."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "..."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "..."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "..."
+    }
+  }
+}

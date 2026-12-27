@@ -1,0 +1,2612 @@
+{
+ "1.000314": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã là một cơ quan thực hiện, nộp một cửa xin đấu nối tạm tùy tuyến."
+ },
+ "1.001303": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Tên thủ tục ghi thực hiện tại cấp tỉnh; Hội đồng tuyển chọn do Công an tỉnh, thành phố thành lập."
+ },
+ "1.001308": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nộp tại Sở Ngoại vụ Thành phố Hồ Chí Minh hoặc Cục Lãnh sự, không phải cơ quan đại diện ở nước ngoài."
+ },
+ "1.001623": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Trung tâm cấp xã nhận đề nghị của cơ sở điều chỉnh phạm vi đào tạo lái xe."
+ },
+ "1.001653": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đơn đổi hoặc cấp lại nộp UBND cấp xã nơi cư trú, Chủ tịch căn cứ hồ sơ lưu."
+ },
+ "1.001662": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cá nhân, tổ chức nộp tờ khai khai thác nước dưới đất tại Trung tâm cấp xã."
+ },
+ "1.001699": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đơn xác định hoặc xác định lại mức độ gửi Chủ tịch UBND cấp xã nơi cư trú, Hội đồng đánh giá."
+ },
+ "1.001751": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Cơ sở đề nghị bổ sung, cấp lại giấy phép xe tập lái qua Trung tâm cấp xã."
+ },
+ "1.001765": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cá nhân đăng ký ở cơ sở đào tạo, cơ sở gửi đề nghị cấp chứng nhận giáo viên qua Trung tâm cấp xã."
+ },
+ "1.001777": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Cơ sở đào tạo gửi hồ sơ xin giấy phép qua Trung tâm cấp xã."
+ },
+ "1.002372": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thuyền trưởng có thể trình kháng nghị tại UBND cấp xã gần nhất khi ở trong nước."
+ },
+ "1.003133": {
+  "place": "cong-an-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Công an cấp xã chỉ cấp thông hành cho cư dân địa bàn giáp biên giới Việt Nam – Trung Quốc.",
+  "border": true
+ },
+ "1.003347": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã thẩm định quy trình vận hành hồ chứa theo hồ sơ một cửa."
+ },
+ "1.003397": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chủ dự án liên kết nộp Sở Nông nghiệp và Môi trường, đại diện xã chỉ tham gia thẩm định."
+ },
+ "1.003434": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Đề nghị hỗ trợ dự án liên kết thuộc thẩm quyền cấp xã nộp tại UBND cấp xã."
+ },
+ "1.003440": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Một cửa cấp xã nhận phương án khẩn cấp đập, hồ chứa thủy lợi để thẩm định."
+ },
+ "1.003446": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Chủ đầu tư trình Chủ tịch UBND cấp xã duyệt phương án thiên tai khi thi công đập."
+ },
+ "1.003471": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Tổ chức, cá nhân đề nghị kiểm định an toàn đập dùng vốn nhà nước qua một cửa cấp xã."
+ },
+ "1.003695": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Cấp tỉnh công nhận làng nghề theo hồ sơ của UBND cấp xã."
+ },
+ "1.003712": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã lập hồ sơ, cấp tỉnh công nhận nghề truyền thống."
+ },
+ "1.003727": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã đề nghị công nhận làng nghề truyền thống ở cấp tỉnh."
+ },
+ "1.003930": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp lại giấy đăng ký phương tiện thủy tại UBND cấp xã trong phạm vi ghi tại bước nộp."
+ },
+ "1.003956": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cá nhân hoặc tổ chức nộp tại UBND cấp xã để công nhận và giao quyền cho tổ chức cộng đồng."
+ },
+ "1.003970": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã có nhánh sang tên phương tiện thủy kèm chuyển cơ quan đăng ký."
+ },
+ "1.004002": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã giải quyết sang tên phương tiện thủy thuộc phạm vi, giữ nguyên cơ quan đăng ký."
+ },
+ "1.004036": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Có nhánh cấp xã cho phương tiện chuyển từ cơ quan đăng ký khác sang đường thủy nội địa."
+ },
+ "1.004047": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã có thẩm quyền với nhóm phương tiện đang khai thác nêu ở bước đăng ký lần đầu."
+ },
+ "1.004088": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã đăng ký lần đầu phương tiện thủy chưa khai thác nếu thuộc nhóm công suất, tải trọng hoặc sức chở quy định."
+ },
+ "1.004478": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Tổ chức quản lý cảng cá nộp hồ sơ mở cảng loại III tới Chủ tịch UBND cấp xã."
+ },
+ "1.004498": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Bước nộp cho phép cá nhân gửi UBND cấp xã đề nghị sửa quyết định giao quyền quản lý cho cộng đồng."
+ },
+ "1.004656": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ nguồn gốc thủy sản quý hiếm khai thác tự nhiên gửi UBND cấp xã."
+ },
+ "1.004680": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã xác nhận thủy sản quý hiếm có nguồn gốc nuôi trồng."
+ },
+ "1.004692": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ quan được Chủ tịch UBND cấp tỉnh giao nhận đăng ký nuôi thuộc quy mô liên xã."
+ },
+ "1.004941": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Gia đình hoặc cá nhân không phải thân thích đăng ký với Chủ tịch UBND cấp xã nơi cư trú."
+ },
+ "1.004944": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân, gia đình hoặc trẻ có thể đề nghị kết thúc chăm sóc thay thế, có nhánh cấp xã giải quyết."
+ },
+ "1.004946": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Có thể báo với cơ quan bảo vệ trẻ em, chính quyền hoặc công an cấp xã để xử lý khẩn cấp."
+ },
+ "1.004993": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân đã có chứng nhận dạy thực hành nộp hồ sơ cấp lại qua Trung tâm cấp xã."
+ },
+ "1.005040": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Có thể trình báo tai nạn đường thủy tại UBND gần nhất."
+ },
+ "1.005210": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Cơ sở đào tạo nộp qua Trung tâm cấp xã để Sở cấp lại giấy phép đào tạo."
+ },
+ "1.006391": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã đăng ký lại phương tiện thủy thuộc phạm vi khi đổi trụ sở, nơi thường trú."
+ },
+ "1.007919": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chủ đầu tư trình cơ quan nông nghiệp cấp xã thẩm định thiết kế, dự toán lâm sinh vốn công."
+ },
+ "1.008004": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Người dùng đất lúa nộp thay đổi cây trồng, vật nuôi tại UBND cấp xã."
+ },
+ "1.009451": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm cấp xã nhận phương án báo hiệu, Sở hoặc Chi cục cho ý kiến."
+ },
+ "1.009452": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chủ đầu tư xin ý kiến UBND cấp xã về quy hoạch và thông số bến thủy."
+ },
+ "1.009453": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã xem xét thông số kỹ thuật bến khách ngang sông và hạ tầng phục vụ thi công."
+ },
+ "1.009459": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Nộp hồ sơ mở luồng tại Trung tâm cấp xã được nêu ở mục cách thức, cấp quyết định tùy luồng."
+ },
+ "1.009463": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trình tự cho phép nộp tại Trung tâm cấp xã để xin ý kiến về công trình liên quan đường thủy."
+ },
+ "1.009465": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã chấp thuận phương án an toàn giao thông đường thủy khi được phân cấp."
+ },
+ "1.010091": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Lực lượng xung kích hoặc đại diện gửi UBND cấp xã xem xét hỗ trợ chi phí điều trị, tai nạn."
+ },
+ "1.010092": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "UBND cấp xã nhận hồ sơ tuất, tai nạn của lực lượng xung kích và trình Chủ tịch UBND cấp tỉnh."
+ },
+ "1.010736": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chủ dự án gửi văn bản tham vấn kèm báo cáo môi trường tới UBND cấp xã."
+ },
+ "1.010774": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Có nhánh UBND cấp xã nơi thường trú nhận đơn và xác minh bia ghi danh, các nhánh khác qua Sở Nội vụ."
+ },
+ "1.010803": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nộp tại Trung tâm Phục vụ hành chính, UBND cấp xã kiểm tra, xác nhận rồi chuyển Sở Nội vụ."
+ },
+ "1.011471": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hộ, cá nhân, cộng đồng gửi phương án khai thác lâm sản thông thường cho UBND cấp xã."
+ },
+ "1.011606": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Chủ tịch UBND cấp xã nhận đơn rà soát định kỳ dẫn chiếu Quyết định 24/2021."
+ },
+ "1.011607": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hộ xin rà soát nghèo, cận nghèo thường xuyên gửi Chủ tịch UBND cấp xã theo mẫu của Quyết định 24/2021."
+ },
+ "1.011608": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hộ đề nghị ra khỏi danh sách nghèo hoặc cận nghèo gửi Chủ tịch UBND cấp xã theo mẫu 04."
+ },
+ "1.011609": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hộ làm nông, lâm, ngư hoặc muối đề nghị xác nhận mức sống trung bình tại cấp xã."
+ },
+ "1.012422": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân gửi Thường trực Hội đồng cấp cơ sở, có trường hợp thành lập Hội đồng tại cấp xã."
+ },
+ "1.012531": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Chủ rừng cá nhân hoặc hộ nộp hồ sơ hỗ trợ tín dụng trồng gỗ lớn tại UBND cấp xã."
+ },
+ "1.012694": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân gửi dự án chuyển mục đích sử dụng rừng đến cơ quan nông nghiệp cấp xã."
+ },
+ "1.012753": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ đăng ký lần đầu của tổ chức chuyển UBND nơi có đất kiểm tra, Chủ tịch cấp xã được ghi là cơ quan thực hiện."
+ },
+ "1.012781": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Văn phòng đăng ký đất đai xử lý diện tích tăng do đổi ranh, cấp xã niêm yết."
+ },
+ "1.012782": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Văn phòng đăng ký đất đai lấy ý kiến xã khi xử lý phần chưa được cấp giấy."
+ },
+ "1.012783": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Nộp cấp đổi sổ tại các điểm trên địa bàn cấp tỉnh gồm Văn phòng đăng ký đất đai."
+ },
+ "1.012784": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Người tách, hợp thửa nộp tại Trung tâm hoặc hệ thống Văn phòng đăng ký đất đai."
+ },
+ "1.012785": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã niêm yết thông báo của Văn phòng đăng ký đất đai về chuyển quyền cũ."
+ },
+ "1.012786": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Nộp cấp lại sổ bị mất tại Trung tâm hoặc hệ thống đăng ký đất đai, cấp xã phối hợp niêm yết."
+ },
+ "1.012787": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Văn phòng đăng ký đất đai, chi nhánh hoặc Trung tâm tiếp nhận trường hợp nhận nhà đất dự án."
+ },
+ "1.012790": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trình tự đính chính phân nơi nộp trên địa bàn cấp tỉnh theo loại sổ đã cấp."
+ },
+ "1.012791": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ thu hồi sổ đã cấp không đúng nộp theo nhánh Văn phòng đăng ký đất đai."
+ },
+ "1.012793": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân lập doanh nghiệp tư nhân đăng ký biến động đất tại các điểm trên địa bàn cấp tỉnh."
+ },
+ "1.012796": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Đính chính sổ cấp lần đầu chuyển đến cơ quan quản lý đất đai cấp xã."
+ },
+ "1.012805": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Tranh chấp thuộc thẩm quyền Chủ tịch UBND cấp tỉnh có nhánh nộp tại cấp tỉnh."
+ },
+ "1.012812": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Người yêu cầu hòa giải nộp trực tiếp cho UBND cấp xã."
+ },
+ "1.012817": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Trung tâm chuyển hồ sơ xác định lại đất ở theo sổ trước tháng 7 năm 2004 cho cấp xã."
+ },
+ "1.012818": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND nơi có đất nhận hồ sơ thu hồi sổ cấp lần đầu trái quy định qua Trung tâm."
+ },
+ "1.012836": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh"
+  ],
+  "reason": "Người phối giống, hộ chăn nuôi gửi hồ sơ hỗ trợ vật tư, tiền công đến UBND cấp xã."
+ },
+ "1.012837": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hỗ trợ học nghề, kỹ thuật phối giống hoặc mua bình chứa nộp tại UBND cấp xã."
+ },
+ "1.012881": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người thuê, thuê mua nhà ở lực lượng vũ trang nộp cho cơ quan quản lý nhà ở của ngành."
+ },
+ "1.012888": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Ban quản trị đứng đơn. Trình tự còn ghi cấp huyện, có thể ủy quyền cấp xã công nhận."
+ },
+ "1.012896": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Trung tâm cấp tỉnh hoặc bộ phận tiếp nhận nhận hồ sơ thuê, thuê mua nhà ở xã hội vốn công."
+ },
+ "1.012922": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Tổ chức có rừng trồng thiệt hại đề nghị UBND nơi có rừng lập biên bản kiểm tra."
+ },
+ "1.013061": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Chủ đầu tư công trình đường bộ gửi cơ quan quản lý, có thể là UBND cấp xã."
+ },
+ "1.013128": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Chủ cửa hàng xăng dầu hoặc cơ sở thuộc diện rủi ro nhỏ gửi kế hoạch tràn dầu cho UBND cấp xã."
+ },
+ "1.013133": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nhận quyết định gọi đăng ký lần đầu, công dân đăng ký trực tuyến hoặc tại Ban Chỉ huy quân sự cấp xã."
+ },
+ "1.013134": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Ban Chỉ huy quân sự cấp xã xử lý chuyển đi và cấp giấy giới thiệu di chuyển đăng ký."
+ },
+ "1.013135": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Ban Chỉ huy quân sự cấp xã tiếp nhận đăng ký phục vụ ngạch dự bị theo quyết định gọi."
+ },
+ "1.013136": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thay đổi học vấn, chức vụ hoặc sức khỏe được đăng ký bổ sung tại Ban Chỉ huy quân sự cấp xã."
+ },
+ "1.013137": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Tên và hồ sơ ghi chuyển đến Ban Chỉ huy quân sự cấp xã, phần trình tự lại mô tả chuyển đi."
+ },
+ "1.013138": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Công dân đăng ký tạm vắng với Ban Chỉ huy quân sự cấp xã khi đi khỏi nơi cư trú, làm việc hoặc học tập từ ba tháng."
+ },
+ "1.013139": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ quan thông báo hoặc cử đại diện mang giấy tờ chức danh tới Ban Chỉ huy quân sự cấp xã."
+ },
+ "1.013140": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quân nhân chống Mỹ đủ 20 năm phục vụ nộp giấy tờ hưu trí cho Ban Chỉ huy quân sự xã."
+ },
+ "1.013141": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thân nhân quân nhân chống Mỹ đủ 20 năm đã mất nộp trực tiếp tại Ban Chỉ huy quân sự xã."
+ },
+ "1.013142": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quân nhân, cơ yếu sau 1975 đủ 20 năm trực tiếp nộp hồ sơ hưu trí tại UBND cấp xã nơi thường trú."
+ },
+ "1.013143": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thân nhân người đã từ trần thuộc diện sau 1975 đủ 20 năm nộp UBND cấp xã nơi thường trú."
+ },
+ "1.013144": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quân nhân, công nhân viên chức quốc phòng chống Mỹ chưa hưởng chính sách hoặc thân nhân khai tại UBND xã."
+ },
+ "1.013145": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người tham gia chống Mỹ thuộc diện quốc phòng ở nơi khác mất giấy tờ gửi UBND xã nơi sinh quán."
+ },
+ "1.013146": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hạ sĩ quan, chiến sĩ đi B, C, K sau chuyển hưởng lương gửi UBND xã bản khai kèm giấy tờ gốc."
+ },
+ "1.013147": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Dân quân tập trung, du kích tập trung hoặc lực lượng mật gửi bản khai tại UBND xã."
+ },
+ "1.013148": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Dân quân hoặc du kích tập trung đổi địa phương và mất giấy tờ gửi tờ khai về UBND xã nơi sinh quán."
+ },
+ "1.013149": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hạ sĩ quan, chiến sĩ lập hồ sơ lần đầu theo Quyết định 188 nộp tại UBND xã."
+ },
+ "1.013150": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người đã hưởng theo Quyết định 290 hoặc thân nhân gửi UBND xã xét phần bổ sung theo Quyết định 188."
+ },
+ "1.013151": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hạ sĩ quan, chiến sĩ thuộc diện 188 ở địa phương khác mất giấy tờ gửi UBND xã nơi sinh quán."
+ },
+ "1.013152": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Du kích thôn ấp miền Nam hoặc thân nhân nộp bản khai tại UBND xã để xét theo Quyết định 188."
+ },
+ "1.013155": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Du kích thôn ấp miền Nam cư trú khác địa phương gửi tờ khai tới UBND xã nơi sinh quán."
+ },
+ "1.013157": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quân nhân chống Mỹ phục vụ từ đủ 15 đến dưới 20 năm nộp hồ sơ trợ cấp hằng tháng cho UBND xã."
+ },
+ "1.013159": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cựu quân nhân chống Mỹ dưới 15 năm hoặc thân nhân gửi UBND xã bản khai hưởng một lần."
+ },
+ "1.013160": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quân nhân chống Mỹ dưới 15 năm ở nơi khác và mất giấy tờ gửi tờ khai về UBND xã nơi sinh quán."
+ },
+ "1.013161": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quân nhân, người làm cơ yếu sau 1975 đủ 15 đến dưới 20 năm khai tại UBND xã nơi thường trú."
+ },
+ "1.013163": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thân nhân nhóm sau 1975 thuộc thẩm quyền Bộ Quốc phòng nộp hồ sơ tại UBND xã nơi thường trú."
+ },
+ "1.013170": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Dân công hỏa tuyến hoặc thân nhân người đã mất lập bản khai để UBND xã xét."
+ },
+ "1.013173": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thân nhân được ủy quyền nộp UBND cấp xã nơi mình thường trú thay người đang định cư ở nước ngoài."
+ },
+ "1.013174": {
+  "place": "trung-uong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Đơn vị quản lý người đang công tác hy sinh lập hồ sơ công nhận liệt sĩ trong quân đội."
+ },
+ "1.013181": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thân nhân gửi hồ sơ về UBND cấp xã nơi người hy sinh thường trú ngay trước khi tham gia quân đội."
+ },
+ "1.013182": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quân nhân hoặc người thuộc ngành quốc phòng, cơ yếu đã chuyển ra gửi mẫu 08 tới UBND cấp xã nơi thường trú."
+ },
+ "1.013189": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Sở Nội vụ nơi quản lý hồ sơ đề nghị đơn vị quân đội xác minh, quy trình không giới hạn ở Đồng Nai."
+ },
+ "1.013191": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thương binh gửi sổ đi B xin hưởng lại chế độ qua Bộ Chỉ huy quân sự cấp tỉnh."
+ },
+ "1.013196": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đơn BB2 hoặc BB3 gửi UBND cấp xã nơi cư trú để lập hồ sơ bệnh binh."
+ },
+ "1.013225": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã thực hiện cấp phép xây mới, có thời hạn cho nhà riêng và công trình cấp III, IV."
+ },
+ "1.013226": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Điều chỉnh giấy phép xây dựng tại UBND cấp xã, có mục nhà ở riêng lẻ."
+ },
+ "1.013227": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã phụ trách gia hạn giấy phép cho nhóm công trình này, gồm nhà riêng."
+ },
+ "1.013228": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã cấp lại giấy phép của nhóm công trình có nhà riêng."
+ },
+ "1.013229": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã nhận hồ sơ sửa chữa, cải tạo, có nhánh cho nhà ở riêng lẻ."
+ },
+ "1.013232": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ xin phép di dời công trình gồm nhà ở riêng lẻ, cơ quan thực hiện là UBND cấp xã."
+ },
+ "1.013274": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Một cửa tiếp nhận đề nghị dùng tạm vỉa hè, lòng đường thuộc UBND cấp xã."
+ },
+ "1.013455": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người còn sống thuộc nhóm Bộ Quốc phòng giải quyết nộp bản khai tại UBND xã nơi thường trú."
+ },
+ "1.013513": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Dân quân không có BHYT gửi chứng từ tới cơ quan quân sự cấp tổ chức đơn vị dân quân."
+ },
+ "1.013514": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Dân quân hoặc đại diện gửi đơn trợ cấp tai nạn, chết tới cơ quan quân sự cấp tổ chức đơn vị."
+ },
+ "1.013515": {
+  "place": "quan-su-phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Đề nghị tổ chức lực lượng và nhân sự chỉ huy do cơ quan, đơn vị lập."
+ },
+ "1.013520": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Tố cáo có nhánh Bộ Chỉ huy quân sự và Bộ đội Biên phòng tỉnh."
+ },
+ "1.013521": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Tên ghi cấp trung đoàn, lữ đoàn, đồn biên phòng, phần thụ lý không xác nhận nơi nộp cấp xã dù danh sách cơ quan ghi cấp xã."
+ },
+ "1.013524": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Có nhánh khiếu nại lần đầu thuộc Tư lệnh Bộ Tư lệnh TP.HCM."
+ },
+ "1.013526": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Khiếu nại lần hai có nhánh cấp Bộ Tư lệnh TP.HCM."
+ },
+ "1.013831": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Sang tên giữa cá nhân tại Trung tâm, Văn phòng đăng ký đất đai hoặc chi nhánh. Cấp xã nhận riêng việc hiến đất công cộng."
+ },
+ "1.013833": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cá nhân thay đổi thông tin chủ đất nộp theo nhánh Văn phòng đăng ký đất đai hoặc chi nhánh."
+ },
+ "1.013855": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Quy trình chỉ cơ quan chuyên môn cấp tỉnh hoặc đơn vị được giao, danh sách có Sở An toàn thực phẩm TP.HCM."
+ },
+ "1.013947": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Văn phòng đăng ký đất đai, chi nhánh hoặc Trung tâm nhận yêu cầu tiếp tục dùng đất nông nghiệp."
+ },
+ "1.013949": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ quan nông nghiệp cấp xã nhận đề nghị giao, cho thuê, chuyển mục đích và gia hạn đất qua Trung tâm."
+ },
+ "1.013950": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm chuyển hồ sơ chuyển hình thức giao, thuê đất cho bộ phận chuyên môn cấp xã."
+ },
+ "1.013952": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ quan chuyên môn cấp xã xử lý thay đổi căn cứ giao đất hoặc thời hạn đất dự án."
+ },
+ "1.013953": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ quan chuyên môn cấp xã nhận hồ sơ về sai khác quyết định giao, thuê đất so với thực địa."
+ },
+ "1.013962": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "UBND cấp xã thông báo nhận đề nghị giao đất ở cho cá nhân. Có nhóm ngoài địa bàn biên giới."
+ },
+ "1.013965": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Phương án sử dụng đất kết hợp nộp Trung tâm hoặc cơ quan đất đai cấp xã."
+ },
+ "1.013967": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Chủ tịch UBND cấp xã giải quyết tranh chấp theo đơn nhận tại UBND hoặc Trung tâm."
+ },
+ "1.013978": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đăng ký đất lần đầu của hộ, cá nhân được chuyển từ Trung tâm đến UBND cấp xã nơi có đất."
+ },
+ "1.013979": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Đất chưa có sổ hiến làm đường, cho Nhà nước hoặc cộng đồng nộp trực tiếp cấp xã hoặc qua Trung tâm."
+ },
+ "1.013980": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Các điểm tiếp nhận trên địa bàn cấp tỉnh nhận biến động theo thỏa thuận, bản án."
+ },
+ "1.013988": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm hoặc Văn phòng đăng ký đất đai và chi nhánh nhận hồ sơ xóa nợ trên sổ."
+ },
+ "1.013992": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Nhánh không cần xin phép đăng ký biến động tại các điểm tiếp nhận cấp tỉnh."
+ },
+ "1.013993": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân sử dụng đất sai mục đích nộp tại Trung tâm, Văn phòng đăng ký đất đai hoặc chi nhánh."
+ },
+ "1.013995": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ đăng ký bổ sung tài sản được nộp theo nhóm người yêu cầu tại các điểm trên địa bàn cấp tỉnh."
+ },
+ "1.013997": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã nơi sản xuất lập biên bản tiêu hủy, nhận đề nghị hỗ trợ do dịch động vật."
+ },
+ "1.014027": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đơn trợ cấp hưu trí xã hội gửi Chủ tịch UBND cấp xã nơi cư trú, người giám hộ có thể nộp."
+ },
+ "1.014028": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Người đứng ra mai táng gửi hồ sơ tới Chủ tịch UBND cấp xã nơi cư trú."
+ },
+ "1.014036": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Dù cơ quan ghi Sở Y tế, thân nhân nộp hồ sơ hỗ trợ hỏa táng tại UBND phường theo từng nhóm."
+ },
+ "1.014128": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người bệnh hoặc đại diện gửi đề nghị cấp tóm tắt bệnh án tới cơ sở khám chữa bệnh."
+ },
+ "1.014137": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cá nhân hoặc cơ quan quản lý kê khai thông tin để BHXH tỉnh cấp thẻ."
+ },
+ "1.014140": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "BHXH tỉnh tiếp nhận hồ sơ người bệnh hoặc thân nhân đề nghị thanh toán trực tiếp."
+ },
+ "1.014155": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Cơ quan chuyên môn được phân công thẩm định nhiệm vụ quy hoạch của nhà đầu tư."
+ },
+ "1.014156": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Nhà đầu tư trình nhiệm vụ quy hoạch đã thẩm định lên cấp phê duyệt có thẩm quyền, gồm cấp xã."
+ },
+ "1.014157": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Nhà đầu tư được lựa chọn có thể nộp thẩm định quy hoạch tại Trung tâm cấp xã."
+ },
+ "1.014158": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã là một cấp duyệt quy hoạch do nhà đầu tư lập."
+ },
+ "1.014159": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm cấp xã hoặc tỉnh nhận yêu cầu thông tin quy hoạch, kể cả cắm mốc."
+ },
+ "1.014193": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người bệnh xuất trình thông tin thẻ cho cơ sở khám chữa bệnh tại nơi khám."
+ },
+ "1.014275": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Chủ tịch UBND cấp xã nhận đề nghị của tổ chức kinh tế qua Trung tâm."
+ },
+ "1.014284": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm chuyển hồ sơ giao đất và khu vực biển để lấn biển cho cơ quan chuyên môn cấp xã."
+ },
+ "1.014331": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cơ sở y tế quản lý người đỡ đẻ hoặc nơi sinh trong trường hợp mang thai hộ tiếp nhận."
+ },
+ "1.014332": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nơi đã cấp giấy chứng sinh lần đầu nhận đề nghị cấp lại của cha mẹ hoặc người được ủy quyền."
+ },
+ "1.014359": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thân nhân nộp hồ sơ tiền mai táng dân công hỏa tuyến cho UBND cấp xã nơi thường trú."
+ },
+ "1.014632": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "UBND cấp xã xác nhận một số điều kiện mua nhà hoặc vay vốn. Tùy trường hợp còn có công an, BHXH và cơ quan đất đai."
+ },
+ "1.014689": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Phép bay thuộc Cục Tác chiến và cơ quan quân khu tùy trường hợp."
+ },
+ "1.014691": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đổi, cấp lại phép điều khiển tàu bay không người lái tại Bộ Tham mưu Quân chủng Phòng không Không quân."
+ },
+ "1.014692": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ quan do UBND cấp tỉnh phân cấp nhận hồ sơ nhập khẩu phương tiện bay."
+ },
+ "1.014746": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người lao động gửi phiếu tư vấn đến tổ chức dịch vụ việc làm công, quy trình áp dụng cấp tỉnh."
+ },
+ "1.014747": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người lao động xin hỗ trợ đào tạo qua tổ chức dịch vụ việc làm công theo quy trình cấp tỉnh."
+ },
+ "1.014748": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nộp tại tổ chức dịch vụ việc làm công nơi muốn hưởng, phường chỉ xác nhận một số trường hợp đặc biệt."
+ },
+ "1.014749": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Mẫu 24 thông báo tìm việc gửi tổ chức dịch vụ việc làm công nơi đang hưởng trợ cấp."
+ },
+ "1.014750": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Tổ chức dịch vụ việc làm trình Giám đốc Sở Nội vụ quyết định tạm dừng khi thiếu thông báo tìm việc."
+ },
+ "1.014751": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Dịch vụ việc làm trình tiếp tục hưởng sau khi người còn thời gian hưởng thông báo tìm việc trở lại."
+ },
+ "1.014752": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thông báo chấm dứt gửi tổ chức dịch vụ việc làm công nơi đang hưởng, trình tự không giới hạn tỉnh thành."
+ },
+ "1.014753": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người đã hưởng ít nhất một tháng xin chuyển nơi hưởng tại tổ chức dịch vụ việc làm."
+ },
+ "1.014754": {
+  "place": "thanh-pho",
+  "who": [
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Người sử dụng lao động xin xác nhận đóng BHTN để đề nghị hỗ trợ đào tạo giữ việc cho nhân viên."
+ },
+ "1.014776": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "UBND nơi có vùng trồng hoặc cơ sở đóng gói nhận đề nghị cấp mã số."
+ },
+ "1.014801": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Chủ cơ sở nộp tại cơ quan do Chủ tịch UBND cấp xã giao tiếp nhận xác nhận nuôi."
+ },
+ "1.014825": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chủ đầu tư có thể nộp đơn công bố vùng neo đậu tại Trung tâm cấp xã, Sở Xây dựng giải quyết."
+ },
+ "1.014826": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Đề nghị công bố hoạt động gửi Sở Xây dựng, cấp xã nhận quyết định sau đó."
+ },
+ "1.014832": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Có nhánh nộp tại cơ quan nông nghiệp cấp xã để được giao hoặc thuê rừng khi đã có đất rừng."
+ },
+ "1.014848": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã được phân cấp nhận phương án bảo vệ công trình thủy lợi."
+ },
+ "1.014849": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ xây công trình, lập bến bãi trong phạm vi bảo vệ gửi UBND cấp xã khi được phân cấp."
+ },
+ "1.014850": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã được phân cấp nhận đề nghị hoạt động dịch vụ, du lịch trong phạm vi bảo vệ thủy lợi."
+ },
+ "1.014851": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã được phân cấp nhận đề nghị gia hạn, sửa phép công trình, bến bãi trong khu bảo vệ thủy lợi."
+ },
+ "1.014852": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Bước nộp ghi tổ chức, cá nhân gửi cấp xã được phân cấp về hoạt động gây nổ trong khu bảo vệ thủy lợi."
+ },
+ "1.014853": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã nhận thay đổi giấy phép nuôi thủy sản hoặc gây nổ trong khu bảo vệ khi được phân cấp."
+ },
+ "1.014859": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Đề nghị cho phương tiện hoạt động trong khu bảo vệ gửi UBND cấp xã được phân cấp."
+ },
+ "1.014860": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã tiếp nhận đề nghị trồng cây lâu năm trong khu bảo vệ thủy lợi nếu được phân cấp."
+ },
+ "1.014862": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Bước đầu nộp UBND cấp xã nếu đã phân cấp cấp phép nuôi thủy sản trong phạm vi bảo vệ."
+ },
+ "1.014863": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ gia hạn, sửa phép dịch vụ và du lịch tại công trình thủy lợi nộp cấp xã được phân cấp."
+ },
+ "1.014864": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã nhận hồ sơ thay đổi, gia hạn phép trồng cây hoặc đưa phương tiện vào khu bảo vệ khi được phân cấp."
+ },
+ "1.014942": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Ban sáng lập nộp hồ sơ lập quỹ hoạt động trong phạm vi xã tới UBND cấp xã."
+ },
+ "1.014943": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Quỹ đề nghị công nhận hoạt động hoặc hội đồng quản lý tại UBND cấp xã."
+ },
+ "1.014944": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Hội đồng quản lý gửi UBND cấp xã hồ sơ đổi tên hoặc sửa điều lệ quỹ."
+ },
+ "1.014945": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Hội đồng quản lý quỹ xin UBND cấp xã cho hoạt động lại sau đình chỉ."
+ },
+ "1.014946": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Quỹ gửi đề nghị hợp nhất, sáp nhập, chia, tách tới UBND cấp xã."
+ },
+ "1.014947": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Hội đồng quản lý quỹ gửi hồ sơ tự giải thể tới UBND cấp xã."
+ },
+ "1.115116": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người đại diện gửi đề nghị tạm ứng qua cơ sở khám chữa bệnh, có Quỹ Bảo trợ trẻ em cấp tỉnh."
+ },
+ "1.115150": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hộ gia đình, cá nhân đăng ký mua nhà ở xã hội qua chủ đầu tư dự án."
+ },
+ "1.115151": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân đăng ký nhà ở lực lượng vũ trang ngoài vốn đầu tư công qua đơn vị công tác."
+ },
+ "1.115305": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đăng ký lao động trực tuyến tại Sàn giao dịch việc làm quốc gia hoặc VNeID từ ngày 01/01/2027."
+ },
+ "1.115306": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người ngoài diện BHXH bắt buộc điều chỉnh qua Sàn giao dịch việc làm quốc gia hoặc VNeID."
+ },
+ "1.115307": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Chuyển trạng thái sang thất nghiệp trên Sàn giao dịch việc làm quốc gia hoặc VNeID từ ngày 01/01/2027."
+ },
+ "1.115308": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Khai việc ngừng tham gia hoạt động kinh tế trên Sàn giao dịch việc làm quốc gia hoặc VNeID."
+ },
+ "1.115309": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người làm nhiều nơi cập nhật qua Sàn giao dịch việc làm quốc gia hoặc VNeID."
+ },
+ "1.115482": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đánh giá, cấp chứng chỉ kỹ năng nghề được hỗ trợ theo hồ sơ cấp tỉnh."
+ },
+ "1.115483": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người lao động xin hỗ trợ nâng kỹ năng nghề tại cơ quan có thẩm quyền cấp tỉnh."
+ },
+ "1.115903": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Tổ chức kinh tế đề xuất thỏa thuận nhận đất với Thành phố."
+ },
+ "1.115904": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Tổ chức đăng ký lần đầu tại cấp tỉnh, cấp xã phối hợp kiểm tra thực địa."
+ },
+ "1.115906": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cấp xã xử lý phần chưa được cấp sổ và trình cấp sổ cho toàn bộ diện tích theo khoản 4."
+ },
+ "1.115907": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chủ tịch UBND cấp xã duyệt phương án góp đất, điều chỉnh lại đất."
+ },
+ "1.115908": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cơ quan quản lý đất đai cấp xã xác định diện tích đất ở theo điểm d."
+ },
+ "1.115909": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ dồn điền đổi thửa theo phương án duyệt trước tháng 8 năm 2024 chuyển cấp xã."
+ },
+ "1.115910": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Nhánh giao đất, cho thuê đất thuộc UBND cấp tỉnh."
+ },
+ "1.115911": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Thẩm quyền cấp tỉnh cho các thay đổi mục đích, hình thức, thời hạn đất dự án của tổ chức."
+ },
+ "1.115912": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Nhánh cấp tỉnh dành cho tổ chức, trình tự có kèm cả nhánh cấp xã."
+ },
+ "1.115913": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ gia hạn đất thuộc thẩm quyền cấp tỉnh, đối tượng tổ chức."
+ },
+ "1.115914": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Đơn của tổ chức đề nghị dùng đất kết hợp do cấp tỉnh xử lý."
+ },
+ "1.115915": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trình tự riêng cấp tỉnh xử lý đính chính sổ."
+ },
+ "1.115916": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Nhánh thu hồi sổ cấp sai thuộc thẩm quyền cấp tỉnh."
+ },
+ "1.115917": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Thành phố xem xét tổ chức kinh tế nhận quyền sử dụng đất để đầu tư."
+ },
+ "1.115918": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Công ty nông, lâm nghiệp trình phương án lên Thành phố, cấp xã được lấy ý kiến."
+ },
+ "1.115919": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Đăng ký đất giao quản lý thuộc cấp tỉnh, khác với hộ đang sử dụng đất."
+ },
+ "1.115920": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân dùng đất lập doanh nghiệp tư nhân, hồ sơ thuộc cấp tỉnh."
+ },
+ "1.115921": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh và Sở xử lý biến động khi chuyển nhượng dự án."
+ },
+ "1.115922": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Bên nhận nhà, đất dự án thực hiện tại Sở hoặc Chi nhánh đăng ký đất đai."
+ },
+ "1.115923": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Biến động do sáp nhập, chia tách hoặc chuyển đổi tổ chức tại Chi nhánh."
+ },
+ "1.115924": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "missed": [
+   "Cá nhân"
+  ],
+  "reason": "Chi nhánh giải quyết sang tên. Quyết định 44/2026/QĐ-UBND quy định cả trường hợp cá nhân, danh sách đối tượng ghi thiếu nhóm này."
+ },
+ "1.115925": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh đăng ký đất đai xóa đăng ký thuê trong dự án hạ tầng."
+ },
+ "1.115926": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm các cấp hoặc Chi nhánh nhận hồ sơ đổi thông tin, Chi nhánh xử lý."
+ },
+ "1.115927": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh đăng ký nhà, tài sản hoặc thay đổi trên thửa đã có sổ."
+ },
+ "1.115928": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh đăng ký biến động theo thỏa thuận gia đình, bản án hoặc quyết định liên quan."
+ },
+ "1.115929": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh đăng ký đất đai khu vực xóa thông tin ghi nợ trên sổ."
+ },
+ "1.115930": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh ghi nhận thay đổi mục đích thuộc diện không phải xin phép."
+ },
+ "1.115931": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh đăng ký đất đai khu vực cấp đổi sổ."
+ },
+ "1.115932": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Tách, hợp thửa do Chi nhánh Văn phòng đăng ký đất đai khu vực xử lý."
+ },
+ "1.115933": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh xử lý cấp lại sổ mất, phường chỉ niêm yết."
+ },
+ "1.115934": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh giải quyết chuyển quyền cũ, cấp xã niêm yết thông báo."
+ },
+ "1.115935": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Chi nhánh đăng ký đất đai xét trường hợp sử dụng sai mục đích, quy hoạch cấp xã là căn cứ kiểm tra."
+ },
+ "1.115936": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Phần còn lại chưa có sổ, phần đất ở đã có sổ trước tháng 7 năm 2004. Hồ sơ chuyển về cấp xã."
+ },
+ "1.115937": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Chi nhánh đăng ký đất đai khu vực xác nhận tiếp tục sử dụng đất nông nghiệp."
+ },
+ "1.115938": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "UBND cấp xã thông báo nhận hồ sơ cá nhân xin giao đất ở có thu tiền. Biên giới, hải đảo chỉ là một nhóm."
+ },
+ "1.115939": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cơ quan đất đai cấp xã xử lý đăng ký lần đầu cho hộ, cá nhân và cộng đồng."
+ },
+ "1.115940": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND nơi có đất nhận giấy tờ hiến đất cho cộng đồng, Nhà nước hoặc mở đường."
+ },
+ "1.115949": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã nhận thông báo đóng bến thuộc phạm vi quản lý, cảng và khu neo đậu có thể khác cấp."
+ },
+ "1.115950": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chủ bến gửi UBND cấp xã công bố mở bến, gồm cả bến dân sinh."
+ },
+ "1.115959": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nơi nhận phiếu thi do cơ quan tuyển dụng thông báo, có thể là đơn vị sự nghiệp hoặc cơ quan các cấp."
+ },
+ "1.115960": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Phiếu xét tuyển nộp tại địa điểm của cơ quan tuyển dụng theo thông báo, có nhiều cấp tuyển."
+ },
+ "1.115978": {
+  "place": "truc-tuyen",
+  "who": [
+   "ca-nhan"
+  ],
+  "note": "Chưa có định danh mức 2, chưa có dữ liệu giấy phép lái xe hoặc Cổng bị lỗi thì nộp trực tiếp tại điểm tiếp nhận của Công an cấp xã hoặc Phòng Cảnh sát giao thông.",
+  "reason": "Thông tư 108/2026/TT-BCA, Điều 21 khoản 3: nộp trực tuyến; chỉ nộp trực tiếp khi chưa có định danh mức 2, chưa có dữ liệu giấy phép lái xe hoặc hệ thống lỗi."
+ },
+ "1.116214": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đợt định kỳ theo chuẩn 2027–2030 gửi Chủ tịch UBND cấp xã qua Trung tâm."
+ },
+ "1.116215": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Rà soát trong năm theo chuẩn 2027–2030 qua Trung tâm cấp xã."
+ },
+ "1.116221": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm chuyển đề nghị giao, cho thuê đất thuộc thẩm quyền cấp xã về bộ phận chuyên môn cấp xã."
+ },
+ "1.116222": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hồ sơ cá nhân chuyển mục đích hoặc hình thức sử dụng đất chuyển cấp xã nơi có đất."
+ },
+ "1.116223": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân, cộng đồng đề nghị điều chỉnh quyết định, hồ sơ chuyển về cấp xã."
+ },
+ "1.116224": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nhánh gia hạn ngoài diện chấp thuận chủ trương đầu tư do cơ quan chuyên môn cấp xã xử lý."
+ },
+ "1.116225": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Phương án kết hợp mục đích sử dụng đất được chuyển đến bộ phận nông nghiệp và môi trường cấp xã."
+ },
+ "1.116226": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ đính chính cấp xã chuyển đến cơ quan quản lý đất đai cấp xã."
+ },
+ "1.116227": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND nơi có đất nhận kiến nghị thu hồi sổ cấp không đúng qua Trung tâm."
+ },
+ "1.116338": {
+  "place": "phuong",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Cơ quan chuẩn bị dự án nộp báo cáo khả thi qua bộ phận một cửa cấp xã."
+ },
+ "1.116622": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chi nhánh đăng ký đất đai xử lý điểm a, cấp xã phối hợp niêm yết."
+ },
+ "1.116623": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm chuyển hồ sơ phần đất tăng thêm thuộc điểm b, c cho UBND cấp xã nơi có đất."
+ },
+ "1.116907": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hồ sơ vào cơ sở trợ giúp do hoàn cảnh đặc biệt khó khăn nộp Chủ tịch UBND cấp xã nơi cư trú."
+ },
+ "1.116908": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ sở trợ giúp xã hội tiếp nhận ngay, chính quyền hoặc công an xã cùng ký biên bản."
+ },
+ "1.116909": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đối tượng hoặc người giám hộ gửi hồ sơ trợ cấp và chăm sóc đến Chủ tịch UBND cấp xã nơi cư trú."
+ },
+ "1.116910": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Người lo mai táng cho đối tượng bảo trợ gửi hồ sơ tới Chủ tịch UBND cấp xã."
+ },
+ "1.117102": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thanh niên xung phong hoặc thân nhân gửi đề nghị tặng, truy tặng tới UBND cấp xã."
+ },
+ "1.117173": {
+  "place": "thanh-pho",
+  "who": [
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Người sử dụng lao động gửi hồ sơ xác nhận tới trung tâm địa phương, nguồn có cả hai cấp, chưa rõ phân cấp tại thành phố."
+ },
+ "1.117174": {
+  "place": "thanh-pho",
+  "who": [
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm nơi đang làm việc chuyển yêu cầu cấp lại xác nhận miễn phép, nguồn chưa tách điểm nhận theo cấp."
+ },
+ "1.117175": {
+  "place": "thanh-pho",
+  "who": [
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Gia hạn xác nhận qua trung tâm nơi đang làm việc, chưa xác định điểm nhận cụ thể giữa hai cấp được liệt kê."
+ },
+ "1.117176": {
+  "place": "thanh-pho",
+  "who": [
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm nơi dự kiến làm việc chuyển hồ sơ cấp phép, nguồn liệt kê cả cấp tỉnh và xã, chưa xác định nơi được phân cấp."
+ },
+ "1.117177": {
+  "place": "thanh-pho",
+  "who": [
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Người sử dụng lao động đề nghị cấp lại tại trung tâm địa phương nơi dự kiến làm việc, danh mục ghi cả hai cấp."
+ },
+ "1.117178": {
+  "place": "thanh-pho",
+  "who": [
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ gia hạn qua trung tâm địa phương nơi đang làm việc, nguồn ghi cả hai cấp và không chỉ rõ điểm nhận cấp xã."
+ },
+ "1.117341": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân nộp mẫu số 02 tại Trung tâm Phục vụ hành chính công cấp xã nơi thường trú để lập danh sách BHYT."
+ },
+ "2.000037": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cấp lại chứng chỉ kiểm định viên do sửa nội dung có nhánh cấp tỉnh và Sở Xây dựng TP.HCM."
+ },
+ "2.000111": {
+  "place": "thanh-pho",
+  "who": [
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Người sử dụng lao động nộp hồ sơ hỗ trợ huấn luyện an toàn cho Sở Nội vụ."
+ },
+ "2.000725": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cục Việc làm nhận hồ sơ cấp lại giấy phép kỳ nghỉ cho công dân New Zealand."
+ },
+ "2.000769": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cá nhân nộp cho Sở Xây dựng, hệ thống cấp xã là kênh trả kết quả."
+ },
+ "2.001016": {
+  "place": "cong-chung",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quyết định 21/2026/QĐ-UBND của UBND Thành phố Hồ Chí Minh (phụ lục, số 61): từ 27/04/2026 việc này của phường Lái Thiêu chuyển sang tổ chức hành nghề công chứng."
+ },
+ "2.001019": {
+  "place": "cong-chung",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quyết định 21/2026/QĐ-UBND của UBND Thành phố Hồ Chí Minh (phụ lục, số 61): từ 27/04/2026 việc này của phường Lái Thiêu chuyển sang tổ chức hành nghề công chứng."
+ },
+ "2.001035": {
+  "place": "cong-chung",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Quyết định 21/2026/QĐ-UBND của UBND Thành phố Hồ Chí Minh (phụ lục, số 61): từ 27/04/2026 việc này của phường Lái Thiêu chuyển sang tổ chức hành nghề công chứng."
+ },
+ "2.001157": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Dù Chủ tịch UBND tỉnh quyết định, người xin trợ cấp một lần nộp UBND cấp xã nơi thường trú."
+ },
+ "2.001211": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Xóa đăng ký phương tiện giải trí dưới nước tại UBND cấp xã."
+ },
+ "2.001212": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã thực hiện cấp lại chứng nhận đăng ký phương tiện giải trí dưới nước."
+ },
+ "2.001214": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã thực hiện đăng ký lại phương tiện vui chơi dưới nước qua các kênh tiếp nhận."
+ },
+ "2.001215": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Đăng ký lần đầu phương tiện giải trí dưới nước thuộc UBND cấp xã."
+ },
+ "2.001217": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Đơn đóng vùng nước vui chơi gửi UBND cấp xã."
+ },
+ "2.001218": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Tổ chức, cá nhân đề nghị mở vùng nước ngoài tuyến, cảng và khu hàng hải tại UBND cấp xã."
+ },
+ "2.001396": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người xin trợ cấp tháng nộp UBND cấp xã nơi thường trú để tổng hợp báo cáo tỉnh qua Sở Nội vụ."
+ },
+ "2.001406": {
+  "place": "cong-chung",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quyết định 21/2026/QĐ-UBND của UBND Thành phố Hồ Chí Minh (phụ lục, số 61): từ 27/04/2026 việc này của phường Lái Thiêu chuyển sang tổ chức hành nghề công chứng."
+ },
+ "2.001621": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ hỗ trợ thủy lợi nhỏ, tưới tiết kiệm nộp cho cấp xã xem xét giải ngân."
+ },
+ "2.001627": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã nhận quy trình vận hành thủy lợi khi có phân cấp."
+ },
+ "2.001659": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã xóa đăng ký phương tiện thủy thuộc nhóm tải trọng, công suất hoặc sức chở nêu ở bước nộp."
+ },
+ "2.001661": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Nạn nhân mua bán người hoặc gia đình gửi đơn hỗ trợ học tập và khó khăn tới UBND cấp xã."
+ },
+ "2.001683": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hội Cựu thanh niên xung phong cấp tỉnh nhận hồ sơ xác nhận phiên hiệu."
+ },
+ "2.001711": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã đăng ký lại khi đổi tên, kỹ thuật với phương tiện thủy thuộc nhóm quy định."
+ },
+ "2.001720": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Xác nhận phiên hiệu trung ương qua Hội Cựu thanh niên xung phong Việt Nam."
+ },
+ "2.001921": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Bộ phận một cửa nhận đề nghị về biển, hạ tầng ven đường, UBND cấp xã là một cơ quan thực hiện."
+ },
+ "2.001942": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ sở lập danh sách gửi Chủ tịch UBND cùng cấp quản lý, kể cả cấp xã, để ghép với gia đình đăng ký."
+ },
+ "2.001944": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người thân đủ điều kiện thông báo UBND cấp xã nơi cư trú để giao nhận chăm sóc."
+ },
+ "2.001947": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Sau khi nhận tin và đánh giá nguy cơ, cấp xã lập kế hoạch hỗ trợ, can thiệp cho trẻ."
+ },
+ "2.001955": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Nội quy doanh nghiệp do cơ quan nội vụ cấp tỉnh nhận, cấp xã chỉ nhận nếu được ủy quyền."
+ },
+ "2.002165": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Cơ quan trực tiếp quản lý người thi hành công vụ cấp xã giải quyết, tức Ủy ban nhân dân phường."
+ },
+ "2.002307": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Người lo tang nộp Trung tâm Phục vụ hành chính công cấp xã nơi cựu chiến binh thường trú trước khi mất."
+ },
+ "2.002308": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Người lo mai táng nộp Trung tâm Phục vụ hành chính công cấp xã nơi thanh niên xung phong từng thường trú."
+ },
+ "2.002343": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Sở Nội vụ nhận hồ sơ bệnh nghề nghiệp theo quy trình chung dù danh sách cơ quan chỉ nêu Hà Nội."
+ },
+ "2.002755": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người còn sống thuộc nhóm dân sự, công an xã hoặc thanh niên xung phong sau 1975 khai tại UBND xã nơi thường trú."
+ },
+ "2.002757": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thân nhân người đã mất thuộc nhóm do tỉnh xét trợ cấp sau 1975 nộp UBND xã nơi thường trú."
+ },
+ "2.002758": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đơn giải mã phiên hiệu gửi Bộ Chỉ huy quân sự cấp tỉnh nơi thường trú."
+ },
+ "2.002759": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người đã chuyển ra xin xác nhận thời gian tù tại Bộ Chỉ huy quân sự cấp tỉnh nơi cư trú."
+ },
+ "2.002760": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đại diện thân nhân xin phiếu xác minh quân nhân mất tích tại Bộ Chỉ huy quân sự cấp tỉnh."
+ },
+ "2.002761": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Sĩ quan nghỉ hưu hoặc thân nhân nộp hồ sơ bệnh hiểm nghèo tại UBND cấp xã."
+ },
+ "2.002762": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Trợ cấp tai nạn quân nhân dự bị thuộc cấp đại đội, tiểu đoàn của đơn vị."
+ },
+ "2.002763": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thân nhân quân nhân dự bị nộp giấy báo tử cho đơn vị cấp đại đội hoặc tiểu đoàn."
+ },
+ "2.002764": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Đại đội hoặc tiểu đoàn nhận bản khai khó khăn của binh sĩ, phường có thể xác nhận bản khai."
+ },
+ "2.002765": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Binh sĩ nộp đề nghị miễn học phí cho con tại cấp đại đội hoặc tiểu đoàn."
+ },
+ "2.002766": {
+  "place": "trung-uong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Quân nhân đang tại ngũ xin xác nhận thời gian tù qua đơn vị cấp trung đoàn trở lên."
+ },
+ "2.002767": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Sĩ quan phục viên đăng ký khám chữa bệnh với Bộ Chỉ huy quân sự cấp tỉnh."
+ },
+ "2.002820": {
+  "place": "thanh-pho",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Cơ quan được UBND cấp tỉnh phân cấp hoặc ủy quyền quyết định hỗ trợ người đi làm ở nước ngoài."
+ },
+ "2.002821": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "UBND cấp xã nơi ở hiện tại xét và thanh toán hỗ trợ đào tạo nghề cho thanh niên hoặc lao động nông thôn."
+ },
+ "2.002911": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Nhận hồ sơ thiết kế tại Trung tâm cấp xã hoặc Thành phố, tùy tuyến đường."
+ },
+ "2.002912": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm cấp xã nhận đơn thi công nút giao đường địa phương, thẩm quyền tùy tuyến."
+ },
+ "2.002913": {
+  "place": "truc-tuyen",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Bước 1 của trình tự: người yêu cầu nộp trên Cổng Dịch vụ công quốc gia hoặc ứng dụng VNeID."
+ },
+ "2.002914": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm các cấp nhận đề nghị hỗ trợ thay hoặc lắp máy giám sát, cơ quan thủy sản Thành phố thẩm định."
+ },
+ "2.002915": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Chủ tàu nộp chứng từ cước vệ tinh tại Trung tâm các cấp, Thành phố xét."
+ },
+ "2.002916": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Hồ sơ hỗ trợ cước nhật ký nộp tại Trung tâm các cấp, cơ quan thủy sản Thành phố thẩm định."
+ },
+ "2.002917": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm các cấp nhận, UBND nơi có tàu cá thẩm định giải bản."
+ },
+ "2.002918": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "UBND cấp xã nơi có tàu thẩm định hỗ trợ chuyển nghề khai thác."
+ },
+ "2.002946": {
+  "place": "thanh-pho",
+  "who": [
+   "to-chuc"
+  ],
+  "reason": "Doanh nghiệp đề nghị hỗ trợ chuyển giao, Sở Khoa học và Công nghệ xử lý."
+ },
+ "2.002947": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Trung tâm các cấp nhận cả hồ sơ sở hữu trí tuệ của hộ kinh doanh, UBND cấp xã là một nơi xét duyệt."
+ },
+ "3.000250": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan",
+   "to-chuc"
+  ],
+  "reason": "Bước nộp còn ghi cấp huyện nhưng bước cuối trình Chủ tịch UBND cấp xã duyệt phương án quản lý rừng."
+ },
+ "3.000333": {
+  "place": "truc-tuyen",
+  "who": [
+   "ca-nhan"
+  ],
+  "note": "Chưa có định danh mức 2 hoặc ủy quyền cho người khác thì nộp trực tiếp tại Công an Thành phố, hoặc gửi bưu chính tới Công an cấp tỉnh nơi thường trú. Xin cho cha, mẹ, vợ, chồng, con thì chọn cách nào cũng được.",
+  "reason": "Thông tư 101/2026/TT-BCA: Điều 12 nộp trực tuyến, Điều 13 nộp trực tiếp hoặc qua bưu chính; nơi nhận theo Nghị định 216/2026/NĐ-CP, Điều 22 khoản 5, khoản 6."
+ },
+ "3.000412": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Người lao động gửi đề nghị công nhận thu nhập thấp đến Chủ tịch UBND cấp xã."
+ },
+ "3.000422": {
+  "place": "quan-su-phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Thanh niên ngoài quân đội trực tiếp nộp hồ sơ sơ tuyển cho Ban Tuyển sinh quân sự cấp xã."
+ },
+ "3.000439": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Hồ sơ xin giao khu vực biển cho cá nhân nhận tại Trung tâm cấp xã."
+ },
+ "3.000441": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Trả khu vực biển đã giao cho cá nhân nuôi thủy sản qua Trung tâm cấp xã."
+ },
+ "3.000442": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Trung tâm cấp xã nhận hồ sơ sửa quyết định giao biển cho cá nhân."
+ },
+ "3.000443": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Trung tâm cấp xã nhận hồ sơ công nhận khu vực biển của cá nhân nuôi thủy sản."
+ },
+ "3.000502": {
+  "place": "phuong",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Chủ rừng cá nhân, hộ gửi kế hoạch dược liệu đến cơ quan chuyên môn cấp xã."
+ },
+ "3.000611": {
+  "place": "phuong",
+  "who": [
+   "ho-kinh-doanh",
+   "to-chuc"
+  ],
+  "reason": "Chủ thể OCOP nộp tại UBND cấp xã, cấp đánh giá tùy hạng sao đề nghị."
+ },
+ "3.000722": {
+  "place": "truc-tuyen",
+  "who": [
+   "ca-nhan"
+  ],
+  "reason": "Bước 1 của trình tự: người yêu cầu nộp trên Cổng Dịch vụ công quốc gia hoặc ứng dụng VNeID."
+ }
+}

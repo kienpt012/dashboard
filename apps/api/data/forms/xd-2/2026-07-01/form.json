@@ -1,0 +1,1010 @@
+{
+  "id": "xd-2",
+  "version": "2026-07-01",
+  "title": "Đơn đề nghị điều chỉnh, gia hạn, cấp lại giấy phép xây dựng",
+  "number": "Mẫu số 02",
+  "issuedBy": {
+    "code": "217/2026/NĐ-CP",
+    "annex": "Phụ lục II",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-217-2026-nd-cp-469819.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izweVIQ0oPiXSKk2UGE4dtgjfFEvDuIdoMSug-tYsWIdpCD47zSHO-RI3FeE-fU3Hn_LT2OsiZri8XV_cvHAUF-Ew~~&file_name=2026_363_217%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-06-19"
+  },
+  "validFrom": "2026-07-01",
+  "validTo": null,
+  "files": {
+    "source": "59f460517cd88895f680f648a5052ffcd609f82bdbccb0dd134186d11b31da7c",
+    "template": "ad5edd61e96040761cac3d788a6158e302285c2adf3eda61c8bee5f845f2bd29"
+  },
+  "uses": [
+    {
+      "procedure": "1.013226",
+      "title": "Cấp điều chỉnh giấy phép xây dựng đối với công trình cấp III, cấp IV (công trình Không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo/Tượng đài, tranh hoành tráng/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ",
+      "row": "Đơn đề nghị điều chỉnh, gia hạn, cấp lại giấy phép xây dựng theo Mẫu số 02 Phụ lục II Nghị định số 217/2026/NĐ-CP",
+      "limits": {
+        "ask": [
+          "Điều chỉnh giấy phép xây dựng"
+        ]
+      }
+    },
+    {
+      "procedure": "1.013227",
+      "title": "Gia hạn giấy phép xây dựng đối với công trình cấp III, cấp IV (công trình Không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo/Tượng đài, tranh hoành tráng/Sửa chữa, cải tạo/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ",
+      "row": "Đơn đề nghị gia hạn giấy phép xây dựng theo Mẫu số 2 Phụ lục số II Nghị định số 217/2026/NĐ-CP ngày 19/6/2026 của Chính phủ.",
+      "limits": {
+        "ask": [
+          "Gia hạn giấy phép xây dựng"
+        ]
+      }
+    },
+    {
+      "procedure": "1.013228",
+      "title": "Cấp lại giấy phép xây dựng đối với công trình cấp III, cấp IV (công trình Không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo/Tượng đài, tranh hoành tráng/Sửa chữa, cải tạo/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ",
+      "row": "Đơn đề nghị điều chỉnh, gia hạn, cấp lại giấy phép xây dựng, trong đó giải trình rõ lý do đề nghị cấp lại theo Mẫu số 02 Phụ lục II Nghị định số 217/2026/NĐ-CP.",
+      "limits": {
+        "ask": [
+          "Cấp lại giấy phép xây dựng"
+        ]
+      }
+    },
+    {
+      "procedure": "1.013225",
+      "title": "Cấp giấy phép xây dựng mới, có thời hạn đối với công trình cấp III, cấp IV và công trình nhà ở riêng lẻ của hộ gia đình, cá nhân   (công trình không theo tuyến/Theo tuyến trong đô thị/Tín ngưỡng, tôn giáo /Tượng đài, tranh hoành tráng/Theo giai đoạn cho công trình không theo tuyến/Theo giai đoạn cho công trình theo tuyến trong đô thị/Dự án) và nhà ở riêng lẻ.",
+      "row": "Đơn đề nghị điều chỉnh, gia hạn, cấp lại giấy phép xây dựng theo Mẫu số 02 Phụ lục II Nghị định số 217/2026/NĐ-CP"
+    }
+  ],
+  "people": [
+    {
+      "key": "owner",
+      "label": "Chủ đầu tư",
+      "card": true,
+      "primary": true,
+      "scope": "owner"
+    },
+    {
+      "key": "rep",
+      "label": "Người đại diện",
+      "card": true,
+      "scope": "owner"
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Việc đề nghị",
+      "fields": [
+        {
+          "key": "ask",
+          "label": "Bạn đề nghị",
+          "kind": "choice",
+          "choices": [
+            "Điều chỉnh giấy phép xây dựng",
+            "Gia hạn giấy phép xây dựng",
+            "Cấp lại giấy phép xây dựng"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "ownerType",
+          "label": "Chủ đầu tư là",
+          "kind": "choice",
+          "choices": [
+            "Cá nhân, hộ gia đình",
+            "Cá nhân dùng hộ chiếu",
+            "Tổ chức, doanh nghiệp"
+          ],
+          "required": true,
+          "hint": "Nhà của hộ gia đình thì chủ đầu tư là chủ hộ."
+        },
+        {
+          "key": "repAsk",
+          "label": "Có người đại diện đứng đơn thay?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "when": {
+            "in": [
+              "ownerType",
+              [
+                "Cá nhân, hộ gia đình",
+                "Cá nhân dùng hộ chiếu"
+              ]
+            ]
+          },
+          "hint": "Để trống nếu chủ đầu tư tự đứng đơn."
+        },
+        {
+          "key": "isLine",
+          "label": "Công trình theo tuyến?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "hint": "Là đường, kênh, đường ống, đường dây. Để trống nếu là nhà ở hoặc công trình khác."
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "title": "Chủ đầu tư (chủ hộ)",
+      "when": {
+        "eq": [
+          "ownerType",
+          "Cá nhân, hộ gia đình"
+        ]
+      },
+      "person": "owner",
+      "fields": [
+        {
+          "key": "ownerName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "ownerId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "ownerPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "hint": "Để cơ quan cấp phép báo khi cần bổ sung hồ sơ."
+        }
+      ]
+    },
+    {
+      "id": "foreign",
+      "title": "Chủ đầu tư dùng hộ chiếu",
+      "when": {
+        "eq": [
+          "ownerType",
+          "Cá nhân dùng hộ chiếu"
+        ]
+      },
+      "fields": [
+        {
+          "key": "passName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true,
+          "hint": "Ghi như trên hộ chiếu."
+        },
+        {
+          "key": "passNumber",
+          "label": "Số hộ chiếu",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "passPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "hint": "Để cơ quan cấp phép báo khi cần bổ sung hồ sơ."
+        }
+      ]
+    },
+    {
+      "id": "org",
+      "title": "Chủ đầu tư là tổ chức",
+      "when": {
+        "eq": [
+          "ownerType",
+          "Tổ chức, doanh nghiệp"
+        ]
+      },
+      "fields": [
+        {
+          "key": "orgName",
+          "label": "Tên tổ chức, doanh nghiệp",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "orgCode",
+          "label": "Mã số doanh nghiệp",
+          "kind": "text",
+          "hint": "Để trống nếu tổ chức không có mã số doanh nghiệp."
+        },
+        {
+          "key": "orgPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "hint": "Để cơ quan cấp phép báo khi cần bổ sung hồ sơ."
+        }
+      ]
+    },
+    {
+      "id": "rep",
+      "title": "Người đại diện",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "ownerType",
+              "Tổ chức, doanh nghiệp"
+            ]
+          },
+          {
+            "eq": [
+              "repAsk",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "person": "rep",
+      "fields": [
+        {
+          "key": "repName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "repTitle",
+          "label": "Chức vụ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerType",
+              "Tổ chức, doanh nghiệp"
+            ]
+          }
+        },
+        {
+          "key": "repPaper",
+          "label": "Giấy tờ của người đại diện",
+          "kind": "choice",
+          "choices": [
+            "Căn cước hoặc số định danh",
+            "Hộ chiếu"
+          ],
+          "required": true
+        },
+        {
+          "key": "repId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "eq": [
+              "repPaper",
+              "Căn cước hoặc số định danh"
+            ]
+          }
+        },
+        {
+          "key": "repPass",
+          "label": "Số hộ chiếu",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "repPaper",
+              "Hộ chiếu"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "title": "Địa điểm xây dựng",
+      "fields": [
+        {
+          "key": "lot",
+          "label": "Lô đất số",
+          "kind": "text",
+          "required": {
+            "not": {
+              "eq": [
+                "isLine",
+                "Có"
+              ]
+            }
+          },
+          "hint": "Ghi số thửa, số tờ bản đồ như trên giấy tờ về đất, ví dụ thửa 120, tờ bản đồ 15."
+        },
+        {
+          "key": "lotArea",
+          "label": "Diện tích lô đất (m²)",
+          "kind": "text",
+          "required": {
+            "not": {
+              "eq": [
+                "isLine",
+                "Có"
+              ]
+            }
+          },
+          "hint": "Chỉ ghi số, ví dụ 85,5."
+        },
+        {
+          "key": "route",
+          "label": "Điểm đầu, điểm cuối của tuyến",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "isLine",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "site",
+          "label": "Số nhà, khu phố hoặc ấp",
+          "kind": "text",
+          "when": {
+            "not": {
+              "eq": [
+                "isLine",
+                "Có"
+              ]
+            }
+          },
+          "hint": "Để trống nếu chưa có số nhà."
+        },
+        {
+          "key": "siteStreet",
+          "label": "Đường, phố",
+          "kind": "text",
+          "hint": "Chỉ ghi tên đường, ví dụ Nguyễn Trãi. Để trống nếu không có."
+        },
+        {
+          "key": "siteWard",
+          "label": "Phường, xã",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi tên, ví dụ Lái Thiêu."
+        },
+        {
+          "key": "siteProvince",
+          "label": "Tỉnh, thành phố",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Thành phố Hồ Chí Minh."
+        }
+      ]
+    },
+    {
+      "id": "permit",
+      "title": "Giấy phép xây dựng đã được cấp",
+      "fields": [
+        {
+          "key": "permitNumber",
+          "label": "Số giấy phép",
+          "kind": "text",
+          "required": {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "ask",
+                    "Cấp lại giấy phép xây dựng"
+                  ]
+                },
+                {
+                  "eq": [
+                    "reissueWhy",
+                    "Bị mất"
+                  ]
+                }
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy phép. Giấy phép bị mất mà không nhớ số thì để trống."
+        },
+        {
+          "key": "permitDate",
+          "label": "Ngày cấp",
+          "kind": "date",
+          "required": {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "ask",
+                    "Cấp lại giấy phép xây dựng"
+                  ]
+                },
+                {
+                  "eq": [
+                    "reissueWhy",
+                    "Bị mất"
+                  ]
+                }
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "permitAgency",
+          "label": "Cơ quan cấp",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi như trên giấy phép, ví dụ Ủy ban nhân dân thành phố Thuận An."
+        },
+        {
+          "key": "permitContent",
+          "label": "Nội dung giấy phép",
+          "kind": "long",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tóm tắt như trên giấy phép: loại và cấp công trình, diện tích xây dựng, tổng diện tích sàn, chiều cao, số tầng."
+        }
+      ]
+    },
+    {
+      "id": "adjust",
+      "title": "Nội dung điều chỉnh",
+      "when": {
+        "eq": [
+          "ask",
+          "Điều chỉnh giấy phép xây dựng"
+        ]
+      },
+      "note": "Phải xin điều chỉnh khi đổi vị trí, diện tích xây dựng, số tầng, kết cấu chính, phân khu chức năng chính bên trong, hoặc đổi mặt ngoài ở khu vực quản lý kiến trúc.",
+      "fields": [
+        {
+          "key": "adjustWhat",
+          "label": "Nội dung đề nghị điều chỉnh",
+          "kind": "long",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi rõ nội dung cũ và nội dung mới, ví dụ tăng số tầng từ 2 lên 3 tầng."
+        }
+      ]
+    },
+    {
+      "id": "extend",
+      "title": "Gia hạn",
+      "when": {
+        "eq": [
+          "ask",
+          "Gia hạn giấy phép xây dựng"
+        ]
+      },
+      "note": "Mỗi lần được gia hạn 12 tháng.",
+      "fields": [
+        {
+          "key": "started",
+          "label": "Công trình đã khởi công?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "extended",
+          "label": "Giấy phép đã được gia hạn mấy lần?",
+          "kind": "choice",
+          "choices": [
+            "Chưa gia hạn lần nào",
+            "Đã gia hạn 1 lần",
+            "Đã gia hạn 2 lần"
+          ],
+          "required": true
+        },
+        {
+          "key": "extendWhy",
+          "label": "Lý do đề nghị gia hạn",
+          "kind": "long",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ gia đình chưa đủ kinh phí để khởi công."
+        }
+      ]
+    },
+    {
+      "id": "reissue",
+      "title": "Cấp lại",
+      "when": {
+        "eq": [
+          "ask",
+          "Cấp lại giấy phép xây dựng"
+        ]
+      },
+      "fields": [
+        {
+          "key": "reissueWhy",
+          "label": "Lý do đề nghị cấp lại",
+          "kind": "choice",
+          "choices": [
+            "Bị rách, nát",
+            "Bị mất"
+          ],
+          "required": true
+        },
+        {
+          "key": "reissueNote",
+          "label": "Giải trình thêm",
+          "kind": "long",
+          "wide": true,
+          "hint": "Ví dụ bị mất khi chuyển nhà tháng 10 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Thời gian và tài liệu gửi kèm",
+      "fields": [
+        {
+          "key": "months",
+          "label": "Thời gian dự kiến hoàn thành (tháng)",
+          "kind": "count",
+          "required": true,
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "ask",
+                  "Điều chỉnh giấy phép xây dựng"
+                ]
+              },
+              {
+                "eq": [
+                  "ask",
+                  "Gia hạn giấy phép xây dựng"
+                ]
+              }
+            ]
+          },
+          "hint": "Theo thiết kế điều chỉnh hoặc sau khi gia hạn, ví dụ 6."
+        },
+        {
+          "key": "attachFirst",
+          "label": "Tài liệu gửi kèm thứ nhất",
+          "kind": "text",
+          "required": {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "ask",
+                    "Cấp lại giấy phép xây dựng"
+                  ]
+                },
+                {
+                  "eq": [
+                    "reissueWhy",
+                    "Bị mất"
+                  ]
+                }
+              ]
+            }
+          },
+          "wide": true,
+          "hint": "Ví dụ giấy phép xây dựng đã được cấp."
+        },
+        {
+          "key": "attachSecond",
+          "label": "Tài liệu gửi kèm thứ hai",
+          "kind": "text",
+          "wide": true,
+          "hint": "Ví dụ bộ bản vẽ thiết kế điều chỉnh. Còn tài liệu khác thì ghi tiếp, cách nhau bằng dấu chấm phẩy."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người làm đơn ký và ghi rõ họ tên trên bản in. Tổ chức đóng dấu nếu có.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên cơ quan cấp giấy phép, ví dụ Ủy ban nhân dân phường Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "started",
+      "when": {
+        "eq": [
+          "started",
+          "Có"
+        ]
+      },
+      "unless": {
+        "eq": [
+          "started",
+          "Không"
+        ]
+      },
+      "message": "Chỉ gia hạn khi công trình chưa khởi công (điểm a khoản 3 Điều 63 Nghị định số 217/2026/NĐ-CP)."
+    },
+    {
+      "field": "extended",
+      "when": {
+        "eq": [
+          "extended",
+          "Đã gia hạn 2 lần"
+        ]
+      },
+      "unless": {
+        "eq": [
+          "extended",
+          "Chưa gia hạn lần nào"
+        ]
+      },
+      "message": "Mỗi giấy phép xây dựng chỉ được gia hạn tối đa 02 lần (điểm a khoản 3 Điều 63 Nghị định số 217/2026/NĐ-CP)."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "permitDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày cấp giấy phép."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency",
+      "blank": "..............................."
+    },
+    "ownerTitle": {
+      "from": [
+        "ownerName",
+        "passName",
+        "orgName"
+      ],
+      "blank": "..."
+    },
+    "ownerNumber": {
+      "join": [
+        {
+          "text": "ownerId"
+        },
+        {
+          "join": [
+            "Hộ chiếu ",
+            {
+              "text": "passNumber"
+            }
+          ],
+          "when": {
+            "filled": "passNumber"
+          }
+        },
+        {
+          "text": "orgCode"
+        }
+      ],
+      "blank": ".."
+    },
+    "repName": {
+      "text": "repName",
+      "blank": ".........."
+    },
+    "repTitle": {
+      "text": "repTitle",
+      "blank": "........."
+    },
+    "repNumber": {
+      "join": [
+        {
+          "text": "repId"
+        },
+        {
+          "join": [
+            "Hộ chiếu ",
+            {
+              "text": "repPass"
+            }
+          ],
+          "when": {
+            "filled": "repPass"
+          }
+        }
+      ],
+      "blank": "............"
+    },
+    "phone": {
+      "from": [
+        "ownerPhone",
+        "passPhone",
+        "orgPhone"
+      ],
+      "blank": "............................................................................................."
+    },
+    "lot": {
+      "join": [
+        {
+          "text": "lot"
+        },
+        ";"
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "lot"
+          }
+        ]
+      },
+      "blank": "..............................."
+    },
+    "lotArea": {
+      "text": "lotArea",
+      "blank": "................"
+    },
+    "site": {
+      "join": [
+        {
+          "from": [
+            "site",
+            "route"
+          ]
+        },
+        ","
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "site"
+          },
+          {
+            "filled": "route"
+          }
+        ]
+      },
+      "blank": "..........................."
+    },
+    "siteStreet": {
+      "join": [
+        {
+          "text": "siteStreet"
+        },
+        ","
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "siteStreet"
+          }
+        ]
+      },
+      "blank": "....................."
+    },
+    "siteWard": {
+      "join": [
+        {
+          "text": "siteWard"
+        },
+        ","
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "siteWard"
+          }
+        ]
+      },
+      "blank": "...................."
+    },
+    "siteProvince": {
+      "text": "siteProvince",
+      "blank": "........................................................................................."
+    },
+    "permit": {
+      "join": [
+        {
+          "join": [
+            "Số ",
+            {
+              "text": "permitNumber"
+            },
+            ", "
+          ],
+          "when": {
+            "filled": "permitNumber"
+          }
+        },
+        {
+          "join": [
+            {
+              "dateText": "permitDate"
+            },
+            ", "
+          ],
+          "when": {
+            "filled": "permitDate"
+          }
+        },
+        {
+          "text": "permitAgency"
+        }
+      ],
+      "when": {
+        "filled": "permitAgency"
+      }
+    },
+    "permitContent": {
+      "text": "permitContent",
+      "blank": "....................................................................................................................."
+    },
+    "request": {
+      "join": [
+        {
+          "join": [
+            "Đề nghị điều chỉnh: ",
+            {
+              "text": "adjustWhat"
+            }
+          ],
+          "when": {
+            "filled": "adjustWhat"
+          }
+        },
+        {
+          "join": [
+            "Đề nghị gia hạn",
+            {
+              "join": [
+                ", công trình chưa khởi công"
+              ],
+              "when": {
+                "eq": [
+                  "started",
+                  "Không"
+                ]
+              }
+            },
+            {
+              "join": [
+                ", giấy phép chưa gia hạn lần nào"
+              ],
+              "when": {
+                "eq": [
+                  "extended",
+                  "Chưa gia hạn lần nào"
+                ]
+              }
+            },
+            {
+              "join": [
+                ", giấy phép đã gia hạn 1 lần"
+              ],
+              "when": {
+                "eq": [
+                  "extended",
+                  "Đã gia hạn 1 lần"
+                ]
+              }
+            },
+            {
+              "join": [
+                ", giấy phép đã gia hạn 2 lần"
+              ],
+              "when": {
+                "eq": [
+                  "extended",
+                  "Đã gia hạn 2 lần"
+                ]
+              }
+            },
+            ". Lý do: ",
+            {
+              "text": "extendWhy"
+            }
+          ],
+          "when": {
+            "filled": "extendWhy"
+          }
+        },
+        {
+          "join": [
+            "Đề nghị cấp lại. Lý do: ",
+            {
+              "join": [
+                "giấy phép bị rách, nát"
+              ],
+              "when": {
+                "eq": [
+                  "reissueWhy",
+                  "Bị rách, nát"
+                ]
+              }
+            },
+            {
+              "join": [
+                "giấy phép bị mất"
+              ],
+              "when": {
+                "eq": [
+                  "reissueWhy",
+                  "Bị mất"
+                ]
+              }
+            },
+            {
+              "join": [
+                ". ",
+                {
+                  "text": "reissueNote"
+                }
+              ],
+              "when": {
+                "filled": "reissueNote"
+              }
+            }
+          ],
+          "when": {
+            "filled": "reissueWhy"
+          }
+        }
+      ],
+      "blank": "....................................................................................................................."
+    },
+    "months": {
+      "text": "months",
+      "blank": "......."
+    },
+    "attachFirst": {
+      "text": "attachFirst"
+    },
+    "attachSecond": {
+      "text": "attachSecond"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "....."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "....."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "......"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "......"
+    }
+  }
+}

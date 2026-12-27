@@ -131,7 +131,7 @@ export class OllamaService {
     };
   }
 
-  async embed(texts: string[], options?: { model?: string }): Promise<number[][]> {
+  async embed(texts: string[], options?: { model?: string; timeoutMs?: number; keepAlive?: string }): Promise<number[][]> {
     if (!texts.length) return [];
     const model = options?.model || this.embedModel;
     let response: Response;
@@ -139,8 +139,8 @@ export class OllamaService {
       response = await fetch(`${this.baseUrl}/api/embed`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, input: texts }),
-        signal: AbortSignal.timeout(this.requestTimeoutMs),
+        body: JSON.stringify({ model, input: texts, ...(options?.keepAlive && { keep_alive: options.keepAlive }) }),
+        signal: AbortSignal.timeout(options?.timeoutMs ?? this.requestTimeoutMs),
       });
     } catch {
       throw new ServiceUnavailableException('Dịch vụ AI cục bộ chưa sẵn sàng. Vui lòng kiểm tra Ollama.');

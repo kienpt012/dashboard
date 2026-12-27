@@ -154,6 +154,18 @@ const SAFE_METADATA_KEYS = new Set([
   'year',
   'periodKey',
   'targetId',
+  // Lượt lấy văn bản, thủ tục.
+  'source',
+  'errorCode',
+  'listed',
+  'downloaded',
+  'changed',
+  'filled',
+  'errors',
+  // Rà soát thủ tục, trạng thái mẫu tờ khai.
+  'level',
+  'formId',
+  'formVersion',
 ]);
 
 function safeMetadata(value: Prisma.JsonValue | null): Record<string, string | number | boolean | string[]> | null {

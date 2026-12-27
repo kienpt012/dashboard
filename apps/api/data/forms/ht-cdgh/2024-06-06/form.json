@@ -1,0 +1,1393 @@
+{
+  "id": "ht-cdgh",
+  "version": "2024-06-06",
+  "title": "Tờ khai đăng ký chấm dứt giám hộ",
+  "number": "Tờ khai số 5",
+  "issuedBy": {
+    "code": "04/2024/TT-BTP",
+    "annex": "Phụ lục 5",
+    "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-04-2024-tt-btp-42054.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRhIoshbSM3VdEUWXXBZwz9zu3KfDTiY5ocHP975ifHg1psDU2Hu1pRraKHbuG6OYGzsjhZQeult9J-F4S1ssx-A~~&file_name=2024_739+%2b+740_04-2024-TT-BTP.doc",
+    "date": "2024-06-06"
+  },
+  "validFrom": "2024-06-06",
+  "validTo": null,
+  "files": {
+    "source": "75f52642c5caf24833b103b618a5d9ada75435430441c62335687194bfdf8823",
+    "template": "ca35950e98ec293558b18549b68a275e26d0a0a4f7be29094db9c011d5f7aa55"
+  },
+  "uses": [
+    {
+      "procedure": "1.004845",
+      "title": "Thủ tục đăng ký chấm dứt giám hộ",
+      "row": "- Tờ khai đăng ký chấm dứt giám hộ theo mẫu (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp hoặc gửi hồ sơ qua hệ thống bưu chính););"
+    },
+    {
+      "procedure": "2.000756",
+      "title": "Thủ tục đăng ký chấm dứt giám hộ có yếu tố nước ngoài",
+      "row": "- Tờ khai đăng ký chấm dứt giám hộ theo mẫu (nếu người có yêu cầu lựa chọn nộp hồ sơ theo hình thức trực tiếp);"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người yêu cầu",
+      "card": true,
+      "primary": true,
+      "scope": "civil"
+    },
+    {
+      "key": "guardian",
+      "label": "Người giám hộ",
+      "card": true,
+      "share": {
+        "when": {
+          "eq": [
+            "asker",
+            "Người giám hộ"
+          ]
+        },
+        "fields": {
+          "guardianName": "selfName",
+          "guardianDate": "selfDate",
+          "guardianPaper": "selfPaper",
+          "guardianId": "selfId",
+          "guardianPaperName": "selfPaperName",
+          "guardianNumber": "selfNumber",
+          "guardianIssued": "selfIssued",
+          "guardianPlace": "selfPlace",
+          "guardianHome": "selfHome"
+        }
+      },
+      "scope": "civilGender"
+    },
+    {
+      "key": "ward",
+      "label": "Người được giám hộ",
+      "card": true,
+      "share": {
+        "when": {
+          "eq": [
+            "asker",
+            "Người được giám hộ"
+          ]
+        },
+        "fields": {
+          "wardName": "selfName",
+          "wardDate": "selfDate",
+          "wardPaper": "selfPaper",
+          "wardId": "selfId",
+          "wardPaperName": "selfPaperName",
+          "wardNumber": "selfNumber",
+          "wardIssued": "selfIssued",
+          "wardPlace": "selfPlace",
+          "wardHome": "selfHome"
+        }
+      },
+      "scope": "civilGender"
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Người yêu cầu",
+      "fields": [
+        {
+          "key": "asker",
+          "label": "Người yêu cầu là ai?",
+          "kind": "choice",
+          "choices": [
+            "Người giám hộ",
+            "Người được giám hộ",
+            "Người khác"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Người yêu cầu",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "selfPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "selfNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "selfIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "selfPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "selfPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "title": "Người giám hộ",
+      "person": "guardian",
+      "fields": [
+        {
+          "key": "guardianName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "guardianDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "guardianPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Hộ chiếu",
+            "Giấy tờ khác"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "guardianId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "guardianPaper",
+                [
+                  "Hộ chiếu",
+                  "Giấy tờ khác"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "guardianPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "guardianPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "guardianNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "guardianPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "guardianIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "guardianPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "guardianPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "guardianPaper",
+                [
+                  "Số định danh cá nhân"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "guardianGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true,
+          "when": {
+            "in": [
+              "guardianPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "guardianNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "guardianPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "guardianEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "in": [
+              "guardianNation",
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
+            ]
+          },
+          "when": {
+            "in": [
+              "guardianPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "guardianHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "guardianPaper",
+              [
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "ward",
+      "title": "Người được giám hộ",
+      "person": "ward",
+      "fields": [
+        {
+          "key": "wardName",
+          "label": "Họ, chữ đệm, tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "wardDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "wardPaper",
+          "label": "Loại giấy tờ",
+          "kind": "choice",
+          "choices": [
+            "Thẻ căn cước",
+            "Căn cước công dân",
+            "Số định danh cá nhân",
+            "Giấy khai sinh",
+            "Hộ chiếu",
+            "Giấy tờ khác",
+            "Chưa có giấy tờ"
+          ],
+          "required": true,
+          "hint": "Có số định danh 12 số thì không phải khai nơi cư trú."
+        },
+        {
+          "key": "wardId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "in": [
+                "wardPaper",
+                [
+                  "Giấy khai sinh",
+                  "Hộ chiếu",
+                  "Giấy tờ khác",
+                  "Chưa có giấy tờ"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "key": "wardPaperName",
+          "label": "Tên giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "wardPaper",
+              "Giấy tờ khác"
+            ]
+          },
+          "hint": "Ví dụ Thẻ thường trú."
+        },
+        {
+          "key": "wardNumber",
+          "label": "Số giấy tờ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "wardPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "wardBook",
+          "label": "Quyển số",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "wardPaper",
+              "Giấy khai sinh"
+            ]
+          },
+          "hint": "Để trống nếu giấy không ghi."
+        },
+        {
+          "key": "wardIssued",
+          "label": "Ngày cấp giấy tờ",
+          "kind": "date",
+          "when": {
+            "not": {
+              "in": [
+                "wardPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Chưa có giấy tờ"
+                ]
+              ]
+            }
+          },
+          "partial": true
+        },
+        {
+          "key": "wardPlace",
+          "label": "Nơi cấp giấy tờ",
+          "kind": "text",
+          "when": {
+            "not": {
+              "in": [
+                "wardPaper",
+                [
+                  "Số định danh cá nhân",
+                  "Chưa có giấy tờ"
+                ]
+              ]
+            }
+          },
+          "hint": "Ghi như trên giấy tờ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "wardGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true,
+          "when": {
+            "in": [
+              "wardPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "wardNation",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "wardPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          },
+          "hint": "Ví dụ Việt Nam."
+        },
+        {
+          "key": "wardEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "in": [
+              "wardNation",
+              [
+                "Việt Nam",
+                "Việt nam",
+                "việt nam",
+                "VIỆT NAM",
+                "Viet Nam",
+                "VN"
+              ]
+            ]
+          },
+          "when": {
+            "in": [
+              "wardPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          },
+          "hint": "Người nước ngoài để trống."
+        },
+        {
+          "key": "wardHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "in": [
+              "wardPaper",
+              [
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác",
+                "Chưa có giấy tờ"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi nơi đăng ký thường trú. Không có thì ghi nơi tạm trú hoặc nơi đang ở, theo tên xã, phường, tỉnh, thành phố hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "registered",
+      "title": "Việc giám hộ đã đăng ký",
+      "fields": [
+        {
+          "key": "eventPlace",
+          "label": "Nơi đã đăng ký giám hộ",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi như trên trích lục đăng ký giám hộ, ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "eventDate",
+          "label": "Ngày đăng ký",
+          "kind": "date",
+          "required": true,
+          "partial": true,
+          "hint": "Không nhớ ngày thì ghi tháng, năm hoặc chỉ năm."
+        },
+        {
+          "key": "eventNumber",
+          "label": "Số",
+          "kind": "text",
+          "hint": "Để trống nếu không còn giấy tờ."
+        },
+        {
+          "key": "eventBook",
+          "label": "Quyển số",
+          "kind": "text",
+          "hint": "Để trống nếu giấy tờ không ghi."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "title": "Lý do chấm dứt giám hộ",
+      "fields": [
+        {
+          "key": "ground",
+          "label": "Lý do",
+          "kind": "choice",
+          "choices": [
+            "Đã có năng lực hành vi dân sự đầy đủ",
+            "Người được giám hộ đã chết",
+            "Cha, mẹ đã đủ điều kiện chăm sóc con",
+            "Đã được nhận làm con nuôi",
+            "Thay đổi người giám hộ",
+            "Lý do khác"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "detail",
+          "label": "Ghi rõ lý do",
+          "kind": "long",
+          "required": {
+            "eq": [
+              "ground",
+              "Lý do khác"
+            ]
+          },
+          "when": {
+            "filled": "ground"
+          },
+          "wide": true,
+          "hint": "Ví dụ ngày mất, số quyết định hoặc tên người giám hộ mới."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người yêu cầu ký và ghi rõ họ, chữ đệm, tên trên bản in. Nộp tại UBND xã, phường, đặc khu nơi đã đăng ký giám hộ.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "copy",
+          "label": "Có xin cấp bản sao trích lục không?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "copyCount",
+          "label": "Số lượng bản sao",
+          "kind": "count",
+          "required": true,
+          "when": {
+            "eq": [
+              "copy",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "selfIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "selfIssued",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "guardianIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "guardianIssued",
+            "guardianDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "wardIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "wardIssued",
+            "wardDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy tờ không được trước ngày sinh."
+    },
+    {
+      "field": "selfDate",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "asker",
+              "Người được giám hộ"
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Người chưa đủ 18 tuổi yêu cầu thông qua người đại diện theo pháp luật (khoản 3 Điều 6 Luật Hộ tịch)."
+    },
+    {
+      "field": "ground",
+      "when": {
+        "eq": [
+          "asker",
+          "Người được giám hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "eq": [
+            "ground",
+            "Người được giám hộ đã chết"
+          ]
+        }
+      },
+      "message": "Người yêu cầu đang là người được giám hộ, hãy chọn lại lý do."
+    },
+    {
+      "field": "ground",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ground",
+              "Đã có năng lực hành vi dân sự đầy đủ"
+            ]
+          },
+          {
+            "filled": "wardDate"
+          }
+        ]
+      },
+      "unless": {
+        "ageAtLeast": [
+          "wardDate",
+          18
+        ]
+      },
+      "message": "Người được giám hộ chưa đủ 18 tuổi (Điều 20 Bộ luật Dân sự), hãy chọn lại lý do."
+    },
+    {
+      "field": "ground",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ground",
+              "Cha, mẹ đã đủ điều kiện chăm sóc con"
+            ]
+          },
+          {
+            "filled": "wardDate"
+          }
+        ]
+      },
+      "unless": {
+        "not": {
+          "ageAtLeast": [
+            "wardDate",
+            18
+          ]
+        }
+      },
+      "message": "Lý do này chỉ áp dụng khi người được giám hộ chưa đủ 18 tuổi (điểm c khoản 1 Điều 62 Bộ luật Dân sự)."
+    },
+    {
+      "field": "eventDate",
+      "unless": {
+        "not": {
+          "before": [
+            "eventDate",
+            "wardDate"
+          ]
+        }
+      },
+      "message": "Ngày đăng ký giám hộ không được trước ngày sinh của người được giám hộ."
+    },
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "eventDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày đăng ký giám hộ."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency"
+    },
+    "selfName": {
+      "text": "selfName"
+    },
+    "selfDate": {
+      "date": "selfDate"
+    },
+    "selfHome": {
+      "text": "selfHome"
+    },
+    "selfPaper": {
+      "join": [
+        {
+          "text": "selfPaper",
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "selfPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "selfPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "selfPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "selfId"
+        },
+        {
+          "text": "selfNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "selfPlace"
+            }
+          ],
+          "when": {
+            "filled": "selfPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "selfIssued"
+            }
+          ],
+          "when": {
+            "filled": "selfIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "selfPaper"
+      }
+    },
+    "guardianName": {
+      "text": "guardianName"
+    },
+    "guardianDate": {
+      "date": "guardianDate"
+    },
+    "guardianHome": {
+      "text": "guardianHome"
+    },
+    "guardianPaper": {
+      "join": [
+        {
+          "text": "guardianPaper",
+          "when": {
+            "in": [
+              "guardianPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "guardianPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "guardianPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "guardianPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "guardianId"
+        },
+        {
+          "text": "guardianNumber"
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "guardianPlace"
+            }
+          ],
+          "when": {
+            "filled": "guardianPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "guardianIssued"
+            }
+          ],
+          "when": {
+            "filled": "guardianIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "guardianPaper"
+      }
+    },
+    "guardianGender": {
+      "text": "guardianGender"
+    },
+    "guardianEthnic": {
+      "text": "guardianEthnic"
+    },
+    "guardianNation": {
+      "text": "guardianNation"
+    },
+    "wardName": {
+      "text": "wardName"
+    },
+    "wardDate": {
+      "date": "wardDate"
+    },
+    "wardHome": {
+      "text": "wardHome"
+    },
+    "wardPaper": {
+      "join": [
+        {
+          "text": "wardPaper",
+          "when": {
+            "in": [
+              "wardPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Số định danh cá nhân",
+                "Giấy khai sinh",
+                "Hộ chiếu"
+              ]
+            ]
+          }
+        },
+        {
+          "text": "wardPaperName"
+        },
+        {
+          "join": [
+            " số "
+          ],
+          "when": {
+            "in": [
+              "wardPaper",
+              [
+                "Thẻ căn cước",
+                "Căn cước công dân",
+                "Giấy khai sinh",
+                "Hộ chiếu",
+                "Giấy tờ khác"
+              ]
+            ]
+          }
+        },
+        {
+          "join": [
+            " "
+          ],
+          "when": {
+            "eq": [
+              "wardPaper",
+              "Số định danh cá nhân"
+            ]
+          }
+        },
+        {
+          "text": "wardId"
+        },
+        {
+          "text": "wardNumber"
+        },
+        {
+          "join": [
+            ", quyển số ",
+            {
+              "text": "wardBook"
+            }
+          ],
+          "when": {
+            "filled": "wardBook"
+          }
+        },
+        {
+          "join": [
+            " do ",
+            {
+              "text": "wardPlace"
+            }
+          ],
+          "when": {
+            "filled": "wardPlace"
+          }
+        },
+        {
+          "join": [
+            " cấp ngày ",
+            {
+              "date": "wardIssued"
+            }
+          ],
+          "when": {
+            "filled": "wardIssued"
+          }
+        }
+      ],
+      "when": {
+        "filled": "wardPaper"
+      }
+    },
+    "wardGender": {
+      "text": "wardGender"
+    },
+    "wardEthnic": {
+      "text": "wardEthnic"
+    },
+    "wardNation": {
+      "text": "wardNation"
+    },
+    "eventPlace": {
+      "text": "eventPlace"
+    },
+    "eventDay": {
+      "datePart": [
+        "eventDate",
+        "day"
+      ],
+      "blank": "......."
+    },
+    "eventMonth": {
+      "datePart": [
+        "eventDate",
+        "month"
+      ],
+      "blank": "........."
+    },
+    "eventYear": {
+      "datePart": [
+        "eventDate",
+        "year"
+      ],
+      "blank": "........."
+    },
+    "eventNumber": {
+      "text": "eventNumber",
+      "blank": "..................................."
+    },
+    "eventBook": {
+      "text": "eventBook"
+    },
+    "reason": {
+      "join": [
+        {
+          "join": [
+            {
+              "join": [
+                "Người được giám hộ đã có năng lực hành vi dân sự đầy đủ"
+              ],
+              "when": {
+                "eq": [
+                  "ground",
+                  "Đã có năng lực hành vi dân sự đầy đủ"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Người được giám hộ đã chết"
+              ],
+              "when": {
+                "eq": [
+                  "ground",
+                  "Người được giám hộ đã chết"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Cha, mẹ của người được giám hộ đã có đủ điều kiện để thực hiện quyền, nghĩa vụ của mình"
+              ],
+              "when": {
+                "eq": [
+                  "ground",
+                  "Cha, mẹ đã đủ điều kiện chăm sóc con"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Người được giám hộ đã được nhận làm con nuôi"
+              ],
+              "when": {
+                "eq": [
+                  "ground",
+                  "Đã được nhận làm con nuôi"
+                ]
+              }
+            },
+            {
+              "join": [
+                "Thay đổi người giám hộ"
+              ],
+              "when": {
+                "eq": [
+                  "ground",
+                  "Thay đổi người giám hộ"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "text": "detail"
+        }
+      ],
+      "separator": ". "
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": ".............."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "......"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "........."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "...."
+    },
+    "copyYes": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyNo": {
+      "tick": {
+        "eq": [
+          "copy",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "copyCount": {
+      "text": "copyCount",
+      "blank": "......."
+    }
+  }
+}

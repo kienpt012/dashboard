@@ -1,0 +1,29 @@
+.gs-picker, .gs-summary { overflow-wrap: anywhere; }
+.gs-picker h3 { margin: 23px 0 8px; font-size: 15px; }
+.gs-picker .ant-checkbox-wrapper { align-items: baseline; color: inherit; line-height: 1.6; }
+.gs-picker .ant-checkbox-wrapper-disabled span { color: var(--sub); }
+.gs-picker .ant-checkbox-wrapper strong { font-weight: 550; }
+.gs-tools, .gs-submit { padding: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.gs-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.gs-tools > span[aria-live] { margin-right: auto; font-size: 14px; }
+.gs-option { padding: 13px 2px; border-top: 1px solid var(--line); }
+.gs-option details { padding-left: 24px; margin-top: 5px; font-size: 14px; }
+.gs-option details p, .gs-option details li, .gs-submit li { margin: 7px 0; }
+.gs-picker ul, .gs-summary ul { padding-left: 18px; }
+.gs-picker summary, .gs-summary summary { cursor: pointer; color: var(--accent); }
+.gs-submit { display: grid; gap: 14px; margin-top: 12px; font-size: 14px; }
+.gs-submit input { margin-top: 6px; }
+.gs-submit p { margin: 0; }
+.gs-summary { margin: 12px 0; font-size: 14px; }
+.gs-summary li { margin: 5px 0; }
+.gs-evidence { padding: 14px 18px; margin-bottom: 18px; border-left: 3px solid var(--accent); background: var(--paper); overflow-wrap: anywhere; }
+.gs-evidence p { margin: 6px 0; font-size: 14px; line-height: 1.6; }
+.gs-evidence a { font-size: 14px; }
+.ds-reminder { overflow-wrap: anywhere; }
+.gs-picker { scroll-margin-top: 84px; }
+.ds .gs-tools .ant-input-affix-wrapper { margin: 0; }
+.ds .gs-option details { border: 0; padding: 3px 0 1px 24px; margin: 0; }
+.ds .gs-option summary { font-weight: 500; font-size: 13px; color: var(--accent); }
+.gs-option .ant-radio-wrapper { color: inherit; }
+.gs-picker .ant-radio-group { display: grid; gap: 4px; }
+.gs-picker .ant-radio-group > label { padding-bottom: 8px; }

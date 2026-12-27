@@ -1,0 +1,125 @@
+{
+  "id": "hkd-5",
+  "version": "2025-07-01",
+  "title": "Giấy đề nghị cấp lại Giấy chứng nhận đăng ký hộ kinh doanh",
+  "number": "Mẫu số 5",
+  "issuedBy": {
+    "code": "68/2025/TT-BTC",
+    "annex": "Phụ lục II",
+    "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-28-2026-vbhn-tt-btc-470421.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw23wxvFgJvauImYL-7xcf8RDj2NgwqcpciLwWYYwi1b3AdmBLgiTwAmn5f6FgeKLyGrnlq4CNDawVK2r1tvwS1g~~&file_name=2026_507-VBHN_28%2f2026%2fVBHN-TT-BTC.docx",
+    "date": "2025-07-01",
+    "note": "Trích Văn bản hợp nhất số 28/2026/VBHN-TT-BTC ngày 28/8/2026. Thông tư số 121/2026/TT-BTC chỉ sửa Phụ lục I, không sửa mẫu của hộ kinh doanh tại Phụ lục II."
+  },
+  "validFrom": "2025-07-01",
+  "validTo": null,
+  "files": {
+    "source": "1d66f6bccc548e78348fe41c81803f1202f7385a62bb654842f7cfa0ca5ffde5",
+    "template": "29e2ed4306ce0a8b0313083aa84a52fce0e91384c3c05a933aacd9326722dc09"
+  },
+  "uses": [
+    {
+      "procedure": "2.000575",
+      "title": "Cấp lại Giấy chứng nhận đăng ký hộ kinh doanh, Cấp đổi sang Giấy chứng nhận đăng ký hộ kinh doanh",
+      "row": "+ Giấy đề nghị cấp lại Giấy chứng nhận đăng ký hộ kinh doanh theo Mẫu số 5, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính."
+    }
+  ],
+  "people": [],
+  "sections": [
+    {
+      "id": "business",
+      "title": "Hộ kinh doanh",
+      "fields": [
+        {
+          "key": "business",
+          "label": "Tên hộ kinh doanh đang đăng ký",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi như trên giấy chứng nhận. Bản Word tự chuyển thành chữ in hoa."
+        },
+        {
+          "key": "code",
+          "label": "Mã số hộ kinh doanh",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "reason",
+          "label": "Lý do đề nghị cấp lại",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ bị mất, cháy, rách, nát."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Chủ hộ ký và ghi họ tên trực tiếp trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan đăng ký kinh doanh cấp xã",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên cơ quan sau dòng chữ in sẵn, ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [],
+  "fill": {
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "……"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "……"
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "…................"
+    },
+    "business": {
+      "upper": "business"
+    },
+    "code": {
+      "text": "code"
+    },
+    "reason": {
+      "text": "reason"
+    }
+  }
+}

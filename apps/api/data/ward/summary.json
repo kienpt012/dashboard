@@ -1,0 +1,3028 @@
+{
+ "reviewed": "2026-12-27",
+ "laws": {
+  "luat-ho-tich": {
+   "code": "60/2014/QH13",
+   "name": "Luật Hộ tịch",
+   "id": "46746",
+   "until": "2027-02-28"
+  },
+  "nd-123": {
+   "code": "123/2015/NĐ-CP",
+   "name": "Nghị định 123/2015/NĐ-CP",
+   "id": "92897"
+  },
+  "nd-87": {
+   "code": "87/2020/NĐ-CP",
+   "name": "Nghị định 87/2020/NĐ-CP",
+   "id": "143472"
+  },
+  "nd-07": {
+   "code": "07/2025/NĐ-CP",
+   "name": "Nghị định 07/2025/NĐ-CP",
+   "id": "174485"
+  },
+  "nd-18": {
+   "code": "18/2026/NĐ-CP",
+   "name": "Nghị định 18/2026/NĐ-CP",
+   "id": "187582"
+  },
+  "nd-23": {
+   "code": "23/2015/NĐ-CP",
+   "name": "Nghị định 23/2015/NĐ-CP",
+   "id": "52553"
+  },
+  "luat-nuoi-con-nuoi": {
+   "code": "52/2010/QH12",
+   "name": "Luật Nuôi con nuôi",
+   "id": "25699"
+  },
+  "nq-18": {
+   "code": "18/2026/NQ-HĐND",
+   "name": "Nghị quyết 18/2026/NQ-HĐND của Thành phố Hồ Chí Minh",
+   "id": "051a2330-7c46-11f1-ba54-65027b50d715",
+   "url": "https://congbao.hochiminhcity.gov.vn/cong-bao/van-ban/nghi-quyet/so/18-2026-nq-hdnd/ngay/19-06-2026/noi-dung/49517"
+  },
+  "nq-08": {
+   "code": "08/2025/NQ-HĐND",
+   "name": "Nghị quyết 08/2025/NQ-HĐND, áp dụng toàn Thành phố theo Nghị quyết 411/NQ-HĐND",
+   "id": "178632"
+  },
+  "nq-07-bd": {
+   "code": "07/2024/NQ-HĐND",
+   "name": "Nghị quyết 07/2024/NQ-HĐND của tỉnh Bình Dương",
+   "id": "168976"
+  },
+  "tt-04": {
+   "code": "04/2020/TT-BTP",
+   "name": "Thông tư 04/2020/TT-BTP",
+   "id": "142805"
+  },
+  "tt-257": {
+   "code": "257/2016/TT-BTC",
+   "name": "Thông tư 257/2016/TT-BTC",
+   "id": "119201"
+  },
+  "tt-281": {
+   "code": "281/2016/TT-BTC",
+   "name": "Thông tư 281/2016/TT-BTC",
+   "id": "119177"
+  },
+  "nd-114": {
+   "code": "114/2016/NĐ-CP",
+   "name": "Nghị định 114/2016/NĐ-CP",
+   "id": "112160"
+  },
+  "luat-87": {
+   "code": "87/2025/QH15",
+   "name": "Luật 87/2025/QH15",
+   "id": "178717"
+  },
+  "nd-102": {
+   "code": "102/2024/NĐ-CP",
+   "name": "Nghị định 102/2024/NĐ-CP",
+   "id": "169363"
+  },
+  "nq-14-bd": {
+   "code": "14/2020/NQ-HĐND",
+   "name": "Nghị quyết 14/2020/NQ-HĐND của tỉnh Bình Dương",
+   "id": "145447"
+  },
+  "luat-can-cuoc": {
+   "code": "26/2023/QH15",
+   "name": "Luật Căn cước",
+   "id": "165958"
+  },
+  "tt-73": {
+   "code": "73/2024/TT-BTC",
+   "name": "Thông tư 73/2024/TT-BTC",
+   "id": "170888"
+  },
+  "tt-64": {
+   "code": "64/2025/TT-BTC",
+   "name": "Thông tư 64/2025/TT-BTC",
+   "id": "179085",
+   "until": "2026-12-31"
+  },
+  "tt-75": {
+   "code": "75/2022/TT-BTC",
+   "name": "Thông tư 75/2022/TT-BTC",
+   "id": "158216"
+  },
+  "tt-29": {
+   "code": "29/2026/TT-BTC",
+   "name": "Thông tư 29/2026/TT-BTC",
+   "id": "49379ca0-58f1-11f1-8ef7-112d67e18519",
+   "until": "2026-12-31"
+  },
+  "tt-28": {
+   "code": "28/2026/TT-BTC",
+   "name": "Thông tư 28/2026/TT-BTC",
+   "id": "b6e43930-5972-11f1-9c79-07f23d89b27d"
+  },
+  "tt-16": {
+   "code": "16/2025/TT-BTC",
+   "name": "Thông tư 16/2025/TT-BTC",
+   "id": "177786"
+  },
+  "tt-154": {
+   "code": "154/2025/TT-BTC",
+   "name": "Thông tư 154/2025/TT-BTC",
+   "id": "186156"
+  },
+  "tt-155": {
+   "code": "155/2025/TT-BTC",
+   "name": "Thông tư 155/2025/TT-BTC",
+   "id": "186176"
+  },
+  "luat-cu-tru": {
+   "code": "68/2020/QH14",
+   "name": "Luật Cư trú",
+   "id": "146648"
+  },
+  "luat-118": {
+   "code": "118/2025/QH15",
+   "name": "Luật 118/2025/QH15 sửa đổi 10 luật về an ninh, trật tự",
+   "id": "185923"
+  },
+  "luat-47": {
+   "code": "47/2014/QH13",
+   "name": "Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại Việt Nam",
+   "id": "36823"
+  },
+  "luat-23": {
+   "code": "23/2023/QH15",
+   "name": "Luật 23/2023/QH15 sửa đổi Luật Xuất cảnh, nhập cảnh",
+   "id": "162469"
+  },
+  "luat-98": {
+   "code": "98/2025/QH15",
+   "name": "Luật 98/2025/QH15 sửa đổi 11 luật về quân sự, quốc phòng",
+   "id": "179255"
+  },
+  "luat-viec-lam": {
+   "code": "74/2025/QH15",
+   "name": "Luật Việc làm",
+   "id": "179273"
+  },
+  "luat-dat-dai": {
+   "code": "31/2024/QH15",
+   "name": "Luật Đất đai",
+   "id": "177815"
+  },
+  "nd-168": {
+   "code": "168/2025/NĐ-CP",
+   "name": "Nghị định 168/2025/NĐ-CP",
+   "id": "179096"
+  },
+  "luat-tncn": {
+   "code": "109/2025/QH15",
+   "name": "Luật Thuế thu nhập cá nhân",
+   "id": "187045"
+  },
+  "nd-10": {
+   "code": "10/2022/NĐ-CP",
+   "name": "Nghị định 10/2022/NĐ-CP về lệ phí trước bạ",
+   "id": "154271"
+  },
+  "tt-79": {
+   "code": "79/2024/TT-BCA",
+   "name": "Thông tư 79/2024/TT-BCA",
+   "id": "174894"
+  },
+  "nq-71-bd": {
+   "code": "71/2016/NQ-HĐND9",
+   "name": "Nghị quyết 71/2016/NQ-HĐND9 của tỉnh Bình Dương",
+   "id": "117989"
+  },
+  "tt-117": {
+   "code": "117/2026/TT-BTC",
+   "name": "Thông tư 117/2026/TT-BTC miễn, giảm phí, lệ phí cho công dân số",
+   "id": "cp-219230",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=219230&classid=1",
+   "until": "2027-02-28"
+  }
+ },
+ "due": [
+  {
+   "rows": [
+    {
+     "value": "Trong 60 ngày từ ngày sinh"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 15 khoản 1",
+     "quote": "Trong thời hạn 60 ngày kể từ ngày sinh con, cha hoặc mẹ có trách nhiệm đăng ký khai sinh cho con"
+    }
+   ],
+   "codes": [
+    "1.001193",
+    "1.000689",
+    "3.000722"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong 15 ngày từ ngày mất"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 33 khoản 1",
+     "quote": "Trong thời hạn 15 ngày kể từ ngày có người chết thì vợ, chồng hoặc con, cha, mẹ hoặc người thân thích khác của người chết có trách nhiệm đi đăng ký khai tử"
+    }
+   ],
+   "codes": [
+    "1.000656",
+    "2.002913"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Giấy có giá trị 6 tháng từ ngày cấp"
+    }
+   ],
+   "basis": [
+    {
+     "law": "nd-123",
+     "at": "Điều 23 khoản 1",
+     "quote": "Giấy xác nhận tình trạng hôn nhân có giá trị 6 tháng kể từ ngày cấp."
+    }
+   ],
+   "codes": [
+    "1.004873"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong 12 tháng từ ngày đủ điều kiện thường trú ở nơi mới"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-cu-tru",
+     "at": "Điều 22 khoản 4",
+     "quote": "trong thời hạn 12 tháng kể từ ngày đủ điều kiện đăng ký"
+    }
+   ],
+   "codes": [
+    "1.116788"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Khi ở từ 30 ngày trở lên ngoài phường, xã đang thường trú"
+    },
+    {
+     "value": "Gia hạn trong 15 ngày trước ngày hết hạn"
+    }
+   ],
+   "note": "Mỗi lần đăng ký được tối đa 2 năm.",
+   "basis": [
+    {
+     "law": "luat-cu-tru",
+     "at": "Điều 27 khoản 1",
+     "quote": "từ 30 ngày trở lên thì phải thực hiện đăng ký tạm trú."
+    },
+    {
+     "law": "luat-cu-tru",
+     "at": "Điều 27 khoản 2",
+     "quote": "Thời hạn tạm trú tối đa là 02 năm và có thể tiếp tục gia hạn nhiều lần."
+    },
+    {
+     "law": "luat-cu-tru",
+     "at": "Điều 28 khoản 3",
+     "quote": "Trong thời hạn 15 ngày trước ngày kết thúc thời hạn tạm trú đã đăng ký, công dân phải làm thủ tục gia hạn tạm trú."
+    }
+   ],
+   "codes": [
+    "1.116789"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trước 23 giờ ngày khách đến"
+    },
+    {
+     "value": "Trước 8 giờ sáng hôm sau",
+     "label": "Khách đến sau 23 giờ"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-118",
+     "at": "Điều 4 khoản 9",
+     "quote": "Việc thông báo lưu trú được thực hiện trước 23 giờ của ngày bắt đầu lưu trú; trường hợp người đến lưu trú sau 23 giờ thì việc thông báo lưu trú được thực hiện trước 08 giờ ngày hôm sau."
+    }
+   ],
+   "codes": [
+    "2.001159"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong 12 giờ từ khi khách đến"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-47",
+     "at": "Điều 33 khoản 2",
+     "quote": "trong thời hạn 12 giờ, đối với địa bàn vùng sâu, vùng xa trong thời hạn là 24 giờ kể từ khi người nước ngoài đến cơ sở lưu trú"
+    }
+   ],
+   "codes": [
+    "1.000253"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Đổi thẻ khi đủ 14, 25, 40 và 60 tuổi"
+    }
+   ],
+   "note": "Thẻ làm trong 2 năm trước các mốc tuổi này dùng được đến mốc tiếp theo.",
+   "basis": [
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 21 khoản 1",
+     "quote": "phải thực hiện thủ tục cấp đổi thẻ căn cước khi đủ 14 tuổi, 25 tuổi, 40 tuổi và 60 tuổi."
+    },
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 21 khoản 2",
+     "quote": "trong thời hạn 02 năm trước độ tuổi cấp đổi thẻ căn cước quy định tại khoản 1 Điều này có giá trị sử dụng đến tuổi cấp đổi"
+    }
+   ],
+   "codes": [
+    "1.116410"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong 10 ngày từ ngày thay đổi"
+    }
+   ],
+   "basis": [
+    {
+     "law": "nd-168",
+     "at": "Điều 100 khoản 1",
+     "quote": "trong thời hạn 10 ngày kể từ ngày có thay đổi một trong các nội dung sau đây"
+    }
+   ],
+   "codes": [
+    "2.000720"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Chậm nhất 3 ngày làm việc trước ngày tạm ngừng"
+    }
+   ],
+   "note": "Áp dụng khi nghỉ từ 15 ngày. Mỗi lần tạm ngừng không quá một năm.",
+   "basis": [
+    {
+     "law": "nd-168",
+     "at": "Điều 103 khoản 1",
+     "quote": "chậm nhất là 03 ngày làm việc trước ngày tạm ngừng kinh doanh"
+    },
+    {
+     "law": "nd-168",
+     "at": "Điều 103 khoản 1",
+     "quote": "Trường hợp hộ kinh doanh tạm ngừng kinh doanh từ 15 ngày trở lên"
+    },
+    {
+     "law": "nd-168",
+     "at": "Điều 103 khoản 1",
+     "quote": "Thời hạn tạm ngừng kinh doanh của mỗi lần đăng ký không được quá một năm"
+    }
+   ],
+   "codes": [
+    "1.001570"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Nộp trong 3 tháng từ ngày nghỉ việc"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-viec-lam",
+     "at": "Điều 38 khoản 1",
+     "quote": "Đã nộp đủ hồ sơ hưởng trợ cấp thất nghiệp trong thời hạn 03 tháng kể từ ngày chấm dứt hợp đồng lao động"
+    }
+   ],
+   "codes": [
+    "1.014748"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Tháng 4 của năm nam giới đủ 17 tuổi"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-98",
+     "at": "Điều 4 khoản 5",
+     "quote": "Tháng tư hằng năm, Chủ tịch Ủy ban nhân dân cấp xã quyết định gọi công dân quy định tại khoản 1 Điều này để đăng ký nghĩa vụ quân sự lần đầu."
+    }
+   ],
+   "codes": [
+    "1.013133"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong 2 ngày làm việc từ ngày phát hiện mất"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-23",
+     "at": "Điều 1 khoản 8",
+     "quote": "Trong thời hạn 02 ngày làm việc kể từ ngày phát hiện hộ chiếu phổ thông bị mất"
+    }
+   ],
+   "codes": [
+    "1.010386"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong 30 ngày từ ngày làm giấy bán, tặng xe"
+    }
+   ],
+   "note": "Người đứng tên xe thu hồi đăng ký trước, người nhận xe đăng ký sau.",
+   "basis": [
+    {
+     "law": "tt-79",
+     "at": "Điều 6 khoản 5",
+     "quote": "Trong thời hạn 30 ngày, kể từ ngày làm giấy tờ chuyển quyền sở hữu xe, chủ xe đứng tên trong chứng nhận đăng ký xe phải làm thủ tục thu hồi"
+    },
+    {
+     "law": "tt-79",
+     "at": "Điều 6 khoản 5",
+     "quote": "Sau khi cơ quan đăng ký xe làm thủ tục thu hồi, tổ chức, cá nhân nhận chuyển quyền sở hữu làm thủ tục cấp chứng nhận đăng ký xe, biển số xe theo quy định."
+    }
+   ],
+   "codes": [
+    "1.115971"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong 30 ngày từ ngày có biến động"
+    }
+   ],
+   "note": "Áp dụng khi chuyển nhượng, thừa kế, tặng cho, góp vốn bằng quyền sử dụng đất.",
+   "basis": [
+    {
+     "law": "luat-dat-dai",
+     "at": "Điều 133 khoản 3"
+    }
+   ],
+   "codes": [
+    "1.115924"
+   ]
+  }
+ ],
+ "time": [
+  {
+   "rows": [
+    {
+     "value": "Trong ngày"
+    }
+   ],
+   "note": "Nhận hồ sơ sau 15 giờ mà chưa giải quyết được ngay thì trả kết quả vào ngày làm việc tiếp theo.",
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 5 khoản 3",
+     "quote": "Đối với những việc hộ tịch mà Luật này không quy định thời hạn giải quyết thì được giải quyết ngay trong ngày; trường hợp nhận hồ sơ sau 15 giờ mà không giải quyết được ngay thì trả kết quả trong ngày làm việc tiếp theo."
+    }
+   ],
+   "codes": [
+    "1.001193",
+    "1.000656",
+    "2.000528",
+    "2.000635"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong ngày"
+    }
+   ],
+   "note": "Cần xác minh thì không quá 3 ngày làm việc.",
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 52 khoản 2",
+     "quote": "Trường hợp cần xác minh thì thời hạn giải quyết không quá 03 ngày làm việc."
+    }
+   ],
+   "codes": [
+    "1.001766"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong ngày"
+    }
+   ],
+   "note": "Cần xác minh thì không quá 3 ngày làm việc.",
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 49 khoản 2",
+     "quote": "Trong trường hợp phải xác minh thì thời hạn giải quyết không quá 03 ngày làm việc."
+    }
+   ],
+   "codes": [
+    "2.000547"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong ngày"
+    }
+   ],
+   "note": "Cần xác minh điều kiện kết hôn thì không quá 5 ngày làm việc.",
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 18 khoản 2",
+     "quote": "Trường hợp cần xác minh điều kiện kết hôn của hai bên nam, nữ thì thời hạn giải quyết không quá 05 ngày làm việc."
+    }
+   ],
+   "codes": [
+    "1.000894"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "15 ngày"
+    }
+   ],
+   "note": "Sau khi ký, giấy chứng nhận kết hôn được trao trong 3 ngày làm việc.",
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 38 khoản 2",
+     "quote": "Trong thời hạn 15 ngày kể từ ngày nhận đủ giấy tờ theo quy định tại khoản 1 Điều này"
+    },
+    {
+     "law": "nd-123",
+     "at": "Điều 32 khoản 1",
+     "quote": "Trong thời hạn 03 ngày làm việc, kể từ ngày Chủ tịch Ủy ban nhân dân cấp huyện ký Giấy chứng nhận kết hôn"
+    }
+   ],
+   "codes": [
+    "2.000806"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "3 ngày làm việc"
+    }
+   ],
+   "note": "Cần xác minh thì thêm không quá 5 ngày làm việc.",
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 25 khoản 2",
+     "quote": "Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ theo quy định tại khoản 1 Điều này, nếu thấy việc nhận cha, mẹ, con là đúng"
+    }
+   ],
+   "codes": [
+    "1.001022"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "3 ngày làm việc",
+     "label": "Thay đổi, cải chính, xác định lại dân tộc"
+    },
+    {
+     "value": "Trong ngày",
+     "label": "Bổ sung thông tin"
+    }
+   ],
+   "note": "Thay đổi, cải chính cần xác minh thì thêm không quá 3 ngày làm việc.",
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 28 khoản 2",
+     "quote": "Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ theo quy định tại khoản 1 Điều này, nếu thấy việc thay đổi, cải chính hộ tịch là có cơ sở"
+    },
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 29 khoản 2",
+     "quote": "Ngay sau khi nhận đủ giấy tờ theo quy định tại khoản 1 Điều này, nếu thấy yêu cầu bổ sung hộ tịch là đúng"
+    }
+   ],
+   "codes": [
+    "1.004859",
+    "2.000748"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "3 ngày làm việc"
+    }
+   ],
+   "note": "Phải hỏi xác minh ở nơi thường trú trước đây thì lâu hơn.",
+   "basis": [
+    {
+     "law": "nd-123",
+     "at": "Điều 22 khoản 3",
+     "quote": "Trong thời hạn 03 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ, công chức tư pháp - hộ tịch kiểm tra, xác minh tình trạng hôn nhân của người có yêu cầu."
+    }
+   ],
+   "codes": [
+    "1.004873"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "5 ngày làm việc"
+    }
+   ],
+   "basis": [
+    {
+     "law": "nd-18",
+     "at": "Điều 13 khoản 4",
+     "quote": "Trong thời hạn 05 ngày làm việc, kể từ ngày tiếp nhận hồ sơ, công chức tư pháp - hộ tịch kiểm tra, xác minh hồ sơ. Nếu việc đăng ký lại khai sinh là đúng"
+    }
+   ],
+   "codes": [
+    "1.004884",
+    "2.000522"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "5 ngày làm việc"
+    }
+   ],
+   "basis": [
+    {
+     "law": "nd-18",
+     "at": "Điều 13 khoản 5",
+     "quote": "Trong thời hạn 05 ngày làm việc, kể từ ngày tiếp nhận hồ sơ, công chức tư pháp - hộ tịch kiểm tra, xác minh hồ sơ. Nếu thấy hồ sơ đăng ký lại kết hôn"
+    }
+   ],
+   "codes": [
+    "1.004746",
+    "2.000513"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "5 ngày làm việc"
+    }
+   ],
+   "note": "Cần xác minh thì không quá 10 ngày làm việc.",
+   "basis": [
+    {
+     "law": "nd-123",
+     "at": "Điều 28 khoản 2",
+     "quote": "Trong thời hạn 05 ngày làm việc, kể từ ngày tiếp nhận hồ sơ, công chức tư pháp - hộ tịch kiểm tra hồ sơ."
+    }
+   ],
+   "codes": [
+    "1.005461",
+    "2.000497"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "5 ngày làm việc"
+    }
+   ],
+   "note": "Cần xác minh thì không quá 10 ngày làm việc.",
+   "basis": [
+    {
+     "law": "nd-123",
+     "at": "Điều 35 khoản 2",
+     "quote": "Thời hạn giải quyết ghi vào Sổ hộ tịch việc kết hôn là 05 ngày làm việc"
+    }
+   ],
+   "codes": [
+    "2.002189"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "5 ngày làm việc"
+    }
+   ],
+   "note": "Cần xác minh thì không quá 10 ngày làm việc.",
+   "basis": [
+    {
+     "law": "nd-123",
+     "at": "Điều 39 khoản 2",
+     "quote": "Trong thời hạn 05 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ theo quy định tại Khoản 1 Điều này"
+    }
+   ],
+   "codes": [
+    "2.000554"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "5 ngày làm việc"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 40 khoản 2",
+     "quote": "Trong thời hạn 05 ngày làm việc kể từ ngày nhận đủ giấy tờ theo quy định tại khoản 1 Điều này, công chức làm công tác hộ tịch xác minh, nếu thấy đủ điều kiện"
+    }
+   ],
+   "codes": [
+    "1.001669"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "3 ngày làm việc"
+    }
+   ],
+   "note": "Cần xác minh thì không quá 5 ngày làm việc.",
+   "basis": [
+    {
+     "law": "nd-07",
+     "at": "Điều 28b khoản 2",
+     "quote": "Trong thời hạn 03 ngày làm việc kể từ ngày tiếp nhận hồ sơ, nếu thấy đủ điều kiện theo quy định pháp luật"
+    }
+   ],
+   "codes": [
+    "3.000323"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "3 ngày làm việc"
+    }
+   ],
+   "note": "Cần xác minh thì không quá 5 ngày làm việc.",
+   "basis": [
+    {
+     "law": "nd-07",
+     "at": "Điều 28c khoản 2",
+     "quote": "Trình tự đăng ký chấm dứt giám sát việc giám hộ được thực hiện tương tự quy định tại khoản 2 Điều 28b của Nghị định này."
+    }
+   ],
+   "codes": [
+    "3.000322"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "3 ngày làm việc"
+    }
+   ],
+   "note": "Cần xác minh thì thêm không quá 5 ngày làm việc.",
+   "basis": [
+    {
+     "law": "tt-04",
+     "at": "Điều 15 khoản 3",
+     "quote": "được thực hiện theo quy định tại khoản 1, khoản 2 Điều 16 và Điều 25 Luật hộ tịch trong trường hợp thuộc thẩm quyền của Ủy ban nhân dân cấp xã"
+    },
+    {
+     "law": "luat-ho-tich",
+     "at": "Điều 25 khoản 2",
+     "quote": "Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ theo quy định tại khoản 1 Điều này, nếu thấy việc nhận cha, mẹ, con là đúng"
+    }
+   ],
+   "codes": [
+    "1.000689"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "3 ngày làm việc"
+    }
+   ],
+   "note": "Phải kiểm tra, xác minh thì không quá 10 ngày làm việc.",
+   "basis": [
+    {
+     "law": "nd-87",
+     "at": "Điều 13 khoản 3",
+     "quote": "Trong thời hạn 3 ngày làm việc kể từ ngày tiếp nhận hồ sơ, cơ quan đăng ký, quản lý hộ tịch có thẩm quyền thẩm tra hồ sơ"
+    }
+   ],
+   "codes": [
+    "2.002516"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong ngày"
+    }
+   ],
+   "note": "Nhận sau 15 giờ thì trả vào ngày làm việc tiếp theo. Nhiều bản, nhiều trang thì thêm không quá 2 ngày làm việc.",
+   "basis": [
+    {
+     "law": "nd-23",
+     "at": "Điều 7",
+     "quote": "Thời hạn thực hiện yêu cầu chứng thực phải được bảo đảm ngay trong ngày cơ quan, tổ chức tiếp nhận yêu cầu hoặc trong ngày làm việc tiếp theo, nếu tiếp nhận yêu cầu sau 15 giờ"
+    },
+    {
+     "law": "nd-23",
+     "at": "Điều 21",
+     "quote": "thì thời hạn chứng thực được kéo dài thêm không quá 02 (hai) ngày làm việc"
+    }
+   ],
+   "codes": [
+    "2.000815",
+    "2.000942"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Trong ngày"
+    }
+   ],
+   "note": "Nhận sau 15 giờ thì trả vào ngày làm việc tiếp theo.",
+   "basis": [
+    {
+     "law": "nd-23",
+     "at": "Điều 7",
+     "quote": "Thời hạn thực hiện yêu cầu chứng thực phải được bảo đảm ngay trong ngày cơ quan, tổ chức tiếp nhận yêu cầu hoặc trong ngày làm việc tiếp theo, nếu tiếp nhận yêu cầu sau 15 giờ"
+    }
+   ],
+   "codes": [
+    "2.000884",
+    "2.000992",
+    "2.001008"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Không quá 2 ngày làm việc"
+    }
+   ],
+   "basis": [
+    {
+     "law": "nd-23",
+     "at": "Điều 37",
+     "quote": "Thời hạn chứng thực hợp đồng, giao dịch không quá 02 (hai) ngày làm việc, kể từ ngày nhận đủ hồ sơ yêu cầu chứng thực"
+    }
+   ],
+   "codes": [
+    "2.000913",
+    "2.000927",
+    "2.001035",
+    "2.001406",
+    "2.001016",
+    "2.001019"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "30 ngày"
+    }
+   ],
+   "basis": [
+    {
+     "law": "luat-nuoi-con-nuoi",
+     "at": "Điều 19 khoản 2",
+     "quote": "Thời hạn giải quyết việc nuôi con nuôi là 30 ngày, kể từ ngày Ủy ban nhân dân cấp xã nhận đủ hồ sơ hợp lệ."
+    }
+   ],
+   "codes": [
+    "2.001263"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "30 ngày"
+    }
+   ],
+   "note": "Không gồm phần cộng thêm dành cho xã đảo, vùng khó khăn.",
+   "basis": [
+    {
+     "law": "nd-102",
+     "at": "Điều 12 khoản 6",
+     "quote": "Đối với các xã miền núi, biên giới; đảo; vùng có điều kiện kinh tế - xã hội khó khăn; vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì thời gian thực hiện đối với từng thủ tục hành chính quy định tại Điều này được tăng thêm 10 ngày."
+    }
+   ],
+   "codes": [
+    "1.012812"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "20 ngày làm việc"
+    }
+   ],
+   "note": "Không gồm phần cộng thêm dành cho xã đảo, vùng khó khăn.",
+   "basis": [
+    {
+     "law": "nd-102",
+     "at": "Điều 12 khoản 6",
+     "quote": "Đối với các xã miền núi, biên giới; đảo; vùng có điều kiện kinh tế - xã hội khó khăn; vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì thời gian thực hiện đối với từng thủ tục hành chính quy định tại Điều này được tăng thêm 10 ngày."
+    }
+   ],
+   "codes": [
+    "1.012817"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "25 ngày làm việc"
+    }
+   ],
+   "note": "Không gồm phần cộng thêm dành cho xã đảo, vùng khó khăn.",
+   "basis": [
+    {
+     "law": "nd-102",
+     "at": "Điều 12 khoản 6",
+     "quote": "Đối với các xã miền núi, biên giới; đảo; vùng có điều kiện kinh tế - xã hội khó khăn; vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì thời gian thực hiện đối với từng thủ tục hành chính quy định tại Điều này được tăng thêm 10 ngày."
+    }
+   ],
+   "codes": [
+    "1.012818"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "15 ngày"
+    }
+   ],
+   "note": "Không gồm phần cộng thêm dành cho xã đảo, vùng khó khăn.",
+   "basis": [
+    {
+     "law": "nd-102",
+     "at": "Điều 12 khoản 6",
+     "quote": "Đối với các xã miền núi, biên giới; đảo; vùng có điều kiện kinh tế - xã hội khó khăn; vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì thời gian thực hiện đối với từng thủ tục hành chính quy định tại Điều này được tăng thêm 10 ngày."
+    }
+   ],
+   "codes": [
+    "1.013950",
+    "1.013965"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "5 ngày"
+    }
+   ],
+   "note": "Không gồm phần cộng thêm dành cho xã đảo, vùng khó khăn.",
+   "basis": [
+    {
+     "law": "nd-102",
+     "at": "Điều 12 khoản 6",
+     "quote": "Đối với các xã miền núi, biên giới; đảo; vùng có điều kiện kinh tế - xã hội khó khăn; vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì thời gian thực hiện đối với từng thủ tục hành chính quy định tại Điều này được tăng thêm 10 ngày."
+    }
+   ],
+   "codes": [
+    "1.013952"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "7 ngày"
+    }
+   ],
+   "note": "Không gồm phần cộng thêm dành cho xã đảo, vùng khó khăn.",
+   "basis": [
+    {
+     "law": "nd-102",
+     "at": "Điều 12 khoản 6",
+     "quote": "Đối với các xã miền núi, biên giới; đảo; vùng có điều kiện kinh tế - xã hội khó khăn; vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì thời gian thực hiện đối với từng thủ tục hành chính quy định tại Điều này được tăng thêm 10 ngày."
+    }
+   ],
+   "codes": [
+    "1.013953"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "10 ngày làm việc"
+    }
+   ],
+   "note": "Không gồm phần cộng thêm dành cho xã đảo, vùng khó khăn.",
+   "basis": [
+    {
+     "law": "nd-102",
+     "at": "Điều 12 khoản 6",
+     "quote": "Đối với các xã miền núi, biên giới; đảo; vùng có điều kiện kinh tế - xã hội khó khăn; vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì thời gian thực hiện đối với từng thủ tục hành chính quy định tại Điều này được tăng thêm 10 ngày."
+    }
+   ],
+   "codes": [
+    "1.013979"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "45 ngày"
+    }
+   ],
+   "note": "Tính từ ngày thụ lý đơn.",
+   "basis": [
+    {
+     "law": "nd-102",
+     "at": "Điều 106 khoản 5",
+     "quote": "Thời gian thực hiện thủ tục giải quyết tranh chấp đất đai thuộc thẩm quyền của Chủ tịch Ủy ban nhân dân cấp huyện không quá 45 ngày kể từ ngày thụ lý đơn yêu cầu giải quyết tranh chấp đất đai"
+    }
+   ],
+   "codes": [
+    "1.013967"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "17 ngày làm việc",
+     "label": "Đăng ký đất đai lần đầu"
+    },
+    {
+     "value": "20 ngày làm việc",
+     "label": "Đăng ký và cấp giấy chứng nhận lần đầu"
+    }
+   ],
+   "note": "Không gồm phần cộng thêm dành cho xã đảo, vùng khó khăn.",
+   "basis": [
+    {
+     "law": "nd-102",
+     "at": "Điều 12 khoản 6",
+     "quote": "Đối với các xã miền núi, biên giới; đảo; vùng có điều kiện kinh tế - xã hội khó khăn; vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì thời gian thực hiện đối với từng thủ tục hành chính quy định tại Điều này được tăng thêm 10 ngày."
+    }
+   ],
+   "codes": [
+    "1.115939",
+    "1.013978",
+    "1.012753"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "8 ngày làm việc",
+     "label": "Chuyển nhượng, thừa kế, tặng cho, góp vốn; đổi đất nông nghiệp"
+    },
+    {
+     "value": "4 ngày làm việc",
+     "label": "Cho thuê lại đất trong dự án kinh doanh hạ tầng"
+    }
+   ],
+   "basis": [
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "Không quá 08 ngày làm việc đối với thủ tục chuyển đổi quyền sử dụng đất nông nghiệp mà không theo phương án dồn điền, đổi thửa hoặc trường hợp chuyển nhượng, thừa kế, tặng cho quyền sử dụng đất"
+    },
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "Không quá 04 ngày làm việc đối với thủ tục cho thuê, cho thuê lại quyền sử dụng đất trong dự án xây dựng kinh doanh kết cấu hạ tầng"
+    }
+   ],
+   "codes": [
+    "1.115924"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "3 ngày làm việc"
+    },
+    {
+     "value": "5 ngày làm việc",
+     "label": "Khi phải xác minh"
+    }
+   ],
+   "note": "Nhận hồ sơ sau 15 giờ thì tính từ ngày làm việc tiếp theo.",
+   "basis": [
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "Ba (03) ngày làm việc kể từ khi các cơ quan có thẩm quyền giải quyết nhận đầy đủ hồ sơ theo quy định, trường hợp phải xác minh thì không quá năm (05) ngày làm việc. Nếu tiếp nhận hồ sơ sau 15 giờ thì thời gian được tính bắt đầu từ ngày làm việc tiếp theo."
+    }
+   ],
+   "codes": [
+    "3.000722"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "6 ngày làm việc",
+     "label": "Người mất thuộc diện bảo trợ xã hội; 11 ngày làm việc nếu từ đủ 80 tuổi và đang hưởng trợ cấp tuất hằng tháng"
+    },
+    {
+     "value": "9 ngày làm việc",
+     "label": "Trợ cấp mai táng, tử tuất do bảo hiểm xã hội giải quyết"
+    },
+    {
+     "value": "18 ngày làm việc",
+     "label": "Người mất là người có công"
+    }
+   ],
+   "basis": [
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "giải quyết trợ cấp mai táng, tử tuất đối với nhóm Người có công: không quá mười tám (18) ngày làm việc."
+    },
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "giải quyết hỗ trợ chi phí mai táng đối với nhóm đối tượng Bảo trợ xã hội: không quá sáu (06) ngày làm việc. Không quá mười một (11) ngày làm việc đối với trường hợp đối tượng là người từ đủ 80 tuổi trở lên đang hưởng trợ cấp tuất hằng tháng."
+    },
+    {
+     "law": "cong-bo",
+     "at": "Cách thực hiện",
+     "quote": "trợ cấp mai táng, trợ cấp tử tuất đối với đối tượng do ngành Bảo hiểm xã hội giải quyết: không quá chín (09) ngày làm việc."
+    }
+   ],
+   "codes": [
+    "2.002913"
+   ]
+  }
+ ],
+ "fee": [
+  {
+   "rows": [
+    {
+     "value": "Miễn lệ phí",
+     "label": "Đăng ký đúng hạn (trong 60 ngày từ ngày sinh) hoặc đăng ký cho trẻ em"
+    },
+    {
+     "value": "8.000 đồng",
+     "label": "Quá hạn, nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký khai sinh, khai tử đúng hạn, giám hộ, kết hôn của công dân Việt Nam cư trú ở trong nước."
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục I.1"
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.001193"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Miễn lệ phí",
+     "label": "Đăng ký đúng hạn"
+    },
+    {
+     "value": "8.000 đồng",
+     "label": "Quá hạn, nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký khai sinh, khai tử đúng hạn, giám hộ, kết hôn của công dân Việt Nam cư trú ở trong nước."
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục I.2"
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.000656"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Miễn lệ phí"
+    }
+   ],
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký khai sinh, khai tử đúng hạn, giám hộ, kết hôn của công dân Việt Nam cư trú ở trong nước."
+    }
+   ],
+   "codes": [
+    "1.000894",
+    "1.004837"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "8.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục I.1"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.004772",
+    "1.004884"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "8.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục I.2"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.005461"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "30.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục I.3"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.004746"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "15.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục I.4"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.001022"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "15.000 đồng",
+     "label": "Thay đổi, cải chính hoặc bổ sung, nộp trực tiếp hoặc qua bưu chính"
+    },
+    {
+     "value": "25.000 đồng",
+     "label": "Xác định lại dân tộc, nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục I.5, I.6, I.9"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.004859"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "4.000 đồng/bản",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục I.7"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.004873"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "75.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục II.1"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "2.000528",
+    "1.000893",
+    "2.000522"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "75.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục II.2"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.001766",
+    "2.000497"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "1.500.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục II.3"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "2.000806",
+    "2.000513"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "1.500.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục II.4"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "2.000779"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Miễn lệ phí",
+     "label": "Đăng ký cho trẻ em"
+    },
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "15.000 đồng",
+     "label": "Nhận cha, mẹ, con, nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục I.4"
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.000689"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "75.000 đồng",
+     "label": "Khai sinh, nộp trực tiếp hoặc qua bưu chính"
+    },
+    {
+     "value": "1.500.000 đồng",
+     "label": "Nhận cha, mẹ, con, nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục II.1 và II.4"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.001695"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "25.000 đồng",
+     "label": "Thay đổi, cải chính, nộp trực tiếp hoặc qua bưu chính"
+    },
+    {
+     "value": "28.000 đồng",
+     "label": "Bổ sung hoặc xác định lại dân tộc, nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục II.5, II.6, II.7"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "2.000748"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "75.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục II.8"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "1.001669",
+    "2.000756"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "75.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng.",
+   "basis": [
+    {
+     "law": "nq-18",
+     "at": "Phụ lục, mục II.9"
+    },
+    {
+     "law": "nq-18",
+     "at": "Điều 3 khoản 2",
+     "quote": "Đăng ký hộ tịch cho trẻ em, hộ nghèo, người cao tuổi, người khuyết tật, người thuộc gia đình có công với cách mạng."
+    },
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    }
+   ],
+   "codes": [
+    "2.000547",
+    "2.000554",
+    "2.002189"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "100.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho hộ nghèo, người cao tuổi, người khuyết tật, người có công với cách mạng.",
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    },
+    {
+     "law": "nq-07-bd",
+     "at": "Điều 2",
+     "quote": "Cấp mới Giấy chứng nhận đăng ký kinh doanh"
+    },
+    {
+     "law": "nq-07-bd",
+     "at": "Điều 1 khoản 3",
+     "quote": "Hộ nghèo, người cao tuổi, người khuyết tật, người có công với cách mạng"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "1.001612"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "50.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho hộ nghèo, người cao tuổi, người khuyết tật, người có công với cách mạng.",
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    },
+    {
+     "law": "nq-07-bd",
+     "at": "Điều 2",
+     "quote": "Cấp thay đổi Giấy chứng nhận đăng ký kinh doanh"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "2.000720"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "30.000 đồng",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "note": "Miễn cho hộ nghèo, người cao tuổi, người khuyết tật, người có công với cách mạng.",
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    },
+    {
+     "law": "nq-07-bd",
+     "at": "Điều 2",
+     "quote": "Cấp lại Giấy chứng nhận đăng ký kinh doanh"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "2.000575"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Miễn lệ phí"
+    }
+   ],
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-07-bd",
+     "at": "Điều 1 khoản 3",
+     "quote": "Đăng ký giải thể, tạm ngừng kinh doanh hộ kinh doanh"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "1.001570",
+    "1.001266"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "50.000 đồng/giấy phép",
+     "label": "Nhà ở riêng lẻ, nộp trực tiếp hoặc qua bưu chính"
+    },
+    {
+     "value": "100.000 đồng/giấy phép",
+     "label": "Công trình khác, nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    },
+    {
+     "law": "nq-71-bd",
+     "at": "Điều 1 khoản 2",
+     "quote": "Nhà ở riêng lẻ của nhân dân (thuộc đối tượng phải có giấy phép): 50.000 đồng/giấy phép"
+    },
+    {
+     "law": "nq-71-bd",
+     "at": "Điều 1 khoản 2",
+     "quote": "Công trình khác: 100.000 đồng/giấy phép"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "1.013225",
+    "1.013229",
+    "1.013232"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "0 đồng",
+     "label": "Nộp trực tuyến"
+    },
+    {
+     "value": "10.000 đồng/giấy phép",
+     "label": "Nộp trực tiếp hoặc qua bưu chính"
+    }
+   ],
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-08",
+     "at": "Điều 3",
+     "quote": "bằng 0 đồng đối với 05 loại lệ phí"
+    },
+    {
+     "law": "nq-71-bd",
+     "at": "Điều 1 khoản 2",
+     "quote": "Điều chỉnh, gia hạn giấy phép xây dựng: 10.000 đồng/giấy phép"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "1.013226",
+    "1.013227"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "2% giá chuyển nhượng",
+     "label": "Thuế thu nhập cá nhân, bên chuyển nhượng nộp"
+    },
+    {
+     "value": "0,5% giá tính lệ phí",
+     "label": "Lệ phí trước bạ, bên nhận nộp"
+    }
+   ],
+   "note": "Miễn thuế thu nhập cá nhân khi chuyển nhượng, thừa kế, tặng cho giữa vợ chồng, cha mẹ và con, ông bà và cháu, anh chị em ruột, hoặc khi chỉ có một nhà ở, đất ở duy nhất. Cơ quan thuế thông báo số tiền phải nộp. Đến hết 28/02/2027, người nhận chuyển nhượng được giảm 10% lệ phí trước bạ, mỗi năm một lần, nếu cả hai bên đã tích hợp đủ giấy tờ cơ bản trên VNeID.",
+   "basis": [
+    {
+     "law": "luat-tncn",
+     "at": "Điều 14 khoản 1",
+     "quote": "của cá nhân cư trú được xác định bằng giá chuyển nhượng nhân (x) với thuế suất 2%."
+    },
+    {
+     "law": "luat-tncn",
+     "at": "Điều 4 khoản 1, khoản 2",
+     "quote": "Thu nhập từ chuyển nhượng, nhận thừa kế, quà tặng là bất động sản giữa vợ với chồng; cha đẻ, mẹ đẻ với con đẻ"
+    },
+    {
+     "law": "luat-tncn",
+     "at": "Điều 4 khoản 1, khoản 2",
+     "quote": "trong trường hợp cá nhân chỉ có một nhà ở, đất ở duy nhất tại Việt Nam"
+    },
+    {
+     "law": "nd-10",
+     "at": "Điều 8 khoản 1"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 1",
+     "quote": "Giảm 10% mức thu lệ phí trước bạ đối với nhà, đất nhận chuyển nhượng khi đăng ký quyền sở hữu, quyền sử dụng"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.115924"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "2% giá chuyển nhượng",
+     "label": "Thuế thu nhập cá nhân, bên chuyển nhượng nộp"
+    },
+    {
+     "value": "0,5% giá tính lệ phí",
+     "label": "Lệ phí trước bạ, bên nhận nộp"
+    }
+   ],
+   "note": "Miễn thuế thu nhập cá nhân khi chuyển nhượng, thừa kế, tặng cho giữa vợ chồng, cha mẹ và con, ông bà và cháu, anh chị em ruột, hoặc khi chỉ có một nhà ở, đất ở duy nhất. Cơ quan thuế thông báo số tiền phải nộp.",
+   "basis": [
+    {
+     "law": "luat-tncn",
+     "at": "Điều 14 khoản 1",
+     "quote": "của cá nhân cư trú được xác định bằng giá chuyển nhượng nhân (x) với thuế suất 2%."
+    },
+    {
+     "law": "luat-tncn",
+     "at": "Điều 4 khoản 1, khoản 2",
+     "quote": "Thu nhập từ chuyển nhượng, nhận thừa kế, quà tặng là bất động sản giữa vợ với chồng; cha đẻ, mẹ đẻ với con đẻ"
+    },
+    {
+     "law": "luat-tncn",
+     "at": "Điều 4 khoản 1, khoản 2",
+     "quote": "trong trường hợp cá nhân chỉ có một nhà ở, đất ở duy nhất tại Việt Nam"
+    },
+    {
+     "law": "nd-10",
+     "at": "Điều 8 khoản 1"
+    }
+   ],
+   "codes": [
+    "1.115924"
+   ]
+  },
+  {
+   "until": "2026-12-31",
+   "rows": [
+    {
+     "value": "Miễn lệ phí",
+     "label": "Nộp qua ứng dụng VNeID đến hết 31/12/2026"
+    },
+    {
+     "value": "10.000 đồng",
+     "label": "Nộp qua Cổng dịch vụ công; tách hộ 5.000 đồng"
+    },
+    {
+     "value": "20.000 đồng",
+     "label": "Nộp trực tiếp; tách hộ 10.000 đồng"
+    }
+   ],
+   "note": "Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "tt-29",
+     "at": "Điều 2 khoản 1",
+     "quote": "Lệ phí đăng ký cư trú quy định tại Thông tư số 75/2022/TT-BTC"
+    },
+    {
+     "law": "tt-75",
+     "at": "Biểu mức thu"
+    },
+    {
+     "law": "tt-75",
+     "at": "Điều 4",
+     "quote": "Trẻ em theo quy định tại Luật Trẻ em; người cao tuổi theo quy định tại Luật Người cao tuổi; người khuyết tật theo quy định tại Luật Người khuyết tật."
+    }
+   ],
+   "codes": [
+    "1.116788"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "10.000 đồng",
+     "label": "Nộp qua Cổng dịch vụ công; tách hộ 5.000 đồng"
+    },
+    {
+     "value": "20.000 đồng",
+     "label": "Nộp trực tiếp; tách hộ 10.000 đồng"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử. Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "tt-75",
+     "at": "Biểu mức thu"
+    },
+    {
+     "law": "tt-75",
+     "at": "Điều 4",
+     "quote": "Trẻ em theo quy định tại Luật Trẻ em; người cao tuổi theo quy định tại Luật Người cao tuổi; người khuyết tật theo quy định tại Luật Người khuyết tật."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 3",
+     "quote": "Miễn lệ phí đăng ký cư trú quy định tại Biểu mức thu lệ phí đăng ký cư trú ban hành kèm theo Thông tư số 75/2022/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.116788"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "10.000 đồng",
+     "label": "Nộp qua Cổng dịch vụ công; tách hộ 5.000 đồng"
+    },
+    {
+     "value": "20.000 đồng",
+     "label": "Nộp trực tiếp; tách hộ 10.000 đồng"
+    }
+   ],
+   "note": "Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "tt-75",
+     "at": "Biểu mức thu"
+    },
+    {
+     "law": "tt-75",
+     "at": "Điều 4",
+     "quote": "Trẻ em theo quy định tại Luật Trẻ em; người cao tuổi theo quy định tại Luật Người cao tuổi; người khuyết tật theo quy định tại Luật Người khuyết tật."
+    }
+   ],
+   "codes": [
+    "1.116788"
+   ]
+  },
+  {
+   "until": "2026-12-31",
+   "rows": [
+    {
+     "value": "Miễn lệ phí",
+     "label": "Nộp qua ứng dụng VNeID đến hết 31/12/2026"
+    },
+    {
+     "value": "7.000 đồng",
+     "label": "Nộp qua Cổng dịch vụ công; đăng ký theo danh sách 5.000 đồng mỗi người"
+    },
+    {
+     "value": "15.000 đồng",
+     "label": "Nộp trực tiếp; đăng ký theo danh sách 10.000 đồng mỗi người"
+    }
+   ],
+   "note": "Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "tt-29",
+     "at": "Điều 2 khoản 1",
+     "quote": "Lệ phí đăng ký cư trú quy định tại Thông tư số 75/2022/TT-BTC"
+    },
+    {
+     "law": "tt-75",
+     "at": "Biểu mức thu"
+    },
+    {
+     "law": "tt-75",
+     "at": "Điều 4",
+     "quote": "Trẻ em theo quy định tại Luật Trẻ em; người cao tuổi theo quy định tại Luật Người cao tuổi; người khuyết tật theo quy định tại Luật Người khuyết tật."
+    }
+   ],
+   "codes": [
+    "1.116789"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "7.000 đồng",
+     "label": "Nộp qua Cổng dịch vụ công; đăng ký theo danh sách 5.000 đồng mỗi người"
+    },
+    {
+     "value": "15.000 đồng",
+     "label": "Nộp trực tiếp; đăng ký theo danh sách 10.000 đồng mỗi người"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử. Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "tt-75",
+     "at": "Biểu mức thu"
+    },
+    {
+     "law": "tt-75",
+     "at": "Điều 4",
+     "quote": "Trẻ em theo quy định tại Luật Trẻ em; người cao tuổi theo quy định tại Luật Người cao tuổi; người khuyết tật theo quy định tại Luật Người khuyết tật."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 3",
+     "quote": "Miễn lệ phí đăng ký cư trú quy định tại Biểu mức thu lệ phí đăng ký cư trú ban hành kèm theo Thông tư số 75/2022/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.116789"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "7.000 đồng",
+     "label": "Nộp qua Cổng dịch vụ công; đăng ký theo danh sách 5.000 đồng mỗi người"
+    },
+    {
+     "value": "15.000 đồng",
+     "label": "Nộp trực tiếp; đăng ký theo danh sách 10.000 đồng mỗi người"
+    }
+   ],
+   "note": "Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "tt-75",
+     "at": "Biểu mức thu"
+    },
+    {
+     "law": "tt-75",
+     "at": "Điều 4",
+     "quote": "Trẻ em theo quy định tại Luật Trẻ em; người cao tuổi theo quy định tại Luật Người cao tuổi; người khuyết tật theo quy định tại Luật Người khuyết tật."
+    }
+   ],
+   "codes": [
+    "1.116789"
+   ]
+  },
+  {
+   "until": "2026-12-31",
+   "rows": [
+    {
+     "value": "Miễn lệ phí",
+     "label": "Làm thẻ lần đầu; đổi thẻ khi đủ 14, 25, 40, 60 tuổi hoặc do sắp xếp đơn vị hành chính"
+    },
+    {
+     "value": "15.000 đồng",
+     "label": "Đổi thẻ căn cước công dân sang thẻ căn cước"
+    },
+    {
+     "value": "25.000 đồng",
+     "label": "Đổi thẻ căn cước do thay đổi thông tin hoặc theo yêu cầu"
+    },
+    {
+     "value": "35.000 đồng",
+     "label": "Cấp lại thẻ bị mất hoặc hỏng không dùng được"
+    }
+   ],
+   "note": "Mức thu đã giảm 50%, áp dụng đến hết 31/12/2026. Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo. Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử.",
+   "basis": [
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 38",
+     "quote": "Công dân không phải nộp lệ phí khi được cấp thẻ căn cước lần đầu."
+    },
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 38",
+     "quote": "Cấp đổi thẻ căn cước theo quy định tại điểm a và điểm đ khoản 1 Điều 24 của Luật này"
+    },
+    {
+     "law": "tt-64",
+     "at": "Điều 1 khoản 1",
+     "quote": "Bằng 50% mức thu lệ phí quy định tại Điều 4 Thông tư số 73/2024/TT-BTC"
+    },
+    {
+     "law": "tt-73",
+     "at": "Điều 4 khoản 1",
+     "quote": "Cấp lại thẻ căn cước đối với các trường hợp quy định tại khoản 2 Điều 24 Luật Căn cước: 70.000 đồng/thẻ căn cước."
+    },
+    {
+     "law": "tt-73",
+     "at": "Điều 5",
+     "quote": "Miễn lệ phí cấp đổi, cấp lại thẻ căn cước đối với các trường hợp sau"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 4",
+     "quote": "Miễn lệ phí cấp đổi, cấp lại thẻ căn cước quy định tại khoản 1 Điều 4 Thông tư số 73/2024/TT-BTC"
+    }
+   ],
+   "codes": [
+    "1.116410"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "Miễn lệ phí",
+     "label": "Làm thẻ lần đầu; đổi thẻ khi đủ 14, 25, 40, 60 tuổi hoặc do sắp xếp đơn vị hành chính"
+    },
+    {
+     "value": "30.000 đồng",
+     "label": "Đổi thẻ căn cước công dân sang thẻ căn cước"
+    },
+    {
+     "value": "50.000 đồng",
+     "label": "Đổi thẻ căn cước do thay đổi thông tin hoặc theo yêu cầu"
+    },
+    {
+     "value": "70.000 đồng",
+     "label": "Cấp lại thẻ bị mất hoặc hỏng không dùng được"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử. Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 38",
+     "quote": "Công dân không phải nộp lệ phí khi được cấp thẻ căn cước lần đầu."
+    },
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 38",
+     "quote": "Cấp đổi thẻ căn cước theo quy định tại điểm a và điểm đ khoản 1 Điều 24 của Luật này"
+    },
+    {
+     "law": "tt-73",
+     "at": "Điều 4 khoản 1",
+     "quote": "Cấp lại thẻ căn cước đối với các trường hợp quy định tại khoản 2 Điều 24 Luật Căn cước: 70.000 đồng/thẻ căn cước."
+    },
+    {
+     "law": "tt-73",
+     "at": "Điều 5",
+     "quote": "Miễn lệ phí cấp đổi, cấp lại thẻ căn cước đối với các trường hợp sau"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 4",
+     "quote": "Miễn lệ phí cấp đổi, cấp lại thẻ căn cước quy định tại khoản 1 Điều 4 Thông tư số 73/2024/TT-BTC"
+    }
+   ],
+   "codes": [
+    "1.116410"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "Miễn lệ phí",
+     "label": "Làm thẻ lần đầu; đổi thẻ khi đủ 14, 25, 40, 60 tuổi hoặc do sắp xếp đơn vị hành chính"
+    },
+    {
+     "value": "30.000 đồng",
+     "label": "Đổi thẻ căn cước công dân sang thẻ căn cước"
+    },
+    {
+     "value": "50.000 đồng",
+     "label": "Đổi thẻ căn cước do thay đổi thông tin hoặc theo yêu cầu"
+    },
+    {
+     "value": "70.000 đồng",
+     "label": "Cấp lại thẻ bị mất hoặc hỏng không dùng được"
+    }
+   ],
+   "note": "Miễn cho trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, hộ nghèo.",
+   "basis": [
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 38",
+     "quote": "Công dân không phải nộp lệ phí khi được cấp thẻ căn cước lần đầu."
+    },
+    {
+     "law": "luat-can-cuoc",
+     "at": "Điều 38",
+     "quote": "Cấp đổi thẻ căn cước theo quy định tại điểm a và điểm đ khoản 1 Điều 24 của Luật này"
+    },
+    {
+     "law": "tt-73",
+     "at": "Điều 4 khoản 1",
+     "quote": "Cấp lại thẻ căn cước đối với các trường hợp quy định tại khoản 2 Điều 24 Luật Căn cước: 70.000 đồng/thẻ căn cước."
+    },
+    {
+     "law": "tt-73",
+     "at": "Điều 5",
+     "quote": "Miễn lệ phí cấp đổi, cấp lại thẻ căn cước đối với các trường hợp sau"
+    }
+   ],
+   "codes": [
+    "1.116410"
+   ]
+  },
+  {
+   "until": "2026-12-31",
+   "rows": [
+    {
+     "value": "57.500 đồng",
+     "label": "Cấp bằng, đã giảm 50% đến hết 31/12/2026"
+    },
+    {
+     "value": "60.000 đồng",
+     "label": "Thi lý thuyết hạng A1, A, B1; thi thực hành 70.000 đồng"
+    },
+    {
+     "value": "100.000 đồng",
+     "label": "Thi lý thuyết ô tô; mô phỏng 100.000 đồng, trong hình 350.000 đồng, trên đường 80.000 đồng"
+    }
+   ],
+   "note": "Phí thi nộp theo từng phần, mỗi lần thi.",
+   "basis": [
+    {
+     "law": "tt-29",
+     "at": "Điều 1 khoản 1",
+     "quote": "Bằng 50% mức thu lệ phí quy định tại Số thứ tự 2 Biểu mức thu phí, lệ phí ban hành kèm theo Thông tư số 154/2025/TT-BTC"
+    },
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 1",
+     "quote": "Đối với thi sát hạch lái xe các hạng xe A1, A, B1:"
+    },
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 2",
+     "quote": "Cấp, đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế)"
+    }
+   ],
+   "codes": [
+    "3.000346"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "115.000 đồng",
+     "label": "Cấp bằng"
+    },
+    {
+     "value": "60.000 đồng",
+     "label": "Thi lý thuyết hạng A1, A, B1; thi thực hành 70.000 đồng"
+    },
+    {
+     "value": "100.000 đồng",
+     "label": "Thi lý thuyết ô tô; mô phỏng 100.000 đồng, trong hình 350.000 đồng, trên đường 80.000 đồng"
+    }
+   ],
+   "note": "Phí thi nộp theo từng phần, mỗi lần thi.",
+   "basis": [
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 1",
+     "quote": "Đối với thi sát hạch lái xe các hạng xe A1, A, B1:"
+    },
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 2",
+     "quote": "Cấp, đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế)"
+    }
+   ],
+   "codes": [
+    "3.000346"
+   ]
+  },
+  {
+   "until": "2026-12-31",
+   "rows": [
+    {
+     "value": "57.500 đồng"
+    }
+   ],
+   "note": "Mức thu đã giảm 50%, áp dụng đến hết 31/12/2026. Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và giấy phép lái xe.",
+   "basis": [
+    {
+     "law": "tt-29",
+     "at": "Điều 1 khoản 1",
+     "quote": "Bằng 50% mức thu lệ phí quy định tại Số thứ tự 2 Biểu mức thu phí, lệ phí ban hành kèm theo Thông tư số 154/2025/TT-BTC"
+    },
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 2",
+     "quote": "Cấp, đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế)"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 6",
+     "quote": "đối với các trường hợp đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế) quy định tại Số TT 2 Biểu mức thu phí, lệ phí ban hành kèm theo Thông tư số 154/2025/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.115978",
+    "1.115979",
+    "3.000351"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "115.000 đồng"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 2",
+     "quote": "Cấp, đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế)"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 6",
+     "quote": "đối với các trường hợp đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế) quy định tại Số TT 2 Biểu mức thu phí, lệ phí ban hành kèm theo Thông tư số 154/2025/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.115978",
+    "1.115979",
+    "3.000351"
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và giấy phép lái xe."
+  },
+  {
+   "rows": [
+    {
+     "value": "115.000 đồng"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-154",
+     "at": "Biểu mức thu, mục 2",
+     "quote": "Cấp, đổi, cấp lại giấy phép lái xe (quốc gia và quốc tế)"
+    }
+   ],
+   "codes": [
+    "1.115978",
+    "1.115979",
+    "3.000351"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "200.000 đồng/lần/người"
+    },
+    {
+     "value": "100.000 đồng/lần/người",
+     "label": "Học sinh từ đủ 16 tuổi, sinh viên, người có công, thân nhân liệt sĩ"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và thông tin lý lịch tư pháp. Miễn cho trẻ em, người cao tuổi, người khuyết tật, hộ nghèo, hộ cận nghèo. Từ phiếu thứ 3 trong một lần yêu cầu thu thêm 5.000 đồng mỗi phiếu.",
+   "basis": [
+    {
+     "law": "tt-16",
+     "at": "Điều 4 khoản 1",
+     "quote": "Phí cung cấp thông tin lý lịch tư pháp của học sinh từ đủ 16 tuổi trở lên, sinh viên, người có công với cách mạng, thân nhân liệt sỹ"
+    },
+    {
+     "law": "tt-16",
+     "at": "Điều 5",
+     "quote": "Người thuộc hộ nghèo, hộ cận nghèo theo quy định của pháp luật về chuẩn nghèo."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 5",
+     "quote": "Miễn phí cung cấp thông tin lý lịch tư pháp quy định tại khoản 1 Điều 4 Thông tư số 16/2025/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "3.000333"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "200.000 đồng/lần/người"
+    },
+    {
+     "value": "100.000 đồng/lần/người",
+     "label": "Học sinh từ đủ 16 tuổi, sinh viên, người có công, thân nhân liệt sĩ"
+    }
+   ],
+   "note": "Miễn cho trẻ em, người cao tuổi, người khuyết tật, hộ nghèo, hộ cận nghèo. Từ phiếu thứ 3 trong một lần yêu cầu thu thêm 5.000 đồng mỗi phiếu.",
+   "basis": [
+    {
+     "law": "tt-16",
+     "at": "Điều 4 khoản 1",
+     "quote": "Phí cung cấp thông tin lý lịch tư pháp của học sinh từ đủ 16 tuổi trở lên, sinh viên, người có công với cách mạng, thân nhân liệt sỹ"
+    },
+    {
+     "law": "tt-16",
+     "at": "Điều 5",
+     "quote": "Người thuộc hộ nghèo, hộ cận nghèo theo quy định của pháp luật về chuẩn nghèo."
+    }
+   ],
+   "codes": [
+    "3.000333"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "Theo biểu mức thu của Bộ Tài chính"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-155",
+     "at": "Điều 5 và biểu kèm theo",
+     "quote": "Mức thu lệ phí cấp chứng nhận đăng ký xe và biển số xe cơ giới quy định tại Biểu mức thu lệ phí ban hành kèm theo Thông tư này."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 7",
+     "quote": "Miễn lệ phí đăng ký, cấp biển phương tiện giao thông đối với các trường hợp đổi chứng nhận đăng ký xe và biển số xe cơ giới"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.115970"
+   ],
+   "note": "Đến hết 28/02/2027, đổi, cấp lại đăng ký và biển số, đăng ký tạm thời khi nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và chứng nhận đăng ký xe."
+  },
+  {
+   "rows": [
+    {
+     "value": "Theo biểu mức thu của Bộ Tài chính"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-155",
+     "at": "Điều 5 và biểu kèm theo",
+     "quote": "Mức thu lệ phí cấp chứng nhận đăng ký xe và biển số xe cơ giới quy định tại Biểu mức thu lệ phí ban hành kèm theo Thông tư này."
+    }
+   ],
+   "codes": [
+    "1.115970"
+   ]
+  },
+  {
+   "until": "2026-12-31",
+   "rows": [
+    {
+     "value": "100.000 đồng",
+     "label": "Cấp mới"
+    },
+    {
+     "value": "200.000 đồng",
+     "label": "Cấp lại do hỏng hoặc mất"
+    }
+   ],
+   "note": "Mức thu đã giảm 50%, áp dụng đến hết 31/12/2026. Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và hộ chiếu.",
+   "basis": [
+    {
+     "law": "tt-64",
+     "at": "Điều 1 khoản 1, số thứ tự 24",
+     "quote": "Lệ phí cấp hộ chiếu, giấy thông hành, giấy phép xuất cảnh, tem AB"
+    },
+    {
+     "law": "tt-28",
+     "at": "Biểu mức thu, mục I"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 8",
+     "quote": "Cấp hộ chiếu phổ thông trong nước theo quy định tại Số TT 1 mục I Biểu mức thu phí, lệ phí."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.001456"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "200.000 đồng",
+     "label": "Cấp mới"
+    },
+    {
+     "value": "400.000 đồng",
+     "label": "Cấp lại do hỏng hoặc mất"
+    }
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn lệ phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử và hộ chiếu.",
+   "basis": [
+    {
+     "law": "tt-28",
+     "at": "Biểu mức thu, mục I"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 8",
+     "quote": "Cấp hộ chiếu phổ thông trong nước theo quy định tại Số TT 1 mục I Biểu mức thu phí, lệ phí."
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "1.001456"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "200.000 đồng",
+     "label": "Cấp mới"
+    },
+    {
+     "value": "400.000 đồng",
+     "label": "Cấp lại do hỏng hoặc mất"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-28",
+     "at": "Biểu mức thu, mục I"
+    }
+   ],
+   "codes": [
+    "1.001456"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "80.000 đồng/giấy chứng nhận"
+    }
+   ],
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-14-bd",
+     "at": "Điều 1",
+     "quote": "Đăng ký giao dịch bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "1.011441"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "60.000 đồng/giấy chứng nhận"
+    }
+   ],
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-14-bd",
+     "at": "Điều 1",
+     "quote": "Đăng ký thay đổi nội dung giao dịch bảo đảm đã đăng ký"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "1.011442"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "20.000 đồng/giấy chứng nhận"
+    }
+   ],
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-14-bd",
+     "at": "Điều 1",
+     "quote": "Xoá đăng ký giao dịch bảo đảm"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "1.011443"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "30.000 đồng/giấy chứng nhận"
+    }
+   ],
+   "confirm": true,
+   "basis": [
+    {
+     "law": "nq-14-bd",
+     "at": "Điều 1",
+     "quote": "Đăng ký văn bản thông báo về việc xử lý tài sản bảo đảm"
+    },
+    {
+     "law": "luat-87",
+     "at": "Điều 1 khoản 20",
+     "quote": "văn bản quy phạm pháp luật của Hội đồng nhân dân, Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân của đơn vị hành chính được nhập tiếp tục có hiệu lực trong phạm vi đơn vị hành chính đó"
+    }
+   ],
+   "codes": [
+    "1.011444"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "2.000 đồng/trang",
+     "label": "Hai trang đầu"
+    },
+    {
+     "value": "1.000 đồng/trang",
+     "label": "Từ trang thứ ba"
+    }
+   ],
+   "note": "Tối đa 200.000 đồng mỗi bản sao.",
+   "basis": [
+    {
+     "law": "tt-257",
+     "at": "Điều 4 khoản 7",
+     "quote": "Phí chứng thực bản sao từ bản chính: 02 nghìn đồng/trang đối với trang thứ nhất, trang thứ hai; từ trang thứ ba trở lên thu 01 nghìn đồng/trang nhưng mức thu tối đa không quá 200 nghìn đồng/bản."
+    }
+   ],
+   "codes": [
+    "2.000815",
+    "2.000942"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "10.000 đồng/trường hợp"
+    }
+   ],
+   "note": "Một trường hợp là một hoặc nhiều chữ ký trong cùng một giấy tờ.",
+   "basis": [
+    {
+     "law": "tt-257",
+     "at": "Điều 4 khoản 8",
+     "quote": "Phí chứng thực chữ ký trong giấy tờ, văn bản: 10 nghìn đồng/trường hợp (trường hợp hiểu là một hoặc nhiều chữ ký trong một giấy tờ, văn bản)."
+    }
+   ],
+   "codes": [
+    "2.000884",
+    "2.000992",
+    "2.001008"
+   ]
+  },
+  {
+   "until": "2027-02-28",
+   "rows": [
+    {
+     "value": "8.000 đồng/bản sao"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-281",
+     "at": "Điều 4",
+     "quote": "Phí khai thác, sử dụng thông tin trong cơ sở dữ liệu hộ tịch"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1 khoản 2",
+     "quote": "Miễn phí khai thác, sử dụng thông tin trong cơ sở dữ liệu hộ tịch quy định tại STT 4 Biểu mức thu tại Điều 4 Thông tư số 281/2016/TT-BTC"
+    },
+    {
+     "law": "tt-117",
+     "at": "Điều 1",
+     "quote": "đáp ứng các điều kiện quy định tại khoản 1 Điều 5 Nghị quyết số 66.22/2026/NQ-CP được miễn, giảm một số khoản phí, lệ phí"
+    }
+   ],
+   "codes": [
+    "2.000635"
+   ],
+   "note": "Đến hết 28/02/2027, nộp trực tuyến được miễn phí nếu VNeID đã có đủ giấy khai sinh, tài khoản ngân hàng, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khỏe điện tử."
+  },
+  {
+   "rows": [
+    {
+     "value": "8.000 đồng/bản sao"
+    }
+   ],
+   "basis": [
+    {
+     "law": "tt-281",
+     "at": "Điều 4",
+     "quote": "Phí khai thác, sử dụng thông tin trong cơ sở dữ liệu hộ tịch"
+    }
+   ],
+   "codes": [
+    "2.000635"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "8.000 đồng",
+     "label": "Mỗi việc hộ tịch được xác nhận"
+    }
+   ],
+   "note": "Miễn cho người thuộc gia đình có công với cách mạng, hộ nghèo, người khuyết tật.",
+   "basis": [
+    {
+     "law": "tt-281",
+     "at": "Điều 4",
+     "quote": "Phí khai thác, sử dụng thông tin trong cơ sở dữ liệu hộ tịch"
+    }
+   ],
+   "codes": [
+    "2.002516"
+   ]
+  },
+  {
+   "rows": [
+    {
+     "value": "400.000 đồng/trường hợp"
+    }
+   ],
+   "note": "Miễn khi cha dượng, mẹ kế nhận con riêng; cô, cậu, dì, chú, bác ruột nhận cháu; nhận trẻ khuyết tật, nhiễm HIV/AIDS hoặc mắc bệnh hiểm nghèo; người có công nhận con nuôi.",
+   "basis": [
+    {
+     "law": "nd-114",
+     "at": "Điều 6 khoản 1",
+     "quote": "Mức thu lệ phí đăng ký nuôi con nuôi trong nước: 400.000 đồng/trường hợp."
+    },
+    {
+     "law": "nd-114",
+     "at": "Điều 4 khoản 1",
+     "quote": "Cha dượng hoặc mẹ kế nhận con riêng của vợ hoặc chồng làm con nuôi; cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi"
+    }
+   ],
+   "codes": [
+    "2.001263"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3595 @@
+{
+  "id": "hkd-2",
+  "version": "2025-07-01",
+  "title": "Giấy đề nghị đăng ký thay đổi nội dung đăng ký hộ kinh doanh",
+  "number": "Mẫu số 2",
+  "issuedBy": {
+    "code": "68/2025/TT-BTC",
+    "annex": "Phụ lục II",
+    "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-28-2026-vbhn-tt-btc-470421.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw23wxvFgJvauImYL-7xcf8RDj2NgwqcpciLwWYYwi1b3AdmBLgiTwAmn5f6FgeKLyGrnlq4CNDawVK2r1tvwS1g~~&file_name=2026_507-VBHN_28%2f2026%2fVBHN-TT-BTC.docx",
+    "date": "2025-07-01",
+    "note": "Trích Văn bản hợp nhất số 28/2026/VBHN-TT-BTC ngày 28/8/2026. Thông tư số 121/2026/TT-BTC chỉ sửa Phụ lục I, không sửa mẫu của hộ kinh doanh tại Phụ lục II."
+  },
+  "validFrom": "2025-07-01",
+  "validTo": null,
+  "files": {
+    "source": "fa5eb495010e1f9057fcc43568b1726d2fe6afb548a84b888063b84232450aaa",
+    "template": "e4282a632c64a29af645718f1200c4c2b16b2a4e668d687986f9e4baf299ffbc"
+  },
+  "uses": [
+    {
+      "procedure": "2.000720",
+      "title": "Đăng ký thay đổi nội dung đăng ký hộ kinh doanh",
+      "row": "- Giấy đề nghị đăng ký thay đổi nội dung đăng ký hộ kinh doanh do chủ hộ kinh doanh ký theo Mẫu số 2, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính;"
+    },
+    {
+      "procedure": "2.000720",
+      "title": "Đăng ký thay đổi nội dung đăng ký hộ kinh doanh",
+      "row": "- Giấy đề nghị đăng ký thay đổi nội dung đăng ký hộ kinh doanh theo Mẫu số 2, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính;"
+    },
+    {
+      "procedure": "2.000575",
+      "title": "Cấp lại Giấy chứng nhận đăng ký hộ kinh doanh, Cấp đổi sang Giấy chứng nhận đăng ký hộ kinh doanh",
+      "row": "Giấy đề nghị đăng ký thay đổi nội dung đăng ký hộ kinh doanh do chủ hộ kinh doanh ký theo Mẫu số 2, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính;"
+    },
+    {
+      "procedure": "2.000575",
+      "title": "Cấp lại Giấy chứng nhận đăng ký hộ kinh doanh, Cấp đổi sang Giấy chứng nhận đăng ký hộ kinh doanh",
+      "row": "Giấy đề nghị đăng ký thay đổi nội dung đăng ký hộ kinh doanh theo Mẫu số 2, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính;"
+    },
+    {
+      "procedure": "2.000575",
+      "title": "Cấp lại Giấy chứng nhận đăng ký hộ kinh doanh, Cấp đổi sang Giấy chứng nhận đăng ký hộ kinh doanh",
+      "row": "(i) Giấy đề nghị đăng ký thay đổi nội dung đăng ký hộ kinh doanh theo Mẫu số 2, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính;"
+    },
+    {
+      "procedure": "2.000575",
+      "title": "Cấp lại Giấy chứng nhận đăng ký hộ kinh doanh, Cấp đổi sang Giấy chứng nhận đăng ký hộ kinh doanh",
+      "row": "+ Thông báo thay đổi chủ hộ kinh doanh theo Mẫu số 2, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính;"
+    }
+  ],
+  "people": [
+    {
+      "key": "old",
+      "label": "Chủ hộ trước khi thay đổi",
+      "card": true,
+      "scope": "resident",
+      "list": "before"
+    },
+    {
+      "key": "new",
+      "label": "Chủ hộ sau khi thay đổi",
+      "card": true,
+      "scope": "resident",
+      "list": "after"
+    },
+    {
+      "key": "head",
+      "label": "Chủ hộ sau khi thay đổi",
+      "card": true,
+      "scope": "resident",
+      "list": "after",
+      "share": {
+        "when": {
+          "eq": [
+            "chOwner",
+            "Có"
+          ]
+        },
+        "fields": {
+          "headName": "newName",
+          "headDate": "newDate",
+          "headGender": "newGender",
+          "headId": "newId",
+          "headEthnicity": "newEthnicity",
+          "headNationality": "newNationality"
+        }
+      }
+    },
+    {
+      "key": "member{i}",
+      "label": "Thành viên khác thứ {i}",
+      "card": true,
+      "scope": "resident",
+      "list": "after"
+    },
+    {
+      "key": "certOwner",
+      "label": "Chủ hộ trên giấy đã được cấp",
+      "card": true,
+      "scope": "resident",
+      "list": "before",
+      "share": {
+        "when": {
+          "eq": [
+            "chOwner",
+            "Có"
+          ]
+        },
+        "fields": {
+          "certOwnerName": "oldName",
+          "certOwnerDate": "oldDate",
+          "certOwnerGender": "oldGender",
+          "certOwnerId": "oldId",
+          "certOwnerEthnicity": "oldEthnicity",
+          "certOwnerNationality": "oldNationality"
+        }
+      }
+    },
+    {
+      "key": "relative{i}",
+      "label": "Thành viên khác thứ {i} trên giấy đã được cấp",
+      "card": true,
+      "scope": "resident",
+      "list": "before"
+    }
+  ],
+  "sections": [
+    {
+      "id": "business",
+      "title": "Hộ kinh doanh",
+      "fields": [
+        {
+          "key": "business",
+          "label": "Tên hộ kinh doanh đang đăng ký",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi như trên giấy chứng nhận. Bản Word tự chuyển thành chữ in hoa."
+        },
+        {
+          "key": "code",
+          "label": "Mã số hộ kinh doanh, mã số đăng ký hoặc mã số thuế",
+          "kind": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "topics",
+      "title": "Nội dung đề nghị",
+      "note": "Chọn Có ở từng nội dung cần đổi. Bản Word giữ đủ các trang của mẫu, trang không chọn được để trống.",
+      "fields": [
+        {
+          "key": "chName",
+          "label": "Tên hộ kinh doanh",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "chOffice",
+          "label": "Trụ sở",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "chOwner",
+          "label": "Chủ hộ kinh doanh",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "chMembers",
+          "label": "Thành viên hộ gia đình cùng đăng ký",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "chCapital",
+          "label": "Vốn kinh doanh",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "chIndustry",
+          "label": "Ngành, nghề kinh doanh",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "chTax",
+          "label": "Nội dung đăng ký thuế",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "chFix",
+          "label": "Cập nhật, bổ sung hoặc hiệu đính thông tin",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "oldCert",
+          "label": "Giấy chứng nhận đang giữ được cấp trước ngày 01/7/2025",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Chọn Có thì kê khai thêm mục C theo giấy đã được cấp."
+        }
+      ]
+    },
+    {
+      "id": "newTitle",
+      "title": "Tên mới",
+      "when": {
+        "eq": [
+          "chName",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "newBusiness",
+          "label": "Tên bằng tiếng Việt",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "newForeign",
+          "label": "Tên bằng tiếng nước ngoài (nếu có)",
+          "kind": "text"
+        },
+        {
+          "key": "newShort",
+          "label": "Tên viết tắt (nếu có)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "Trụ sở mới",
+      "when": {
+        "eq": [
+          "chOffice",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "officeStreet",
+          "label": "Số nhà, đường, tổ, ấp hoặc thôn",
+          "kind": "address",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "officeWard",
+          "label": "Xã, phường hoặc đặc khu",
+          "kind": "address",
+          "required": true
+        },
+        {
+          "key": "officeCity",
+          "label": "Tỉnh hoặc thành phố",
+          "kind": "address",
+          "required": true
+        },
+        {
+          "key": "officePhone",
+          "label": "Điện thoại của hộ kinh doanh",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "fax",
+          "label": "Fax (nếu có)",
+          "kind": "text"
+        },
+        {
+          "key": "officeEmail",
+          "label": "Thư điện tử (nếu có)",
+          "kind": "email"
+        },
+        {
+          "key": "website",
+          "label": "Trang thông tin điện tử (nếu có)",
+          "kind": "text"
+        },
+        {
+          "key": "mobile",
+          "label": "Không kinh doanh tại trụ sở",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "wide": true,
+          "hint": "Chọn Có nếu hộ không có địa điểm kinh doanh cố định."
+        }
+      ]
+    },
+    {
+      "id": "interrupted",
+      "title": "Kê khai thêm khi gián đoạn kết nối dữ liệu dân cư",
+      "collapsed": true,
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "chOwner",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "chMembers",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "oldCert",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "interrupted",
+          "label": "Cơ quan đăng ký báo đang gián đoạn",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "wide": true,
+          "hint": "Bỏ qua mục này nếu không có thông báo của cơ quan đăng ký."
+        }
+      ]
+    },
+    {
+      "id": "ownerReason",
+      "title": "Thay đổi chủ hộ",
+      "when": {
+        "eq": [
+          "chOwner",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "ownerReason",
+          "label": "Lý do thay đổi",
+          "kind": "choice",
+          "choices": [
+            "Thành viên hộ gia đình ủy quyền cho thành viên khác",
+            "Chủ hộ chết, mất tích hoặc bị hạn chế, mất năng lực hành vi",
+            "Mua bán, tặng cho, thừa kế trước ngày 01/7/2025"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Mẫu chỉ có ô đánh dấu cho hai lý do đầu."
+        }
+      ]
+    },
+    {
+      "id": "old",
+      "title": "Chủ hộ trước khi thay đổi",
+      "person": "old",
+      "when": {
+        "eq": [
+          "chOwner",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "oldName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "oldDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "oldGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "oldNoId",
+          "label": "Không có số định danh cá nhân",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ]
+        },
+        {
+          "key": "oldId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true,
+          "when": {
+            "not": {
+              "eq": [
+                "oldNoId",
+                "Có"
+              ]
+            }
+          }
+        },
+        {
+          "key": "oldPhone",
+          "label": "Điện thoại (nếu có)",
+          "kind": "phone"
+        },
+        {
+          "key": "oldEmail",
+          "label": "Thư điện tử (nếu có)",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "oldMore",
+      "title": "Thông tin thêm về chủ hộ trước khi thay đổi",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "chOwner",
+              "Có"
+            ]
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "interrupted",
+                  "Có"
+                ]
+              },
+              {
+                "eq": [
+                  "oldNoId",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "oldEthnicity",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": true,
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "oldNationality",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "oldPermanentStreet",
+          "label": "Số nhà, đường, tổ, ấp hoặc thôn",
+          "kind": "address",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "oldPermanentWard",
+          "label": "Xã, phường hoặc đặc khu",
+          "kind": "address",
+          "required": true
+        },
+        {
+          "key": "oldPermanentCity",
+          "label": "Tỉnh hoặc thành phố",
+          "kind": "address",
+          "required": true
+        },
+        {
+          "key": "oldSame",
+          "label": "Nơi ở hiện tại trùng nơi thường trú",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "oldCurrentStreet",
+          "label": "Nơi ở hiện tại: số nhà, đường, tổ, ấp hoặc thôn",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "oldSame",
+              "Không"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "oldCurrentWard",
+          "label": "Nơi ở hiện tại: xã, phường hoặc đặc khu",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "oldSame",
+              "Không"
+            ]
+          }
+        },
+        {
+          "key": "oldCurrentCity",
+          "label": "Nơi ở hiện tại: tỉnh hoặc thành phố",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "oldSame",
+              "Không"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "new",
+      "title": "Chủ hộ sau khi thay đổi",
+      "person": "new",
+      "when": {
+        "eq": [
+          "chOwner",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "newName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "newDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "newGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "newId",
+          "label": "Số định danh cá nhân (nếu có)",
+          "kind": "id"
+        },
+        {
+          "key": "newPhone",
+          "label": "Điện thoại (nếu có)",
+          "kind": "phone"
+        },
+        {
+          "key": "newEmail",
+          "label": "Thư điện tử (nếu có)",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "newMore",
+      "title": "Thông tin thêm về chủ hộ sau khi thay đổi",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "chOwner",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "newEthnicity",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": true,
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "newNationality",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "newPermanentStreet",
+          "label": "Số nhà, đường, tổ, ấp hoặc thôn",
+          "kind": "address",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "newPermanentWard",
+          "label": "Xã, phường hoặc đặc khu",
+          "kind": "address",
+          "required": true
+        },
+        {
+          "key": "newPermanentCity",
+          "label": "Tỉnh hoặc thành phố",
+          "kind": "address",
+          "required": true
+        },
+        {
+          "key": "newSame",
+          "label": "Nơi ở hiện tại trùng nơi thường trú",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "newCurrentStreet",
+          "label": "Nơi ở hiện tại: số nhà, đường, tổ, ấp hoặc thôn",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "newSame",
+              "Không"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "newCurrentWard",
+          "label": "Nơi ở hiện tại: xã, phường hoặc đặc khu",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "newSame",
+              "Không"
+            ]
+          }
+        },
+        {
+          "key": "newCurrentCity",
+          "label": "Nơi ở hiện tại: tỉnh hoặc thành phố",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "newSame",
+              "Không"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "head",
+      "title": "Chủ hộ trong danh sách thành viên sau khi thay đổi",
+      "person": "head",
+      "when": {
+        "eq": [
+          "chMembers",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "headName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "headDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "headGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "headId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "headEthnicity",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "headNationality",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "headPermanent",
+          "label": "Nơi thường trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "interrupted",
+                  "Có"
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "chOwner",
+                    "Có"
+                  ]
+                }
+              }
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "headSame",
+          "label": "Nơi ở hiện tại trùng nơi thường trú",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "interrupted",
+                  "Có"
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "chOwner",
+                    "Có"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "headCurrent",
+          "label": "Nơi ở hiện tại",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "eq": [
+                      "interrupted",
+                      "Có"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "headSame",
+                      "Không"
+                    ]
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "chOwner",
+                    "Có"
+                  ]
+                }
+              }
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "members",
+      "title": "Các thành viên khác sau khi thay đổi",
+      "when": {
+        "eq": [
+          "chMembers",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "members",
+          "label": "Số thành viên khác",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "required": true,
+          "hint": "Không tính chủ hộ."
+        }
+      ]
+    },
+    {
+      "id": "member{i}",
+      "title": "Thành viên khác thứ {i}",
+      "person": "member{i}",
+      "note": "Thành viên ký trực tiếp vào cột 10 trên bản in.",
+      "repeat": {
+        "count": "members",
+        "max": 10
+      },
+      "fields": [
+        {
+          "key": "member{i}Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "member{i}Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "member{i}Gender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "member{i}Id",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "member{i}Ethnicity",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "member{i}Nationality",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "member{i}Permanent",
+          "label": "Nơi thường trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "member{i}Same",
+          "label": "Nơi ở hiện tại trùng nơi thường trú",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "member{i}Current",
+          "label": "Nơi ở hiện tại",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "interrupted",
+                  "Có"
+                ]
+              },
+              {
+                "eq": [
+                  "member{i}Same",
+                  "Không"
+                ]
+              }
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "capital",
+      "title": "Vốn kinh doanh mới",
+      "when": {
+        "eq": [
+          "chCapital",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "newCapital",
+          "label": "Vốn sau khi thay đổi (đồng)",
+          "kind": "money",
+          "required": true,
+          "hint": "Nhập bằng số, bản Word tự ghi thêm bằng chữ."
+        },
+        {
+          "key": "capitalDate",
+          "label": "Thời điểm thay đổi vốn",
+          "kind": "date",
+          "required": true,
+          "allowFuture": true
+        },
+        {
+          "key": "capitalForm",
+          "label": "Hình thức tăng, giảm vốn",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "title": "Ngành, nghề kinh doanh",
+      "when": {
+        "eq": [
+          "chIndustry",
+          "Có"
+        ]
+      },
+      "note": "Đổi từ ngành này sang ngành khác thì vừa bổ sung ngành mới, vừa bỏ ngành cũ.",
+      "fields": [
+        {
+          "key": "addCount",
+          "label": "Số ngành bổ sung",
+          "kind": "choice",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "key": "addMain",
+          "label": "Ngành bổ sung nào là ngành chính",
+          "kind": "choice",
+          "choices": [
+            "Không có",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "eq": [
+                    "addCount",
+                    ""
+                  ]
+                },
+                {
+                  "eq": [
+                    "addCount",
+                    "0"
+                  ]
+                }
+              ]
+            }
+          },
+          "hint": "Chọn theo số thứ tự ngành bổ sung."
+        },
+        {
+          "key": "dropCount",
+          "label": "Số ngành bỏ",
+          "kind": "choice",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "key": "dropMain",
+          "label": "Ngành bỏ nào là ngành chính",
+          "kind": "choice",
+          "choices": [
+            "Không có",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "eq": [
+                    "dropCount",
+                    ""
+                  ]
+                },
+                {
+                  "eq": [
+                    "dropCount",
+                    "0"
+                  ]
+                }
+              ]
+            }
+          },
+          "hint": "Chọn theo số thứ tự ngành bỏ."
+        },
+        {
+          "key": "mainChange",
+          "label": "Sửa ngành, nghề kinh doanh chính",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "wide": true,
+          "hint": "Chọn Có nếu lấy một ngành đã đăng ký làm ngành chính hoặc sửa chi tiết ngành chính."
+        },
+        {
+          "key": "mainIndustry",
+          "label": "Tên ngành chính sau khi sửa",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "mainChange",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "mainCode",
+          "label": "Mã ngành cấp bốn",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "mainChange",
+              "Có"
+            ]
+          },
+          "hint": "Ghi theo Hệ thống ngành kinh tế Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "add{i}",
+      "title": "Ngành bổ sung thứ {i}",
+      "repeat": {
+        "count": "addCount",
+        "max": 10
+      },
+      "fields": [
+        {
+          "key": "add{i}Title",
+          "label": "Tên ngành, nghề",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "add{i}Code",
+          "label": "Mã ngành",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "addMain",
+              "{i}"
+            ]
+          },
+          "hint": "Ngành chính phải ghi mã ngành cấp bốn. Ngành khác không cần ghi."
+        }
+      ]
+    },
+    {
+      "id": "drop{i}",
+      "title": "Ngành bỏ thứ {i}",
+      "repeat": {
+        "count": "dropCount",
+        "max": 10
+      },
+      "fields": [
+        {
+          "key": "drop{i}Title",
+          "label": "Tên ngành, nghề",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "drop{i}Code",
+          "label": "Mã ngành",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "dropMain",
+              "{i}"
+            ]
+          },
+          "hint": "Ngành chính phải ghi mã ngành cấp bốn. Ngành khác không cần ghi."
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "title": "Nội dung đăng ký thuế",
+      "when": {
+        "eq": [
+          "chTax",
+          "Có"
+        ]
+      },
+      "note": "Không gồm phương pháp tính thuế.",
+      "fields": [
+        {
+          "key": "taxOld",
+          "label": "Địa chỉ nhận thông báo thuế đã đăng ký",
+          "kind": "address",
+          "wide": true
+        },
+        {
+          "key": "taxNew",
+          "label": "Địa chỉ nhận thông báo thuế mới",
+          "kind": "address",
+          "wide": true
+        },
+        {
+          "key": "taxItem",
+          "label": "Chỉ tiêu khác cần đổi (nếu có)",
+          "kind": "text",
+          "hint": "Ví dụ tổng số lao động.",
+          "wide": true
+        },
+        {
+          "key": "taxItemOld",
+          "label": "Thông tin cũ của chỉ tiêu khác",
+          "kind": "text",
+          "when": {
+            "filled": "taxItem"
+          }
+        },
+        {
+          "key": "taxItemNew",
+          "label": "Thông tin mới của chỉ tiêu khác",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "filled": "taxItem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "title": "Cập nhật, bổ sung hoặc hiệu đính",
+      "when": {
+        "eq": [
+          "chFix",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "corrections",
+          "label": "Nội dung cần cập nhật, bổ sung hoặc hiệu đính",
+          "kind": "long",
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "cert",
+      "title": "Mục C. Trụ sở và vốn trên giấy đã được cấp",
+      "when": {
+        "eq": [
+          "oldCert",
+          "Có"
+        ]
+      },
+      "note": "Kê khai theo giấy chứng nhận đăng ký hộ kinh doanh và giấy chứng nhận đăng ký thuế đang giữ.",
+      "fields": [
+        {
+          "key": "certStreet",
+          "label": "Số nhà, đường, tổ, ấp hoặc thôn",
+          "kind": "address",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "certWard",
+          "label": "Xã, phường hoặc đặc khu",
+          "kind": "address",
+          "required": true
+        },
+        {
+          "key": "certCity",
+          "label": "Tỉnh hoặc thành phố",
+          "kind": "address",
+          "required": true
+        },
+        {
+          "key": "certPhone",
+          "label": "Điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "certFax",
+          "label": "Fax (nếu có)",
+          "kind": "text"
+        },
+        {
+          "key": "certEmail",
+          "label": "Thư điện tử (nếu có)",
+          "kind": "email"
+        },
+        {
+          "key": "certWebsite",
+          "label": "Trang thông tin điện tử (nếu có)",
+          "kind": "text"
+        },
+        {
+          "key": "certCapital",
+          "label": "Tổng số vốn (đồng)",
+          "kind": "money",
+          "required": true,
+          "hint": "Nhập bằng số, bản Word tự ghi thêm bằng chữ."
+        },
+        {
+          "key": "certWorkers",
+          "label": "Tổng số lao động",
+          "kind": "count",
+          "required": true,
+          "allowZero": true
+        }
+      ]
+    },
+    {
+      "id": "certTrade",
+      "title": "Mục C. Ngành, nghề trên giấy đã được cấp",
+      "when": {
+        "eq": [
+          "oldCert",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "certMain",
+          "label": "Tên ngành chính",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "certMainCode",
+          "label": "Mã ngành cấp bốn",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi theo Hệ thống ngành kinh tế Việt Nam."
+        },
+        {
+          "key": "trades",
+          "label": "Số ngành khác (nếu có)",
+          "kind": "choice",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "hint": "Không tính ngành chính."
+        }
+      ]
+    },
+    {
+      "id": "trade{i}",
+      "title": "Mục C. Ngành khác thứ {i}",
+      "repeat": {
+        "count": "trades",
+        "max": 10,
+        "minRows": 0
+      },
+      "fields": [
+        {
+          "key": "trade{i}Title",
+          "label": "Tên ngành, nghề",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "trade{i}Code",
+          "label": "Mã ngành (nếu có)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "id": "certTax",
+      "title": "Mục C. Địa chỉ nhận thông báo thuế",
+      "when": {
+        "eq": [
+          "oldCert",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "certOther",
+          "label": "Khác địa chỉ trụ sở",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "wide": true
+        },
+        {
+          "key": "certTaxStreet",
+          "label": "Số nhà, đường, tổ, ấp hoặc thôn",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "certOther",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "certTaxWard",
+          "label": "Xã, phường hoặc đặc khu",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "certOther",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "certTaxCity",
+          "label": "Tỉnh hoặc thành phố",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "certOther",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "certTaxPhone",
+          "label": "Điện thoại (nếu có)",
+          "kind": "phone",
+          "when": {
+            "eq": [
+              "certOther",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "certTaxFax",
+          "label": "Fax (nếu có)",
+          "kind": "text",
+          "when": {
+            "eq": [
+              "certOther",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "certTaxEmail",
+          "label": "Thư điện tử (nếu có)",
+          "kind": "email",
+          "when": {
+            "eq": [
+              "certOther",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "certFounder",
+      "title": "Mục C. Chủ thể thành lập",
+      "when": {
+        "eq": [
+          "oldCert",
+          "Có"
+        ]
+      },
+      "fields": [
+        {
+          "key": "certFounder",
+          "label": "Chủ thể thành lập hộ kinh doanh",
+          "kind": "choice",
+          "choices": [
+            "Cá nhân",
+            "Các thành viên hộ gia đình"
+          ],
+          "required": true
+        },
+        {
+          "key": "relatives",
+          "label": "Số thành viên khác cùng đăng ký",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "certFounder",
+              "Các thành viên hộ gia đình"
+            ]
+          },
+          "hint": "Không tính chủ hộ."
+        }
+      ]
+    },
+    {
+      "id": "certOwner",
+      "title": "Mục C. Chủ hộ trong danh sách thành viên",
+      "person": "certOwner",
+      "when": {
+        "eq": [
+          "certFounder",
+          "Các thành viên hộ gia đình"
+        ]
+      },
+      "fields": [
+        {
+          "key": "certOwnerName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "certOwnerDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "certOwnerGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "certOwnerId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "certOwnerEthnicity",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "certOwnerNationality",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "certOwnerPermanent",
+          "label": "Nơi thường trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "interrupted",
+                  "Có"
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "chOwner",
+                    "Có"
+                  ]
+                }
+              }
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "certOwnerSame",
+          "label": "Nơi ở hiện tại trùng nơi thường trú",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "interrupted",
+                  "Có"
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "chOwner",
+                    "Có"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "certOwnerCurrent",
+          "label": "Nơi ở hiện tại",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "eq": [
+                      "interrupted",
+                      "Có"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "certOwnerSame",
+                      "Không"
+                    ]
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    "chOwner",
+                    "Có"
+                  ]
+                }
+              }
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "relative{i}",
+      "title": "Mục C. Thành viên khác thứ {i}",
+      "person": "relative{i}",
+      "note": "Thành viên ký trực tiếp vào cột 10 trên bản in.",
+      "repeat": {
+        "count": "relatives",
+        "max": 10
+      },
+      "fields": [
+        {
+          "key": "relative{i}Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "relative{i}Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "relative{i}Gender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "relative{i}Id",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "relative{i}Ethnicity",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "relative{i}Nationality",
+          "label": "Quốc tịch",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "hint": "Người khai tự nhập."
+        },
+        {
+          "key": "relative{i}Permanent",
+          "label": "Nơi thường trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "relative{i}Same",
+          "label": "Nơi ở hiện tại trùng nơi thường trú",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "interrupted",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "relative{i}Current",
+          "label": "Nơi ở hiện tại",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "interrupted",
+                  "Có"
+                ]
+              },
+              {
+                "eq": [
+                  "relative{i}Same",
+                  "Không"
+                ]
+              }
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Chủ hộ ký trực tiếp trên bản in. Khi thay đổi chủ hộ thì chủ hộ mới ký.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan đăng ký kinh doanh cấp xã",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Đổi trụ sở thì ghi cơ quan nơi đặt trụ sở mới. Các trường hợp khác ghi cơ quan nơi hộ đã đăng ký."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "chName",
+      "unless": {
+        "any": [
+          {
+            "eq": [
+              "chName",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "chOffice",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "chOwner",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "chMembers",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "chCapital",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "chIndustry",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "chTax",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "chFix",
+              "Có"
+            ]
+          },
+          {
+            "eq": [
+              "oldCert",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "message": "Chọn ít nhất một nội dung đề nghị."
+    },
+    {
+      "field": "addCount",
+      "when": {
+        "eq": [
+          "chIndustry",
+          "Có"
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "in": [
+              "addCount",
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ]
+            ]
+          },
+          {
+            "in": [
+              "dropCount",
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ]
+            ]
+          },
+          {
+            "eq": [
+              "mainChange",
+              "Có"
+            ]
+          }
+        ]
+      },
+      "message": "Chọn ít nhất một thay đổi về ngành, nghề."
+    },
+    {
+      "field": "addMain",
+      "when": {
+        "in": [
+          "addMain",
+          [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "1"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "2"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "3"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "4"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "5"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "6"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "7"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "8"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "9"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "addMain",
+                  "10"
+                ]
+              },
+              {
+                "in": [
+                  "addCount",
+                  [
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Số thứ tự vượt quá số ngành đã chọn."
+    },
+    {
+      "field": "dropMain",
+      "when": {
+        "in": [
+          "dropMain",
+          [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "1"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "2"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "3"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "4"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "5"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "6"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "7"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "8"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "8",
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "9"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "9",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "dropMain",
+                  "10"
+                ]
+              },
+              {
+                "in": [
+                  "dropCount",
+                  [
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Số thứ tự vượt quá số ngành đã chọn."
+    },
+    {
+      "field": "taxNew",
+      "when": {
+        "eq": [
+          "chTax",
+          "Có"
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "filled": "taxNew"
+          },
+          {
+            "filled": "taxItem"
+          }
+        ]
+      },
+      "message": "Ghi địa chỉ mới hoặc chỉ tiêu khác cần đổi."
+    }
+  ],
+  "fill": {
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "……"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "……"
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "…................"
+    },
+    "business": {
+      "upper": "business"
+    },
+    "code": {
+      "text": "code"
+    },
+    "newBusiness": {
+      "upper": "newBusiness"
+    },
+    "newForeign": {
+      "text": "newForeign"
+    },
+    "newShort": {
+      "text": "newShort"
+    },
+    "officeStreet": {
+      "text": "officeStreet"
+    },
+    "officeWard": {
+      "text": "officeWard"
+    },
+    "officeCity": {
+      "text": "officeCity"
+    },
+    "officePhone": {
+      "text": "officePhone"
+    },
+    "fax": {
+      "text": "fax"
+    },
+    "officeEmail": {
+      "text": "officeEmail"
+    },
+    "website": {
+      "text": "website"
+    },
+    "mobile": {
+      "tick": {
+        "eq": [
+          "mobile",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": " "
+    },
+    "ownerDelegated": {
+      "tick": {
+        "eq": [
+          "ownerReason",
+          "Thành viên hộ gia đình ủy quyền cho thành viên khác"
+        ]
+      },
+      "mark": "X",
+      "blank": " "
+    },
+    "ownerGone": {
+      "tick": {
+        "eq": [
+          "ownerReason",
+          "Chủ hộ chết, mất tích hoặc bị hạn chế, mất năng lực hành vi"
+        ]
+      },
+      "mark": "X",
+      "blank": " "
+    },
+    "oldName": {
+      "upper": "oldName"
+    },
+    "oldDay": {
+      "datePart": [
+        "oldDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "oldMonth": {
+      "datePart": [
+        "oldDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "oldYear": {
+      "datePart": [
+        "oldDate",
+        "year"
+      ],
+      "blank": "………"
+    },
+    "oldGender": {
+      "text": "oldGender",
+      "blank": "……….."
+    },
+    "oldId": {
+      "text": "oldId",
+      "blank": "……………………………………………"
+    },
+    "oldPhone": {
+      "text": "oldPhone",
+      "blank": "……………"
+    },
+    "oldEmail": {
+      "text": "oldEmail",
+      "blank": "…………………."
+    },
+    "oldEthnicity": {
+      "text": "oldEthnicity",
+      "blank": "……………."
+    },
+    "oldNationality": {
+      "text": "oldNationality",
+      "blank": "…………..."
+    },
+    "oldPermanentStreet": {
+      "text": "oldPermanentStreet",
+      "blank": "……"
+    },
+    "oldCurrentStreet": {
+      "join": [
+        {
+          "text": "oldPermanentStreet",
+          "when": {
+            "eq": [
+              "oldSame",
+              "Có"
+            ]
+          }
+        },
+        {
+          "text": "oldCurrentStreet",
+          "when": {
+            "eq": [
+              "oldSame",
+              "Không"
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "oldPermanentWard": {
+      "text": "oldPermanentWard",
+      "blank": "………………………………………………"
+    },
+    "oldCurrentWard": {
+      "join": [
+        {
+          "text": "oldPermanentWard",
+          "when": {
+            "eq": [
+              "oldSame",
+              "Có"
+            ]
+          }
+        },
+        {
+          "text": "oldCurrentWard",
+          "when": {
+            "eq": [
+              "oldSame",
+              "Không"
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………"
+    },
+    "oldPermanentCity": {
+      "text": "oldPermanentCity",
+      "blank": "………………………………"
+    },
+    "oldCurrentCity": {
+      "join": [
+        {
+          "text": "oldPermanentCity",
+          "when": {
+            "eq": [
+              "oldSame",
+              "Có"
+            ]
+          }
+        },
+        {
+          "text": "oldCurrentCity",
+          "when": {
+            "eq": [
+              "oldSame",
+              "Không"
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………"
+    },
+    "newName": {
+      "upper": "newName"
+    },
+    "newDay": {
+      "datePart": [
+        "newDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "newMonth": {
+      "datePart": [
+        "newDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "newYear": {
+      "datePart": [
+        "newDate",
+        "year"
+      ],
+      "blank": "………"
+    },
+    "newGender": {
+      "text": "newGender",
+      "blank": "……….."
+    },
+    "newId": {
+      "text": "newId",
+      "blank": "……………………………………………"
+    },
+    "newPhone": {
+      "text": "newPhone",
+      "blank": "……………"
+    },
+    "newEmail": {
+      "text": "newEmail",
+      "blank": "…………………."
+    },
+    "newEthnicity": {
+      "text": "newEthnicity",
+      "blank": "……………."
+    },
+    "newNationality": {
+      "text": "newNationality",
+      "blank": "…………..."
+    },
+    "newPermanentStreet": {
+      "text": "newPermanentStreet",
+      "blank": "……"
+    },
+    "newCurrentStreet": {
+      "join": [
+        {
+          "text": "newPermanentStreet",
+          "when": {
+            "eq": [
+              "newSame",
+              "Có"
+            ]
+          }
+        },
+        {
+          "text": "newCurrentStreet",
+          "when": {
+            "eq": [
+              "newSame",
+              "Không"
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "newPermanentWard": {
+      "text": "newPermanentWard",
+      "blank": "………………………………………………"
+    },
+    "newCurrentWard": {
+      "join": [
+        {
+          "text": "newPermanentWard",
+          "when": {
+            "eq": [
+              "newSame",
+              "Có"
+            ]
+          }
+        },
+        {
+          "text": "newCurrentWard",
+          "when": {
+            "eq": [
+              "newSame",
+              "Không"
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………"
+    },
+    "newPermanentCity": {
+      "text": "newPermanentCity",
+      "blank": "………………………………"
+    },
+    "newCurrentCity": {
+      "join": [
+        {
+          "text": "newPermanentCity",
+          "when": {
+            "eq": [
+              "newSame",
+              "Có"
+            ]
+          }
+        },
+        {
+          "text": "newCurrentCity",
+          "when": {
+            "eq": [
+              "newSame",
+              "Không"
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………"
+    },
+    "headSeq": {
+      "join": [
+        "1"
+      ],
+      "when": {
+        "eq": [
+          "chMembers",
+          "Có"
+        ]
+      }
+    },
+    "headName": {
+      "text": "headName"
+    },
+    "headDate": {
+      "date": "headDate"
+    },
+    "headId": {
+      "text": "headId"
+    },
+    "headGender": {
+      "text": "headGender"
+    },
+    "headNationality": {
+      "text": "headNationality"
+    },
+    "headEthnicity": {
+      "text": "headEthnicity"
+    },
+    "headPermanent": {
+      "join": [
+        {
+          "text": "headPermanent"
+        },
+        {
+          "join": [
+            {
+              "text": "newPermanentStreet"
+            },
+            {
+              "text": "newPermanentWard"
+            },
+            {
+              "text": "newPermanentCity"
+            }
+          ],
+          "separator": ", ",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "chMembers",
+                  "Có"
+                ]
+              },
+              {
+                "eq": [
+                  "chOwner",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "headCurrent": {
+      "join": [
+        {
+          "join": [
+            {
+              "text": "headPermanent",
+              "when": {
+                "eq": [
+                  "headSame",
+                  "Có"
+                ]
+              }
+            },
+            {
+              "text": "headCurrent",
+              "when": {
+                "eq": [
+                  "headSame",
+                  "Không"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "join": [
+            {
+              "text": "newPermanentStreet"
+            },
+            {
+              "text": "newPermanentWard"
+            },
+            {
+              "text": "newPermanentCity"
+            }
+          ],
+          "separator": ", ",
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "eq": [
+                      "chMembers",
+                      "Có"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "chOwner",
+                      "Có"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "newSame",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "text": "newCurrentStreet"
+            },
+            {
+              "text": "newCurrentWard"
+            },
+            {
+              "text": "newCurrentCity"
+            }
+          ],
+          "separator": ", ",
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "eq": [
+                      "chMembers",
+                      "Có"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "chOwner",
+                      "Có"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "newSame",
+                  "Không"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "member{i}Seq": {
+      "index": 1
+    },
+    "member{i}Name": {
+      "text": "member{i}Name"
+    },
+    "member{i}Date": {
+      "date": "member{i}Date"
+    },
+    "member{i}Id": {
+      "text": "member{i}Id"
+    },
+    "member{i}Gender": {
+      "text": "member{i}Gender"
+    },
+    "member{i}Nationality": {
+      "text": "member{i}Nationality"
+    },
+    "member{i}Ethnicity": {
+      "text": "member{i}Ethnicity"
+    },
+    "member{i}Permanent": {
+      "text": "member{i}Permanent"
+    },
+    "member{i}Current": {
+      "join": [
+        {
+          "text": "member{i}Permanent",
+          "when": {
+            "eq": [
+              "member{i}Same",
+              "Có"
+            ]
+          }
+        },
+        {
+          "text": "member{i}Current",
+          "when": {
+            "eq": [
+              "member{i}Same",
+              "Không"
+            ]
+          }
+        }
+      ]
+    },
+    "newCapital": {
+      "join": [
+        {
+          "money": "newCapital"
+        },
+        " đồng (",
+        {
+          "moneyWords": "newCapital"
+        },
+        ")"
+      ],
+      "when": {
+        "filled": "newCapital"
+      }
+    },
+    "capitalDate": {
+      "date": "capitalDate"
+    },
+    "capitalForm": {
+      "text": "capitalForm"
+    },
+    "add{i}Seq": {
+      "index": 0
+    },
+    "add{i}Title": {
+      "text": "add{i}Title"
+    },
+    "add{i}Code": {
+      "text": "add{i}Code"
+    },
+    "add{i}Main": {
+      "tick": {
+        "eq": [
+          "addMain",
+          "{i}"
+        ]
+      },
+      "mark": "X",
+      "blank": " "
+    },
+    "drop{i}Seq": {
+      "index": 0
+    },
+    "drop{i}Title": {
+      "text": "drop{i}Title"
+    },
+    "drop{i}Code": {
+      "text": "drop{i}Code"
+    },
+    "drop{i}Main": {
+      "tick": {
+        "eq": [
+          "dropMain",
+          "{i}"
+        ]
+      },
+      "mark": "X",
+      "blank": " "
+    },
+    "mainSeq": {
+      "join": [
+        "1"
+      ],
+      "when": {
+        "eq": [
+          "mainChange",
+          "Có"
+        ]
+      }
+    },
+    "mainIndustry": {
+      "text": "mainIndustry"
+    },
+    "mainCode": {
+      "text": "mainCode"
+    },
+    "taxOld": {
+      "text": "taxOld"
+    },
+    "taxNew": {
+      "text": "taxNew"
+    },
+    "taxItem": {
+      "join": [
+        " ",
+        {
+          "text": "taxItem"
+        }
+      ],
+      "when": {
+        "filled": "taxItem"
+      },
+      "blank": "….."
+    },
+    "taxItemOld": {
+      "text": "taxItemOld"
+    },
+    "taxItemNew": {
+      "text": "taxItemNew"
+    },
+    "corrections": {
+      "text": "corrections"
+    },
+    "certName": {
+      "upper": "business",
+      "when": {
+        "eq": [
+          "oldCert",
+          "Có"
+        ]
+      }
+    },
+    "certStreet": {
+      "text": "certStreet"
+    },
+    "certWard": {
+      "text": "certWard"
+    },
+    "certCity": {
+      "text": "certCity"
+    },
+    "certPhone": {
+      "text": "certPhone"
+    },
+    "certFax": {
+      "text": "certFax"
+    },
+    "certEmail": {
+      "text": "certEmail"
+    },
+    "certWebsite": {
+      "text": "certWebsite"
+    },
+    "certMainSeq": {
+      "join": [
+        "1"
+      ],
+      "when": {
+        "eq": [
+          "oldCert",
+          "Có"
+        ]
+      }
+    },
+    "certMain": {
+      "text": "certMain"
+    },
+    "certMainCode": {
+      "text": "certMainCode"
+    },
+    "certMainMark": {
+      "tick": {
+        "eq": [
+          "oldCert",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": " "
+    },
+    "trade{i}Seq": {
+      "index": 1
+    },
+    "trade{i}Title": {
+      "text": "trade{i}Title"
+    },
+    "trade{i}Code": {
+      "text": "trade{i}Code"
+    },
+    "certCapital": {
+      "join": [
+        {
+          "money": "certCapital"
+        },
+        " đồng (",
+        {
+          "moneyWords": "certCapital"
+        },
+        ")"
+      ],
+      "when": {
+        "filled": "certCapital"
+      }
+    },
+    "certTaxStreet": {
+      "text": "certTaxStreet",
+      "blank": "………………………………………………………"
+    },
+    "certTaxWard": {
+      "text": "certTaxWard",
+      "blank": "………………………………………………"
+    },
+    "certTaxCity": {
+      "text": "certTaxCity",
+      "blank": "………………………………"
+    },
+    "certTaxPhone": {
+      "text": "certTaxPhone",
+      "blank": "……………"
+    },
+    "certTaxFax": {
+      "text": "certTaxFax",
+      "blank": "…………………….…"
+    },
+    "certTaxEmail": {
+      "text": "certTaxEmail",
+      "blank": "……………………………………………………"
+    },
+    "certWorkers": {
+      "text": "certWorkers",
+      "blank": "…………………………………"
+    },
+    "certFamily": {
+      "tick": {
+        "eq": [
+          "certFounder",
+          "Các thành viên hộ gia đình"
+        ]
+      },
+      "mark": "X",
+      "blank": " "
+    },
+    "certIndividual": {
+      "tick": {
+        "eq": [
+          "certFounder",
+          "Cá nhân"
+        ]
+      },
+      "mark": "X",
+      "blank": " "
+    },
+    "certOwnerSeq": {
+      "join": [
+        "1"
+      ],
+      "when": {
+        "eq": [
+          "certFounder",
+          "Các thành viên hộ gia đình"
+        ]
+      }
+    },
+    "certOwnerName": {
+      "text": "certOwnerName"
+    },
+    "certOwnerDate": {
+      "date": "certOwnerDate"
+    },
+    "certOwnerId": {
+      "text": "certOwnerId"
+    },
+    "certOwnerGender": {
+      "text": "certOwnerGender"
+    },
+    "certOwnerNationality": {
+      "text": "certOwnerNationality"
+    },
+    "certOwnerEthnicity": {
+      "text": "certOwnerEthnicity"
+    },
+    "certOwnerPermanent": {
+      "join": [
+        {
+          "text": "certOwnerPermanent"
+        },
+        {
+          "join": [
+            {
+              "text": "oldPermanentStreet"
+            },
+            {
+              "text": "oldPermanentWard"
+            },
+            {
+              "text": "oldPermanentCity"
+            }
+          ],
+          "separator": ", ",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "certFounder",
+                  "Các thành viên hộ gia đình"
+                ]
+              },
+              {
+                "eq": [
+                  "chOwner",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "certOwnerCurrent": {
+      "join": [
+        {
+          "join": [
+            {
+              "text": "certOwnerPermanent",
+              "when": {
+                "eq": [
+                  "certOwnerSame",
+                  "Có"
+                ]
+              }
+            },
+            {
+              "text": "certOwnerCurrent",
+              "when": {
+                "eq": [
+                  "certOwnerSame",
+                  "Không"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "join": [
+            {
+              "text": "oldPermanentStreet"
+            },
+            {
+              "text": "oldPermanentWard"
+            },
+            {
+              "text": "oldPermanentCity"
+            }
+          ],
+          "separator": ", ",
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "eq": [
+                      "certFounder",
+                      "Các thành viên hộ gia đình"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "chOwner",
+                      "Có"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "oldSame",
+                  "Có"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "text": "oldCurrentStreet"
+            },
+            {
+              "text": "oldCurrentWard"
+            },
+            {
+              "text": "oldCurrentCity"
+            }
+          ],
+          "separator": ", ",
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "eq": [
+                      "certFounder",
+                      "Các thành viên hộ gia đình"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "chOwner",
+                      "Có"
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "oldSame",
+                  "Không"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "relative{i}Seq": {
+      "index": 1
+    },
+    "relative{i}Name": {
+      "text": "relative{i}Name"
+    },
+    "relative{i}Date": {
+      "date": "relative{i}Date"
+    },
+    "relative{i}Id": {
+      "text": "relative{i}Id"
+    },
+    "relative{i}Gender": {
+      "text": "relative{i}Gender"
+    },
+    "relative{i}Nationality": {
+      "text": "relative{i}Nationality"
+    },
+    "relative{i}Ethnicity": {
+      "text": "relative{i}Ethnicity"
+    },
+    "relative{i}Permanent": {
+      "text": "relative{i}Permanent"
+    },
+    "relative{i}Current": {
+      "join": [
+        {
+          "text": "relative{i}Permanent",
+          "when": {
+            "eq": [
+              "relative{i}Same",
+              "Có"
+            ]
+          }
+        },
+        {
+          "text": "relative{i}Current",
+          "when": {
+            "eq": [
+              "relative{i}Same",
+              "Không"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

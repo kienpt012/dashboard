@@ -1,0 +1,493 @@
+{
+  "id": "hp-3",
+  "version": "2025-09-03",
+  "title": "Đơn đề nghị miễn, giảm học phí",
+  "number": "Mẫu đơn",
+  "issuedBy": {
+    "code": "238/2025/NĐ-CP",
+    "annex": "Phụ lục III",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-238-2025-nd-cp-46152.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbR42w9VHhu20wHXmimAK1c0afHp243zYXQAxbos8xPkR1PyuztNZu5_dPNPMLRa1ZtC-RtO8cSu11d69xt7GjNXw~~&file_name=2025_1347+%2b+1348_238-2025-N%c4%90-CP.doc",
+    "date": "2025-09-03"
+  },
+  "validFrom": "2025-09-03",
+  "validTo": null,
+  "files": {
+    "source": "2c06cda39fe8ca0291182a335022dd4a901dd960fc1782bf7b0f12ed1687db2d",
+    "template": "251cc00f18c83ae63eaffcd0fae4b9d16ea765d6c63e6704f41abf07bfaa454a"
+  },
+  "uses": [
+    {
+      "procedure": "1.014333",
+      "title": "Đề nghị miễn, giảm học phí trong cơ sở giáo dục nghề nghiệp và cơ sở giáo dục đại học công lập",
+      "row": "Đơn đề nghị miễn, giảm học phí theo mẫu tại Phụ lục III Nghị định số 238/2025/NĐ-CP"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Học sinh, sinh viên",
+      "card": true,
+      "primary": true,
+      "scope": "birth"
+    }
+  ],
+  "sections": [
+    {
+      "id": "self",
+      "title": "Học sinh, sinh viên",
+      "person": "self",
+      "note": "Chỉ nộp một lần cho cả thời gian học. Người thuộc hộ nghèo, hộ cận nghèo nộp thêm giấy xác nhận vào đầu mỗi học kỳ.",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true,
+          "hint": "Chưa có thẻ căn cước thì ghi số định danh trên giấy khai sinh."
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "birthPlace",
+          "label": "Nơi sinh",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi như trên giấy khai sinh."
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "title": "Việc học và đối tượng hưởng",
+      "fields": [
+        {
+          "key": "className",
+          "label": "Lớp",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "course",
+          "label": "Khóa",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ 2024 - 2028."
+        },
+        {
+          "key": "faculty",
+          "label": "Khoa",
+          "kind": "text",
+          "hint": "Để trống nếu trường không chia khoa."
+        },
+        {
+          "key": "studentCode",
+          "label": "Mã số sinh viên",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "group",
+          "label": "Thuộc đối tượng nào?",
+          "kind": "choice",
+          "choices": [
+            "Người có công, thân nhân người có công",
+            "Người khuyết tật",
+            "Hưởng trợ cấp xã hội hằng tháng, từ 16 đến 22 tuổi, học đại học",
+            "Mồ côi cả cha và mẹ, học trung cấp, cao đẳng",
+            "Hệ cử tuyển",
+            "Dự bị đại học",
+            "Dân tộc thiểu số thuộc hộ nghèo, hộ cận nghèo",
+            "Học ngành Mác - Lênin, Tư tưởng Hồ Chí Minh",
+            "Học sau đại học chuyên ngành y đặc thù",
+            "Dân tộc thiểu số rất ít người ở vùng khó khăn",
+            "Theo chương trình, đề án được miễn học phí",
+            "Tốt nghiệp trung học cơ sở học lên trung cấp",
+            "Học ngành, nghề khó tuyển sinh",
+            "Học ngành, nghề chuyên môn đặc thù",
+            "Học ngành nghệ thuật truyền thống và đặc thù",
+            "Học nhã nhạc, chèo, tuồng, cải lương, múa, xiếc hoặc nghề nặng nhọc, độc hại",
+            "Dân tộc thiểu số thường trú ở thôn, xã đặc biệt khó khăn",
+            "Cha hoặc mẹ hưởng trợ cấp tai nạn lao động, bệnh nghề nghiệp"
+          ],
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người làm đơn ký và ghi rõ họ tên trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi trường",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên trường công lập đang học, ví dụ Trường Đại học Mẫu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày sinh."
+    },
+    {
+      "field": "group",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "group",
+              "Hưởng trợ cấp xã hội hằng tháng, từ 16 đến 22 tuổi, học đại học"
+            ]
+          },
+          {
+            "filled": "selfDate"
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  16,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "selfDate",
+                  16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Đối tượng này áp dụng từ đủ 16 tuổi (khoản 4 Điều 15 Nghị định số 238/2025/NĐ-CP)."
+    }
+  ],
+  "fill": {
+    "decree": {
+      "join": [
+        "238"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "……"
+    },
+    "agency": {
+      "join": [
+        ": ",
+        {
+          "text": "agency"
+        }
+      ],
+      "when": {
+        "filled": "agency"
+      }
+    },
+    "selfName": {
+      "text": "selfName"
+    },
+    "selfId": {
+      "text": "selfId"
+    },
+    "birthPlace": {
+      "text": "birthPlace"
+    },
+    "className": {
+      "text": "className"
+    },
+    "course": {
+      "text": "course"
+    },
+    "faculty": {
+      "text": "faculty"
+    },
+    "selfDate": {
+      "date": "selfDate"
+    },
+    "studentCode": {
+      "text": "studentCode"
+    },
+    "group": {
+      "join": [
+        {
+          "join": [
+            "đối tượng theo Pháp lệnh Ưu đãi người có công với cách mạng, khoản 2 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Người có công, thân nhân người có công"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học sinh, sinh viên là người khuyết tật, khoản 3 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Người khuyết tật"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người học từ 16 tuổi đến 22 tuổi đang học giáo dục đại học văn bằng thứ nhất thuộc đối tượng hưởng trợ cấp xã hội hàng tháng, khoản 4 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Hưởng trợ cấp xã hội hằng tháng, từ 16 đến 22 tuổi, học đại học"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người học trình độ trung cấp, cao đẳng mồ côi cả cha lẫn mẹ, không nơi nương tựa, khoản 4 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Mồ côi cả cha và mẹ, học trung cấp, cao đẳng"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học sinh, sinh viên hệ cử tuyển, khoản 5 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Hệ cử tuyển"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học sinh trường dự bị đại học, khoa dự bị đại học, khoản 6 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Dự bị đại học"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học sinh, sinh viên là người dân tộc thiểu số có cha hoặc mẹ hoặc cả cha và mẹ hoặc ông, bà (trong trường hợp ở với ông, bà) thuộc hộ nghèo hoặc hộ cận nghèo, khoản 7 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Dân tộc thiểu số thuộc hộ nghèo, hộ cận nghèo"
+            ]
+          }
+        },
+        {
+          "join": [
+            "sinh viên học chuyên ngành Mác-Lênin và Tư tưởng Hồ Chí Minh, khoản 8 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Học ngành Mác - Lênin, Tư tưởng Hồ Chí Minh"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học viên sau đại học chuyên ngành tâm thần, giải phẫu bệnh, pháp y, pháp y tâm thần, truyền nhiễm và hồi sức cấp cứu tại cơ sở giáo dục công lập thuộc khối ngành sức khỏe, khoản 9 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Học sau đại học chuyên ngành y đặc thù"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học sinh, sinh viên người dân tộc thiểu số rất ít người ở vùng có điều kiện kinh tế - xã hội khó khăn hoặc đặc biệt khó khăn, khoản 10 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Dân tộc thiểu số rất ít người ở vùng khó khăn"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người học thuộc đối tượng của chương trình, đề án được miễn học phí theo quy định của Chính phủ, Thủ tướng Chính phủ, khoản 11 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Theo chương trình, đề án được miễn học phí"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người tốt nghiệp trung học cơ sở học tiếp lên trình độ trung cấp, khoản 12 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Tốt nghiệp trung học cơ sở học lên trung cấp"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người học trình độ trung cấp, cao đẳng ngành, nghề khó tuyển sinh nhưng xã hội có nhu cầu, khoản 13 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Học ngành, nghề khó tuyển sinh"
+            ]
+          }
+        },
+        {
+          "join": [
+            "người học ngành, nghề chuyên môn đặc thù đáp ứng yêu cầu phát triển kinh tế - xã hội, quốc phòng, an ninh, khoản 14 Điều 15"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Học ngành, nghề chuyên môn đặc thù"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học sinh, sinh viên học ngành nghệ thuật truyền thống và đặc thù, điểm a khoản 1 Điều 16"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Học ngành nghệ thuật truyền thống và đặc thù"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học sinh, sinh viên học chuyên ngành nhã nhạc cung đình, chèo, tuồng, cải lương, múa, xiếc hoặc nghề học nặng nhọc, độc hại, nguy hiểm, điểm b khoản 1 Điều 16"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Học nhã nhạc, chèo, tuồng, cải lương, múa, xiếc hoặc nghề nặng nhọc, độc hại"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học sinh, sinh viên là người dân tộc thiểu số mà bản thân và cha hoặc mẹ có nơi thường trú tại thôn/bản, xã đặc biệt khó khăn, xã khu vực III, điểm c khoản 1 Điều 16"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Dân tộc thiểu số thường trú ở thôn, xã đặc biệt khó khăn"
+            ]
+          }
+        },
+        {
+          "join": [
+            "học sinh, sinh viên có cha hoặc mẹ bị tai nạn lao động hoặc mắc bệnh nghề nghiệp được hưởng trợ cấp thường xuyên, khoản 2 Điều 16"
+          ],
+          "when": {
+            "eq": [
+              "group",
+              "Cha hoặc mẹ hưởng trợ cấp tai nạn lao động, bệnh nghề nghiệp"
+            ]
+          }
+        }
+      ]
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "..."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "..."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "..."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "..."
+    }
+  }
+}

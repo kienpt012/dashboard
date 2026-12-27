@@ -1,0 +1,114 @@
+{
+  "id": "hkd-4",
+  "version": "2025-07-01",
+  "title": "Thông báo về việc chấm dứt hoạt động hộ kinh doanh",
+  "number": "Mẫu số 4",
+  "issuedBy": {
+    "code": "68/2025/TT-BTC",
+    "annex": "Phụ lục II",
+    "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-28-2026-vbhn-tt-btc-470421.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw23wxvFgJvauImYL-7xcf8RDj2NgwqcpciLwWYYwi1b3AdmBLgiTwAmn5f6FgeKLyGrnlq4CNDawVK2r1tvwS1g~~&file_name=2026_507-VBHN_28%2f2026%2fVBHN-TT-BTC.docx",
+    "date": "2025-07-01",
+    "note": "Trích Văn bản hợp nhất số 28/2026/VBHN-TT-BTC ngày 28/8/2026. Thông tư số 121/2026/TT-BTC chỉ sửa Phụ lục I, không sửa mẫu của hộ kinh doanh tại Phụ lục II."
+  },
+  "validFrom": "2025-07-01",
+  "validTo": null,
+  "files": {
+    "source": "042b6b1021b0badadfa1ec09317125acba1028c89fcb3812819796228ea77870",
+    "template": "cec3213fd8e14949878b51c9c79fcfcb0d07b35558299a4babc01f60f31408eb"
+  },
+  "uses": [
+    {
+      "procedure": "1.001266",
+      "title": "Chấm dứt hoạt động hộ kinh doanh",
+      "row": "- Thông báo chấm dứt hoạt động hộ kinh doanh theo Mẫu số 4, Phụ lục II, Thông tư số 68/2025/TT-BTC ngày 01/7/2025 của Bộ trưởng Bộ Tài chính."
+    }
+  ],
+  "people": [],
+  "sections": [
+    {
+      "id": "business",
+      "title": "Hộ kinh doanh",
+      "fields": [
+        {
+          "key": "business",
+          "label": "Tên hộ kinh doanh đang đăng ký",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi như trên giấy chứng nhận. Bản Word tự chuyển thành chữ in hoa."
+        },
+        {
+          "key": "code",
+          "label": "Mã số hộ kinh doanh",
+          "kind": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Chủ hộ ký trực tiếp trên bản in. Người thừa kế ký nếu chủ hộ là cá nhân thành lập đã chết. Đọc kỹ cam kết về nợ và nghĩa vụ thuế trước khi ký.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi cơ quan đăng ký kinh doanh cấp xã",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi tên cơ quan sau dòng chữ in sẵn, ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [],
+  "fill": {
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "……"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "……"
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "…................"
+    },
+    "business": {
+      "upper": "business"
+    },
+    "code": {
+      "text": "code"
+    }
+  }
+}

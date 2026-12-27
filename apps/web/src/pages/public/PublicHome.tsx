@@ -31,6 +31,7 @@ export default function PublicHome() {
   const hasHeader = config?.settings.showHeader ?? true;
   const services = (
     <nav className="pub-services" aria-label="Dịch vụ dành cho người dân">
+      <Link reloadDocument to="/thu-tuc"><FileSearchOutlined /> Tra cứu thủ tục</Link>
       <Link to="/phan-anh"><FormOutlined /> Gửi phản ánh</Link>
       <Link to="/phan-anh?tab=tra-cuu"><FileSearchOutlined /> <span>Tra cứu<span className="pub-service-detail"> phản ánh</span></span></Link>
       <Link to="/phan-anh?tab=cong-khai"><CheckCircleOutlined /> <span>Kết quả<span className="pub-service-detail"> công khai</span></span></Link>

@@ -1,8 +1,8 @@
 import {
-  PanelsTopLeft, ChartNoAxesCombined, ListChecks, Presentation, ClipboardCheck, Files, CalendarRange, CalendarDays, Layers, Target, FilePlus2, FileCheck2, ChartColumn, Database, FolderClosed, Sheet, Cable, MessagesSquare, Globe, MapPinned, Network, Users, ChartSpline, Settings2, History, MessageSquareWarning, UserRound, LayoutGrid
+  PanelsTopLeft, ChartNoAxesCombined, ListChecks, Presentation, ClipboardCheck, Files, CalendarRange, CalendarDays, Layers, Target, FilePlus2, FileCheck2, ChartColumn, Database, FolderClosed, Sheet, Cable, MessagesSquare, Globe, MapPinned, Network, Users, ChartSpline, Settings2, History, MessageSquareWarning, UserRound, LayoutGrid, FileSearch
 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { ADMINS, ALL, APPROVERS, IMPORTERS, LEADERSHIP, SUPERVISORS } from '@/lib/roles';
+import { ADMINS, ALL, APPROVERS, IMPORTERS, LEADERSHIP, SUPERVISORS, WORKING } from '@/lib/roles';
 import type { Role } from '@/types/auth';
 
 export type NavItem = {
@@ -60,6 +60,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { path: '/admin/feedback', label: 'Phản ánh', scopedLabel: 'Phản ánh của phòng', icon: <MessagesSquare size={18} />, roles: ALL, screen: 'ND-01', keywords: 'phan anh kien nghi' },
       { path: '/admin/public-dashboard', label: 'Trang công khai', icon: <Globe size={18} />, roles: ADMINS, screen: 'ND-02', keywords: 'trang cong khai cong thong tin' },
+      { path: '/admin/ra-soat-thu-tuc', label: 'Rà soát thủ tục', icon: <FileSearch size={18} />, roles: WORKING, screen: 'ND-03', keywords: 'ra soat thu tuc hanh chinh to khai khoa mau noi dung phuong bao sai' },
     ],
   },
   {

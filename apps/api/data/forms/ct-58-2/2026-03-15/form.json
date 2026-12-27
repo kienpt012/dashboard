@@ -1,0 +1,447 @@
+{
+  "id": "ct-58-2",
+  "version": "2026-03-15",
+  "title": "Tờ khai xác nhận tình trạng chỗ ở hợp pháp, diện tích nhà ở tối thiểu để đăng ký thường trú, đăng ký tạm trú",
+  "number": "Mẫu số 02",
+  "issuedBy": {
+    "code": "58/2026/NĐ-CP",
+    "annex": "Phụ lục IV",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-58-2026-nd-cp-468975.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwyhuUzO0WlLU9dCmN0xFtkJIls9-Gix-RjIynzlsdrY0sZUmDxAlHRLMS1zLOEfcKATG_TezKQUKjxV7VLugygw~~&file_name=2026_136_58%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-02-13",
+    "note": "Thay thế Mẫu số 02 ban hành kèm theo Nghị định số 154/2024/NĐ-CP theo khoản 12 Điều 4 Nghị định số 58/2026/NĐ-CP."
+  },
+  "validFrom": "2026-03-15",
+  "validTo": null,
+  "files": {
+    "source": "7a6ed0c489a195cbeb04480692660478099d3f8370e13cf2941bd9457d7d9676",
+    "template": "de2b4cc3254f55d17299b09d91688cddd5a5095d90259066b5fce2d74011c94b"
+  },
+  "uses": [
+    {
+      "procedure": "1.013314",
+      "title": "Xác nhận về điều kiện diện tích bình quân nhà ở để đăng ký thường trú vào chỗ ở do thuê, mượn, ở nhờ; nhà ở, đất ở không có tranh chấp quyền sở hữu nhà ở, quyền sử dụng đất ở, không thuộc địa điểm không được đăng ký thường trú mới",
+      "row": "Tờ khai xác nhận tình trạng chỗ ở hợp pháp, diện tích nhà ở tối thiểu để đăng ký thường trú, đăng ký tạm trú (Mẫu số 02 ban hành kèm theo Nghị định số 58/2026/NĐ-CP ngày 13/02/2026 của Chính phủ)"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người đề nghị",
+      "card": true,
+      "addresses": [
+        "selfHome"
+      ],
+      "primary": true,
+      "scope": "passport"
+    }
+  ],
+  "sections": [
+    {
+      "id": "self",
+      "title": "Người đề nghị",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ, chữ đệm và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Nơi thường trú hoặc tạm trú. Chưa đăng ký ở đâu thì ghi nơi ở hiện tại."
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "title": "Nội dung cần xác nhận",
+      "fields": [
+        {
+          "key": "ask",
+          "label": "Đề nghị xác nhận",
+          "kind": "choice",
+          "choices": [
+            "Tình trạng chỗ ở",
+            "Diện tích nhà ở cho người thuê, mượn, ở nhờ",
+            "Cả hai nội dung trên"
+          ],
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "house",
+      "title": "Chỗ ở hợp pháp",
+      "fields": [
+        {
+          "key": "house",
+          "label": "Địa chỉ chỗ ở",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "land",
+          "label": "Diện tích thửa đất (m²)",
+          "kind": "text",
+          "hint": "Nhà chung cư thì để trống."
+        },
+        {
+          "key": "built",
+          "label": "Diện tích xây dựng (m²)",
+          "kind": "text",
+          "hint": "Nhà chung cư thì để trống."
+        },
+        {
+          "key": "floor",
+          "label": "Diện tích sàn (m²)",
+          "kind": "text",
+          "required": true,
+          "hint": "Cộng diện tích các tầng. Chỉ ghi số, ví dụ 85,5."
+        },
+        {
+          "key": "residents",
+          "label": "Số người đang đăng ký thường trú",
+          "kind": "count",
+          "required": true,
+          "allowZero": true,
+          "hint": "Chưa có ai thì ghi 0."
+        },
+        {
+          "key": "left",
+          "label": "Diện tích sàn còn lại để cho thuê, mượn, ở nhờ (m²)",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "in": [
+              "ask",
+              [
+                "Diện tích nhà ở cho người thuê, mượn, ở nhờ",
+                "Cả hai nội dung trên"
+              ]
+            ]
+          },
+          "wide": true,
+          "hint": "Phần được đăng ký thường trú khi cho thuê, mượn, ở nhờ."
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "title": "Tình trạng chỗ ở",
+      "when": {
+        "in": [
+          "ask",
+          [
+            "Tình trạng chỗ ở",
+            "Cả hai nội dung trên"
+          ]
+        ]
+      },
+      "note": "Chọn \"Ổn định, không có tranh chấp\" thì tờ khai ghi thêm là chỗ ở không thuộc địa điểm không được đăng ký thường trú mới, như đất lấn chiếm, đã có quyết định thu hồi hoặc phá dỡ, nằm trong khu vực cấm xây dựng (Điều 23 Luật Cư trú).",
+      "fields": [
+        {
+          "key": "status",
+          "label": "Nhà, đất đang sử dụng",
+          "kind": "choice",
+          "choices": [
+            "Ổn định, không có tranh chấp",
+            "Ghi nội dung khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "statusDetail",
+          "label": "Ghi rõ tình trạng",
+          "kind": "text",
+          "required": {
+            "eq": [
+              "status",
+              "Ghi nội dung khác"
+            ]
+          },
+          "wide": true,
+          "hint": "Ví dụ ở từ năm 1995, đất do cha mẹ để lại."
+        }
+      ]
+    },
+    {
+      "id": "rent",
+      "title": "Cho thuê, mượn, ở nhờ",
+      "when": {
+        "in": [
+          "ask",
+          [
+            "Diện tích nhà ở cho người thuê, mượn, ở nhờ",
+            "Cả hai nội dung trên"
+          ]
+        ]
+      },
+      "note": "Muốn đăng ký thường trú tại chỗ ở thuê, mượn, ở nhờ thì diện tích phải đạt mức tối thiểu do Hội đồng nhân dân tỉnh, thành phố quy định, không thấp hơn 8 m² sàn mỗi người (điểm b khoản 3 Điều 20 Luật Cư trú).",
+      "fields": [
+        {
+          "key": "tenants",
+          "label": "Tổng số người thuê, mượn, ở nhờ",
+          "kind": "count",
+          "required": true
+        },
+        {
+          "key": "tenantArea",
+          "label": "Tổng diện tích cho thuê, mượn, ở nhờ (m²)",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi số, ví dụ 48."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người đề nghị ký và ghi rõ họ tên trên bản in.",
+      "fields": [
+        {
+          "key": "ward",
+          "label": "Kính gửi Ủy ban nhân dân",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi cả chữ xã, phường hoặc đặc khu, ví dụ phường Lái Thiêu."
+        },
+        {
+          "key": "province",
+          "label": "Tỉnh, thành phố",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Thành phố Hồ Chí Minh."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [],
+  "fill": {
+    "province": {
+      "text": "province",
+      "blank": "……."
+    },
+    "office": {
+      "join": [
+        "UBND ",
+        {
+          "upper": "ward"
+        }
+      ],
+      "when": {
+        "filled": "ward"
+      },
+      "blank": "………………"
+    },
+    "agency": {
+      "join": [
+        "Ủy ban nhân dân ",
+        {
+          "text": "ward"
+        }
+      ],
+      "when": {
+        "filled": "ward"
+      },
+      "blank": "……………….."
+    },
+    "wardAgain": {
+      "upper": "ward",
+      "blank": "……."
+    },
+    "signPlace": {
+      "join": [
+        {
+          "text": "signPlace"
+        },
+        ","
+      ],
+      "when": {
+        "filled": "signPlace"
+      },
+      "blank": "…"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "…"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "…"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "……"
+    },
+    "selfName": {
+      "text": "selfName",
+      "blank": "…………………………………………………"
+    },
+    "selfBirthDay": {
+      "datePart": [
+        "selfDate",
+        "day"
+      ],
+      "blank": "..."
+    },
+    "selfBirthMonth": {
+      "datePart": [
+        "selfDate",
+        "month"
+      ],
+      "blank": "..."
+    },
+    "selfBirthYear": {
+      "datePart": [
+        "selfDate",
+        "year"
+      ],
+      "blank": "…………………………………………"
+    },
+    "selfId": {
+      "text": "selfId",
+      "blank": "………………………………………….….……"
+    },
+    "selfHome": {
+      "text": "selfHome",
+      "blank": "………………………………………………………….…"
+    },
+    "house": {
+      "text": "house",
+      "blank": "………………………………………………… …………………………………………………………………………"
+    },
+    "land": {
+      "join": [
+        {
+          "text": "land"
+        },
+        " m²;"
+      ],
+      "when": {
+        "filled": "land"
+      },
+      "blank": "………."
+    },
+    "built": {
+      "join": [
+        {
+          "text": "built"
+        },
+        " m²;"
+      ],
+      "when": {
+        "filled": "built"
+      },
+      "blank": "……"
+    },
+    "floor": {
+      "join": [
+        {
+          "text": "floor"
+        },
+        " m²"
+      ],
+      "when": {
+        "filled": "floor"
+      },
+      "blank": "……...."
+    },
+    "residents": {
+      "text": "residents",
+      "blank": "…………………………………"
+    },
+    "left": {
+      "join": [
+        {
+          "text": "left"
+        },
+        " m²"
+      ],
+      "when": {
+        "filled": "left"
+      },
+      "blank": "………"
+    },
+    "status": {
+      "join": [
+        {
+          "join": [
+            "Nhà ở, đất ở sử dụng ổn định, không có tranh chấp và không thuộc địa điểm không được đăng ký thường trú mới quy định tại Điều 23 Luật Cư trú"
+          ],
+          "when": {
+            "eq": [
+              "status",
+              "Ổn định, không có tranh chấp"
+            ]
+          }
+        },
+        {
+          "text": "statusDetail"
+        }
+      ],
+      "separator": "; ",
+      "when": {
+        "filled": "status"
+      },
+      "blank": "……………………………………………………………………………… …………………………………………………………………………"
+    },
+    "tenants": {
+      "text": "tenants",
+      "blank": "………………………………………"
+    },
+    "tenantArea": {
+      "join": [
+        {
+          "text": "tenantArea"
+        },
+        " m²"
+      ],
+      "when": {
+        "filled": "tenantArea"
+      },
+      "blank": "……………………... ……………………………………………………………………………"
+    }
+  }
+}

@@ -1,0 +1,2356 @@
+{
+  "1.116226": {
+    "short": "Đính chính sổ hồng thuộc thẩm quyền phường",
+    "say": [
+      "Sổ hồng ghi sai tên tôi",
+      "Phường cấp sổ đất nhầm ngày sinh",
+      "Sổ đỏ bị sai số căn cước",
+      "Chỉnh lỗi chính tả trên giấy nhà",
+      "Họ của má trên sổ đất bị thiếu dấu",
+      "Ghi nhầm số thửa xin sửa tại phường",
+      "Sai diện tích trên giấy chủ quyền",
+      "Đính chánh sổ hồng ở Lái Thiêu",
+      "Ngày cấp giấy đất bị ghi nhầm",
+      "Bản gốc sổ có lỗi đánh máy",
+      "Sửa sai thông tin chủ nhà trên sổ mới nhận",
+      "Hồ sơ địa chính đúng mà sổ ghi sai",
+      "Sổ hông in nhầm địa chỉ",
+      "Xin sửa số tờ bản đồ ghi trên sổ"
+    ],
+    "confuse": [
+      {
+        "code": "1.115926",
+        "why": "Thông tin thay đổi sau khi cấp sổ thì đăng ký biến động."
+      },
+      {
+        "code": "1.115915",
+        "why": "Hồ sơ đính chính thuộc thẩm quyền cấp tỉnh có mục riêng."
+      }
+    ]
+  },
+  "1.115939": {
+    "short": "Làm sổ hồng lần đầu cho hộ, cá nhân tại TP.HCM",
+    "say": [
+      "Nhà tôi chưa có sổ hồng",
+      "Muốn hợp thức hóa nhà đất ở Lái Thiêu",
+      "Đất ông bà để lại chưa làm giấy",
+      "Xin sổ đỏ lần đầu ở thành phố",
+      "Làm chủ quyền nhà bên phường",
+      "Mảnh vườn chưa từng có sổ",
+      "Giấy tờ gì để ra sổ hồng mới",
+      "Ba má chưa đăng bộ đất lần nào",
+      "Đất ở lâu năm giờ muốn có sổ",
+      "Đăng ký nhà lẫn đất cùng lúc",
+      "Xin giấy CNQSDĐ cho hộ gia đình",
+      "Nhà chưa có giấy chủ quyền đi đâu làm",
+      "Lần đầu kê khai đất đai ở TP.HCM",
+      "Xin cấp sohong cho nền đất chưa có giấy"
+    ],
+    "confuse": [
+      {
+        "code": "1.115933",
+        "why": "Đã có sổ nhưng thất lạc thì xin cấp lại."
+      },
+      {
+        "code": "1.115927",
+        "why": "Đất đã có sổ, nay chỉ đăng ký căn nhà thì xem mục bổ sung tài sản."
+      }
+    ]
+  },
+  "1.115934": {
+    "short": "Sang tên giao dịch cũ trước 01/08/2024 tại TP.HCM",
+    "say": [
+      "Mua đất năm 2020 chưa sang tên",
+      "Bên bán có sổ nhưng tôi chưa đăng bộ",
+      "Mua nhà từ lâu vẫn tên chủ cũ",
+      "Có giấy mua bán tay trước tháng 8 năm 2024",
+      "Nhận đất có sổ nhiều năm chưa đổi tên",
+      "Sang tên trễ giao dịch hồi 2022",
+      "Bên cho có giấy đất từ trước mà chưa chuyển quyền",
+      "Tôi cầm sổ đỏ bên bán cả chục năm",
+      "Mua đất cũ tại thành phố chưa làm biến động",
+      "Sổ vẫn tên người bán từ năm 2019",
+      "Đất đã chuyển nhượng trước tháng 8 năm 2024",
+      "Làm giấy tờ cho giao dịch đất cũ bị bỏ sót",
+      "Đất có sổ mua hồi xưa mới làm thủ tục",
+      "Chưa sang tên căn nhà mua năm 2023"
+    ],
+    "confuse": [
+      {
+        "code": "1.115924",
+        "why": "Chuyển nhượng thông thường xem đăng ký biến động sang tên."
+      }
+    ]
+  },
+  "1.115933": {
+    "short": "Xin lại sổ hồng bị mất tại TP.HCM",
+    "say": [
+      "Mất sổ hồng phải làm sao",
+      "Nhà tôi bị trộm lấy giấy đất",
+      "Chuyển nhà làm lạc sổ đỏ",
+      "Tìm hoài không thấy giấy chủ quyền căn hộ",
+      "Mất bản gốc sổ nhà đất ở Lái Thiêu",
+      "Cần báo thất lạc giấy chứng nhận đất",
+      "Xin lại GCNQSDĐ đã mất",
+      "Làm mất trang bổ sung sổ hồng",
+      "Má để quên sổ đất trên xe",
+      "Còn bản photo sổ đỏ làm lại được không",
+      "Thất lạc giấy chứng nhận quyền sở hữu nhà",
+      "Báo mất sổ đất có cần về phường",
+      "Sổ hồng bị cháy hết",
+      "Mất sohong ở TP.HCM"
+    ],
+    "confuse": [
+      {
+        "code": "1.115931",
+        "why": "Sổ vẫn còn nhưng bị rách, hỏng thì xem cấp đổi."
+      },
+      {
+        "code": "1.115939",
+        "why": "Đất chưa từng có giấy thì đăng ký lần đầu."
+      }
+    ]
+  },
+  "1.115932": {
+    "short": "Tách hoặc gộp thửa đất tại TP.HCM",
+    "say": [
+      "Chia đất cho con ra sổ riêng",
+      "Hai miếng đất giáp nhau muốn gộp một sổ",
+      "Tách sổ hồng ở Lái Thiêu",
+      "Tách thửa cần bản vẽ gì",
+      "Hợp hai nền thành một lô",
+      "Chia nhỏ đất thổ cư",
+      "Đất chung sổ muốn ra từng cuốn",
+      "Tách một phần đất để bán",
+      "Nhập mấy thửa đất lại được không",
+      "Muốn tách đôi mảnh vườn",
+      "Diện tích tối thiểu để tách đất ở thành phố",
+      "Gộp hai sổ đỏ cùng chủ",
+      "Đất liền kề làm sổ chung",
+      "Tách thữa tại phường"
+    ],
+    "confuse": [
+      {
+        "code": "1.115924",
+        "why": "Chỉ thay chủ sử dụng đất thì xem sang tên, tặng cho hoặc thừa kế."
+      }
+    ]
+  },
+  "1.115931": {
+    "short": "Đổi sổ hồng, sổ đỏ tại TP.HCM",
+    "say": [
+      "Sổ hồng rách mất một góc",
+      "Đổi sổ đỏ sang mẫu mới",
+      "Giấy chủ quyền nhà bị ướt nhòe",
+      "Sổ đất cũ quá đọc không ra",
+      "Chuyển sổ đỏ qua sổ hồng",
+      "Sổ nhà bị mối ăn đổi được không",
+      "Xin đổi GCN đất ở thành phố",
+      "Có sổ cũ muốn thay cuốn khác",
+      "Giấy đất bị mục do ngập nước",
+      "Trang sổ đã mờ dấu",
+      "Đổi sổ hồng ở đâu tại Lái Thiêu",
+      "Sổ chứng nhận đất hư mà còn bản chính",
+      "Làm lại giấy nhà bị hỏng",
+      "Thay sohong nhà tôi bị rách"
+    ],
+    "confuse": [
+      {
+        "code": "1.115933",
+        "why": "Thất lạc bản gốc thì xin cấp lại do bị mất."
+      },
+      {
+        "code": "1.116226",
+        "why": "Lỗi có sẵn khi cấp sổ thuộc diện xem xét đính chính."
+      }
+    ]
+  },
+  "1.115928": {
+    "short": "Đổi quyền nhà đất theo thỏa thuận, bản án tại TP.HCM",
+    "say": [
+      "Ly hôn xong muốn sang sổ nhà",
+      "Nhà tòa chia cho tôi giờ đổi tên sao",
+      "Vợ chồng thỏa thuận chia đất",
+      "Đăng bộ theo quyết định thi hành án",
+      "Các thành viên hộ gia đình chia quyền sử dụng đất",
+      "Cập nhật sổ theo bản án đã thi hành",
+      "Nhận đất sau khi giải quyết tranh chấp",
+      "Nhà thế chấp đã xử lý cần đổi chủ",
+      "Thỏa thuận lại phần nhà của hai vợ chồng",
+      "Hồ sơ đứng tên đất sau ly dị",
+      "Đất tranh chấp đã có quyết định giải quyết",
+      "Nhận nhà từ xử lý nợ xấu",
+      "Sổ đỏ ghi tên hộ giờ thống nhất chia lại",
+      "Sang tên đất theo phán quyết trọng tài"
+    ],
+    "confuse": [
+      {
+        "code": "1.115924",
+        "why": "Tặng cho, chuyển nhượng và thừa kế thông thường thuộc mục sang tên."
+      }
+    ]
+  },
+  "1.115927": {
+    "short": "Ghi nhà và tài sản lên sổ đất đã cấp tại TP.HCM",
+    "say": [
+      "Hoàn công nhà để cập nhật sổ hồng",
+      "Sổ chỉ ghi đất chưa có nhà",
+      "Mới xây xong thêm nhà vào sổ đỏ",
+      "Xin chứng nhận quyền sở hữu nhà trên đất đã có sổ",
+      "Nhà cất thêm tầng đổi thông tin tài sản",
+      "Đã có giấy đất giờ muốn ghi căn nhà",
+      "Cập nhật diện tích xây dựng lên sổ",
+      "Đăng bộ nhà sau khi hoàn công",
+      "Bổ sung tài sản trên đất ở Lái Thiêu",
+      "Cải tạo xong cần chỉnh lý sổ hồng",
+      "Nhà chưa được thể hiện trên giấy đất",
+      "Ghi nhận công trình trên thửa đã có sổ",
+      "Đổi thông tin căn nhà trong GCN",
+      "Xin đăng ký phần nhà mới xây"
+    ],
+    "confuse": [
+      {
+        "code": "1.115939",
+        "why": "Chưa có sổ đất thì xem đăng ký lần đầu."
+      },
+      {
+        "code": "1.013229",
+        "why": "Xin phép sửa nhà là bước khác với cập nhật tài sản đã thay đổi."
+      }
+    ]
+  },
+  "1.115926": {
+    "short": "Cập nhật thông tin chủ đất và quyền sử dụng đất",
+    "say": [
+      "Đổi từ CMND sang CCCD trên sổ đỏ",
+      "Cập nhật số căn cước trong sổ hồng",
+      "Tôi đổi tên rồi cần sửa giấy đất",
+      "Thay địa chỉ thường trú của chủ nhà trên sổ",
+      "Bổ sung thông tin người đứng tên sổ",
+      "Đổi thông tin sau khi làm lại căn cước",
+      "Sổ đất còn số chứng minh cũ",
+      "Thay đổi quyền lối đi qua đất kế bên",
+      "Giảm diện tích đất do bờ sông sạt lở",
+      "Cập nhật hạn chế quyền sử dụng thửa đất",
+      "Tôi mới đổi họ muốn cập nhật sổ nhà",
+      "Chỉnh lý giấy đất sau khi đổi thông tin",
+      "Sửa số định danh trên sohong",
+      "Thửa bên cạnh thay đổi quyền sử dụng lối đi"
+    ],
+    "confuse": [
+      {
+        "code": "1.116226",
+        "why": "Nếu lúc cấp đã ghi sai thì xem đính chính."
+      },
+      {
+        "code": "1.115924",
+        "why": "Nếu đổi sang chủ mới do mua bán thì xem sang tên."
+      }
+    ]
+  },
+  "1.115924": {
+    "short": "Sang tên, tặng cho, thừa kế nhà đất tại TP.HCM",
+    "say": [
+      "Mới mua nhà cần sang tên sổ hồng",
+      "Ba má cho con miếng đất",
+      "Thừa kế nhà của ông ngoại",
+      "Sang tên sổ đỏ từ mẹ sang con",
+      "Làm thủ tục đăng bộ nhà đất",
+      "Tía mất để lại đất cho mấy anh em",
+      "Ký mua bán ở chỗ công chứng xong làm gì",
+      "Đổi chủ sổ hồng căn hộ cũ",
+      "Chuyển nhượng đất tại Lái Thiêu",
+      "Tặng nhà cho cháu ruột",
+      "Nhận di sản là quyền sử dụng đất",
+      "Bên mua muốn đứng tên trên sổ",
+      "Góp vốn bằng đất ở thành phố",
+      "Sang ten nha dat sau khi mua",
+      "Đổi ruộng với hộ bên cạnh",
+      "Làm sao cập nhật sổ sau khi nhận thừa kế"
+    ],
+    "confuse": [
+      {
+        "code": "1.115928",
+        "why": "Chia theo thỏa thuận vợ chồng hoặc bản án có mục biến động riêng."
+      },
+      {
+        "code": "1.115922",
+        "why": "Nhận nhà, đất từ dự án bất động sản có hồ sơ riêng."
+      }
+    ]
+  },
+  "1.115922": {
+    "short": "Làm sổ cho người nhận nhà đất dự án tại TP.HCM",
+    "say": [
+      "Mua căn hộ của chủ đầu tư chưa có sổ",
+      "Đất nền dự án bao giờ ra sổ hồng",
+      "Hồ sơ làm giấy chủ quyền chung cư mới",
+      "Nhận nhà từ dự án cần làm gì",
+      "Người mua tự đi làm sổ căn hộ được không",
+      "Chủ đầu tư bàn giao nhà chưa giao sổ",
+      "Nhà phố trong dự án xin giấy đất",
+      "Cấp sổ đỏ cho người nhận chuyển nhượng đất dự án",
+      "Làm sổ cho căn hộ ở TP.HCM",
+      "Xin giấy nhà sau khi mua của công ty địa ốc",
+      "Tôi nhận nền trong khu dân cư mới",
+      "Đăng ký quyền sở hữu chung cư từ chủ đầu tư",
+      "Căn hộ mới bàn giao muốn ra giấy hồng",
+      "Làm sổ cho lô đất mua trong dự án"
+    ],
+    "confuse": [
+      {
+        "code": "1.115924",
+        "why": "Mua bán nhà riêng giữa các cá nhân thì xem mục sang tên."
+      }
+    ]
+  },
+  "1.116227": {
+    "short": "Thu hồi, cấp lại sổ cấp sai quy định tại phường",
+    "say": [
+      "Kiến nghị thu hồi sổ hồng cấp sai ở phường",
+      "Nhà tôi được cấp giấy đất trái quy định",
+      "Muốn trả lại sổ đỏ cấp nhầm người",
+      "Phường cấp sổ sai đối tượng xử lý sao",
+      "Phát hiện giấy nhà được cấp không hợp lệ",
+      "Đề nghị cấp lại sau khi phường thu hồi sổ",
+      "Tôi thấy việc cấp giấy đất có sai phạm",
+      "Gửi đơn kiến nghị phường thu hồi GCN",
+      "Chủ đất phát hiện cấp sổ không đúng luật",
+      "Hồ sơ hủy sổ cấp sai và làm lại",
+      "Báo sai phạm khi cấp sổ ở Lái Thiêu",
+      "Xin thu hồi giấy chủ quyền cấp không đúng",
+      "Sổ được cấp không đúng thẩm quyền báo ở đâu",
+      "Cần nộp bản gốc sổ cấp sai cho phường không"
+    ],
+    "confuse": [
+      {
+        "code": "1.116226",
+        "why": "Sai thông tin cần đính chính khác với kiến nghị thu hồi sổ cấp trái quy định."
+      },
+      {
+        "code": "1.115916",
+        "why": "Thu hồi thuộc thẩm quyền cấp tỉnh xem mục của Thành phố."
+      }
+    ]
+  },
+  "1.115915": {
+    "short": "Đính chính sổ nhà đất cấp thành phố tại TP.HCM",
+    "say": [
+      "Thành phố cấp sổ hồng sai thông tin",
+      "Đính chính giấy đất ở cấp tỉnh",
+      "Sau khi đăng bộ ở chi nhánh thấy sai tên",
+      "Sửa lỗi sổ hồng do bên đăng ký đất đai ghi nhầm",
+      "Nhầm số giấy tờ trên sổ cấp thành phố",
+      "Sổ bị sai sau khi làm biến động ở TP.HCM",
+      "Công ty muốn sửa tên ghi sai trên giấy đất",
+      "Ghi nhầm địa chỉ trên GCN cấp tỉnh",
+      "Chỉnh sai sót sổ nhà tại Văn phòng đăng ký đất đai",
+      "Đính chính sổ đỏ sau sang tên tại thành phố",
+      "Xin sửa sổ do cơ quan cấp tỉnh cấp",
+      "Ghi sai tên tổ chức đứng sổ",
+      "Lỗi đánh máy trên giấy đất do thành phố cấp",
+      "Nơi nhận đính chính cấp tỉnh ở TP.HCM"
+    ],
+    "confuse": [
+      {
+        "code": "1.116226",
+        "why": "Đính chính thuộc thẩm quyền UBND cấp xã có hồ sơ riêng."
+      }
+    ]
+  },
+  "1.013978": {
+    "short": "Đăng ký nhà đất và xin sổ lần đầu cho hộ, cá nhân",
+    "say": [
+      "Xin làm sổ đỏ",
+      "Làm sổ hồng cho đất chưa có giấy tờ",
+      "Nhà chưa được cấp giấy chứng nhận",
+      "Ba tôi muốn đứng tên đất lần đầu",
+      "Đăng ký quyền sử dụng đất hộ gia đình",
+      "Có đất mà chưa có sổ",
+      "Tôi muốn khai nhà đất lần đầu",
+      "Làm giấy tờ chính chủ cho nhà ở lâu năm",
+      "Cần ra sổ lần đầu cho đất vườn",
+      "Hợp thức hóa quyền sử dụng đất",
+      "Cách xin giấy chủ quyền nhà ở",
+      "Cấp GCN lần đầu cho cá nhân",
+      "Mới đi kê khai đất cần làm sao",
+      "Hộ gia đình làm sổ đất ở đâu"
+    ],
+    "confuse": [
+      {
+        "code": "1.115939",
+        "why": "TP.HCM có hồ sơ riêng cho hộ gia đình, cá nhân xin cấp sổ lần đầu."
+      },
+      {
+        "code": "1.012786",
+        "why": "Từng được cấp sổ rồi mới mất thì xin cấp lại."
+      }
+    ]
+  },
+  "1.013833": {
+    "short": "Cập nhật tên, thông tin chủ đất hoặc thửa đất",
+    "say": [
+      "Đổi CCCD trên sổ hồng",
+      "Thay số CMND cũ trong giấy đất",
+      "Cập nhật họ tên mới trên sổ đỏ",
+      "Thay đổi địa chỉ người sử dụng đất",
+      "Sổ đất còn tên trước khi đổi họ",
+      "Chỉnh lý số hiệu thửa đất",
+      "Chuyển địa chỉ muốn sửa giấy nhà",
+      "Sổ hồng cập nhật địa chỉ sau sáp nhập",
+      "Đổi thông tin cá nhân ghi trên GCN",
+      "Thay đổi hạn chế đối với quyền sử dụng đất",
+      "Cập nhật quyền đối với thửa đất liền kề",
+      "Sổ đỏ đổi số chứng minh qua căn cước",
+      "Diện tích thay đổi do sạt lở tự nhiên",
+      "Sửa thông tin người đứng tên sau cải chính hộ tịch"
+    ],
+    "confuse": [
+      {
+        "code": "1.012790",
+        "why": "Nếu đã ghi nhầm từ lúc cấp thì xem đính chính."
+      },
+      {
+        "code": "1.013831",
+        "why": "Sang tên cho người khác do mua bán thuộc mục chuyển nhượng."
+      }
+    ]
+  },
+  "1.013831": {
+    "short": "Đăng bộ khi chuyển nhượng, cho tặng, thừa kế nhà đất",
+    "say": [
+      "Sang tên sổ đỏ",
+      "Ba để lại nhà giờ con muốn đứng tên",
+      "Mua bán đất xong làm gì tiếp",
+      "Công chứng cho tặng nhà xong qua đâu",
+      "Chuyển quyền sử dụng đất cho em ruột",
+      "Chồng mất tôi nhận thừa kế phần đất",
+      "Xin sang sổ đất cho con gái",
+      "Đăng ký biến động sau mua nhà",
+      "Nhận đất ông bà cho",
+      "Làm giấy tờ thừa kế nhà đất",
+      "Đổi tên trong sổ hồng khi mua lại nhà",
+      "Góp vốn quyền sở hữu căn nhà",
+      "Đăng bộ sổ sau khi ký hợp đồng",
+      "Tặng cho con quyền sử dụng đất"
+    ],
+    "confuse": [
+      {
+        "code": "1.115924",
+        "why": "TP.HCM có mục sang tên tại Chi nhánh đăng ký đất đai."
+      },
+      {
+        "code": "1.012784",
+        "why": "Muốn chia một thửa thành nhiều thửa thì xem tách thửa."
+      }
+    ]
+  },
+  "1.012818": {
+    "short": "Thu hồi sổ nhà đất cấp lần đầu trái quy định",
+    "say": [
+      "Lần đầu cấp sổ đã sai quy định",
+      "Nhận sổ đất lần đầu thấy cấp sai người",
+      "Đề nghị thu hồi giấy đất cấp lần đầu",
+      "Chủ nhà phát hiện cấp sổ ban đầu không đúng luật",
+      "Xin làm lại sổ sau thu hồi lần cấp đầu",
+      "Phát hiện sai phạm từ lúc làm giấy đầu tiên",
+      "Phản ánh sổ đỏ cấp lần đầu trái luật",
+      "Thu hồi GCN cấp lần đầu sai đối tượng",
+      "Hồ sơ kiến nghị việc cấp sổ ban đầu",
+      "Sổ đầu tiên bị cấp sai phải nộp cho ai",
+      "Tự phát hiện giấy đất lần đầu cấp không hợp lệ",
+      "Xem xét lại quyết định cấp sổ lần đầu",
+      "Sổ cấp ban đầu sai thẩm quyền",
+      "Giấy nhà cấp lần đầu không đúng quy định thì sao"
+    ],
+    "confuse": [
+      {
+        "code": "1.012796",
+        "why": "Lỗi ghi chép trên sổ lần đầu có thủ tục đính chính."
+      },
+      {
+        "code": "1.116227",
+        "why": "TP.HCM có nhánh thu hồi và cấp lại do cấp sai thuộc thẩm quyền cấp xã."
+      }
+    ]
+  },
+  "1.012796": {
+    "short": "Sửa lỗi trên sổ nhà đất cấp lần đầu",
+    "say": [
+      "Sổ đỏ cấp lần đầu bị sai tên",
+      "Sổ mới ra đã ghi lộn họ",
+      "Nhận giấy đất lần đầu sai ngày sinh",
+      "Số thửa sai ngay lần cấp sổ đầu",
+      "Xin đính chính GCN lần đầu",
+      "Phường làm sổ mới mà thiếu tên",
+      "Địa chỉ trên sổ đất lần đầu bị nhầm",
+      "Giấy nhà vừa cấp đánh máy sai",
+      "Mới có sổ hồng lần đầu cần chỉnh lỗi",
+      "Sai số CCCD trên giấy đất mới làm",
+      "Sổ cấp lần đầu không khớp hồ sơ",
+      "Sửa thông tin in sai khi đăng ký lần đầu",
+      "Phát hiện sai diện tích trên sổ đầu tiên",
+      "Lần đầu làm sổ mà sai tên vợ"
+    ],
+    "confuse": [
+      {
+        "code": "1.012790",
+        "why": "Nếu sổ đã đăng ký biến động thì xem thủ tục đính chính tương ứng."
+      },
+      {
+        "code": "1.115926",
+        "why": "Chủ đất mới đổi thông tin sau khi cấp thì đăng ký biến động."
+      }
+    ]
+  },
+  "1.012790": {
+    "short": "Sửa sai sót trên giấy chứng nhận nhà đất",
+    "say": [
+      "Đính chính sổ đỏ",
+      "Sang tên xong sổ ghi sai tên",
+      "Sổ hồng có lỗi đánh máy",
+      "Giấy tờ đất sai ngày tháng năm sinh",
+      "Sửa sai tên chủ đất",
+      "Số giấy tờ tùy thân trên sổ in nhầm",
+      "Thông tin sổ nhà ghi không đúng",
+      "Sổ hồng thiếu chữ đệm",
+      "Làm sao sửa lỗi diện tích trên sổ đất",
+      "Đổi sổ xong phát hiện sai sót",
+      "Sai địa chỉ thửa đất trên giấy chứng nhận",
+      "Ghi lộn số bản đồ trên sổ đỏ",
+      "Sổ đỏ có tên bị sai dấu",
+      "Đính chinh GCN sau biến động"
+    ],
+    "confuse": [
+      {
+        "code": "1.012796",
+        "why": "Sổ cấp lần đầu có hồ sơ đính chính riêng."
+      },
+      {
+        "code": "1.013833",
+        "why": "Thông tin chủ đất mới thay đổi thì đăng ký biến động."
+      }
+    ]
+  },
+  "1.012786": {
+    "short": "Làm lại giấy chứng nhận nhà đất bị thất lạc",
+    "say": [
+      "Mất sổ đỏ",
+      "Làm lại sổ hồng bị mất",
+      "Thất lạc trang bổ sung giấy đất",
+      "Tôi chỉ còn ảnh chụp sổ hồng",
+      "Làm rơi giấy chứng nhận quyền sử dụng đất",
+      "Lạc sổ nhà xin lại ở đâu",
+      "Sổ đỏ không tìm thấy bản chính",
+      "Mất giấy quyền sở hữu căn hộ",
+      "Lỡ đánh mất sổ đất của ba",
+      "Làm lại sổ nhà sau hỏa hoạn",
+      "Bị mất cắp GCN nhà đất",
+      "Hồ sơ xin cấp lại giấy đất do mất",
+      "Có phải niêm yết khi mất sổ hồng",
+      "Xin lại sổ vì thất lạc"
+    ],
+    "confuse": [
+      {
+        "code": "1.115933",
+        "why": "TP.HCM có hồ sơ cấp lại do mất tại Chi nhánh đăng ký đất đai."
+      },
+      {
+        "code": "1.012783",
+        "why": "Giấy còn nhưng hư hỏng thì xem cấp đổi."
+      }
+    ]
+  },
+  "1.012784": {
+    "short": "Chia thửa đất hoặc nhập các thửa liền nhau",
+    "say": [
+      "Tách thửa",
+      "Nhập thửa đất",
+      "Tách sổ đỏ",
+      "Gộp đất làm một sổ hồng",
+      "Chia thửa đất cho anh em",
+      "Xin phân đôi lô đất",
+      "Ghép hai miếng đất liền nhau",
+      "Tách nền đất ra sổ riêng",
+      "Xin hợp thửa để xây nhà",
+      "Muốn bán nửa thửa đất",
+      "Đo vẽ tách đất cần gì",
+      "Một sổ chung chia thành hai sổ được không",
+      "Gom ba thửa đất vào một",
+      "Điều kiện tách đất thổ cư"
+    ],
+    "confuse": [
+      {
+        "code": "1.115932",
+        "why": "Xem thêm hồ sơ tách, hợp thửa riêng của TP.HCM."
+      },
+      {
+        "code": "1.013831",
+        "why": "Thay người đứng tên mà giữ nguyên thửa xem mục chuyển quyền."
+      }
+    ]
+  },
+  "1.012783": {
+    "short": "Đổi giấy chứng nhận nhà đất đã cấp",
+    "say": [
+      "Đổi sổ đỏ cũ",
+      "Sổ hồng bị hư",
+      "Giấy đất loang mực do ngấm nước",
+      "Thay giấy chứng nhận nhà đất cũ",
+      "Sổ đỏ rách trang",
+      "Muốn đổi bìa đỏ sang bìa hồng",
+      "Sổ nhà bong gáy làm lại sao",
+      "Nhà có sổ giấy cũ đổi được chưa",
+      "Đổi giấy chứng nhận đất qua mẫu hiện nay",
+      "Thay sổ đất bị nhòe chữ",
+      "Sổ mục còn giữ được bản chính",
+      "Sổ hồng cũ bị hỏng cần hồ sơ gì",
+      "Chuyển sang mẫu sổ đất mới",
+      "Đổi giấy đất bị ố"
+    ],
+    "confuse": [
+      {
+        "code": "1.115931",
+        "why": "TP.HCM có thủ tục cấp đổi riêng."
+      },
+      {
+        "code": "1.012786",
+        "why": "Mất hẳn bản gốc thì xem cấp lại sổ."
+      }
+    ]
+  },
+  "1.116623": {
+    "short": "Cấp sổ cả thửa có đất tăng thêm theo điểm b, c",
+    "say": [
+      "Đất thực tế rộng hơn sổ xin cấp cả thửa",
+      "Nhà có đất dư so với sổ hồng",
+      "Đăng ký diện tích tăng thêm tại phường",
+      "Làm giấy đất theo điểm b khoản 2 Điều 24",
+      "Muốn hợp thức phần đất dôi ra",
+      "Xin sổ cho cả phần tăng thêm",
+      "Có sơ đồ đo lại đất tăng diện tích",
+      "Phần đất tăng theo điểm c nộp đâu",
+      "Ghi nhận diện tích lớn hơn giấy đất",
+      "Đất sử dụng thêm cần chứng minh gì",
+      "Xin cấp sổ đủ diện tích đang dùng",
+      "Hồ sơ tăng diện tích đất ở Lái Thiêu",
+      "Mẫu 18 kê phần đất dôi thêm",
+      "Thửa thực tế lớn hơn trên giấy"
+    ],
+    "confuse": [
+      {
+        "code": "1.116622",
+        "why": "Phần tăng do nhận chuyển quyền thuộc điểm a có thủ tục cấp tỉnh."
+      }
+    ]
+  },
+  "1.116225": {
+    "short": "Dùng đất kết hợp nhiều mục đích tại TP.HCM",
+    "say": [
+      "Dùng đất vườn kết hợp kinh doanh",
+      "Một thửa dùng vào nhiều việc",
+      "Xin duyệt phương án sử dụng đất hỗn hợp",
+      "Đất nông nghiệp làm thêm dịch vụ được không",
+      "Gia hạn phương án kết hợp sử dụng đất",
+      "Giữ mục đích cũ và làm thêm du lịch",
+      "Hồ sơ kết hợp đa mục đích ở phường",
+      "Kinh doanh thêm trên phần đất đang trồng cây",
+      "Cần trình phương án dùng đất kết hợp cho ai",
+      "Sắp hết hạn cho dùng đất đa mục đích",
+      "Làm dịch vụ xen trên đất nông nghiệp",
+      "Nộp phương án kết hợp tại Lái Thiêu",
+      "Tiếp tục kinh doanh kết hợp trên đất vườn",
+      "Xin phép dùng đất vào mục đích phụ"
+    ],
+    "confuse": [
+      {
+        "code": "1.116222",
+        "why": "Muốn chuyển hẳn mục đích sử dụng đất xem mục chuyển mục đích."
+      }
+    ]
+  },
+  "1.116224": {
+    "short": "Gia hạn đất ngoài diện chấp thuận chủ trương đầu tư",
+    "say": [
+      "Đất thuê của tôi gần hết hạn",
+      "Gia hạn quyền sử dụng đất tại phường",
+      "Sổ đất có thời hạn sắp hết",
+      "Đất không cần xin chủ trương đầu tư muốn dùng tiếp",
+      "Nộp đơn kéo dài hạn sử dụng thửa đất",
+      "Hết thời hạn thuê đất nhà nước thì sao",
+      "Đất ngoài dự án cần gia hạn ở đâu",
+      "Còn ít tháng hết hạn đất cần chuẩn bị gì",
+      "Muốn xin thêm thời gian sử dụng đất",
+      "Xin gia hạn đất không thuộc diện duyệt chủ trương",
+      "Lỡ trễ hạn sử dụng đất",
+      "Hỏi phường về thời hạn ghi trong sổ",
+      "Xin tiếp tục dùng thửa đất hết kỳ",
+      "Kéo dài thời gian thuê đất tại TP.HCM"
+    ],
+    "confuse": [
+      {
+        "code": "1.115937",
+        "why": "Tiếp tục sử dụng đất nông nghiệp của cá nhân có mục xác nhận riêng."
+      }
+    ]
+  },
+  "1.116223": {
+    "short": "Sửa quyết định giao, thuê hoặc chuyển mục đích đất",
+    "say": [
+      "Điều chỉnh quyết định giao đất ở phường",
+      "Quyết định cho thuê đất bị sai",
+      "Muốn sửa văn bản cho lên thổ cư",
+      "Giao đất thực tế khác với quyết định",
+      "Chỉnh lại diện tích trong quyết định thuê đất",
+      "Phường duyệt chuyển mục đích nhầm số thửa",
+      "Xin đổi nội dung quyết định giao đất",
+      "Hồ sơ sửa quyết định chuyển đất tại TP.HCM",
+      "Sai vị trí đất trong văn bản cho thuê",
+      "Đã có quyết định chuyển đất cần điều chỉnh",
+      "Cá nhân xin sửa quyết định thuê đất",
+      "Đổi căn cứ giao đất thì sửa giấy nào",
+      "Ghi nhầm ranh trên quyết định giao đất",
+      "Phường có nhận chỉnh quyết định đất không"
+    ],
+    "confuse": [
+      {
+        "code": "1.116222",
+        "why": "Nếu chưa có quyết định và muốn xin chuyển mục đích thì chọn thủ tục chuyển đất."
+      }
+    ]
+  },
+  "1.116222": {
+    "short": "Chuyển mục đích, hình thức hoặc hạn dùng đất ở TP.HCM",
+    "say": [
+      "Lên thổ cư ở Lái Thiêu",
+      "Đất trồng cây lâu năm muốn chuyển sang đất ở",
+      "Xin chuyển đất vườn để xây nhà",
+      "Đổi mục đích sử dụng đất tại phường",
+      "Chuyển một phần đất nông nghiệp lên thổ cư",
+      "Nền đất chưa thổ cư xin đổi loại đất",
+      "Đất CLN sang ODT làm ở đâu",
+      "Đổi hình thức thuê đất tại thành phố",
+      "Điều chỉnh thời hạn sử dụng đất dự án",
+      "Xin chuyển từ đất sản xuất qua đất ở",
+      "Làm đơn xin lên đất ở",
+      "Gia hạn đất cho dự án đầu tư",
+      "Chuyển đất lúa thành đất ở có được không",
+      "Xin phep len tho cu"
+    ],
+    "confuse": [
+      {
+        "code": "1.115930",
+        "why": "Chuyển mục đích không phải xin phép có thủ tục đăng ký biến động riêng."
+      },
+      {
+        "code": "1.116225",
+        "why": "Giữ mục đích chính và thêm hoạt động khác xem phương án kết hợp."
+      }
+    ]
+  },
+  "1.116221": {
+    "short": "Xin giao hoặc thuê đất tại phường ở TP.HCM",
+    "say": [
+      "Xin Nhà nước cho thuê đất",
+      "Hồ sơ giao đất không đấu giá",
+      "Đề nghị phường giao đất cho cá nhân",
+      "Muốn thuê đất kèm thuê rừng",
+      "Đã trúng thầu dự án nay xin giao đất",
+      "Nhận đất và rừng cùng lúc",
+      "Thủ tục thuê đất không qua đấu thầu",
+      "Đất dự án xin giao ở Lái Thiêu",
+      "Xin giao đất kèm khu biển",
+      "Lập đơn thuê đất do Nhà nước quản lý",
+      "Được chọn làm nhà đầu tư xin đất ở đâu",
+      "Phường nhận hồ sơ giao đất nào",
+      "Nộp đơn thuê đất tại TP.HCM",
+      "Đề nghị giao đất không đấu thầu"
+    ],
+    "confuse": [
+      {
+        "code": "1.115938",
+        "why": "Cá nhân thuộc diện chính sách xin giao đất ở có mục riêng."
+      }
+    ]
+  },
+  "1.115940": {
+    "short": "Hiến đất làm đường hoặc cho cộng đồng tại TP.HCM",
+    "say": [
+      "Hiến đất mở hẻm",
+      "Gia đình cho đất làm đường",
+      "Cắt một phần sân để mở rộng đường",
+      "Tặng đất cho Nhà nước",
+      "Chỉnh lại sổ hồng sau khi hiến đất",
+      "Tổ dân phố vận động cho đất công cộng",
+      "Nhường đất mở lối đi chung",
+      "Tôi muốn hiến đất cho khu phố",
+      "Làm biên bản họp hiến đất",
+      "Giao lại một phần đất để làm đường giao thông",
+      "Thủ tục tặng đất cho cộng đồng ở phường",
+      "Nhà có sổ muốn hiến đất",
+      "Xin đo lại phần còn lại sau hiến đường",
+      "Hồ sơ hiến đất tại Lái Thiêu"
+    ],
+    "confuse": [
+      {
+        "code": "1.115924",
+        "why": "Tặng cho người thân thì làm thủ tục chuyển quyền giữa cá nhân."
+      }
+    ]
+  },
+  "1.115938": {
+    "short": "Giao đất ở có thu tiền không đấu giá tại TP.HCM",
+    "say": [
+      "Công chức chưa được giao đất ở",
+      "Xin đất ở có đóng tiền không đấu giá",
+      "Viên chức chưa có nhà xin đất ở đâu",
+      "Quân nhân chuyên nghiệp xin giao đất ở",
+      "Cán bộ muốn đăng ký suất đất ở",
+      "Công an chưa được bố trí đất",
+      "Người làm cơ yếu xin đất ở được không",
+      "Phường có đợt giao đất ở cho cá nhân không",
+      "Xin đất làm nhà theo diện hưởng lương ngân sách",
+      "Giáo viên vùng biên muốn xin đất ở",
+      "Đề nghị xét giao nền có thu tiền",
+      "Điều kiện được nhận đất ở không đấu thầu",
+      "Sĩ quan tại ngũ xin cấp đất làm nhà",
+      "Thông báo nhận đơn giao đất ở tại TP.HCM"
+    ],
+    "confuse": [
+      {
+        "code": "1.116221",
+        "why": "Hồ sơ giao, thuê đất cho dự án xem mục giao đất thông thường."
+      }
+    ]
+  },
+  "1.115936": {
+    "short": "Làm sổ phần còn lại khi đã có sổ đất ở trước 7/2004",
+    "say": [
+      "Sổ cũ chỉ ghi phần đất ở",
+      "Thửa đất còn một phần chưa có giấy",
+      "Cấp sổ nốt phần vườn sau nhà",
+      "Sổ trước tháng 7 năm 2004 chưa ghi hết đất",
+      "Nhà có sổ từ năm 2000 còn đất phía sau",
+      "Đăng ký diện tích còn lại ở phường",
+      "Đã có sổ thổ cư một phần từ trước 2004",
+      "Bổ sung phần đất chưa cấp chung thửa",
+      "Đất ở có giấy cũ còn vườn chưa có sổ",
+      "Muốn làm đủ giấy cho miếng đất có sổ một phần",
+      "Sổ đỏ cũ mới công nhận một phần đất ở",
+      "Xin chứng nhận nốt đất cùng thửa tại thành phố",
+      "Mẫu 18 cho phần đất còn thiếu trên sổ",
+      "Gia đình chưa được cấp sổ hết thửa từ năm 2001"
+    ],
+    "confuse": [
+      {
+        "code": "1.115908",
+        "why": "Xác định diện tích đất ở theo điểm d có hồ sơ riêng."
+      }
+    ]
+  },
+  "1.115909": {
+    "short": "Cấp sổ sau dồn điền đổi thửa duyệt trước 8/2024",
+    "say": [
+      "Đổi ruộng theo phương án cũ chưa có sổ mới",
+      "Đất dồn điền muốn làm giấy",
+      "Xin sổ sau đổi thửa đồng loạt",
+      "Đã nhận lại ruộng theo phương án năm 2023",
+      "Mất sổ cũ sau dồn điền",
+      "Làm giấy cho ruộng đã gom thửa",
+      "Đổi đất nông nghiệp theo phương án phê duyệt",
+      "Dồn điền đổi thửa trước tháng 8 năm 2024",
+      "Có biên bản nhận ruộng xin sổ thế nào",
+      "Phường nhận hồ sơ cấp giấy sau dồn ruộng không",
+      "Đổi xong ruộng mà sổ vẫn ghi thửa cũ",
+      "Ruộng mới chưa có giấy chứng nhận",
+      "Xin cấp GCN sau dồn đổi đất ruộng",
+      "Hộ đã đổi ruộng theo chủ trương cần giấy gì"
+    ],
+    "confuse": [
+      {
+        "code": "1.115924",
+        "why": "Đổi đất nông nghiệp ngoài phương án dồn điền xem mục đăng ký biến động."
+      }
+    ]
+  },
+  "1.115908": {
+    "short": "Xác định đất ở theo điểm d, khoản 2, Điều 20 NĐ 49/2026",
+    "say": [
+      "Nhà tôi có bao nhiêu mét đất ở",
+      "Xin xác định phần thổ cư tại phường",
+      "Tính diện tích đất ở theo nghị định 49",
+      "Xác định đất ở theo điểm d Điều 20",
+      "Đất vườn xen nhà cần biết diện tích ở",
+      "Công nhận phần đất ở trong thửa",
+      "Hỏi cách tính số mét vuông thổ cư",
+      "Nộp mẫu 18 xác định đất ở",
+      "Diện tích đất ở chưa rõ trên giấy",
+      "Xin phường xác định đất ở theo quy định năm 2026",
+      "Nhà đất lẫn vườn phần nào là đất ở",
+      "Hồ sơ tính lại thổ cư ở TP.HCM",
+      "Đề nghị xác định diện tích theo khoản 2 Điều 20",
+      "Muốn biết phần đất ở được công nhận"
+    ],
+    "confuse": [
+      {
+        "code": "1.116222",
+        "why": "Muốn chuyển đất khác thành đất ở thì xem chuyển mục đích."
+      }
+    ]
+  },
+  "1.115907": {
+    "short": "Góp đất, sắp xếp lại đất để làm dự án",
+    "say": [
+      "Nhiều hộ cùng góp đất làm dự án",
+      "Xin phê duyệt phương án góp quyền sử dụng đất",
+      "Điều chỉnh lại ranh đất khi cùng đầu tư",
+      "Gom đất trong khu dự án",
+      "Chủ đất chung tay góp đất đầu tư",
+      "Nộp phương án điều chỉnh lại đất cho phường",
+      "Sắp xếp các thửa để thực hiện dự án",
+      "Hồ sơ góp đất theo Điều 219",
+      "Thỏa thuận cùng góp đất xây dựng dự án",
+      "Ai duyệt phương án góp đất ở Lái Thiêu",
+      "Góp quyền sử dụng nhiều thửa để đầu tư",
+      "Điều chỉnh lại đất đai của các hộ trong dự án",
+      "Có đất trong dự án muốn góp chung",
+      "Lập phương án góp đất và chia lại thửa"
+    ],
+    "confuse": [
+      {
+        "code": "1.115924",
+        "why": "Góp vốn bằng quyền sử dụng đất thông thường xem mục đăng ký biến động."
+      }
+    ]
+  },
+  "1.115906": {
+    "short": "Cấp sổ cả thửa theo khoản 4 Điều 24 NĐ 101/2024",
+    "say": [
+      "Làm sổ theo khoản 4 Điều 24",
+      "Xin sổ cho toàn bộ diện tích theo nghị định 101",
+      "Đất có phần chưa cấp theo nghị định 49",
+      "Cần trích đo để cấp sổ cả thửa",
+      "Phần có sổ và chưa có sổ chung một thửa",
+      "Xác nhận sử dụng ổn định theo phần đã có giấy",
+      "Đề nghị phường cấp giấy toàn bộ thửa",
+      "Mẫu 18 trường hợp khoản 4",
+      "Đất có giấy một phần muốn làm chung sổ",
+      "Xin giấy cả diện tích sau chỉnh lý đo đạc",
+      "Hỏi phần bổ sung ở khoản 6 Điều 12 nghị định 49",
+      "Hồ sơ cấp sổ theo khoản 4 nghị định 101",
+      "Cần phiếu đo đạc cho phần chưa cấp sổ không",
+      "Làm GCN cho toàn thửa tại TP.HCM"
+    ],
+    "confuse": [
+      {
+        "code": "1.116623",
+        "why": "Trường hợp diện tích tăng thuộc điểm b, c khoản 2 dùng hồ sơ riêng."
+      }
+    ]
+  },
+  "1.115150": {
+    "short": "Mua, thuê mua, thuê nhà xã hội dự án ngoài vốn công",
+    "say": [
+      "Đăng ký mua nhà ở xã hội",
+      "Vợ chồng công nhân muốn mua căn hộ giá rẻ",
+      "Hồ sơ mua NOXH nộp cho chủ đầu tư",
+      "Thuê mua nhà ở xã hội của doanh nghiệp",
+      "Người thu nhập thấp đăng ký chung cư xã hội",
+      "Mua nha o xh",
+      "Dự án nhà xã hội đang mở bán đăng ký sao",
+      "Cần điều kiện gì để mua căn hộ xã hội",
+      "Muốn thuê nhà xã hội do doanh nghiệp xây",
+      "Xin suất mua chung cư cho người thu nhập thấp",
+      "Tìm nơi nộp hồ sơ dự án NOXH",
+      "Đăng ký căn hộ xã hội ngoài vốn ngân sách",
+      "Cách xét mua nhà ở xã hội tại thành phố",
+      "Hộ chưa có nhà muốn mua căn hộ xã hội"
+    ],
+    "confuse": [
+      {
+        "code": "1.014632",
+        "why": "Nếu cần xác nhận điều kiện nhà ở, thu nhập, xem mục xác nhận."
+      },
+      {
+        "code": "1.012896",
+        "why": "Nhà ở xã hội vốn đầu tư công có thủ tục thuê riêng."
+      }
+    ]
+  },
+  "1.014632": {
+    "short": "Xác nhận điều kiện nhà ở xã hội, vay xây hoặc sửa nhà",
+    "say": [
+      "Xin xác nhận chưa có nhà để mua nhà xã hội",
+      "Xác nhận thu nhập mua NOXH",
+      "Lao động tự do nhờ công an xác nhận thu nhập",
+      "Nhà chật xin phường chứng nhận diện tích bình quân",
+      "Vay ngân hàng chính sách để sửa nhà",
+      "Xin giấy đủ điều kiện vay ưu đãi xây nhà",
+      "Hồ sơ thuê mua nhà ở xã hội cần xác nhận gì",
+      "Xác nhận đối tượng được hỗ trợ nhà ở",
+      "Không có hợp đồng lao động muốn mua nhà xã hội",
+      "Phường chứng nhận tình trạng nhà ở",
+      "Mua nhà ở xã hội cần xác minh lương",
+      "Giấy xác nhận để vay tiền cất nhà",
+      "Nhà dưới 15 mét vuông mỗi người xin xác nhận",
+      "Đăng kí mua nhà ở xh cần qua phường không",
+      "Làm sao chứng minh thu nhập để thuê mua NOXH"
+    ],
+    "confuse": [
+      {
+        "code": "1.115150",
+        "why": "Mua nhà dự án ngoài vốn công, tài chính công đoàn xem mục nộp cho chủ đầu tư."
+      },
+      {
+        "code": "3.000412",
+        "why": "Công nhận lao động thu nhập thấp là thủ tục riêng."
+      }
+    ]
+  },
+  "1.014157": {
+    "short": "Thẩm định quy hoạch do nhà đầu tư được chọn lập",
+    "say": [
+      "Nhà đầu tư xin thẩm định đồ án quy hoạch",
+      "Tôi được chọn làm dự án cần thẩm định quy hoạch",
+      "Nộp bản điều chỉnh quy hoạch đô thị",
+      "Xin thẩm định lại quy hoạch khu dự án",
+      "Đồ án quy hoạch nông thôn ai thẩm định",
+      "Trung tâm cấp xã nhận hồ sơ quy hoạch dự án không",
+      "Hồ sơ thẩm định quy hoạch nhà đầu tư lập",
+      "Trình đồ án quy hoạch điều chỉnh ở đâu",
+      "Làm dự án cần thẩm định bản quy hoạch",
+      "Quy hoạch do bên đầu tư lập phải qua ai",
+      "Thẩm định thay đổi đồ án đô thị",
+      "Nộp đồ án quy hoạch trước khi phê duyệt",
+      "Tôi muốn xin thẩm định quy hoạch nông thôn",
+      "Dự án đã chọn nhà đầu tư nay trình quy hoạch"
+    ],
+    "confuse": [
+      {
+        "code": "1.014158",
+        "why": "Sau thẩm định, phê duyệt quy hoạch là bước khác."
+      }
+    ]
+  },
+  "1.014159": {
+    "short": "Xin thông tin quy hoạch, mốc giới xây dựng",
+    "say": [
+      "Tra quy hoạch đất",
+      "Đất nhà tôi có dính quy hoạch không",
+      "Xin thông tin lộ giới",
+      "Xem quy hoạch trước khi mua nhà",
+      "Kiểm tra mốc giới đường dự kiến mở",
+      "Phường có cấp giấy thông tin quy hoạch không",
+      "Hỏi chỉ giới xây dựng ở Lái Thiêu",
+      "Muốn biết khu đất được quy hoạch làm gì",
+      "Xin văn bản quy hoạch đô thị",
+      "Cắm mốc quy hoạch tra ở đâu",
+      "Đất nằm trong dự án làm đường không",
+      "Cần thông tin quy hoạch nông thôn",
+      "Coi quy hoach thua dat",
+      "Xin bản trả lời quy hoạch nhà đất"
+    ],
+    "confuse": [
+      {
+        "code": "1.013225",
+        "why": "Có thông tin quy hoạch rồi, cần xin phép xây mới thì xem giấy phép xây dựng."
+      }
+    ]
+  },
+  "1.013274": {
+    "short": "Xin dùng tạm vỉa hè, lòng đường",
+    "say": [
+      "Nhà có đám tang xin dựng rạp",
+      "Xin mượn một phần vỉa hè",
+      "Dùng tạm lòng đường có cần giấy phép",
+      "Phường cho dựng rạp ngoài đường không",
+      "Đám ma cần xin phép dùng lề đường",
+      "Xin sử dụng hè phố trong vài ngày",
+      "Làm đơn dùng đường tạm thời",
+      "Nhà có việc muốn xin phần vỉa hè phía trước",
+      "Dựng rạp tang trên lề đường",
+      "Xin phép chiếm dụng tạm lòng đường",
+      "Thủ tục xin vỉa hè tại Lái Thiêu",
+      "Được dùng tạm mặt đường trong bao lâu",
+      "Hồ sơ xin dùng lề đường ngoài giao thông",
+      "Vỉa hè trước nhà xin sử dụng tạm"
+    ],
+    "confuse": [
+      {
+        "code": "1.000314",
+        "why": "Đấu nối lối ra vào tạm thời với đường đang khai thác là thủ tục riêng."
+      }
+    ]
+  },
+  "1.013229": {
+    "short": "Xin phép sửa chữa, cải tạo nhà ở và công trình III, IV",
+    "say": [
+      "Sửa nhà cần giấy phép gì",
+      "Nâng thêm một tầng nhà phố",
+      "Cơi nới nhà ở có xin phép không",
+      "Xin cải tạo căn nhà cũ",
+      "Tôi muốn làm thêm gác",
+      "Sửa mặt tiền nhà ở Lái Thiêu",
+      "Thay mái nhà có cần báo phường",
+      "Hồ sơ xin nâng nền chống ngập",
+      "Cải tạo nhà cấp bốn thành nhà lầu",
+      "Gia đình định sửa kết cấu nhà",
+      "Xin giấy phép sửa chửa nhà",
+      "Mở rộng diện tích căn nhà",
+      "Làm đơn xin sửa nhà xuống cấp",
+      "GPXD cải tạo nhà ở riêng lẻ"
+    ],
+    "confuse": [
+      {
+        "code": "1.013225",
+        "why": "Xây nhà hoàn toàn mới thì xem cấp phép xây mới."
+      },
+      {
+        "code": "1.013226",
+        "why": "Đổi nội dung giấy phép đang có thì xem điều chỉnh."
+      }
+    ]
+  },
+  "1.013226": {
+    "short": "Điều chỉnh giấy phép xây dựng nhà riêng, công trình III, IV",
+    "say": [
+      "Muốn đổi bản vẽ đã xin phép",
+      "Nhà đang xây tính thêm tầng",
+      "Đã có giấy phép muốn xây nhỏ lại",
+      "Xin chỉnh GPXD",
+      "Thay đổi thiết kế sau khi được cấp phép",
+      "Đổi vị trí nhà so với giấy phép",
+      "Xây khác diện tích đã duyệt làm sao",
+      "Nộp bản vẽ điều chỉnh nhà ở",
+      "Xin thay đổi chiều cao công trình",
+      "Có phép xây hai tầng muốn lên ba",
+      "Sửa nội dung giấy phép cất nhà",
+      "Bản vẽ mới khác hồ sơ xin phép ban đầu",
+      "Cần phường duyệt lại giấy phép xây nhà",
+      "Điều chỉnh phép xây ở Lái Thiêu"
+    ],
+    "confuse": [
+      {
+        "code": "1.013229",
+        "why": "Xin phép cải tạo nhà đã có khác với đổi nội dung giấy phép."
+      },
+      {
+        "code": "1.013227",
+        "why": "Chỉ cần thêm thời gian thì xem gia hạn."
+      }
+    ]
+  },
+  "1.013227": {
+    "short": "Gia hạn phép xây nhà riêng, công trình III, IV",
+    "say": [
+      "Giấy phép xây dựng sắp hết hạn",
+      "Chưa kịp cất nhà muốn gia hạn",
+      "Xin kéo dài thời gian khởi công",
+      "GPXD quá hạn làm sao",
+      "Đã xin phép xây nhà nhưng chưa đủ tiền xây",
+      "Thời hạn giấy phép xây nhà kéo thêm được không",
+      "Gia hạn giấy phép xây dựng lần nữa",
+      "Chưa động thổ mà phép xây gần hết",
+      "Trễ ngày khởi công xin thêm thời gian",
+      "Xin gia han gpxd",
+      "Nhà chưa xây cần gia hạn ở đâu",
+      "Đơn xin kéo dài hiệu lực giấy phép xây dựng",
+      "Phường có cho gia hạn phép xây nhà không",
+      "Giữ giấy phép cũ để sang năm xây"
+    ],
+    "confuse": [
+      {
+        "code": "1.013228",
+        "why": "Mất bản giấy mà không cần kéo dài hạn thì xem cấp lại."
+      }
+    ]
+  },
+  "1.013232": {
+    "short": "Xin phép di dời nhà riêng, công trình cấp III hoặc IV",
+    "say": [
+      "Muốn dời nguyên căn nhà",
+      "Xin phép di chuyển công trình",
+      "Dời nhà vào trong đất",
+      "Làm hồ sơ nâng dời căn nhà",
+      "Chuyển nhà nguyên khối sang vị trí khác",
+      "Giấy phép di dời nhà ở riêng lẻ",
+      "Dịch căn nhà để mở đường",
+      "Dời công trình cấp bốn đi đâu xin",
+      "Hỏi phường thủ tục dời nhà",
+      "Dời nhà mà không tháo dỡ",
+      "Xin phép đưa công trình sang nền mới",
+      "Phương án di dời nhà cần giấy gì",
+      "Có cần GPXD khi dịch chuyển nhà ở",
+      "Dời căn nhà khỏi ranh lộ giới"
+    ],
+    "confuse": [
+      {
+        "code": "1.013229",
+        "why": "Sửa tại chỗ xem thủ tục sửa chữa, cải tạo nhà."
+      }
+    ]
+  },
+  "1.013228": {
+    "short": "Xin lại phép xây nhà riêng, công trình III, IV",
+    "say": [
+      "Mất giấy phép xây dựng",
+      "Xin bản khác thay GPXD bị rách",
+      "Giấy phép cất nhà bị thất lạc",
+      "Hồ sơ xây nhà mất tờ cấp phép",
+      "Làm lại giấy phép xây nhà bị hỏng",
+      "Chỉ còn bản photo GPXD",
+      "Giấy phép xây dựng bị mưa nhòe",
+      "Xin lại bản gốc phép xây công trình",
+      "Phường cấp lại giấy xây dựng ở đâu",
+      "Tìm không ra giấy phép sửa nhà",
+      "Bị cháy mất giấy phép xây nhà",
+      "Lỡ làm ướt giấy cấp phép xây dựng",
+      "Xin lai gpxd đã được cấp",
+      "Giấy phép nhà bị mục nát"
+    ],
+    "confuse": [
+      {
+        "code": "1.013227",
+        "why": "Nếu giấy phép sắp hết hạn thì xem thủ tục gia hạn."
+      }
+    ]
+  },
+  "1.013225": {
+    "short": "Xin phép xây nhà riêng, công trình cấp III hoặc IV",
+    "say": [
+      "Xin giấy phép xây dựng",
+      "Cất nhà mới ở Lái Thiêu",
+      "Xây nhà cấp bốn có cần giấy phép không",
+      "Làm GPXD nhà ở riêng lẻ",
+      "Tôi muốn xây nhà trên đất thổ cư",
+      "Đập nhà cũ xây lại từ đầu",
+      "Xin phép cất nhà hai tầng",
+      "Hồ sơ xây nhà phố",
+      "Phường nhận đơn xây nhà không",
+      "Đất quy hoạch xin xây tạm có thời hạn",
+      "Xây nhà trọ cần xin phép gì",
+      "Bản vẽ xin phép xây dựng nhà dân",
+      "Giấy phép làm nhà mới hết bao lâu",
+      "Mới mua đất muốn cất nhà",
+      "Xin phep xay dung nha o"
+    ],
+    "confuse": [
+      {
+        "code": "1.013229",
+        "why": "Cải tạo nhà hiện có thì xem giấy phép sửa chữa."
+      },
+      {
+        "code": "1.013226",
+        "why": "Đã được cấp phép và muốn đổi thiết kế thì xem điều chỉnh."
+      }
+    ]
+  },
+  "1.012896": {
+    "short": "Thuê, thuê mua nhà ở xã hội vốn đầu tư công",
+    "say": [
+      "Xin thuê nhà ở xã hội của Nhà nước",
+      "Thuê mua căn hộ do Nhà nước đầu tư",
+      "NOXH vốn công đăng ký tại đâu",
+      "Nhà xã hội của thành phố có cho thuê không",
+      "Làm đơn thuê chung cư xã hội vốn ngân sách",
+      "Hồ sơ thuê mua nhà xã hội công",
+      "Tôi muốn thuê nhà do Nhà nước xây",
+      "Đăng ký ở nhà xã hội thuộc dự án đầu tư công",
+      "Xin xét thuê căn hộ xã hội thành phố",
+      "Nộp Sở Xây dựng để thuê NOXH được không",
+      "Thuê trả dần để mua nhà ở xã hội vốn công",
+      "Chính sách thuê chung cư vốn đầu tư công",
+      "Gia đình cần chỗ thuê nhà ở xã hội Nhà nước",
+      "Hỏi điều kiện thuê mua nhà xã hội của tỉnh"
+    ],
+    "confuse": [
+      {
+        "code": "1.115150",
+        "why": "Nếu dự án ngoài vốn đầu tư công và tài chính công đoàn thì xem mục dành cho chủ đầu tư dự án."
+      }
+    ]
+  },
+  "2.002947": {
+    "short": "Hỗ trợ chi phí xác lập quyền sở hữu trí tuệ",
+    "say": [
+      "Hộ kinh doanh xin hỗ trợ đăng ký nhãn hiệu",
+      "Đã có văn bằng bảo hộ muốn xin trợ phí",
+      "Thành phố có hỗ trợ tiền sở hữu trí tuệ không",
+      "Hồ sơ nhận hỗ trợ chi phí bảo hộ",
+      "Chi tiền đăng ký thương hiệu xin hỗ trợ thế nào",
+      "Đăng ký quyền sở hữu trí tuệ ở nước ngoài có hỗ trợ không",
+      "Xin trợ phí làm văn bằng sáng chế",
+      "Cần hóa đơn nào để xin hỗ trợ nhãn hiệu",
+      "Tôi đã trả phí xác lập quyền sở hữu trí tuệ",
+      "Hỗ trợ đăng ký bảo hộ sản phẩm tại TP.HCM",
+      "Xin phường hỗ trợ tiền đăng ký nhãn hàng",
+      "Cá nhân có được hỗ trợ phí bảo hộ không",
+      "Kinh phí xác lập quyền SHTT",
+      "Tiệm nhỏ xin hỗ trợ làm thương hiệu"
+    ],
+    "confuse": [
+      {
+        "code": "2.002946",
+        "why": "Hỗ trợ chi phí chuyển giao công nghệ là mục dành cho doanh nghiệp."
+      }
+    ]
+  },
+  "1.116215": {
+    "short": "Xét hộ nghèo, cận nghèo, thoát nghèo trong năm 2027–2030",
+    "say": [
+      "Đầu năm 2027 xin xét hộ nghèo",
+      "Rà soát bổ sung hộ khó khăn theo chuẩn mới",
+      "Nửa năm mất việc muốn vào diện cận nghèo",
+      "Xin xét nghèo đột xuất chuẩn 2027",
+      "Ngoài đợt hằng năm xin thoát nghèo",
+      "Muốn đăng ký hộ nghèo giữa năm 2028",
+      "Xét lại hộ nghèo trong năm theo chuẩn đa chiều mới",
+      "Đề nghị phường xét cận nghèo ngoài kỳ",
+      "Gia đình gặp biến cố sau đợt xét nghèo 2027",
+      "Thoát nghèo giữa năm theo chuẩn mới",
+      "Nộp đơn rà soát nghèo trong năm ở đâu",
+      "Đơn công nhận hộ nghèo theo thông tư 25 ngoài kỳ",
+      "Rớt đợt xét cận nghèo năm 2027",
+      "Hỏi xét nghèo phát sinh trong giai đoạn 2027 đến 2030"
+    ],
+    "confuse": [
+      {
+        "code": "1.116214",
+        "why": "Xét theo đợt định kỳ hằng năm có hồ sơ riêng."
+      }
+    ]
+  },
+  "1.116214": {
+    "short": "Xét hộ nghèo, cận nghèo, thoát nghèo định kỳ 2027–2030",
+    "say": [
+      "Đợt xét hộ nghèo năm 2027",
+      "Rà soát hộ cận nghèo định kỳ theo chuẩn mới",
+      "Phường lập danh sách nghèo hằng năm 2028",
+      "Đăng ký bình xét nghèo đa chiều năm 2027",
+      "Gia đình xin tham gia đợt rà soát nghèo theo chuẩn mới",
+      "Lịch xét hộ nghèo thường niên giai đoạn 2027 đến 2030",
+      "Năm 2029 xét thoát nghèo thế nào",
+      "Hồ sơ cận nghèo kỳ năm 2027",
+      "Xét lại nghèo cuối năm theo thông tư 25",
+      "Mẫu đơn định kỳ chuẩn nghèo mới",
+      "Đề nghị xét thoát nghèo trong đợt năm 2028",
+      "Xét nghèo đa chiều định kỳ năm 2030",
+      "Rà soát nghèo theo danh sách năm 2027",
+      "Đợt bình xét cận nghèo chuẩn 2027"
+    ],
+    "confuse": [
+      {
+        "code": "1.116215",
+        "why": "Nhu cầu phát sinh trong năm ngoài đợt định kỳ xem xét trong năm."
+      }
+    ]
+  },
+  "3.000611": {
+    "short": "Đề nghị chấm điểm, xếp hạng sản phẩm OCOP",
+    "say": [
+      "Muốn đưa đặc sản đi thi OCOP",
+      "Đăng ký sản phẩm một xã một sản phẩm",
+      "Nhà tôi làm mứt muốn xin sao OCOP",
+      "Phường nhận hồ sơ OCOP không",
+      "Hộ kinh doanh đăng ký OCOP thế nào",
+      "Chấm sao cho sản phẩm địa phương",
+      "Xin đánh giá OCOP ba sao",
+      "Đề nghị xếp loại đặc sản bốn sao",
+      "Muốn nâng hạng OCOP lên năm sao",
+      "Cần gì để được chứng nhận OCOP",
+      "Hồ sơ chấm điểm ô cốp",
+      "Nộp sản phẩm dự xét OCOP",
+      "Hỏi tiêu chí phân sao nông sản",
+      "Đăng kí nhãn OCOP cho hàng nhà làm"
+    ],
+    "confuse": [
+      {
+        "code": "2.002947",
+        "why": "Xin hỗ trợ chi phí bảo hộ sở hữu trí tuệ có hồ sơ khác."
+      }
+    ]
+  },
+  "1.014036": {
+    "short": "Xin hỗ trợ chi phí hỏa táng tại TP.HCM",
+    "say": [
+      "Ba tôi mất đã hỏa táng có được hỗ trợ không",
+      "Xin tiền hỗ trợ hỏa thiêu",
+      "Má mới mất nhà chọn đi thiêu",
+      "Nộp hóa đơn hỏa táng ở đâu",
+      "Thành phố có hỗ trợ chi phí thiêu không",
+      "Hỏi chính sách khuyến khích hỏa táng",
+      "Người hưởng hưu trí mất xin hỗ trợ hỏa táng",
+      "Gia đình khó khăn xin tiền thiêu người thân",
+      "Chi phí điện táng được hỗ trợ thế nào",
+      "Phường nhận hồ sơ trợ tiền hỏa táng không",
+      "Bà mất đã thiêu xong cần giấy tờ gì",
+      "Làm đơn xin hỗ trợ phí hỏa táng",
+      "Xin hỗ trợ tiền thiêu ở Lái Thiêu",
+      "Hồ sơ thân nhân nhận chi phí hỏa táng"
+    ],
+    "confuse": [
+      {
+        "code": "2.002913",
+        "why": "Liên thông khai tử, xóa thường trú và chế độ mai táng, tử tuất là thủ tục khác."
+      }
+    ]
+  },
+  "3.000412": {
+    "short": "Công nhận lao động có thu nhập thấp",
+    "say": [
+      "Xin giấy xác nhận người thu nhập thấp",
+      "Tôi làm thuê lương thấp",
+      "Lao động thu nhập thấp đăng ký đâu",
+      "Phường xét người lao động nghèo thế nào",
+      "Làm công nhật muốn xác nhận thu nhập thấp",
+      "Đơn công nhận lao động thu nhập thấp",
+      "Công nhân lương ít xin phường xét",
+      "Thu nhập bấp bênh có được xếp lao động thu nhập thấp không",
+      "Giấy chứng nhận diện thu nhập thấp cho người đi làm",
+      "Nộp hồ sơ lao động lương thấp",
+      "Muốn được công nhận là người làm công thu nhập thấp",
+      "Rà soát thu nhập thấp của cá nhân",
+      "Xét thu nhập thấp cho lao động tự do",
+      "Làm sao xin xác nhận đi làm thu nhập thấp"
+    ],
+    "confuse": [
+      {
+        "code": "1.014632",
+        "why": "Xác nhận thu nhập để mua nhà ở xã hội có quy trình theo từng nhóm."
+      }
+    ]
+  },
+  "1.011607": {
+    "short": "Xin xét hộ nghèo, cận nghèo ngoài đợt định kỳ",
+    "say": [
+      "Xin giấy hộ nghèo",
+      "Nhà khó khăn muốn vào diện cận nghèo",
+      "Má bệnh cả nhà hết thu nhập",
+      "Đăng ký hộ nghèo ở phường",
+      "Tôi mới mất việc xin xét nghèo được không",
+      "Gia đình túng thiếu cần được rà soát",
+      "Thủ tục làm sổ hộ nghèo",
+      "Muốn xác nhận hoàn cảnh để xét cận nghèo",
+      "Nhà mới gặp biến cố có xét hộ nghèo bổ sung không",
+      "Hộ nghèo đăng kí ở đâu",
+      "Đơn đề nghị xét diện cận nghèo",
+      "Không có trong danh sách nghèo muốn xét lại",
+      "Hoàn cảnh khó khăn đột xuất cần xét hộ nghèo",
+      "Tôi nuôi con một mình muốn xét nghèo"
+    ],
+    "confuse": [
+      {
+        "code": "1.011606",
+        "why": "Rà soát theo đợt định kỳ có mục riêng."
+      },
+      {
+        "code": "1.116215",
+        "why": "Xem thêm hồ sơ trong năm theo chuẩn 2027–2030."
+      }
+    ]
+  },
+  "1.011608": {
+    "short": "Xin xét thoát nghèo, thoát cận nghèo ngoài kỳ",
+    "say": [
+      "Xin thoát hộ nghèo",
+      "Gia đình đã khá hơn muốn trả sổ nghèo",
+      "Đề nghị rút khỏi danh sách cận nghèo",
+      "Tự nguyện xin ra khỏi diện nghèo",
+      "Thu nhập ổn định rồi báo phường sao",
+      "Làm giấy thoát cận nghèo",
+      "Hộ tôi không còn khó khăn xin xét lại",
+      "Muốn công nhận đã thoát nghèo",
+      "Thôi hưởng diện hộ nghèo",
+      "Xin mẫu 04 thoát nghèo",
+      "Gia đình hết cận nghèo cần nộp gì",
+      "Khai báo thay đổi hoàn cảnh để thoát nghèo",
+      "Xin bỏ tên trong hộ nghèo giữa năm",
+      "Rà soát hộ vừa thoát nghèo ở đâu"
+    ],
+    "confuse": [
+      {
+        "code": "1.011607",
+        "why": "Xin được đưa vào diện nghèo hoặc cận nghèo là nhu cầu khác."
+      }
+    ]
+  },
+  "1.011609": {
+    "short": "Xác nhận hộ nông, lâm, ngư, diêm nghiệp mức trung bình",
+    "say": [
+      "Làm vườn xin xác nhận mức sống trung bình",
+      "Hộ nông nghiệp thu nhập trung bình",
+      "Nhà trồng cây cần giấy mức sống",
+      "Xin công nhận hộ ngư nghiệp trung bình",
+      "Gia đình đánh cá muốn xét mức sống",
+      "Giấy xác nhận hộ trồng rừng mức trung bình",
+      "Hộ làm muối xin xác định thu nhập",
+      "Nông dân làm giấy mức sống để hỏi BHYT",
+      "Nuôi cá có được xét hộ mức sống trung bình không",
+      "Xác nhận mức sống hộ làm ruộng",
+      "Nhà làm nông xin phường xét mức sống",
+      "Hộ lâm nghiệp mức trung bình làm đơn nào",
+      "Xét mức sống gia đình làm nghề biển",
+      "Nộp đơn hộ nông lâm mức trung bình"
+    ],
+    "confuse": [
+      {
+        "code": "1.011607",
+        "why": "Xét hộ nghèo hoặc cận nghèo thuộc thủ tục riêng."
+      }
+    ]
+  },
+  "1.011606": {
+    "short": "Xét hộ nghèo, cận nghèo và thoát nghèo định kỳ",
+    "say": [
+      "Đợt bình xét hộ nghèo hằng năm",
+      "Năm nay khi nào xét cận nghèo",
+      "Đăng ký rà soát cuối năm ở khu phố",
+      "Gia đình muốn được xét lại hộ nghèo năm nay",
+      "Làm sao có tên trong danh sách rà soát nghèo",
+      "Hồ sơ hộ khó khăn đợt định kỳ",
+      "Xét thoát nghèo trong kỳ rà soát",
+      "Năm ngoái hộ nghèo năm nay làm sao",
+      "Bình nghị cận nghèo ở phường",
+      "Đơn rà soát hộ nghèo mẫu 01",
+      "Đợt xét hộ nghèo có xét thoát cận nghèo không",
+      "Xin xét gia đình nghèo theo đợt chung",
+      "Lịch xét nghèo định kỳ của phường",
+      "Khu phố rà soát hộ cận nghèo cần gì"
+    ],
+    "confuse": [
+      {
+        "code": "1.011607",
+        "why": "Ngoài đợt định kỳ có thể xem hồ sơ rà soát thường xuyên."
+      },
+      {
+        "code": "1.116214",
+        "why": "Chuẩn 2027–2030 có hồ sơ định kỳ riêng."
+      }
+    ]
+  },
+  "1.014284": {
+    "short": "Xin đất và khu vực biển để làm dự án lấn biển",
+    "say": [
+      "Xin giao khu biển để lấn biển",
+      "Đất dự án lấn biển xin thuê thế nào",
+      "Giao đất đồng thời giao mặt biển",
+      "Làm dự án lấn biển cần giấy gì",
+      "Hồ sơ thuê đất có hạng mục lấn biển",
+      "Đề nghị cấp đất phục vụ lấn biển",
+      "Ai nhận hồ sơ giao đất lấn biển",
+      "Cá nhân xin khu vực lấn biển",
+      "Xin giao biển kèm đất dự án",
+      "Thủ tục đất đai khi làm công trình lấn biển",
+      "Nộp đơn thuê đất và khu vực biển",
+      "Dự án cần giao khu vực biển để san lấn",
+      "Hỏi giấy chứng nhận đất lấn biển",
+      "Nhận bàn giao đất sau khi lấn biển"
+    ],
+    "confuse": [
+      {
+        "code": "3.000439",
+        "why": "Giao khu vực biển để nuôi thủy sản là mục khác."
+      }
+    ]
+  },
+  "1.013949": {
+    "short": "Xin giao, thuê, chuyển mục đích hoặc gia hạn đất",
+    "say": [
+      "Chuyển đất nông nghiệp lên thổ cư",
+      "Xin giao đất không qua đấu giá",
+      "Thuê đất Nhà nước làm dự án",
+      "Đất trồng cây chuyển sang đất ở làm sao",
+      "Làm giấy xin chuyển mục đích đất",
+      "Đơn xin giao đất gắn với giao rừng",
+      "Gia hạn sử dụng đất hết hạn",
+      "Xin Nhà nước cho thuê đất và rừng",
+      "Đất đấu thầu dự án xin giao thế nào",
+      "Hộ cá nhân thuê đất ở đâu",
+      "Lên đất thổ cư cần gì",
+      "Tôi muốn chuyển loại đất để xây nhà",
+      "Thủ tục giao đất không chọn nhà đầu tư qua thầu",
+      "Xin thuê đất để thực hiện dự án đầu tư"
+    ],
+    "confuse": [
+      {
+        "code": "1.013950",
+        "why": "Chỉ thay đổi hình thức giao hoặc thuê đất thì xem mục chuyển hình thức."
+      }
+    ]
+  },
+  "1.013950": {
+    "short": "Đổi hình thức giao đất hoặc thuê đất",
+    "say": [
+      "Thuê đất trả hằng năm muốn trả một lần",
+      "Xin đổi hình thức giao đất",
+      "Từ thuê đất chuyển sang giao đất được không",
+      "Thay cách trả tiền thuê đất",
+      "Muốn chuyển qua thuê đất trả tiền từng năm",
+      "Đổi đất được giao thành đất thuê",
+      "Chuyển hình thức sử dụng đất thuê nhà nước",
+      "Đề nghị đổi hình thức thuê đất ở phường",
+      "Đất đang thuê muốn đổi sang đóng trọn kỳ",
+      "Đổi phương thức nộp tiền thuê đất",
+      "Hồ sơ chuyển từ giao sang thuê",
+      "Đã có quyết định cho thuê muốn đổi hình thức",
+      "Xin chuyển chế độ giao đất",
+      "Đất trả tiền một lần chuyển qua hằng năm"
+    ],
+    "confuse": [
+      {
+        "code": "1.013949",
+        "why": "Xin giao đất, thuê đất lần đầu xem hồ sơ giao, thuê đất."
+      }
+    ]
+  },
+  "1.013953": {
+    "short": "Sửa quyết định đất đai bị lệch so với thực địa",
+    "say": [
+      "Ranh giao đất không khớp bản đồ",
+      "Diện tích bàn giao sai quyết định",
+      "Đất thuê thực tế khác vị trí ghi trên giấy",
+      "Quyết định chuyển đất nhầm mục đích",
+      "Bản đồ địa chính lệch ranh bàn giao",
+      "Nhận đất đo thiếu so với quyết định",
+      "Sửa sai số liệu giao đất ngoài thực địa",
+      "Đất nhà nước cho thuê bị nhầm mốc",
+      "Vị trí giao đất không đúng quy hoạch",
+      "Điều chỉnh diện tích quyết định giao đất do sai số",
+      "Sai ranh đất được thuê",
+      "Bản đồ quy hoạch với giấy giao đất không khớp",
+      "Sửa lỗi vị trí thửa được giao",
+      "Nộp đơn chỉnh sai quyết định cho chuyển đất"
+    ],
+    "confuse": [
+      {
+        "code": "1.013952",
+        "why": "Khi căn cứ ra quyết định thay đổi thì xem mục điều chỉnh theo căn cứ mới."
+      }
+    ]
+  },
+  "1.013962": {
+    "short": "Xin giao đất ở có thu tiền theo diện không đấu giá",
+    "say": [
+      "Đăng ký đất ở không qua đấu giá",
+      "Cán bộ chưa có đất ở xin giao đất",
+      "Viên chức muốn xin giao nền nhà",
+      "Sĩ quan chưa được giao nhà đất",
+      "Hỏi chính sách cấp đất ở có thu tiền",
+      "Gia đình chưa từng được Nhà nước giao đất ở",
+      "Công chức xin giao đất làm nhà",
+      "Quân nhân xin đất ở cần giấy gì",
+      "Xin đất ở theo thông báo địa phương",
+      "Nhân viên y tế công tác hải đảo xin đất ở",
+      "Đất ở cho người làm cơ yếu",
+      "Xin xét giao đất ở theo chính sách",
+      "Cá nhân thường trú tại xã chưa có đất ở",
+      "Giao nền không đấu giá cho người đủ điều kiện"
+    ],
+    "confuse": [
+      {
+        "code": "1.115938",
+        "why": "TP.HCM công bố hồ sơ giao đất ở riêng cho các nhóm cá nhân thuộc diện xét."
+      }
+    ]
+  },
+  "1.013979": {
+    "short": "Hiến đất chưa có sổ cho Nhà nước, cộng đồng, mở đường",
+    "say": [
+      "Chưa có sổ muốn hiến đất mở đường",
+      "Đất chưa làm giấy tặng cho cộng đồng",
+      "Lối đi qua đất chưa có sổ tôi muốn hiến",
+      "Khu phố vận động hiến đất chưa đăng ký",
+      "Cho Nhà nước đất chưa cấp sổ",
+      "Hiến đất làm đường mà chưa có sổ đỏ",
+      "Đất chưa ra giấy muốn tặng làm công trình chung",
+      "Không có sổ lập biên bản hiến đất được không",
+      "Hiến đất chưa cấp giấy để mở hẻm",
+      "Phường nhận đơn hiến đất chưa có giấy không",
+      "Tặng đất công ích khi chưa có sổ",
+      "Nhường phần đất chưa ra sổ cho xóm",
+      "Đất chưa có GCN hiến đường cần gì",
+      "Nộp hồ sơ tặng đất chưa cấp sổ cho Nhà nước"
+    ],
+    "confuse": [
+      {
+        "code": "1.115940",
+        "why": "TP.HCM có hồ sơ hiến đất gồm cả trường hợp đã có sổ."
+      }
+    ]
+  },
+  "1.013952": {
+    "short": "Sửa quyết định do đổi căn cứ hoặc thời hạn đất dự án",
+    "say": [
+      "Căn cứ giao đất đã thay đổi",
+      "Điều chỉnh hạn dùng đất theo thời gian dự án",
+      "Dự án kéo dài muốn sửa thời hạn đất",
+      "Đổi căn cứ thuê đất cần làm gì",
+      "Quyết định chuyển mục đích cần cập nhật căn cứ",
+      "Đã điều chỉnh dự án cần sửa quyết định giao đất",
+      "Thời hạn đất không còn khớp dự án",
+      "Trình lại quyết định thuê đất theo căn cứ mới",
+      "Đơn điều chỉnh thời hạn đất đầu tư",
+      "Đổi nội dung dự án ảnh hưởng giấy giao đất",
+      "Hồ sơ sửa thời hạn sử dụng đất dự án",
+      "Căn cứ cho chuyển đất thay đổi",
+      "Chỉnh thời gian thuê đất theo dự án",
+      "Xin điều chỉnh giao đất khi thay đổi căn cứ pháp lý"
+    ],
+    "confuse": [
+      {
+        "code": "1.013953",
+        "why": "Nếu có sai lệch khi bàn giao đất thì xem mục sửa sai so với thực địa."
+      }
+    ]
+  },
+  "1.013967": {
+    "short": "Đề nghị Chủ tịch phường giải quyết tranh chấp đất",
+    "say": [
+      "Hòa giải đất không thành làm sao",
+      "Xin chủ tịch phường xử lý tranh chấp đất",
+      "Hàng xóm lấn ranh không chịu hòa giải",
+      "Nộp đơn giải quyết tranh chấp thửa đất",
+      "Đất không sổ tranh chấp ai xử lý",
+      "Tranh chấp lối đi yêu cầu phường giải quyết",
+      "Muốn có quyết định về phần đất giáp ranh",
+      "Đất gia đình bị lấn chiếm khiếu nại ở đâu",
+      "Hòa giải đất rồi vẫn chưa thống nhất",
+      "Đề nghị phân xử tranh chấp quyền sử dụng đất",
+      "Đơn tranh chấp đất gửi chủ tịch xã",
+      "Hai hộ không thống nhất ranh đất",
+      "Thẩm quyền giải quyết tranh chấp đất cấp xã",
+      "Tranh chấp miếng vườn sau khi hòa giải thất bại"
+    ],
+    "confuse": [
+      {
+        "code": "1.012812",
+        "why": "Đề nghị các bên hòa giải tại phường có thủ tục riêng."
+      }
+    ]
+  },
+  "1.013965": {
+    "short": "Dùng đất kết hợp đa mục đích hoặc xin gia hạn",
+    "say": [
+      "Xin làm du lịch kết hợp trên đất nông nghiệp",
+      "Đất đang sản xuất muốn dùng thêm để buôn bán",
+      "Hồ sơ đất đa mục đích",
+      "Xin gia hạn dùng đất kết hợp dịch vụ",
+      "Nộp phương án sử dụng đất kết hợp thương mại",
+      "Làm thêm quán trên đất vườn được không",
+      "Đất rừng kết hợp du lịch sinh thái",
+      "Dùng chung một thửa vào hai mục đích",
+      "Gia hạn giấy dùng đất đa mục tiêu",
+      "Vừa trồng cây vừa kinh doanh dịch vụ",
+      "Hỏi phương án sử dụng đất kết hợp",
+      "Mục đích phụ trên đất nông nghiệp",
+      "Kết hợp thương mại trên đất đang sử dụng",
+      "Tiếp tục phương án dùng đất nhiều mục đích"
+    ],
+    "confuse": [
+      {
+        "code": "1.013949",
+        "why": "Chuyển hẳn mục đích sử dụng đất có hồ sơ riêng."
+      }
+    ]
+  },
+  "1.012817": {
+    "short": "Xác định lại đất ở trên sổ cấp trước tháng 7/2004",
+    "say": [
+      "Sổ trước năm 2004 xin tính lại thổ cư",
+      "Đất ở ghi ít trên sổ đỏ năm 1999",
+      "Yêu cầu xác định lại diện tích đất ở cũ",
+      "Sổ cấp năm 2001 muốn tính lại đất ở",
+      "Đất thổ cư trong sổ xưa tính sao",
+      "Phần đất ở trên sổ trước tháng 7 năm 2004",
+      "Xin xét lại thổ cư theo giấy đất cũ",
+      "Giấy nhà đất năm 1995 có tính lại đất ở không",
+      "Đo lại phần đất ở của hộ có sổ cũ",
+      "Hồ sơ xác định lại đất ở cho cá nhân",
+      "Cách tính diện tích đất ở trước đây",
+      "Sổ đỏ 2003 muốn xem lại số mét đất ở",
+      "Xin phường xét lại phần thổ cư đã công nhận",
+      "Sổ cũ ba má muốn làm lại diện tích ở"
+    ],
+    "confuse": [
+      {
+        "code": "1.115936",
+        "why": "Nếu phần còn lại của thửa chưa có sổ, xem hồ sơ TP.HCM cho trường hợp đó."
+      }
+    ]
+  },
+  "1.012812": {
+    "short": "Nhờ phường hòa giải tranh chấp đất",
+    "say": [
+      "Hàng xóm lấn đất nhà tôi",
+      "Tranh chấp ranh đất",
+      "Nhờ phường hòa giải chuyện đất đai",
+      "Đất hai nhà chồng ranh",
+      "Làm đơn hòa giải tranh chấp lối đi",
+      "Cãi nhau về mốc đất nhờ ai can thiệp",
+      "Nhà kế bên xây tường lấn qua",
+      "Mời hai bên lên phường giải hòa đất",
+      "Đất ông bà để lại đang tranh chấp",
+      "Cần biên bản hòa giải đất đai",
+      "Bị lấn mất đường đi chung",
+      "Xích mích đất vườn với hàng xóm",
+      "Gửi đơn tranh chấp đất lên xã hòa giải",
+      "Hòa giải ranh giới thửa đất ở Lái Thiêu"
+    ],
+    "confuse": [
+      {
+        "code": "1.013967",
+        "why": "Yêu cầu Chủ tịch phường giải quyết tranh chấp khác với mời hai bên hòa giải."
+      }
+    ]
+  },
+  "2.002918": {
+    "short": "Hỗ trợ chuyển nghề khai thác thủy sản tại TP.HCM",
+    "say": [
+      "Bỏ nghề đánh cá xin hỗ trợ",
+      "Chủ tàu cá muốn đổi nghề",
+      "Đổi nghề khai thác trên biển",
+      "Ngư dân xin tiền chuyển nghề",
+      "Nhà làm nghề cá muốn chuyển việc",
+      "Trợ giúp đổi nghề cho tàu cá thành phố",
+      "Hồ sơ hỗ trợ ngư dân chuyển đổi",
+      "Đổi nghề đánh bắt nộp đơn chỗ nào",
+      "Gia đình thôi đi biển có hỗ trợ không",
+      "Mẫu đơn hỗ trợ chuyển nghề tàu cá",
+      "Phường xét tiền chuyển nghề khai thác thế nào",
+      "Chuyển nghề đi lưới",
+      "Hỏi chính sách chuyển đổi nghề đánh bắt TP.HCM",
+      "Làm hồ sơ hỗ trợ đổi nghề thủy sản"
+    ],
+    "confuse": [
+      {
+        "code": "2.002917",
+        "why": "Hỗ trợ tháo dỡ tàu cá là thủ tục giải bản riêng."
+      }
+    ]
+  },
+  "2.002917": {
+    "short": "Hỗ trợ giải bản tàu cá tại TP.HCM",
+    "say": [
+      "Tháo dỡ tàu cá có được hỗ trợ không",
+      "Xin tiền phá dỡ tàu đánh cá",
+      "Tôi định giải bản ghe cá",
+      "Hồ sơ xin hỗ trợ bỏ tàu cá",
+      "Tàu cũ muốn tháo bán xin trợ phí",
+      "Trợ cấp giải bản tàu cho ngư dân",
+      "Phường nào nhận đơn giải bản tàu cá",
+      "Kinh phí phá bỏ tàu khai thác",
+      "Hỏi chính sách hỗ trợ tàu cá giải bản",
+      "Nhà có ghe đánh bắt cần tháo dỡ",
+      "Chủ tàu xin xét tiền giải bản",
+      "Đơn xin hỗ trợ tiêu hủy tàu cá",
+      "Tàu không đi biển nữa muốn tháo bỏ",
+      "Thẩm định mức hỗ trợ giải bản tàu ở đâu"
+    ],
+    "confuse": [
+      {
+        "code": "2.002918",
+        "why": "Đề nghị chuyển nghề khai thác có hồ sơ khác."
+      }
+    ]
+  },
+  "2.002916": {
+    "short": "Hỗ trợ cước nhật ký khai thác điện tử tàu cá",
+    "say": [
+      "Xin hoàn cước nhật ký điện tử tàu cá",
+      "Chủ tàu đóng tiền sổ nhật ký điện tử rồi",
+      "Hỗ trợ phí ghi nhật ký đánh bắt online",
+      "Nộp hợp đồng dịch vụ nhật ký tàu cá",
+      "Cước nhật ký khai thác ai hỗ trợ",
+      "Tiền thuê dịch vụ nhật ký đi biển",
+      "Hóa đơn nhật ký điện tử gửi phường được không",
+      "Ngư dân xin hỗ trợ cước nhật ký",
+      "Mẫu 03 hỗ trợ nhật ký khai thác",
+      "Trễ hạn nộp tiền hỗ trợ nhật ký tàu",
+      "Hồ sơ hỗ trợ dịch vụ nhật ký đánh bắt",
+      "Xin phí dùng nhật ký điện tử hằng năm",
+      "Chứng từ đóng tiền nhật ký khai thác",
+      "Dịch vụ nhật ký điện tử tàu được hỗ trợ mấy tháng"
+    ],
+    "confuse": [
+      {
+        "code": "2.002915",
+        "why": "Tiền thuê bao vệ tinh giám sát hành trình có hồ sơ riêng."
+      }
+    ]
+  },
+  "2.002915": {
+    "short": "Hỗ trợ cước vệ tinh giám sát hành trình tàu cá",
+    "say": [
+      "Tiền thuê bao VMS tàu cá",
+      "Xin hỗ trợ cước giám sát tàu",
+      "Đóng phí vệ tinh cho tàu đánh bắt",
+      "Chủ ghe muốn xin lại tiền kết nối hành trình",
+      "Cước máy giám sát đi biển hằng năm",
+      "Xin tiền duy trì tín hiệu tàu cá",
+      "Hợp đồng vệ tinh tàu cá nộp đâu",
+      "Hồ sơ cước VMS có cần hóa đơn",
+      "Hỗ trợ phí kết nối thiết bị trên tàu cá",
+      "Trễ hạn xin hỗ trợ vệ tinh tàu",
+      "Đã thanh toán thuê bao giám sát tàu",
+      "Phí theo dõi hành trình tàu cá được hỗ trợ không",
+      "Mức hỗ trợ cước máy định vị tàu cá",
+      "Làm đơn trợ phí dịch vụ giám sát hành trình"
+    ],
+    "confuse": [
+      {
+        "code": "2.002914",
+        "why": "Tiền mua, lắp hoặc thay thiết bị khác với cước thuê bao."
+      }
+    ]
+  },
+  "2.002914": {
+    "short": "Hỗ trợ lắp hoặc thay máy giám sát hành trình tàu cá",
+    "say": [
+      "Mua thiết bị VMS mới xin hỗ trợ",
+      "Máy giám sát tàu cá hư phải thay",
+      "Tàu vừa gắn máy theo dõi hành trình",
+      "Xin trợ phí lắp máy giám sát đi biển",
+      "Thay bộ định vị giám sát tàu cá",
+      "Hồ sơ hỗ trợ lắp VMS",
+      "Nộp biên bản nghiệm thu máy giám sát tàu",
+      "Tôi đã trả tiền mua thiết bị hành trình tàu cá",
+      "Chủ ghe xin hỗ trợ thay máy giám sát",
+      "Tàu mới lắp thiết bị theo dõi có trợ cấp không",
+      "Hóa đơn thay thiết bị VMS nộp đâu",
+      "Hỏi tiền hỗ trợ gắn máy hành trình cho tàu",
+      "Phường nhận đơn lắp giám sát tàu cá không",
+      "Kinh phí thay máy VMS trên tàu đánh bắt"
+    ],
+    "confuse": [
+      {
+        "code": "2.002915",
+        "why": "Hỗ trợ tiền kết nối vệ tinh định kỳ có mục khác."
+      }
+    ]
+  },
+  "2.002912": {
+    "short": "Xin phép thi công nút giao với đường địa phương",
+    "say": [
+      "Thi công đường nhánh nối đường chính",
+      "Giấy phép làm nút giao ở TP.HCM",
+      "Đã duyệt thiết kế đấu nối giờ xin thi công",
+      "Xin mở đường vào dự án từ đường địa phương",
+      "Nộp bản vẽ thi công nút giao",
+      "Đấu nối vào đường đang sử dụng cần phép gì",
+      "Làm lối đấu nối chính thức",
+      "Phương án thi công chỗ giao đường",
+      "Hồ sơ làm nút giao tại phường",
+      "Chủ đầu tư xin phép thi công đường nối",
+      "Xin phép xây giao lộ đường địa phương",
+      "Đường nhánh sắp thi công cần giấy gì",
+      "Giấy thi công điểm đấu nối đường bộ",
+      "Nộp phương án an toàn lúc làm nút giao"
+    ],
+    "confuse": [
+      {
+        "code": "2.002911",
+        "why": "Nếu mới xin chấp thuận thiết kế nút giao thì xem bước thiết kế."
+      }
+    ]
+  },
+  "2.002911": {
+    "short": "Duyệt thiết kế nút giao với đường địa phương",
+    "say": [
+      "Xin duyệt bản vẽ đấu nối đường",
+      "Hồ sơ thiết kế ngã giao đường địa phương",
+      "Dự án cần chấp thuận thiết kế đường nhánh",
+      "Phường có nhận bản vẽ nút giao không",
+      "Thẩm định thiết kế điểm đấu nối",
+      "Làm văn bản xin duyệt nút giao ở TP.HCM",
+      "Bản vẽ nối đường đang khai thác gửi ai",
+      "Xin ý kiến về thiết kế đường nối",
+      "Làm nút giao cần duyệt bản vẽ trước không",
+      "Xin chấp thuận phương án đấu nối đường nhánh",
+      "Duyệt thiết kế giao lộ địa phương",
+      "Đề nghị xem thiết kế nút giao vào dự án",
+      "Đường đấu nối cần giấy duyệt nào",
+      "Nơi nộp thiết kế chỗ giao đường"
+    ],
+    "confuse": [
+      {
+        "code": "2.002912",
+        "why": "Đã có thiết kế cần thi công thì xem mục cấp phép thi công."
+      }
+    ]
+  },
+  "2.001921": {
+    "short": "Xin đặt biển, lắp hạ tầng hoặc gia cường đường bộ",
+    "say": [
+      "Dựng bảng quảng cáo bên đường",
+      "Xin vị trí lắp biển tuyên truyền",
+      "Đặt biển trong hành lang đường bộ",
+      "Hồ sơ lắp công trình hạ tầng ven đường",
+      "Xin phép gia cường đường cho xe quá tải",
+      "Bảng quảng cáo sát đường được lớn bao nhiêu",
+      "Đặt biển cổ động ở lề đường",
+      "Thi công biển quảng cáo ven quốc lộ",
+      "Xin gia cường đường cho xe bánh xích",
+      "Lắp hạ tầng dùng chung trong phạm vi bảo vệ đường",
+      "Đưa xe quá khổ qua cầu cần gia cường",
+      "Xin ý kiến vị trí biển quảng cáo",
+      "Tiệm muốn dựng bảng ven đường bộ",
+      "Nộp phương án lắp biển thông tin đường bộ"
+    ],
+    "confuse": [
+      {
+        "code": "1.013061",
+        "why": "Chấp thuận vị trí khác với cấp phép thi công công trình trên đường."
+      }
+    ]
+  },
+  "1.004993": {
+    "short": "Xin lại chứng nhận giáo viên thực hành lái xe",
+    "say": [
+      "Mất giấy chứng nhận dạy lái",
+      "Thầy dạy thực hành xin cấp lại chứng chỉ",
+      "Giấy giáo viên lái xe bị hỏng",
+      "Thay thông tin trên giấy dạy thực hành",
+      "Tôi làm lạc chứng nhận giáo viên tập lái",
+      "Nộp lại hồ sơ giáo viên lái xe ở đâu",
+      "Chứng chỉ dạy thực hành ô tô bị rách",
+      "Làm lại giấy giáo viên dạy lái cũ",
+      "Đã có giấy dạy lái muốn xin lại",
+      "Cấp lại chứng nhận dạy lái trực tuyến",
+      "Giáo viên lái xe đổi giấy chứng nhận",
+      "Xin lại giấy dạy thực hành ở phường",
+      "Thất lạc chứng chỉ hướng dẫn tập lái",
+      "Bản điện tử cấp lại giấy dạy lái"
+    ],
+    "confuse": [
+      {
+        "code": "1.001765",
+        "why": "Chưa từng có giấy thì đăng ký cấp lần đầu qua cơ sở đào tạo."
+      }
+    ]
+  },
+  "1.001765": {
+    "short": "Làm chứng nhận giáo viên thực hành lái xe",
+    "say": [
+      "Muốn làm thầy dạy lái ô tô",
+      "Học để dạy thực hành lái xe",
+      "Xin giấy giáo viên dạy lái lần đầu",
+      "Đăng ký với trường lái để dạy thực hành",
+      "Điều kiện đứng lớp thực hành lái xe",
+      "Chứng chỉ dạy thực hành ô tô",
+      "Muốn hướng dẫn học viên tập lái",
+      "Hồ sơ giáo viên dạy lái mới",
+      "Dạy lái xe cần bằng giáo viên gì",
+      "Đăng ký tập huấn dạy lái",
+      "Thi lấy giấy dạy thực hành lái xe",
+      "Cơ sở gửi hồ sơ giáo viên mới ở đâu",
+      "Xin phép làm giáo viên trên xe tập lái",
+      "Làm giấy chứng nhận thầy dạy lái"
+    ],
+    "confuse": [
+      {
+        "code": "1.004993",
+        "why": "Đã có chứng nhận cần xin lại thì chọn cấp lại."
+      }
+    ]
+  },
+  "1.000314": {
+    "short": "Xin vị trí đấu nối tạm với đường đang khai thác",
+    "say": [
+      "Mở đường tạm cho xe công trình",
+      "Xin đấu nối tạm vào quốc lộ",
+      "Đường công vụ vận chuyển vật liệu",
+      "Xin lối tạm vào công trường",
+      "Chấp thuận vị trí đường nhánh tạm",
+      "Đường tạm đưa máy móc thi công vào",
+      "Mở lối ra đường lớn trong lúc xây dựng",
+      "Thiết kế nút giao tạm gửi ai",
+      "Đấu nối tạm phục vụ dự án",
+      "Hồ sơ làm lối vào tạm từ đường địa phương",
+      "Thời gian được mở đường công vụ",
+      "Nút giao tạm cho xe chở thiết bị",
+      "Xin phép nối đường tạm thời",
+      "Đường vận chuyển vật liệu cần đấu nối tạm"
+    ],
+    "confuse": [
+      {
+        "code": "2.002911",
+        "why": "Đấu nối chính thức vào đường địa phương có thủ tục thiết kế riêng."
+      }
+    ]
+  },
+  "1.115950": {
+    "short": "Mở bến thủy, bến đò, bến dân sinh, bến phục vụ thi công",
+    "say": [
+      "Xin mở bến đò",
+      "Bến khách ngang sông xây xong cần làm gì",
+      "Đưa bến thủy vào khai thác",
+      "Phường có cấp quyết định mở bến không",
+      "Mở bến dân sinh cho ghe cập",
+      "Công bố bến phục vụ công trường",
+      "Nhà muốn khai thác bến đò ngang",
+      "Hồ sơ mở bến thủy nội địa",
+      "Cho bến chở khách hoạt động",
+      "Xin mở bến sông chở hàng",
+      "Làm giấy khai trương bến đò",
+      "Công bố bến chuyên chở vật liệu thi công",
+      "Đăng ký mở bến ven sông Sài Gòn",
+      "Bến xây rồi muốn đón tàu"
+    ],
+    "confuse": [
+      {
+        "code": "1.009452",
+        "why": "Nếu mới xây bến thủy, xem mục xin ý kiến quy hoạch và thông số kỹ thuật."
+      }
+    ]
+  },
+  "1.115949": {
+    "short": "Thông báo đóng cảng, bến thủy hoặc khu neo đậu",
+    "say": [
+      "Nhà nghỉ chạy bến đò",
+      "Xin đóng bến khách ngang sông",
+      "Bến thủy ngừng khai thác",
+      "Thôi làm bến ghe cần báo ai",
+      "Đóng cảng thủy nội địa",
+      "Ngưng hoạt động khu neo đậu",
+      "Bến dân sinh không dùng nữa",
+      "Làm thông báo đóng bến đường sông",
+      "Chủ cảng muốn dừng đón tàu",
+      "Nộp hồ sơ đóng bến cho phường",
+      "Dẹp bến đò ngang",
+      "Chấm dứt bến thủy chở hàng",
+      "Công bố ngừng cảng sông",
+      "Trả lại bến tàu đã khai thác"
+    ],
+    "confuse": [
+      {
+        "code": "1.115950",
+        "why": "Muốn mở bến để khai thác xem thủ tục công bố mở."
+      }
+    ]
+  },
+  "1.014825": {
+    "short": "Đề nghị công bố vùng nước neo đậu tại TP.HCM",
+    "say": [
+      "Xin công bố vùng neo đậu tàu",
+      "Lập khu neo đậu đường sông ở thành phố",
+      "Vùng nước cho ghe neo cần giấy gì",
+      "Nộp đơn công bố vị trí neo đậu",
+      "Phường có nhận hồ sơ vùng neo không",
+      "Chủ đầu tư khai báo vùng nước neo tàu",
+      "Xác lập vùng nước cho tàu đậu",
+      "Muốn làm khu neo đậu ở TP.HCM",
+      "Công bố phạm vi neo đậu ghe thuyền",
+      "Đường thủy khu vực neo tàu xin ở đâu",
+      "Xin công bố khu nước thả neo",
+      "Hỏi Sở Xây dựng về vùng neo đậu",
+      "Giấy tờ xác lập khu vực neo đậu",
+      "Hồ sơ vùng nước neo đậu nộp trực tuyến"
+    ],
+    "confuse": [
+      {
+        "code": "1.014826",
+        "why": "Đề nghị công bố hoạt động vùng neo đậu gửi Sở Xây dựng theo hồ sơ khác."
+      }
+    ]
+  },
+  "1.009463": {
+    "short": "Xin ý kiến về công trình, hoạt động liên quan đường thủy",
+    "say": [
+      "Dự án ảnh hưởng đường sông cần hỏi ai",
+      "Tổ chức hoạt động trên sông xin ý kiến",
+      "Xây công trình gần luồng tàu",
+      "Hỏi về đường thủy khi lập dự án",
+      "Lấy ý kiến cơ quan quản lý sông",
+      "Hoạt động trong vùng nước bến cần giấy gì",
+      "Góp ý dự án ven tuyến thủy",
+      "Công trình ngoài hạ tầng đường thủy có phải hỏi không",
+      "Xin ý kiến cảng vụ về hoạt động tại bến",
+      "Kế hoạch có liên quan giao thông thủy",
+      "Xây dựng ảnh hưởng tàu thuyền qua lại",
+      "Nộp hồ sơ hỏi ý kiến về tuyến sông",
+      "Hoạt động trong khu neo đậu cần thông qua ai",
+      "Xin ý kiến đường thủy ở phường"
+    ],
+    "confuse": [
+      {
+        "code": "1.009465",
+        "why": "Nếu đã có phương án an toàn giao thông cần chấp thuận thì xem mục đó."
+      }
+    ]
+  },
+  "1.009465": {
+    "short": "Duyệt phương án an toàn giao thông đường thủy",
+    "say": [
+      "Phương án đảm bảo tàu chạy an toàn khi thi công",
+      "Xin duyệt an toàn đường sông",
+      "Nhà thầu làm việc trên luồng cần giấy gì",
+      "Nộp phương án giao thông thủy cho phường",
+      "Hoạt động trên sông phải bảo đảm an toàn ra sao",
+      "Tổ chức giao thông thủy lúc làm công trình",
+      "Kế hoạch bảo vệ luồng tàu lúc thi công",
+      "Chấp thuận an toàn cho ghe thuyền qua lại",
+      "Trình phương án đảm bảo giao thông thủy",
+      "Sự kiện trên sông cần duyệt phương án an toàn",
+      "Phân luồng tàu qua công trường",
+      "Xin thông qua biện pháp an toàn đường thủy",
+      "Phương án ATGT đường thủy ai ký",
+      "Hồ sơ an toàn giao thông tuyến sông"
+    ],
+    "confuse": [
+      {
+        "code": "1.009451",
+        "why": "Kế hoạch bố trí phao, biển báo hiệu có mục lấy ý kiến riêng."
+      }
+    ]
+  },
+  "1.009452": {
+    "short": "Xin ý kiến quy hoạch và thông số xây bến thủy",
+    "say": [
+      "Tính làm bến thủy hỏi quy hoạch",
+      "Xây bến sông kích thước bao nhiêu",
+      "Xin ý kiến trước khi đầu tư bến thủy",
+      "Phường xem thông số bến chở hàng",
+      "Bến dự tính xây có đúng quy hoạch không",
+      "Nộp phương án kỹ thuật bến thủy",
+      "Thẩm tra vị trí xây bến nội địa",
+      "Hỏi quy mô bến thủy trước khi xây",
+      "Văn bản góp ý cho dự án bến sông",
+      "Quy hoạch ven sông có cho làm bến không",
+      "Chủ đầu tư cần ý kiến về bến thủy",
+      "Dự kiến làm bến ghe vận tải",
+      "Thông số xây dựng bến trình cho ai",
+      "Xây bến nội địa phải hỏi cơ quan nào"
+    ],
+    "confuse": [
+      {
+        "code": "1.009453",
+        "why": "Bến đò ngang hoặc bến dân sinh có hồ sơ kỹ thuật riêng."
+      }
+    ]
+  },
+  "1.009451": {
+    "short": "Xin ý kiến bố trí báo hiệu đường thủy",
+    "say": [
+      "Đặt phao báo hiệu trên sông",
+      "Phương án cắm biển chỉ luồng",
+      "Bố trí báo hiệu đường thủy xin ý kiến ai",
+      "Lắp tín hiệu cảnh báo cho ghe thuyền",
+      "Sơ đồ phao chỉ đường tàu chạy",
+      "Công trình cần đặt biển báo thủy",
+      "Báo hiệu trên luồng chuyên dùng",
+      "Xin góp ý phương án đặt phao",
+      "Quy chuẩn biển báo đường sông hỏi ở đâu",
+      "Hướng dẫn lắp báo hiệu xác định luồng tàu",
+      "Thi công trên sông cần phao báo hiệu",
+      "Đặt tín hiệu cho tàu qua công trình",
+      "Nộp kế hoạch báo hiệu đường thủy tại phường",
+      "Ý kiến Sở Xây dựng về báo hiệu luồng"
+    ],
+    "confuse": [
+      {
+        "code": "1.009465",
+        "why": "Xin duyệt phương án an toàn cho toàn bộ hoạt động thuộc mục khác."
+      }
+    ]
+  },
+  "1.009459": {
+    "short": "Công bố mở luồng đường thủy chuyên dùng",
+    "say": [
+      "Xin mở luồng riêng cho tàu",
+      "Luồng chuyên dùng nối tuyến quốc gia",
+      "Đưa luồng đường sông vào khai thác",
+      "Công bố luồng nối với tuyến địa phương",
+      "Luồng tàu đã khảo sát xong mở được chưa",
+      "Đặt báo hiệu xong xin mở luồng",
+      "Hồ sơ mở tuyến thủy chuyên dùng",
+      "Xin quyết định mở luồng vào bến",
+      "Luồng chuyên dụng nối sông địa phương",
+      "Cơ quan nào công bố luồng tàu riêng",
+      "Tôi muốn khai thác luồng chuyên dùng",
+      "Nộp giấy tờ mở luồng qua phường",
+      "Xin phép mở luồng tàu chở hàng",
+      "Luồng chuyên dùng theo quy hoạch cần công bố gì"
+    ],
+    "confuse": [
+      {
+        "code": "1.115950",
+        "why": "Mở bến đón tàu khác với mở luồng dẫn tàu."
+      }
+    ]
+  },
+  "1.009453": {
+    "short": "Xin ý kiến kỹ thuật bến đò, bến dân sinh, bến thi công",
+    "say": [
+      "Xin xây bến đò ngang",
+      "Hỏi phường thông số bến dân sinh",
+      "Thiết kế bến khách qua sông cần ý kiến ai",
+      "Làm bến phục vụ thi công xin ý kiến",
+      "Bản vẽ bến đò đưa phường xem",
+      "Bến dân sinh dự kiến xây kích thước nào",
+      "Nộp thông số kỹ thuật bến khách",
+      "Chỗ cập đò ngang cần quy mô gì",
+      "Xin góp ý kỹ thuật bến chở vật tư công trường",
+      "Dự án cần bến tạm để thi công",
+      "Xây bến nhỏ cho dân qua lại",
+      "Xin văn bản về thông số bến đò",
+      "Tính lập bến đón khách ngang sông",
+      "Giấy tờ xin ý kiến làm bến dân sinh"
+    ],
+    "confuse": [
+      {
+        "code": "1.115950",
+        "why": "Khi đưa bến vào sử dụng xem công bố mở bến."
+      }
+    ]
+  },
+  "1.005040": {
+    "short": "Xác nhận trình báo tai nạn, sự cố đường thủy",
+    "say": [
+      "Ghe bị đụng trên sông",
+      "Tai nạn tàu ở bến báo ai",
+      "Xin phường xác nhận trình báo đường sông",
+      "Thuyền gặp sự cố lúc cập cảng",
+      "Trình báo bổ sung vụ va chạm ghe",
+      "Tàu cá bị nạn trong bến thủy",
+      "Hàng trong hầm tàu bị sự cố",
+      "Lái đò cần làm trình báo tai nạn",
+      "Thuyền trưởng báo sự cố đường thủy trễ",
+      "Trình báo va quẹt sà lan ở đâu",
+      "Xin giấy xác nhận đã báo tai nạn đường thủy",
+      "Có thể báo UBND gần nơi ghe gặp nạn không",
+      "Hồ sơ bổ sung trình báo tàu gặp nạn",
+      "Cảnh sát đường thủy xác nhận trình báo gì"
+    ],
+    "confuse": [
+      {
+        "code": "1.002372",
+        "why": "Thuyền trưởng trình kháng nghị hàng hải dùng hồ sơ riêng."
+      }
+    ]
+  },
+  "1.002372": {
+    "short": "Xác nhận việc thuyền trưởng trình kháng nghị hàng hải",
+    "say": [
+      "Thuyền trưởng trình kháng nghị ở đâu",
+      "Xin xác nhận kháng nghị tàu biển",
+      "Hồ sơ kháng nghị hàng hải",
+      "UBND gần nhất có xác nhận kháng nghị tàu không",
+      "Tôi là thuyền trưởng cần trình kháng nghị",
+      "Cảng vụ xác nhận việc nộp kháng nghị",
+      "Kháng nghị hàng hải khi tàu ở nước ngoài",
+      "Liên hệ cơ quan đại diện để trình kháng nghị",
+      "Nộp bản kháng nghị chuyến biển",
+      "Giấy xác nhận đã trình kháng nghị tàu",
+      "Mẫu trình kháng nghị hàng hải cho thuyền trưởng",
+      "Xác nhận thư kháng nghị biển",
+      "Thuyền trưởng có thể đến phường trình kháng nghị không",
+      "Đề nghị cảng vụ nhận kháng nghị hàng hải"
+    ],
+    "confuse": [
+      {
+        "code": "1.005040",
+        "why": "Trình báo sự cố đường thủy nội địa có hồ sơ xác nhận riêng."
+      }
+    ]
+  }
+}

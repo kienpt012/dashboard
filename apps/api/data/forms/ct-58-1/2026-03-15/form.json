@@ -1,0 +1,562 @@
+{
+  "id": "ct-58-1",
+  "version": "2026-03-15",
+  "title": "Tờ khai đề nghị xác nhận nơi thường xuyên đậu, đỗ; sử dụng phương tiện vào mục đích để ở",
+  "number": "Mẫu số 01",
+  "issuedBy": {
+    "code": "58/2026/NĐ-CP",
+    "annex": "Phụ lục IV",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-58-2026-nd-cp-468975.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwyhuUzO0WlLU9dCmN0xFtkJIls9-Gix-RjIynzlsdrY0sZUmDxAlHRLMS1zLOEfcKATG_TezKQUKjxV7VLugygw~~&file_name=2026_136_58%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-02-13",
+    "note": "Thay thế Mẫu số 01 ban hành kèm theo Nghị định số 154/2024/NĐ-CP theo khoản 12 Điều 4 Nghị định số 58/2026/NĐ-CP."
+  },
+  "validFrom": "2026-03-15",
+  "validTo": null,
+  "files": {
+    "source": "b27bdfa2ccdb69c23e42c15849747ce3affa7b84d3ea7ff19b0afee26607b4f1",
+    "template": "7e3ed199d7631512ba44a799cffe641b8aeccae0638c1c396b77ffb3a57efa1f"
+  },
+  "uses": [
+    {
+      "procedure": "1.013313",
+      "title": "Xác nhận nơi thường xuyên đậu, đỗ; sử dụng phương tiện vào mục đích để ở",
+      "row": "Tờ khai đề nghị xác nhận nơi thường xuyên đậu, đỗ; sử dụng phương tiện vào mục đích để ở (Mẫu số 01 ban hành kèm theo Nghị định số 58/2026/NĐ-CP)"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người đề nghị",
+      "card": true,
+      "addresses": [
+        "selfHome"
+      ],
+      "primary": true,
+      "scope": "passport"
+    },
+    {
+      "key": "owner",
+      "label": "Chủ sở hữu phương tiện",
+      "card": true,
+      "addresses": [
+        "ownerHome"
+      ],
+      "scope": "passport"
+    }
+  ],
+  "sections": [
+    {
+      "id": "self",
+      "title": "Người đề nghị",
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ, chữ đệm và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Nơi thường trú hoặc tạm trú. Chưa đăng ký ở đâu thì ghi nơi ở hiện tại."
+        }
+      ]
+    },
+    {
+      "id": "vehicle",
+      "title": "Phương tiện",
+      "fields": [
+        {
+          "key": "relation",
+          "label": "Quan hệ với phương tiện",
+          "kind": "choice",
+          "choices": [
+            "Chủ sở hữu",
+            "Người thuê",
+            "Người mượn",
+            "Người ở nhờ"
+          ],
+          "required": true
+        },
+        {
+          "key": "vehicle",
+          "label": "Tên phương tiện",
+          "kind": "text",
+          "required": true,
+          "hint": "Chưa đặt tên thì ghi như thường gọi, ví dụ ghe gỗ hai chèo."
+        },
+        {
+          "key": "vehicleType",
+          "label": "Loại",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ ghe, xuồng, tàu cá, sà lan, xe ô tô nhà ở."
+        },
+        {
+          "key": "vehicleNumber",
+          "label": "Số hiệu phương tiện (nếu có)",
+          "kind": "text"
+        },
+        {
+          "key": "plate",
+          "label": "Biển số hoặc số đăng ký (nếu có)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "title": "Chủ sở hữu phương tiện",
+      "when": {
+        "in": [
+          "relation",
+          [
+            "Người thuê",
+            "Người mượn",
+            "Người ở nhờ"
+          ]
+        ]
+      },
+      "person": "owner",
+      "note": "Chủ sở hữu là tổ chức thì mục ngày sinh và số định danh trên tờ khai để trống.",
+      "fields": [
+        {
+          "key": "ownerKind",
+          "label": "Chủ sở hữu là",
+          "kind": "choice",
+          "choices": [
+            "Cá nhân",
+            "Tổ chức"
+          ],
+          "required": true
+        },
+        {
+          "key": "ownerName",
+          "label": "Họ, chữ đệm và tên",
+          "kind": "name",
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Cá nhân"
+            ]
+          }
+        },
+        {
+          "key": "ownerDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Cá nhân"
+            ]
+          },
+          "partial": true
+        },
+        {
+          "key": "ownerId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": {
+            "not": {
+              "filled": "ownerPass"
+            }
+          },
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Cá nhân"
+            ]
+          }
+        },
+        {
+          "key": "ownerPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "ownerKind",
+                  "Cá nhân"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "ownerId"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "ownerHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Cá nhân"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "orgName",
+          "label": "Tên tổ chức",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Tổ chức"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi đủ như trên giấy đăng ký, ví dụ Công ty TNHH Vận tải Thử Nghiệm."
+        },
+        {
+          "key": "orgHome",
+          "label": "Địa chỉ trụ sở",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "ownerKind",
+              "Tổ chức"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "title": "Nơi thường xuyên đậu, đỗ",
+      "note": "Không đậu, đỗ ở địa điểm cấm, khu vực cấm. Đã có hợp đồng thuê bến bãi hoặc văn bản chấp thuận của nơi quản lý bến bãi thì không phải đăng ký nơi đậu, đỗ (khoản 2 Điều 3 Nghị định số 154/2024/NĐ-CP, được sửa đổi tại khoản 1 Điều 4 Nghị định số 58/2026/NĐ-CP).",
+      "fields": [
+        {
+          "key": "parking",
+          "label": "Địa chỉ cụ thể",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ bến Thử Nghiệm, rạch Mẫu, khu phố 2, phường Lái Thiêu, Thành phố Hồ Chí Minh."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người đề nghị ký và ghi rõ họ tên trên bản in. Nộp cùng hồ sơ đăng ký cư trú.",
+      "fields": [
+        {
+          "key": "ward",
+          "label": "Kính gửi Ủy ban nhân dân",
+          "kind": "text",
+          "required": true,
+          "hint": "Ghi cả chữ xã, phường hoặc đặc khu, ví dụ phường Lái Thiêu."
+        },
+        {
+          "key": "province",
+          "label": "Tỉnh, thành phố",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Thành phố Hồ Chí Minh."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [],
+  "fill": {
+    "province": {
+      "text": "province",
+      "blank": "…."
+    },
+    "office": {
+      "join": [
+        "UBND ",
+        {
+          "upper": "ward"
+        }
+      ],
+      "when": {
+        "filled": "ward"
+      },
+      "blank": "…..............."
+    },
+    "agency": {
+      "join": [
+        "Ủy ban nhân dân ",
+        {
+          "text": "ward"
+        }
+      ],
+      "when": {
+        "filled": "ward"
+      },
+      "blank": "………………."
+    },
+    "wardAgain": {
+      "upper": "ward",
+      "blank": "………"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "…"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "…"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "…"
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "……"
+    },
+    "selfName": {
+      "text": "selfName",
+      "blank": "…………………………………………………"
+    },
+    "selfBirthDay": {
+      "datePart": [
+        "selfDate",
+        "day"
+      ],
+      "blank": "..."
+    },
+    "selfBirthMonth": {
+      "datePart": [
+        "selfDate",
+        "month"
+      ],
+      "blank": "..."
+    },
+    "selfBirthYear": {
+      "datePart": [
+        "selfDate",
+        "year"
+      ],
+      "blank": "…………………………………………"
+    },
+    "selfId": {
+      "text": "selfId",
+      "blank": "……………………………………………..……"
+    },
+    "selfHome": {
+      "text": "selfHome",
+      "blank": "………………………………………………………….…"
+    },
+    "relation": {
+      "text": "relation",
+      "blank": "…………………………………………"
+    },
+    "vehicle": {
+      "text": "vehicle",
+      "blank": "………………………………………………………"
+    },
+    "vehicleType": {
+      "text": "vehicleType",
+      "blank": "……………………………………………………………………"
+    },
+    "vehicleNumber": {
+      "text": "vehicleNumber",
+      "blank": "………………………………………"
+    },
+    "plate": {
+      "text": "plate",
+      "blank": "……………………………"
+    },
+    "ownerName": {
+      "join": [
+        {
+          "from": [
+            "ownerName",
+            "orgName"
+          ]
+        },
+        {
+          "text": "selfName",
+          "when": {
+            "eq": [
+              "relation",
+              "Chủ sở hữu"
+            ]
+          }
+        }
+      ],
+      "blank": "…………………………………………………"
+    },
+    "ownerBirthDay": {
+      "join": [
+        {
+          "datePart": [
+            "ownerDate",
+            "day"
+          ]
+        },
+        {
+          "datePart": [
+            "selfDate",
+            "day"
+          ],
+          "when": {
+            "eq": [
+              "relation",
+              "Chủ sở hữu"
+            ]
+          }
+        }
+      ],
+      "blank": "..."
+    },
+    "ownerBirthMonth": {
+      "join": [
+        {
+          "datePart": [
+            "ownerDate",
+            "month"
+          ]
+        },
+        {
+          "datePart": [
+            "selfDate",
+            "month"
+          ],
+          "when": {
+            "eq": [
+              "relation",
+              "Chủ sở hữu"
+            ]
+          }
+        }
+      ],
+      "blank": "..."
+    },
+    "ownerBirthYear": {
+      "join": [
+        {
+          "datePart": [
+            "ownerDate",
+            "year"
+          ]
+        },
+        {
+          "datePart": [
+            "selfDate",
+            "year"
+          ],
+          "when": {
+            "eq": [
+              "relation",
+              "Chủ sở hữu"
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "ownerHome": {
+      "join": [
+        {
+          "from": [
+            "ownerHome",
+            "orgHome"
+          ]
+        },
+        {
+          "text": "selfHome",
+          "when": {
+            "eq": [
+              "relation",
+              "Chủ sở hữu"
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………….……. …………………………………………………………………………"
+    },
+    "ownerId": {
+      "join": [
+        {
+          "join": [
+            {
+              "text": "ownerId"
+            },
+            {
+              "join": [
+                "Hộ chiếu ",
+                {
+                  "text": "ownerPass"
+                }
+              ],
+              "when": {
+                "filled": "ownerPass"
+              }
+            }
+          ]
+        },
+        {
+          "text": "selfId",
+          "when": {
+            "eq": [
+              "relation",
+              "Chủ sở hữu"
+            ]
+          }
+        }
+      ],
+      "blank": "……….……….."
+    },
+    "parking": {
+      "text": "parking",
+      "blank": "……………………………….. …………………………………………………………………………"
+    }
+  }
+}

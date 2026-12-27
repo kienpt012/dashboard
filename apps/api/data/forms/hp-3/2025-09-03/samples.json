@@ -1,0 +1,40 @@
+[
+  {
+    "selfName": "Nguyễn Thị Sinh Viên",
+    "selfDate": "2006-03-04",
+    "selfId": "000000000811",
+    "birthPlace": "Thành phố Hồ Chí Minh",
+    "className": "D24CNTT01",
+    "course": "2024 - 2028",
+    "faculty": "Công nghệ thông tin",
+    "group": "Hưởng trợ cấp xã hội hằng tháng, từ 16 đến 22 tuổi, học đại học",
+    "studentCode": "2400000001",
+    "agency": "Trường Đại học Thử Nghiệm",
+    "signPlace": "Lái Thiêu",
+    "signDate": "2026-12-20"
+  },
+  {
+    "selfName": "Trần Văn Học Nghề",
+    "selfDate": "2010-05-06",
+    "selfId": "000000000812",
+    "birthPlace": "Tỉnh Giả Định",
+    "className": "TC25A",
+    "course": "2025 - 2027",
+    "group": "Tốt nghiệp trung học cơ sở học lên trung cấp",
+    "studentCode": "TC0000002",
+    "agency": "Trường Cao đẳng nghề Thử Nghiệm"
+  },
+  {
+    "selfName": "Kpă Mẫu Thử",
+    "selfDate": "2005-07-08",
+    "selfId": "000000000813",
+    "birthPlace": "Xã Mẫu Giả, tỉnh Giả Định",
+    "className": "Quản lý công nghiệp chất lượng cao 02",
+    "course": "2023 - 2027",
+    "faculty": "Kinh tế và Quản trị kinh doanh",
+    "group": "Dân tộc thiểu số thuộc hộ nghèo, hộ cận nghèo",
+    "studentCode": "2300000003",
+    "agency": "Trường Đại học Thử Nghiệm, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "signDate": "2026-12-22"
+  }
+]

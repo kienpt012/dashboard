@@ -1,6 +1,6 @@
 import { LoginOutlined, MenuOutlined, MoonOutlined, SunOutlined } from '@ant-design/icons';
-import { Button, Drawer, Grid } from 'antd';
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { Button, Grid } from 'antd';
+import { lazy, Suspense, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { localityTitle, useLocality } from '@/app/locality';
 import { useThemeMode } from '@/app/theme';
@@ -9,8 +9,12 @@ import { BackToTop } from '@/components/Scroll';
 import { currentYear } from '@/lib/format';
 import './public.css';
 
+// Ngăn trình đơn chỉ tải khi mở lần đầu, không làm chậm trang trên điện thoại.
+const Drawer = lazy(() => import('antd/es/drawer'));
+
 const LINKS = [
   { to: '/', label: 'Trang chủ', end: true },
+  { to: '/thu-tuc', label: 'Thủ tục hành chính', end: false },
   { to: '/phan-anh', label: 'Phản ánh, kiến nghị', end: false },
   { to: '/lich-lam-viec', label: 'Lịch làm việc', end: false },
 ];
@@ -22,6 +26,7 @@ export function PublicShell({ children, title, width, footer = true }: { childre
   const screens = Grid.useBreakpoint();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [opened, setOpened] = useState(false);
   const unit = locality.configured ? localityTitle(locality) : 'Trung tâm điều hành';
 
   useEffect(() => setOpen(false), [location.pathname, location.search]);
@@ -30,7 +35,7 @@ export function PublicShell({ children, title, width, footer = true }: { childre
   }, [title, unit, locality.brandName]);
 
   const nav = LINKS.map(link => (
-    <NavLink key={link.to} to={link.to} end={link.end} className={({ isActive }) => `pub-nav-link${isActive ? ' active' : ''}`}>
+    <NavLink key={link.to} to={link.to} end={link.end} reloadDocument={link.to === '/thu-tuc' || location.pathname === '/thu-tuc'} className={({ isActive }) => `pub-nav-link${isActive ? ' active' : ''}`}>
       {link.label}
     </NavLink>
   ));
@@ -60,17 +65,17 @@ export function PublicShell({ children, title, width, footer = true }: { childre
                 <LoginOutlined /> Cán bộ đăng nhập
               </Link>
             ) : (
-              <Button type="text" icon={<MenuOutlined />} onClick={() => setOpen(true)} aria-label="Mở menu" />
+              <Button type="text" icon={<MenuOutlined />} onClick={() => { setOpened(true); setOpen(true); }} aria-label="Mở menu" />
             )}
           </div>
         </div>
       </header>
-      <Drawer open={open} onClose={() => setOpen(false)} placement="right" size={280} title={unit}>
+      {opened && <Suspense><Drawer open={open} onClose={() => setOpen(false)} placement="right" size={280} title={unit}>
         <nav className="pub-nav vertical">{nav}</nav>
         <Link reloadDocument to="/admin/login" className="pub-login">
           <LoginOutlined /> Cán bộ đăng nhập
         </Link>
-      </Drawer>
+      </Drawer></Suspense>}
       <main className="pub-main">{children}</main>
       {footer && (
         <footer className="pub-footer">

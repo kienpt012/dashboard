@@ -1468,3 +1468,180 @@ model ForecastHistory {
   @@unique([seriesKey, year, periodKey, simulated])
   @@index([year, simulated])
 }
+
+enum ProcedureSource {
+  NATIONAL
+  GAZETTE
+  CITY
+  GOVERNMENT
+}
+
+enum ProcedureLevel {
+  LOCK
+  VERIFY
+  URGENT
+  NORMAL
+  AUTO
+}
+
+model ProcedureRevision {
+  id      String @id @default("default")
+  version Int    @default(1)
+}
+
+model ProcedureVersion {
+  id           String    @id @default(cuid())
+  code         String
+  hash         String
+  detail       Json
+  fetchedAt    DateTime
+  active       Boolean   @default(false)
+  missingSince DateTime?
+  missingCount Int       @default(0)
+  withdrawn    Boolean   @default(false)
+  version      Int       @default(1)
+  createdAt    DateTime  @default(now())
+
+  @@unique([code, hash])
+  @@index([code, active])
+}
+
+model ProcedureWard {
+  code         String   @id
+  content      Json
+  reviewedHash String
+  status       String   @default("DRAFT")
+  authorId     String
+  publisherId  String?
+  published    Json?
+  version      Int      @default(1)
+  updatedAt    DateTime @updatedAt
+}
+
+model ProcedureWardVersion {
+  code         String
+  number       Int
+  content      Json?
+  reviewedHash String
+  authorId     String
+  publisherId  String
+  restoredFrom Int?
+  note         String?
+  publishedAt  DateTime @default(now())
+
+  @@id([code, number])
+}
+
+model ProcedureFormState {
+  formId      String
+  formVersion String
+  status      String   @default("PENDING")
+  reason      String
+  version     Int      @default(1)
+  updatedAt   DateTime @updatedAt
+
+  @@id([formId, formVersion])
+}
+
+model ProcedureChange {
+  id         String         @id @default(cuid())
+  code       String
+  name       String
+  fromHash   String?
+  toHash     String?
+  level      ProcedureLevel
+  fields     Json
+  status     String         @default("OPEN")
+  dueAt      DateTime?
+  assigneeId String?
+  conclusion String?
+  version    Int            @default(1)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  @@index([status, level, dueAt])
+  @@index([code, createdAt])
+}
+
+model ProcedureSyncRun {
+  id         String              @id @default(cuid())
+  source     ProcedureSource
+  trigger    ConnectorRunTrigger
+  status     ConnectorRunStatus  @default(RUNNING)
+  startedAt  DateTime            @default(now())
+  heartbeat  DateTime            @default(now())
+  finishedAt DateTime?
+  listed     Int                 @default(0)
+  downloaded Int                 @default(0)
+  changed    Int                 @default(0)
+  filled     Int                 @default(0)
+  errors     Int                 @default(0)
+  errorCode  String?
+  cursor     Json?
+
+  @@index([source, startedAt])
+}
+
+model LegalNotice {
+  id        String          @id @default(cuid())
+  source    ProcedureSource
+  sourceId  String
+  code      String
+  title     String
+  kind      String          @default("")
+  issuer    String          @default("")
+  issued    String
+  effective String?
+  status    String          @default("Chưa xác định")
+  url       String
+  files     String[]
+  text      String?
+  hash      String
+  mark      String?
+  relations Json
+  fetchedAt DateTime        @default(now())
+
+  @@unique([source, sourceId])
+  @@index([code])
+}
+
+model LegalGap {
+  kind      String
+  year      Int
+  number    Int
+  status    String   @default("MISSING")
+  note      String   @default("")
+  version   Int      @default(1)
+  updatedAt DateTime @updatedAt
+
+  @@id([kind, year, number])
+  @@index([year, status])
+}
+
+model ProcedureDemand {
+  day   DateTime @db.Date
+  kind  String
+  code  String
+  count Int      @default(1)
+
+  @@id([day, kind, code])
+}
+
+model ProcedureReport {
+  id         String    @id @default(cuid())
+  code       String
+  field      String
+  reason     String
+  note       String?
+  status     String    @default("OPEN")
+  resolution String?
+  handlerId  String?
+  handledAt  DateTime?
+  /// Gửi lại cùng một chỗ từ cùng một nơi, không tính là lượt độc lập.
+  repeated   Boolean   @default(false)
+  version    Int       @default(1)
+  createdAt  DateTime  @default(now())
+
+  @@index([code, field, status])
+  @@index([status, createdAt])
+}

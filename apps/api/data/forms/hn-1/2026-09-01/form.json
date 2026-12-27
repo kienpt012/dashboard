@@ -1,0 +1,1795 @@
+{
+  "id": "hn-1",
+  "version": "2026-09-01",
+  "title": "Giấy đề nghị rà soát, công nhận hộ nghèo, hộ cận nghèo, hộ thoát nghèo",
+  "number": "Mẫu số 01",
+  "issuedBy": {
+    "code": "25/2026/TT-BNNMT",
+    "annex": "Phụ lục I",
+    "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-25-2026-tt-bnnmt-469669.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwp-zdPsOYaITKy-qthC_BkAUdgBLy2pE5XVEhTfchPpCmeM6xJWVXm2ge-7rnN-_jCpOzP_AAe81fC2hF3gD57w~~&file_name=2026_325_25%2f2026%2fTT-BNNMT.docx",
+    "date": "2026-05-27"
+  },
+  "validFrom": "2026-09-01",
+  "validTo": null,
+  "files": {
+    "source": "9ec77a802e9414cab18482e221df351ebde7f74b9e29e20b431a5d98992d113c",
+    "template": "31af539d0281ba6d0873c6f3e1e4f3d8a9e2eddb379a40594ce467c28cc895a3"
+  },
+  "uses": [
+    {
+      "procedure": "1.116214",
+      "title": "Công nhận hộ nghèo, hộ cận nghèo, hộ thoát nghèo định kỳ hằng năm theo chuẩn nghèo đa chiều quốc gia giai đoạn 2027-2030",
+      "row": "Giấy đề nghị rà soát, công nhận hộ nghèo, hộ cận nghèo, hộ thoát nghèo theo Mẫu số 01 ban hành kèm theo Thông tư số 25/2026/TT-BNNMT"
+    },
+    {
+      "procedure": "1.116215",
+      "title": "Công nhận hộ nghèo, hộ cận nghèo, hộ thoát nghèo trong năm theo chuẩn nghèo đa chiều quốc gia giai đoạn 2027-2030",
+      "row": "Giấy đề nghị rà soát, công nhận hộ nghèo, hộ cận nghèo, hộ thoát nghèo theo Mẫu số 01 ban hành kèm theo Thông tư số 25/2026/TT-BNNMT"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người đề nghị",
+      "card": true,
+      "primary": true,
+      "scope": "all",
+      "addresses": [
+        "selfHome"
+      ]
+    },
+    {
+      "key": "member1",
+      "label": "Người thứ nhất (người đề nghị)",
+      "card": false,
+      "share": {
+        "when": {
+          "filled": "memberCount"
+        },
+        "fields": {
+          "member1Name": "selfName",
+          "member1Gender": "selfGender",
+          "member1Date": "selfDate"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Nội dung đề nghị",
+      "note": "Rà soát định kỳ từ ngày 01/9 đến hết ngày 14/12, rà soát trong năm từ ngày 01/01 đến hết ngày 31/8. Trường hợp đột xuất do Chủ tịch UBND cấp xã quyết định thời gian (khoản 1 Điều 5, khoản 1 và khoản 6 Điều 6 Thông tư số 25/2026/TT-BNNMT).",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Đề nghị công nhận",
+          "kind": "choice",
+          "choices": [
+            "Hộ nghèo",
+            "Hộ cận nghèo",
+            "Hộ thoát nghèo"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Hộ thoát nghèo dành cho hộ đang có tên trong danh sách hộ nghèo, hộ cận nghèo."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Người đề nghị",
+      "person": "self",
+      "note": "Ghi một người trong hộ đứng tên đề nghị. Người ngoài hộ khai giúp không ghi tên mình.",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "selfIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi thường trú",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "selfSame",
+          "label": "Đang ở tại nơi thường trú?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "selfCurrent",
+          "label": "Nơi ở hiện tại",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "selfSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi thường trú."
+        }
+      ]
+    },
+    {
+      "id": "household",
+      "title": "Các thành viên của hộ",
+      "fields": [
+        {
+          "key": "memberCount",
+          "label": "Số người trong hộ",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "Từ 4 trở lên"
+          ],
+          "required": true,
+          "hint": "Tính cả người đề nghị, chủ hộ và trẻ em."
+        },
+        {
+          "key": "memberMore",
+          "label": "Số người từ người thứ tư trở đi",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "memberCount",
+              "Từ 4 trở lên"
+            ]
+          },
+          "hint": "Lấy số người trong hộ trừ 3, ví dụ hộ có 6 người thì chọn 3. Tờ khai này ghi được tối đa 10 người."
+        }
+      ]
+    },
+    {
+      "id": "member1",
+      "title": "Người thứ nhất (người đề nghị)",
+      "when": {
+        "filled": "memberCount"
+      },
+      "person": "member1",
+      "fields": [
+        {
+          "key": "member1Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "member1Gender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "member1Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "member1Relation",
+          "label": "Quan hệ với chủ hộ",
+          "kind": "choice",
+          "choices": [
+            "Chủ hộ",
+            "Vợ",
+            "Chồng",
+            "Bố",
+            "Mẹ",
+            "Con",
+            "Quan hệ khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "member1Detail",
+          "label": "Ghi rõ quan hệ với chủ hộ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "member1Relation",
+              "Quan hệ khác"
+            ]
+          },
+          "hint": "Ví dụ cháu nội, em ruột."
+        },
+        {
+          "key": "member1State",
+          "label": "Việc làm, học tập",
+          "kind": "choice",
+          "choices": [
+            "Có việc làm",
+            "Không có việc làm",
+            "Đang đi học"
+          ],
+          "required": {
+            "ageAtLeast": [
+              "member1Date",
+              6
+            ]
+          },
+          "hint": "Trẻ dưới 6 tuổi có thể để trống."
+        }
+      ]
+    },
+    {
+      "id": "member2",
+      "title": "Người thứ hai",
+      "when": {
+        "in": [
+          "memberCount",
+          [
+            "2",
+            "3",
+            "Từ 4 trở lên"
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "key": "member2Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "member2Gender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "member2Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "member2Relation",
+          "label": "Quan hệ với chủ hộ",
+          "kind": "choice",
+          "choices": [
+            "Chủ hộ",
+            "Vợ",
+            "Chồng",
+            "Bố",
+            "Mẹ",
+            "Con",
+            "Quan hệ khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "member2Detail",
+          "label": "Ghi rõ quan hệ với chủ hộ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "member2Relation",
+              "Quan hệ khác"
+            ]
+          },
+          "hint": "Ví dụ cháu nội, em ruột."
+        },
+        {
+          "key": "member2State",
+          "label": "Việc làm, học tập",
+          "kind": "choice",
+          "choices": [
+            "Có việc làm",
+            "Không có việc làm",
+            "Đang đi học"
+          ],
+          "required": {
+            "ageAtLeast": [
+              "member2Date",
+              6
+            ]
+          },
+          "hint": "Trẻ dưới 6 tuổi có thể để trống."
+        }
+      ]
+    },
+    {
+      "id": "member3",
+      "title": "Người thứ ba",
+      "when": {
+        "in": [
+          "memberCount",
+          [
+            "3",
+            "Từ 4 trở lên"
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "key": "member3Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "member3Gender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "member3Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "member3Relation",
+          "label": "Quan hệ với chủ hộ",
+          "kind": "choice",
+          "choices": [
+            "Chủ hộ",
+            "Vợ",
+            "Chồng",
+            "Bố",
+            "Mẹ",
+            "Con",
+            "Quan hệ khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "member3Detail",
+          "label": "Ghi rõ quan hệ với chủ hộ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "member3Relation",
+              "Quan hệ khác"
+            ]
+          },
+          "hint": "Ví dụ cháu nội, em ruột."
+        },
+        {
+          "key": "member3State",
+          "label": "Việc làm, học tập",
+          "kind": "choice",
+          "choices": [
+            "Có việc làm",
+            "Không có việc làm",
+            "Đang đi học"
+          ],
+          "required": {
+            "ageAtLeast": [
+              "member3Date",
+              6
+            ]
+          },
+          "hint": "Trẻ dưới 6 tuổi có thể để trống."
+        }
+      ]
+    },
+    {
+      "id": "more{i}",
+      "title": "Người ghi thêm, số {i}",
+      "when": {
+        "eq": [
+          "memberCount",
+          "Từ 4 trở lên"
+        ]
+      },
+      "repeat": {
+        "count": "memberMore",
+        "max": 7,
+        "minRows": 1
+      },
+      "fields": [
+        {
+          "key": "more{i}Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "more{i}Gender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "more{i}Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "more{i}Relation",
+          "label": "Quan hệ với chủ hộ",
+          "kind": "choice",
+          "choices": [
+            "Chủ hộ",
+            "Vợ",
+            "Chồng",
+            "Bố",
+            "Mẹ",
+            "Con",
+            "Quan hệ khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "more{i}Detail",
+          "label": "Ghi rõ quan hệ với chủ hộ",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "more{i}Relation",
+              "Quan hệ khác"
+            ]
+          },
+          "hint": "Ví dụ cháu nội, em ruột."
+        },
+        {
+          "key": "more{i}State",
+          "label": "Việc làm, học tập",
+          "kind": "choice",
+          "choices": [
+            "Có việc làm",
+            "Không có việc làm",
+            "Đang đi học"
+          ],
+          "required": {
+            "ageAtLeast": [
+              "more{i}Date",
+              6
+            ]
+          },
+          "hint": "Trẻ dưới 6 tuổi có thể để trống."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "title": "Lý do đề nghị",
+      "fields": [
+        {
+          "key": "reasonKind",
+          "label": "Lý do chính",
+          "kind": "choice",
+          "choices": [
+            "Bị ảnh hưởng bởi thiên tai",
+            "Môi trường bị ô nhiễm nặng",
+            "Tai nạn hoặc bệnh tật nặng",
+            "Rủi ro về kinh tế",
+            "Rủi ro về xã hội",
+            "Có biến động về nhân khẩu",
+            "Lý do khác"
+          ],
+          "required": true,
+          "when": {
+            "not": {
+              "eq": [
+                "kind",
+                "Hộ thoát nghèo"
+              ]
+            }
+          },
+          "wide": true
+        },
+        {
+          "key": "reason",
+          "label": "Nêu rõ lý do",
+          "kind": "long",
+          "required": {
+            "any": [
+              {
+                "eq": [
+                  "kind",
+                  "Hộ thoát nghèo"
+                ]
+              },
+              {
+                "eq": [
+                  "reasonKind",
+                  "Lý do khác"
+                ]
+              }
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi ngắn gọn việc đã xảy ra, ví dụ nhà tốc mái do bão, hoặc có người trong hộ đã tìm được việc làm."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người đề nghị ký và ghi rõ họ tên trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi Chủ tịch UBND xã, phường, đặc khu",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Chỉ ghi tên nơi cư trú, ví dụ Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "selfIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "selfIssued",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "member2Relation",
+      "when": {
+        "eq": [
+          "member2Relation",
+          "Chủ hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "member1Relation",
+                "Chủ hộ"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Đã có người khác được chọn là chủ hộ."
+    },
+    {
+      "field": "member3Relation",
+      "when": {
+        "eq": [
+          "member3Relation",
+          "Chủ hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "member1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member2Relation",
+                "Chủ hộ"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Đã có người khác được chọn là chủ hộ."
+    },
+    {
+      "field": "more1Relation",
+      "when": {
+        "eq": [
+          "more1Relation",
+          "Chủ hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "member1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member3Relation",
+                "Chủ hộ"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Đã có người khác được chọn là chủ hộ."
+    },
+    {
+      "field": "more2Relation",
+      "when": {
+        "eq": [
+          "more2Relation",
+          "Chủ hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "member1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member3Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more1Relation",
+                "Chủ hộ"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Đã có người khác được chọn là chủ hộ."
+    },
+    {
+      "field": "more3Relation",
+      "when": {
+        "eq": [
+          "more3Relation",
+          "Chủ hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "member1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member3Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more2Relation",
+                "Chủ hộ"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Đã có người khác được chọn là chủ hộ."
+    },
+    {
+      "field": "more4Relation",
+      "when": {
+        "eq": [
+          "more4Relation",
+          "Chủ hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "member1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member3Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more3Relation",
+                "Chủ hộ"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Đã có người khác được chọn là chủ hộ."
+    },
+    {
+      "field": "more5Relation",
+      "when": {
+        "eq": [
+          "more5Relation",
+          "Chủ hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "member1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member3Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more3Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more4Relation",
+                "Chủ hộ"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Đã có người khác được chọn là chủ hộ."
+    },
+    {
+      "field": "more6Relation",
+      "when": {
+        "eq": [
+          "more6Relation",
+          "Chủ hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "member1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member3Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more3Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more4Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more5Relation",
+                "Chủ hộ"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Đã có người khác được chọn là chủ hộ."
+    },
+    {
+      "field": "more7Relation",
+      "when": {
+        "eq": [
+          "more7Relation",
+          "Chủ hộ"
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "eq": [
+                "member1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "member3Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more1Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more2Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more3Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more4Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more5Relation",
+                "Chủ hộ"
+              ]
+            },
+            {
+              "eq": [
+                "more6Relation",
+                "Chủ hộ"
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Đã có người khác được chọn là chủ hộ."
+    },
+    {
+      "field": "member1Relation",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "memberCount",
+              "1"
+            ]
+          },
+          {
+            "filled": "member1Relation"
+          }
+        ]
+      },
+      "unless": {
+        "eq": [
+          "member1Relation",
+          "Chủ hộ"
+        ]
+      },
+      "message": "Hộ chỉ có một người thì người đó là chủ hộ (khoản 4 Điều 10 Luật Cư trú)."
+    },
+    {
+      "field": "memberCount",
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "memberCount",
+                  "2"
+                ]
+              },
+              {
+                "filled": "member1Relation"
+              },
+              {
+                "filled": "member2Relation"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "memberCount",
+                  "3"
+                ]
+              },
+              {
+                "filled": "member1Relation"
+              },
+              {
+                "filled": "member2Relation"
+              },
+              {
+                "filled": "member3Relation"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "memberMore",
+                  "1"
+                ]
+              },
+              {
+                "filled": "member1Relation"
+              },
+              {
+                "filled": "member2Relation"
+              },
+              {
+                "filled": "member3Relation"
+              },
+              {
+                "filled": "more1Relation"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "memberMore",
+                  "2"
+                ]
+              },
+              {
+                "filled": "member1Relation"
+              },
+              {
+                "filled": "member2Relation"
+              },
+              {
+                "filled": "member3Relation"
+              },
+              {
+                "filled": "more1Relation"
+              },
+              {
+                "filled": "more2Relation"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "memberMore",
+                  "3"
+                ]
+              },
+              {
+                "filled": "member1Relation"
+              },
+              {
+                "filled": "member2Relation"
+              },
+              {
+                "filled": "member3Relation"
+              },
+              {
+                "filled": "more1Relation"
+              },
+              {
+                "filled": "more2Relation"
+              },
+              {
+                "filled": "more3Relation"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "memberMore",
+                  "4"
+                ]
+              },
+              {
+                "filled": "member1Relation"
+              },
+              {
+                "filled": "member2Relation"
+              },
+              {
+                "filled": "member3Relation"
+              },
+              {
+                "filled": "more1Relation"
+              },
+              {
+                "filled": "more2Relation"
+              },
+              {
+                "filled": "more3Relation"
+              },
+              {
+                "filled": "more4Relation"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "memberMore",
+                  "5"
+                ]
+              },
+              {
+                "filled": "member1Relation"
+              },
+              {
+                "filled": "member2Relation"
+              },
+              {
+                "filled": "member3Relation"
+              },
+              {
+                "filled": "more1Relation"
+              },
+              {
+                "filled": "more2Relation"
+              },
+              {
+                "filled": "more3Relation"
+              },
+              {
+                "filled": "more4Relation"
+              },
+              {
+                "filled": "more5Relation"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "memberMore",
+                  "6"
+                ]
+              },
+              {
+                "filled": "member1Relation"
+              },
+              {
+                "filled": "member2Relation"
+              },
+              {
+                "filled": "member3Relation"
+              },
+              {
+                "filled": "more1Relation"
+              },
+              {
+                "filled": "more2Relation"
+              },
+              {
+                "filled": "more3Relation"
+              },
+              {
+                "filled": "more4Relation"
+              },
+              {
+                "filled": "more5Relation"
+              },
+              {
+                "filled": "more6Relation"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "memberMore",
+                  "7"
+                ]
+              },
+              {
+                "filled": "member1Relation"
+              },
+              {
+                "filled": "member2Relation"
+              },
+              {
+                "filled": "member3Relation"
+              },
+              {
+                "filled": "more1Relation"
+              },
+              {
+                "filled": "more2Relation"
+              },
+              {
+                "filled": "more3Relation"
+              },
+              {
+                "filled": "more4Relation"
+              },
+              {
+                "filled": "more5Relation"
+              },
+              {
+                "filled": "more6Relation"
+              },
+              {
+                "filled": "more7Relation"
+              }
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "eq": [
+              "member1Relation",
+              "Chủ hộ"
+            ]
+          },
+          {
+            "eq": [
+              "member2Relation",
+              "Chủ hộ"
+            ]
+          },
+          {
+            "eq": [
+              "member3Relation",
+              "Chủ hộ"
+            ]
+          },
+          {
+            "eq": [
+              "more1Relation",
+              "Chủ hộ"
+            ]
+          },
+          {
+            "eq": [
+              "more2Relation",
+              "Chủ hộ"
+            ]
+          },
+          {
+            "eq": [
+              "more3Relation",
+              "Chủ hộ"
+            ]
+          },
+          {
+            "eq": [
+              "more4Relation",
+              "Chủ hộ"
+            ]
+          },
+          {
+            "eq": [
+              "more5Relation",
+              "Chủ hộ"
+            ]
+          },
+          {
+            "eq": [
+              "more6Relation",
+              "Chủ hộ"
+            ]
+          },
+          {
+            "eq": [
+              "more7Relation",
+              "Chủ hộ"
+            ]
+          }
+        ]
+      },
+      "message": "Danh sách chưa có chủ hộ. Ghi cả chủ hộ, ở ô quan hệ chọn Chủ hộ."
+    }
+  ],
+  "fill": {
+    "kind": {
+      "upper": "kind",
+      "blank": "………………."
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "...................."
+    },
+    "selfName": {
+      "text": "selfName",
+      "blank": "..................................................."
+    },
+    "selfGender": {
+      "join": [
+        {
+          "join": [
+            "1"
+          ],
+          "when": {
+            "eq": [
+              "selfGender",
+              "Nam"
+            ]
+          }
+        },
+        {
+          "join": [
+            "2"
+          ],
+          "when": {
+            "eq": [
+              "selfGender",
+              "Nữ"
+            ]
+          }
+        }
+      ],
+      "blank": "........."
+    },
+    "selfBirthDay": {
+      "datePart": [
+        "selfDate",
+        "day"
+      ],
+      "blank": "........"
+    },
+    "selfBirthMonth": {
+      "datePart": [
+        "selfDate",
+        "month"
+      ],
+      "blank": "........"
+    },
+    "selfBirthYear": {
+      "datePart": [
+        "selfDate",
+        "year"
+      ],
+      "blank": ".........."
+    },
+    "selfEthnic": {
+      "text": "selfEthnic",
+      "blank": "........."
+    },
+    "selfId": {
+      "text": "selfId",
+      "blank": "........................................"
+    },
+    "selfIssuedDay": {
+      "datePart": [
+        "selfIssued",
+        "day"
+      ],
+      "blank": "........."
+    },
+    "selfIssuedMonth": {
+      "datePart": [
+        "selfIssued",
+        "month"
+      ],
+      "blank": "........"
+    },
+    "selfIssuedYear": {
+      "datePart": [
+        "selfIssued",
+        "year"
+      ],
+      "blank": "…....."
+    },
+    "selfHome": {
+      "text": "selfHome",
+      "blank": "....................................................................................................."
+    },
+    "selfCurrent": {
+      "from": [
+        "selfCurrent",
+        "selfHome"
+      ],
+      "when": {
+        "filled": "selfSame"
+      },
+      "blank": "......................................................................................................."
+    },
+    "member1Name": {
+      "text": "member1Name"
+    },
+    "member1Gender": {
+      "join": [
+        {
+          "join": [
+            "1"
+          ],
+          "when": {
+            "eq": [
+              "member1Gender",
+              "Nam"
+            ]
+          }
+        },
+        {
+          "join": [
+            "2"
+          ],
+          "when": {
+            "eq": [
+              "member1Gender",
+              "Nữ"
+            ]
+          }
+        }
+      ]
+    },
+    "member1Birth": {
+      "date": "member1Date"
+    },
+    "member1Relation": {
+      "join": [
+        {
+          "text": "member1Relation",
+          "when": {
+            "not": {
+              "eq": [
+                "member1Relation",
+                "Quan hệ khác"
+              ]
+            }
+          }
+        },
+        {
+          "text": "member1Detail"
+        }
+      ]
+    },
+    "member1State": {
+      "text": "member1State"
+    },
+    "member2Name": {
+      "text": "member2Name"
+    },
+    "member2Gender": {
+      "join": [
+        {
+          "join": [
+            "1"
+          ],
+          "when": {
+            "eq": [
+              "member2Gender",
+              "Nam"
+            ]
+          }
+        },
+        {
+          "join": [
+            "2"
+          ],
+          "when": {
+            "eq": [
+              "member2Gender",
+              "Nữ"
+            ]
+          }
+        }
+      ]
+    },
+    "member2Birth": {
+      "date": "member2Date"
+    },
+    "member2Relation": {
+      "join": [
+        {
+          "text": "member2Relation",
+          "when": {
+            "not": {
+              "eq": [
+                "member2Relation",
+                "Quan hệ khác"
+              ]
+            }
+          }
+        },
+        {
+          "text": "member2Detail"
+        }
+      ]
+    },
+    "member2State": {
+      "text": "member2State"
+    },
+    "member3Name": {
+      "text": "member3Name"
+    },
+    "member3Gender": {
+      "join": [
+        {
+          "join": [
+            "1"
+          ],
+          "when": {
+            "eq": [
+              "member3Gender",
+              "Nam"
+            ]
+          }
+        },
+        {
+          "join": [
+            "2"
+          ],
+          "when": {
+            "eq": [
+              "member3Gender",
+              "Nữ"
+            ]
+          }
+        }
+      ]
+    },
+    "member3Birth": {
+      "date": "member3Date"
+    },
+    "member3Relation": {
+      "join": [
+        {
+          "text": "member3Relation",
+          "when": {
+            "not": {
+              "eq": [
+                "member3Relation",
+                "Quan hệ khác"
+              ]
+            }
+          }
+        },
+        {
+          "text": "member3Detail"
+        }
+      ]
+    },
+    "member3State": {
+      "text": "member3State"
+    },
+    "more{i}Name": {
+      "text": "more{i}Name"
+    },
+    "more{i}Gender": {
+      "join": [
+        {
+          "join": [
+            "1"
+          ],
+          "when": {
+            "eq": [
+              "more{i}Gender",
+              "Nam"
+            ]
+          }
+        },
+        {
+          "join": [
+            "2"
+          ],
+          "when": {
+            "eq": [
+              "more{i}Gender",
+              "Nữ"
+            ]
+          }
+        }
+      ]
+    },
+    "more{i}Birth": {
+      "date": "more{i}Date"
+    },
+    "more{i}Relation": {
+      "join": [
+        {
+          "text": "more{i}Relation",
+          "when": {
+            "not": {
+              "eq": [
+                "more{i}Relation",
+                "Quan hệ khác"
+              ]
+            }
+          }
+        },
+        {
+          "text": "more{i}Detail"
+        }
+      ]
+    },
+    "more{i}State": {
+      "text": "more{i}State"
+    },
+    "more{i}Seq": {
+      "join": [
+        {
+          "join": [
+            "0"
+          ],
+          "when": {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "memberMore",
+                    "7"
+                  ]
+                },
+                {
+                  "eq": [
+                    "memberMore",
+                    "{i}"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "index": 3
+        }
+      ]
+    },
+    "reason": {
+      "join": [
+        {
+          "text": "reasonKind",
+          "when": {
+            "not": {
+              "eq": [
+                "reasonKind",
+                "Lý do khác"
+              ]
+            }
+          }
+        },
+        {
+          "text": "reason"
+        }
+      ],
+      "separator": ": ",
+      "blank": ".............................................................................................."
+    },
+    "reasonRest": {
+      "join": [
+        " "
+      ],
+      "when": {
+        "any": [
+          {
+            "filled": "reasonKind"
+          },
+          {
+            "filled": "reason"
+          }
+        ]
+      },
+      "blank": "…….............................................................................................................."
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "...."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "...."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "...."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "...."
+    }
+  }
+}

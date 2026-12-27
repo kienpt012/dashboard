@@ -40,6 +40,13 @@ flowchart LR
 
 Mọi lời gọi model đi qua `OllamaService` (`apps/api/src/ollama.ts`) để thống nhất cấu hình, timeout và bảo đảm không log nội dung tài liệu.
 
+### Thủ tục hành chính cho người dân
+
+Trang công khai `/thu-tuc` và màn hình rà soát `/admin/ra-soat-thu-tuc` dùng chung API và PostgreSQL với phần điều hành. Dữ liệu
+gồm phần gốc đóng trong ảnh Docker (`apps/api/data`) và phần thay đổi trong CSDL; API ghép hai phần trong bộ nhớ và thay nguyên khối
+khi có bản mới. Tờ khai do trình duyệt điền vào tệp Word, máy chủ chỉ phát mẫu trống và khai báo ô.
+Chi tiết: [kiến trúc phần thủ tục hành chính](kien-truc-thu-tuc.md).
+
 ## 2. Pipeline bất đồng bộ: upload → duyệt
 
 ```mermaid

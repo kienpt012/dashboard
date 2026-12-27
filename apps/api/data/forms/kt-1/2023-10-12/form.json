@@ -1,0 +1,2803 @@
+{
+  "id": "kt-1",
+  "version": "2023-10-12",
+  "title": "Đơn đề nghị xác định mức độ khuyết tật và cấp, đổi Giấy xác nhận khuyết tật",
+  "number": "Mẫu số 01",
+  "issuedBy": {
+    "code": "01/2019/TT-BLĐTBXH",
+    "annex": "bản sửa đổi năm 2023",
+    "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-01-2019-tt-bldtbxh-28499.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRXb65s2o8C6XZNMTSzcNhDz-3vYiO7FURsSUf7AP9xX5FFZWVdnDrsHB_zAqkwjddy8KgW8rzZ2RyNI5rCyuM_Q~~&file_name=2019_249+%2b+250_01-2019-TT-BL%c4%90TBXH.doc",
+    "date": "2019-01-02",
+    "note": "Đã bỏ nội dung \"Hộ khẩu thường trú\" ở Mục I và Mục II theo khoản 5 Điều 2 Thông tư số 08/2023/TT-BLĐTBXH, có hiệu lực từ ngày 12/10/2023."
+  },
+  "validFrom": "2023-10-12",
+  "validTo": null,
+  "files": {
+    "source": "f9f58270e581503a682ef70740491f57165e9e79f4a16e5b411847ec495c248b",
+    "template": "874c87a7bc18aae4b227964d7b221b925bec382437e4109e3198eb4b788c5cec"
+  },
+  "uses": [
+    {
+      "procedure": "1.001653",
+      "title": "Đổi, cấp lại Giấy xác nhận khuyết tật",
+      "row": "Đơn đề nghị cấp đổi, cấp lại Giấy xác nhận khuyết tật theo Mẫu số 01 ban hành kèm theo Thông tư số 01/2019/TT-BLĐTBXH (được sửa đổi, bổ sung tại Thông tư số 08/2023/TT-BLĐTBXH)",
+      "limits": {
+        "kind": [
+          "Cấp lại Giấy xác nhận khuyết tật",
+          "Cấp đổi Giấy xác nhận khuyết tật"
+        ]
+      }
+    },
+    {
+      "procedure": "1.001699",
+      "title": "Xác định, xác định lại mức độ khuyết tật và cấp Giấy xác nhận khuyết tật",
+      "row": "+ Đơn đề nghị theo Mẫu số 01 ban hành kèm Thông tư số 01/2019/TT-BLĐTBXH (được sửa đổi, bổ sung tại Thông tư số 08/2023/TT-BLĐTBXH).",
+      "limits": {
+        "kind": [
+          "Xác định mức độ khuyết tật và cấp giấy lần đầu",
+          "Xác định lại mức độ khuyết tật và cấp giấy",
+          "Cấp lại Giấy xác nhận khuyết tật"
+        ]
+      }
+    }
+  ],
+  "people": [
+    {
+      "key": "person",
+      "label": "Người khuyết tật",
+      "card": true,
+      "primary": true,
+      "addresses": [
+        "personHome"
+      ],
+      "scope": "passport"
+    },
+    {
+      "key": "rep",
+      "label": "Người đại diện hợp pháp",
+      "card": true,
+      "addresses": [
+        "repHome"
+      ],
+      "scope": "address"
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Nội dung đề nghị",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Đề nghị",
+          "kind": "choice",
+          "choices": [
+            "Xác định mức độ khuyết tật và cấp giấy lần đầu",
+            "Xác định lại mức độ khuyết tật và cấp giấy",
+            "Cấp lại Giấy xác nhận khuyết tật",
+            "Cấp đổi Giấy xác nhận khuyết tật"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Cấp đổi khi giấy sai thông tin hoặc hư hỏng. Cấp lại khi mất giấy, thay đổi dạng hoặc mức độ khuyết tật, hoặc người đã có giấy nay đủ 6 tuổi."
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập đơn (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    },
+    {
+      "id": "person",
+      "title": "Người khuyết tật",
+      "person": "person",
+      "fields": [
+        {
+          "key": "personName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "personDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "personGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "personId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "filled": "personPass"
+            }
+          },
+          "hint": "Người chưa có thẻ ghi số định danh trên giấy khai sinh."
+        },
+        {
+          "key": "personPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "not": {
+              "filled": "personId"
+            }
+          }
+        },
+        {
+          "key": "personHome",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "rep",
+          "label": "Có người đại diện hợp pháp?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "hint": "Chọn Có nếu cha, mẹ, người giám hộ hoặc người đại diện khác làm đơn."
+        }
+      ]
+    },
+    {
+      "id": "rep",
+      "title": "Người đại diện hợp pháp",
+      "when": {
+        "eq": [
+          "rep",
+          "Có"
+        ]
+      },
+      "person": "rep",
+      "fields": [
+        {
+          "key": "repName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "repRelation",
+          "label": "Quan hệ với người khuyết tật",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ cha, mẹ, người giám hộ."
+        },
+        {
+          "key": "repId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "filled": "repPass"
+            }
+          }
+        },
+        {
+          "key": "repPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "not": {
+              "filled": "repId"
+            }
+          }
+        },
+        {
+          "key": "repPhone",
+          "label": "Số điện thoại",
+          "kind": "phone"
+        },
+        {
+          "key": "repSame",
+          "label": "Ở cùng nơi với người khuyết tật?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "repHome",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "repSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "signs1",
+      "title": "1. Khuyết tật vận động",
+      "when": {
+        "in": [
+          "kind",
+          [
+            "Xác định mức độ khuyết tật và cấp giấy lần đầu",
+            "Xác định lại mức độ khuyết tật và cấp giấy",
+            "Cấp lại Giấy xác nhận khuyết tật"
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "key": "kind1",
+          "label": "Có khuyết tật vận động?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "hint": "Chọn Không thì mọi dòng của nhóm này ghi Không."
+        },
+        {
+          "key": "sign1_1",
+          "label": "Mềm nhẽo hoặc co cứng toàn thân",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind1",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign1_2",
+          "label": "Thiếu tay hoặc không cử động được tay",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind1",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign1_3",
+          "label": "Thiếu chân hoặc không cử động được chân",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind1",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign1_4",
+          "label": "Yếu, liệt, teo cơ hoặc hạn chế vận động tay, chân, lưng, cổ",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind1",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign1_5",
+          "label": "Cong, vẹo chân tay, lưng, cổ; gù cột sống lưng hoặc dị dạng, biến dạng khác ở đầu, cổ, lưng, tay, chân",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind1",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign1_6",
+          "label": "Có kết luận của cơ sở y tế cấp tỉnh trở lên về suy giảm chức năng vận động",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind1",
+              "Có"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signs2",
+      "title": "2. Khuyết tật nghe, nói",
+      "when": {
+        "in": [
+          "kind",
+          [
+            "Xác định mức độ khuyết tật và cấp giấy lần đầu",
+            "Xác định lại mức độ khuyết tật và cấp giấy",
+            "Cấp lại Giấy xác nhận khuyết tật"
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "key": "kind2",
+          "label": "Có khuyết tật nghe, nói?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "hint": "Chọn Không thì mọi dòng của nhóm này ghi Không."
+        },
+        {
+          "key": "sign2_1",
+          "label": "Không phát ra âm thanh, lời nói",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind2",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign2_2",
+          "label": "Phát ra âm thanh, lời nói nhưng không rõ tiếng, rõ câu",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind2",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign2_3",
+          "label": "Không nghe được",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind2",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign2_4",
+          "label": "Khiếm khuyết hoặc dị dạng cơ quan phát âm ảnh hưởng đến việc phát âm",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind2",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign2_5",
+          "label": "Khiếm khuyết hoặc dị dạng vành tai, ống tai ngoài ảnh hưởng đến nghe",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind2",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign2_6",
+          "label": "Có kết luận của cơ sở y tế cấp tỉnh trở lên về suy giảm chức năng nghe, nói",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind2",
+              "Có"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signs3",
+      "title": "3. Khuyết tật nhìn",
+      "when": {
+        "in": [
+          "kind",
+          [
+            "Xác định mức độ khuyết tật và cấp giấy lần đầu",
+            "Xác định lại mức độ khuyết tật và cấp giấy",
+            "Cấp lại Giấy xác nhận khuyết tật"
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "key": "kind3",
+          "label": "Có khuyết tật nhìn?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "hint": "Chọn Không thì mọi dòng của nhóm này ghi Không."
+        },
+        {
+          "key": "sign3_1",
+          "label": "Mù một hoặc hai mắt",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind3",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign3_2",
+          "label": "Thiếu một hoặc hai mắt",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind3",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign3_3",
+          "label": "Khó khăn khi nhìn hoặc không nhìn thấy các đồ vật",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind3",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign3_4",
+          "label": "Khó khăn khi phân biệt hoặc không phân biệt được màu sắc",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind3",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign3_5",
+          "label": "Rung, giật nhãn thị, đục nhân mắt hoặc sẹo loét giác mạc",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind3",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign3_6",
+          "label": "Bị dị tật, biến dạng ở vùng mắt",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind3",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign3_7",
+          "label": "Có kết luận của cơ sở y tế cấp tỉnh trở lên về suy giảm chức năng nhìn",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind3",
+              "Có"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signs4",
+      "title": "4. Khuyết tật thần kinh, tâm thần",
+      "when": {
+        "in": [
+          "kind",
+          [
+            "Xác định mức độ khuyết tật và cấp giấy lần đầu",
+            "Xác định lại mức độ khuyết tật và cấp giấy",
+            "Cấp lại Giấy xác nhận khuyết tật"
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "key": "kind4",
+          "label": "Có khuyết tật thần kinh, tâm thần?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "hint": "Chọn Không thì mọi dòng của nhóm này ghi Không."
+        },
+        {
+          "key": "sign4_1",
+          "label": "Thường ngồi, chơi một mình, không bao giờ nói chuyện hoặc quan tâm tới bất kỳ ai",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind4",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign4_2",
+          "label": "Có hành vi bất thường như kích động, cáu giận, sợ hãi vô cớ, ảnh hưởng sức khỏe, an toàn của bản thân và người khác",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind4",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign4_3",
+          "label": "Bất ngờ dừng mọi hoạt động, mắt mở trừng trừng, co giật, ngã xuống, sùi bọt mép, gọi hỏi không biết",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind4",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign4_4",
+          "label": "Bị mất trí nhớ, bỏ nhà đi lang thang",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind4",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign4_5",
+          "label": "Có kết luận của cơ sở y tế cấp tỉnh trở lên về suy giảm thần kinh, tâm thần",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind4",
+              "Có"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signs5",
+      "title": "5. Khuyết tật trí tuệ",
+      "when": {
+        "in": [
+          "kind",
+          [
+            "Xác định mức độ khuyết tật và cấp giấy lần đầu",
+            "Xác định lại mức độ khuyết tật và cấp giấy",
+            "Cấp lại Giấy xác nhận khuyết tật"
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "key": "kind5",
+          "label": "Có khuyết tật trí tuệ?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "hint": "Chọn Không thì mọi dòng của nhóm này ghi Không."
+        },
+        {
+          "key": "sign5_1",
+          "label": "Khó nhận biết người thân hoặc khó giao tiếp với người xung quanh so với người cùng lứa tuổi",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind5",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign5_2",
+          "label": "Chậm chạp, ngờ nghệch hoặc không làm được một việc đơn giản so với tuổi dù đã được hướng dẫn",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind5",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign5_3",
+          "label": "Khó đọc, viết, tính toán và học kỹ năng khác so với người cùng tuổi do chậm phát triển trí tuệ",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind5",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign5_4",
+          "label": "Có kết luận của cơ sở y tế cấp tỉnh trở lên về chậm phát triển trí tuệ",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind5",
+              "Có"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signs6",
+      "title": "6. Khuyết tật khác",
+      "when": {
+        "in": [
+          "kind",
+          [
+            "Xác định mức độ khuyết tật và cấp giấy lần đầu",
+            "Xác định lại mức độ khuyết tật và cấp giấy",
+            "Cấp lại Giấy xác nhận khuyết tật"
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "key": "kind6",
+          "label": "Có khuyết tật khác?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "hint": "Gồm tê bì, mất cảm giác tay chân, bệnh hô hấp, tim mạch, rối loạn đại, tiểu tiện, tự kỷ, bệnh hiếm đã có kết luận của cơ sở y tế cấp tỉnh trở lên. Chọn Không thì mọi dòng của nhóm này ghi Không."
+        },
+        {
+          "key": "sign6_1",
+          "label": "Có kết luận của cơ sở y tế cấp tỉnh trở lên về bệnh tê bì, mất cảm giác ở tay, chân hoặc sự bất thường của cơ thể làm giảm khả năng hoạt động, lao động, học tập, sinh hoạt, giao tiếp",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind6",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign6_2",
+          "label": "Có kết luận của cơ sở y tế cấp tỉnh trở lên về bệnh hô hấp, tim mạch hoặc rối loạn đại, tiểu tiện, đã điều trị liên tục trên 3 tháng mà vẫn giảm khả năng hoạt động, lao động, học tập, sinh hoạt, giao tiếp",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind6",
+              "Có"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "sign6_3",
+          "label": "Có kết luận của cơ sở y tế cấp tỉnh trở lên về rối loạn phổ tự kỷ hoặc các loại bệnh hiếm",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "kind6",
+              "Có"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "title": "Mức độ thực hiện các hoạt động",
+      "when": {
+        "all": [
+          {
+            "in": [
+              "kind",
+              [
+                "Xác định mức độ khuyết tật và cấp giấy lần đầu",
+                "Xác định lại mức độ khuyết tật và cấp giấy",
+                "Cấp lại Giấy xác nhận khuyết tật"
+              ]
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "filled": "signDate"
+                  },
+                  {
+                    "ageAtLeast": [
+                      "personDate",
+                      6,
+                      "signDate"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "filled": "signDate"
+                    }
+                  },
+                  {
+                    "ageAtLeast": [
+                      "personDate",
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "note": "Chọn mức đúng với khả năng thường ngày. Trẻ dưới 6 tuổi không phải khai mục này.",
+      "fields": [
+        {
+          "key": "act1",
+          "label": "Đi lại",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "act2",
+          "label": "Ăn, uống",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "act3",
+          "label": "Tiểu tiện, đại tiện",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "act4",
+          "label": "Vệ sinh cá nhân như đánh răng, rửa mặt, tắm rửa",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "act5",
+          "label": "Mặc, cởi quần áo, giầy dép",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "act6",
+          "label": "Nghe và hiểu người khác nói gì",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "act7",
+          "label": "Diễn đạt ý muốn và suy nghĩ qua lời nói",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "act8",
+          "label": "Làm việc gia đình phù hợp độ tuổi; lao động, sản xuất tạo thu nhập",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "act9",
+          "label": "Giao tiếp xã hội, hòa nhập cộng đồng phù hợp độ tuổi",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "act10",
+          "label": "Đọc, viết, tính toán và kỹ năng học tập khác",
+          "kind": "choice",
+          "choices": [
+            "Thực hiện được",
+            "Thực hiện được nhưng cần trợ giúp",
+            "Không thực hiện được",
+            "Không xác định được"
+          ],
+          "required": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận đơn",
+      "note": "Dòng huyện, quận trên mẫu để trống vì không còn cấp này. Người viết đơn ký và ghi rõ họ tên trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi Chủ tịch UBND xã, phường, đặc khu",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi tên nơi cư trú, ví dụ Lái Thiêu."
+        },
+        {
+          "key": "province",
+          "label": "Tỉnh, thành phố",
+          "kind": "text",
+          "required": true,
+          "hint": "Chỉ ghi tên, ví dụ Hồ Chí Minh."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập đơn (nếu ghi sẵn)",
+          "kind": "text"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "signDate",
+      "unless": {
+        "not": {
+          "before": [
+            "signDate",
+            "personDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được trước ngày sinh."
+    },
+    {
+      "field": "rep",
+      "when": {
+        "all": [
+          {
+            "filled": "personDate"
+          },
+          {
+            "eq": [
+              "rep",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "any": [
+          {
+            "all": [
+              {
+                "filled": "signDate"
+              },
+              {
+                "ageAtLeast": [
+                  "personDate",
+                  6,
+                  "signDate"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "filled": "signDate"
+                }
+              },
+              {
+                "ageAtLeast": [
+                  "personDate",
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Trẻ dưới 6 tuổi cần có người đại diện hợp pháp (khoản 2 Điều 3 Thông tư số 01/2019/TT-BLĐTBXH)."
+    }
+  ],
+  "fill": {
+    "agency": {
+      "text": "agency",
+      "blank": "...................................."
+    },
+    "province": {
+      "text": "province",
+      "blank": "......................................................................................."
+    },
+    "askFirst": {
+      "tick": {
+        "eq": [
+          "kind",
+          "Xác định mức độ khuyết tật và cấp giấy lần đầu"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "askAgain": {
+      "tick": {
+        "eq": [
+          "kind",
+          "Xác định lại mức độ khuyết tật và cấp giấy"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "askReissue": {
+      "tick": {
+        "eq": [
+          "kind",
+          "Cấp lại Giấy xác nhận khuyết tật"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "askReplace": {
+      "tick": {
+        "eq": [
+          "kind",
+          "Cấp đổi Giấy xác nhận khuyết tật"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "personName": {
+      "text": "personName",
+      "blank": ".........................................................................................................................."
+    },
+    "birthDay": {
+      "datePart": [
+        "personDate",
+        "day"
+      ],
+      "blank": ".........."
+    },
+    "birthMonth": {
+      "datePart": [
+        "personDate",
+        "month"
+      ],
+      "blank": "..........."
+    },
+    "birthYear": {
+      "datePart": [
+        "personDate",
+        "year"
+      ],
+      "blank": "........."
+    },
+    "personGender": {
+      "text": "personGender",
+      "blank": "...................................................."
+    },
+    "personId": {
+      "from": [
+        "personId",
+        "personPass"
+      ],
+      "blank": "................................................................................."
+    },
+    "personHome": {
+      "text": "personHome",
+      "blank": ".................................................................................................................."
+    },
+    "repName": {
+      "text": "repName",
+      "blank": ".........................................................................................................................."
+    },
+    "relation": {
+      "text": "repRelation",
+      "blank": "............................................................"
+    },
+    "repId": {
+      "from": [
+        "repId",
+        "repPass"
+      ],
+      "blank": "................................................................................."
+    },
+    "repHome": {
+      "join": [
+        {
+          "text": "repHome"
+        },
+        {
+          "text": "personHome",
+          "when": {
+            "eq": [
+              "repSame",
+              "Có"
+            ]
+          }
+        }
+      ],
+      "blank": ".................................................................................................................."
+    },
+    "repPhone": {
+      "text": "repPhone",
+      "blank": "....................................................................................................................."
+    },
+    "kind1Yes": {
+      "tick": {
+        "eq": [
+          "kind1",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind1No": {
+      "tick": {
+        "eq": [
+          "kind1",
+          "Không"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_1Yes": {
+      "tick": {
+        "eq": [
+          "sign1_1",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_1No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind1",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign1_1",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_2Yes": {
+      "tick": {
+        "eq": [
+          "sign1_2",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_2No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind1",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign1_2",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_3Yes": {
+      "tick": {
+        "eq": [
+          "sign1_3",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_3No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind1",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign1_3",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_4Yes": {
+      "tick": {
+        "eq": [
+          "sign1_4",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_4No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind1",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign1_4",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_5Yes": {
+      "tick": {
+        "eq": [
+          "sign1_5",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_5No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind1",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign1_5",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_6Yes": {
+      "tick": {
+        "eq": [
+          "sign1_6",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign1_6No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind1",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign1_6",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind2Yes": {
+      "tick": {
+        "eq": [
+          "kind2",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind2No": {
+      "tick": {
+        "eq": [
+          "kind2",
+          "Không"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_1Yes": {
+      "tick": {
+        "eq": [
+          "sign2_1",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_1No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind2",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign2_1",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_2Yes": {
+      "tick": {
+        "eq": [
+          "sign2_2",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_2No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind2",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign2_2",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_3Yes": {
+      "tick": {
+        "eq": [
+          "sign2_3",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_3No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind2",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign2_3",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_4Yes": {
+      "tick": {
+        "eq": [
+          "sign2_4",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_4No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind2",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign2_4",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_5Yes": {
+      "tick": {
+        "eq": [
+          "sign2_5",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_5No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind2",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign2_5",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_6Yes": {
+      "tick": {
+        "eq": [
+          "sign2_6",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign2_6No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind2",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign2_6",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind3Yes": {
+      "tick": {
+        "eq": [
+          "kind3",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind3No": {
+      "tick": {
+        "eq": [
+          "kind3",
+          "Không"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_1Yes": {
+      "tick": {
+        "eq": [
+          "sign3_1",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_1No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind3",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign3_1",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_2Yes": {
+      "tick": {
+        "eq": [
+          "sign3_2",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_2No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind3",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign3_2",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_3Yes": {
+      "tick": {
+        "eq": [
+          "sign3_3",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_3No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind3",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign3_3",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_4Yes": {
+      "tick": {
+        "eq": [
+          "sign3_4",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_4No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind3",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign3_4",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_5Yes": {
+      "tick": {
+        "eq": [
+          "sign3_5",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_5No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind3",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign3_5",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_6Yes": {
+      "tick": {
+        "eq": [
+          "sign3_6",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_6No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind3",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign3_6",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_7Yes": {
+      "tick": {
+        "eq": [
+          "sign3_7",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign3_7No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind3",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign3_7",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind4Yes": {
+      "tick": {
+        "eq": [
+          "kind4",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind4No": {
+      "tick": {
+        "eq": [
+          "kind4",
+          "Không"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_1Yes": {
+      "tick": {
+        "eq": [
+          "sign4_1",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_1No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind4",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign4_1",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_2Yes": {
+      "tick": {
+        "eq": [
+          "sign4_2",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_2No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind4",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign4_2",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_3Yes": {
+      "tick": {
+        "eq": [
+          "sign4_3",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_3No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind4",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign4_3",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_4Yes": {
+      "tick": {
+        "eq": [
+          "sign4_4",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_4No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind4",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign4_4",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_5Yes": {
+      "tick": {
+        "eq": [
+          "sign4_5",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign4_5No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind4",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign4_5",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind5Yes": {
+      "tick": {
+        "eq": [
+          "kind5",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind5No": {
+      "tick": {
+        "eq": [
+          "kind5",
+          "Không"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign5_1Yes": {
+      "tick": {
+        "eq": [
+          "sign5_1",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign5_1No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind5",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign5_1",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign5_2Yes": {
+      "tick": {
+        "eq": [
+          "sign5_2",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign5_2No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind5",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign5_2",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign5_3Yes": {
+      "tick": {
+        "eq": [
+          "sign5_3",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign5_3No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind5",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign5_3",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign5_4Yes": {
+      "tick": {
+        "eq": [
+          "sign5_4",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign5_4No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind5",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign5_4",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind6Yes": {
+      "tick": {
+        "eq": [
+          "kind6",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "kind6No": {
+      "tick": {
+        "eq": [
+          "kind6",
+          "Không"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign6_1Yes": {
+      "tick": {
+        "eq": [
+          "sign6_1",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign6_1No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind6",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign6_1",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign6_2Yes": {
+      "tick": {
+        "eq": [
+          "sign6_2",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign6_2No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind6",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign6_2",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign6_3Yes": {
+      "tick": {
+        "eq": [
+          "sign6_3",
+          "Có"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "sign6_3No": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "kind6",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "sign6_3",
+              "Không"
+            ]
+          }
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act1A": {
+      "tick": {
+        "eq": [
+          "act1",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act1B": {
+      "tick": {
+        "eq": [
+          "act1",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act1C": {
+      "tick": {
+        "eq": [
+          "act1",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act1D": {
+      "tick": {
+        "eq": [
+          "act1",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act2A": {
+      "tick": {
+        "eq": [
+          "act2",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act2B": {
+      "tick": {
+        "eq": [
+          "act2",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act2C": {
+      "tick": {
+        "eq": [
+          "act2",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act2D": {
+      "tick": {
+        "eq": [
+          "act2",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act3A": {
+      "tick": {
+        "eq": [
+          "act3",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act3B": {
+      "tick": {
+        "eq": [
+          "act3",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act3C": {
+      "tick": {
+        "eq": [
+          "act3",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act3D": {
+      "tick": {
+        "eq": [
+          "act3",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act4A": {
+      "tick": {
+        "eq": [
+          "act4",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act4B": {
+      "tick": {
+        "eq": [
+          "act4",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act4C": {
+      "tick": {
+        "eq": [
+          "act4",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act4D": {
+      "tick": {
+        "eq": [
+          "act4",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act5A": {
+      "tick": {
+        "eq": [
+          "act5",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act5B": {
+      "tick": {
+        "eq": [
+          "act5",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act5C": {
+      "tick": {
+        "eq": [
+          "act5",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act5D": {
+      "tick": {
+        "eq": [
+          "act5",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act6A": {
+      "tick": {
+        "eq": [
+          "act6",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act6B": {
+      "tick": {
+        "eq": [
+          "act6",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act6C": {
+      "tick": {
+        "eq": [
+          "act6",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act6D": {
+      "tick": {
+        "eq": [
+          "act6",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act7A": {
+      "tick": {
+        "eq": [
+          "act7",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act7B": {
+      "tick": {
+        "eq": [
+          "act7",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act7C": {
+      "tick": {
+        "eq": [
+          "act7",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act7D": {
+      "tick": {
+        "eq": [
+          "act7",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act8A": {
+      "tick": {
+        "eq": [
+          "act8",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act8B": {
+      "tick": {
+        "eq": [
+          "act8",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act8C": {
+      "tick": {
+        "eq": [
+          "act8",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act8D": {
+      "tick": {
+        "eq": [
+          "act8",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act9A": {
+      "tick": {
+        "eq": [
+          "act9",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act9B": {
+      "tick": {
+        "eq": [
+          "act9",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act9C": {
+      "tick": {
+        "eq": [
+          "act9",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act9D": {
+      "tick": {
+        "eq": [
+          "act9",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act10A": {
+      "tick": {
+        "eq": [
+          "act10",
+          "Thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act10B": {
+      "tick": {
+        "eq": [
+          "act10",
+          "Thực hiện được nhưng cần trợ giúp"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act10C": {
+      "tick": {
+        "eq": [
+          "act10",
+          "Không thực hiện được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "act10D": {
+      "tick": {
+        "eq": [
+          "act10",
+          "Không xác định được"
+        ]
+      },
+      "mark": "x",
+      "blank": ""
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "..........."
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "......"
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "....."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "....."
+    }
+  }
+}

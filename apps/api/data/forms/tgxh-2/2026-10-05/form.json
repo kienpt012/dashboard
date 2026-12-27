@@ -1,0 +1,3728 @@
+{
+  "id": "tgxh-2",
+  "version": "2026-10-05",
+  "title": "Tờ khai nhận chăm sóc, nuôi dưỡng, đề nghị nhận hỗ trợ kinh phí chăm sóc, nuôi dưỡng",
+  "number": "Mẫu số 02",
+  "issuedBy": {
+    "code": "335/2026/NĐ-CP",
+    "annex": "Phụ lục",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-335-2026-nd-cp-470340.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwqys89Zg-_BA-sD_4e7Lpf3wJxxosZFtyDWnTO1XmV_2uDlg-fdvlFITr8jBekkCkWRvNnsDBqCOh_0xC619GTA~~&file_name=2026_500_335%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-08-21"
+  },
+  "validFrom": "2026-10-05",
+  "validTo": null,
+  "files": {
+    "source": "3027f5bdcbe9107d2385e2491b1051c414c4cffee4b8fb2d725395c224af3e97",
+    "template": "cc2babae07fba9d28bd66ed407c16c5615dfb5d64104672c503b5b749fc63054"
+  },
+  "uses": [
+    {
+      "procedure": "1.116909",
+      "title": "Thực hiện trợ cấp xã hội và nhận chăm sóc, nuôi dưỡng, hỗ trợ kinh phí nhận chăm sóc, nuôi dưỡng hằng tháng",
+      "row": "Tờ khai nhận chăm sóc, nuôi dưỡng, đề nghị hỗ trợ kinh phí nhận chăm sóc, nuôi dưỡng (Mẫu số 02 ban hành kèm theo Nghị định số 335/2026/NĐ-CP)"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Người khai",
+      "card": true,
+      "primary": true,
+      "scope": "all",
+      "addresses": [
+        "selfHome"
+      ]
+    },
+    {
+      "key": "spouse",
+      "label": "Vợ hoặc chồng",
+      "card": true,
+      "scope": "all",
+      "addresses": [
+        "spouseHome"
+      ]
+    },
+    {
+      "key": "baby1",
+      "label": "Con dưới 36 tháng tuổi thứ nhất",
+      "card": true,
+      "scope": "birth"
+    },
+    {
+      "key": "baby2",
+      "label": "Con dưới 36 tháng tuổi thứ hai",
+      "card": true,
+      "scope": "birth"
+    },
+    {
+      "key": "moreBaby{i}",
+      "label": "Con dưới 36 tháng tuổi ghi thêm, số {i}",
+      "card": true,
+      "scope": "birth"
+    },
+    {
+      "key": "care1",
+      "label": "Người được chăm sóc thứ nhất",
+      "card": true,
+      "scope": "birth",
+      "list": "care"
+    },
+    {
+      "key": "care2",
+      "label": "Người được chăm sóc thứ hai",
+      "card": true,
+      "scope": "birth",
+      "list": "care"
+    },
+    {
+      "key": "moreCare{i}",
+      "label": "Người được chăm sóc ghi thêm, số {i}",
+      "card": true,
+      "scope": "birth",
+      "list": "care"
+    },
+    {
+      "key": "receiver",
+      "label": "Người nhận tiền thay",
+      "card": true,
+      "list": "receiver",
+      "scope": "issued",
+      "addresses": [
+        "receiverHome"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Trường hợp đề nghị",
+      "fields": [
+        {
+          "key": "group",
+          "label": "Đề nghị cho",
+          "kind": "choice",
+          "choices": [
+            "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà",
+            "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà",
+            "Người khuyết tật nặng, đặc biệt nặng đang mang thai hoặc nuôi con dưới 36 tháng tuổi"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Tờ khai chỉ hiện phần cần ghi. Nhận nuôi trẻ em không có nguồn nuôi dưỡng, người cao tuổi hoặc người khuyết tật đặc biệt nặng thì chọn dòng thứ hai (Điều 15, Điều 17 Nghị định số 335/2026/NĐ-CP)."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Người khai",
+      "person": "self",
+      "note": "Người đại diện gia đình nhận chăm sóc, hoặc chính người khuyết tật đang mang thai, nuôi con nhỏ.",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "selfGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "selfId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "selfIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "selfPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "selfEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "selfHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "selfSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "selfCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "selfSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        },
+        {
+          "key": "selfPhone",
+          "label": "Số điện thoại",
+          "kind": "phone"
+        },
+        {
+          "key": "status",
+          "label": "Thuộc hộ nghèo, cận nghèo (nếu có)",
+          "kind": "choice",
+          "choices": [
+            "Hộ nghèo",
+            "Hộ cận nghèo"
+          ]
+        },
+        {
+          "key": "marital",
+          "label": "Tình trạng hôn nhân",
+          "kind": "choice",
+          "choices": [
+            "Chưa có thông tin",
+            "Chưa kết hôn",
+            "Đang có vợ hoặc chồng",
+            "Đã ly hôn hoặc vợ, chồng đã chết",
+            "Vợ hoặc chồng mất tích theo quy định",
+            "Khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "maritalDetail",
+          "label": "Ghi rõ tình trạng hôn nhân",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "marital",
+              "Khác"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spouse",
+      "title": "Vợ hoặc chồng",
+      "when": {
+        "all": [
+          {
+            "in": [
+              "group",
+              [
+                "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà",
+                "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà"
+              ]
+            ]
+          },
+          {
+            "eq": [
+              "marital",
+              "Đang có vợ hoặc chồng"
+            ]
+          }
+        ]
+      },
+      "person": "spouse",
+      "fields": [
+        {
+          "key": "spouseName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "spouseDate",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "spouseGender",
+          "label": "Giới tính",
+          "kind": "choice",
+          "choices": [
+            "Nam",
+            "Nữ"
+          ],
+          "required": true
+        },
+        {
+          "key": "spouseId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "filled": "spousePass"
+            }
+          }
+        },
+        {
+          "key": "spousePass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "filled": "spouseId"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "spouseIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "spousePlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "spouseEthnic",
+          "label": "Dân tộc",
+          "kind": "text",
+          "required": {
+            "not": {
+              "filled": "spousePass"
+            }
+          },
+          "hint": "Ví dụ Kinh, Hoa, Khmer."
+        },
+        {
+          "key": "spouseBeside",
+          "label": "Nơi cư trú, nơi ở giống người khai?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "spouseHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "spouseBeside",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "spouseSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "spouseBeside",
+              "Không"
+            ]
+          }
+        },
+        {
+          "key": "spouseCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "spouseSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        },
+        {
+          "key": "spousePhone",
+          "label": "Số điện thoại",
+          "kind": "phone"
+        }
+      ]
+    },
+    {
+      "id": "disability",
+      "title": "Tình trạng khuyết tật",
+      "when": {
+        "eq": [
+          "group",
+          "Người khuyết tật nặng, đặc biệt nặng đang mang thai hoặc nuôi con dưới 36 tháng tuổi"
+        ]
+      },
+      "fields": [
+        {
+          "key": "level",
+          "label": "Mức độ khuyết tật",
+          "kind": "choice",
+          "choices": [
+            "Nhẹ",
+            "Nặng",
+            "Đặc biệt nặng"
+          ],
+          "required": true,
+          "hint": "Ghi đúng như giấy xác nhận khuyết tật."
+        },
+        {
+          "key": "type",
+          "label": "Dạng tật",
+          "kind": "choice",
+          "choices": [
+            "Khuyết tật vận động",
+            "Khuyết tật thần kinh, tâm thần",
+            "Khuyết tật nghe, nói",
+            "Khuyết tật trí tuệ",
+            "Khuyết tật nhìn",
+            "Khuyết tật khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "type2",
+          "label": "Dạng tật thứ hai (nếu có)",
+          "kind": "choice",
+          "choices": [
+            "Khuyết tật vận động",
+            "Khuyết tật thần kinh, tâm thần",
+            "Khuyết tật nghe, nói",
+            "Khuyết tật trí tuệ",
+            "Khuyết tật nhìn",
+            "Khuyết tật khác"
+          ]
+        },
+        {
+          "key": "type3",
+          "label": "Dạng tật thứ ba (nếu có)",
+          "kind": "choice",
+          "choices": [
+            "Khuyết tật vận động",
+            "Khuyết tật thần kinh, tâm thần",
+            "Khuyết tật nghe, nói",
+            "Khuyết tật trí tuệ",
+            "Khuyết tật nhìn",
+            "Khuyết tật khác"
+          ],
+          "when": {
+            "filled": "type2"
+          }
+        },
+        {
+          "key": "typeDetail",
+          "label": "Ghi rõ khuyết tật khác",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "type",
+                  "Khuyết tật khác"
+                ]
+              },
+              {
+                "eq": [
+                  "type2",
+                  "Khuyết tật khác"
+                ]
+              },
+              {
+                "eq": [
+                  "type3",
+                  "Khuyết tật khác"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "certNumber",
+          "label": "Số giấy xác nhận khuyết tật",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "certDate",
+          "label": "Ngày cấp giấy xác nhận",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "certPlace",
+          "label": "Nơi cấp giấy xác nhận",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ UBND phường Lái Thiêu."
+        },
+        {
+          "key": "aid",
+          "label": "Đang hưởng trợ cấp xã hội?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "aidNumber",
+          "label": "Số quyết định hưởng trợ cấp",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "aid",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "aidDate",
+          "label": "Ngày cấp quyết định",
+          "kind": "date",
+          "required": true,
+          "when": {
+            "eq": [
+              "aid",
+              "Có"
+            ]
+          },
+          "partial": true
+        },
+        {
+          "key": "aidPlace",
+          "label": "Đơn vị cấp quyết định",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "aid",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Mang thai và nuôi con nhỏ",
+      "when": {
+        "eq": [
+          "group",
+          "Người khuyết tật nặng, đặc biệt nặng đang mang thai hoặc nuôi con dưới 36 tháng tuổi"
+        ]
+      },
+      "fields": [
+        {
+          "key": "pregnant",
+          "label": "Đang mang thai?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "not": {
+              "eq": [
+                "selfGender",
+                "Nam"
+              ]
+            }
+          }
+        },
+        {
+          "key": "pregnantMonth",
+          "label": "Mang thai từ tháng",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "pregnant",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "pregnantYear",
+          "label": "Mang thai từ năm",
+          "kind": "year",
+          "required": true,
+          "when": {
+            "eq": [
+              "pregnant",
+              "Có"
+            ]
+          }
+        },
+        {
+          "key": "babyCount",
+          "label": "Số con dưới 36 tháng tuổi",
+          "kind": "choice",
+          "choices": [
+            "Không có",
+            "1",
+            "2",
+            "Từ 3 trở lên"
+          ],
+          "required": true
+        },
+        {
+          "key": "babyCountMore",
+          "label": "Số người từ người thứ ba trở đi",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "babyCount",
+              "Từ 3 trở lên"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "baby1",
+      "title": "Con dưới 36 tháng tuổi thứ nhất",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "group",
+              "Người khuyết tật nặng, đặc biệt nặng đang mang thai hoặc nuôi con dưới 36 tháng tuổi"
+            ]
+          },
+          {
+            "in": [
+              "babyCount",
+              [
+                "1",
+                "2",
+                "Từ 3 trở lên"
+              ]
+            ]
+          }
+        ]
+      },
+      "person": "baby1",
+      "fields": [
+        {
+          "key": "baby1Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "baby1Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "baby1Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "baby2",
+      "title": "Con dưới 36 tháng tuổi thứ hai",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "group",
+              "Người khuyết tật nặng, đặc biệt nặng đang mang thai hoặc nuôi con dưới 36 tháng tuổi"
+            ]
+          },
+          {
+            "in": [
+              "babyCount",
+              [
+                "2",
+                "Từ 3 trở lên"
+              ]
+            ]
+          }
+        ]
+      },
+      "person": "baby2",
+      "fields": [
+        {
+          "key": "baby2Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "baby2Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "baby2Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "moreBaby{i}",
+      "title": "Con dưới 36 tháng tuổi ghi thêm, số {i}",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "group",
+              "Người khuyết tật nặng, đặc biệt nặng đang mang thai hoặc nuôi con dưới 36 tháng tuổi"
+            ]
+          },
+          {
+            "eq": [
+              "babyCount",
+              "Từ 3 trở lên"
+            ]
+          }
+        ]
+      },
+      "person": "moreBaby{i}",
+      "repeat": {
+        "count": "babyCountMore",
+        "max": 3,
+        "minRows": 1
+      },
+      "fields": [
+        {
+          "key": "moreBaby{i}Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "moreBaby{i}Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "moreBaby{i}Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "cared",
+      "title": "Người được nhận chăm sóc, nuôi dưỡng",
+      "when": {
+        "in": [
+          "group",
+          [
+            "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà",
+            "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà"
+          ]
+        ]
+      },
+      "note": "Tờ khai này đề nghị kinh phí cho người chăm sóc. Trợ cấp xã hội của chính người được chăm sóc đề nghị bằng Mẫu số 01 (Điều 7 Nghị định số 335/2026/NĐ-CP).",
+      "fields": [
+        {
+          "key": "careCount",
+          "label": "Số người đề nghị được nhận chăm sóc",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "Từ 3 trở lên"
+          ],
+          "required": true
+        },
+        {
+          "key": "careCountMore",
+          "label": "Số người từ người thứ ba trở đi",
+          "kind": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "careCount",
+              "Từ 3 trở lên"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "care1",
+      "title": "Người được chăm sóc thứ nhất",
+      "when": {
+        "all": [
+          {
+            "in": [
+              "group",
+              [
+                "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà",
+                "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà"
+              ]
+            ]
+          },
+          {
+            "in": [
+              "careCount",
+              [
+                "1",
+                "2",
+                "Từ 3 trở lên"
+              ]
+            ]
+          }
+        ]
+      },
+      "person": "care1",
+      "fields": [
+        {
+          "key": "care1Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "care1Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "care1Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "care1Same",
+          "label": "Cùng nơi cư trú với người khai?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "care1Home",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "care1Same",
+              "Không"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "care1Relation",
+          "label": "Quan hệ với gia đình nhận chăm sóc",
+          "kind": "choice",
+          "choices": [
+            "Thành viên hộ",
+            "Người được nhận chăm sóc, nuôi dưỡng"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "group",
+              "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà"
+            ]
+          },
+          "hint": "Chọn Thành viên hộ nếu là người trong cùng hộ gia đình."
+        },
+        {
+          "key": "care1Number",
+          "label": "Số quyết định hưởng trợ cấp",
+          "kind": "text",
+          "hint": "Để trống nếu chưa có quyết định."
+        },
+        {
+          "key": "care1Decided",
+          "label": "Ngày quyết định",
+          "kind": "date",
+          "when": {
+            "filled": "care1Number"
+          }
+        },
+        {
+          "key": "care1Agency",
+          "label": "Đơn vị cấp quyết định",
+          "kind": "text",
+          "when": {
+            "filled": "care1Number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "care2",
+      "title": "Người được chăm sóc thứ hai",
+      "when": {
+        "all": [
+          {
+            "in": [
+              "group",
+              [
+                "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà",
+                "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà"
+              ]
+            ]
+          },
+          {
+            "in": [
+              "careCount",
+              [
+                "2",
+                "Từ 3 trở lên"
+              ]
+            ]
+          }
+        ]
+      },
+      "person": "care2",
+      "fields": [
+        {
+          "key": "care2Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "care2Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "care2Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "care2Same",
+          "label": "Cùng nơi cư trú với người khai?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "care2Home",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "care2Same",
+              "Không"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "care2Relation",
+          "label": "Quan hệ với gia đình nhận chăm sóc",
+          "kind": "choice",
+          "choices": [
+            "Thành viên hộ",
+            "Người được nhận chăm sóc, nuôi dưỡng"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "group",
+              "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà"
+            ]
+          },
+          "hint": "Chọn Thành viên hộ nếu là người trong cùng hộ gia đình."
+        },
+        {
+          "key": "care2Number",
+          "label": "Số quyết định hưởng trợ cấp",
+          "kind": "text",
+          "hint": "Để trống nếu chưa có quyết định."
+        },
+        {
+          "key": "care2Decided",
+          "label": "Ngày quyết định",
+          "kind": "date",
+          "when": {
+            "filled": "care2Number"
+          }
+        },
+        {
+          "key": "care2Agency",
+          "label": "Đơn vị cấp quyết định",
+          "kind": "text",
+          "when": {
+            "filled": "care2Number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moreCare{i}",
+      "title": "Người được chăm sóc ghi thêm, số {i}",
+      "when": {
+        "all": [
+          {
+            "in": [
+              "group",
+              [
+                "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà",
+                "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà"
+              ]
+            ]
+          },
+          {
+            "eq": [
+              "careCount",
+              "Từ 3 trở lên"
+            ]
+          }
+        ]
+      },
+      "person": "moreCare{i}",
+      "repeat": {
+        "count": "careCountMore",
+        "max": 8,
+        "minRows": 1
+      },
+      "fields": [
+        {
+          "key": "moreCare{i}Name",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "moreCare{i}Id",
+          "label": "Số căn cước hoặc mã định danh",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "moreCare{i}Date",
+          "label": "Ngày sinh",
+          "kind": "date",
+          "required": true,
+          "partial": true
+        },
+        {
+          "key": "moreCare{i}Same",
+          "label": "Cùng nơi cư trú với người khai?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true
+        },
+        {
+          "key": "moreCare{i}Home",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "moreCare{i}Same",
+              "Không"
+            ]
+          },
+          "wide": true
+        },
+        {
+          "key": "moreCare{i}Relation",
+          "label": "Quan hệ với gia đình nhận chăm sóc",
+          "kind": "choice",
+          "choices": [
+            "Thành viên hộ",
+            "Người được nhận chăm sóc, nuôi dưỡng"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "group",
+              "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà"
+            ]
+          },
+          "hint": "Chọn Thành viên hộ nếu là người trong cùng hộ gia đình."
+        },
+        {
+          "key": "moreCare{i}Number",
+          "label": "Số quyết định hưởng trợ cấp",
+          "kind": "text",
+          "hint": "Để trống nếu chưa có quyết định."
+        },
+        {
+          "key": "moreCare{i}Decided",
+          "label": "Ngày quyết định",
+          "kind": "date",
+          "when": {
+            "filled": "moreCare{i}Number"
+          }
+        },
+        {
+          "key": "moreCare{i}Agency",
+          "label": "Đơn vị cấp quyết định",
+          "kind": "text",
+          "when": {
+            "filled": "moreCare{i}Number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Cách nhận kinh phí hỗ trợ",
+      "fields": [
+        {
+          "key": "payee",
+          "label": "Người nhận tiền",
+          "kind": "choice",
+          "choices": [
+            "Người khai ở trên",
+            "Người khác nhận thay"
+          ],
+          "required": true
+        },
+        {
+          "key": "pay",
+          "label": "Hình thức nhận tiền",
+          "kind": "choice",
+          "choices": [
+            "Tiền mặt",
+            "Tài khoản ngân hàng",
+            "Ví điện tử"
+          ],
+          "required": true
+        },
+        {
+          "key": "bankNumber",
+          "label": "Số tài khoản",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Tài khoản ngân hàng"
+            ]
+          }
+        },
+        {
+          "key": "bankName",
+          "label": "Tên ngân hàng",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Tài khoản ngân hàng"
+            ]
+          }
+        },
+        {
+          "key": "bankHolder",
+          "label": "Tên chủ tài khoản (nếu khác)",
+          "kind": "name",
+          "when": {
+            "eq": [
+              "pay",
+              "Tài khoản ngân hàng"
+            ]
+          },
+          "hint": "Để trống nếu đứng tên người nhận tiền."
+        },
+        {
+          "key": "walletNumber",
+          "label": "Số ví điện tử",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Ví điện tử"
+            ]
+          }
+        },
+        {
+          "key": "walletType",
+          "label": "Tên loại ví",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "pay",
+              "Ví điện tử"
+            ]
+          },
+          "hint": "Ví dụ MoMo, VNPT Money."
+        },
+        {
+          "key": "walletHolder",
+          "label": "Tên chủ ví (nếu khác)",
+          "kind": "name",
+          "when": {
+            "eq": [
+              "pay",
+              "Ví điện tử"
+            ]
+          },
+          "hint": "Để trống nếu đứng tên người nhận tiền."
+        }
+      ]
+    },
+    {
+      "id": "receiver",
+      "title": "Người nhận tiền thay",
+      "when": {
+        "eq": [
+          "payee",
+          "Người khác nhận thay"
+        ]
+      },
+      "person": "receiver",
+      "fields": [
+        {
+          "key": "receiverName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "receiverId",
+          "label": "Số căn cước hoặc số định danh",
+          "kind": "id",
+          "required": {
+            "not": {
+              "filled": "receiverPass"
+            }
+          }
+        },
+        {
+          "key": "receiverPass",
+          "label": "Số hộ chiếu (chỉ người nước ngoài)",
+          "kind": "text",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "filled": "receiverId"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "receiverIssued",
+          "label": "Ngày cấp thẻ",
+          "kind": "date",
+          "hint": "Để trống nếu chưa có thẻ."
+        },
+        {
+          "key": "receiverPlace",
+          "label": "Nơi cấp thẻ",
+          "kind": "text",
+          "hint": "Ghi như trên thẻ, ví dụ Bộ Công an."
+        },
+        {
+          "key": "receiverBeside",
+          "label": "Nơi cư trú, nơi ở giống người khai?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "receiverHome",
+          "label": "Nơi cư trú",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "receiverBeside",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "receiverSame",
+          "label": "Đang ở tại nơi cư trú trên?",
+          "kind": "choice",
+          "choices": [
+            "Có",
+            "Không"
+          ],
+          "required": true,
+          "when": {
+            "eq": [
+              "receiverBeside",
+              "Không"
+            ]
+          }
+        },
+        {
+          "key": "receiverCurrent",
+          "label": "Nơi ở hiện nay",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "receiverSame",
+              "Không"
+            ]
+          },
+          "wide": true,
+          "hint": "Ghi cụ thể như nơi cư trú."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi nhận và ngày lập",
+      "note": "Người khai ký và ghi rõ họ tên trên bản in. Phần người tiếp nhận tờ khai do cơ quan ghi.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi Chủ tịch UBND xã, phường, đặc khu",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Chỉ ghi tên nơi cư trú, ví dụ Lái Thiêu."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "selfIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "selfIssued",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "spouseIssued",
+      "unless": {
+        "not": {
+          "before": [
+            "spouseIssued",
+            "spouseDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp thẻ không được trước ngày sinh."
+    },
+    {
+      "field": "level",
+      "unless": {
+        "not": {
+          "eq": [
+            "level",
+            "Nhẹ"
+          ]
+        }
+      },
+      "message": "Trường hợp này chỉ dành cho người khuyết tật nặng hoặc đặc biệt nặng (khoản 2 Điều 17 Nghị định số 335/2026/NĐ-CP)."
+    },
+    {
+      "field": "type2",
+      "when": {
+        "all": [
+          {
+            "filled": "type2"
+          },
+          {
+            "filled": "type"
+          }
+        ]
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật vận động"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật vận động"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật thần kinh, tâm thần"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật thần kinh, tâm thần"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật nghe, nói"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật nghe, nói"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật trí tuệ"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật trí tuệ"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật nhìn"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật nhìn"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type",
+                    "Khuyết tật khác"
+                  ]
+                },
+                {
+                  "eq": [
+                    "type2",
+                    "Khuyết tật khác"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Dạng tật này đã chọn ở trên."
+    },
+    {
+      "field": "type3",
+      "when": {
+        "filled": "type3"
+      },
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật vận động"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật vận động"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật vận động"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật thần kinh, tâm thần"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật thần kinh, tâm thần"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật thần kinh, tâm thần"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật nghe, nói"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật nghe, nói"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật nghe, nói"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật trí tuệ"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật trí tuệ"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật trí tuệ"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật nhìn"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật nhìn"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật nhìn"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "eq": [
+                    "type3",
+                    "Khuyết tật khác"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "type",
+                        "Khuyết tật khác"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "type2",
+                        "Khuyết tật khác"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Dạng tật này đã chọn ở trên."
+    },
+    {
+      "field": "certDate",
+      "unless": {
+        "not": {
+          "before": [
+            "certDate",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp giấy xác nhận không được trước ngày sinh."
+    },
+    {
+      "field": "aidDate",
+      "unless": {
+        "not": {
+          "before": [
+            "aidDate",
+            "selfDate"
+          ]
+        }
+      },
+      "message": "Ngày cấp quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "babyCount",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "pregnant",
+              "Không"
+            ]
+          },
+          {
+            "eq": [
+              "selfGender",
+              "Nam"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "not": {
+          "eq": [
+            "babyCount",
+            "Không có"
+          ]
+        }
+      },
+      "message": "Trường hợp này cần đang mang thai hoặc có con dưới 36 tháng tuổi."
+    },
+    {
+      "field": "baby1Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "baby1Date",
+                    3,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "baby1Date",
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 36 tháng tuổi, không ghi vào bảng này."
+    },
+    {
+      "field": "baby2Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "baby2Date",
+                    3,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "baby2Date",
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 36 tháng tuổi, không ghi vào bảng này."
+    },
+    {
+      "field": "moreBaby1Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreBaby1Date",
+                    3,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreBaby1Date",
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 36 tháng tuổi, không ghi vào bảng này."
+    },
+    {
+      "field": "moreBaby2Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreBaby2Date",
+                    3,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreBaby2Date",
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 36 tháng tuổi, không ghi vào bảng này."
+    },
+    {
+      "field": "moreBaby3Date",
+      "unless": {
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "filled": "signDate"
+                },
+                {
+                  "ageAtLeast": [
+                    "moreBaby3Date",
+                    3,
+                    "signDate"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "not": {
+                    "filled": "signDate"
+                  }
+                },
+                {
+                  "ageAtLeast": [
+                    "moreBaby3Date",
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "message": "Con đã đủ 36 tháng tuổi, không ghi vào bảng này."
+    },
+    {
+      "field": "care1Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "care1Decided",
+            "care1Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "care2Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "care2Decided",
+            "care2Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "moreCare1Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "moreCare1Decided",
+            "moreCare1Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "moreCare2Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "moreCare2Decided",
+            "moreCare2Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "moreCare3Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "moreCare3Decided",
+            "moreCare3Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "moreCare4Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "moreCare4Decided",
+            "moreCare4Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "moreCare5Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "moreCare5Decided",
+            "moreCare5Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "moreCare6Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "moreCare6Decided",
+            "moreCare6Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "moreCare7Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "moreCare7Decided",
+            "moreCare7Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    },
+    {
+      "field": "moreCare8Decided",
+      "unless": {
+        "not": {
+          "before": [
+            "moreCare8Decided",
+            "moreCare8Date"
+          ]
+        }
+      },
+      "message": "Ngày quyết định không được trước ngày sinh."
+    }
+  ],
+  "fill": {
+    "groupHome": {
+      "tick": {
+        "eq": [
+          "group",
+          "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupFoster": {
+      "tick": {
+        "eq": [
+          "group",
+          "Cá nhân, gia đình nhận chăm sóc đối tượng bảo trợ xã hội tại nhà"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "groupDisabled": {
+      "tick": {
+        "eq": [
+          "group",
+          "Người khuyết tật nặng, đặc biệt nặng đang mang thai hoặc nuôi con dưới 36 tháng tuổi"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "………"
+    },
+    "agencyAgain": {
+      "text": "agency",
+      "blank": "…………………."
+    },
+    "careTotal": {
+      "join": [
+        {
+          "join": [
+            "1"
+          ],
+          "when": {
+            "eq": [
+              "careCount",
+              "1"
+            ]
+          }
+        },
+        {
+          "join": [
+            "2"
+          ],
+          "when": {
+            "eq": [
+              "careCount",
+              "2"
+            ]
+          }
+        },
+        {
+          "join": [
+            "3"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "1"
+            ]
+          }
+        },
+        {
+          "join": [
+            "4"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "2"
+            ]
+          }
+        },
+        {
+          "join": [
+            "5"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "3"
+            ]
+          }
+        },
+        {
+          "join": [
+            "6"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "4"
+            ]
+          }
+        },
+        {
+          "join": [
+            "7"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "5"
+            ]
+          }
+        },
+        {
+          "join": [
+            "8"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "6"
+            ]
+          }
+        },
+        {
+          "join": [
+            "9"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "7"
+            ]
+          }
+        },
+        {
+          "join": [
+            "10"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "8"
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "careTotalAgain": {
+      "join": [
+        {
+          "join": [
+            "1"
+          ],
+          "when": {
+            "eq": [
+              "careCount",
+              "1"
+            ]
+          }
+        },
+        {
+          "join": [
+            "2"
+          ],
+          "when": {
+            "eq": [
+              "careCount",
+              "2"
+            ]
+          }
+        },
+        {
+          "join": [
+            "3"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "1"
+            ]
+          }
+        },
+        {
+          "join": [
+            "4"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "2"
+            ]
+          }
+        },
+        {
+          "join": [
+            "5"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "3"
+            ]
+          }
+        },
+        {
+          "join": [
+            "6"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "4"
+            ]
+          }
+        },
+        {
+          "join": [
+            "7"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "5"
+            ]
+          }
+        },
+        {
+          "join": [
+            "8"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "6"
+            ]
+          }
+        },
+        {
+          "join": [
+            "9"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "7"
+            ]
+          }
+        },
+        {
+          "join": [
+            "10"
+          ],
+          "when": {
+            "eq": [
+              "careCountMore",
+              "8"
+            ]
+          }
+        }
+      ],
+      "blank": "………."
+    },
+    "selfName": {
+      "text": "selfName",
+      "blank": ".................................................................................................."
+    },
+    "selfId": {
+      "text": "selfId",
+      "blank": "...............…"
+    },
+    "selfIssuedDay": {
+      "datePart": [
+        "selfIssued",
+        "day"
+      ],
+      "blank": "…….."
+    },
+    "selfIssuedMonth": {
+      "datePart": [
+        "selfIssued",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "selfIssuedYear": {
+      "datePart": [
+        "selfIssued",
+        "year"
+      ],
+      "blank": "….."
+    },
+    "selfPlace": {
+      "text": "selfPlace",
+      "blank": "………………………………………………………………"
+    },
+    "selfHome": {
+      "text": "selfHome",
+      "blank": "…………………………………………………………"
+    },
+    "selfCurrent": {
+      "from": [
+        "selfCurrent",
+        "selfHome"
+      ],
+      "when": {
+        "filled": "selfSame"
+      },
+      "blank": "……………………………………………"
+    },
+    "selfBirthDay": {
+      "datePart": [
+        "selfDate",
+        "day"
+      ],
+      "blank": "......."
+    },
+    "selfBirthMonth": {
+      "datePart": [
+        "selfDate",
+        "month"
+      ],
+      "blank": "........"
+    },
+    "selfBirthYear": {
+      "datePart": [
+        "selfDate",
+        "year"
+      ],
+      "blank": "........"
+    },
+    "selfGender": {
+      "text": "selfGender",
+      "blank": "..........."
+    },
+    "selfEthnic": {
+      "text": "selfEthnic",
+      "blank": "........."
+    },
+    "selfPhone": {
+      "text": "selfPhone",
+      "blank": "…………………………………………………"
+    },
+    "poor": {
+      "tick": {
+        "eq": [
+          "status",
+          "Hộ nghèo"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "nearPoor": {
+      "tick": {
+        "eq": [
+          "status",
+          "Hộ cận nghèo"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalUnknown": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Chưa có thông tin"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalNever": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Chưa kết hôn"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalMarried": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Đang có vợ hoặc chồng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalEnded": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Đã ly hôn hoặc vợ, chồng đã chết"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalMissing": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Vợ hoặc chồng mất tích theo quy định"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalOther": {
+      "tick": {
+        "eq": [
+          "marital",
+          "Khác"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "maritalDetail": {
+      "text": "maritalDetail",
+      "blank": "…………………………………………."
+    },
+    "spouseName": {
+      "text": "spouseName",
+      "blank": ".................................................................................................."
+    },
+    "spouseId": {
+      "from": [
+        "spouseId",
+        "spousePass"
+      ],
+      "blank": "...........……"
+    },
+    "spouseIssuedDay": {
+      "datePart": [
+        "spouseIssued",
+        "day"
+      ],
+      "blank": "…….."
+    },
+    "spouseIssuedMonth": {
+      "datePart": [
+        "spouseIssued",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "spouseIssuedYear": {
+      "datePart": [
+        "spouseIssued",
+        "year"
+      ],
+      "blank": "….."
+    },
+    "spousePlace": {
+      "text": "spousePlace",
+      "blank": "………………………………………………………………"
+    },
+    "spouseHome": {
+      "join": [
+        {
+          "text": "spouseHome"
+        },
+        {
+          "text": "selfHome",
+          "when": {
+            "eq": [
+              "spouseBeside",
+              "Có"
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………………"
+    },
+    "spouseCurrent": {
+      "join": [
+        {
+          "from": [
+            "spouseCurrent",
+            "spouseHome"
+          ],
+          "when": {
+            "filled": "spouseSame"
+          }
+        },
+        {
+          "from": [
+            "selfCurrent",
+            "selfHome"
+          ],
+          "when": {
+            "eq": [
+              "spouseBeside",
+              "Có"
+            ]
+          }
+        }
+      ],
+      "blank": "…………………………………………"
+    },
+    "spouseBirthDay": {
+      "datePart": [
+        "spouseDate",
+        "day"
+      ],
+      "blank": "......."
+    },
+    "spouseBirthMonth": {
+      "datePart": [
+        "spouseDate",
+        "month"
+      ],
+      "blank": "……."
+    },
+    "spouseBirthYear": {
+      "datePart": [
+        "spouseDate",
+        "year"
+      ],
+      "blank": "........"
+    },
+    "spouseGender": {
+      "text": "spouseGender",
+      "blank": "............"
+    },
+    "spouseEthnic": {
+      "text": "spouseEthnic",
+      "blank": "........"
+    },
+    "spousePhone": {
+      "text": "spousePhone",
+      "blank": "…………………………………………………………"
+    },
+    "levelMild": {
+      "tick": {
+        "eq": [
+          "level",
+          "Nhẹ"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "levelSevere": {
+      "tick": {
+        "eq": [
+          "level",
+          "Nặng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "levelExtreme": {
+      "tick": {
+        "eq": [
+          "level",
+          "Đặc biệt nặng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeMotor": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật vận động"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật vận động"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật vận động"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeMental": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật thần kinh, tâm thần"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật thần kinh, tâm thần"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật thần kinh, tâm thần"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeHearing": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật nghe, nói"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật nghe, nói"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật nghe, nói"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeIntellect": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật trí tuệ"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật trí tuệ"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật trí tuệ"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeVision": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật nhìn"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật nhìn"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật nhìn"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeOther": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "type",
+              "Khuyết tật khác"
+            ]
+          },
+          {
+            "eq": [
+              "type2",
+              "Khuyết tật khác"
+            ]
+          },
+          {
+            "eq": [
+              "type3",
+              "Khuyết tật khác"
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "typeDetail": {
+      "text": "typeDetail",
+      "blank": "….."
+    },
+    "certNumber": {
+      "text": "certNumber",
+      "blank": "………………."
+    },
+    "certDay": {
+      "datePart": [
+        "certDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "certMonth": {
+      "datePart": [
+        "certDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "certYear": {
+      "datePart": [
+        "certDate",
+        "year"
+      ],
+      "blank": "……….."
+    },
+    "certPlace": {
+      "text": "certPlace",
+      "blank": "………………………………………………………………………"
+    },
+    "aidNo": {
+      "tick": {
+        "eq": [
+          "aid",
+          "Không"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "aidYes": {
+      "tick": {
+        "eq": [
+          "aid",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "aidNumber": {
+      "text": "aidNumber",
+      "blank": "……….. ……............."
+    },
+    "aidDay": {
+      "datePart": [
+        "aidDate",
+        "day"
+      ],
+      "blank": "……"
+    },
+    "aidMonth": {
+      "datePart": [
+        "aidDate",
+        "month"
+      ],
+      "blank": "……"
+    },
+    "aidYear": {
+      "datePart": [
+        "aidDate",
+        "year"
+      ],
+      "blank": "……….."
+    },
+    "aidPlace": {
+      "text": "aidPlace",
+      "blank": "……………………………………………………………"
+    },
+    "pregnantNo": {
+      "tick": {
+        "any": [
+          {
+            "eq": [
+              "pregnant",
+              "Không"
+            ]
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "group",
+                  "Người khuyết tật nặng, đặc biệt nặng đang mang thai hoặc nuôi con dưới 36 tháng tuổi"
+                ]
+              },
+              {
+                "eq": [
+                  "selfGender",
+                  "Nam"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "pregnantYes": {
+      "tick": {
+        "eq": [
+          "pregnant",
+          "Có"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "pregnantMonth": {
+      "text": "pregnantMonth",
+      "blank": "……….."
+    },
+    "pregnantYear": {
+      "text": "pregnantYear",
+      "blank": "……..."
+    },
+    "baby1Name": {
+      "text": "baby1Name"
+    },
+    "baby1Id": {
+      "text": "baby1Id"
+    },
+    "baby1Birth": {
+      "date": "baby1Date"
+    },
+    "baby2Name": {
+      "text": "baby2Name"
+    },
+    "baby2Id": {
+      "text": "baby2Id"
+    },
+    "baby2Birth": {
+      "date": "baby2Date"
+    },
+    "moreBaby{i}Name": {
+      "text": "moreBaby{i}Name"
+    },
+    "moreBaby{i}Id": {
+      "text": "moreBaby{i}Id"
+    },
+    "moreBaby{i}Birth": {
+      "date": "moreBaby{i}Date"
+    },
+    "moreBaby{i}Seq": {
+      "index": 2,
+      "blank": "…"
+    },
+    "care1Name": {
+      "text": "care1Name"
+    },
+    "care1Id": {
+      "text": "care1Id"
+    },
+    "care1Birth": {
+      "date": "care1Date"
+    },
+    "care1Home": {
+      "join": [
+        {
+          "text": "care1Home"
+        },
+        {
+          "text": "selfHome",
+          "when": {
+            "eq": [
+              "care1Same",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    "care1Decision": {
+      "join": [
+        {
+          "join": [
+            "Số ",
+            {
+              "text": "care1Number"
+            }
+          ]
+        },
+        {
+          "join": [
+            "ngày ",
+            {
+              "date": "care1Decided"
+            }
+          ],
+          "when": {
+            "filled": "care1Decided"
+          }
+        },
+        {
+          "text": "care1Agency"
+        }
+      ],
+      "separator": ", ",
+      "when": {
+        "filled": "care1Number"
+      }
+    },
+    "care1Member": {
+      "join": [
+        "X"
+      ],
+      "when": {
+        "all": [
+          {
+            "filled": "care1Name"
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà"
+                ]
+              },
+              {
+                "eq": [
+                  "care1Relation",
+                  "Thành viên hộ"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "care1Received": {
+      "join": [
+        "X"
+      ],
+      "when": {
+        "eq": [
+          "care1Relation",
+          "Người được nhận chăm sóc, nuôi dưỡng"
+        ]
+      }
+    },
+    "care2Name": {
+      "text": "care2Name"
+    },
+    "care2Id": {
+      "text": "care2Id"
+    },
+    "care2Birth": {
+      "date": "care2Date"
+    },
+    "care2Home": {
+      "join": [
+        {
+          "text": "care2Home"
+        },
+        {
+          "text": "selfHome",
+          "when": {
+            "eq": [
+              "care2Same",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    "care2Decision": {
+      "join": [
+        {
+          "join": [
+            "Số ",
+            {
+              "text": "care2Number"
+            }
+          ]
+        },
+        {
+          "join": [
+            "ngày ",
+            {
+              "date": "care2Decided"
+            }
+          ],
+          "when": {
+            "filled": "care2Decided"
+          }
+        },
+        {
+          "text": "care2Agency"
+        }
+      ],
+      "separator": ", ",
+      "when": {
+        "filled": "care2Number"
+      }
+    },
+    "care2Member": {
+      "join": [
+        "X"
+      ],
+      "when": {
+        "all": [
+          {
+            "filled": "care2Name"
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà"
+                ]
+              },
+              {
+                "eq": [
+                  "care2Relation",
+                  "Thành viên hộ"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "care2Received": {
+      "join": [
+        "X"
+      ],
+      "when": {
+        "eq": [
+          "care2Relation",
+          "Người được nhận chăm sóc, nuôi dưỡng"
+        ]
+      }
+    },
+    "moreCare{i}Name": {
+      "text": "moreCare{i}Name"
+    },
+    "moreCare{i}Id": {
+      "text": "moreCare{i}Id"
+    },
+    "moreCare{i}Birth": {
+      "date": "moreCare{i}Date"
+    },
+    "moreCare{i}Home": {
+      "join": [
+        {
+          "text": "moreCare{i}Home"
+        },
+        {
+          "text": "selfHome",
+          "when": {
+            "eq": [
+              "moreCare{i}Same",
+              "Có"
+            ]
+          }
+        }
+      ]
+    },
+    "moreCare{i}Decision": {
+      "join": [
+        {
+          "join": [
+            "Số ",
+            {
+              "text": "moreCare{i}Number"
+            }
+          ]
+        },
+        {
+          "join": [
+            "ngày ",
+            {
+              "date": "moreCare{i}Decided"
+            }
+          ],
+          "when": {
+            "filled": "moreCare{i}Decided"
+          }
+        },
+        {
+          "text": "moreCare{i}Agency"
+        }
+      ],
+      "separator": ", ",
+      "when": {
+        "filled": "moreCare{i}Number"
+      }
+    },
+    "moreCare{i}Member": {
+      "join": [
+        "X"
+      ],
+      "when": {
+        "all": [
+          {
+            "filled": "moreCare{i}Name"
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "group",
+                  "Gia đình đang chăm sóc người khuyết tật đặc biệt nặng trong nhà"
+                ]
+              },
+              {
+                "eq": [
+                  "moreCare{i}Relation",
+                  "Thành viên hộ"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "moreCare{i}Received": {
+      "join": [
+        "X"
+      ],
+      "when": {
+        "eq": [
+          "moreCare{i}Relation",
+          "Người được nhận chăm sóc, nuôi dưỡng"
+        ]
+      }
+    },
+    "moreCare{i}Seq": {
+      "index": 2,
+      "blank": "…"
+    },
+    "receiverName": {
+      "join": [
+        {
+          "text": "selfName",
+          "when": {
+            "eq": [
+              "payee",
+              "Người khai ở trên"
+            ]
+          }
+        },
+        {
+          "text": "receiverName",
+          "when": {
+            "eq": [
+              "payee",
+              "Người khác nhận thay"
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………………"
+    },
+    "receiverPlace": {
+      "join": [
+        {
+          "text": "selfPlace",
+          "when": {
+            "eq": [
+              "payee",
+              "Người khai ở trên"
+            ]
+          }
+        },
+        {
+          "text": "receiverPlace",
+          "when": {
+            "eq": [
+              "payee",
+              "Người khác nhận thay"
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………………"
+    },
+    "receiverId": {
+      "join": [
+        {
+          "text": "selfId",
+          "when": {
+            "eq": [
+              "payee",
+              "Người khai ở trên"
+            ]
+          }
+        },
+        {
+          "from": [
+            "receiverId",
+            "receiverPass"
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khác nhận thay"
+            ]
+          }
+        }
+      ],
+      "blank": "..................."
+    },
+    "receiverHome": {
+      "join": [
+        {
+          "join": [
+            {
+              "text": "selfHome"
+            }
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khai ở trên"
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "join": [
+                {
+                  "text": "receiverHome"
+                },
+                {
+                  "text": "selfHome",
+                  "when": {
+                    "eq": [
+                      "receiverBeside",
+                      "Có"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khác nhận thay"
+            ]
+          }
+        }
+      ],
+      "blank": "…………………………………………………………………"
+    },
+    "receiverCurrent": {
+      "join": [
+        {
+          "join": [
+            {
+              "from": [
+                "selfCurrent",
+                "selfHome"
+              ],
+              "when": {
+                "filled": "selfSame"
+              }
+            }
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khai ở trên"
+            ]
+          }
+        },
+        {
+          "join": [
+            {
+              "join": [
+                {
+                  "from": [
+                    "receiverCurrent",
+                    "receiverHome"
+                  ],
+                  "when": {
+                    "filled": "receiverSame"
+                  }
+                },
+                {
+                  "from": [
+                    "selfCurrent",
+                    "selfHome"
+                  ],
+                  "when": {
+                    "eq": [
+                      "receiverBeside",
+                      "Có"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khác nhận thay"
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………..............."
+    },
+    "receiverIssuedDay": {
+      "join": [
+        {
+          "datePart": [
+            "selfIssued",
+            "day"
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khai ở trên"
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "receiverIssued",
+            "day"
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khác nhận thay"
+            ]
+          }
+        }
+      ],
+      "blank": "…….."
+    },
+    "receiverIssuedMonth": {
+      "join": [
+        {
+          "datePart": [
+            "selfIssued",
+            "month"
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khai ở trên"
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "receiverIssued",
+            "month"
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khác nhận thay"
+            ]
+          }
+        }
+      ],
+      "blank": "……"
+    },
+    "receiverIssuedYear": {
+      "join": [
+        {
+          "datePart": [
+            "selfIssued",
+            "year"
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khai ở trên"
+            ]
+          }
+        },
+        {
+          "datePart": [
+            "receiverIssued",
+            "year"
+          ],
+          "when": {
+            "eq": [
+              "payee",
+              "Người khác nhận thay"
+            ]
+          }
+        }
+      ],
+      "blank": "….."
+    },
+    "payCash": {
+      "tick": {
+        "eq": [
+          "pay",
+          "Tiền mặt"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "payBank": {
+      "tick": {
+        "eq": [
+          "pay",
+          "Tài khoản ngân hàng"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "payWallet": {
+      "tick": {
+        "eq": [
+          "pay",
+          "Ví điện tử"
+        ]
+      },
+      "mark": "X",
+      "blank": "   "
+    },
+    "bankHolder": {
+      "join": [
+        {
+          "text": "bankHolder"
+        },
+        {
+          "text": "selfName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Tài khoản ngân hàng"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "bankHolder"
+                }
+              },
+              {
+                "eq": [
+                  "payee",
+                  "Người khai ở trên"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "receiverName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Tài khoản ngân hàng"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "bankHolder"
+                }
+              },
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………"
+    },
+    "walletHolder": {
+      "join": [
+        {
+          "text": "walletHolder"
+        },
+        {
+          "text": "selfName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Ví điện tử"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "walletHolder"
+                }
+              },
+              {
+                "eq": [
+                  "payee",
+                  "Người khai ở trên"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "receiverName",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "pay",
+                  "Ví điện tử"
+                ]
+              },
+              {
+                "not": {
+                  "filled": "walletHolder"
+                }
+              },
+              {
+                "eq": [
+                  "payee",
+                  "Người khác nhận thay"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "blank": "………………………………………………………………"
+    },
+    "bankNumber": {
+      "text": "bankNumber",
+      "blank": "………………………………………………"
+    },
+    "bankName": {
+      "text": "bankName",
+      "blank": "……………………………………………………………"
+    },
+    "walletNumber": {
+      "text": "walletNumber",
+      "blank": "………………………………………………………………………"
+    },
+    "walletType": {
+      "text": "walletType",
+      "blank": "…………………………………………….………"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "………"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "...."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "...."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "......."
+    }
+  }
+}

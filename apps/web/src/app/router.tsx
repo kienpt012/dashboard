@@ -1,9 +1,11 @@
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, useParams } from 'react-router-dom';
 import { Loading, PageSkeleton } from '@/components/States';
-import { ADMINS, ALL, APPROVERS, IMPORTERS, LEADERSHIP, SUPERVISORS } from '@/lib/roles';
+import { ADMINS, ALL, APPROVERS, IMPORTERS, LEADERSHIP, SUPERVISORS, WORKING } from '@/lib/roles';
 import type { Role } from '@/types/auth';
 import { RequireAuth, RequireRole } from './guards';
+// Người dân vào thẳng trang này bằng điện thoại: nạp cùng gói chính để bớt một lượt chờ mạng.
+import Procedures from '@/pages/procedures/Procedures';
 
 const AdminLayout = lazy(() => import('./layout/AdminLayout'));
 const Login = lazy(() => import('@/pages/auth/Login'));
@@ -41,6 +43,9 @@ const pages = {
   BugReports: lazy(() => import('@/pages/system/BugReports')),
   Profile: lazy(() => import('@/pages/system/Profile')),
   WorkApps: lazy(() => import('@/pages/system/WorkApps')),
+  Procedures,
+  PhoneScan: lazy(() => import('@/pages/procedures/identity').then(m => ({ default: m.PhoneScanPage }))),
+  ProcedureReview: lazy(() => import('@/pages/procedure-review/ProcedureReview')),
   PublicHome: lazy(() => import('@/pages/public/PublicHome')),
   FeedbackPublic: lazy(() => import('@/pages/public/FeedbackPublic')),
   PublishedFeedback: lazy(() => import('@/pages/public/PublishedFeedback')),
@@ -78,6 +83,8 @@ const router = createBrowserRouter([
   {
     element: <Standalone />,
     children: [
+      { path: '/thu-tuc', element: <pages.Procedures /> },
+      { path: '/quet-can-cuoc', element: <pages.PhoneScan /> },
       { path: '/', element: <pages.PublicHome /> },
       { path: '/phan-anh', element: <pages.FeedbackPublic /> },
       { path: '/phan-anh/cong-khai/:code', element: <pages.PublishedFeedback /> },
@@ -126,6 +133,7 @@ const router = createBrowserRouter([
       { path: 'documents/:id', element: guarded(pages.DocumentReview) },
       { path: 'imports', element: guarded(pages.Imports, IMPORTERS) },
       { path: 'feedback', element: guarded(pages.FeedbackAdmin) },
+      { path: 'ra-soat-thu-tuc', element: guarded(pages.ProcedureReview, WORKING) },
       { path: 'public-dashboard', element: guarded(pages.PublicStudio, ADMINS) },
       { path: 'thiet-lap', element: guarded(pages.Setup, ADMINS) },
       { path: 'departments', element: guarded(pages.Departments) },

@@ -1,4 +1,5 @@
 {
+  "files": ["../api/src/procedures-source.ts"],
   "compilerOptions": {
     "target": "ES2022",
     "useDefineForClassFields": true,

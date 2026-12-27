@@ -1,0 +1,849 @@
+{
+  "id": "gt-daunoi",
+  "version": "2026-07-01",
+  "title": "Đơn đề nghị chấp thuận vị trí nút giao đấu nối tạm, thiết kế và cấp phép thi công nút giao đấu nối tạm",
+  "number": "Mẫu số 03",
+  "issuedBy": {
+    "code": "241/2026/NĐ-CP",
+    "annex": "Phụ lục VI",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-241-2026-nd-cp-469914.htm",
+    "download": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwFbNEe4ULDc5xjFZue7f3YpwM_iStvYKYHQ4oON8dhVypKl2RkEV5sXdme9RVzr1kml-ry-cOd-eOGY8RmaaSbw~~&file_name=2026_392_241%2f2026%2fN%c4%90-CP.docx",
+    "date": "2026-06-26",
+    "note": "Áp dụng theo điểm a khoản 4 Điều 31 Nghị định số 165/2024/NĐ-CP, mẫu được thay thế tại Điều 25 Nghị định số 241/2026/NĐ-CP."
+  },
+  "validFrom": "2026-07-01",
+  "validTo": null,
+  "files": {
+    "source": "9ca8253d0579ff44fd43e3c60ca414a4e88763f9061637449293465860e763e1",
+    "template": "c730a358d0a4832c7f47457d14bd25ab6308f2be196a55090a4edf5fef9649f0"
+  },
+  "uses": [
+    {
+      "procedure": "1.000314",
+      "title": "Chấp thuận vị trí đấu nối tạm vào đường bộ đang khai thác",
+      "row": "Bản chính hoặc biểu mẫu điện tử Văn bản đề nghị theo mẫu Mẫu số 03 Phụ lục VI Nghị định 241/2026/NĐ-CP"
+    }
+  ],
+  "people": [
+    {
+      "key": "self",
+      "label": "Cá nhân đề nghị",
+      "card": true,
+      "primary": true,
+      "scope": "address",
+      "addresses": [
+        "selfHome"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Người đề nghị",
+      "fields": [
+        {
+          "key": "who",
+          "label": "Đứng tên đơn với tư cách",
+          "kind": "choice",
+          "choices": [
+            "Cá nhân",
+            "Cá nhân dùng hộ chiếu",
+            "Cơ quan, tổ chức"
+          ],
+          "required": true,
+          "wide": true,
+          "hint": "Hộ gia đình thì chọn Cá nhân."
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "Cá nhân đề nghị",
+      "when": {
+        "eq": [
+          "who",
+          "Cá nhân"
+        ]
+      },
+      "person": "self",
+      "fields": [
+        {
+          "key": "selfName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "selfId",
+          "label": "Số định danh cá nhân",
+          "kind": "id",
+          "required": true
+        },
+        {
+          "key": "selfHome",
+          "label": "Địa chỉ liên hệ",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "selfPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "selfEmail",
+          "label": "Email",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "foreign",
+      "title": "Cá nhân dùng hộ chiếu",
+      "when": {
+        "eq": [
+          "who",
+          "Cá nhân dùng hộ chiếu"
+        ]
+      },
+      "fields": [
+        {
+          "key": "passName",
+          "label": "Họ và tên",
+          "kind": "name",
+          "required": true,
+          "hint": "Ghi như trên hộ chiếu."
+        },
+        {
+          "key": "passNumber",
+          "label": "Số hộ chiếu",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "passHome",
+          "label": "Địa chỉ liên hệ",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "passPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "passEmail",
+          "label": "Email",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "org",
+      "title": "Cơ quan, tổ chức đề nghị",
+      "when": {
+        "eq": [
+          "who",
+          "Cơ quan, tổ chức"
+        ]
+      },
+      "fields": [
+        {
+          "key": "orgName",
+          "label": "Tên cơ quan, tổ chức",
+          "kind": "text",
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "orgCode",
+          "label": "Mã số định danh của tổ chức",
+          "kind": "text",
+          "hint": "Mã dùng để đăng nhập VNeID, Cổng dịch vụ công. Chưa có thì để trống."
+        },
+        {
+          "key": "signerTitle",
+          "label": "Chức vụ người ký",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Giám đốc."
+        },
+        {
+          "key": "signerName",
+          "label": "Họ và tên người ký",
+          "kind": "name",
+          "required": true
+        },
+        {
+          "key": "orgHome",
+          "label": "Địa chỉ liên hệ",
+          "kind": "address",
+          "required": true,
+          "wide": true,
+          "hint": "Ghi số nhà, đường, khu phố hoặc ấp, xã hoặc phường, tỉnh hoặc thành phố theo tên hiện nay."
+        },
+        {
+          "key": "orgPhone",
+          "label": "Số điện thoại",
+          "kind": "phone",
+          "required": true
+        },
+        {
+          "key": "orgEmail",
+          "label": "Email",
+          "kind": "email"
+        }
+      ]
+    },
+    {
+      "id": "junction",
+      "title": "Vị trí đấu nối tạm",
+      "fields": [
+        {
+          "key": "site",
+          "label": "Nối từ đâu ra đường?",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Tên đường hoặc công trường, ví dụ công trường nhà xưởng Thử Nghiệm."
+        },
+        {
+          "key": "road",
+          "label": "Nối vào đường",
+          "kind": "text",
+          "required": true,
+          "hint": "Tên, số hiệu đường, ví dụ đường Nguyễn Trãi, quốc lộ 13."
+        },
+        {
+          "key": "km",
+          "label": "Vị trí, lý trình",
+          "kind": "text",
+          "required": true,
+          "hint": "Ví dụ Km 5+300. Đường không có cột Km thì ghi số nhà, giao lộ gần nhất."
+        },
+        {
+          "key": "area",
+          "label": "Xã, phường và tỉnh, thành phố",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ phường Lái Thiêu, Thành phố Hồ Chí Minh."
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "title": "Mục đích và thời gian",
+      "note": "Đấu nối tạm phục vụ thi công không được dài hơn thời gian thực hiện dự án (điểm a khoản 1 Điều 31 Nghị định số 165/2024/NĐ-CP). Hết hạn phải đóng điểm đấu nối và hoàn trả nguyên trạng.",
+      "fields": [
+        {
+          "key": "aim",
+          "label": "Mục đích đấu nối tạm",
+          "kind": "choice",
+          "choices": [
+            "Vận chuyển, khai thác vật liệu, thiết bị thi công công trình",
+            "Phòng, chống, khắc phục hậu quả thiên tai",
+            "Quản lý, khai thác, bảo trì công trình đê điều",
+            "Quốc phòng, an ninh"
+          ],
+          "required": true,
+          "wide": true
+        },
+        {
+          "key": "aimDetail",
+          "label": "Tên công trình, công việc",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Ví dụ xây dựng nhà xưởng Thử Nghiệm."
+        },
+        {
+          "key": "fromDate",
+          "label": "Từ ngày",
+          "kind": "date",
+          "required": true,
+          "allowFuture": true,
+          "hint": "Tính cả thời gian thi công chỗ nối."
+        },
+        {
+          "key": "toDate",
+          "label": "Đến ngày",
+          "kind": "date",
+          "required": true,
+          "allowFuture": true
+        }
+      ]
+    },
+    {
+      "id": "papers",
+      "title": "Tài liệu kèm theo",
+      "note": "Tài liệu theo quy định gồm quyết định phê duyệt dự án đầu tư, bản vẽ thi công nút giao và phương án tổ chức giao thông (khoản 4 Điều 31 Nghị định số 165/2024/NĐ-CP, được sửa đổi tại khoản 2 Điều 17 Nghị định số 241/2026/NĐ-CP).",
+      "fields": [
+        {
+          "key": "docs",
+          "label": "Tài liệu gửi kèm",
+          "kind": "choice",
+          "choices": [
+            "Đủ tài liệu theo quy định",
+            "Ghi danh sách khác"
+          ],
+          "required": true
+        },
+        {
+          "key": "docsDetail",
+          "label": "Các tài liệu gửi kèm",
+          "kind": "text",
+          "required": true,
+          "when": {
+            "eq": [
+              "docs",
+              "Ghi danh sách khác"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "title": "Cách nhận kết quả",
+      "fields": [
+        {
+          "key": "receive",
+          "label": "Nhận kết quả bằng cách",
+          "kind": "choice",
+          "choices": [
+            "Nhận trực tiếp",
+            "Nhận trực tuyến",
+            "Nhận qua bưu chính"
+          ],
+          "required": true
+        },
+        {
+          "key": "postAddress",
+          "label": "Địa chỉ nhận qua bưu chính",
+          "kind": "address",
+          "required": true,
+          "when": {
+            "eq": [
+              "receive",
+              "Nhận qua bưu chính"
+            ]
+          },
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "Số văn bản và nơi nhận",
+      "when": {
+        "eq": [
+          "who",
+          "Cơ quan, tổ chức"
+        ]
+      },
+      "collapsed": true,
+      "note": "Không bắt buộc. Chỉ ghi khi tổ chức phát hành văn bản có số.",
+      "fields": [
+        {
+          "key": "docNumber",
+          "label": "Số, ký hiệu văn bản",
+          "kind": "text",
+          "hint": "Ví dụ 12/CV-ABC."
+        },
+        {
+          "key": "copyFirst",
+          "label": "Nơi nhận thứ nhất",
+          "kind": "text"
+        },
+        {
+          "key": "copySecond",
+          "label": "Nơi nhận thứ hai",
+          "kind": "text",
+          "when": {
+            "filled": "copyFirst"
+          }
+        },
+        {
+          "key": "archive",
+          "label": "Chữ viết tắt đơn vị soạn thảo",
+          "kind": "text"
+        },
+        {
+          "key": "copies",
+          "label": "Số bản phát hành",
+          "kind": "count"
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Nơi gửi và ngày lập",
+      "note": "Người đề nghị ký trên bản in.",
+      "fields": [
+        {
+          "key": "agency",
+          "label": "Kính gửi",
+          "kind": "text",
+          "required": true,
+          "wide": true,
+          "hint": "Đường do xã, phường quản lý thì gửi Ủy ban nhân dân xã, phường nơi có đường, ví dụ Ủy ban nhân dân phường Lái Thiêu. Đường khác gửi Sở Xây dựng hoặc Khu Quản lý đường bộ."
+        },
+        {
+          "key": "signPlace",
+          "label": "Nơi lập (nếu ghi sẵn)",
+          "kind": "text"
+        },
+        {
+          "key": "signDate",
+          "label": "Ngày lập (nếu ghi sẵn)",
+          "kind": "date",
+          "hint": "Để trống nếu ghi tay khi ký."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "field": "toDate",
+      "when": {
+        "filled": "fromDate"
+      },
+      "unless": {
+        "not": {
+          "before": [
+            "toDate",
+            "fromDate"
+          ]
+        }
+      },
+      "message": "Ngày kết thúc không được trước ngày bắt đầu."
+    },
+    {
+      "field": "signDate",
+      "when": {
+        "filled": "toDate"
+      },
+      "unless": {
+        "not": {
+          "before": [
+            "toDate",
+            "signDate"
+          ]
+        }
+      },
+      "message": "Ngày lập không được sau thời gian đấu nối tạm."
+    }
+  ],
+  "fill": {
+    "orgName": {
+      "join": [
+        ": ",
+        {
+          "upper": "orgName"
+        }
+      ],
+      "when": {
+        "filled": "orgName"
+      }
+    },
+    "docNumber": {
+      "text": "docNumber",
+      "blank": "……"
+    },
+    "signPlace": {
+      "text": "signPlace",
+      "blank": "…"
+    },
+    "signDay": {
+      "datePart": [
+        "signDate",
+        "day"
+      ],
+      "blank": "…."
+    },
+    "signMonth": {
+      "datePart": [
+        "signDate",
+        "month"
+      ],
+      "blank": "…."
+    },
+    "signYear": {
+      "datePart": [
+        "signDate",
+        "year"
+      ],
+      "blank": "…"
+    },
+    "agency": {
+      "text": "agency",
+      "blank": "……"
+    },
+    "agencyAgain": {
+      "text": "agency",
+      "blank": "…."
+    },
+    "decreeNumber": {
+      "join": [
+        "241"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "  "
+    },
+    "decreeDay": {
+      "join": [
+        "26"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "  "
+    },
+    "decreeMonth": {
+      "join": [
+        "6"
+      ],
+      "when": {
+        "filled": "agency"
+      },
+      "blank": "  "
+    },
+    "applicant": {
+      "join": [
+        {
+          "text": "selfName"
+        },
+        {
+          "text": "passName"
+        },
+        {
+          "text": "orgName"
+        }
+      ],
+      "blank": "...."
+    },
+    "applicantAgain": {
+      "join": [
+        {
+          "text": "selfName"
+        },
+        {
+          "text": "passName"
+        },
+        {
+          "text": "orgName"
+        }
+      ],
+      "blank": "…"
+    },
+    "address": {
+      "join": [
+        {
+          "text": "selfHome"
+        },
+        {
+          "text": "passHome"
+        },
+        {
+          "text": "orgHome"
+        }
+      ],
+      "blank": "………………………"
+    },
+    "phone": {
+      "join": [
+        {
+          "text": "selfPhone"
+        },
+        {
+          "text": "passPhone"
+        },
+        {
+          "text": "orgPhone"
+        }
+      ],
+      "blank": "……………"
+    },
+    "email": {
+      "join": [
+        {
+          "text": "selfEmail"
+        },
+        {
+          "text": "passEmail"
+        },
+        {
+          "text": "orgEmail"
+        }
+      ],
+      "blank": "………….."
+    },
+    "code": {
+      "join": [
+        {
+          "text": "selfId"
+        },
+        {
+          "join": [
+            "Hộ chiếu số ",
+            {
+              "text": "passNumber"
+            }
+          ],
+          "when": {
+            "filled": "passNumber"
+          }
+        },
+        {
+          "text": "orgCode"
+        }
+      ],
+      "blank": "…."
+    },
+    "postAddress": {
+      "join": [
+        "Địa chỉ nhận: ",
+        {
+          "text": "postAddress"
+        },
+        "."
+      ],
+      "when": {
+        "filled": "postAddress"
+      }
+    },
+    "direct": {
+      "tick": {
+        "eq": [
+          "receive",
+          "Nhận trực tiếp"
+        ]
+      },
+      "mark": "X",
+      "blank": ""
+    },
+    "online": {
+      "tick": {
+        "eq": [
+          "receive",
+          "Nhận trực tuyến"
+        ]
+      },
+      "mark": "X",
+      "blank": ""
+    },
+    "post": {
+      "tick": {
+        "eq": [
+          "receive",
+          "Nhận qua bưu chính"
+        ]
+      },
+      "mark": "X",
+      "blank": ""
+    },
+    "copyFirst": {
+      "text": "copyFirst",
+      "blank": "…………"
+    },
+    "copySecond": {
+      "text": "copySecond",
+      "blank": "…………"
+    },
+    "archive": {
+      "text": "archive",
+      "blank": "…"
+    },
+    "copies": {
+      "text": "copies",
+      "blank": "…"
+    },
+    "signerTitle": {
+      "join": [
+        ": ",
+        {
+          "upper": "signerTitle"
+        }
+      ],
+      "when": {
+        "filled": "signerTitle"
+      }
+    },
+    "signerName": {
+      "join": [
+        ": ",
+        {
+          "text": "selfName"
+        },
+        {
+          "text": "passName"
+        },
+        {
+          "text": "signerName"
+        }
+      ],
+      "when": {
+        "filled": "who"
+      }
+    },
+    "agencyThird": {
+      "text": "agency",
+      "blank": "…"
+    },
+    "subject": {
+      "join": [
+        "từ ",
+        {
+          "text": "site"
+        },
+        " vào ",
+        {
+          "text": "road"
+        },
+        ", vị trí ",
+        {
+          "text": "km"
+        },
+        ", thuộc địa bàn ",
+        {
+          "text": "area"
+        }
+      ],
+      "when": {
+        "filled": "site"
+      },
+      "blank": "……"
+    },
+    "junction": {
+      "join": [
+        "từ ",
+        {
+          "text": "site"
+        },
+        " vào ",
+        {
+          "text": "road"
+        },
+        ", vị trí ",
+        {
+          "text": "km"
+        },
+        ", thuộc địa bàn ",
+        {
+          "text": "area"
+        }
+      ],
+      "when": {
+        "filled": "site"
+      },
+      "blank": "…."
+    },
+    "aim": {
+      "join": [
+        {
+          "join": [
+            "việc vận chuyển, khai thác vật liệu và vận chuyển thiết bị thi công xây dựng công trình"
+          ],
+          "when": {
+            "eq": [
+              "aim",
+              "Vận chuyển, khai thác vật liệu, thiết bị thi công công trình"
+            ]
+          }
+        },
+        {
+          "join": [
+            "công tác phòng, chống, khắc phục hậu quả thiên tai"
+          ],
+          "when": {
+            "eq": [
+              "aim",
+              "Phòng, chống, khắc phục hậu quả thiên tai"
+            ]
+          }
+        },
+        {
+          "join": [
+            "việc quản lý, khai thác, sử dụng và bảo trì công trình đê điều"
+          ],
+          "when": {
+            "eq": [
+              "aim",
+              "Quản lý, khai thác, bảo trì công trình đê điều"
+            ]
+          }
+        },
+        {
+          "join": [
+            "nhiệm vụ về quốc phòng, an ninh"
+          ],
+          "when": {
+            "eq": [
+              "aim",
+              "Quốc phòng, an ninh"
+            ]
+          }
+        },
+        " (",
+        {
+          "text": "aimDetail"
+        },
+        ")"
+      ],
+      "when": {
+        "filled": "aim"
+      },
+      "blank": "...."
+    },
+    "period": {
+      "join": [
+        {
+          "date": "fromDate"
+        },
+        " đến ngày ",
+        {
+          "date": "toDate"
+        }
+      ],
+      "when": {
+        "filled": "fromDate"
+      },
+      "blank": "…."
+    },
+    "docs": {
+      "join": [
+        {
+          "join": [
+            "quyết định phê duyệt dự án đầu tư; hồ sơ thiết kế bản vẽ thi công nút giao đấu nối tạm; phương án tổ chức giao thông của nút giao đấu nối tạm"
+          ],
+          "when": {
+            "eq": [
+              "docs",
+              "Đủ tài liệu theo quy định"
+            ]
+          }
+        },
+        {
+          "text": "docsDetail",
+          "when": {
+            "eq": [
+              "docs",
+              "Ghi danh sách khác"
+            ]
+          }
+        }
+      ],
+      "blank": "….."
+    }
+  }
+}

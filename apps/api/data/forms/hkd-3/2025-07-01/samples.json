@@ -1,0 +1,21 @@
+[
+  {
+    "business": "Hộ kinh doanh Cơm Mẫu",
+    "code": "000000000021",
+    "agency": "UBND phường Lái Thiêu",
+    "action": "Tạm ngừng kinh doanh",
+    "from": "2027-01-04",
+    "to": "2027-06-30",
+    "pauseReason": "Sửa chữa mặt bằng",
+    "signPlace": "Lái Thiêu",
+    "signDate": "2026-12-23"
+  },
+  {
+    "business": "Hộ kinh doanh Cơm Mẫu",
+    "code": "000000000021",
+    "agency": "UBND phường Lái Thiêu",
+    "action": "Tiếp tục kinh doanh trước thời hạn",
+    "resume": "2027-02-15",
+    "resumeReason": "Đã sửa chữa xong mặt bằng & lắp đặt thiết bị"
+  }
+]

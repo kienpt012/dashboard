@@ -86,7 +86,7 @@ Phụ lục này liệt kê các phím tắt có trong giao diện, xếp theo n
 | `Enter` | Các bước khôi phục mật khẩu | Như nút của bước đang làm: `Gửi mã xác thực`, `Xác thực`, `Đặt mật khẩu` |
 | `Enter` | `Hồ sơ cá nhân`, phần đổi mật khẩu | Như nút `Đổi mật khẩu` |
 | `Enter` | `Cấu hình` (HT-04) | Như nút `Lưu cấu hình` |
-| `Enter` | Cổng thông tin công khai, khung `Tra cứu hồ sơ phản ánh` | Như nút `Tra cứu` |
+| `Enter` | Cổng thông tin công khai, tab `Tra cứu phản ánh` | Như nút `Tra cứu` |
 
 > [!CANH-BAO] Tại màn hình **Cấu hình**, nhấn `Enter` trong một ô số là lưu ngay toàn bộ cấu hình đang hiển thị. Kiểm tra lại các ô trước khi nhấn.
 

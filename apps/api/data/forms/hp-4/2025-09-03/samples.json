@@ -1,0 +1,42 @@
+[
+  {
+    "selfName": "Lê Thị Sinh Viên",
+    "selfDate": "2006-09-10",
+    "selfId": "000000000821",
+    "birthPlace": "Thành phố Hồ Chí Minh",
+    "className": "D24KT02",
+    "course": "2024 - 2028",
+    "faculty": "Kế toán",
+    "group": "Cha hoặc mẹ hưởng trợ cấp tai nạn lao động, bệnh nghề nghiệp",
+    "parentName": "Lê Văn Cha Mẫu",
+    "selfHome": "12 đường Thử Nghiệm, khu phố Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "agency": "Trường Đại học tư thục Thử Nghiệm",
+    "signPlace": "Lái Thiêu",
+    "signDate": "2026-12-20"
+  },
+  {
+    "selfName": "Phạm Văn Học Nghề",
+    "selfDate": "2009-01-02",
+    "selfId": "000000000822",
+    "birthPlace": "Tỉnh Giả Định",
+    "className": "CĐ25-Điện",
+    "course": "2025 - 2028",
+    "group": "Mồ côi cả cha và mẹ, học trung cấp, cao đẳng",
+    "selfHome": "3 đường Mẫu, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "agency": "Trường Cao đẳng tư thục Thử Nghiệm"
+  },
+  {
+    "selfName": "Đỗ Minh Trợ Cấp",
+    "selfDate": "2007-11-12",
+    "selfId": "000000000823",
+    "birthPlace": "Bệnh viện đa khoa Thử Nghiệm, thành phố Giả Định",
+    "className": "Thiết kế đồ họa 03",
+    "course": "2025 - 2029",
+    "faculty": "Mỹ thuật ứng dụng",
+    "group": "Hưởng trợ cấp xã hội hằng tháng, từ 16 đến 22 tuổi, học đại học",
+    "parentName": "Đỗ Thị Mẹ Mẫu",
+    "selfHome": "Căn hộ 1201, chung cư Thử Nghiệm, 45 đường Giả Định, khu phố Mẫu Mới, phường Lái Thiêu, Thành phố Hồ Chí Minh",
+    "agency": "Trường Đại học thuộc Tập đoàn Thử Nghiệm",
+    "signDate": "2026-12-22"
+  }
+]
