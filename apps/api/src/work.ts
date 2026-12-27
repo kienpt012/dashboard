@@ -36,6 +36,7 @@ export const WORK_ACTIONS = {
   PROPOSAL_SUBMITTED: 'Trình đề xuất',
   PROPOSAL_APPROVED: 'Duyệt đề xuất thành chỉ tiêu',
   PROPOSAL_REJECTED: 'Từ chối đề xuất',
+  PROPOSAL_MERGED: 'Gộp đề xuất vào chỉ tiêu có sẵn',
   PROPOSAL_AUTO_APPROVED: 'Tự thông qua đề xuất do quá hạn xử lý',
   PROPOSAL_AUTO_BLOCKED: 'Đề xuất quá hạn nhưng thiếu thông tin',
   REMINDER: 'Nhắc việc',
@@ -129,11 +130,6 @@ export async function leaderIds(tx: Pick<WorkClient, 'user'>): Promise<string[]>
   if (leaders.length) return leaders.map(user => user.id);
   const admins = await tx.user.findMany({ where: { role: Role.ADMIN, isActive: true }, select: { id: true } });
   return admins.map(user => user.id);
-}
-
-export async function clerkIds(tx: WorkClient): Promise<string[]> {
-  const clerks = await tx.user.findMany({ where: { role: Role.CLERK, isActive: true }, select: { id: true } });
-  return clerks.map(user => user.id);
 }
 
 /** Ngày theo giờ Việt Nam dạng YYYY-MM-DD — dùng làm hậu tố khóa chống nhắc trùng trong ngày. */

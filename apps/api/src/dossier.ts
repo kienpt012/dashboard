@@ -202,17 +202,19 @@ export class DossierController {
 
   private permissions(actor: Actor, target: DossierTarget, maxTransfers: number) {
     const supervise = canSuperviseDepartment(actor, target.departmentId);
+    // Quản trị hệ thống chỉ xem: không giao việc, không đánh giá, không yêu cầu sửa báo cáo (việc của lãnh đạo/thủ trưởng).
+    const decide = supervise && actor.role !== Role.ADMIN;
     const isAssignee = target.assigneeId === actor.id;
     return {
       readOnly: !isGlobalRole(actor.role) && (actor.role === Role.VIEWER || actor.departmentId !== target.departmentId),
-      canRequestRevision: supervise && !target.isArchived,
-      canReport: ([Role.ADMIN, Role.MANAGER, Role.STAFF] as Role[]).includes(actor.role) && this.canContribute(actor, target) && !target.isArchived && target.valueSource === ValueSource.MANUAL,
+      canRequestRevision: decide && !target.isArchived,
+      canReport: ([Role.MANAGER, Role.STAFF] as Role[]).includes(actor.role) && this.canContribute(actor, target) && !target.isArchived && target.valueSource === ValueSource.MANUAL,
       canContribute: this.canContribute(actor, target) && !target.isArchived,
-      canAssign: supervise && !target.isArchived,
+      canAssign: decide && !target.isArchived,
       canTransfer: isAssignee && target.transferCount < maxTransfers && !target.isArchived,
       canReturn: isAssignee && !target.isArchived,
-      canEvaluate: supervise,
-      canRequestExplanation: isLeadership(actor),
+      canEvaluate: decide,
+      canRequestExplanation: actor.role === Role.LEADER,
       canRespondExplanation: supervise || isAssignee,
       canEditSourceCard: supervise || isAssignee || isGlobalRole(actor.role),
     };
@@ -276,7 +278,7 @@ export class DossierController {
     const reviewerNames = new Map(reviewers.map(user => [user.id, user.fullName]));
     const threshold = setting?.riskThreshold ?? 70;
     const metric = evaluateTarget({
-      targetValue: target.targetValue, currentValue: target.currentValue, direction: target.direction, dueDate: target.dueDate,
+      targetValue: target.targetValue, targetText: target.targetText, currentValue: target.currentValue, direction: target.direction, dueDate: target.dueDate,
       riskThreshold: threshold, hasReport: Boolean(target.lastReportedAt), kind: target.kind,
     });
     const reportedPeriods = new Set(target.updates.filter(update => update.reviewStatus !== ProgressReviewStatus.REJECTED && update.periodKey).map(update => update.periodKey!));
@@ -484,7 +486,7 @@ export class DossierController {
 
   @Post(':id/assign')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER)
+  @Roles(Role.LEADER, Role.MANAGER)
   async assign(@Req() req: any, @Param('id') id: string, @Body() dto: AssignDto) {
     const actor = getActor(req);
     const target = await this.loadTarget(actor, id);
@@ -595,7 +597,7 @@ export class DossierController {
 
   @Post(':id/evaluations')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER)
+  @Roles(Role.LEADER, Role.MANAGER)
   async evaluate(@Req() req: any, @Param('id') id: string, @Body() dto: EvaluationDto) {
     const actor = getActor(req);
     const target = await this.loadTarget(actor, id);
@@ -644,7 +646,7 @@ export class DossierController {
 
   @Post(':id/explanations')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.LEADER)
+  @Roles(Role.LEADER)
   async requestExplanation(@Req() req: any, @Param('id') id: string, @Body() dto: ExplanationRequestDto) {
     const actor = getActor(req);
     const target = await this.loadTarget(actor, id);

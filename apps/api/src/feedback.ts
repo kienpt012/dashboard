@@ -18,6 +18,7 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
+import { FeedbackAi, type Suggestion } from './feedback-ai';
 import {
   FeedbackCategory,
   FeedbackClosureReason,
@@ -122,7 +123,7 @@ export class CreatePublicFeedbackDto {
   @Trim() @IsString() @MinLength(LOOKUP_SECRET_MIN_LENGTH) @MaxLength(LOOKUP_SECRET_MAX_LENGTH) lookupSecret!: string;
   @Trim() @IsString() @MinLength(8) @MaxLength(200) title!: string;
   @Trim() @IsString() @MinLength(20) @MaxLength(5000) content!: string;
-  @IsEnum(FeedbackCategory) category!: FeedbackCategory;
+  @IsOptional() @IsEnum(FeedbackCategory) category?: FeedbackCategory;
   @Trim() @IsString() @MinLength(2) @MaxLength(160) submitterName!: string;
   @Trim() @IsString() @Matches(/^(?=(?:\D*\d){9,15}\D*$)\+?[0-9().\-\s]+$/, { message: 'Số điện thoại phải có từ 9 đến 15 chữ số hợp lệ' }) submitterPhone!: string;
   @IsOptional() @Trim() @IsEmail() @MaxLength(180) submitterEmail?: string;
@@ -478,6 +479,7 @@ export class PublicFeedbackController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly rateLimit: RateLimitService,
+    private readonly ai: FeedbackAi = new FeedbackAi(),
   ) {}
 
   private limitSecretAction(request: any, code: string) {
@@ -619,7 +621,7 @@ export class PublicFeedbackController {
               lookupSecretHash,
               title: dto.title.trim(),
               content: dto.content.trim(),
-              category: dto.category,
+              category: dto.category ?? FeedbackCategory.OTHER,
               submitterName: dto.submitterName.trim(),
               submitterPhone: dto.submitterPhone.trim(),
               submitterEmail: dto.submitterEmail?.trim().toLowerCase(),
@@ -641,6 +643,7 @@ export class PublicFeedbackController {
           });
           return feedback;
         });
+        this.ai.suggest(created);
         return {
           code: created.code,
           lookupSecret,
@@ -1084,7 +1087,7 @@ export class PublicFeedbackController {
 @Controller('feedbacks')
 @UseGuards(JwtAuthGuard)
 export class FeedbackController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private readonly ai: FeedbackAi = new FeedbackAi()) {}
 
   private scope(actor: Actor, requestedDepartmentId?: string): Prisma.FeedbackWhereInput {
     const departmentId = resolveDepartmentScope(actor, requestedDepartmentId);
@@ -1413,6 +1416,19 @@ export class FeedbackController {
   async detail(@Req() req: any, @Param('id') id: string) {
     const actor = getActor(req);
     return this.internalView(await this.findScoped(actor, id), actor);
+  }
+
+  @Get(':id/suggestion')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.LEADER, Role.CLERK, Role.MANAGER)
+  async suggestion(@Req() req: any, @Param('id') id: string, @Query('retry') retry?: string): Promise<Suggestion> {
+    const actor = getActor(req);
+    const row = await this.prisma.feedback.findFirst({
+      where: { id, ...this.scope(actor), status: { in: [FeedbackStatus.RECEIVED, FeedbackStatus.ASSIGNED] } },
+      select: { id: true, title: true, content: true },
+    });
+    if (!row) throw new NotFoundException('Không tìm thấy phản ánh cần phân loại');
+    return this.ai.suggest(row, retry === 'true');
   }
 
   @Post(':id/triage')

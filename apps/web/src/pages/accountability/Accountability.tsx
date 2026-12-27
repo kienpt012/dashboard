@@ -3,7 +3,7 @@ import { Button, Card, Descriptions, Flex, Table, Tooltip, type TableColumnsType
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { Metric, YearSelect } from '@/components/Data';
+import { Metric, serialColumn, YearSelect } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { PrintDocument } from '@/components/PrintDocument';
 import { PageSkeleton, Query } from '@/components/States';
@@ -64,7 +64,7 @@ function login(person: Person) {
   return <span className={days > 7 ? 'tone-warn' : 'muted'}>đăng nhập {fromNow(person.lastLoginAt)}</span>;
 }
 
-function numCol(key: NumKey, title: string, defaultSort?: boolean) {
+function numCol(key: NumKey, title: string) {
   return {
     title,
     dataIndex: key,
@@ -72,9 +72,6 @@ function numCol(key: NumKey, title: string, defaultSort?: boolean) {
     align: 'center' as const,
     className: 'col-stack',
     render: cell(key),
-    sorter: (a: Row, b: Row) => a[key] - b[key],
-    sortDirections: ['descend', 'ascend'] as ('descend' | 'ascend')[],
-    ...(defaultSort ? { defaultSortOrder: 'descend' as const } : {}),
   };
 }
 
@@ -157,13 +154,17 @@ function PrintAppendix({ data }: { data: Data }) {
 function Content({ data }: { data: Data }) {
   const user = useMe();
   const sum = (key: NumKey) => data.departments.reduce((total, row) => total + row[key], 0);
+  const rows = useMemo(
+    () => [...data.departments].sort((a, b) => b.autoApprovedReports - a.autoApprovedReports),
+    [data.departments],
+  );
 
   const columns: TableColumnsType<Row> = [
+    serialColumn(),
     {
       title: 'Phòng, đơn vị',
       key: 'name',
       width: 250,
-      sorter: (a, b) => a.name.localeCompare(b.name, 'vi'),
       render: (_, row) => (
         <div className="cell-title">
           <Link to={`/admin/targets?departmentId=${row.id}&year=${data.year}`}>
@@ -176,13 +177,13 @@ function Content({ data }: { data: Data }) {
               </span>
             ))
           ) : (
-            <span className="tone-warn">Chưa có trưởng phòng</span>
+            <span className="tone-warn">Chưa có thủ trưởng</span>
           )}
         </div>
       ),
     },
-    { title: 'Chỉ tiêu', dataIndex: 'targets', width: 76, align: 'center', className: 'col-stack', render: value => <span className="num">{num(value)}</span>, sorter: (a, b) => a.targets - b.targets, sortDirections: ['descend', 'ascend'] },
-    { title: 'Duyệt báo cáo', align: 'center', children: [numCol('pendingReports', 'Đang chờ'), numCol('oldestPendingDays', 'Lâu nhất (ngày)'), numCol('autoApprovedReports', 'Tự thông qua', true)] },
+    { title: 'Chỉ tiêu', dataIndex: 'targets', width: 76, align: 'center', className: 'col-stack', render: value => <span className="num">{num(value)}</span> },
+    { title: 'Duyệt báo cáo', align: 'center', children: [numCol('pendingReports', 'Đang chờ'), numCol('oldestPendingDays', 'Lâu nhất (ngày)'), numCol('autoApprovedReports', 'Tự thông qua')] },
     { title: 'Đề xuất chỉ tiêu', align: 'center', children: [numCol('rejectedProposals', 'Bị từ chối'), numCol('autoApprovedProposals', 'Tự thông qua')] },
     { title: 'Giao việc', align: 'center', children: [numCol('unassigned', 'Chưa giao'), numCol('bounces', 'Chuyển, trả'), numCol('escalations', 'Báo lãnh đạo')] },
     numCol('missingReports', 'Thiếu báo cáo'),
@@ -207,7 +208,7 @@ function Content({ data }: { data: Data }) {
           bordered
           size="middle"
           columns={columns}
-          dataSource={data.departments}
+          dataSource={rows}
           pagination={false}
           scroll={{ x: 1180 }}
           expandable={{
@@ -248,14 +249,15 @@ function Content({ data }: { data: Data }) {
             <Table.Summary>
               <Table.Summary.Row className="summary-row">
                 <Table.Summary.Cell index={0} />
-                <Table.Summary.Cell index={1}>
+                <Table.Summary.Cell index={1} />
+                <Table.Summary.Cell index={2}>
                   <b>Tổng cộng</b>
                 </Table.Summary.Cell>
-                <Table.Summary.Cell index={2} align="center">
+                <Table.Summary.Cell index={3} align="center">
                   <b className="num">{num(sum('targets'))}</b>
                 </Table.Summary.Cell>
                 {(['pendingReports', 'oldestPendingDays', 'autoApprovedReports', 'rejectedProposals', 'autoApprovedProposals', 'unassigned', 'bounces', 'escalations', 'missingReports', 'overdueExplanations'] as NumKey[]).map((key, index) => (
-                  <Table.Summary.Cell key={key} index={index + 3} align="center">
+                  <Table.Summary.Cell key={key} index={index + 4} align="center">
                     <b className="num">{num(key === 'oldestPendingDays' ? Math.max(0, ...data.departments.map(row => row.oldestPendingDays)) : sum(key))}</b>
                   </Table.Summary.Cell>
                 ))}

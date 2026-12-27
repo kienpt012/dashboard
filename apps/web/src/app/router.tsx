@@ -31,6 +31,7 @@ const pages = {
   DatasetDetail: lazy(() => import('@/pages/datasets/DatasetDetail')),
   Connectors: lazy(() => import('@/pages/datasets/Connectors')),
   Documents: lazy(() => import('@/pages/documents/Documents')),
+  ProcedureCatalog: lazy(() => import('@/pages/documents/ProcedureCatalog')),
   DocumentReview: lazy(() => import('@/pages/documents/DocumentReview')),
   Imports: lazy(() => import('@/pages/imports/Imports')),
   FeedbackAdmin: lazy(() => import('@/pages/feedback/FeedbackAdmin')),
@@ -47,10 +48,10 @@ const pages = {
   PhoneScan: lazy(() => import('@/pages/procedures/identity').then(m => ({ default: m.PhoneScanPage }))),
   ProcedureReview: lazy(() => import('@/pages/procedure-review/ProcedureReview')),
   PublicHome: lazy(() => import('@/pages/public/PublicHome')),
+  SchedulePublic: lazy(() => import('@/pages/public/SchedulePublic')),
   FeedbackPublic: lazy(() => import('@/pages/public/FeedbackPublic')),
   PublishedFeedback: lazy(() => import('@/pages/public/PublishedFeedback')),
   Schedule: lazy(() => import('@/pages/schedule/Schedule')),
-  SchedulePublic: lazy(() => import('@/pages/public/SchedulePublic')),
 };
 
 function guarded(Page: LazyExoticComponent<ComponentType>, roles: readonly Role[] = ALL) {
@@ -86,9 +87,9 @@ const router = createBrowserRouter([
       { path: '/thu-tuc', element: <pages.Procedures /> },
       { path: '/quet-can-cuoc', element: <pages.PhoneScan /> },
       { path: '/', element: <pages.PublicHome /> },
+      { path: '/lich-lam-viec', element: <pages.SchedulePublic /> },
       { path: '/phan-anh', element: <pages.FeedbackPublic /> },
       { path: '/phan-anh/cong-khai/:code', element: <pages.PublishedFeedback /> },
-      { path: '/lich-lam-viec', element: <pages.SchedulePublic /> },
       { path: '/admin/login', element: <Login /> },
       { path: '/admin/forgot-password', element: <ForgotPassword /> },
       { path: '/dang-nhap', element: <Navigate to="/admin/login" replace /> },
@@ -130,6 +131,7 @@ const router = createBrowserRouter([
       { path: 'kho-du-lieu/:code', element: guarded(pages.DatasetDetail) },
       { path: 'ket-noi-du-lieu', element: guarded(pages.Connectors, ADMINS) },
       { path: 'documents', element: guarded(pages.Documents) },
+      { path: 'kho-thu-tuc', element: guarded(pages.ProcedureCatalog) },
       { path: 'documents/:id', element: guarded(pages.DocumentReview) },
       { path: 'imports', element: guarded(pages.Imports, IMPORTERS) },
       { path: 'feedback', element: guarded(pages.FeedbackAdmin) },

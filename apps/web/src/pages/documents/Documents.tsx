@@ -1,7 +1,8 @@
-import { CloudUploadOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileSearchOutlined, InboxOutlined, MoreOutlined, SearchOutlined } from '@ant-design/icons';
-import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Grid, Input, InputNumber, Modal, Select, Switch, Table, Tag, Tooltip, Upload, type UploadFile } from 'antd';
+import { VerificationInbox } from './Verification';
+import { CloudUploadOutlined, DashboardOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileSearchOutlined, InboxOutlined, MoreOutlined, SearchOutlined } from '@ant-design/icons';
+import { App, Badge, Button, Card, DatePicker, Dropdown, Form, Grid, Input, InputNumber, Modal, Radio, Select, Switch, Table, Tag, Tooltip, Upload } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
 import { TitleCell } from '@/components/Data';
@@ -13,6 +14,8 @@ import { errorText, http, query, saveBlob } from '@/lib/api';
 import { currentYear, date, dateTime, fileSize, fromNow, num } from '@/lib/format';
 import { ADMINS, can, WORKING } from '@/lib/roles';
 import { documentTypeLabels, type DocumentStatus, type DocumentType, type SourceDocument } from '@/types/core';
+import { QualityPanel } from './QualityPanel';
+import './upload.css';
 
 export const DOC_STATUS: Record<DocumentStatus, { label: string; badge: 'default' | 'processing' | 'success' | 'error' }> = {
   UPLOADED: { label: 'Chờ xử lý', badge: 'default' },
@@ -21,16 +24,32 @@ export const DOC_STATUS: Record<DocumentStatus, { label: string; badge: 'default
   FAILED: { label: 'Lỗi xử lý', badge: 'error' },
 };
 
-const ACCEPT = '.pdf,.docx,.xlsx,.png,.jpg,.jpeg,.webp';
+// .doc/.xls (Office 97–2003), .odt/.ods/.rtf và TIFF đọc qua ocr-service; máy chủ chưa bật ocr-service thì từ chối kèm hướng dẫn.
+const ACCEPT = '.pdf,.docx,.doc,.odt,.rtf,.xlsx,.xls,.ods,.png,.jpg,.jpeg,.webp,.tif,.tiff';
 const MAX = 25 * 1024 * 1024;
 
 /** Các trường thông tin văn bản dùng chung cho tải lên và sửa thông tin. */
-function DocumentFields() {
+function DocumentFields({ upload = false }: { upload?: boolean }) {
   const departments = useDepartments();
+  const issuer = (
+    <Form.Item name="issuedBy" label="Cơ quan ban hành">
+      <Input maxLength={200} />
+    </Form.Item>
+  );
+  const other = (
+    <>
+      <Form.Item name="departmentId" label="Phòng liên quan">
+        <Select allowClear options={departmentOptions(departments.data)} />
+      </Form.Item>
+      <Form.Item name="description" label="Ghi chú" className="span-2">
+        <Input.TextArea autoSize={{ minRows: 2, maxRows: 4 }} maxLength={1000} />
+      </Form.Item>
+    </>
+  );
   return (
     <>
       <Form.Item name="title" label="Trích yếu" className="span-2" rules={[{ min: 3, max: 300, whitespace: true, message: 'Từ 3 đến 300 ký tự' }]}>
-        <Input />
+        <Input maxLength={300} placeholder={upload ? 'Tự điền từ tên tệp, có thể chỉnh sửa' : undefined} />
       </Form.Item>
       <Form.Item name="docType" label="Loại văn bản">
         <Select allowClear placeholder="Chưa phân loại" options={(Object.keys(documentTypeLabels) as DocumentType[]).map(key => ({ value: key, label: documentTypeLabels[key] }))} />
@@ -38,21 +57,19 @@ function DocumentFields() {
       <Form.Item name="docNumber" label="Số hiệu">
         <Input maxLength={80} placeholder="125/KH-UBND" />
       </Form.Item>
-      <Form.Item name="issuedBy" label="Cơ quan ban hành">
-        <Input maxLength={200} />
-      </Form.Item>
+      {!upload && issuer}
       <Form.Item name="issuedDate" label="Ngày ban hành">
         <DatePicker format="DD/MM/YYYY" style={{ width: '100%' }} />
       </Form.Item>
       <Form.Item name="year" label="Năm áp dụng">
         <InputNumber min={2000} max={2100} style={{ width: '100%' }} />
       </Form.Item>
-      <Form.Item name="departmentId" label="Phòng liên quan">
-        <Select allowClear options={departmentOptions(departments.data)} />
-      </Form.Item>
-      <Form.Item name="description" label="Ghi chú" className="span-2">
-        <Input.TextArea autoSize={{ minRows: 2, maxRows: 4 }} maxLength={1000} />
-      </Form.Item>
+      {upload ? (
+        <details className="span-2 upload-more">
+          <summary>Thông tin bổ sung <span>· Cơ quan ban hành, phòng liên quan, ghi chú</span></summary>
+          <div className="form-grid">{issuer}{other}</div>
+        </details>
+      ) : other}
     </>
   );
 }
@@ -126,14 +143,16 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
   const navigate = useNavigate();
   const { message } = App.useApp();
   const [form] = Form.useForm();
+  const titleEdited = useRef(false);
   const [file, setFile] = useState<File | null>(null);
   useEffect(() => {
     if (open) {
+      titleEdited.current = false;
       form.resetFields();
-      form.setFieldsValue({ year: currentYear(), departmentId: user.departmentId ?? undefined, docNumber, autoExtract: true });
+      form.setFieldsValue({ year: currentYear(), departmentId: user.departmentId ?? undefined, docNumber, autoExtract: true, verificationRequired: user.role === 'CLERK' });
       setFile(null);
     }
-  }, [open, form, user.departmentId, docNumber]);
+  }, [open, form, user.departmentId, user.role, docNumber]);
 
   const upload = useAction(
     (values: Record<string, unknown>) => {
@@ -155,60 +174,95 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
     },
   );
 
-  const list: UploadFile[] = file ? [{ uid: '1', name: file.name, size: file.size, status: 'done' }] : [];
+  function chooseFile(next: File | null) {
+    setFile(next);
+    if (!titleEdited.current) {
+      const name = next?.name.replace(/\.[^.]+$/, '').trim() ?? '';
+      form.setFieldValue('title', name.length >= 3 ? name : '');
+    }
+  }
 
+  const extract = Form.useWatch('autoExtract', form);
+  const verify = Form.useWatch('verificationRequired', form);
+  const pending = upload.isPending;
   return (
     <Modal
       title="Tải văn bản lên"
       open={open}
+      centered
+      className="document-upload"
       onCancel={onClose}
-      onOk={() => {
-        if (!file) {
-          message.warning('Chọn tệp văn bản');
-          return;
-        }
-        form.submit();
-      }}
-      okText="Tải lên"
-      confirmLoading={upload.isPending}
-      width={680}
+      onOk={() => form.submit()}
+      cancelText="Hủy"
+      okText={pending ? 'Đang tải…' : extract ? 'Tải và trích xuất' : 'Tải lên và lưu'}
+      okButtonProps={{ disabled: !file, icon: <CloudUploadOutlined /> }}
+      confirmLoading={pending}
+      cancelButtonProps={{ disabled: pending }}
+      closable={!pending}
+      width={760}
       destroyOnHidden
       mask={{ closable: false }}
     >
       <Upload.Dragger
         accept={ACCEPT}
         maxCount={1}
-        fileList={list}
-        beforeUpload={value => {
-          if (value.size > MAX) {
-            message.warning('Tệp vượt quá 25MB');
+        disabled={pending}
+        showUploadList={false}
+        beforeUpload={(value, files) => {
+          if (files.length > 1 || !value.size || value.size > MAX) {
+            if (value === files[0]) message.warning(files.length > 1 ? 'Mỗi lần chỉ chọn một tệp' :
+              !value.size ? 'Tệp trống' : 'Tệp vượt quá 25 MB');
+            chooseFile(null);
             return Upload.LIST_IGNORE;
           }
-          setFile(value);
-          const name = value.name.replace(/\.[^.]+$/, '').trim();
-          if (!form.getFieldValue('title') && name.length >= 3) form.setFieldValue('title', name);
+          chooseFile(value);
           return false;
         }}
-        onRemove={() => setFile(null)}
-        style={{ marginBottom: 16 }}
       >
-        <p className="ant-upload-drag-icon">
+        <div className="upload-file">
           <InboxOutlined />
-        </p>
-        <p className="ant-upload-text">Kéo tệp vào đây hoặc bấm để chọn</p>
-        <p className="ant-upload-hint">PDF, Word, Excel hoặc ảnh chụp; tối đa 25MB</p>
+          <div>
+            <strong>{file?.name ?? 'Kéo thả tệp vào đây hoặc bấm để chọn'}</strong>
+            <div>{file ? `${fileSize(file.size)} · Bấm để thay tệp` : 'Một tệp PDF, Word, Excel, ODT, ODS, RTF hoặc ảnh · Tối đa 25 MB'}</div>
+          </div>
+        </div>
       </Upload.Dragger>
-      <Form form={form} layout="vertical" onFinish={values => upload.mutate(values)} className="form-grid">
-        <DocumentFields />
-        <Form.Item
-          name="autoExtract"
-          label="Đề xuất chỉ tiêu từ văn bản"
-          tooltip="Tắt nếu chỉ lưu để tra cứu; có thể trích xuất sau"
-          valuePropName="checked"
-          className="span-2"
-        >
-          <Switch checkedChildren="Có" unCheckedChildren="Không" />
-        </Form.Item>
+      <Form form={form} layout="vertical" disabled={pending} scrollToFirstError
+        onValuesChange={changes => {
+          if ('title' in changes) titleEdited.current = !!changes.title?.trim();
+        }}
+        onFinish={values => { if (file && !pending) upload.mutate(values); }}>
+        <div className="upload-heading">
+          <strong>Cách xử lý văn bản</strong>
+          {file && <Button type="link" danger size="small" onClick={() => chooseFile(null)}>Bỏ tệp</Button>}
+        </div>
+        <div className="upload-options">
+          <div className="upload-option">
+            <div>
+              <label htmlFor="autoExtract">Trích xuất chỉ tiêu</label>
+              <div>{extract ? 'AI đề xuất chỉ tiêu để bạn rà soát.' : 'Chỉ đọc nội dung, không chạy AI.'}</div>
+            </div>
+            <Form.Item name="autoExtract" valuePropName="checked" noStyle>
+              <Switch aria-label="Trích xuất chỉ tiêu" />
+            </Form.Item>
+          </div>
+          {user.role === 'CLERK' && (
+            <div className="upload-route">
+              <Form.Item name="verificationRequired" noStyle>
+                <Radio.Group aria-label="Quy trình kiểm tra">
+                  <Radio value={true}>Qua Văn phòng</Radio>
+                  <Radio value={false}>Gửi trực tiếp</Radio>
+                </Radio.Group>
+              </Form.Item>
+              <div>{verify ? 'Trình Văn phòng phân công đối chiếu theo đơn vị.'
+                : 'Kho chung · Chọn Lãnh đạo UBND hoặc Thủ trưởng đơn vị sau khi rà soát.'}</div>
+            </div>
+          )}
+        </div>
+        <div className="upload-heading"><strong>Thông tin văn bản</strong><span>Không bắt buộc</span></div>
+        <div className="form-grid">
+          <DocumentFields upload />
+        </div>
       </Form>
     </Modal>
   );
@@ -225,6 +279,7 @@ export default function Documents() {
   const [status, setStatus] = useState<string>();
   const [departmentId, setDepartmentId] = useState<string>();
   const [uploading, setUploading] = useState(params.get('tai-len') === '1');
+  const [qualityOpen, setQualityOpen] = useState(false);
   const [editing, setEditing] = useState<SourceDocument | null>(null);
   const presetNumber = params.get('so') ?? undefined;
   const departments = useDepartments();
@@ -237,7 +292,10 @@ export default function Documents() {
   const list = useApi<SourceDocument[]>(`/documents${query({ search, status, departmentId })}`, { keepPrevious: true });
   const busy = (list.data ?? []).some(item => item.status === 'PROCESSING' || item.status === 'UPLOADED');
   const live = useApi<SourceDocument[]>(busy ? `/documents${query({ search, status, departmentId })}` : null, { refetchInterval: 5000 });
-  const rows = live.data ?? list.data ?? [];
+  const rows = useMemo(
+    () => [...(live.data ?? list.data ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    [live.data, list.data],
+  );
 
   const remove = useAction((item: SourceDocument) => http.delete(`/documents/${item.id}`), { success: 'Đã xoá văn bản', refresh: ['/documents', '/candidates'] });
 
@@ -254,14 +312,21 @@ export default function Documents() {
       title="Kho văn bản"
       tags={list.data && <span className="page-count">{num(list.data.length)}</span>}
       extra={
-        can(user, WORKING) && (
-          <Button type="primary" icon={<CloudUploadOutlined />} onClick={() => setUploading(true)}>
-            Tải văn bản lên
+        <>
+          <Button icon={<DashboardOutlined />} onClick={() => setQualityOpen(true)}>
+            Chất lượng xử lý
           </Button>
-        )
+          {can(user, WORKING) && (
+            <Button type="primary" icon={<CloudUploadOutlined />} onClick={() => setUploading(true)}>
+              Tải văn bản lên
+            </Button>
+          )}
+        </>
       }
       wide
     >
+      <QualityPanel open={qualityOpen} onClose={() => setQualityOpen(false)} />
+      <VerificationInbox />
       <Card className="card-flush">
         <div className="table-filters">
           <FilterBar
@@ -293,11 +358,10 @@ export default function Documents() {
                 sorter: (a, b) => a.title.localeCompare(b.title, 'vi'),
                 render: (_, item) => <TitleCell title={item.title} sub={mobile ? <Badge status={DOC_STATUS[item.status].badge} text={DOC_STATUS[item.status].label} /> : item.docNumber && !item.title.includes(item.docNumber) ? item.docNumber : undefined} to={`/admin/documents/${item.id}`} />,
               },
-              { title: 'Loại', hidden: mobile, dataIndex: 'docType', width: 120, sorter: (a, b) => (documentTypeLabels[a.docType] ?? '').localeCompare(documentTypeLabels[b.docType] ?? '', 'vi'), render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
+              { title: 'Loại', hidden: mobile, dataIndex: 'docType', width: 120, render: (value: DocumentType) => <Tag>{documentTypeLabels[value] ?? value}</Tag> },
               {
                 title: 'Ban hành', hidden: mobile,
                 key: 'issued',
-                sorter: (a, b) => (a.issuedDate ?? '').localeCompare(b.issuedDate ?? '') || (a.issuedBy ?? '').localeCompare(b.issuedBy ?? '', 'vi'),
                 width: 172,
                 render: (_, item) => (
                   <div className="cell-title">
@@ -309,7 +373,6 @@ export default function Documents() {
               {
                 title: 'Trạng thái', hidden: mobile,
                 dataIndex: 'status',
-                sorter: (a, b) => ['FAILED', 'UPLOADED', 'PROCESSING', 'PROCESSED'].indexOf(a.status) - ['FAILED', 'UPLOADED', 'PROCESSING', 'PROCESSED'].indexOf(b.status),
                 width: 150,
                 render: (value: DocumentStatus, item) => (
                   <Tooltip title={item.processingError || undefined}>
@@ -317,12 +380,10 @@ export default function Documents() {
                   </Tooltip>
                 ),
               },
-              { title: 'Đề xuất', hidden: mobile, dataIndex: 'candidateCount', width: 108, align: 'center', sorter: (a, b) => a.candidateCount - b.candidateCount, sortDirections: ['descend', 'ascend'], render: value => (value ? <strong className="num">{value}</strong> : <span className="muted">0</span>) },
+              { title: 'Đề xuất', hidden: mobile, dataIndex: 'candidateCount', width: 108, align: 'center', render: value => (value ? <strong className="num">{value}</strong> : <span className="muted">0</span>) },
               {
                 title: 'Tải lên', hidden: mobile,
                 key: 'uploaded',
-                sorter: (a, b) => a.createdAt.localeCompare(b.createdAt) || a.uploadedBy.fullName.localeCompare(b.uploadedBy.fullName, 'vi'),
-                defaultSortOrder: 'descend',
                 width: 142,
                 render: (_, item) => (
                   <Tooltip title={`${item.originalName} · ${item.code} · ${dateTime(item.createdAt)} · ${fileSize(item.size)}`}>

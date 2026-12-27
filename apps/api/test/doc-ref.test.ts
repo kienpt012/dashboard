@@ -3,6 +3,16 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { docRef, docRefText } from '../src/doc-ref';
 import { attachDocRefs } from '../src/doc-ref.interceptor';
+import { StreamableFile } from '@nestjs/common';
+
+test('bỏ qua tệp và tham chiếu vòng khi bổ sung nguồn', async () => {
+  const prisma = { target: { findMany: () => assert.fail('Không truy vấn dữ liệu khi tải tệp') } };
+  const file = new StreamableFile(Buffer.from('PDF'));
+  assert.equal(await attachDocRefs(prisma as any, file), file);
+  const circular: unknown[] = [];
+  circular.push(circular);
+  assert.equal(await attachDocRefs(prisma as any, circular), circular);
+});
 
 test('văn bản giao: bốn mức ưu tiên, khoảng trắng, STT và cấp giao', () => {
   const framework = { name: 'Kế hoạch năm', legalBasis: 'Quyết định số 333/QĐ-UBND ngày 01/01/2026', issuingLevel: 'PROVINCE' as const, sourceDocument: { docNumber: '444/QĐ-UBND' } };

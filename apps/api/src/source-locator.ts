@@ -182,7 +182,13 @@ export function unitSection(pages: LayoutPage[], term: string): UnitSection {
   const name = dropLeadingUnitType(plain(term));
   if (foldKey(name).length < 4) return empty;
   const ordered = [...pages].sort((a, b) => a.pageNumber - b.pageNumber);
-  const lines = ordered.map(page => ({ pageNumber: page.pageNumber, lines: page.spans.map(span => plain(span[4])).filter(Boolean) }));
+  // Docling đôi khi ghép tiêu đề kế hoạch và dòng ĐƠN VỊ vào cùng một khối.
+  const headerLine = (span: LayoutSpan) => {
+    const line = span[4].normalize('NFC');
+    const marker = line.search(/đơn\s+vị\s*:\s*(?:[uủ]y\s+ban\s+nhân\s+dân|ubnd)\s+/iu);
+    return plain(marker > 0 ? line.slice(marker) : line);
+  };
+  const lines = ordered.map(page => ({ pageNumber: page.pageNumber, lines: page.spans.map(headerLine).filter(Boolean) }));
 
   // Mẫu đầu phần: [phần chung ≥ 2 từ] [loại đơn vị] [tên 1–6 từ] — gom theo phần chung, đếm số trang có mẫu đó.
   const stems = new Map<string, Set<number>>();
@@ -207,7 +213,10 @@ export function unitSection(pages: LayoutPage[], term: string): UnitSection {
   let best: UnitSection = empty;
   let bestPages = 0;
   for (const [stem, stemPages] of stems) {
-    if (stemPages.size < 3) continue;
+    // Phụ lục chỉ có một hoặc hai đơn vị vẫn có tiêu đề tường minh “ĐƠN VỊ: ỦY BAN NHÂN DÂN …”.
+    // Các tiền tố chung khác vẫn cần ít nhất ba đơn vị để tránh nhầm với văn xuôi.
+    const explicit = /^(?:\d+)?donvi(?:uybannhandan|ubnd)$/.test(foldKey(stem));
+    if (!explicit && stemPages.size < 3) continue;
     // Mỗi trang một đầu phần (dòng đầu tiên khớp): tên đơn vị sau phần chung (loại đơn vị có thể vắng).
     const headers: { pageNumber: number; unit: string }[] = [];
     for (const page of lines) {
@@ -215,7 +224,7 @@ export function unitSection(pages: LayoutPage[], term: string): UnitSection {
       if (line) headers.push({ pageNumber: page.pageNumber, unit: dropLeadingUnitType(line.slice(stem.length + 1)) });
     }
     const units = new Set(headers.map(header => header.unit));
-    if (units.size < 3 || headers.length < 3) continue;
+    if (!explicit && (units.size < 3 || headers.length < 3)) continue;
     const exact = headers.some(header => header.unit === name);
     const isOwn = (unit: string) => (exact ? unit === name : foldKey(unit) === foldKey(name));
     const own: number[] = [];

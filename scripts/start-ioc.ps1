@@ -30,7 +30,7 @@
   Bị bỏ qua khi vừa cập nhật mã nguồn: bản mới luôn được build lại.
 
 .PARAMETER NoAI
-  Bỏ qua hoàn toàn Ollama. Hệ thống vẫn chạy; trích xuất văn bản dùng bộ luật.
+  Bỏ qua Ollama và chatbot thủ tục hành chính. Hệ thống vẫn chạy; trích xuất văn bản dùng bộ luật.
 
 .PARAMETER SkipModelPull
   Không tải model AI còn thiếu.
@@ -1135,7 +1135,14 @@ function ConvertTo-ModelName([string]$Name) {
 function Get-MissingModels {
   $tags = Invoke-RestMethod -Uri "$ollamaUrl/api/tags" -TimeoutSec 10 -UseBasicParsing
   $installed = @($tags.models | ForEach-Object { ConvertTo-ModelName ([string]$_.name) })
-  return @($requiredModels | Where-Object { (ConvertTo-ModelName $_.Name) -notin $installed })
+  $chatbotModel = $env:QWEN_MODEL_NAME
+  if (-not $chatbotModel) {
+    $chatbotModel = Get-IocSetting (Read-IocDotEnv $envPath) 'QWEN_MODEL_NAME' 'qwen3.5:4b'
+  }
+  $models = $requiredModels + @(
+    [pscustomobject]@{ Name = $chatbotModel; Size = 'tùy model'; Purpose = 'chatbot và phân loại phản ánh' }
+  )
+  return @($models | Where-Object { (ConvertTo-ModelName $_.Name) -notin $installed })
 }
 
 function Start-Ollama {
@@ -1317,10 +1324,10 @@ function Start-IocStack {
 
   if ($SkipBuild -and -not $script:codeUpdated) {
     Write-Note 'Dùng image đã build từ lần trước (-SkipBuild).'
-    $code = Invoke-IocCompose $repoRoot @('up', '--detach')
+    $code = Invoke-IocCompose $repoRoot @('up', '--detach', 'postgres', 'api', 'web')
   } else {
     Write-Note 'Lần build đầu tiên có thể mất 5–10 phút; các lần sau nhanh hơn nhiều nhờ bộ nhớ đệm.'
-    $code = Invoke-IocCompose $repoRoot @('up', '--detach', '--build')
+    $code = Invoke-IocCompose $repoRoot @('up', '--detach', '--build', 'postgres', 'api', 'web')
   }
 
   if ($code -ne 0) {
@@ -1557,6 +1564,19 @@ function Test-ContainerDependencies {
 #  Tổng kết
 # ===========================================================================
 
+function Start-TthcChatbot {
+  if ($NoAI) { return }
+  Write-Step 'Khởi động chatbot thủ tục hành chính'
+  $composeArgs = @('up', '--detach', '--no-deps')
+  if (-not $SkipBuild -or $script:codeUpdated) { $composeArgs += '--build' }
+  $composeArgs += 'chatbot'
+  if ((Invoke-IocCompose $repoRoot $composeArgs) -ne 0) {
+    Write-Caution 'Không khởi động được chatbot. Xem lỗi Docker Compose ở trên.'
+    return
+  }
+  Write-Note 'Chatbot đang nạp dữ liệu và mô hình. Xem nhật ký bằng docker compose logs chatbot.'
+}
+
 function Show-Summary {
   $settings = Read-IocDotEnv $envPath
   $ports = Get-IocPorts $settings
@@ -1650,6 +1670,7 @@ try {
       Start-Ollama
       Start-IocStack
       Wait-IocHealthy
+      Start-TthcChatbot
       Initialize-DemoData
       Test-ContainerDependencies
       Show-Summary

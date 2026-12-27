@@ -7,6 +7,7 @@ import { useThemeMode } from '@/app/theme';
 import { BrandMark } from '@/components/BrandMark';
 import { BackToTop } from '@/components/Scroll';
 import { currentYear } from '@/lib/format';
+import { TthcChatbot } from './TthcChatbot';
 import './public.css';
 
 // Ngăn trình đơn chỉ tải khi mở lần đầu, không làm chậm trang trên điện thoại.
@@ -96,6 +97,7 @@ export function PublicShell({ children, title, width, footer = true }: { childre
         </footer>
       )}
       <BackToTop />
+      <TthcChatbot />
     </div>
   );
 }

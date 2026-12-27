@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="998" viewBox="0 0 1440 998" style="font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;background:#ffffff;">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-inc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="998" fill="#ffffff"/>
+  <rect x="0" y="0" width="1440" height="84" fill="#0f172a"/>
+  <rect x="0" y="80" width="1440" height="4" fill="#0f766e"/>
+  <text x="36" y="36" font-size="21" font-weight="700" fill="#ffffff">SƠ ĐỒ USE CASE — VĂN PHÒNG HĐND VÀ UBND (MÃ PHÒNG: VP)</text>
+  <text x="36" y="61" font-size="13" font-weight="400" fill="#cbd5e1">Đầu mối tiếp nhận văn bản + rà soát AI, điều phối chỉ đạo (OFFICE), lịch công tác tuần, Kho dữ liệu CĐS/DTI &amp; phân luồng phản ánh</text>
+  <rect x="240" y="96" width="960" height="814" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2" filter="url(#cardShadow)"/>
+  <path d="M 252 96 H 1188 Q 1200 96 1200 108 V 134 H 240 V 108 Q 240 96 252 96 Z" fill="#0f766e"/>
+  <text x="720" y="120" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">Phân hệ Nghiệp vụ Văn phòng HĐND và UBND (OFFICE)</text>
+  <rect x="265" y="148" width="910" height="192" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="157" width="6" height="18" rx="3" fill="#0f766e"/>
+  <text x="291" y="171" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 1 · Tiếp nhận Văn bản &amp; Rà soát đề xuất AI (Văn thư)</text>
+  <rect x="265" y="356" width="910" height="192" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="365" width="6" height="18" rx="3" fill="#0f766e"/>
+  <text x="291" y="379" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 2 · Điều phối Chỉ đạo &amp; Lịch làm việc Lãnh đạo</text>
+  <rect x="265" y="564" width="910" height="192" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="573" width="6" height="18" rx="3" fill="#0f766e"/>
+  <text x="291" y="587" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 3 · Kho dữ liệu Chuyển đổi số (DTI) &amp; Chỉ tiêu Văn phòng</text>
+  <rect x="265" y="772" width="910" height="118" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="277" y="781" width="6" height="18" rx="3" fill="#0f766e"/>
+  <text x="291" y="795" font-size="12.5" font-weight="700" fill="#1e293b">Nhóm 4 · Tiếp công dân, Phản ánh &amp; Thống kê chỉ đạo</text>
+  <path d="M 165 503 C 225.8 503, 239.2 220, 300 220" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 503 C 225.8 503, 239.2 294, 300 294" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 503 C 205 503, 224 331, 254 331 L 692 331 C 725 331, 735 306, 770 306" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 503 C 225.8 503, 239.2 502, 300 502" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 503 C 225.8 503, 239.2 844, 300 844" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 225.8 156, 239.2 428, 300 428" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 205 156, 224 391, 254 391 L 692 391 C 725 391, 735 416, 770 416" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 225.8 156, 239.2 502, 300 502" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 205 156, 224 465, 254 465 L 692 465 C 725 465, 735 490, 770 490" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 225.8 156, 239.2 710, 300 710" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 225.8 156, 239.2 844, 300 844" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 156 C 205 156, 224 807, 254 807 L 692 807 C 725 807, 735 832, 770 832" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 850 C 225.8 850, 239.2 636, 300 636" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 850 C 225.8 850, 239.2 710, 300 710" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 165 850 C 225.8 850, 239.2 502, 300 502" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1247 156 C 1198.8 156, 1188.2 220, 1140 220" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1247 156 C 1198.8 156, 1188.2 636, 1140 636" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1275 503 C 1235 503, 1216 465, 1186 465 L 748 465 C 715 465, 705 440, 670 440" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1275 503 C 1214.2 503, 1200.8 428, 1140 428" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1275 503 C 1235 503, 1216 807, 1186 807 L 748 807 C 715 807, 705 832, 670 832" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 1275 850 C 1214.2 850, 1200.8 502, 1140 502" fill="none" stroke="#64748b" stroke-width="1.35" opacity="0.72"/>
+  <path d="M 670 220 L 770 220" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-inc)"/>
+  <rect x="686" y="211" width="68" height="17" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="0.8"/>
+  <text x="720" y="223" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">«include»</text>
+  <path d="M 670 294 L 770 294" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-ext)"/>
+  <rect x="686" y="285" width="68" height="17" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="0.8"/>
+  <text x="720" y="297" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">«extend»</text>
+  <path d="M 670 502 L 770 502" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-ext)"/>
+  <rect x="686" y="493" width="68" height="17" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="0.8"/>
+  <text x="720" y="505" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">«extend»</text>
+  <path d="M 670 636 L 770 636" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-inc)"/>
+  <rect x="686" y="627" width="68" height="17" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="0.8"/>
+  <text x="720" y="639" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">«include»</text>
+  <ellipse cx="485" cy="220" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="185" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="485" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP01</text>
+  <text x="485" y="226" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Tải văn bản nguồn lên Kho văn bản</text>
+  <ellipse cx="955" cy="220" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="185" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="955" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP02</text>
+  <text x="955" y="219" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Theo dõi tiến độ OCR &amp; AI trích</text>
+  <text x="955" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">xuất</text>
+  <ellipse cx="485" cy="294" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="259" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="485" y="270" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP03</text>
+  <text x="485" y="293" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Đối chiếu PDF, sửa đề xuất &amp; Trình</text>
+  <text x="485" y="308" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">duyệt</text>
+  <ellipse cx="955" cy="294" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="259" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="955" y="270" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP04</text>
+  <text x="955" y="293" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Xuất / Nhập bảng Excel chuẩn hóa</text>
+  <text x="955" y="308" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">PL1</text>
+  <ellipse cx="485" cy="428" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="393" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="485" y="404" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP05</text>
+  <text x="485" y="427" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Tạo Văn bản chỉ đạo &amp; Phân việc</text>
+  <text x="485" y="442" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">các phòng</text>
+  <ellipse cx="955" cy="428" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="393" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="955" y="404" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP06</text>
+  <text x="955" y="427" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Duyệt đề xuất chỉ tiêu (chế độ</text>
+  <text x="955" y="442" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">OFFICE)</text>
+  <ellipse cx="485" cy="502" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="467" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="485" y="478" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP07</text>
+  <text x="485" y="501" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Lập Lịch làm việc tuần &amp; Đính kèm</text>
+  <text x="485" y="516" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">PDF ký</text>
+  <ellipse cx="955" cy="502" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="467" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="955" y="478" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP08</text>
+  <text x="955" y="501" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Công khai Lịch làm việc lên Cổng</text>
+  <text x="955" y="516" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">thông tin</text>
+  <ellipse cx="485" cy="636" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="601" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="485" y="612" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP09</text>
+  <text x="485" y="635" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Cập nhật 5 bảng Kho dữ liệu CĐS</text>
+  <text x="485" y="650" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">(DTI)</text>
+  <ellipse cx="955" cy="636" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="601" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="955" y="612" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP10</text>
+  <text x="955" y="642" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Tự tính điểm các nhóm chỉ số DTI</text>
+  <ellipse cx="485" cy="710" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="675" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="485" y="686" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP11</text>
+  <text x="485" y="709" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Báo cáo &amp; duyệt chỉ tiêu CCHC, Tư</text>
+  <text x="485" y="724" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">pháp, Nội vụ</text>
+  <ellipse cx="485" cy="844" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="451" y="809" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="485" y="820" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP12</text>
+  <text x="485" y="843" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Tiếp nhận &amp; Phân luồng phản ánh về</text>
+  <text x="485" y="858" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">phòng</text>
+  <ellipse cx="955" cy="844" rx="185" ry="28" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="921" y="809" width="68" height="15" rx="7.5" fill="#0f766e"/>
+  <text x="955" y="820" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">UC-VP13</text>
+  <text x="955" y="843" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Thống kê thực hiện Văn bản chỉ đạo</text>
+  <text x="955" y="858" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">&amp; Xuất Excel</text>
+  <circle cx="115" cy="132" r="12" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+  <line x1="115" y1="144" x2="115" y2="166" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="98" y1="152" x2="132" y2="152" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="166" x2="102" y2="184" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="166" x2="128" y2="184" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="115" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Chánh Văn phòng</text>
+  <rect x="65" y="206" width="100" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="115" y="218" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">MANAGER · VP</text>
+  <circle cx="115" cy="479" r="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>
+  <line x1="115" y1="491" x2="115" y2="513" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="98" y1="499" x2="132" y2="499" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="513" x2="102" y2="531" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="513" x2="128" y2="531" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="115" y="546" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Văn thư</text>
+  <rect x="37" y="553" width="156" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="115" y="565" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">CLERK · Toàn cơ quan</text>
+  <circle cx="115" cy="826" r="12" fill="#ffffff" stroke="#14b8a6" stroke-width="2.2"/>
+  <line x1="115" y1="838" x2="115" y2="860" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="98" y1="846" x2="132" y2="846" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="860" x2="102" y2="878" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="115" y1="860" x2="128" y2="878" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="115" y="893" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Chuyên viên Văn</text>
+  <text x="115" y="907" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">phòng</text>
+  <rect x="72" y="914" width="86" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="115" y="926" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">STAFF · VP</text>
+  <rect x="1249" y="122" width="152" height="64" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="1325" y="138" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0284c7">«system»</text>
+  <text x="1325" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">OCR &amp; AI Bóc tách</text>
+  <rect x="1265" y="190" width="121" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1325" y="202" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Docling · Qwen3</text>
+  <circle cx="1325" cy="479" r="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+  <line x1="1325" y1="491" x2="1325" y2="513" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1308" y1="499" x2="1342" y2="499" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1325" y1="513" x2="1312" y2="531" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1325" y1="513" x2="1338" y2="531" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="1325" y="546" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lãnh đạo &amp; Các</text>
+  <text x="1325" y="560" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">phòng</text>
+  <rect x="1289" y="567" width="72" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1325" y="579" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Phối hợp</text>
+  <circle cx="1325" cy="826" r="12" fill="#ffffff" stroke="#0891b2" stroke-width="2.2"/>
+  <line x1="1325" y1="838" x2="1325" y2="860" stroke="#0891b2" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1308" y1="846" x2="1342" y2="846" stroke="#0891b2" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1325" y1="860" x2="1312" y2="878" stroke="#0891b2" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1325" y1="860" x2="1338" y2="878" stroke="#0891b2" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="1325" y="893" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Người dân</text>
+  <rect x="1254" y="900" width="142" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1325" y="912" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Xem lịch công khai</text>
+  <rect x="36" y="944" width="1368" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="64" cy="962" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="64" y1="967" x2="64" y2="974" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="78" y="967" font-size="11.5" font-weight="600" fill="#334155">Tác nhân (Actor)</text>
+  <ellipse cx="235" cy="963" rx="18" ry="9" fill="#fff" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="262" y="967" font-size="11.5" font-weight="600" fill="#334155">Ca sử dụng (Use Case)</text>
+  <line x1="440" y1="963" x2="480" y2="963" stroke="#64748b" stroke-width="1.5"/>
+  <text x="490" y="967" font-size="11.5" font-weight="600" fill="#334155">Tương tác trực tiếp</text>
+  <line x1="645" y1="963" x2="690" y2="963" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-inc)"/>
+  <text x="700" y="967" font-size="11.5" font-weight="600" fill="#0284c7">«include» (Bắt buộc gọi kèm)</text>
+  <line x1="910" y1="963" x2="955" y2="963" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-ext)"/>
+  <text x="965" y="967" font-size="11.5" font-weight="600" fill="#d97706">«extend» (Mở rộng điều kiện)</text>
+  <rect x="1195" y="954" width="34" height="17" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="1238" y="967" font-size="11.5" font-weight="600" fill="#1e40af">Tác nhân hệ thống / AI</text>
+</svg>

@@ -167,7 +167,7 @@ export class DeskBriefingController {
       return values;
     };
     const [targets, documents, setting] = await Promise.all([
-      this.prisma.target.findMany({ where: { id: { in: ids(targetIds) }, isArchived: false, ...deskTargetScope(actor) }, select: { id: true, title: true, currentValue: true, targetValue: true, unit: true, direction: true, dueDate: true, lastReportedAt: true, kind: true } }),
+      this.prisma.target.findMany({ where: { id: { in: ids(targetIds) }, isArchived: false, ...deskTargetScope(actor) }, select: { id: true, title: true, currentValue: true, targetValue: true, targetText: true, unit: true, direction: true, dueDate: true, lastReportedAt: true, kind: true } }),
       // SourceDocument is shared with every authenticated role, matching DocumentsController.
       this.prisma.sourceDocument.findMany({ where: { id: { in: ids(documentIds) } }, select: { id: true, title: true, docNumber: true, mimeType: true } }),
       this.prisma.systemSetting.findUnique({ where: { id: 'default' }, select: { riskThreshold: true } }),

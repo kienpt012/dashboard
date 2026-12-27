@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
+import { serialColumn } from '@/components/Data';
 import { Page } from '@/components/Page';
 import { LoadError, PageSkeleton } from '@/components/States';
 import { useAction, useApi } from '@/hooks/useApi';
@@ -125,6 +126,7 @@ export default function DatasetDetail() {
   const editable = dataset.canEdit && !dataset.builtin;
   const showConnector = !dataset.builtin && can(user, ADMINS);
   const columns = [
+    serialColumn<Row>(page, PAGE),
     ...dataset.columns.map(column => ({
       title: column.label,
       key: column.key,
@@ -247,6 +249,7 @@ export default function DatasetDetail() {
                   pagination={false}
                   dataSource={dataset.columns}
                   columns={[
+                    serialColumn<DatasetColumn>(),
                     { title: 'Nhãn', dataIndex: 'label' },
                     { title: 'Mã cột', dataIndex: 'key', width: 200, render: value => <code>{value}</code> },
                     { title: 'Kiểu', dataIndex: 'type', width: 140, render: (value: DatasetColumn['type']) => TYPE_LABEL[value] },
@@ -267,6 +270,7 @@ export default function DatasetDetail() {
                   dataSource={dataset.usedBy}
                   locale={{ emptyText: 'Chưa có chỉ tiêu tự tính từ bảng này' }}
                   columns={[
+                    serialColumn<Detail['usedBy'][number]>(),
                     { title: 'Chỉ tiêu', key: 'title', render: (_, target) => <Link to={`/admin/targets/${target.id}`}>{target.title}</Link> },
                     { title: 'Mã', dataIndex: 'code', width: 200 },
                     { title: 'Bộ chỉ tiêu', dataIndex: 'framework', width: 360, render: value => value || '—' },

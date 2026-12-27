@@ -3,7 +3,7 @@ import { Button, Card, Input, Popover, Segmented, Table, Tag } from 'antd';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { TitleCell } from '@/components/Data';
+import { serialColumn, TitleCell } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
@@ -22,11 +22,13 @@ export default function Datasets() {
 
   const rows = useMemo(() => {
     const needle = text.trim().toLocaleLowerCase('vi');
-    return (list.data ?? []).filter(item => {
-      if (kind === 'builtin' && !item.builtin) return false;
-      if (kind === 'custom' && item.builtin) return false;
-      return !needle || `${item.code} ${item.name} ${item.ownerDepartment?.name ?? ''}`.toLocaleLowerCase('vi').includes(needle);
-    });
+    return (list.data ?? [])
+      .filter(item => {
+        if (kind === 'builtin' && !item.builtin) return false;
+        if (kind === 'custom' && item.builtin) return false;
+        return !needle || `${item.code} ${item.name} ${item.ownerDepartment?.name ?? ''}`.toLocaleLowerCase('vi').includes(needle);
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
   }, [list.data, text, kind]);
 
   return (
@@ -45,7 +47,7 @@ export default function Datasets() {
         <div className="table-filters">
           <FilterBar
             active={kind === 'all' ? 0 : 1}
-            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Tên, mã bảng, phòng quản lý" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
+            search={<Input allowClear prefix={<SearchOutlined />} placeholder="Tên bảng, phòng quản lý" value={text} onChange={event => setText(event.target.value)} style={{ width: '100%', maxWidth: 300 }} />}
             filters={
               <Segmented
                 value={kind}
@@ -70,24 +72,22 @@ export default function Datasets() {
             pagination={false}
             onRow={item => ({ onClick: () => navigate(`/admin/kho-du-lieu/${item.code}`), className: 'link-row' })}
             columns={[
-              { title: 'Bảng dữ liệu', key: 'name', sorter: (a, b) => a.name.localeCompare(b.name, 'vi'), defaultSortOrder: 'ascend', render: (_, item) => <TitleCell title={item.name} to={`/admin/kho-du-lieu/${item.code}`} /> },
-              { title: 'Phòng quản lý', key: 'owner', width: 185, sorter: (a, b) => (a.ownerDepartment?.name ?? '').localeCompare(b.ownerDepartment?.name ?? '', 'vi'), render: (_, item) => item.ownerDepartment?.name ?? <span className="muted">—</span> },
-              { title: 'Số dòng', dataIndex: 'rowCount', width: 112, align: 'center', sorter: (a, b) => (a.rowCount ?? -1) - (b.rowCount ?? -1), sortDirections: ['descend', 'ascend'], render: value => (value === null ? <span className="muted">—</span> : <span className="num">{num(value)}</span>) },
+              serialColumn<DatasetDetail>(),
+              { title: 'Bảng dữ liệu', key: 'name', render: (_, item) => <TitleCell title={item.name} to={`/admin/kho-du-lieu/${item.code}`} /> },
+              { title: 'Phòng quản lý', key: 'owner', width: 185, render: (_, item) => item.ownerDepartment?.name ?? <span className="muted">—</span> },
+              { title: 'Số dòng', dataIndex: 'rowCount', width: 112, align: 'center', render: value => (value === null ? <span className="muted">—</span> : <span className="num">{num(value)}</span>) },
               {
                 title: 'Dữ liệu mới nhất',
                 dataIndex: 'lastDataAt',
                 width: 155,
-                sorter: (a, b) => (a.lastDataAt ?? '').localeCompare(b.lastDataAt ?? ''),
                 render: value => (value ? <span title={dateTime(value)}>{fromNow(value)}</span> : <span className="muted">Chưa có</span>),
               },
-              { title: 'Chu kỳ', dataIndex: 'updateCycle', width: 130, sorter: (a, b) => (a.updateCycle ?? '').localeCompare(b.updateCycle ?? '', 'vi'), render: value => value || <span className="muted">—</span> },
+              { title: 'Chu kỳ', dataIndex: 'updateCycle', width: 130, render: value => value || <span className="muted">—</span> },
               {
                 title: 'Chỉ tiêu dùng',
                 key: 'used',
                 width: 150,
                 align: 'center',
-                sorter: (a, b) => a.usedBy.length - b.usedBy.length,
-                sortDirections: ['descend', 'ascend'],
                 render: (_, item) =>
                   item.usedBy.length ? (
                     <Popover
@@ -112,7 +112,7 @@ export default function Datasets() {
                     <span className="muted">—</span>
                   ),
               },
-              { title: 'Loại', key: 'kind', width: 110, sorter: (a, b) => (a.builtin ? 'Hệ thống' : 'Tự khai báo').localeCompare(b.builtin ? 'Hệ thống' : 'Tự khai báo', 'vi'), render: (_, item) => (item.builtin ? <Tag>Hệ thống</Tag> : item.connector ? <Tag color="purple">{KIND_LABEL[item.connector.kind]}</Tag> : <Tag color="blue">Tự khai báo</Tag>) },
+              { title: 'Loại', key: 'kind', width: 110, render: (_, item) => (item.builtin ? <Tag>Hệ thống</Tag> : item.connector ? <Tag color="purple">{KIND_LABEL[item.connector.kind]}</Tag> : <Tag color="blue">Tự khai báo</Tag>) },
             ]}
           />
         )}

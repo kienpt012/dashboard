@@ -1,9 +1,12 @@
+import { baselineReason } from './target-signal';
 import { TargetDirection, TargetFrequency } from '@prisma/client';
 
 // Bộ trích xuất chỉ tiêu dựa trên luật cho văn bản hành chính tiếng Việt.
 // Đây là baseline đối chứng với LLM (RQ2) và cũng là bộ lọc nhanh không tốn GPU.
 
 export interface RuleExtractedIndicator {
+  ordinal?: string;
+  targetText?: string;
   name: string;
   targetValue: number | null;
   unit: string | null;
@@ -95,7 +98,7 @@ export function detectFrequency(text: string): { frequency: TargetFrequency | nu
 }
 
 export function detectDeadline(text: string, fallbackYear: number | null): string | null {
-  const explicit = text.match(/trước\s+(?:ngày\s+)?(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/i)
+  const explicit = text.match(/(?:trước\s+(?:ngày\s+)?|vào\s+ngày\s+)(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/i)
     ?? text.match(/hoàn thành\s+(?:trong\s+)?(?:ngày\s+)?(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/i);
   if (explicit) {
     const [, day, month, year] = explicit;
@@ -236,7 +239,13 @@ export function extractIndicatorsFromText(text: string): RuleExtractedIndicator[
     const afterTrigger = values.filter(match => match.index >= triggerIndex);
     const primary = afterTrigger[0] ?? values[0];
 
-    let name = cleanIndicatorName(sentence.slice(0, trigger.index));
+    // "giải quyết", "xử lý" cũng có thể nằm trong tên (ví dụ hồ sơ giải quyết đúng hạn đạt 97%).
+    // Chỉ dời điểm cắt khi ngay trước giá trị còn có cụm xác định mức mục tiêu.
+    const threshold = /^(?:giải quyết|xử lý)$/iu.test(trigger[0])
+      ? /\s+(?:đạt(?:\s+(?:tối thiểu|ít nhất))?|không quá|tối đa|tối thiểu|ít nhất)\s*$/iu.exec(sentence.slice(0, primary.index))
+      : null;
+    const nameEnd = threshold && threshold.index > triggerIndex ? threshold.index : triggerIndex;
+    let name = cleanIndicatorName(sentence.slice(0, nameEnd));
     const warnings: string[] = [];
     if (!name || name.length < 8) {
       // Câu dạng "Trồng mới 1.200 cây xanh...": lấy cả câu làm tên, bỏ phần số liệu.
@@ -308,4 +317,67 @@ export function extractIndicatorsFromText(text: string): RuleExtractedIndicator[
 export function chunkLikelyHasIndicators(text: string): boolean {
   if (!/\d/.test(text)) return false;
   return TRIGGER_REGEX.test(text) || /chỉ tiêu|kế hoạch|mục tiêu|phấn đấu/i.test(text);
+}
+
+// Danh mục văn xuôi đánh số (1), (2)... trong phần chỉ tiêu. Một mục có thể có
+// nhiều thước đo. Không dùng số thứ tự, mẫu số /10.000 dân hoặc cận trên làm chỉ tiêu mới.
+export function numberedIndicators(body: string, year: number | null): RuleExtractedIndicator[] | null {
+  // Lời dẫn phân công phòng có thể đi trước danh sách. Không coi viện dẫn giữa câu là đầu mục.
+  const first = /(?:^|[.;:]\s+|\n)\s*(?=\(\d{1,3}\)\s+)/u.exec(body);
+  if (!first) return null;
+  body = body.slice(first.index + first[0].length);
+  const result: RuleExtractedIndicator[] = [];
+  const units = ['phút/lượt', 'giường bệnh', 'bác s[ĩi]', 'điều dưỡng', 'phòng học', 'USD', 'lần', ...UNIT_PATTERN].join('|');
+  const quantity = new RegExp(
+    String.raw`(?<![\d.,/])(${NUMBER_REGEX})(?:\s*(?:[-–]|%?\s*đến)\s*(${NUMBER_REGEX}))?\s*((?:${units})(?:\s*/\s*(?:[\d.]+\s*)?(?:người(?:\s*/\s*năm)?|năm|dân))?)(?![\p{L}\d])|(?<![\p{L}])hạng\s+(\d+)`, 'giu');
+  for (const part of body.trim().split(/\s+(?=\(\d{1,3}\)\s+)/u)) {
+    const prefix = /^\((\d{1,3})\)\s+/.exec(part);
+    if (!prefix) continue;
+    const text = part.slice(prefix[0].length).replace(/\s+/g, ' ').trim();
+    const hits = [...text.matchAll(quantity)];
+    if (!hits.length) {
+      for (const item of extractIndicatorsFromText(text)) result.push({ ...item, ordinal: prefix[1] });
+      continue;
+    }
+    const title = /^([^:]{4,100})(?::| … )/u.exec(text)?.[1];
+    for (const [index, match] of hits.entries()) {
+      const value = parseVietnameseNumber(match[1] ?? match[4]);
+      if (value === null || baselineReason(text, value, year)) continue;
+      const unit = match[4] ? 'hạng' : match[3].replace(/\s*\/\s*/gu, '/').replace(/^bác si(?=\/|$)/iu, 'bác sĩ');
+      const warnings = hits.length > 1 ? ['Mục gốc có nhiều mức giao, cần kiểm tra tên và đơn vị từng dòng.'] : [];
+      if (/^bác si/iu.test(match[3] ?? '')) warnings.push('Đã chuẩn hóa đơn vị bác sĩ, cần đối chiếu bản gốc.');
+      if (unit === '%' && /(?:^|\s)[235]\s+$/u.test(text.slice(0,match.index))) {
+        warnings.push('Có chữ số rời trước tỷ lệ, cần kiểm tra dấu so sánh trên ảnh gốc.');
+      }
+      const prev = hits[index-1];
+      const before = text.slice(prev ? prev.index! + prev[0].length : 0, match.index).split(/[;:]|\.\s+| … /u).at(-1)!.trim();
+      const after = text.slice(match.index! + match[0].length, hits[index+1]?.index).split(/[;]|\.\s+/u)[0].trim();
+      const nameStem = before.replace(/^[^,]*,\s*(?=bố trí|dành|phân bổ)/iu, '')
+        .replace(/^[,\s]+|^(?:và|đạt)\s+/giu, '')
+        .replace(/(?:\s+|^)(?:đạt(?: t[ỉỷ] lệ)?|chiếm|duy trì ổn định|xếp hạng|phấn đấu|ít nhất|tối thiểu|bình quân|khoảng|trên|từ|[≥≤<>])(?:\s+(?:ít nhất|tối thiểu|bình quân|khoảng|từ|trên))*$/iu, '').trim();
+      let name = nameStem;
+      if (/\/\d[\d.]+ dân$/iu.test(unit)) name = unit;
+      else if (name.length < 5 || /^(?:phấn đấu|giảm|kéo giảm|bố trí|dành|phân bổ|vượt chỉ tiêu)/iu.test(name)) {
+        name = [name, after.replace(/^[,.\s]+|\.$/gu, '')].filter(Boolean).join(' ') || text;
+      }
+      if (title && !name.includes(title)) name = title + ' — ' + name;
+      const quote = part.slice(0, 600);
+      const reduction = unit === '%' && /giảm\s+(?:ít nhất|tối thiểu)\s*$/iu.test(before) && /so với/iu.test(after);
+      // "trẻ dưới một tuổi" xác định đối tượng, không đặt trần cho tỷ lệ tiêm chủng.
+      const metric = before.replace(/dưới\s+(?:\d+|một|hai|ba|bốn|năm|sáu)\s+tuổi/giu, '');
+      const lower = !reduction && (Boolean(match[4]) || LOWER_IS_BETTER_REGEX.test(metric)
+        || /không vượt quá/iu.test(before) || (value === 0 && /ở mức\s*$/iu.test(before)));
+      result.push({
+        ordinal: prefix[1], name: name.slice(0,250), unit, targetValue: value,
+        ...(match[2] ? { targetText: match[0] } : {}),
+        targetYear: year, frequency: detectFrequency(text).frequency, deadline: detectDeadline(text, year),
+        direction: lower ? TargetDirection.LOWER_IS_BETTER : TargetDirection.HIGHER_IS_BETTER,
+        responsibleDepartmentName: detectResponsibleDepartment(text), coordinatingDepartments: detectCoordinating(text),
+        sourceQuote: quote, confidence: 0.76,
+        fieldConfidence: { name: 0.65, unit: 0.9, targetValue: 0.9 },
+        warnings,
+      });
+    }
+  }
+  return result.length ? result : null;
 }

@@ -271,7 +271,7 @@ function Departments({ data }: { data: Overview }) {
             column={{ xs: 1, md: 2, xl: 4 }}
             items={[
               {
-                label: 'Trưởng phòng',
+                label: 'Thủ trưởng đơn vị',
                 children: department.managers.length
                   ? department.managers.map(manager => `${manager.fullName} (${manager.lastLoginAt ? `đăng nhập ${fromNow(manager.lastLoginAt)}` : 'chưa đăng nhập'})`).join('; ')
                   : 'Chưa có',

@@ -49,6 +49,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useBlocker } from 'react-router-dom';
 import { useLocality } from '@/app/locality';
 import { useThemeMode } from '@/app/theme';
+import { serialColumn, useTablePagination } from '@/components/Data';
 import { DocumentLink } from '@/components/LegalBasis';
 import { Page } from '@/components/Page';
 import { LoadError, PageSkeleton } from '@/components/States';
@@ -520,6 +521,7 @@ function DocumentsDrawer({ open, onClose, documents, onRevoked }: { open: boolea
   const [form] = Form.useForm<PublicationValues>();
   const [editing, setEditing] = useState<EditorDocument | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const pg = useTablePagination(10);
 
   async function save(document: EditorDocument, values: PublicationValues, isPublic: boolean) {
     setBusy(document.id);
@@ -548,10 +550,11 @@ function DocumentsDrawer({ open, onClose, documents, onRevoked }: { open: boolea
       <Table
         rowKey="id"
         size="middle"
-        pagination={documents.length > 10 ? { pageSize: 10 } : false}
+        pagination={documents.length > 10 ? { current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange } : false}
         dataSource={documents}
         locale={{ emptyText: 'Kho văn bản chưa có văn bản đã xử lý' }}
         columns={[
+          serialColumn<EditorDocument>(pg.page, pg.pageSize),
           {
             title: 'Văn bản',
             key: 'title',

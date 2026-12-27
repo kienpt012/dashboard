@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { TargetDirection, TargetFrequency } from '@prisma/client';
 import { Logger } from '@nestjs/common';
 import { diceSimilarity as diceSimilarityForNames } from './matching';
@@ -30,7 +31,7 @@ export interface LlmExtractedIndicator {
   warnings: string[];
 }
 
-const EXTRACTION_SCHEMA = {
+export const EXTRACTION_SCHEMA = {
   type: 'object',
   properties: {
     indicators: {
@@ -178,7 +179,7 @@ function asConfidence(value: unknown, fallback: number): number {
   return Math.min(1, Math.max(0, Math.round(parsed * 100) / 100));
 }
 
-function normalizeQuoteForComparison(value: string): string {
+export function normalizeQuoteForComparison(value: string): string {
   return value
     .normalize('NFC')
     .toLowerCase()
@@ -186,10 +187,13 @@ function normalizeQuoteForComparison(value: string): string {
     .trim();
 }
 
-// Tiêu đề mục được chunking gắn vào đầu đoạn dạng "[Mục: II Chỉ tiêu văn hóa - xã hội]".
+// Tiêu đề mục được chunking gắn vào đầu đoạn dạng "[Mục: II Chỉ tiêu văn hóa - xã hội]". Bộ chia đoạn theo mục
+// (B7) ghi cả chuỗi đề mục "[Mục: Điều 2 > 1. Chỉ tiêu về kinh tế]": lấy đề mục gần nhất (cấp cuối).
 export function parseSectionHeader(chunkText: string): string | null {
   const match = chunkText.match(/^\[Mục:\s*([^\]]+)\]/u);
-  return match ? match[1].trim() : null;
+  if (!match) return null;
+  const parts = match[1].split(' > ').map(part => part.trim()).filter(Boolean);
+  return parts.length ? parts[parts.length - 1] : null;
 }
 
 // Suy lĩnh vực từ tiêu đề mục: "II Chỉ tiêu văn hóa - xã hội" → "văn hóa - xã hội".
@@ -210,13 +214,30 @@ export function cleanIndicatorDisplayName(name: string): string {
     const before = cleaned;
     cleaned = cleaned
       .replace(/\s*\d{1,3}(?:\.\d{3})*(?:,\d+)?\s*$/u, '')
+      // "xếp hạng", "từ hạng" cắt cả cụm trước, nếu không bước cắt đơn vị lấy mất chữ "hạng" và để lại "(PCI) xếp".
+      .replace(/(?:\s*(?:xếp hạng|từ hạng))+\s*$/iu, '')
       .replace(/\s*(?:%\/GRDP|m2\/người|m²\/người|%|căn|hạng|lần|usd\/người)\s*$/iu, '')
-      .replace(/\s*(?:đạt|chiếm từ|chiếm|khoảng|xếp hạng|từ hạng|tối thiểu|ít nhất|duy trì ổn định)\s*$/iu, '')
+      .replace(/\s*(?:đạt|chiếm từ|chiếm|khoảng|tối thiểu|ít nhất|duy trì ổn định)\s*$/iu, '')
       .replace(/[\s—–-]+$/u, '')
       .trim();
     if (cleaned === before) break;
   }
   return cleaned.length >= 5 ? cleaned : name.trim();
+}
+
+/**
+ * Mục đánh số bị cắt sang đoạn sau được bộ chia đoạn mang theo phần tên: "Tỉ lệ trường đạt chuẩn quốc gia … Trung học phổ
+ * thông đạt tỉ lệ 37,7%". Model hay chỉ lấy phần trước dấu "…" làm tên: ghép thành phần đứng sau vào, bỏ chữ tự thêm.
+ */
+export function nameWithContinuedPart(name: string, quote: string): string {
+  const match = /^(?:\(\d{1,3}\)\s*)?([^\d…]{5,200}?)[\s:]*…\s*([^\d…]+?)\s*\d/u.exec(quote.trim());
+  if (!match) return name;
+  const head = match[1].trim();
+  const part = match[2].replace(/(?:\s+(?:đạt|t[ỉỷ]\s+lệ|chiếm|là|từ|trên|khoảng|ít\s+nhất|tối\s+thiểu|[≥≤<>]))+$/iu, '').trim();
+  const flat = normalizeQuoteForComparison(name);
+  // Chỉ sửa khi tên đúng là phần đứng trước dấu "…" và chưa nói tới thành phần.
+  if (part.split(/\s+/).length < 2 || !flat.includes(normalizeQuoteForComparison(head)) || flat.includes(normalizeQuoteForComparison(part))) return name;
+  return `${head} — ${part}`.slice(0, 250);
 }
 
 // Ô tiêu đề bảng bị model tưởng là chỉ tiêu — lọc tất định trước khi ghi.
@@ -306,6 +327,7 @@ export function sanitizeLlmIndicators(
 
     const warnings: string[] = [];
     const quoteFound = normalizedChunk.includes(normalizeQuoteForComparison(sourceQuote));
+    if (quoteFound) name = nameWithContinuedPart(name, sourceQuote);
     if (!quoteFound) {
       warnings.push('Câu trích dẫn không khớp nguyên văn với tài liệu, cần đối chiếu thủ công.');
     }
@@ -347,7 +369,10 @@ export function sanitizeLlmIndicators(
     const targetValue = asFiniteNumber(raw.targetValue);
     if (targetValue === null) warnings.push('Không xác định được giá trị mục tiêu dạng số.');
 
-    const unitValue = asTrimmedString(raw.unit, 50);
+    // Qwen đôi khi gộp mẫu số của tỷ trọng vào đơn vị, ví dụ "30% trong GRDP".
+    // Câu nguồn vẫn lưu đầy đủ đối tượng so sánh.
+    const unitRaw = asTrimmedString(raw.unit, 50);
+    const unitValue = unitRaw && /^%\s+(?:trong\s+|của\s+|so với\s+)?(?:GRDP|GDP)$/iu.test(unitRaw) ? '%' : unitRaw;
     // Ô tiêu đề bảng ("Chỉ tiêu", "Đơn vị tính"...) không phải chỉ tiêu — bỏ tất định.
     if (isTableHeaderArtifact(name, targetValue, unitValue)) continue;
 
@@ -376,7 +401,20 @@ export function sanitizeLlmIndicators(
       warnings,
     });
   }
-  return { indicators, parseError: false };
+  return { indicators, parseError: false, repaired };
+}
+
+/** Bộ nhớ kết quả Qwen theo đoạn: khoá theo đúng nội dung gửi đi, lưu câu trả lời thô. */
+export interface LlmResultCache {
+  get(key: string): Promise<string | null>;
+  put(key: string, entry: { model: string; content: string; durationMs: number }): Promise<void>;
+}
+
+/** Khoá bộ nhớ: mọi thứ quyết định câu trả lời ở temperature 0 (model + digest, prompt, schema, đoạn văn, ngữ cảnh). */
+export function extractionCacheKey(model: string, modelDigest: string, chunkText: string, context: LlmExtractionContext): string {
+  return createHash('sha256')
+    .update(JSON.stringify([EXTRACTION_PROMPT_VERSION, model, modelDigest, EXTRACTION_SCHEMA, buildExtractionMessages(chunkText, context)]))
+    .digest('hex');
 }
 
 export class LlmIndicatorExtractor {
@@ -384,22 +422,49 @@ export class LlmIndicatorExtractor {
 
   constructor(private readonly ollama: OllamaService) {}
 
+  /**
+   * B8: một đoạn → JSON chỉ tiêu, temperature 0. Luật Cấu trúc (B10): JSON hỏng thì gọi lại Qwen đúng một lần;
+   * vẫn hỏng thì trả parseError để worker dùng bộ luật và ghi rõ trên bản ghi.
+   */
   async extractFromChunk(
     chunkText: string,
     context: LlmExtractionContext,
     signal?: AbortSignal,
-  ): Promise<{ indicators: LlmExtractedIndicator[]; model: string; durationMs: number }> {
-    const result = await this.ollama.chatStructured(
-      buildExtractionMessages(chunkText, context),
-      EXTRACTION_SCHEMA as unknown as Record<string, unknown>,
-      // Trích xuất cần ngân sách sinh lớn (mỗi chỉ tiêu ~180 token đầu ra):
-      // 8192 để chunk bảng 8 dòng không bao giờ bị cắt — bài học PL1 QĐ333.
-      { temperature: 0.1, numCtx: 8192, signal },
-    );
-    const { indicators, parseError } = sanitizeLlmIndicators(result.content, chunkText);
-    if (parseError) {
-      this.logger.warn('Kết quả LLM không đúng định dạng JSON mong đợi, bỏ qua đoạn này');
+    onAttempt?: () => Promise<void>,
+    cache?: { store: LlmResultCache; modelDigest: string },
+  ): Promise<{ indicators: LlmExtractedIndicator[]; model: string; durationMs: number; parseError: boolean; repaired: boolean; retried: boolean; cached: boolean }> {
+    let durationMs = 0;
+    let retried = false;
+    const cacheKey = cache ? extractionCacheKey(this.ollama.extractModel, cache.modelDigest, chunkText, context) : null;
+    if (cache && cacheKey) {
+      const stored = await cache.store.get(cacheKey).catch(() => null);
+      if (stored) {
+        const { indicators, parseError, repaired } = sanitizeLlmIndicators(stored, chunkText);
+        if (!parseError) return { indicators, model: this.ollama.extractModel, durationMs: 0, parseError, repaired: Boolean(repaired), retried, cached: true };
+      }
     }
-    return { indicators, model: result.model, durationMs: result.durationMs };
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      const result = await this.ollama.chatStructured(
+        buildExtractionMessages(chunkText, context),
+        EXTRACTION_SCHEMA as unknown as Record<string, unknown>,
+        // Trích xuất cần ngân sách sinh lớn (mỗi chỉ tiêu ~180 token đầu ra):
+        // 8192 để chunk bảng 8 dòng không bao giờ bị cắt — bài học PL1 QĐ333.
+        { temperature: 0, numCtx: Math.max(8192, this.ollama.numCtx), signal },
+      );
+      durationMs += result.durationMs;
+      await onAttempt?.();
+      const { indicators, parseError, repaired } = sanitizeLlmIndicators(result.content, chunkText);
+      if (!parseError || attempt === 2) {
+        if (parseError) this.logger.warn('Kết quả LLM vẫn không đúng định dạng JSON sau khi gọi lại');
+        // Chỉ nhớ câu trả lời đọc được; lỗi lưu bộ nhớ không làm hỏng lượt trích xuất.
+        if (!parseError && cache && cacheKey) {
+          await cache.store.put(cacheKey, { model: result.model, content: result.content, durationMs: result.durationMs }).catch(() => undefined);
+        }
+        return { indicators, model: result.model, durationMs, parseError, repaired: Boolean(repaired), retried, cached: false };
+      }
+      this.logger.warn('Kết quả LLM không đúng định dạng JSON mong đợi, gọi lại một lần');
+      retried = true;
+    }
+    throw new Error('unreachable');
   }
 }

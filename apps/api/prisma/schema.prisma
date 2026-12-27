@@ -116,6 +116,11 @@ enum DocumentType {
   NGHI_QUYET
   PHU_LUC
   KHAC
+  NGHI_DINH
+  THONG_TU
+  CHI_THI
+  CHUONG_TRINH
+  THONG_BAO
 }
 
 enum ExtractionJobKind {
@@ -135,6 +140,10 @@ enum ExtractionJobStatus {
 enum ExtractionMethod {
   RULE_BASED
   LLM
+  // Biểu mẫu cố định: mẫu tọa độ ô + luật tạo bản ghi, không gọi Qwen (B6, B8).
+  FORM_TEMPLATE
+  // Bảng có cấu trúc hàng/cột: code đọc từng hàng theo hàng tiêu đề, không gọi Qwen (D-022).
+  TABLE
 }
 
 enum CandidateKind {
@@ -265,6 +274,7 @@ enum ConnectorRunStatus {
 }
 
 model Department {
+  verificationSheets VerificationSheet[]
   id                  String               @id @default(cuid())
   code                String               @unique
   name                String
@@ -319,9 +329,9 @@ model User {
   explanationRequests     ExplanationRequest[]     @relation("ExplanationRequester")
   bugReports              BugReport[]
   workspace               UserWorkspace?
-  authoredDeskNotes       DeskNote[] @relation("DeskNoteAuthor")
-  deskNoteRecipients     DeskNoteRecipient[]
-  deskNoteReplies        DeskNoteReply[]
+  authoredDeskNotes       DeskNote[]               @relation("DeskNoteAuthor")
+  deskNoteRecipients      DeskNoteRecipient[]
+  deskNoteReplies         DeskNoteReply[]
 }
 
 // Bàn làm việc riêng; không chia sẻ cấu hình, ghi chú hay lối tắt giữa tài khoản.
@@ -335,65 +345,69 @@ model UserWorkspace {
 }
 
 model DeskNote {
-  id String @id @default(cuid())
-  authorId String
-  author User @relation("DeskNoteAuthor", fields: [authorId], references: [id], onDelete: Cascade)
-  content String @db.VarChar(500)
-  color String @default("yellow")
-  dueAt DateTime?
-  targetId String?
-  target Target? @relation(fields: [targetId], references: [id], onDelete: SetNull)
+  id         String              @id @default(cuid())
+  authorId   String
+  author     User                @relation("DeskNoteAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  content    String              @db.VarChar(500)
+  color      String              @default("yellow")
+  dueAt      DateTime?
+  targetId   String?
+  target     Target?             @relation(fields: [targetId], references: [id], onDelete: SetNull)
   documentId String?
-  document SourceDocument? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  document   SourceDocument?     @relation(fields: [documentId], references: [id], onDelete: SetNull)
   recalledAt DateTime?
-  createdAt DateTime @default(now())
+  createdAt  DateTime            @default(now())
   recipients DeskNoteRecipient[]
-  replies DeskNoteReply[]
+  replies    DeskNoteReply[]
+
   @@index([authorId, createdAt])
   @@index([targetId])
 }
 
 model DeskNoteRecipient {
-  noteId String
-  note DeskNote @relation(fields: [noteId], references: [id], onDelete: Cascade)
-  userId String
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  seenAt DateTime?
-  doneAt DateTime?
+  noteId   String
+  note     DeskNote  @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  userId   String
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  seenAt   DateTime?
+  doneAt   DateTime?
   hiddenAt DateTime?
-  x Float?
-  y Float?
+  x        Float?
+  y        Float?
+
   @@id([noteId, userId])
   @@index([userId, hiddenAt])
 }
 
 model DeskNoteReply {
-  id String @id @default(cuid())
-  noteId String
-  note DeskNote @relation(fields: [noteId], references: [id], onDelete: Cascade)
-  authorId String
-  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  content String @db.VarChar(300)
+  id        String   @id @default(cuid())
+  noteId    String
+  note      DeskNote @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  content   String   @db.VarChar(300)
   createdAt DateTime @default(now())
+
   @@index([noteId, createdAt])
 }
 
 model WorkApp {
-  id String @id @default(cuid())
-  name String @db.VarChar(80)
-  url String @db.VarChar(2048)
-  icon String @default("AppstoreOutlined") @db.VarChar(40)
-  color String @default("#1677ff")
-  group String @default("Công vụ") @db.VarChar(80)
-  description String @default("") @db.VarChar(200)
-  roles Role[] @default([])
+  id            String   @id @default(cuid())
+  name          String   @db.VarChar(80)
+  url           String   @db.VarChar(2048)
+  icon          String   @default("AppstoreOutlined") @db.VarChar(40)
+  color         String   @default("#1677ff")
+  group         String   @default("Công vụ") @db.VarChar(80)
+  description   String   @default("") @db.VarChar(200)
+  roles         Role[]   @default([])
   departmentIds String[] @default([])
-  sortOrder Int @default(0)
-  isActive Boolean @default(true)
-  badgeUrl String? @db.VarChar(2048)
-  badgePath String? @db.VarChar(200)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  sortOrder     Int      @default(0)
+  isActive      Boolean  @default(true)
+  badgeUrl      String?  @db.VarChar(2048)
+  badgePath     String?  @db.VarChar(200)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
   @@index([isActive, sortOrder])
 }
 
@@ -513,6 +527,7 @@ model Target {
   updates                  ProgressUpdate[]
   sourceCandidate          IndicatorCandidate?  @relation("CandidateCreatedTarget")
   matchedCandidates        IndicatorCandidate[] @relation("CandidateMatchedTarget")
+  mergedCandidates         IndicatorCandidate[] @relation("CandidateMergedTarget")
   coordinators             TargetCoordinator[]
   directives               TargetDirective[]
   evaluations              TargetEvaluation[]
@@ -535,47 +550,47 @@ model Target {
 model ProgressUpdate {
   revisionRequestedAt DateTime?
   revisionRequestedBy String?
-  revisionReason String?
-  revisionResolvedAt DateTime?
-  id            String               @id @default(cuid())
-  mirroredFromId String?
-  mirroredFrom   ProgressUpdate?      @relation("MirroredReport", fields: [mirroredFromId], references: [id], onDelete: SetNull)
-  mirrors        ProgressUpdate[]     @relation("MirroredReport")
-  value         Float
+  revisionReason      String?
+  revisionResolvedAt  DateTime?
+  id                  String               @id @default(cuid())
+  mirroredFromId      String?
+  mirroredFrom        ProgressUpdate?      @relation("MirroredReport", fields: [mirroredFromId], references: [id], onDelete: SetNull)
+  mirrors             ProgressUpdate[]     @relation("MirroredReport")
+  value               Float
   // Kỳ báo cáo: 2026, 2026-H1, 2026-Q3, 2026-M09.
-  periodKey     String?
-  valueText     String?
-  dataSource    String?
-  explanation   String?
-  autoApproved  Boolean              @default(false)
-  note          String?
-  reviewStatus  ProgressReviewStatus @default(APPROVED)
-  baseVersion   Int                  @default(1)
-  reviewedBy    String?
-  reviewedAt    DateTime?
-  reviewNote    String?
-  createdAt     DateTime             @default(now())
-  targetId      String
-  target        Target               @relation(fields: [targetId], references: [id], onDelete: Cascade)
-  userId        String
-  user          User                 @relation(fields: [userId], references: [id])
-  importBatchId String?
-  importBatch   ImportBatch?         @relation(fields: [importBatchId], references: [id], onDelete: SetNull)
-  evidences     Evidence[]
+  periodKey           String?
+  valueText           String?
+  dataSource          String?
+  explanation         String?
+  autoApproved        Boolean              @default(false)
+  note                String?
+  reviewStatus        ProgressReviewStatus @default(APPROVED)
+  baseVersion         Int                  @default(1)
+  reviewedBy          String?
+  reviewedAt          DateTime?
+  reviewNote          String?
+  createdAt           DateTime             @default(now())
+  targetId            String
+  target              Target               @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  userId              String
+  user                User                 @relation(fields: [userId], references: [id])
+  importBatchId       String?
+  importBatch         ImportBatch?         @relation(fields: [importBatchId], references: [id], onDelete: SetNull)
+  evidences           Evidence[]
 
+  @@unique([targetId, mirroredFromId])
   @@index([reviewStatus, targetId])
   @@index([targetId, periodKey])
   @@index([importBatchId, reviewStatus])
-  @@unique([targetId, mirroredFromId])
 }
 
 // Bỏ qua gợi ý theo cặp; mã cặp sắp xếp ổn định, không phụ thuộc chiều gợi ý.
 model TargetLinkDismissal {
-  pairKey     String   @id
-  targetId    String
+  pairKey       String   @id
+  targetId      String
   otherTargetId String
-  actorId     String
-  createdAt   DateTime @default(now())
+  actorId       String
+  createdAt     DateTime @default(now())
 }
 
 model ImportBatch {
@@ -599,29 +614,29 @@ model ImportBatch {
 }
 
 model SystemSetting {
-  crossDepartmentView         Boolean  @default(true)
-  id                          String   @id @default("default")
+  crossDepartmentView         Boolean      @default(true)
+  id                          String       @id @default("default")
   dispatchMode                DispatchMode @default(LEADER)
-  defaultYear                 Int      @default(2026)
-  warningDays                 Int      @default(14)
-  riskThreshold               Float    @default(70)
-  feedbackFirstResponseDays   Int      @default(2)
-  feedbackResolutionDays      Int      @default(10)
-  feedbackCitizenResponseDays Int      @default(7)
+  defaultYear                 Int          @default(2026)
+  warningDays                 Int          @default(14)
+  riskThreshold               Float        @default(70)
+  feedbackFirstResponseDays   Int          @default(2)
+  feedbackResolutionDays      Int          @default(10)
+  feedbackCitizenResponseDays Int          @default(7)
   // Cơ chế "không để việc bị treo" — đặt 0 để tắt từng cơ chế.
-  reportAutoApproveDays       Int      @default(7)
-  proposalAutoApproveDays     Int      @default(3)
-  explanationDueDays          Int      @default(3)
-  assignmentStallDays         Int      @default(3)
-  maxTransfers                Int      @default(1)
-  wallboardRotateSeconds      Int      @default(20)
+  reportAutoApproveDays       Int          @default(7)
+  proposalAutoApproveDays     Int          @default(3)
+  explanationDueDays          Int          @default(3)
+  assignmentStallDays         Int          @default(3)
+  maxTransfers                Int          @default(1)
+  wallboardRotateSeconds      Int          @default(20)
   // Hiệu ứng toàn màn hình khi gọi Jarvis; tắt cho máy cấu hình yếu hoặc phòng họp trang trọng.
-  jarvisIntro                 Boolean  @default(true)
+  jarvisIntro                 Boolean      @default(true)
   // Phiên bản bộ dữ liệu mẫu đã nạp (null: dữ liệu thật hoặc bộ mẫu cũ). start-ioc dùng để thay bộ mẫu cũ bằng bộ mới.
   demoDataVersion             String?
-  version                     Int      @default(1)
+  version                     Int          @default(1)
   updatedBy                   String?
-  updatedAt                   DateTime @updatedAt
+  updatedAt                   DateTime     @updatedAt
 }
 
 model Feedback {
@@ -769,6 +784,8 @@ model SourceDocument {
   sha256          String                @unique
   data            Bytes
   // false: chỉ đọc và lưu văn bản (tra cứu, định vị nguồn), không tự chạy AI trích xuất chỉ tiêu.
+  verificationRequired Boolean @default(false)
+  verificationSheets VerificationSheet[]
   autoExtract     Boolean               @default(true)
   docType         DocumentType          @default(KHAC)
   docNumber       String?
@@ -780,6 +797,8 @@ model SourceDocument {
   pageCount       Int?
   hasTextLayer    Boolean?
   ocrUsed         Boolean               @default(false)
+  // Bộ đọc đã tạo cấu trúc tài liệu (vd "ocr-service 2.0.0 / docling 2.139.0", "fallback pdfjs+tesseract").
+  parserVersion   String?
   year            Int?
   departmentId    String?
   department      Department?           @relation(fields: [departmentId], references: [id], onDelete: SetNull)
@@ -790,6 +809,7 @@ model SourceDocument {
   updatedAt       DateTime              @updatedAt
   pages           DocumentPage[]
   chunks          DocumentChunk[]
+  llmCache        LlmExtractionCache[]
   jobs            ExtractionJob[]
   candidates      IndicatorCandidate[]
   sourcedTargets  Target[]              @relation("TargetSourceDocument")
@@ -874,6 +894,11 @@ model DocumentPage {
   // Bố cục chữ: [[x0, y0, x1, y1, "chữ"], …], toạ độ chuẩn hoá 0..1 gốc trên-trái (lớp chữ PDF hoặc dòng OCR).
   // null: chưa đọc bố cục (văn bản cũ) — tính lại khi cần định vị.
   layout        Json?
+  // B2: text | scan | broken_font | image | docx | xlsx (null: văn bản xử lý trước quy trình bản 2).
+  kind          String?
+  // B6: phần tử có cấu trúc theo thứ tự đọc (heading, paragraph, list_item, table, form_field, stamp) kèm bbox,
+  // độ tin cậy, bộ đọc, cờ và hai bản đọc OCR. Lưu theo văn bản (sha256) để trích xuất lại không phải OCR lại.
+  elements      Json?
 
   @@unique([documentId, pageNumber])
 }
@@ -903,17 +928,42 @@ model SourceAnchor {
 }
 
 model DocumentChunk {
-  id         String               @id @default(cuid())
-  documentId String
-  document   SourceDocument       @relation(fields: [documentId], references: [id], onDelete: Cascade)
-  chunkIndex Int
-  pageFrom   Int
-  pageTo     Int
-  text       String
-  charCount  Int
-  candidates IndicatorCandidate[]
+  id           String               @id @default(cuid())
+  documentId   String
+  document     SourceDocument       @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  chunkIndex   Int
+  pageFrom     Int
+  pageTo       Int
+  text         String
+  charCount    Int
+  // B7: chuỗi đề mục chứa đoạn, id phần tử nguồn, loại đoạn (section | table | form), câu đầu mục.
+  headingPath  Json?
+  elementIds   Json?
+  kind         String               @default("section")
+  leadSentence String?
+  // Đoạn không có chữ số nào không gửi Qwen (căn cứ pháp lý, lời mở đầu).
+  hasDigits    Boolean              @default(true)
+  // Số phần tử nguồn mang cờ can_ra_soat của OCR.
+  ocrFlagged   Int                  @default(0)
+  candidates   IndicatorCandidate[]
 
   @@unique([documentId, chunkIndex])
+}
+
+// Kết quả Qwen của từng đoạn, khoá theo nội dung gửi đi (model + digest + prompt + schema + đoạn văn). "Đọc lại" một
+// văn bản chỉ gọi Qwen cho đoạn có nội dung, prompt hoặc model thay đổi. Lưu câu trả lời thô để bước làm sạch và các
+// luật kiểm tra mới vẫn áp dụng. Xoá văn bản thì xoá luôn các dòng do văn bản đó tạo.
+model LlmExtractionCache {
+  key        String          @id
+  model      String
+  content    String
+  durationMs Int
+  documentId String?
+  document   SourceDocument? @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdAt  DateTime        @default(now())
+
+  @@index([createdAt])
+  @@index([documentId])
 }
 
 // Hàng đợi xử lý bất đồng bộ theo mô hình MailOutbox: claim bằng FOR UPDATE SKIP LOCKED,
@@ -933,6 +983,11 @@ model ExtractionJob {
   promptVersion     String?
   chunksTotal       Int?
   chunksDone        Int?
+  // Hàng đợi theo trang của job đọc văn bản (ocr-service xử lý từng lô trang).
+  pagesTotal        Int?
+  pagesDone         Int?
+  // Số liệu chất lượng của lần chạy (B17): đoạn gửi Qwen, đoạn Qwen lỗi phải dùng luật, đoạn bỏ qua, thời gian…
+  stats             Json?
   note              String?
   startedAt         DateTime?
   finishedAt        DateTime?
@@ -969,7 +1024,47 @@ model AgentAction {
 }
 
 // Chỉ tiêu ứng viên do AI/rule đề xuất. Chỉ trở thành Target chính thức sau khi người có thẩm quyền duyệt.
+enum VerificationStage {
+  SUBMITTED
+  DISPATCHED
+  RECEIVED
+  CHECKING
+  REVIEWED
+  CORRECTION
+  RETURNED
+  FINALIZED
+}
+
+// Phiên bản đã trình giữ cả dữ liệu và tệp PL1, kể cả sau khi trả sửa.
+model VerificationSheet {
+  id             String            @id @default(cuid())
+  documentId     String
+  document       SourceDocument    @relation(fields: [documentId], references: [id], onDelete: Restrict)
+  departmentId   String
+  department     Department        @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  revision       Int
+  version        Int               @default(1)
+  stage          VerificationStage @default(SUBMITTED)
+  rows           Json
+  workbook       Bytes
+  submittedById  String
+  assigneeId     String?
+  scope          String?
+  dueAt          DateTime?
+  review         Json?
+  history        Json
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  candidates     IndicatorCandidate[]
+
+  @@unique([documentId, departmentId, revision])
+  @@index([departmentId, stage])
+  @@index([assigneeId, stage])
+}
+
 model IndicatorCandidate {
+  verificationSheetId String?
+  verificationSheet VerificationSheet? @relation(fields: [verificationSheetId], references: [id], onDelete: Restrict)
   id                        String           @id @default(cuid())
   documentId                String?
   document                  SourceDocument?  @relation(fields: [documentId], references: [id], onDelete: Cascade)
@@ -998,7 +1093,11 @@ model IndicatorCandidate {
   ordinal                   String?
   parentName                String?
   description               String?
+  // Lĩnh vực chuẩn cho dashboard (Kinh tế, Y tế…); groupName là đề mục nhóm đúng như văn bản ghi.
   category                  String?
+  groupName                 String?
+  // Thứ tự đọc trong văn bản (số đoạn × 10000 + vị trí câu trích trong đoạn) để hiển thị đúng thứ tự văn bản.
+  documentOrder             Int?
   unit                      String?
   targetValue               Float?
   actualValue               Float?
@@ -1019,6 +1118,23 @@ model IndicatorCandidate {
   isDuplicateSuspect        Boolean          @default(false)
   matchedTargetId           String?
   matchedTarget             Target?          @relation("CandidateMatchedTarget", fields: [matchedTargetId], references: [id], onDelete: SetNull)
+  // B9: nguồn tới từng phần tử (id phần tử B6) và mục (heading_path) của bản ghi.
+  sourceElementIds          Json?
+  headingPath               Json?
+  // B10: cờ của các luật kiểm tra [{ rule, message }]; B4: cờ OCR và hai bản đọc của dòng nguồn.
+  validationFlags           Json?
+  ocrFlags                  Json?
+  ocrReadings               Json?
+  // B14: TRUNG | GAN_TRUNG | MOI, cosine cao nhất, các chỉ tiêu gần nhất [{ id, code, title, unit, score }].
+  matchClass                String?
+  matchScore                Float?
+  similarTargets            Json?
+  // Gợi ý mã trong danh mục chỉ tiêu chuẩn (bge-m3) khi bản ghi chưa có mã.
+  suggestedCode             String?
+  suggestedCodeScore        Float?
+  // B15: gộp vào chỉ tiêu có sẵn thay vì tạo chỉ tiêu mới.
+  mergedTargetId            String?
+  mergedTarget              Target?          @relation("CandidateMergedTarget", fields: [mergedTargetId], references: [id], onDelete: SetNull)
   humanEdited               Boolean          @default(false)
   editedFields              Json?
   reviewNote                String?
@@ -1035,6 +1151,8 @@ model IndicatorCandidate {
 
   @@index([status, createdAt])
   @@index([documentId, status])
+  @@index([documentId, documentOrder])
+  @@index([verificationSheetId])
   @@index([status, autoApproveAt])
 }
 
@@ -1380,6 +1498,32 @@ model BugReport {
   createdAt      DateTime        @default(now())
 
   @@index([status, createdAt])
+}
+
+// B11–B13: vector bge-m3 của chỉ tiêu (TARGET) và danh mục chỉ tiêu chuẩn (CATALOG) để tìm trùng và gợi ý mã.
+// Vector lưu dạng mảng số thực (Prisma chưa có kiểu vector); khi Postgres có pgvector, migration tạo chỉ mục HNSW
+// vector_cosine_ops trên biểu thức ("vector"::vector(1024)) và truy vấn dùng toán tử <=>. Không có pgvector thì API
+// tính cosine trong bộ nhớ. Đổi model nhúng: bản ghi khác "model" được tính lại.
+model IndicatorEmbedding {
+  id        String   @id @default(cuid())
+  // TARGET | CATALOG
+  kind      String
+  // id chỉ tiêu (TARGET) hoặc "<mẫu>:<khóa>" (CATALOG).
+  refKey    String
+  // Chuỗi đã nhúng (tên | đơn vị | phạm vi), không chứa con số; textHash để biết khi nào phải nhúng lại.
+  text      String
+  textHash  String
+  model     String
+  dims      Int
+  // Đã chuẩn hóa độ dài 1: cosine = tích vô hướng.
+  vector    Float[]
+  // Thông tin hiển thị cho gợi ý mã (CATALOG): mã, đơn vị, mẫu.
+  meta      Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([kind, refKey, model])
+  @@index([kind, model])
 }
 
 // Lịch làm việc theo tuần của lãnh đạo UBND (G-40). Mỗi tuần một bản ghi, khoá theo ngày thứ Hai. Tệp lịch đã ký (PDF)

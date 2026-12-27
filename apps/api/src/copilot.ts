@@ -322,7 +322,7 @@ export class CopilotController {
     }
     // Xác định văn bản người dùng nhắc tới.
     const documents = await this.prisma.sourceDocument.findMany({
-      where: { status: DocumentStatus.PROCESSED },
+      where: { status: DocumentStatus.PROCESSED, verificationRequired: false },
       select: {
         id: true, code: true, title: true, docNumber: true,
         _count: { select: { candidates: { where: { status: CandidateStatus.PROPOSED } } } },
@@ -353,7 +353,7 @@ export class CopilotController {
     }
     const document = selected[0];
     const candidates = await this.prisma.indicatorCandidate.findMany({
-      where: { documentId: document.id, status: CandidateStatus.PROPOSED },
+      where: { documentId: document.id, status: CandidateStatus.PROPOSED, document: { verificationRequired: false } },
       select: {
         id: true, name: true, unit: true, targetValue: true, targetYear: true,
         category: true, confidence: true, isDuplicateSuspect: true, version: true,

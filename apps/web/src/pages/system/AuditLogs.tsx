@@ -3,6 +3,7 @@ import { SearchOutlined } from '@ant-design/icons';
 import { Card, DatePicker, Descriptions, Input, Select, Table, Tag, Typography } from 'antd';
 import type { Dayjs } from 'dayjs';
 import { useState } from 'react';
+import { serialColumn } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { LoadError } from '@/components/States';
 import { useApi } from '@/hooks/useApi';
@@ -61,6 +62,8 @@ const ACTION: Record<string, string> = {
   DOCUMENT_DELETED: 'Xoá văn bản',
   DOCUMENT_EXTRACTION_CANCELLED: 'Dừng trích xuất văn bản',
   DOCUMENT_EXTRACTION_REQUESTED: 'Yêu cầu trích xuất lại',
+  DOCUMENT_REPARSE_REQUESTED: 'Yêu cầu đọc lại văn bản',
+  AI_CANDIDATE_MERGED: 'Gộp đề xuất vào chỉ tiêu có sẵn',
   DOCUMENT_PUBLICATION_PUBLISHED: 'Công khai văn bản',
   DOCUMENT_PUBLICATION_REVOKED: 'Gỡ công khai văn bản',
   DOCUMENT_PUBLICATION_UPDATED: 'Cập nhật văn bản công khai',
@@ -109,6 +112,7 @@ const ACTION: Record<string, string> = {
   PROPOSAL_AUTO_BLOCKED: 'Không tự thông qua được đề xuất',
   PROPOSAL_CREATED: 'Tạo đề xuất chỉ tiêu',
   PROPOSAL_REJECTED: 'Từ chối đề xuất',
+  PROPOSAL_MERGED: 'Gộp đề xuất vào chỉ tiêu có sẵn',
   PROPOSAL_SUBMITTED: 'Trình đề xuất',
   PUBLIC_DASHBOARD_DRAFT_SAVED: 'Lưu nháp trang công khai',
   PUBLIC_DASHBOARD_PUBLISHED: 'Công bố trang công khai',
@@ -142,6 +146,35 @@ const ACTION: Record<string, string> = {
   TRANSFERRED: 'Chuyển việc',
   USER_CREATED: 'Tạo tài khoản',
   USER_UPDATED: 'Cập nhật tài khoản',
+  CANDIDATE_SHEET_IMPORTED: 'Nạp bảng đề xuất từ Excel',
+  DESK_NOTE_CREATED: 'Gửi ghi chú',
+  DESK_NOTE_RECALLED: 'Thu hồi ghi chú',
+  DESK_NOTE_REPLIED: 'Trả lời ghi chú',
+  DESK_NOTE_STATE_UPDATED: 'Cập nhật trạng thái ghi chú',
+  DIRECTIVE_CREATED: 'Tạo văn bản chỉ đạo',
+  DIRECTIVE_EXPORTED: 'Xuất thống kê văn bản chỉ đạo',
+  DIRECTIVE_TASKS_PASTED: 'Dán danh sách nhiệm vụ',
+  DIRECTIVE_TASK_UPDATED: 'Cập nhật nhiệm vụ',
+  DIRECTIVE_UPDATED: 'Cập nhật văn bản chỉ đạo',
+  EXPORT_SUMMARY_REPORT: 'Xuất báo cáo tổng hợp',
+  FORECAST_HISTORY_IMPORTED: 'Nạp số liệu lịch sử dự báo',
+  FORECAST_TRAINED: 'Huấn luyện mô hình dự báo',
+  REPORT_MIRRORED: 'Đồng bộ báo cáo sang chỉ tiêu liên kết',
+  REPORT_REVISION_REQUESTED: 'Yêu cầu sửa báo cáo',
+  TARGET_LINKED: 'Liên kết chỉ tiêu',
+  TARGET_LINK_IGNORED: 'Bỏ qua gợi ý liên kết',
+  TARGET_UNLINKED: 'Bỏ liên kết chỉ tiêu',
+  WORKSPACE_UPDATED: 'Cập nhật bàn làm việc',
+  WORK_APP_CREATED: 'Thêm ứng dụng công vụ',
+  WORK_APP_UPDATED: 'Cập nhật ứng dụng công vụ',
+  VERIFICATION_SUBMITTED: 'Trình bảng chỉ tiêu',
+  VERIFICATION_DISPATCHED: 'Duyệt chuyển bảng cho đơn vị',
+  VERIFICATION_RECEIVED: 'Đơn vị tiếp nhận bảng',
+  VERIFICATION_CHECKING: 'Giao chuyên viên đối chiếu',
+  VERIFICATION_REVIEWED: 'Hoàn tất đối chiếu',
+  VERIFICATION_CORRECTION: 'Đề nghị Văn phòng sửa bảng',
+  VERIFICATION_RETURNED: 'Trả bảng cho Văn thư',
+  VERIFICATION_FINALIZED: 'Chốt bảng chỉ tiêu',
 };
 
 const ENTITY: Record<string, string> = {
@@ -172,6 +205,13 @@ const ENTITY: Record<string, string> = {
   AgentAction: 'Thao tác của Jarvis',
   Copilot: 'Jarvis',
   ExtractionJob: 'Lượt trích xuất',
+  VerificationSheet: 'Bảng đối chiếu chỉ tiêu',
+  DeskNote: 'Ghi chú',
+  WorkApp: 'Ứng dụng công vụ',
+  WorkSchedule: 'Lịch làm việc',
+  UserWorkspace: 'Bàn làm việc',
+  ForecastModel: 'Mô hình dự báo',
+  ForecastHistory: 'Số liệu lịch sử dự báo',
 };
 
 // Bao phủ SAFE_METADATA_KEYS và các khóa metadata được backend ghi vào nhật ký.
@@ -324,9 +364,8 @@ export default function AuditLogs() {
   const [range, setRange] = useState<[Dayjs | null, Dayjs | null] | null>(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [order, setOrder] = useState<'asc' | 'desc'>('desc');
   const list = useApi<Response>(
-    `/audit-logs${query({ page, pageSize, order, search: search || undefined, action, entityType, departmentId, fromDate: range?.[0]?.format('YYYY-MM-DD'), toDate: range?.[1]?.format('YYYY-MM-DD') })}`,
+    `/audit-logs${query({ page, pageSize, order: 'desc', search: search || undefined, action, entityType, departmentId, fromDate: range?.[0]?.format('YYYY-MM-DD'), toDate: range?.[1]?.format('YYYY-MM-DD') })}`,
     { keepPrevious: true },
   );
   const reset = () => setPage(1);
@@ -400,22 +439,13 @@ export default function AuditLogs() {
                 />
               ),
             }}
-            onChange={(_pagination, _filters, sorter, extra) => {
-              if (extra.action !== 'sort') return;
-              const next = Array.isArray(sorter) ? sorter[0] : sorter;
-              // Bảng phân trang ở máy chủ: chỉ sắp xếp theo thời điểm (máy chủ hỗ trợ), không sắp xếp riêng trang đang xem.
-              setOrder(next?.order === 'ascend' ? 'asc' : 'desc');
-              setPage(1);
-            }}
             columns={[
+              serialColumn<Log>(page, pageSize),
               {
                 title: 'Thời điểm',
                 key: 'createdAt',
                 dataIndex: 'createdAt',
                 width: 160,
-                sorter: true,
-                sortOrder: order === 'asc' ? 'ascend' : 'descend',
-                sortDirections: ['descend', 'ascend', 'descend'],
                 render: value => <span className="num">{dateTime(value)}</span> },
               {
                 title: 'Người thực hiện',
@@ -438,8 +468,8 @@ export default function AuditLogs() {
                     <div><Tag>{ENTITY[row.entityType] ?? row.entityType}</Tag></div>
                     {row.metadata?.code ? <span className="secondary" style={{ overflowWrap: 'anywhere' }}>{String(row.metadata.code)}</span> : null}
                     {row.entityId ? (
-                      <Typography.Paragraph type="secondary" copyable={{ text: row.entityId }} style={{ margin: 0, maxWidth: '100%', fontSize: 12, overflowWrap: 'anywhere' }}>
-                        {row.entityId}
+                      <Typography.Paragraph type="secondary" copyable={{ text: row.entityId, tooltips: ['Sao chép mã nội bộ', 'Đã sao chép'] }} style={{ margin: 0, maxWidth: '100%', fontSize: 12, overflowWrap: 'anywhere' }}>
+                        {row.metadata?.code ? null : 'Mã nội bộ'}
                       </Typography.Paragraph>
                     ) : <span>Toàn hệ thống</span>}
                   </div>

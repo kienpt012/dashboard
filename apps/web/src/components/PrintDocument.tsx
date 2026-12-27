@@ -1,5 +1,3 @@
-import { PrinterOutlined } from '@ant-design/icons';
-import { Button } from 'antd';
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { agencyLines, useLocality } from '@/app/locality';
@@ -84,11 +82,4 @@ export function PrintDocument({
     document.body,
   );
 }
-
-export function PrintButton({ label = 'In' }: { label?: string }) {
-  return (
-    <Button icon={<PrinterOutlined />} onClick={() => window.print()}>
-      {label}
-    </Button>
-  );
-}
+

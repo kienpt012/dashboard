@@ -1,3 +1,4 @@
+import { ensureDraftOpen } from './verification-access';
 import {
   BadRequestException,
   Body,
@@ -50,6 +51,10 @@ import {
   WORKING_ROLES,
 } from './access';
 import { JwtAuthGuard, Roles, RolesGuard } from './common';
+import { validateRecord, type ValidationFlag } from './extraction-validation';
+import { sectionKind } from './target-signal';
+import { sourcePlanText } from './target-threshold';
+import { catalogEntries } from './indicator-matching';
 import { PrismaService } from './prisma.service';
 import { type DispatchSetting, dispatcherIds, dispatchSetting, dispatchScope, isDispatcher } from './dispatch';
 import { taskCandidateFields } from './task-candidates';
@@ -77,6 +82,9 @@ export class UpdateCandidateDto {
   @ValidateIfDefined() @Trim() @IsString() @MinLength(3, { message: 'Tên chỉ tiêu phải có ít nhất 3 ký tự' })
   @MaxLength(300, { message: 'Tên chỉ tiêu không được vượt quá 300 ký tự' })
   name?: string;
+
+  @ValidateIfDefined() @Trim() @IsString() @MaxLength(2000)
+  sourceQuote?: string;
 
   @ValidateIfDefinedAndNotNull() @Trim() @IsString() @MaxLength(1000)
   description?: string | null;
@@ -166,6 +174,14 @@ class ApproveCandidateDto {
   weight?: number;
 }
 
+class MergeCandidateDto {
+  @IsInt() @Min(1)
+  expectedVersion!: number;
+
+  @Trim() @IsString() @MinLength(1, { message: 'Chọn chỉ tiêu có sẵn để gộp' })
+  targetId!: string;
+}
+
 class RejectCandidateDto {
   @IsInt() @Min(1)
   expectedVersion!: number;
@@ -178,7 +194,8 @@ class RejectCandidateDto {
 export const CANDIDATE_SELECT = {
   id: true,
   documentId: true,
-  document: { select: { id: true, code: true, title: true, docNumber: true } },
+  verificationSheetId: true,
+  document: { select: { id: true, code: true, title: true, docNumber: true, verificationRequired: true } },
   chunkId: true,
   pageNumber: true,
   kind: true,
@@ -192,6 +209,8 @@ export const CANDIDATE_SELECT = {
   parentName: true,
   description: true,
   category: true,
+  groupName: true,
+  documentOrder: true,
   unit: true,
   targetValue: true,
   targetText: true,
@@ -216,7 +235,19 @@ export const CANDIDATE_SELECT = {
   warnings: true,
   isDuplicateSuspect: true,
   matchedTargetId: true,
-  matchedTarget: { select: { id: true, code: true, title: true } },
+  matchedTarget: { select: { id: true, code: true, title: true, unit: true, year: true } },
+  sourceElementIds: true,
+  headingPath: true,
+  validationFlags: true,
+  ocrFlags: true,
+  ocrReadings: true,
+  matchClass: true,
+  matchScore: true,
+  similarTargets: true,
+  suggestedCode: true,
+  suggestedCodeScore: true,
+  mergedTargetId: true,
+  mergedTarget: { select: { id: true, code: true, title: true } },
   humanEdited: true,
   editedFields: true,
   proposedById: true,
@@ -234,28 +265,51 @@ export const CANDIDATE_SELECT = {
   updatedAt: true,
 } satisfies Prisma.IndicatorCandidateSelect;
 
-function isConcurrencyError(error: unknown) {
+export function isConcurrencyError(error: unknown) {
   return error instanceof Prisma.PrismaClientKnownRequestError
     && (error.code === 'P2025' || error.code === 'P2034');
 }
 
-function deadlineDate(value: string) {
+export function deadlineDate(value: string) {
   return new Date(`${value}T16:59:59.999Z`);
 }
 
 /** Phạm vi đề xuất một người được xem: toàn bộ (vai trò toàn địa phương) hoặc của phòng mình và do mình đề xuất. */
 function candidateScope(actor: Actor, setting?: DispatchSetting): Prisma.IndicatorCandidateWhereInput {
   if (isGlobalRole(actor.role) || isDispatcher(actor, setting)) return {};
+  const departmentId = actor.departmentId ?? '__none__';
   return {
-    OR: [
-      { responsibleDepartmentId: actor.departmentId ?? '__none__' },
-      { proposedById: actor.id },
+    AND: [
+      { OR: [{ responsibleDepartmentId: departmentId }, { proposedById: actor.id }] },
+      { OR: [
+        { documentId: null },
+        { document: { verificationRequired: false } },
+        { verificationSheet: {
+          departmentId, stage: { notIn: ['SUBMITTED', 'RETURNED'] },
+          ...(actor.role === Role.MANAGER ? {} : { assigneeId: actor.id }),
+        } },
+      ] },
     ],
   };
 }
 
+type SheetCandidateAccess = {
+  verificationSheetId?: string | null;
+  document?: { verificationRequired: boolean } | null;
+};
+
+function canChangeDraft(actor: Actor, candidate: SheetCandidateAccess) {
+  return !candidate.verificationSheetId && (!candidate.document?.verificationRequired || actor.role === Role.CLERK);
+}
+
+function requireIndividualFlow(candidate: SheetCandidateAccess) {
+  if (candidate.document?.verificationRequired || candidate.verificationSheetId) {
+    throw new ConflictException('Văn bản này cần duyệt chuyển và chốt theo bảng tại Kho văn bản');
+  }
+}
+
 /** Người được sửa đề xuất đang ở bản nháp/đã trình: văn thư, lãnh đạo; trưởng phòng của phòng phụ trách; người đề xuất. */
-function canEditCandidate(actor: Actor, candidate: { responsibleDepartmentId: string | null; proposedById: string | null }, setting?: DispatchSetting) {
+export function canEditCandidate(actor: Actor, candidate: { responsibleDepartmentId: string | null; proposedById: string | null }, setting?: DispatchSetting) {
   if (isGlobalRole(actor.role) || isDispatcher(actor, setting)) return true;
   if (candidate.proposedById === actor.id) return true;
   return Boolean(candidate.responsibleDepartmentId && canSuperviseDepartment(actor, candidate.responsibleDepartmentId));
@@ -264,12 +318,14 @@ function canEditCandidate(actor: Actor, candidate: { responsibleDepartmentId: st
 /** Người được duyệt hoặc từ chối: lãnh đạo UBND, hoặc trưởng phòng của phòng phụ trách (không tự duyệt đề xuất của mình). */
 export function canDecideCandidate(actor: Actor, candidate: { responsibleDepartmentId: string | null; proposedById: string | null }, setting?: DispatchSetting) {
   if (!actor.isActive) return false;
+  // Quản trị hệ thống không duyệt nghiệp vụ; lượt tự thông qua của hệ thống không đi qua hàm này.
+  if (actor.role === Role.ADMIN) return false;
   if (candidate.proposedById === actor.id && !isLeadership(actor)) return false;
   if (isDispatcher(actor, setting)) return true;
   return Boolean(candidate.responsibleDepartmentId && canSuperviseDepartment(actor, candidate.responsibleDepartmentId));
 }
 
-async function approverIds(tx: Prisma.TransactionClient, departmentId: string | null) {
+export async function approverIds(tx: Prisma.TransactionClient, departmentId: string | null) {
   return [...await dispatcherIds(tx), ...await departmentManagerIds(tx, departmentId)];
 }
 
@@ -296,20 +352,25 @@ export class CandidatesController {
     if (documentId?.trim()) where.documentId = documentId.trim();
     if (frameworkId?.trim()) where.frameworkId = frameworkId.trim();
     if (scopedDepartment && (isGlobalRole(actor.role) || isDispatcher(actor, setting))) where.responsibleDepartmentId = scopedDepartment;
+    // Xem một văn bản: theo thứ tự đọc của văn bản (như người soạn sắp), không theo thời điểm ghi.
+    const orderBy: Prisma.IndicatorCandidateOrderByWithRelationInput[] = documentId?.trim()
+      ? [{ documentOrder: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }, { id: 'asc' }]
+      : [{ createdAt: 'desc' }, { id: 'desc' }];
     const rows = await this.prisma.indicatorCandidate.findMany({
       where,
       select: CANDIDATE_SELECT,
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      take: 300,
+      orderBy,
+      take: documentId?.trim() ? 1000 : 300,
     });
     const proposerIds = [...new Set(rows.map(row => row.proposedById).filter((id): id is string => Boolean(id)))];
     const proposers = proposerIds.length ? await this.prisma.user.findMany({ where: { id: { in: proposerIds } }, select: { id: true, fullName: true } }) : [];
     const names = new Map(proposers.map(user => [user.id, user.fullName]));
     return rows.map(row => ({
       ...row,
+      planText: sourcePlanText(row),
       proposedByName: row.proposedById ? names.get(row.proposedById) ?? null : null,
-      canEdit: (row.status === CandidateStatus.PROPOSED || row.status === CandidateStatus.SUBMITTED) && canEditCandidate(actor, row, setting),
-      canDecide: (row.status === CandidateStatus.PROPOSED || row.status === CandidateStatus.SUBMITTED) && canDecideCandidate(actor, row, setting),
+      canEdit: canChangeDraft(actor, row) && (row.status === CandidateStatus.PROPOSED || row.status === CandidateStatus.SUBMITTED) && canEditCandidate(actor, row, setting),
+      canDecide: !row.document?.verificationRequired && (row.status === CandidateStatus.PROPOSED || row.status === CandidateStatus.SUBMITTED) && canDecideCandidate(actor, row, setting),
       permissions: { canDispatch: isDispatcher(actor, setting) },
     }));
   }
@@ -329,8 +390,8 @@ export class CandidatesController {
     if (!candidate) throw new NotFoundException('Không tìm thấy đề xuất chỉ tiêu');
     return {
       ...candidate,
-      canEdit: (candidate.status === CandidateStatus.PROPOSED || candidate.status === CandidateStatus.SUBMITTED) && canEditCandidate(actor, candidate, setting),
-      canDecide: (candidate.status === CandidateStatus.PROPOSED || candidate.status === CandidateStatus.SUBMITTED) && canDecideCandidate(actor, candidate, setting),
+      canEdit: canChangeDraft(actor, candidate) && (candidate.status === CandidateStatus.PROPOSED || candidate.status === CandidateStatus.SUBMITTED) && canEditCandidate(actor, candidate, setting),
+      canDecide: !candidate.document?.verificationRequired && (candidate.status === CandidateStatus.PROPOSED || candidate.status === CandidateStatus.SUBMITTED) && canDecideCandidate(actor, candidate, setting),
       permissions: { canDispatch: isDispatcher(actor, setting) },
     };
   }
@@ -349,8 +410,13 @@ export class CandidatesController {
           const department = await tx.department.findUnique({ where: { id: departmentId } });
           if (!department?.isActive) throw new BadRequestException('Phòng ban phụ trách không tồn tại hoặc đã ngừng hoạt động');
         }
-        if (dto.documentId && !(await tx.sourceDocument.count({ where: { id: dto.documentId } }))) {
-          throw new BadRequestException('Văn bản căn cứ không tồn tại trong kho');
+        if (dto.documentId) {
+          const source = await tx.sourceDocument.findUnique({ where: { id: dto.documentId }, select: { verificationRequired: true } });
+          if (!source) throw new BadRequestException('Văn bản căn cứ không tồn tại trong kho');
+          if (source.verificationRequired && (actor.role !== Role.CLERK || dto.submit)) {
+            throw new ForbiddenException('Văn thư phải lưu bản nháp và trình theo bảng đơn vị');
+          }
+          if (source.verificationRequired) await ensureDraftOpen(tx, dto.documentId, [departmentId]);
         }
         const taskFields = await taskCandidateFields(tx, dto);
         const now = new Date();
@@ -432,9 +498,10 @@ export class CandidatesController {
       return await this.prisma.$transaction(async (tx) => {
         const candidate = await tx.indicatorCandidate.findUnique({
           where: { id },
-          select: { id: true, status: true, version: true, editedFields: true, responsibleDepartmentId: true, proposedById: true, targetKind: true, frameworkId: true },
+          select: { documentId: true, verificationSheetId: true, document: { select: { verificationRequired: true } }, id: true, status: true, version: true, editedFields: true, responsibleDepartmentId: true, proposedById: true, targetKind: true, frameworkId: true },
         });
         if (!candidate) throw new NotFoundException('Không tìm thấy đề xuất chỉ tiêu');
+        if (!canChangeDraft(actor, candidate)) throw new ForbiddenException('Chỉ Văn thư được sửa dòng chưa trình');
         if (candidate.status !== CandidateStatus.PROPOSED && candidate.status !== CandidateStatus.SUBMITTED) {
           throw new ConflictException('Đề xuất đã được xử lý nên không thể chỉnh sửa');
         }
@@ -442,6 +509,11 @@ export class CandidatesController {
         if (!canEditCandidate(actor, candidate, setting)) throw new ForbiddenException('Bạn không được sửa đề xuất của phòng khác');
         if (candidate.version !== expectedVersion) {
           throw new ConflictException('Đề xuất vừa được người khác thay đổi. Vui lòng tải lại.');
+        }
+        if (candidate.document?.verificationRequired && candidate.documentId) {
+          await ensureDraftOpen(tx, candidate.documentId, [dto.responsibleDepartmentId]);
+        } else if (dto.sourceQuote !== undefined) {
+          throw new BadRequestException('Chỉ sửa trích dẫn trên hồ sơ đối chiếu');
         }
         if (dto.responsibleDepartmentId) {
           const department = await tx.department.findUnique({ where: { id: dto.responsibleDepartmentId } });
@@ -461,6 +533,7 @@ export class CandidatesController {
           where: { id, version: expectedVersion, status: { in: [CandidateStatus.PROPOSED, CandidateStatus.SUBMITTED] } },
           data: {
             ...(dto.name !== undefined ? { name: dto.name } : {}),
+            ...(candidate.document?.verificationRequired && dto.sourceQuote !== undefined ? { sourceQuote: dto.sourceQuote } : {}),
             ...(dto.description !== undefined ? { description: dto.description } : {}),
             ...(dto.category !== undefined ? { category: dto.category } : {}),
             ...(dto.unit !== undefined ? { unit: dto.unit } : {}),
@@ -486,6 +559,12 @@ export class CandidatesController {
         if (changed.count !== 1) {
           throw new ConflictException('Đề xuất vừa được người khác thay đổi. Vui lòng tải lại.');
         }
+        // B10 chạy lại trên bản đã sửa trước khi lưu: cờ phản ánh đúng bản ghi người duyệt sẽ duyệt.
+        const edited = await tx.indicatorCandidate.findUniqueOrThrow({ where: { id }, select: REVALIDATE_SELECT });
+        await tx.indicatorCandidate.update({
+          where: { id },
+          data: { validationFlags: revalidatedFlags(edited, mergedEdited) as unknown as Prisma.InputJsonValue ?? Prisma.DbNull },
+        });
         const fresh = await tx.indicatorCandidate.findUniqueOrThrow({
           where: { id },
           select: CANDIDATE_SELECT,
@@ -519,6 +598,7 @@ export class CandidatesController {
       return await this.prisma.$transaction(async tx => {
         const candidate = await tx.indicatorCandidate.findUnique({ where: { id }, select: { ...CANDIDATE_SELECT } });
         if (!candidate) throw new NotFoundException('Không tìm thấy đề xuất chỉ tiêu');
+        requireIndividualFlow(candidate);
         if (candidate.status !== CandidateStatus.PROPOSED) throw new ConflictException('Đề xuất đã được trình hoặc đã xử lý');
         if (!canEditCandidate(actor, candidate, setting)) throw new ForbiddenException('Bạn không được trình đề xuất này');
         const missing = missingApprovalFields(candidate);
@@ -555,7 +635,7 @@ export class CandidatesController {
 
   @Post(':id/approve')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER)
+  @Roles(Role.LEADER, Role.MANAGER)
   async approve(@Req() req: any, @Param('id') id: string, @Body() dto: ApproveCandidateDto) {
     const actor = getActor(req);
     return approveCandidateById(this.prisma, actor, id, {
@@ -564,23 +644,105 @@ export class CandidatesController {
     });
   }
 
+  /**
+   * B15: gộp đề xuất vào chỉ tiêu có sẵn (trùng hoặc gần trùng ở B14) thay vì tạo chỉ tiêu mới. Văn bản của đề xuất được
+   * ghi thêm làm nguồn của chỉ tiêu; giá trị chỉ tiêu có sẵn giữ nguyên (sửa trong hồ sơ chỉ tiêu nếu cần).
+   */
+  @Post(':id/merge')
+  @UseGuards(RolesGuard)
+  @Roles(Role.LEADER, Role.MANAGER)
+  async merge(@Req() req: any, @Param('id') id: string, @Body() dto: MergeCandidateDto) {
+    const actor = getActor(req);
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        const candidate = await tx.indicatorCandidate.findUnique({ where: { id }, select: CANDIDATE_SELECT });
+        if (!candidate) throw new NotFoundException('Không tìm thấy đề xuất chỉ tiêu');
+        requireIndividualFlow(candidate);
+        if (candidate.status !== CandidateStatus.PROPOSED && candidate.status !== CandidateStatus.SUBMITTED) {
+          throw new ConflictException('Đề xuất đã được xử lý trước đó');
+        }
+        if (!canDecideCandidate(actor, candidate)) {
+          throw new ForbiddenException('Chỉ lãnh đạo UBND hoặc trưởng phòng phụ trách được gộp đề xuất này');
+        }
+        if (candidate.version !== dto.expectedVersion) {
+          throw new ConflictException('Đề xuất vừa được thay đổi. Vui lòng tải lại.');
+        }
+        const target = await tx.target.findUnique({
+          where: { id: dto.targetId },
+          select: { id: true, code: true, title: true, isArchived: true, departmentId: true },
+        });
+        if (!target || target.isArchived) throw new BadRequestException('Chỉ tiêu có sẵn không tồn tại hoặc đã lưu trữ');
+        const claimed = await tx.indicatorCandidate.updateMany({
+          where: { id, version: dto.expectedVersion, status: candidate.status },
+          data: {
+            status: CandidateStatus.APPROVED,
+            mergedTargetId: target.id,
+            reviewedById: actor.id,
+            reviewedAt: new Date(),
+            autoApproveAt: null,
+            reviewNote: `Gộp vào chỉ tiêu ${target.code}`,
+            version: { increment: 1 },
+          },
+        });
+        if (claimed.count !== 1) throw new ConflictException('Đề xuất vừa được xử lý ở nơi khác. Vui lòng tải lại.');
+        if (candidate.document) {
+          await tx.targetDirective.create({
+            data: {
+              targetId: target.id, kind: 'KHAC', title: candidate.document.title, docNumber: candidate.document.docNumber,
+              sourceDocumentId: candidate.document.id, createdById: actor.id, createdByName: actor.fullName,
+              note: candidate.sourceQuote ? `Trích: "${candidate.sourceQuote.slice(0, 500)}"` : null,
+            },
+          });
+        }
+        await recordWorkEvent(tx, {
+          action: 'PROPOSAL_MERGED',
+          actor,
+          candidateId: id,
+          targetId: target.id,
+          departmentId: target.departmentId,
+          note: `Gộp vào chỉ tiêu có sẵn ${target.code}`,
+        });
+        await audit(tx, actor, {
+          action: 'AI_CANDIDATE_MERGED',
+          entityType: 'IndicatorCandidate',
+          entityId: id,
+          departmentId: candidate.responsibleDepartmentId,
+          metadata: {
+            candidateName: candidate.name,
+            targetCode: target.code,
+            matchClass: candidate.matchClass,
+            matchScore: candidate.matchScore,
+            documentCode: candidate.document?.code ?? null,
+          },
+        });
+        return tx.indicatorCandidate.findUniqueOrThrow({ where: { id }, select: CANDIDATE_SELECT });
+      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+    } catch (error) {
+      if (isConcurrencyError(error)) {
+        throw new ConflictException('Đề xuất vừa thay đổi. Vui lòng tải lại và thử lại.');
+      }
+      throw error;
+    }
+  }
+
   @Post(':id/reject')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER, Role.CLERK)
+  @Roles(Role.LEADER, Role.MANAGER, Role.CLERK)
   async reject(@Req() req: any, @Param('id') id: string, @Body() dto: RejectCandidateDto) {
     const actor = getActor(req);
     try {
       return await this.prisma.$transaction(async (tx) => {
         const candidate = await tx.indicatorCandidate.findUnique({
           where: { id },
-          select: { id: true, status: true, version: true, name: true, responsibleDepartmentId: true, proposedById: true, origin: true },
+          select: { verificationSheetId: true, document: { select: { verificationRequired: true } }, id: true, status: true, version: true, name: true, responsibleDepartmentId: true, proposedById: true, origin: true },
         });
         if (!candidate) throw new NotFoundException('Không tìm thấy đề xuất chỉ tiêu');
+        if (!canChangeDraft(actor, candidate)) throw new ForbiddenException('Không thể loại dòng đã trình theo bảng');
         if (candidate.status !== CandidateStatus.PROPOSED && candidate.status !== CandidateStatus.SUBMITTED) {
           throw new ConflictException('Đề xuất đã được xử lý trước đó');
         }
         // Văn thư chỉ được loại kết quả AI chưa trình (rà soát); đề xuất đã trình do người duyệt quyết định.
-        const clerkScreening = actor.role === Role.CLERK && candidate.origin === CandidateOrigin.AI && candidate.status === CandidateStatus.PROPOSED;
+        const clerkScreening = actor.role === Role.CLERK && (candidate.document?.verificationRequired || candidate.origin === CandidateOrigin.AI) && candidate.status === CandidateStatus.PROPOSED;
         if (!clerkScreening && !canDecideCandidate(actor, candidate, await dispatchSetting(tx))) {
           throw new ForbiddenException('Bạn không có quyền từ chối đề xuất này');
         }
@@ -638,114 +800,18 @@ export async function approveCandidateById(
   id: string,
   options: { expectedVersion?: number; weight?: number; auto?: boolean },
 ) {
+  return approvalTransaction(prisma, tx => approveCandidateInTransaction(tx, actor, id, options));
+}
+
+// Khi trùng mã hoặc xung đột, thử lại toàn bộ lượt duyệt, kể cả khi duyệt một bảng.
+export async function approvalTransaction<T>(
+  prisma: PrismaService,
+  approve: (tx: Prisma.TransactionClient) => Promise<T>,
+  timeout?: number,
+) {
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      return await prisma.$transaction(async (tx) => {
-        const candidate = await tx.indicatorCandidate.findUnique({ where: { id }, select: CANDIDATE_SELECT });
-        if (!candidate) throw new NotFoundException('Không tìm thấy đề xuất chỉ tiêu');
-        if (candidate.status !== CandidateStatus.PROPOSED && candidate.status !== CandidateStatus.SUBMITTED) {
-          throw new ConflictException('Đề xuất đã được xử lý trước đó');
-        }
-        if (!options.auto && !canDecideCandidate(actor, candidate, await dispatchSetting(tx))) {
-          throw new ForbiddenException('Chỉ lãnh đạo UBND hoặc trưởng phòng phụ trách được duyệt đề xuất này');
-        }
-        const normalizedTask = await taskCandidateFields(tx, candidate);
-        Object.assign(candidate, normalizedTask);
-        if (options.auto && candidate.status !== CandidateStatus.SUBMITTED) {
-          throw new ConflictException('Chỉ đề xuất đã trình mới được tự thông qua');
-        }
-        const expectedVersion = options.expectedVersion ?? candidate.version;
-        if (candidate.version !== expectedVersion) {
-          throw new ConflictException('Đề xuất vừa được thay đổi. Vui lòng tải lại.');
-        }
-        const missing = missingApprovalFields(candidate);
-        if (missing.length) {
-          throw new BadRequestException(
-            `Cần bổ sung trước khi duyệt: ${missing.join(', ')}. Hãy chỉnh sửa đề xuất rồi duyệt lại.`,
-          );
-        }
-        const claimed = await tx.indicatorCandidate.updateMany({
-          where: { id, version: expectedVersion, status: candidate.status },
-          data: {
-            ...normalizedTask,
-            status: CandidateStatus.APPROVED,
-            reviewedById: options.auto ? null : actor.id,
-            reviewedAt: new Date(),
-            autoApproved: Boolean(options.auto),
-            autoApproveAt: null,
-            version: { increment: 1 },
-          },
-        });
-        if (claimed.count !== 1) throw new ConflictException('Đề xuất vừa được xử lý ở nơi khác. Vui lòng tải lại.');
-        const created = await createTargetInTransaction(tx, actor, {
-          title: candidate.name,
-          description: candidate.description ?? buildCandidateDescription(candidate),
-          unit: candidate.unit!,
-          targetValue: candidate.targetValue!,
-          weight: options.weight ?? 1,
-          year: candidate.targetYear!,
-          frequency: candidate.frequency!,
-          direction: candidate.direction ?? TargetDirection.HIGHER_IS_BETTER,
-          dueDate: candidate.deadline!,
-          departmentId: candidate.responsibleDepartmentId!,
-          isHighlighted: false,
-          legalBasis: candidate.legalBasis ?? candidate.document?.docNumber ?? undefined,
-          sourceDocumentId: candidate.documentId ?? undefined,
-          frameworkId: candidate.frameworkId,
-          kind: candidate.targetKind,
-          issuingLevel: candidate.issuingLevel ?? undefined,
-          standardCode: candidate.standardCode,
-          targetText: candidate.targetText,
-        }, {
-          fromCandidate: candidate.id,
-          documentCode: candidate.document?.code ?? null,
-          extractionMethod: candidate.extractionMethod,
-          aiModel: candidate.model ?? (candidate.origin === CandidateOrigin.HUMAN ? 'human' : 'rule-based'),
-          confidence: candidate.confidence,
-        });
-        await tx.indicatorCandidate.update({ where: { id }, data: { createdTargetId: created.id } });
-        // Văn bản căn cứ của đề xuất trở thành văn bản chỉ đạo đầu tiên trong hồ sơ chỉ tiêu.
-        if (candidate.document) {
-          await tx.targetDirective.create({
-            data: {
-              targetId: created.id, kind: 'KHAC', title: candidate.document.title, docNumber: candidate.document.docNumber,
-              sourceDocumentId: candidate.document.id, createdById: actor.id, createdByName: actor.fullName,
-              note: candidate.sourceQuote ? `Trích: "${candidate.sourceQuote.slice(0, 500)}"` : null,
-            },
-          });
-        }
-        await recordWorkEvent(tx, {
-          action: options.auto ? 'PROPOSAL_AUTO_APPROVED' : 'PROPOSAL_APPROVED',
-          actor: options.auto ? null : actor,
-          candidateId: id,
-          targetId: created.id,
-          departmentId: created.departmentId,
-          note: options.auto ? 'Quá hạn xử lý nên hệ thống tự thông qua thành chỉ tiêu' : `Tạo chỉ tiêu ${created.code}`,
-        });
-        await audit(tx, actor, {
-          action: options.auto ? 'PROPOSAL_AUTO_APPROVED' : 'AI_CANDIDATE_APPROVED',
-          entityType: 'IndicatorCandidate',
-          entityId: id,
-          departmentId: candidate.responsibleDepartmentId,
-          metadata: {
-            candidateName: candidate.name,
-            targetCode: created.code,
-            documentCode: candidate.document?.code ?? null,
-            extractionMethod: candidate.extractionMethod,
-            confidence: candidate.confidence,
-            humanEdited: candidate.humanEdited,
-          },
-        });
-        const recipients = [candidate.proposedById, candidate.submittedById, ...await departmentManagerIds(tx, created.departmentId)];
-        await notifyUsers(tx, recipients, {
-          kind: options.auto ? 'PROPOSAL_AUTO_APPROVED' : 'PROPOSAL_APPROVED',
-          title: options.auto ? `${candidate.name} — đề xuất tự thông qua` : `${candidate.name} — đề xuất đã duyệt`,
-          body: 'Trưởng phòng hãy giao chuyên viên phụ trách.',
-          link: targetLink(created.id), entityType: 'Target', entityId: created.id, dedupeKey: `proposal-approved:${id}`,
-        }, options.auto ? null : actor.id);
-        const fresh = await tx.indicatorCandidate.findUniqueOrThrow({ where: { id }, select: CANDIDATE_SELECT });
-        return { candidate: fresh, target: created };
-      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+      return await prisma.$transaction(approve, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, timeout });
     } catch (error) {
       if ((isTargetCodeAllocationError(error) || isConcurrencyError(error)) && attempt < 3) continue;
       if (isConcurrencyError(error) || isTargetCodeAllocationError(error)) {
@@ -755,6 +821,142 @@ export async function approveCandidateById(
     }
   }
   throw new ConflictException('Chưa thể duyệt đề xuất do thao tác đồng thời. Vui lòng thử lại.');
+}
+
+// Chốt bảng dùng cùng giao dịch cho tất cả các dòng, không mở giao dịch con.
+export async function approveCandidateInTransaction(
+  tx: Prisma.TransactionClient, actor: Actor, id: string,
+  options: {
+    expectedVersion?: number;
+    weight?: number;
+    auto?: boolean;
+    notify?: boolean;
+    setting?: DispatchSetting;
+    sheet?: { id: string; departmentId: string; assigneeId: string };
+  },
+) {
+  const candidate = await tx.indicatorCandidate.findUnique({ where: { id }, select: CANDIDATE_SELECT });
+  if (!candidate) throw new NotFoundException('Không tìm thấy đề xuất chỉ tiêu');
+  if (candidate.status !== CandidateStatus.PROPOSED && candidate.status !== CandidateStatus.SUBMITTED) {
+    throw new ConflictException('Đề xuất đã được xử lý trước đó');
+  }
+  if (options.sheet) {
+    if (candidate.verificationSheetId !== options.sheet.id || !candidate.document?.verificationRequired ||
+        candidate.responsibleDepartmentId !== options.sheet.departmentId || candidate.status !== CandidateStatus.PROPOSED) {
+      throw new ConflictException('Dòng chỉ tiêu không thuộc phiên bản đang chốt');
+    }
+  } else {
+    requireIndividualFlow(candidate);
+  }
+  if (!options.auto) {
+    const setting = options.setting === undefined ? await dispatchSetting(tx) : options.setting;
+    if (!canDecideCandidate(actor, candidate, setting)) {
+      throw new ForbiddenException('Chỉ lãnh đạo UBND hoặc trưởng phòng phụ trách được duyệt đề xuất này');
+    }
+  }
+  const normalizedTask = await taskCandidateFields(tx, candidate);
+  Object.assign(candidate, normalizedTask);
+  if (options.auto && candidate.status !== CandidateStatus.SUBMITTED) {
+    throw new ConflictException('Chỉ đề xuất đã trình mới được tự thông qua');
+  }
+  const expectedVersion = options.expectedVersion ?? candidate.version;
+  if (candidate.version !== expectedVersion) {
+    throw new ConflictException('Đề xuất vừa được thay đổi. Vui lòng tải lại.');
+  }
+  const missing = missingApprovalFields(candidate);
+  if (missing.length) {
+    throw new BadRequestException(
+      `Cần bổ sung trước khi duyệt: ${missing.join(', ')}. Hãy chỉnh sửa đề xuất rồi duyệt lại.`,
+    );
+  }
+  const claimed = await tx.indicatorCandidate.updateMany({
+    where: { id, version: expectedVersion, status: candidate.status },
+    data: {
+      ...normalizedTask,
+      status: CandidateStatus.APPROVED,
+      reviewedById: options.auto ? null : actor.id,
+      reviewedAt: new Date(),
+      autoApproved: Boolean(options.auto),
+      autoApproveAt: null,
+      version: { increment: 1 },
+    },
+  });
+  if (claimed.count !== 1) throw new ConflictException('Đề xuất vừa được xử lý ở nơi khác. Vui lòng tải lại.');
+  const created = await createTargetInTransaction(tx, actor, {
+    assigneeId: options.sheet?.assigneeId,
+    title: candidate.name,
+    description: candidate.description ?? buildCandidateDescription(candidate),
+    unit: candidate.unit!,
+    targetValue: candidate.targetValue!,
+    weight: options.weight ?? 1,
+    year: candidate.targetYear!,
+    frequency: candidate.frequency!,
+    direction: candidate.direction ?? TargetDirection.HIGHER_IS_BETTER,
+    dueDate: candidate.deadline!,
+    departmentId: candidate.responsibleDepartmentId!,
+    isHighlighted: false,
+    legalBasis: candidate.legalBasis ?? candidate.document?.docNumber ?? undefined,
+    sourceDocumentId: candidate.documentId ?? undefined,
+    frameworkId: candidate.frameworkId,
+    kind: candidate.targetKind,
+    issuingLevel: candidate.issuingLevel ?? undefined,
+    standardCode: candidate.standardCode,
+    targetText: candidate.targetText,
+    // Giữ số thứ tự, nhóm và thứ tự như văn bản giao để dashboard hiện đúng mục.
+    ordinal: candidate.ordinal,
+    groupName: candidate.groupName ?? candidate.category,
+    sortOrder: candidate.documentOrder ?? undefined,
+  }, {
+    fromCandidate: candidate.id,
+    documentCode: candidate.document?.code ?? null,
+    extractionMethod: candidate.extractionMethod,
+    aiModel: candidate.model ?? (candidate.origin === CandidateOrigin.HUMAN ? 'human' : 'rule-based'),
+    confidence: candidate.confidence,
+  });
+  await tx.indicatorCandidate.update({ where: { id }, data: { createdTargetId: created.id } });
+  // Văn bản căn cứ của đề xuất trở thành văn bản chỉ đạo đầu tiên trong hồ sơ chỉ tiêu.
+  if (candidate.document) {
+    await tx.targetDirective.create({
+      data: {
+        targetId: created.id, kind: 'KHAC', title: candidate.document.title, docNumber: candidate.document.docNumber,
+        sourceDocumentId: candidate.document.id, createdById: actor.id, createdByName: actor.fullName,
+        note: candidate.sourceQuote ? `Trích: "${candidate.sourceQuote.slice(0, 500)}"` : null,
+      },
+    });
+  }
+  await recordWorkEvent(tx, {
+    action: options.auto ? 'PROPOSAL_AUTO_APPROVED' : 'PROPOSAL_APPROVED',
+    actor: options.auto ? null : actor,
+    candidateId: id,
+    targetId: created.id,
+    departmentId: created.departmentId,
+    note: options.auto ? 'Quá hạn xử lý nên hệ thống tự thông qua thành chỉ tiêu' : `Tạo chỉ tiêu ${created.code}`,
+  });
+  await audit(tx, actor, {
+    action: options.auto ? 'PROPOSAL_AUTO_APPROVED' : 'AI_CANDIDATE_APPROVED',
+    entityType: 'IndicatorCandidate',
+    entityId: id,
+    departmentId: candidate.responsibleDepartmentId,
+    metadata: {
+      candidateName: candidate.name,
+      targetCode: created.code,
+      documentCode: candidate.document?.code ?? null,
+      extractionMethod: candidate.extractionMethod,
+      confidence: candidate.confidence,
+      humanEdited: candidate.humanEdited,
+    },
+  });
+  if (!options.sheet && options.notify !== false) {
+    const recipients = [candidate.proposedById, candidate.submittedById, ...await departmentManagerIds(tx, created.departmentId)];
+    await notifyUsers(tx, recipients, {
+      kind: options.auto ? 'PROPOSAL_AUTO_APPROVED' : 'PROPOSAL_APPROVED',
+      title: options.auto ? `${candidate.name} — đề xuất tự thông qua` : `${candidate.name} — đề xuất đã duyệt`,
+      body: 'Trưởng phòng hãy giao chuyên viên phụ trách.',
+      link: targetLink(created.id), entityType: 'Target', entityId: created.id, dedupeKey: `proposal-approved:${id}`,
+    }, options.auto ? null : actor.id);
+  }
+  const fresh = await tx.indicatorCandidate.findUniqueOrThrow({ where: { id }, select: CANDIDATE_SELECT });
+  return { candidate: fresh, target: created };
 }
 
 // Các trường bắt buộc để một đề xuất trở thành chỉ tiêu chính thức.
@@ -788,4 +990,63 @@ function buildCandidateDescription(candidate: {
     ? `${candidate.sourceQuote.slice(0, 297)}...`
     : candidate.sourceQuote;
   return `Trích từ ${candidate.document.code} (${candidate.document.title}): "${quote}"`;
+}
+
+export const REVALIDATE_SELECT = {
+  targetKind: true,
+  extractionMethod: true,
+  headingPath: true,
+  document: { select: { year: true } },
+  name: true,
+  unit: true,
+  targetValue: true,
+  targetYear: true,
+  deadline: true,
+  sourceQuote: true,
+  parentName: true,
+  ocrFlags: true,
+  validationFlags: true,
+  matchClass: true,
+  suggestedCode: true,
+  matchedTarget: { select: { unit: true } },
+  chunk: { select: { text: true } },
+} satisfies Prisma.IndicatorCandidateSelect;
+
+/**
+ * Chạy lại luật B10 trên bản đã sửa. Cờ Nhất quán (cần cả văn bản) giữ lại khi giá trị chưa sửa; cờ Chất lượng OCR theo
+ * độ tin cậy giữ lại khi người duyệt chưa sửa tên, giá trị, đơn vị.
+ */
+export function revalidatedFlags(
+  candidate: Prisma.IndicatorCandidateGetPayload<{ select: typeof REVALIDATE_SELECT }>,
+  editedFields: string[],
+): ValidationFlag[] | null {
+  const previous = Array.isArray(candidate.validationFlags) ? (candidate.validationFlags as unknown as ValidationFlag[]) : [];
+  const catalogUnit = candidate.suggestedCode
+    ? catalogEntries().find(entry => entry.code === candidate.suggestedCode)?.unit
+    : undefined;
+  const flags = validateRecord({
+    name: candidate.name,
+    unit: candidate.unit,
+    targetValue: candidate.targetValue,
+    targetYear: candidate.targetYear,
+    deadline: null,
+    sourceQuote: candidate.sourceQuote,
+    parentName: candidate.parentName,
+    expectedUnits: [catalogUnit, candidate.matchClass && candidate.matchClass !== 'MOI' ? candidate.matchedTarget?.unit : null],
+    ocr: Array.isArray(candidate.ocrFlags) ? { flags: candidate.ocrFlags as string[], minConfidence: null } : null,
+    humanEditedFields: editedFields,
+    task: candidate.targetKind === FrameworkKind.TASK,
+    planYear: candidate.document?.year ?? null,
+    // Phần của văn bản chỉ xét cho bản ghi đọc từ văn xuôi; hàng bảng và ô biểu mẫu không có chữ quanh con số.
+    section: (candidate.extractionMethod === ExtractionMethod.LLM || candidate.extractionMethod === ExtractionMethod.RULE_BASED)
+      && Array.isArray(candidate.headingPath)
+      ? sectionKind(candidate.headingPath as string[])
+      : undefined,
+  }, candidate.chunk?.text ?? null);
+  const keep = previous.filter(flag =>
+    (flag.rule === 'nhat_quan' && !editedFields.includes('targetValue'))
+    || (flag.rule === 'chat_luong_ocr' && !flags.some(item => item.rule === 'chat_luong_ocr')
+      && !['name', 'targetValue', 'unit'].some(field => editedFields.includes(field))));
+  const result = [...flags, ...keep];
+  return result.length ? result : null;
 }

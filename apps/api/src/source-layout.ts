@@ -71,16 +71,6 @@ export async function pdfPageSpans(page: PdfPage): Promise<LayoutSpan[]> {
   return mergeSpans(spans);
 }
 
-/** Bố cục các trang của một PDF (đã mở bằng pdf.js/unpdf). */
-export async function pdfLayout(pdf: PdfDocument, pageNumbers?: number[]): Promise<LayoutPage[]> {
-  const pages: LayoutPage[] = [];
-  for (const pageNumber of pageNumbers ?? Array.from({ length: pdf.numPages }, (_, index) => index + 1)) {
-    const page = await pdf.getPage(pageNumber);
-    pages.push({ pageNumber, spans: await pdfPageSpans(page) });
-  }
-  return pages;
-}
-
 /** Bố cục trang OCR từ đầu ra TSV của Tesseract: mỗi dòng chữ một đoạn (toạ độ ảnh → chuẩn hoá theo kích thước ảnh). */
 export function tsvSpans(tsv: string): LayoutSpan[] {
   const rows = tsv.split(/\r?\n/).slice(1).map(line => line.split('\t')).filter(cols => cols.length >= 12);

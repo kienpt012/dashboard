@@ -32,10 +32,11 @@
     "test:ward": "node --import tsx --test scripts/ward/*.test.ts",
     "posttest": "npm run test:procedures && npm run test:ward",
     "qa:import": "node scripts/qa-import.mjs",
+    "qa:verification": "node scripts/qa-verification.mjs",
     "qa:documents": "node scripts/qa-documents.mjs",
     "qa:schedule": "node scripts/qa-schedule.mjs",
     "qa:desk": "node scripts/qa-desk.mjs",
-    "test:workspace": "node --import tsx --test scripts/qa-workspace-*.test.ts apps/web/src/lib/lunar.test.ts apps/web/src/lib/holidays.test.ts apps/web/src/lib/markdown*.test.ts apps/web/src/lib/session-state.test.ts",
+    "test:workspace": "node --import tsx --test scripts/qa-workspace-*.test.ts apps/web/src/lib/lunar.test.ts apps/web/src/lib/holidays.test.ts apps/web/src/lib/markdown*.test.ts apps/web/src/lib/session-state.test.ts apps/web/src/lib/format.test.ts",
     "test": "npm run test -w @ioc/api"
   },
   "devDependencies": {

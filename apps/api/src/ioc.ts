@@ -1,4 +1,4 @@
-import { alertTitle } from './alert-text';
+import { alertStatusText, alertTitle } from './alert-text';
 import { docRefText, DOC_REF_INCLUDE } from './doc-ref';
 import { BadRequestException, Controller, Get, Query, Req, UseGuards } from '@nestjs/common';
 import {
@@ -37,12 +37,15 @@ interface AlertItem {
   severity: Severity;
   kind: string;
   title: string;
+  subject?: string;
+  statusText?: string;
   detail: string;
   targetId?: string;
   targetKind?: FrameworkKind;
   candidateId?: string;
   departmentName?: string | null;
   at?: Date | null;
+  dueDate?: Date | null;
 }
 
 function parseYear(raw?: string) {
@@ -101,7 +104,7 @@ export async function iocSnapshot(prisma: PrismaService, actor: Actor, year: num
   const leafIds = new Set(targets.filter(target => target._count.children === 0).map(target => target.id));
   const evaluated = targets.map(target => {
     const metric = evaluateTarget({
-      targetValue: target.targetValue, currentValue: target.currentValue, direction: target.direction, dueDate: target.dueDate,
+      targetValue: target.targetValue, targetText: target.targetText, currentValue: target.currentValue, direction: target.direction, dueDate: target.dueDate,
       riskThreshold: threshold, hasReport: Boolean(target.lastReportedAt), kind: target.kind, now,
     });
     const periods = target.kind !== FrameworkKind.TASK && target.valueSource === ValueSource.MANUAL ? dueReportPeriods(target.frequency, target.year, target.reportDueDay, now, target.createdAt) : [];
@@ -235,18 +238,28 @@ export class IocController {
 
     const alerts: AlertItem[] = [];
     for (const item of evaluated.filter(entry => entry.isLeaf)) {
-      const base = { targetKind: item.target.kind, targetId: item.target.id, departmentName: item.target.department.name, detail: docRefText(item.target) };
+      const base = {
+        targetKind: item.target.kind,
+        targetId: item.target.id,
+        departmentName: item.target.department.name,
+        detail: docRefText(item.target),
+        subject: item.target.title,
+        dueDate: item.target.dueDate,
+      };
       if (item.metric.status === TargetStatus.OVERDUE) {
-        alerts.push({ ...base, severity: 'critical', kind: 'OVERDUE', title: alertTitle(item.target.title, 'OVERDUE', { days: daysSince(item.target.dueDate, now) }), detail: base.detail, at: item.target.dueDate });
+        const opts = { days: daysSince(item.target.dueDate, now) };
+        alerts.push({ ...base, severity: 'critical', kind: 'OVERDUE', title: alertTitle(item.target.title, 'OVERDUE', opts), statusText: alertStatusText('OVERDUE', opts), at: item.target.dueDate });
       }
       if (item.explanation && item.explanation.dueAt < now) {
-        alerts.push({ ...base, severity: 'critical', kind: 'EXPLANATION_OVERDUE', title: alertTitle(item.target.title, 'EXPLANATION_OVERDUE', { days: daysSince(item.explanation.dueAt, now) }), detail: base.detail, at: item.explanation.dueAt });
+        const opts = { days: daysSince(item.explanation.dueAt, now) };
+        alerts.push({ ...base, severity: 'critical', kind: 'EXPLANATION_OVERDUE', title: alertTitle(item.target.title, 'EXPLANATION_OVERDUE', opts), statusText: alertStatusText('EXPLANATION_OVERDUE', opts), at: item.explanation.dueAt });
       }
       if (item.missingPeriods.length) {
-        alerts.push({ ...base, severity: 'warning', kind: 'MISSING_REPORT', title: alertTitle(item.target.title, 'MISSING_REPORT', { period: item.missingPeriods.map(periodLabel).slice(-2).join(', ') }), detail: base.detail, at: null });
+        const opts = { period: item.missingPeriods.map(periodLabel).slice(-2).join(', ') };
+        alerts.push({ ...base, severity: 'warning', kind: 'MISSING_REPORT', title: alertTitle(item.target.title, 'MISSING_REPORT', opts), statusText: alertStatusText('MISSING_REPORT', opts), at: null });
       }
       if (item.metric.status === TargetStatus.AT_RISK) {
-        alerts.push({ ...base, severity: 'warning', kind: 'AT_RISK', title: alertTitle(item.target.title, 'AT_RISK'), detail: base.detail, at: item.target.lastReportedAt });
+        alerts.push({ ...base, severity: 'warning', kind: 'AT_RISK', title: alertTitle(item.target.title, 'AT_RISK'), statusText: alertStatusText('AT_RISK'), at: item.target.lastReportedAt });
       }
     }
     const stalled = evaluated
@@ -259,16 +272,29 @@ export class IocController {
           : `Chưa giao người phụ trách sau ${daysSince(item.target.createdAt, now)} ngày`,
       }));
     for (const item of stalled.filter(entry => entry.bounceCount >= STALL_BOUNCES)) {
-      alerts.push({ severity: 'critical', kind: 'STALLED', title: alertTitle(item.title, 'STALLED', { count: item.bounceCount }), detail: item.title, targetId: item.id, targetKind: item.kind, departmentName: item.departmentName });
+      const opts = { count: item.bounceCount };
+      alerts.push({
+        severity: 'critical', kind: 'STALLED', title: alertTitle(item.title, 'STALLED', opts), subject: item.title, statusText: alertStatusText('STALLED', opts),
+        detail: item.title, targetId: item.id, targetKind: item.kind, departmentName: item.departmentName, dueDate: item.dueDate,
+      });
     }
     for (const item of evaluated.filter(entry => entry.overdueAssignment)) {
-      alerts.push({ severity: 'warning', kind: 'UNASSIGNED', targetKind: item.target.kind, targetId: item.target.id,
-        title: alertTitle(item.target.title, 'UNASSIGNED'), detail: docRefText(item.target), departmentName: item.target.department.name });
+      alerts.push({
+        severity: 'warning', kind: 'UNASSIGNED', targetKind: item.target.kind, targetId: item.target.id,
+        title: alertTitle(item.target.title, 'UNASSIGNED'), subject: item.target.title, statusText: alertStatusText('UNASSIGNED'),
+        detail: docRefText(item.target), departmentName: item.target.department.name, dueDate: item.target.dueDate,
+      });
     }
     for (const report of snap.pendingReports) {
       const item = evaluated.find(entry => entry.target.id === report.targetId);
-      if (item) alerts.push({ severity: 'warning', kind: 'REPORT_PENDING', targetKind: item.target.kind, targetId: item.target.id,
-        title: alertTitle(item.target.title, 'REPORT_PENDING', { days: daysSince(report.createdAt, now) }), detail: docRefText(item.target), departmentName: item.target.department.name, at: report.createdAt });
+      if (item) {
+        const opts = { days: daysSince(report.createdAt, now) };
+        alerts.push({
+          severity: 'warning', kind: 'REPORT_PENDING', targetKind: item.target.kind, targetId: item.target.id,
+          title: alertTitle(item.target.title, 'REPORT_PENDING', opts), subject: item.target.title, statusText: alertStatusText('REPORT_PENDING', opts),
+          detail: docRefText(item.target), departmentName: item.target.department.name, at: report.createdAt, dueDate: item.target.dueDate,
+        });
+      }
     }
     const pendingProposals = await this.prisma.indicatorCandidate.findMany({
       where: { status: CandidateStatus.SUBMITTED, ...(workDepartmentId ? { responsibleDepartmentId: workDepartmentId } : {}) },
@@ -277,10 +303,11 @@ export class IocController {
       take: 50,
     });
     for (const proposal of pendingProposals) {
+      const opts = { days: daysSince(proposal.submittedAt, now) };
       alerts.push({
-        severity: 'info', kind: 'PROPOSAL_PENDING', title: alertTitle(proposal.name, 'PROPOSAL_PENDING', { days: daysSince(proposal.submittedAt, now) }),
+        severity: 'info', kind: 'PROPOSAL_PENDING', title: alertTitle(proposal.name, 'PROPOSAL_PENDING', opts), subject: proposal.name, statusText: alertStatusText('PROPOSAL_PENDING', opts),
         detail: proposal.autoApproveAt ? `Tự thông qua lúc ${proposal.autoApproveAt.toISOString()}` : 'Chưa có hạn tự thông qua',
-        candidateId: proposal.id, departmentName: proposal.responsibleDepartment?.name ?? null, at: proposal.submittedAt,
+        candidateId: proposal.id, departmentName: proposal.responsibleDepartment?.name ?? null, at: proposal.submittedAt, dueDate: proposal.autoApproveAt,
       });
     }
     const severityRank: Record<Severity, number> = { critical: 0, warning: 1, info: 2 };
@@ -290,7 +317,10 @@ export class IocController {
       where: snap.departmentId ? { departmentId: snap.departmentId } : {},
       orderBy: { createdAt: 'desc' },
       take: 25,
-      include: { target: { select: { id: true, code: true, title: true } }, candidate: { select: { id: true, name: true } } },
+      include: {
+        target: { select: { id: true, code: true, title: true, dueDate: true, lastReportedAt: true } },
+        candidate: { select: { id: true, name: true, autoApproveAt: true } },
+      },
     });
     const lastReport = evaluated.reduce<Date | null>((latest, item) => {
       const value = item.target.lastReportedAt;

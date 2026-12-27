@@ -29,3 +29,11 @@ qa-artifacts/
 
 # Bản chép lời ghi âm khách hàng (có tên cán bộ thật)
 /docs/requirements/raw/
+
+# Python (services/ocr)
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dữ liệu huấn luyện xuất từ văn bản thật đã duyệt (scripts/export-training-data.ts)
+/training/real-*/

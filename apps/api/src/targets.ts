@@ -244,7 +244,7 @@ export class TargetsController {
 
         const evaluation = isPublic
           ? evaluateTarget({
-              targetValue: target.targetValue,
+              targetValue: target.targetValue, targetText: target.targetText,
               currentValue: target.currentValue,
               direction: target.direction,
               dueDate: target.dueDate,
@@ -400,7 +400,7 @@ export class TargetsController {
     const evaluated = targets.map(({ _count, ...target }) => ({
       ...target,
       ...evaluateTarget({
-        targetValue: target.targetValue,
+        targetValue: target.targetValue, targetText: target.targetText,
         currentValue: target.currentValue,
         direction: target.direction,
         dueDate: target.dueDate,
@@ -452,7 +452,7 @@ export class TargetsController {
       currentPeriodLabel: keptPeriod(update),
       evidenceCount: _count.evidences,
       autoApproveAt: autoDays > 0 ? new Date(update.createdAt.getTime() + autoDays * 86_400_000) : null,
-      canReview: update.userId !== actor.id,
+      canReview: update.userId !== actor.id && actor.role !== Role.ADMIN,
     }));
   }
 
@@ -618,7 +618,7 @@ export class TargetsController {
       throw new BadRequestException('Hạn hoàn thành phải thuộc cùng năm kế hoạch');
     }
     const evaluation = evaluateTarget({
-      targetValue,
+      targetValue, targetText: target.targetText,
       currentValue: target.currentValue,
       direction,
       dueDate,
@@ -838,7 +838,7 @@ export class TargetsController {
 
   @Post(':id/progress')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.MANAGER, Role.STAFF)
+  @Roles(Role.MANAGER, Role.STAFF)
   async progress(@Param('id') id: string, @Body() dto: ProgressDto, @Req() req: any) {
     const actor = getActor(req);
     assertCanEnterProgress(actor);
@@ -956,7 +956,7 @@ export class TargetsController {
           throw new ConflictException('Dữ liệu chỉ tiêu vừa thay đổi. Vui lòng tải lại trước khi báo cáo.');
         }
         const evaluation = evaluateTarget({
-          targetValue: currentTarget.targetValue,
+          targetValue: currentTarget.targetValue, targetText: currentTarget.targetText,
           currentValue: dto.value,
           direction: currentTarget.direction,
           dueDate: currentTarget.dueDate,
@@ -1025,7 +1025,7 @@ export class TargetsController {
 
   @Patch('updates/:updateId/review')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER)
+  @Roles(Role.LEADER, Role.MANAGER)
   async review(@Req() req: any, @Param('updateId') updateId: string, @Body() dto: ReviewDto) {
     const actor = getActor(req);
     const departmentId = resolveDepartmentScope(actor);
@@ -1088,7 +1088,7 @@ export class TargetsController {
       throw new ConflictException('Chỉ tiêu đã có số liệu mới. Hãy đối chiếu và yêu cầu người gửi báo cáo lại.');
     }
     const evaluation = evaluateTarget({
-      targetValue: update.target.targetValue,
+      targetValue: update.target.targetValue, targetText: update.target.targetText,
       currentValue: update.value,
       direction: update.target.direction,
       dueDate: update.target.dueDate,

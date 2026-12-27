@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/app/session';
-import { TitleCell } from '@/components/Data';
+import { serialColumn, TitleCell, useTablePagination } from '@/components/Data';
 import { FilterBar, Page } from '@/components/Page';
 import { ReasonModal } from '@/components/ReasonModal';
 import { LoadError } from '@/components/States';
@@ -14,9 +14,10 @@ import { KindTag } from '@/components/Tags';
 import { invalidate, useAction, useApi } from '@/hooks/useApi';
 import { departmentOptions, frameworkOptions, useDepartments, useFrameworks } from '@/hooks/useRefs';
 import { ApiError, http, query } from '@/lib/api';
-import { currentYear, date, dateTime, fromNow, msUntil, num, pct, until } from '@/lib/format';
+import { candidatePlan, currentYear, date, dateTime, fromNow, msUntil, num, pct, until } from '@/lib/format';
 import { frequencyLabel } from '@/lib/periods';
 import { can, isGlobal, WORKING } from '@/lib/roles';
+import { CATEGORY_OPTIONS } from '@/lib/categories';
 import type { FrameworkKind, Frequency, IssuingLevel, Proposal as BaseProposal } from '@/types/domain';
 import { DIRECTION_OPTIONS, FREQUENCY_OPTIONS, KIND_OPTIONS } from '../targets/TargetForm';
 
@@ -44,15 +45,10 @@ function compareStatus(a: Proposal, b: Proposal) {
     || b.createdAt.localeCompare(a.createdAt);
 }
 
-function targetOf(item: Proposal) {
-  if (item.targetText) return item.targetText;
-  if (item.targetValue !== null && item.targetValue !== undefined) return `${num(item.targetValue)}${item.unit ? ` ${item.unit}` : ''}`;
-  return '—';
-}
-
 type FormValues = {
   name: string;
   description?: string;
+  category?: string | null;
   targetKind: FrameworkKind;
   frameworkId?: string;
   unit?: string;
@@ -69,7 +65,7 @@ type FormValues = {
   sourceQuote?: string;
 };
 
-export function ProposalForm({ open, item, onClose }: { open: boolean; item?: Proposal | null; onClose: () => void }) {
+export function ProposalForm({ open, item, onClose, sourceId }: { open: boolean; sourceId?: string; item?: Proposal | null; onClose: () => void }) {
   const user = useMe();
   const client = useQueryClient();
   const [form] = Form.useForm<FormValues>();
@@ -101,7 +97,9 @@ export function ProposalForm({ open, item, onClose }: { open: boolean; item?: Pr
     if (item) {
       form.setFieldsValue({
         name: item.name,
+        sourceQuote: item.sourceQuote,
         description: item.description ?? '',
+        category: item.category ?? undefined,
         targetKind: item.targetKind ?? 'PLAN',
         frameworkId: item.frameworkId ?? undefined,
         unit: item.unit ?? '',
@@ -149,7 +147,7 @@ export function ProposalForm({ open, item, onClose }: { open: boolean; item?: Pr
         legalBasis: values.legalBasis?.trim() || undefined,
       };
       if (item) {
-        const saved = await http.patch<Pick<Proposal, 'version' | 'status'>>(`/candidates/${item.id}`, { ...body, expectedVersion: version.current ?? item.version });
+        const saved = await http.patch<Pick<Proposal, 'version' | 'status'>>(`/candidates/${item.id}`, { ...body, ...(item.document?.verificationRequired ? { sourceQuote: values.sourceQuote?.trim() || undefined } : {}), category: values.category || null, expectedVersion: version.current ?? item.version });
         version.current = saved.version;
         try {
           if (submit && saved.status === 'PROPOSED') {
@@ -160,7 +158,7 @@ export function ProposalForm({ open, item, onClose }: { open: boolean; item?: Pr
         }
         return;
       }
-      await http.post('/candidates', { ...body, sourceQuote: values.sourceQuote?.trim() || undefined, submit });
+      await http.post('/candidates', { ...body, documentId: sourceId, sourceQuote: values.sourceQuote?.trim() || undefined, submit });
     },
     {
       success: () => (submitMode ? 'Đã trình đề xuất' : 'Đã lưu đề xuất'),
@@ -169,7 +167,7 @@ export function ProposalForm({ open, item, onClose }: { open: boolean; item?: Pr
     },
   );
 
-  const canSubmit = !item || item.status === 'PROPOSED';
+  const canSubmit = !sourceId && !item?.document?.verificationRequired && (!item || item.status === 'PROPOSED');
 
   return (
     <Modal
@@ -224,6 +222,11 @@ export function ProposalForm({ open, item, onClose }: { open: boolean; item?: Pr
         <Form.Item name="frameworkId" label="Bộ chỉ tiêu">
           <Select allowClear options={frameworkOptions(frameworks.data)} showSearch={{ optionFilterProp: 'label' }} />
         </Form.Item>
+        {item && (
+          <Form.Item name="category" label="Lĩnh vực" className="span-2" extra="Dùng để gom chỉ tiêu trên dashboard; hệ thống tự gợi ý theo đề mục của văn bản.">
+            <Select allowClear options={CATEGORY_OPTIONS} placeholder="Chọn lĩnh vực" />
+          </Form.Item>
+        )}
         <Form.Item name="targetValue" label="Giá trị mục tiêu" hidden={isTask} rules={[requiredForSubmit, { type: 'number', min: 0 }]}>
           <InputNumber min={0} style={{ width: '100%' }} decimalSeparator="," />
         </Form.Item>
@@ -257,7 +260,7 @@ export function ProposalForm({ open, item, onClose }: { open: boolean; item?: Pr
         <Form.Item name="legalBasis" label="Căn cứ" className="span-2">
           <Input maxLength={200} />
         </Form.Item>
-        {!item && (
+        {(!item || item.document?.verificationRequired) && (
           <Form.Item name="sourceQuote" label="Trích dẫn nguồn" className="span-2">
             <Input.TextArea autoSize={{ minRows: 2, maxRows: 5 }} maxLength={2000} />
           </Form.Item>
@@ -314,7 +317,7 @@ function ProposalDrawer({ item, onClose, onEdit, onApprove, onReject }: { item: 
     refresh: ['/candidates', '/my-work'],
   });
   if (!item) return null;
-  const canReject = item.canDecide || (user.role === 'CLERK' && item.origin === 'AI' && item.status === 'PROPOSED');
+  const canReject = item.canDecide || (user.role === 'CLERK' && !item.verificationSheetId && (item.origin === 'AI' || item.document?.verificationRequired) && item.status === 'PROPOSED');
   const actions = item.canEdit || item.canDecide || canReject;
   return (
     <Drawer
@@ -330,7 +333,7 @@ function ProposalDrawer({ item, onClose, onEdit, onApprove, onReject }: { item: 
                 Sửa
               </Button>
             )}
-            {item.canEdit && item.status === 'PROPOSED' && (
+            {item.canEdit && !item.document?.verificationRequired && item.status === 'PROPOSED' && (
               <Button icon={<SendOutlined />} loading={submit.isPending} onClick={() => submit.mutate(item, { onError: error => {
                 if (error instanceof ApiError && error.status === 400 && item.canEdit) onEdit();
               } })}>
@@ -377,7 +380,7 @@ function ProposalDrawer({ item, onClose, onEdit, onApprove, onReject }: { item: 
           column={1}
           bordered
           items={[
-            { label: 'Mục tiêu', children: targetOf(item) },
+            { label: 'Mục tiêu', children: candidatePlan(item) },
             { label: 'Năm', children: item.targetYear ?? '—' },
             { label: 'Kỳ báo cáo', children: item.frequency ? frequencyLabel[item.frequency] : '—' },
             { label: 'Hạn', children: item.deadline ? date(item.deadline) : '—' },
@@ -454,13 +457,16 @@ export default function Proposals() {
     return result;
   }, [list.data]);
 
+  const pg = useTablePagination(20);
   const rows = useMemo(() => {
     const needle = text.trim().toLocaleLowerCase('vi');
-    return (list.data ?? []).filter(item => {
-      if (status === 'OPEN' && item.status !== 'PROPOSED' && item.status !== 'SUBMITTED') return false;
-      if (status !== 'OPEN' && status !== 'ALL' && item.status !== status) return false;
-      return !needle || [item.name, item.document?.code, item.document?.docNumber, item.document?.title, item.legalBasis, item.description, item.responsibleDepartment?.name ?? item.responsibleDepartmentName, item.proposedByName].filter(Boolean).join(' ').toLocaleLowerCase('vi').includes(needle);
-    });
+    return (list.data ?? [])
+      .filter(item => {
+        if (status === 'OPEN' && item.status !== 'PROPOSED' && item.status !== 'SUBMITTED') return false;
+        if (status !== 'OPEN' && status !== 'ALL' && item.status !== status) return false;
+        return !needle || [item.name, item.document?.code, item.document?.docNumber, item.document?.title, item.legalBasis, item.description, item.responsibleDepartment?.name ?? item.responsibleDepartmentName, item.proposedByName].filter(Boolean).join(' ').toLocaleLowerCase('vi').includes(needle);
+      })
+      .sort(compareStatus);
   }, [list.data, status, text]);
 
   const selected = (list.data ?? []).find(item => item.id === selectedId) ?? null;
@@ -533,14 +539,14 @@ export default function Proposals() {
             loading={list.isLoading}
             dataSource={rows}
             scroll={{ x: 1130 }}
-            pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal: total => `${num(total)} đề xuất` }}
+            pagination={{ current: pg.page, pageSize: pg.pageSize, onChange: pg.onChange, showSizeChanger: true, showTotal: total => `${num(total)} đề xuất` }}
             onRow={item => ({ onClick: () => update({ id: item.id }), className: 'link-row' })}
             locale={{ emptyText: 'Không có đề xuất' }}
             columns={[
+              serialColumn<Proposal>(pg.page, pg.pageSize),
               {
                 title: 'Đề xuất',
                 key: 'name',
-                sorter: (a, b) => a.name.localeCompare(b.name, 'vi'),
                 render: (_, item) => (
                   <TitleCell
                     title={
@@ -559,7 +565,6 @@ export default function Proposals() {
               {
                 title: 'Nguồn',
                 key: 'origin',
-                sorter: (a, b) => (a.origin === 'AI' ? 'AI' : a.proposedByName ?? 'Cán bộ').localeCompare(b.origin === 'AI' ? 'AI' : b.proposedByName ?? 'Cán bộ', 'vi'),
                 width: 170,
                 render: (_, item) =>
                   item.origin === 'AI' ? (
@@ -572,13 +577,11 @@ export default function Proposals() {
                     <span className="secondary">{item.proposedByName ?? 'Cán bộ'}</span>
                   ),
               },
-              { title: 'Mục tiêu', key: 'target', width: 170, align: 'right', sorter: (a, b) => !a.targetText && !b.targetText ? (a.targetValue ?? -1) - (b.targetValue ?? -1) : targetOf(a).localeCompare(targetOf(b), 'vi'), sortDirections: ['descend', 'ascend'], render: (_, item) => <span className="num">{targetOf(item)}</span> },
-              { title: 'Phòng chủ trì', key: 'dept', width: 200, sorter: (a, b) => (a.responsibleDepartment?.name ?? a.responsibleDepartmentName ?? '').localeCompare(b.responsibleDepartment?.name ?? b.responsibleDepartmentName ?? '', 'vi'), render: (_, item) => item.responsibleDepartment?.name ?? item.responsibleDepartmentName ?? <span className="muted">—</span> },
+              { title: 'Mục tiêu', key: 'target', width: 170, align: 'right', render: (_, item) => <span className="num">{candidatePlan(item)}</span> },
+              { title: 'Phòng chủ trì', key: 'dept', width: 200, render: (_, item) => item.responsibleDepartment?.name ?? item.responsibleDepartmentName ?? <span className="muted">—</span> },
               {
                 title: 'Trạng thái',
                 key: 'status',
-                sorter: compareStatus,
-                defaultSortOrder: 'ascend',
                 width: 170,
                 render: (_, item) => (
                   <Flex vertical gap={2} align="flex-start">
@@ -589,7 +592,7 @@ export default function Proposals() {
                   </Flex>
                 ),
               },
-              { title: 'Tạo', dataIndex: 'createdAt', width: 120, sorter: (a, b) => a.createdAt.localeCompare(b.createdAt), render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
+              { title: 'Tạo', dataIndex: 'createdAt', width: 120, render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
             ]}
           />
         )}

@@ -95,6 +95,7 @@ export class AccountabilityWorker implements OnApplicationBootstrap, OnModuleDes
       await this.remindProposalsDueSoon(now, result);
     }
     await this.remindMissingReports(now, result);
+    result.reminders += await remindVerificationDeadlines(this.prisma, now);
     const taskReminders = await remindTaskDeadlines(this.prisma, setting, now);
     result.reminders += taskReminders.reminders;
     result.escalations += taskReminders.escalations;
@@ -142,7 +143,7 @@ export class AccountabilityWorker implements OnApplicationBootstrap, OnModuleDes
         continue;
       }
       const evaluation = evaluateTarget({
-        targetValue: target.targetValue, currentValue: update.value, direction: target.direction, dueDate: target.dueDate,
+        targetValue: target.targetValue, targetText: target.targetText, currentValue: update.value, direction: target.direction, dueDate: target.dueDate,
         riskThreshold: threshold, hasReport: true, kind: target.kind, now,
       });
       try {
@@ -199,7 +200,7 @@ export class AccountabilityWorker implements OnApplicationBootstrap, OnModuleDes
 
   private async autoApproveProposals(now: Date, result: AccountabilityRunResult) {
     const due = await this.prisma.indicatorCandidate.findMany({
-      where: { status: CandidateStatus.SUBMITTED, autoApproveAt: { lte: now } },
+      where: { status: CandidateStatus.SUBMITTED, verificationSheetId: null, autoApproveAt: { lte: now } },
       select: { id: true, name: true, responsibleDepartmentId: true },
       take: BATCH,
     });
@@ -233,7 +234,7 @@ export class AccountabilityWorker implements OnApplicationBootstrap, OnModuleDes
 
   private async remindProposalsDueSoon(now: Date, result: AccountabilityRunResult) {
     const soon = await this.prisma.indicatorCandidate.findMany({
-      where: { status: CandidateStatus.SUBMITTED, autoApproveAt: { gt: now, lte: new Date(now.getTime() + DAY) } },
+      where: { status: CandidateStatus.SUBMITTED, verificationSheetId: null, autoApproveAt: { gt: now, lte: new Date(now.getTime() + DAY) } },
       select: { id: true, name: true, responsibleDepartmentId: true, autoApproveAt: true },
       take: BATCH,
     });
@@ -356,4 +357,28 @@ export class AccountabilityWorker implements OnApplicationBootstrap, OnModuleDes
       if (sent) result.escalations += 1;
     }
   }
+}
+
+// Một lần sắp đến hạn và một lần quá hạn cho từng lượt phân công/kiểm tra lại.
+export async function remindVerificationDeadlines(prisma: PrismaService, now: Date) {
+  const pending = await prisma.verificationSheet.findMany({
+    where: { stage: 'CHECKING', dueAt: { lte: new Date(now.getTime() + DAY) }, assigneeId: { not: null } },
+    select: { id: true, version: true, departmentId: true, assigneeId: true, dueAt: true,
+      documentId: true, document: { select: { code: true } }, revision: true },
+  });
+  let sent = 0;
+  for (const sheet of pending) {
+    const late = sheet.dueAt! <= now;
+    const recipients = [sheet.assigneeId];
+    if (late) recipients.push(...await departmentManagerIds(prisma, sheet.departmentId));
+    const kind = late ? 'VERIFICATION_OVERDUE' : 'VERIFICATION_DUE';
+    sent += await notifyUsers(prisma, recipients, {
+      kind, entityType: 'VerificationSheet', entityId: sheet.id,
+      title: sheet.document.code + (late ? ' · Quá hạn đối chiếu' : ' · Còn tối đa 24 giờ đối chiếu'),
+      body: 'Bản ' + sheet.revision + ' · Hạn ' + sheet.dueAt!.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+      link: '/admin/documents/' + sheet.documentId + '?sheet=' + sheet.id,
+      dedupeKey: kind + ':' + sheet.id + ':' + sheet.version,
+    });
+  }
+  return sent;
 }

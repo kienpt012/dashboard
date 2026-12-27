@@ -29,6 +29,7 @@ import { SettingsController } from './settings';
 import { ExportsController } from './exports';
 import { requireJwtSecret } from './environment';
 import { FeedbackController, PublicFeedbackController } from './feedback';
+import { FeedbackAi } from './feedback-ai';
 import { AuditLogsController } from './audit-logs';
 import { RateLimitService } from './rate-limit';
 import { HealthController } from './health';
@@ -36,8 +37,11 @@ import { FeedbackMailOutboxWorker, MailService } from './mail';
 import { SmsService } from './sms';
 import { PasswordResetDeliveryRegistry } from './password-reset-delivery';
 import { DocumentsController } from './documents';
+import { VerificationController } from './verification';
+import { CandidateSheetController } from './candidate-sheet';
 import { CandidatesController } from './candidates';
 import { CopilotController } from './copilot';
+import { ChatbotProxyController } from './chatbot-proxy';
 import { ExtractionWorker } from './extraction-worker';
 import { OllamaService } from './ollama';
 import { LocalityController } from './locality';
@@ -105,7 +109,10 @@ import {
     AuditLogsController,
     DocumentsController,
     CandidatesController,
+    CandidateSheetController,
+    VerificationController,
     CopilotController,
+    ChatbotProxyController,
     PublicDashboardAdminController,
     LocalityController,
     SetupController,
@@ -127,6 +134,7 @@ import {
     ForecastController,
   ],
   providers: [
+    FeedbackAi,
     { provide: APP_INTERCEPTOR, useClass: DocRefInterceptor },
     PasswordResetDeliveryRegistry,
     PrismaService,

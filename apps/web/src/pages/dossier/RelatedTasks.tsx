@@ -1,5 +1,6 @@
 import { Card, Space, Table, Tag } from 'antd';
 import { Link } from 'react-router-dom';
+import { serialColumn } from '@/components/Data';
 import { LoadError } from '@/components/States';
 import { DeptTag } from '@/components/Tags';
 import { useApi } from '@/hooks/useApi';
@@ -35,6 +36,7 @@ export function RelatedTasks() {
           dataSource={query.data?.items}
           scroll={{ x: 700 }}
           columns={[
+            serialColumn<RelatedTask>(),
             { title: 'Nội dung', key: 'title', render: (_, task) => <Space orientation="vertical" size={2}><Link to={`/admin/targets/${task.id}`}>{task.title}</Link>{task.framework && <Link to={`/admin/van-ban-chi-dao/${task.framework.id}`}>{task.framework.docNumber || task.framework.name}</Link>}</Space> },
             { title: 'Phòng chủ trì', key: 'department', width: 200, render: (_, task) => <DeptTag name={task.department.name} color={task.department.color} /> },
             { title: 'Hạn hoàn thành', dataIndex: 'dueDate', width: 130, render: date },

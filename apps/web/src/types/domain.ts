@@ -8,24 +8,10 @@ export type Frequency='MONTHLY'|'QUARTERLY'|'SEMIANNUAL'|'YEARLY';
 export type DirectiveKind='KE_HOACH'|'CHUONG_TRINH'|'THONG_BAO_KET_LUAN'|'CONG_VAN'|'QUYET_DINH'|'NGHI_QUYET'|'CHI_THI'|'BAO_CAO'|'KHAC';
 export type EvaluationResult='EXCEEDED'|'ACHIEVED'|'PARTIAL'|'NOT_ACHIEVED';
 
-export const frameworkKindLabels:Record<FrameworkKind,string>={
-  PLAN:'Kế hoạch – thực hiện',
-  SCORE:'Chấm điểm',
-  TASK:'Nhiệm vụ',
-  STAT:'Thống kê',
-};
-
 export const issuingLevelLabels:Record<IssuingLevel,string>={
   CENTRAL:'Trung ương giao',
   PROVINCE:'Tỉnh/Thành phố giao',
   LOCAL:'Phường giao',
-};
-
-export const frequencyLabels:Record<Frequency,string>={
-  MONTHLY:'Hằng tháng',
-  QUARTERLY:'Hằng quý',
-  SEMIANNUAL:'6 tháng',
-  YEARLY:'Hằng năm',
 };
 
 export const directiveKindLabels:Record<DirectiveKind,string>={
@@ -38,13 +24,6 @@ export const directiveKindLabels:Record<DirectiveKind,string>={
   CHI_THI:'Chỉ thị',
   BAO_CAO:'Báo cáo',
   KHAC:'Văn bản khác',
-};
-
-export const evaluationLabels:Record<EvaluationResult,{label:string;tone:'ok'|'info'|'warn'|'bad'}>={
-  EXCEEDED:{label:'Vượt',tone:'ok'},
-  ACHIEVED:{label:'Đạt',tone:'info'},
-  PARTIAL:{label:'Đạt một phần',tone:'warn'},
-  NOT_ACHIEVED:{label:'Không đạt',tone:'bad'},
 };
 
 export type FrameworkSummary={
@@ -131,11 +110,14 @@ export type AlertItem={
   severity:'critical'|'warning'|'info';
   kind:string;
   title:string;
+  subject?:string;
+  statusText?:string;
   detail:string;
   targetId?:string;
   candidateId?:string;
   departmentName?:string|null;
   at?:string|null;
+  dueDate?:string|null;
 };
 
 export type OverviewDepartment={
@@ -170,8 +152,8 @@ export type WorkEventItem={
   actorName:string;
   note?:string|null;
   createdAt:string;
-  target?:{id:string;code:string;title:string}|null;
-  candidate?:{id:string;name:string}|null;
+  target?:{id:string;code:string;title:string;dueDate?:string|null;lastReportedAt?:string|null}|null;
+  candidate?:{id:string;name:string;autoApproveAt?:string|null}|null;
 };
 
 export type Overview={
@@ -490,11 +472,13 @@ export type ConnectorListItem={
 };
 
 export type Proposal={
+  verificationSheetId?:string|null;
   id:string;
   name:string;
   status:'PROPOSED'|'SUBMITTED'|'APPROVED'|'REJECTED';
   origin:'AI'|'HUMAN';
   description?:string|null;
+  category?:string|null;
   unit?:string|null;
   targetValue?:number|null;
   targetText?:string|null;
@@ -510,7 +494,7 @@ export type Proposal={
   legalBasis?:string|null;
   sourceQuote?:string;
   confidence:number;
-  document?:{id:string;code:string;title:string;docNumber?:string|null}|null;
+  document?:{id:string;code:string;title:string;docNumber?:string|null;verificationRequired?:boolean}|null;
   proposedByName?:string|null;
   submittedAt?:string|null;
   autoApproveAt?:string|null;

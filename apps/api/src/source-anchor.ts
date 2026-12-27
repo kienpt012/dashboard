@@ -1,3 +1,5 @@
+import { locateGridRow } from './pdf-grid';
+import { visibleDocuments } from './verification-access';
 import {
   BadRequestException,
   Body,
@@ -25,13 +27,13 @@ import { openPdf } from './document-processing';
 import { loadLocality } from './locality';
 import { PrismaService } from './prisma.service';
 import { pdfPageSpans } from './source-layout';
-import { candidatePages, locateText, textLayoutPage, type LayoutPage, type LayoutSpan, type SourceBox } from './source-locator';
+import { candidatePages, unitSection, locateText, textLayoutPage, type LayoutPage, type LayoutSpan, type SourceBox } from './source-locator';
 
 // Định vị nguồn: chỉ tiêu nằm ở trang nào, dòng nào của văn bản giao — hệ thống tự tìm cho mọi văn bản (PDF có lớp
 // chữ, PDF scan/ảnh qua OCR, DOCX/XLSX theo trang chữ), lưu lại để lần sau mở ngay, và cho người dùng chỉnh tay khi
 // tự định vị sai. Đổi tên chỉ tiêu, đổi văn bản hay nâng cách định vị (LOCATOR_VERSION) thì tự định vị lại.
 
-const LOCATOR_VERSION = 5;
+const LOCATOR_VERSION = 6;
 
 const Trim = () => Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value));
 
@@ -133,6 +135,17 @@ export class SourceLocatorService {
       orderBy: { pageNumber: 'asc' },
     });
     if (!pages.length) return null;
+    if (options.hintPages?.length) {
+      const section = options.scope ? unitSection(pages.map(p => textLayoutPage(p.pageNumber, p.text)), options.scope) : null;
+      const hints = options.hintPages.filter(n => !section?.multiUnit || section.pages.includes(n));
+      const tables = await this.prisma.documentPage.findMany({
+        where: { documentId, pageNumber: { in: hints } }, select: { pageNumber: true, elements: true },
+      });
+      for (const page of tables) {
+        const row = locateGridRow(page.elements, query);
+        if (row) return { ...row, pageNumber: page.pageNumber };
+      }
+    }
     const attempt = async (hintPages?: number[]) => {
       const pick = candidatePages(pages, query, { scope: options.scope, hintPages });
       if (!pick.pages.length) return null;
@@ -334,8 +347,8 @@ export class SourceAnchorController {
   /** Bố cục chữ một trang (khung từng dòng) — giao diện dùng để người dùng chọn dòng khi chỉnh vị trí nguồn. */
   @Get('documents/:id/pages/:page/layout')
   async layout(@Req() req: any, @Param('id') id: string, @Param('page', ParseIntPipe) pageNumber: number) {
-    getActor(req);
-    const exists = await this.prisma.documentPage.findUnique({ where: { documentId_pageNumber: { documentId: id, pageNumber } }, select: { ocrUsed: true } });
+    const actor = getActor(req);
+    const exists = await this.prisma.documentPage.findUnique({ where: { document: visibleDocuments(actor), documentId_pageNumber: { documentId: id, pageNumber } }, select: { ocrUsed: true } });
     if (!exists) throw new NotFoundException('Không có trang này trong văn bản');
     const { pages } = await this.locator.layoutPages(id, [pageNumber]);
     return { pageNumber, ocrUsed: exists.ocrUsed, spans: pages[0]?.spans ?? [] };
@@ -344,8 +357,8 @@ export class SourceAnchorController {
   /** Tìm một câu bất kỳ trong văn bản (đề xuất trích xuất, trích dẫn) — trả về trang và khung để tô sáng. */
   @Post('documents/:id/locate')
   async locate(@Req() req: any, @Param('id') id: string, @Body() dto: LocateDto, @Query('scope') scopeQuery?: string) {
-    getActor(req);
-    const document = await this.prisma.sourceDocument.findUnique({ where: { id }, select: { id: true, status: true } });
+    const actor = getActor(req);
+    const document = await this.prisma.sourceDocument.findUnique({ where: { id, AND: visibleDocuments(actor) }, select: { id: true, status: true } });
     if (!document) throw new NotFoundException('Không tìm thấy tài liệu');
     if (document.status !== DocumentStatus.PROCESSED) return { location: null };
     const location = await this.locator.locate(id, dto.text, { hintPages: dto.pageNumber ? [dto.pageNumber] : undefined, scope: dto.scope ?? scopeQuery });
