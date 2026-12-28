@@ -11,6 +11,7 @@ import { docRefText, DOC_REF_INCLUDE } from './doc-ref';
 import { PrismaService } from './prisma.service';
 import { brandName, loadLocality } from './locality';
 import { buildSummaryWorkbook, summaryRows } from './summary-report';
+import { buildSummaryWord } from './summary-word';
 
 const STATUS_LABELS: Record<TargetStatus, string> = {
   NOT_STARTED: 'Chưa bắt đầu',
@@ -312,7 +313,7 @@ export class ExportsController {
   }
 
   /** Báo cáo tổng kết theo mẫu Phụ lục 1. `period`: "2026" (năm), "2026-Q3" (quý), "2026-M09" (tháng), "2026-H1". */
-  @Get('summary-report.xlsx')
+  @Get(['summary-report.xlsx', 'summary-report.docx'])
   async summaryReport(
     @Req() req: any,
     @Res() res: Response,
@@ -339,14 +340,23 @@ export class ExportsController {
     });
     const locality = await loadLocality(this.prisma);
     const rows = summaryRows(targets, updates, periodKey);
-    const workbook = buildSummaryWorkbook({ rows, periodKey, agencyName: locality.agencyName, localityName: locality.name });
-    workbook.creator = brandName(locality);
+    const input = { rows, periodKey, agencyName: locality.agencyName, localityName: locality.name };
+    const word = /\.docx\/?$/i.test(req.path);
     await audit(this.prisma, actor, {
       action: 'EXPORT_SUMMARY_REPORT',
       entityType: 'REPORT_EXPORT',
       departmentId: departmentId ?? null,
-      metadata: { period: periodKey, label: periodLabel(periodKey), rowCount: rows.length },
+      metadata: { period: periodKey, label: periodLabel(periodKey), rowCount: rows.length, format: word ? 'docx' : 'xlsx' },
     });
+    if (word) {
+      const buffer = await buildSummaryWord(input);
+      res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      res.setHeader('Content-Disposition', `attachment; filename="Bao_cao_tong_ket_${filePart(periodKey)}.docx"`);
+      res.setHeader('Cache-Control', 'no-store');
+      return res.send(buffer);
+    }
+    const workbook = buildSummaryWorkbook(input);
+    workbook.creator = brandName(locality);
     return sendWorkbook(res, await workbook.xlsx.writeBuffer(), `Bao_cao_tong_ket_${filePart(periodKey)}.xlsx`);
   }
 }

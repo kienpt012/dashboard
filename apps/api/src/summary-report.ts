@@ -125,13 +125,45 @@ const BORDER: Partial<ExcelJS.Borders> = {
   top: { style: 'thin' }, bottom: { style: 'thin' }, left: { style: 'thin' }, right: { style: 'thin' },
 };
 
-export function buildSummaryWorkbook(input: {
+export interface SummaryInput {
   rows: SummaryRow[];
   periodKey: string;
   agencyName: string;
   localityName: string;
-}): ExcelJS.Workbook {
+}
+
+/** Dùng cùng tiêu đề, nhóm và thứ tự dòng cho phụ lục Excel và Word. */
+export function summaryLayout(input: SummaryInput) {
   const year = parsePeriodKey(input.periodKey)!.year;
+  const locality = input.localityName.trim();
+  // Hồ sơ địa phương có nơi ghi "Ủy ban nhân dân", có nơi ghi luôn "UBND Phường Lái Thiêu": bỏ phần tên địa phương để không lặp.
+  const agency = input.agencyName.replace(new RegExp(locality.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu'), '').trim() || input.agencyName.trim();
+  const agencyShort = /^(?:[uủ]y|uỷ) ban nhân dân$/iu.test(agency) ? 'UBND' : agency;
+  const lines: { group: boolean; cells: (string | number)[] }[] = [];
+  let stt = 0;
+  let groupIndex = 0;
+  let group: string | null = null;
+  for (const row of input.rows) {
+    if (row.group !== group) {
+      group = row.group;
+      // Chỉ tiêu không thuộc nhóm nào đứng liền dưới tiêu đề, không có dòng nhóm.
+      if (group) lines.push({ group: true, cells: [roman(++groupIndex), group.replace(/^(?:\d+|[IVX]+)[.)]\s+/, '').toUpperCase()] });
+    }
+    lines.push({ group: false, cells: [++stt, row.title, row.code, row.unit, row.local, row.upper, row.cumulative, row.note] });
+  }
+  return {
+    authority: /^ubnd$/iu.test(agency) ? 'ỦY BAN NHÂN DÂN' : agency.toUpperCase(),
+    localityTitle: locality.toUpperCase(),
+    country: 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',
+    motto: 'Độc lập - Tự do - Hạnh phúc',
+    annex: 'PHỤ LỤC 1',
+    title: `KẾT QUẢ THỰC HIỆN CÁC CHỈ TIÊU CHỦ YẾU ${periodLabel(input.periodKey).toUpperCase()}`,
+    attached: `(Kèm theo Báo cáo số      /BC-UBND ngày    tháng    năm ${year} của ${agencyShort} ${locality.charAt(0).toLowerCase()}${locality.slice(1)})`,
+    headers: HEADERS, lines,
+  };
+}
+
+export function buildSummaryWorkbook(input: SummaryInput): ExcelJS.Workbook {
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet(SUMMARY_SHEET_NAME, {
     pageSetup: {
@@ -150,17 +182,14 @@ export function buildSummaryWorkbook(input: {
     cell.font = { name: FONT, size: 12, ...font };
     cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
   };
-  const locality = input.localityName.trim();
-  // Hồ sơ địa phương có nơi ghi "Ủy ban nhân dân", có nơi ghi luôn "UBND Phường Lái Thiêu": bỏ phần tên địa phương để không lặp.
-  const agency = input.agencyName.replace(new RegExp(locality.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu'), '').trim() || input.agencyName.trim();
-  const agencyShort = /^(?:[uủ]y|uỷ) ban nhân dân$/iu.test(agency) ? 'UBND' : agency;
-  line(1, 'A:C', /^ubnd$/iu.test(agency) ? 'ỦY BAN NHÂN DÂN' : agency.toUpperCase(), { bold: true });
-  line(2, 'A:C', locality.toUpperCase(), { bold: true });
-  line(1, 'E:H', 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { bold: true });
-  line(2, 'E:H', 'Độc lập - Tự do - Hạnh phúc', { bold: true, size: 13 });
-  line(4, 'A:H', 'PHỤ LỤC 1', { bold: true, size: 14 });
-  line(5, 'A:H', `KẾT QUẢ THỰC HIỆN CÁC CHỈ TIÊU CHỦ YẾU ${periodLabel(input.periodKey).toUpperCase()}`, { bold: true, size: 13 });
-  line(6, 'A:H', `(Kèm theo Báo cáo số      /BC-UBND ngày    tháng    năm ${year} của ${agencyShort} ${locality.charAt(0).toLowerCase()}${locality.slice(1)})`, { italic: true, size: 13 });
+  const layout = summaryLayout(input);
+  line(1, 'A:C', layout.authority, { bold: true });
+  line(2, 'A:C', layout.localityTitle, { bold: true });
+  line(1, 'E:H', layout.country, { bold: true });
+  line(2, 'E:H', layout.motto, { bold: true, size: 13 });
+  line(4, 'A:H', layout.annex, { bold: true, size: 14 });
+  line(5, 'A:H', layout.title, { bold: true, size: 13 });
+  line(6, 'A:H', layout.attached, { italic: true, size: 13 });
 
   const style = (row: ExcelJS.Row, bold: boolean, centered: number[]) => {
     for (let column = 1; column <= HEADERS.length; column++) {
@@ -175,16 +204,8 @@ export function buildSummaryWorkbook(input: {
   head.height = 34;
   style(head, true, [1, 3, 4, 5, 6, 7]);
 
-  let stt = 0;
-  let groupIndex = 0;
-  let group: string | null = null;
-  for (const row of input.rows) {
-    if (row.group !== group) {
-      group = row.group;
-      // Chỉ tiêu không thuộc nhóm nào đứng liền dưới tiêu đề, không có dòng nhóm.
-      if (group) style(sheet.addRow([roman(++groupIndex), group.replace(/^(?:\d+|[IVX]+)[.)]\s+/, '').toUpperCase()]), true, [1]);
-    }
-    style(sheet.addRow([++stt, row.title, row.code, row.unit, row.local, row.upper, row.cumulative, row.note]), false, [1, 3, 4, 5, 6, 7]);
+  for (const row of layout.lines) {
+    style(sheet.addRow(row.cells), row.group, row.group ? [1] : [1, 3, 4, 5, 6, 7]);
   }
   return workbook;
 }

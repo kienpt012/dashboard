@@ -25,6 +25,7 @@
     "bcryptjs": "^3.0.2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.2",
+    "docx": "^9.5.1",
     "exceljs": "^4.4.0",
     "mammoth": "^1.12.0",
     "multer": "^2.0.2",

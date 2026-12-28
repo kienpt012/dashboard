@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { extractRawText } from 'mammoth';
+import { buildSummaryWord } from '../src/summary-word';
 import { FrameworkKind, IssuingLevel, TargetDirection } from '@prisma/client';
 import { buildSummaryWorkbook, summaryRows, SUMMARY_HEADER_ROW, SUMMARY_SHEET_NAME, type SummaryTarget, type SummaryUpdate } from '../src/summary-report';
 
@@ -14,6 +16,23 @@ function target(id: string, overrides: Partial<SummaryTarget> = {}): SummaryTarg
 function update(targetId: string, value: number, overrides: Partial<SummaryUpdate> = {}): SummaryUpdate {
   return { targetId, value, valueText: null, note: null, periodKey: null, createdAt: new Date('2026-03-10T00:00:00Z'), ...overrides };
 }
+
+test('Phụ lục Word giữ số liệu, tiêu đề, nhóm và ghi chú của bảng Excel', async () => {
+  const periodKey = '2026-Q2';
+  const rows = summaryRows(
+    [target('a', { title: 'Hồ sơ < 3 ngày & trả sớm' })],
+    [update('a', 93, { note: 'Đã kiểm tra' }), update('a', 99, { periodKey: '2026-M07' })],
+    periodKey,
+  );
+  const input = { rows, periodKey, agencyName: 'UBND', localityName: 'Phường Lái Thiêu' };
+  const sheet = buildSummaryWorkbook(input).worksheets[0];
+  const { value } = await extractRawText({ buffer: await buildSummaryWord(input) });
+  sheet.eachRow(row => row.eachCell(cell => {
+    if (!cell.isMerged || cell.master === cell) assert.ok(value.includes(cell.text), cell.address);
+  }));
+  assert.match(value, /93%/);
+  assert.doesNotMatch(value, /99%/);
+});
 
 test('Báo cáo tổng kết: gộp chỉ tiêu Đảng ủy và cấp trên theo mã số, lấy số luỹ kế đến hết kỳ', () => {
   const targets = [

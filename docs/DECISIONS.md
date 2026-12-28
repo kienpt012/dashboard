@@ -334,8 +334,9 @@ Các số D-043 đến D-047 dành cho phần trích xuất văn bản đang là
   dòng: cột Đảng ủy là chỉ tiêu cấp `LOCAL`, cột UBND TP là chỉ tiêu cấp trên giao, thiếu thì ghi "Không". Luỹ kế là
   lượt báo cáo đã duyệt mới nhất tính đến hết kỳ (báo cáo tháng/quý theo kỳ nó ghi, báo cáo năm theo ngày nhập). Ghi chú
   là ghi chú của lượt đó kèm "Đạt"/"Chưa đạt". Khổ A4 ngang, dòng tiêu đề lặp ở mỗi trang.
-- **Giới hạn**: mới có file Excel (Word chưa có); tên hai cột mức giao viết cứng theo mẫu; phần lời văn của báo cáo
-  không được sinh; số báo cáo và ngày ký để trống cho cán bộ điền.
+- **Bổ sung ngày 28/12**. Báo cáo tổng kết có thêm bản Word tại `GET /exports/summary-report.docx`.
+  Hai định dạng dùng chung phạm vi đọc, dữ liệu đã duyệt, cách chia nhóm và thứ tự dòng của Phụ lục 1.
+  Tên hai cột mức giao cố định theo mẫu. Cán bộ điền số báo cáo, ngày ký và soạn phần lời văn riêng.
 
 ## D-027 · 2026-11-12 · Bỏ dòng nhắc lại chỉ tiêu ở phần nhiệm vụ và bản ghi Qwen bịa từ câu bên cạnh
 
