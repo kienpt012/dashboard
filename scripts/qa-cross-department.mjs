@@ -59,7 +59,15 @@ export async function qaCrossDepartment({ prisma, actors, login, request, check 
     await request('/imports/targets/preview', { method: 'POST', token: tokens.leader, expected: [403] });
     await request('/imports/qa-missing/apply', { method: 'POST', token: tokens.leader, expected: [403] });
     check('LEADER bị chặn ghi nhận số liệu và cả hai đường nhập Excel', true);
-    await request(`/targets/${own.id}/progress`, { method: 'POST', token: tokens.admin, body: { value: 45, baseVersion: 1, periodKey: '2026-M10', note: 'Số liệu gốc kiểm thử' }, expected: [201] });
+    // Chỉ số đã duyệt mới được dùng làm mốc cho lần yêu cầu cập nhật lại.
+    async function reportAndApprove(body) {
+      const path = `/targets/${own.id}/progress`;
+      await request(path, { method: 'POST', token: tokens.admin, body, expected: [403] });
+      const { update } = (await request(path, { method: 'POST', token: tokens.staff, body, expected: [201] })).data;
+      check(`Báo cáo ${body.periodKey} phải chờ duyệt`, update.reviewStatus === 'PENDING');
+      await request(`/targets/updates/${update.id}/review`, { method: 'PATCH', token: tokens.manager, body: { decision: 'APPROVE' } });
+    }
+    await reportAndApprove({ value: 45, baseVersion: 1, periodKey: '2026-M10', note: 'Số liệu gốc kiểm thử' });
     const original = await prisma.progressUpdate.findFirstOrThrow({ where: { targetId: own.id, reviewStatus: 'APPROVED' } });
     await request(`/targets/${own.id}/updates/${original.id}/request-revision`, { method: 'POST', token: tokens.leader, body: { reason: 'Đối chiếu lại số liệu kỳ tháng 10' }, expected: [201] });
     const work = (await request('/my-work?year=2026', { token: tokens.staff })).data;
@@ -76,11 +84,11 @@ export async function qaCrossDepartment({ prisma, actors, login, request, check 
     const older = (await request('/targets/pending-updates', { token: tokens.manager })).data.find(item => item.targetId === own.id);
     check('Hàng chờ duyệt nêu kỳ đang giữ số hiện tại', older.currentPeriodLabel === 'Tháng 10/2026');
     await request(`/targets/updates/${older.id}/review`, { method: 'PATCH', token: tokens.manager, body: { decision: 'APPROVE' } });
-    await request(`/targets/${own.id}/progress`, { method: 'POST', token: tokens.admin, body: { value: 22, baseVersion: current.version + 1, periodKey: '2026-M08', note: 'Bổ sung số tháng 8' }, expected: [201] });
+    await reportAndApprove({ value: 22, baseVersion: current.version + 1, periodKey: '2026-M08', note: 'Bổ sung số tháng 8' });
     const kept = await prisma.target.findUniqueOrThrow({ where: { id: own.id }, include: { updates: { where: { reviewStatus: 'APPROVED' } } } });
     check('Duyệt hoặc ghi nhận số của kỳ trước không đổi số hiện tại', kept.currentValue === 48 && kept.version === current.version + 2 && kept.status === current.status && +kept.lastReportedAt === +current.lastReportedAt);
     check('Số của kỳ trước vẫn vào lịch sử', kept.updates.some(item => item.periodKey === '2026-M09' && item.value === 31) && kept.updates.some(item => item.periodKey === '2026-M08' && item.value === 22));
-    await request(`/targets/${own.id}/progress`, { method: 'POST', token: tokens.admin, body: { value: 57, baseVersion: kept.version, periodKey: '2026-M11', note: 'Số liệu tháng 11' }, expected: [201] });
+    await reportAndApprove({ value: 57, baseVersion: kept.version, periodKey: '2026-M11', note: 'Số liệu tháng 11' });
     check('Số của kỳ mới hơn đổi số hiện tại', (await prisma.target.findUniqueOrThrow({ where: { id: own.id } })).currentValue === 57);
   } finally {
     if (batch) await prisma.importBatch.deleteMany({ where: { id: batch.id } });
