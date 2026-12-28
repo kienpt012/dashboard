@@ -1224,10 +1224,11 @@ function Start-OllamaCore {
       $env:OLLAMA_KV_CACHE_TYPE = $oldCache
     }
 
-    $deadline = (Get-Date).AddSeconds(60)
+    # Lần khởi động nguội có thể mất hơn một phút để nhận thiết bị CUDA.
+    $deadline = (Get-Date).AddSeconds(120)
     while ((Get-Date) -lt $deadline -and -not (Test-IocEndpoint "$ollamaUrl/api/version")) { Start-Sleep -Seconds 2 }
     if (-not (Test-IocEndpoint "$ollamaUrl/api/version")) {
-      Write-Caution 'Ollama không phản hồi sau 60 giây. Tiếp tục mà không có AI.'
+      Write-Caution 'Ollama không phản hồi sau 120 giây. Tiếp tục mà không có AI.'
       $script:aiState = 'Ollama không khởi động được (trích xuất dùng bộ luật)'
       return
     }
