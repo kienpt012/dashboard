@@ -165,7 +165,7 @@ export default function BugReports() {
               { title: 'Mô tả', dataIndex: 'description', sorter: byText(item => item.description), render: value => <span className="clamp-2">{value}</span> },
               { title: 'Màn hình', dataIndex: 'screenCode', width: 128, sorter: byText(item => item.screenCode), render: (value, item) => <Tooltip title={item.url}>{value ?? '—'}</Tooltip> },
               { title: 'Người gửi', dataIndex: 'reporterName', width: 180, sorter: byText(item => item.reporterName) },
-              { title: 'Ảnh', dataIndex: 'hasScreenshot', width: 70, align: 'center', sorter: byNumber(item => Number(item.hasScreenshot)), sortDirections: NUMBER_FIRST, render: value => (value ? <PictureOutlined /> : null) },
+              { title: 'Ảnh', dataIndex: 'hasScreenshot', width: 84, align: 'center', sorter: byNumber(item => Number(item.hasScreenshot)), sortDirections: NUMBER_FIRST, render: value => (value ? <PictureOutlined /> : null) },
               { title: 'Trạng thái', dataIndex: 'status', width: 130, sorter: byRank(STATUS_RANK, item => item.status), render: (value: Status) => <Tag color={STATUS[value].color}>{STATUS[value].label}</Tag> },
               { title: 'Gửi lúc', dataIndex: 'createdAt', width: 130, sorter: byDate(item => item.createdAt), defaultSortOrder: 'descend', render: value => <Tooltip title={dateTime(value)}>{fromNow(value)}</Tooltip> },
             ]}
