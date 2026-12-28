@@ -5,6 +5,8 @@ dữ liệu nghiệp vụ hoặc do cán bộ báo cáo kèm minh chứng, gom t
 và mọi việc chờ đều có hạn, có người chịu trách nhiệm. Cài cho địa phương nào cũng được: tên đơn vị, cơ cấu tổ chức
 và bộ chỉ tiêu được chọn qua trình thiết lập, không viết cứng trong mã nguồn.
 
+**Nhánh `battle-wars`:** đọc [tài liệu bàn giao](docs/BAN_GIAO_BATTLE_WARS.md) trước khi chạy hoặc sửa.
+
 [Bảng kiểm chung trong 60 phút](docs/KIEM_TRA_CHUNG.md)
 
 ## Tính năng
