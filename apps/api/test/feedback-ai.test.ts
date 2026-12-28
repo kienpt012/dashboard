@@ -12,13 +12,13 @@ test('Cấp biên nhận trong lúc AI chờ, cán bộ xem được kết quả
   const response = new Promise<Response>(resolve => { finish = resolve; });
   const request = t.mock.method(globalThis, 'fetch', () => response);
   const ai = new FeedbackAi();
-  const record = { ...row, category: 'OTHER', code: 'PA-TEST', status: 'RECEIVED' };
+  const record = { ...row, category: 'ENVIRONMENT', code: 'PA-TEST', status: 'RECEIVED' };
   const db = {
     feedback: {
       findUnique: async () => null,
       findFirst: async () => record,
       create: async ({ data }: { data: { category: string } }) => {
-        assert.equal(data.category, 'OTHER');
+        assert.equal(data.category, 'ENVIRONMENT');
         return record;
       },
     },
@@ -27,7 +27,7 @@ test('Cấp biên nhận trong lúc AI chờ, cán bộ xem được kết quả
     $transaction: (fn: Function) => fn(db),
   } as unknown as PrismaService;
   const receipt = await new PublicFeedbackController(db, { consume() {} } as any, ai).create({
-    ...row, submitterName: 'Test', lookupSecret: 'sample-secret',
+    ...row, category: 'ENVIRONMENT', submitterName: 'Test', lookupSecret: 'sample-secret',
   } as any, {});
   assert.equal(receipt.code, 'PA-TEST');
   assert.equal(request.mock.callCount(), 1);
@@ -38,7 +38,7 @@ test('Cấp biên nhận trong lúc AI chờ, cán bộ xem được kết quả
   finish(Response.json({ linh_vuc: 'Môi trường', do_tin_cay: 0.81, nguon: 'llm' }));
   await settle();
   assert.equal((await admin.suggestion(req, row.id)).state, 'ready');
-  assert.equal(record.category, 'OTHER');
+  assert.equal(record.category, 'ENVIRONMENT');
   assert.equal(request.mock.callCount(), 1);
 });
 

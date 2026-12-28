@@ -222,7 +222,7 @@ export function ProposalForm({ open, item, onClose, sourceId }: { open: boolean;
         <Form.Item name="frameworkId" label="Bộ chỉ tiêu">
           <Select allowClear options={frameworkOptions(frameworks.data)} showSearch={{ optionFilterProp: 'label' }} />
         </Form.Item>
-        {item && (
+        {item?.document && (
           <Form.Item name="category" label="Lĩnh vực" className="span-2">
             <Select allowClear options={CATEGORY_OPTIONS} placeholder="Chọn lĩnh vực" />
           </Form.Item>

@@ -171,7 +171,6 @@ const ACTION: Record<string, string> = {
   DIRECTIVE_TASKS_PASTED: 'Dán danh sách nhiệm vụ',
   DIRECTIVE_TASK_UPDATED: 'Cập nhật nhiệm vụ',
   DIRECTIVE_UPDATED: 'Cập nhật văn bản chỉ đạo',
-  EXPORT_SUMMARY_REPORT: 'Xuất báo cáo tổng hợp',
   FORECAST_HISTORY_IMPORTED: 'Nạp số liệu lịch sử dự báo',
   FORECAST_TRAINED: 'Huấn luyện mô hình dự báo',
   REPORT_MIRRORED: 'Đồng bộ báo cáo sang chỉ tiêu liên kết',

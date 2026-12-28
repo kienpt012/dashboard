@@ -176,7 +176,6 @@ const BINDING_FIELDS = {
 
 export const PUBLIC_DASHBOARD_TEMPLATES = [
   { key: 'transparency', name: 'Minh bạch điều hành', description: 'Cân bằng giữa chỉ tiêu, đơn vị, phản ánh và văn bản.' },
-  { key: 'feedback-first', name: 'Phản ánh và văn bản', description: 'Đặt kết quả phản ánh và văn bản mới trước số liệu tổng quan.' },
   { key: 'compact', name: 'Chỉ tiêu trọng tâm', description: 'Trang gọn, tập trung vào số liệu và chỉ tiêu nổi bật.' },
   { key: 'documents', name: 'Thông tin và văn bản', description: 'Ưu tiên văn bản công khai bên cạnh kết quả chỉ tiêu.' },
 ] as const;

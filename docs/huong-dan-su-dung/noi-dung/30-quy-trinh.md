@@ -214,6 +214,7 @@ Quy trình dùng khi đến kỳ báo cáo (tháng, quý, 6 tháng hoặc năm) 
 | 3 | Trưởng phòng chủ trì, lãnh đạo UBND | CT-04 hoặc CT-06 | Kiểm tra số liệu, nguồn, minh chứng; bấm `Duyệt` hoặc `Trả lại` | `Đã duyệt`: số liệu chính thức được cập nhật. `Trả lại`: người gửi nhận lý do |
 | 4 | Người gửi báo cáo | DH-02, CT-06 | Báo cáo lại theo lý do trả lại | Báo cáo mới `Chờ duyệt`, quay lại bước 3 |
 | 5 | Hệ thống | — | Tự thông qua báo cáo chờ quá thời hạn duyệt | `Tự thông qua`; ghi trách nhiệm người duyệt |
+| — | Lãnh đạo UBND, quản trị | CT-06 | Ghi nhận số liệu trực tiếp, bấm `Ghi nhận` | `Đã duyệt` ngay, không qua bước 3 |
 
 #### Xác định kỳ và hạn báo cáo
 - Tần suất báo cáo của chỉ tiêu hiện ở ô `Kỳ báo cáo` đầu hồ sơ (CT-06). Hạn báo cáo của một kỳ mặc định là **ngày 20 của tháng cuối kỳ**, ví dụ: Quý I hạn ngày 20/3, 6 tháng đầu năm hạn ngày 20/6, kỳ năm hạn ngày 20/12. Hạn đang áp dụng xem tại thẻ `Nguồn số liệu`, dòng `Hạn báo cáo`.
@@ -249,7 +250,7 @@ Kết quả:
 
 #### Bước 3. Duyệt hoặc trả lại báo cáo
 Người duyệt:
-- Báo cáo của chuyên viên: trưởng phòng của phòng chủ trì. Lãnh đạo UBND cũng được duyệt.
+- Báo cáo của chuyên viên: trưởng phòng của phòng chủ trì. Lãnh đạo UBND và quản trị cũng duyệt được.
 - Báo cáo của trưởng phòng: lãnh đạo UBND hoặc quản trị. Khi trưởng phòng gửi báo cáo, lãnh đạo không nhận thông báo riêng; lãnh đạo xem báo cáo này tại CT-04.
 - Trưởng phòng chỉ thấy và duyệt báo cáo của phòng mình. Không ai được duyệt hoặc trả lại báo cáo do chính mình gửi; tại CT-04, dòng đó ghi "Báo cáo của bạn" thay cho các nút.
 
@@ -278,7 +279,7 @@ Kết quả:
 Báo cáo cũ vẫn lưu trong hồ sơ với nhãn `Trả lại`. Theo dõi kết quả các báo cáo đã gửi tại DH-02, tab `Báo cáo đã gửi`, cột `Kết quả`.
 
 #### Quản trị ghi nhận số liệu trực tiếp
-Từ bản tháng 11/2026, lãnh đạo UBND không ghi số liệu: khi số đã duyệt chưa đúng, lãnh đạo bấm `Yêu cầu cập nhật lại` để người phụ trách gửi lại (CT-06). Quản trị hệ thống có thể nhập số liệu ban đầu bằng Excel tại DL-03.
+Từ bản tháng 11/2026, lãnh đạo UBND không ghi số liệu: khi số đã duyệt chưa đúng, lãnh đạo bấm `Yêu cầu cập nhật lại` để người phụ trách gửi lại (CT-06). Riêng quản trị hệ thống được ghi nhận số liệu ban đầu khi đưa hệ thống vào sử dụng: lập báo cáo như Bước 2, có hai điểm khác: nút mở hộp ghi `Quản trị ghi nhận`, hộp có nút `Ghi nhận` thay cho `Gửi báo cáo`, và ô `Nguồn số liệu` không bắt buộc. Số liệu có hiệu lực ngay với nhãn `Đã duyệt`; `Dòng thời gian` của hồ sơ ghi rõ quản trị ghi nhận. Sau lần ghi nhận này, các báo cáo khác của chỉ tiêu còn đang chờ duyệt không duyệt được nữa (xem khung cảnh báo ở Bước 3).
 
 #### Bước 5. Hệ thống tự thông qua khi quá hạn duyệt
 Báo cáo chờ duyệt quá thời hạn `Tự thông qua báo cáo sau` sẽ được hệ thống tự thông qua. Thời hạn tính từ lúc gửi, mặc định 7 ngày, quản trị viên chỉnh tại Cấu hình (HT-04); đặt 0 để tắt cơ chế này.

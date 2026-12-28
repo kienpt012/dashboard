@@ -12,7 +12,7 @@ const ValidateIfDefined = () => ValidateIf((_object, value) => value !== undefin
 
 export class UpdateSystemSettingDto {
   @ValidateIfDefined()
-  @IsIn(['LEADER', 'OFFICE'], { message: 'Người phân việc phải là Lãnh đạo UBND hoặc Lãnh đạo Văn phòng' })
+  @IsIn(['LEADER', 'OFFICE'], { message: 'Người phân việc phải là Lãnh đạo UBND hoặc Chánh Văn phòng' })
   dispatchMode?: 'LEADER' | 'OFFICE';
 
   @ValidateIfDefined()

@@ -22,7 +22,7 @@ import {
 } from '@prisma/client';
 import { Transform } from 'class-transformer';
 import { IsString, MaxLength, MinLength } from 'class-validator';
-import { type Actor, audit, getActor, resolveReadDepartmentScope } from './access';
+import { type Actor, audit, getActor, isLeadership, resolveReadDepartmentScope } from './access';
 import { ForecastService, probabilityText } from './forecast/service';
 import { approveCandidateById, missingApprovalFields } from './candidates';
 import { JwtAuthGuard } from './common';
@@ -302,7 +302,7 @@ export class CopilotController {
     planner: 'llm' | 'rules',
     command: string,
   ): Promise<CopilotAnswer> {
-    if (actor.role !== Role.LEADER) {
+    if (!isLeadership(actor)) {
       return {
         reply: 'Duyệt chỉ tiêu hàng loạt cần quyền lãnh đạo UBND. Bạn có thể xem và trình từng đề xuất tại màn hình "Đề xuất chỉ tiêu".',
         intent: 'BULK_APPROVE_CANDIDATES',
@@ -459,7 +459,7 @@ export class CopilotController {
       throw new ForbiddenException('Chỉ người ra lệnh mới được xác nhận hành động này');
     }
     // Kiểm tra lại quyền tại thời điểm xác nhận: người vừa bị hạ quyền không được thực thi bản xem trước cũ.
-    if (actor.role !== Role.LEADER) {
+    if (!isLeadership(actor)) {
       throw new ForbiddenException('Bạn không còn quyền duyệt đề xuất chỉ tiêu; hành động không được thực hiện');
     }
     if (action.status !== AgentActionStatus.PROPOSED) {

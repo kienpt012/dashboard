@@ -143,7 +143,7 @@ export class AccountabilityWorker implements OnApplicationBootstrap, OnModuleDes
         continue;
       }
       const evaluation = evaluateTarget({
-        targetValue: target.targetValue, targetText: target.targetText, currentValue: update.value, direction: target.direction, dueDate: target.dueDate,
+        targetValue: target.targetValue, currentValue: update.value, direction: target.direction, dueDate: target.dueDate,
         riskThreshold: threshold, hasReport: true, kind: target.kind, now,
       });
       try {

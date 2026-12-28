@@ -94,7 +94,7 @@ function WorkspaceForUser() {
     if (editing) return false;
     switch (widget.type) {
       case 'sent-notes': return notes.isSuccess && notes.data.sent.length === 0;
-      case 'approvals': return can(me, APPROVERS) && pending.isSuccess && !pending.data.some(item => item.canReview);
+      case 'approvals': return pending.isSuccess && !pending.data.some(item => item.canReview);
       case 'embed': case 'api': return !widget.settings.url;
       default: return false;
     }

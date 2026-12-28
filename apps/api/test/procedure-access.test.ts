@@ -8,11 +8,11 @@ const skip = process.env.PROCEDURE_DB_TEST !== '1';
 
 test('từng đường dẫn nội bộ với từng vai trò, tài khoản bị khoá', { skip }, () => temporary('quyen', async db => {
   const { app, call } = await serve(db);
-  const working = ['ADMIN', 'LEADER', 'CLERK', 'MANAGER', 'STAFF'], reviewing = ['LEADER', 'MANAGER'], ward = 'wards/1.001193';
+  const working = ['ADMIN', 'LEADER', 'CLERK', 'MANAGER', 'STAFF'], reviewing = ['ADMIN', 'LEADER', 'MANAGER'], ward = 'wards/1.001193';
   // Người có quyền nhận mã khác 401, 403: dữ liệu gửi lên cố ý thiếu hoặc không có thật nên không ghi gì.
   const routes: [string, string, readonly string[], number][] = [
     ['GET', 'changes', working, 200], ['GET', 'changes/khong-co', working, 404], ['GET', 'forms', working, 200], ['GET', 'runs', working, 200], ['GET', 'gaps', working, 200],
-    ['GET', 'demand', working, 200], ['GET', 'wards', working, 200], ['GET', ward, working, 200], ['PUT', ward, working, 400], ['GET', 'reports', working, 200], ['POST', 'reports/khong-co/resolve', working, 400],
+    ['GET', 'wards', working, 200], ['GET', ward, working, 200], ['PUT', ward, working, 400], ['GET', 'reports', working, 200], ['POST', 'reports/khong-co/resolve', working, 400],
     ['POST', 'changes/khong-co/approve', reviewing, 400], ['POST', 'changes/khong-co/reject', reviewing, 400], ['POST', 'forms/hkd-1/state', reviewing, 400],
     ['POST', ward + '/publish', reviewing, 400], ['POST', ward + '/restore', reviewing, 400],
   ];

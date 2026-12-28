@@ -26,7 +26,7 @@ import { LinkedIcon, TargetLinkSuggestions } from './TargetLinks';
 import { useAction, useApi } from '@/hooks/useApi';
 import { departmentOptions, frameworkOptions, useDepartments, useFrameworks } from '@/hooks/useRefs';
 import { errorText, http, query, saveBlob } from '@/lib/api';
-import { currentYear, date, dateTime, num, pct, planWithUnit } from '@/lib/format';
+import { currentYear, date, dateTime, num, pct } from '@/lib/format';
 import { frequencyLabel, periodLabel } from '@/lib/periods';
 import { can, IMPORTERS, LEADERSHIP, REPORTERS } from '@/lib/roles';
 import type { Target } from '@/types/core';
@@ -60,7 +60,7 @@ function ResultStatus({ target, mobile }: { target: Target; mobile?: boolean }) 
 }
 
 function planText(target: Target) {
-  return target.targetText ? planWithUnit(target.targetText, target.unit) : unitText(target.targetValue, target.unit);
+  return target.targetText || unitText(target.targetValue, target.unit);
 }
 
 function inSync(target: Target) {
@@ -200,7 +200,7 @@ export default function Targets() {
 
   function rowMenu(target: Target): MenuProps['items'] {
     const items: MenuProps['items'] = [{ key: 'open', icon: <FolderOpenOutlined />, label: 'Mở hồ sơ', onClick: () => navigate(`/admin/targets/${target.id}`) }];
-    if (can(user, REPORTERS) && user.departmentId === target.department.id && (user.role === 'MANAGER' || target.assigneeId === user.id) && target.valueSource === 'MANUAL' && !target.isArchived) {
+    if (can(user, REPORTERS) && (user.role === 'ADMIN' || (user.departmentId === target.department.id && (user.role === 'MANAGER' || target.assigneeId === user.id))) && target.valueSource === 'MANUAL' && !target.isArchived) {
       items.push({ key: 'report', icon: <EditOutlined />, label: 'Báo cáo số liệu', onClick: () => navigate(`/admin/targets/${target.id}?bao-cao=1`) });
     }
     if (!leader) return items;

@@ -44,20 +44,22 @@ Kênh này không tiếp nhận khiếu nại, tố cáo.
 ![Biểu mẫu gửi phản ánh trên máy tính](anh/cc-02-gui.png)
 
 1. **Các tab phản ánh** — chuyển giữa gửi hồ sơ, tra cứu riêng và đọc kết quả đã công khai.
-2. **Nội dung phản ánh** — ghi sự việc, địa điểm và đính kèm minh chứng.
+2. **Nội dung phản ánh** — chọn lĩnh vực, ghi sự việc, địa điểm và đính kèm minh chứng.
 3. **Quy trình và lưu ý** — bốn bước tiếp nhận, phân công, xử lý, trả kết quả; các lưu ý về phạm vi tiếp nhận, thông tin cá nhân và tra cứu bằng hai mã.
 
 #### Khai nội dung và minh chứng
-1. Nhập `Tiêu đề` tóm tắt sự việc và `Nội dung` nêu thời gian, diễn biến, mức độ ảnh hưởng. Bổ sung `Địa điểm` để đơn vị xử lý xác định vị trí.
-2. Nếu có minh chứng, bấm `Kéo thả hoặc bấm để chọn tệp` trong phần `Ảnh, tệp minh chứng`; trên máy tính cũng có thể kéo tệp vào vùng này.
+1. Chọn `Lĩnh vực`: `Hạ tầng, giao thông`, `Môi trường, vệ sinh`, `Thủ tục hành chính`, `An ninh, trật tự`, `An sinh xã hội`, `Văn hóa, giáo dục` hoặc `Nội dung khác`.
+2. Nhập `Tiêu đề` tóm tắt sự việc và `Nội dung` nêu thời gian, diễn biến, mức độ ảnh hưởng. Bổ sung `Địa điểm` để đơn vị xử lý xác định vị trí.
+3. Nếu có minh chứng, bấm `Kéo thả hoặc bấm để chọn tệp` trong phần `Ảnh, tệp minh chứng`; trên máy tính cũng có thể kéo tệp vào vùng này.
 
 ![Khai nội dung phản ánh trên điện thoại 390 × 844|45](anh/cc-02-dien-thoai.png)
 
-1. **Tiêu đề** — tóm tắt sự việc.
+1. **Lĩnh vực và tiêu đề** — xác định nhóm nội dung và tóm tắt sự việc.
 2. **Nội dung, địa điểm** — mô tả đủ thông tin để đơn vị tiếp nhận kiểm tra.
 
 | Trường / tệp | Điều kiện |
 |---|---|
+| `Lĩnh vực` | Bắt buộc chọn một lĩnh vực. |
 | `Tiêu đề` | Bắt buộc, từ 8 đến 200 ký tự. |
 | `Nội dung` | Bắt buộc, từ 20 đến 5.000 ký tự. |
 | `Địa điểm` | Không bắt buộc, tối đa 500 ký tự. |

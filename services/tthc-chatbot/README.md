@@ -63,8 +63,6 @@ Kiểm tra bằng `Invoke-RestMethod http://127.0.0.1:8001/health`. Khi `ready` 
 
 ## Nạp lại kho thủ tục
 
-Trang **Dữ liệu → Kho thủ tục hành chính** ở `/admin/kho-thu-tuc` liệt kê các thủ tục trong kho. Vai trò Quản trị, Lãnh đạo và Văn thư có nút **Cập nhật dữ liệu** để đồng bộ danh mục từ nguồn TTHC và nạp các thay đổi vào ChromaDB.
-
 Để xử lý PDF chi tiết mới, đặt file có tên `chi-tiet-thu-tuc-<mã>-<số>.pdf` vào `huong_dan_thu_tuc/raw_pdfs/` bên trong `TTHC_DATA_DIR`, cấu hình `GEMINI_API_KEY` và tạo lại container nếu vừa thay đổi biến môi trường. Mỗi lượt xử lý tối đa 10 PDF. Giữ bộ `cleaned_markdown` đầy đủ để kho tiếp tục tra cứu được tài liệu đã nạp.
 
 ### Dựng lại toàn bộ chỉ mục

@@ -11,7 +11,7 @@ import { StatusTag, STATUS } from '@/components/Tags';
 import { useApi } from '@/hooks/useApi';
 import { ApiError, http } from '@/lib/api';
 import { can, LEADERSHIP, REPORTERS } from '@/lib/roles';
-import { date, dateTime, num, until, planWithUnit } from '@/lib/format';
+import { date, dateTime, num, until } from '@/lib/format';
 import { frequencyLabel, periodLabel } from '@/lib/periods';
 import type { TargetStatusKey } from '@/types/domain';
 import { DossierContext, useDossier, useDossierRun, type DossierData } from './context';
@@ -42,7 +42,7 @@ function Figures() {
       <div className="figure-row">
         {!stat && <div className="figure">
           <span className="figure-label">{d.direction === 'LOWER_IS_BETTER' ? 'Mức tối đa' : 'Chỉ tiêu giao'}</span>
-          <span className="figure-value">{d.targetText ? planWithUnit(d.targetText, d.unit) : valueText(d.targetValue, d.unit)}</span>
+          <span className="figure-value">{d.targetText || valueText(d.targetValue, d.unit)}</span>
           {d.targetText && <span className="figure-foot">Quy đổi {valueText(d.targetValue, d.unit)}</span>}
         </div>}
         <div className="figure">
@@ -105,7 +105,7 @@ function DossierView({ d }: { d: DossierData }) {
   async function remind() {
     const result = await run(() => http.post<{ sent: number; message: string }>(`/targets/${d.id}/remind`));
     if (result) {
-      if (result.sent) message.success(d.assignee ? `Đã nhắc ${d.assignee.fullName}` : 'Đã nhắc thủ trưởng đơn vị chủ trì');
+      if (result.sent) message.success(d.assignee ? `Đã nhắc ${d.assignee.fullName}` : 'Đã nhắc trưởng phòng chủ trì');
       else message.info(result.message);
     }
   }
@@ -114,7 +114,7 @@ function DossierView({ d }: { d: DossierData }) {
     deskNote.item,
     ...(p.canAssign ? [{ key: 'assign', icon: <UserAddOutlined />, label: d.assignee ? 'Giao lại' : 'Giao chuyên viên', onClick: () => setPeople('assign') }] : []),
     ...(p.canTransfer ? [{ key: 'transfer', icon: <SwapOutlined />, label: 'Chuyển đồng nghiệp', onClick: () => setPeople('transfer') }] : []),
-    ...(p.canReturn ? [{ key: 'return', icon: <UndoOutlined />, label: 'Trả về thủ trưởng', onClick: () => setPeople('return') }] : []),
+    ...(p.canReturn ? [{ key: 'return', icon: <UndoOutlined />, label: 'Trả về trưởng phòng', onClick: () => setPeople('return') }] : []),
     ...(p.canAssign ? [{ key: 'remind', icon: <BellOutlined />, label: 'Nhắc việc', onClick: () => void remind() }] : []),
     ...(p.canRequestExplanation && !d.explanationRequests.some(item => item.status === 'OPEN') ? [{ key: 'explain', icon: <FileSearchOutlined />, label: 'Yêu cầu giải trình', onClick: () => setExplaining(true) }] : []),
   ];
@@ -181,7 +181,7 @@ function DossierView({ d }: { d: DossierData }) {
               </Tooltip>
             ) : (
               <Button type="primary" icon={<SendOutlined />} onClick={() => setReporting({})}>
-                {mobile ? 'Báo cáo' : task ? 'Báo cáo kết quả' : 'Báo cáo số liệu'}
+                {mobile ? 'Báo cáo' : task ? 'Báo cáo kết quả' : me.role === 'ADMIN' ? 'Quản trị ghi nhận' : 'Báo cáo số liệu'}
               </Button>
             ))}
         </>

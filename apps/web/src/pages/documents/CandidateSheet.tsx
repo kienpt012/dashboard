@@ -127,7 +127,7 @@ export function CandidateSheetActions({ documentId, documentCode, verification, 
         const result = await http.post<{ submitted: number }>(`${path}/submit`, {
           recipient, rows, ...(review.action === 'submit' ? { confirmed: true } : {}),
         });
-        message.success(`Đã gửi ${result.submitted} chỉ tiêu đến ${recipient === 'LEADER' ? 'Lãnh đạo UBND' : 'Thủ trưởng đơn vị'}.`);
+        message.success(`Đã gửi ${result.submitted} chỉ tiêu đến ${recipient === 'LEADER' ? 'Lãnh đạo UBND' : 'Trưởng phòng'}.`);
       }
       await invalidate(client, ['/documents', '/candidates', '/my-work', '/workspace', '/notifications', ...(approving ? ['/targets', '/ioc'] : [])]);
       if (approving) onApproved();
@@ -237,12 +237,12 @@ export function CandidateSheetActions({ documentId, documentCode, verification, 
           {!approving && (
             <Radio.Group value={recipient} disabled={sending} onChange={event => setRecipient(event.target.value)}>
               <Radio value="LEADER">Lãnh đạo UBND</Radio>
-              <Radio value="MANAGER">Thủ trưởng đơn vị</Radio>
+              <Radio value="MANAGER">Trưởng phòng</Radio>
             </Radio.Group>
           )}
           <strong>{approving ? `Xác nhận duyệt toàn bộ ${selection.length} chỉ tiêu đã gửi?` :
-            `Xác nhận đã rà soát và gửi ${selection.length} chỉ tiêu đến ${recipient === 'LEADER' ? 'Lãnh đạo UBND' : 'Thủ trưởng đơn vị'}?`}</strong>
-          {!approving && recipient === 'MANAGER' && <div>Mỗi Thủ trưởng nhận các dòng thuộc đơn vị chủ trì của mình.</div>}
+            `Xác nhận đã rà soát và gửi ${selection.length} chỉ tiêu đến ${recipient === 'LEADER' ? 'Lãnh đạo UBND' : 'Trưởng phòng'}?`}</strong>
+          {!approving && recipient === 'MANAGER' && <div>Mỗi Trưởng phòng nhận các dòng thuộc đơn vị chủ trì của mình.</div>}
           {review?.action === 'choose' ? (
             <>
               <Typography.Text type="secondary">Chọn từng dòng để gửi riêng. Để trống để gửi tất cả các dòng đã cập nhật.</Typography.Text>

@@ -255,7 +255,7 @@ function UploadModal({ open, onClose, docNumber }: { open: boolean; onClose: () 
                 </Radio.Group>
               </Form.Item>
               <div>{verify ? 'Trình Văn phòng phân công đối chiếu theo đơn vị.'
-                : 'Kho chung · Chọn Lãnh đạo UBND hoặc Thủ trưởng đơn vị sau khi rà soát.'}</div>
+                : 'Kho chung · Chọn Lãnh đạo UBND hoặc Trưởng phòng sau khi rà soát.'}</div>
             </div>
           )}
         </div>

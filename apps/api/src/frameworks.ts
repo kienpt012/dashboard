@@ -374,7 +374,7 @@ export class FrameworksController {
     const targets = await this.prisma.target.findMany({
       where: { frameworkId: { in: frameworks.map(framework => framework.id) }, isArchived: false, ...(departmentId ? { departmentId } : {}) },
       select: {
-        id: true, frameworkId: true, parentId: true, kind: true, weight: true, currentValue: true, targetValue: true, targetText: true, direction: true,
+        id: true, frameworkId: true, parentId: true, kind: true, weight: true, currentValue: true, targetValue: true, direction: true,
         dueDate: true, lastReportedAt: true, maxScore: true,
         _count: { select: { directives: true, evaluations: true } },
       },
@@ -383,7 +383,7 @@ export class FrameworksController {
     return frameworks.map(framework => {
       const own = targets.filter(target => target.frameworkId === framework.id).map(target => {
         const metric = evaluateTarget({
-          targetValue: target.targetValue, targetText: target.targetText, currentValue: target.currentValue, direction: target.direction, dueDate: target.dueDate,
+          targetValue: target.targetValue, currentValue: target.currentValue, direction: target.direction, dueDate: target.dueDate,
           riskThreshold: threshold, hasReport: Boolean(target.lastReportedAt), kind: target.kind,
         });
         return {

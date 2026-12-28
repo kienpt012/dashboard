@@ -1,9 +1,7 @@
 import { FrameworkKind, TargetDirection, TargetStatus } from '@prisma/client';
-import { meetsTarget } from './target-threshold';
 
 export interface TargetMetricInput {
   targetValue: number;
-  targetText?: string | null;
   currentValue: number;
   direction?: TargetDirection;
   dueDate?: Date | string;
@@ -57,11 +55,15 @@ export function evaluateTarget(input: TargetMetricInput): TargetMetric {
     return { progress: 0, status: pastDue ? TargetStatus.OVERDUE : TargetStatus.NOT_STARTED, completed: false };
   }
 
-  if (meetsTarget(input, input.currentValue)) {
+  const progress = calculateProgress(input.targetValue, input.currentValue, direction);
+  const completed = direction === TargetDirection.LOWER_IS_BETTER
+    ? input.currentValue <= input.targetValue
+    : input.currentValue >= input.targetValue;
+
+  if (completed) {
     return { progress: 100, status: TargetStatus.COMPLETED, completed: true };
   }
 
-  const progress = Math.min(99, calculateProgress(input.targetValue, input.currentValue, direction));
   if (pastDue) {
     return { progress, status: TargetStatus.OVERDUE, completed: false };
   }

@@ -131,14 +131,11 @@ export type AlertItem={
   severity:'critical'|'warning'|'info';
   kind:string;
   title:string;
-  subject?:string;
-  statusText?:string;
   detail:string;
   targetId?:string;
   candidateId?:string;
   departmentName?:string|null;
   at?:string|null;
-  dueDate?:string|null;
 };
 
 export type OverviewDepartment={
@@ -173,8 +170,8 @@ export type WorkEventItem={
   actorName:string;
   note?:string|null;
   createdAt:string;
-  target?:{id:string;code:string;title:string;dueDate?:string|null;lastReportedAt?:string|null}|null;
-  candidate?:{id:string;name:string;autoApproveAt?:string|null}|null;
+  target?:{id:string;code:string;title:string}|null;
+  candidate?:{id:string;name:string}|null;
 };
 
 export type Overview={

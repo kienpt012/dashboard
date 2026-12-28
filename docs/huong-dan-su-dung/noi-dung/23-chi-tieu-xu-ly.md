@@ -42,7 +42,7 @@ Sau khi xử lý, ngăn chi tiết ghi người thực hiện, thời điểm v�
 |---|---|
 | Tạo đề xuất | Quản trị, lãnh đạo, văn thư, trưởng phòng, chuyên viên |
 | Sửa hoặc trình | Quản trị, lãnh đạo, văn thư; trưởng phòng phụ trách đề xuất; người đã tạo đề xuất. Sửa khi `Chưa trình` hoặc `Chờ duyệt`; trình chỉ khi `Chưa trình` |
-| Duyệt hoặc từ chối | Lãnh đạo UBND hoặc thủ trưởng đơn vị chủ trì. Thủ trưởng không duyệt đề xuất do mình tạo. Lãnh đạo Văn phòng được duyệt liên phòng khi được giao phân việc |
+| Duyệt hoặc từ chối | Quản trị, lãnh đạo; trưởng phòng của phòng chủ trì, trừ đề xuất do chính trưởng phòng đó tạo |
 | `Loại` | Văn thư, chỉ đối với kết quả `AI trích xuất` còn `Chưa trình` |
 
 #### Nhập thông tin đề xuất mới
@@ -115,7 +115,7 @@ Người có thẩm quyền có thể duyệt cả đề xuất `Chưa trình` n
 
 ### CT-04 · Duyệt báo cáo
 
-**Đường dẫn:** menu `Chỉ tiêu` › `Duyệt báo cáo` (`/admin/approvals`) · **Vai trò:** Lãnh đạo UBND và thủ trưởng đơn vị. Thủ trưởng chỉ duyệt báo cáo của đơn vị mình.
+**Đường dẫn:** menu `Chỉ tiêu` › `Duyệt báo cáo` (`/admin/approvals`) · **Vai trò:** quản trị hệ thống, lãnh đạo UBND và trưởng phòng; trưởng phòng chỉ duyệt báo cáo của phòng mình.
 
 Kiểm tra số liệu cán bộ gửi trước khi ghi nhận thành kết quả chính thức của chỉ tiêu. Danh sách chỉ gồm báo cáo đang chờ duyệt; báo cáo đã duyệt hoặc trả lại được xem trong **CT-06 · Hồ sơ chỉ tiêu**.
 

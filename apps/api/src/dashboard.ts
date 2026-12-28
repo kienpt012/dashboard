@@ -53,7 +53,7 @@ export class DashboardController {
     const targets = rawTargets.map(target => ({
       ...target,
       ...evaluateTarget({
-        targetValue: target.targetValue, targetText: target.targetText,
+        targetValue: target.targetValue,
         currentValue: target.currentValue,
         direction: target.direction,
         dueDate: target.dueDate,
@@ -148,7 +148,7 @@ export class DashboardController {
     });
     return rows.map(target => {
       const metric = evaluateTarget({
-        targetValue: target.targetValue, targetText: target.targetText,
+        targetValue: target.targetValue,
         currentValue: target.currentValue,
         direction: target.direction,
         dueDate: target.dueDate,

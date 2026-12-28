@@ -3,10 +3,8 @@ import {
   Body,
   Controller,
   Get,
-  HttpCode,
   Optional,
   Post,
-  Query,
   Req,
   ServiceUnavailableException,
   UseGuards,
@@ -17,7 +15,7 @@ import {
 } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
 import type { Request } from 'express';
-import { JwtAuthGuard, Roles, RolesGuard } from './common';
+import { JwtAuthGuard } from './common';
 import { getClientIp, RateLimitService } from './rate-limit';
 import { ProcedureStore } from './procedure-store';
 
@@ -181,35 +179,6 @@ export class ChatbotProxyController {
   @UseGuards(JwtAuthGuard)
   async classify(@Body() dto: ClassifyDto): Promise<unknown> {
     return this.forward('/classify', { content: dto.content });
-  }
-
-  @Get('tthc-data')
-  @UseGuards(JwtAuthGuard)
-  async catalog(@Query('optional') optional?: string) {
-    try {
-      return await this.requestCatalog('/catalog', 'GET');
-    } catch (error) {
-      if (optional === '1' && error instanceof ServiceUnavailableException) return { unavailable: true };
-      throw error;
-    }
-  }
-
-  @Post('tthc-data/update')
-  @HttpCode(202)
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('ADMIN', 'LEADER', 'CLERK')
-  updateCatalog() {
-    return this.requestCatalog('/catalog/update', 'POST');
-  }
-
-  private async requestCatalog(path: string, method: 'GET' | 'POST') {
-    try {
-      const response = await fetch(this.baseUrl + path, { method, signal: AbortSignal.timeout(10_000) });
-      if (response.ok) return await response.json();
-    } catch {
-      // Chuyển lỗi kết nối hoặc phản hồi không hợp lệ thành thông báo chung.
-    }
-    throw new ServiceUnavailableException('Không kết nối được kho dữ liệu thủ tục.');
   }
 
   private async forward(path: string, body: unknown) {

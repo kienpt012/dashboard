@@ -27,11 +27,6 @@ try {
   const year = new Date().getFullYear();
   const target = await prisma.target.create({ data: { code: `QA-FORECAST-${actors.runId}`, title: 'Kiểm thử dự báo thu ngân sách', unit: 'Triệu đồng', targetValue: 100, currentValue: 20, year, dueDate: new Date(Date.UTC(year + 1, 0, 1)), departmentId: actors.departments.secondary.id, frequency: 'MONTHLY' } }); targetId = target.id;
   await request('/forecast', { expected: 401 }); checks.push('Dự báo yêu cầu đăng nhập');
-  const before = await request(`/forecast?year=${year}&scope=all`, { token: leadership });
-  check('Không xếp hạng chỉ tiêu chưa có báo cáo được duyệt', before.withoutData > 0 && !before.items.some(row => row.targetId === targetId));
-  await prisma.progressUpdate.create({
-    data: { targetId, userId: actors.otherManager.id, periodKey: `${year}-M01`, value: 20, reviewStatus: 'APPROVED', reviewedAt: new Date() },
-  });
   for (const token of [manager, staff, viewer]) {
     const mine = await request(`/forecast?year=${year}&scope=mine`, { token });
     check('Dự báo Phòng tôi không có phòng khác', mine.items.every(row => row.departmentId === actors.departments.primary.id));

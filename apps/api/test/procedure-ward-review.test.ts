@@ -50,7 +50,6 @@ test('lớp của phường và báo sai từ người dân', { skip: process.en
   const department = { id: 'phong', code: 'VP', name: 'Văn phòng', isActive: true };
   const actors = Object.fromEntries(Object.values(Role).map(role => [role, { id: role, username: role.toLowerCase(), fullName: 'Người ' + role, role, isActive: true,
     departmentId: department.id, department }])) as Record<string, Actor>;
-  actors.LEADER2 = { ...actors.LEADER, id: 'LEADER2', username: 'leader2', fullName: 'Lãnh đạo thứ hai' };
   await db.department.create({ data: department });
   await db.user.createMany({ data: Object.values(actors).map(({ department: _, ...user }) => ({ ...user, passwordHash: 'x' })) as never });
   passport.use('jwt', { authenticate(this: any, req: any) {
@@ -122,11 +121,10 @@ test('lớp của phường và báo sai từ người dân', { skip: process.en
 
     // Công bố: người khác duyệt, hai người cùng bấm thì một người thắng.
     assert.equal((await call('STAFF', path + '/publish', { expectedVersion: 2 })).status, 403);
-    assert.equal((await call('ADMIN', path + '/publish', { expectedVersion: 2 })).status, 403);
     const own = await call('MANAGER', path + '/publish', { expectedVersion: 2 });
     assert.deepEqual([own.status, own.body.message], [403, 'Người soạn không được tự công bố. Cần một người khác duyệt.']);
     assert.equal((await call('LEADER', path + '/publish', { expectedVersion: 1 })).status, 409);
-    const both = await Promise.all(['LEADER', 'LEADER2'].map(role => call(role, path + '/publish', { expectedVersion: 2 })));
+    const both = await Promise.all(['LEADER', 'ADMIN'].map(role => call(role, path + '/publish', { expectedVersion: 2 })));
     assert.deepEqual(both.map(item => item.status).sort(), [201, 409]);
     const live = both.find(item => item.status === 201)!.body;
     assert.deepEqual([live.version, live.status, live.draft, live.live.number, live.versions.length], [3, 'PUBLISHED', null, 1, 1]);
@@ -150,7 +148,6 @@ test('lớp của phường và báo sai từ người dân', { skip: process.en
     await call('STAFF', path, { expectedVersion: 5, content: { short: 'Đang soạn dở' } }, 'PUT');
     const back = { expectedVersion: 6, number: 1, reason: 'Bản hai thiếu cách gọi' };
     assert.equal((await call('STAFF', path + '/restore', back)).status, 403);
-    assert.equal((await call('ADMIN', path + '/restore', back)).status, 403);
     assert.equal((await call('LEADER', path + '/restore', { ...back, reason: 'ngắn' })).status, 400);
     assert.equal((await call('LEADER', path + '/restore', { ...back, number: 9 })).status, 404);
     assert.equal((await call('LEADER', path + '/restore', { ...back, number: 2 })).status, 409);

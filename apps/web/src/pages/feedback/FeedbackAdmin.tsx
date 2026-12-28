@@ -151,8 +151,9 @@ function ActionModal({ item, action, onClose }: { item: Feedback; action: Action
         }}
         onFinish={values => run.mutate(values)}
       >
+        {/* Người dân đã chọn lĩnh vực thì chỉ hiện gợi ý, không tự thay lựa chọn đó. */}
         {(action === 'triage' || action === 'assign') && ['RECEIVED', 'ASSIGNED'].includes(item.status) &&
-          <FeedbackSuggestion id={item.id} action={action} onSuggestedCategory={prefillCategory} onSuggestedDepartment={prefillDepartment} />}
+          <FeedbackSuggestion id={item.id} action={action} onSuggestedCategory={item.category === 'OTHER' ? prefillCategory : undefined} onSuggestedDepartment={prefillDepartment} />}
         {action === 'triage' && (
           <>
             <Form.Item name="category" label="Nhóm vấn đề" rules={[{ required: true }]}>

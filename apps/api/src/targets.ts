@@ -202,11 +202,7 @@ export class TargetsController {
   private async targetInScope(actor: Actor, id: string) {
     const departmentId = resolveDepartmentScope(actor);
     return this.prisma.target.findFirst({
-      where: {
-        id,
-        ...(departmentId ? { departmentId } : {}),
-        ...(actor.role === Role.STAFF ? { assigneeId: actor.id } : {}),
-      },
+      where: { id, ...(departmentId ? { departmentId } : {}) },
     });
   }
 
@@ -248,7 +244,7 @@ export class TargetsController {
 
         const evaluation = isPublic
           ? evaluateTarget({
-              targetValue: target.targetValue, targetText: target.targetText,
+              targetValue: target.targetValue,
               currentValue: target.currentValue,
               direction: target.direction,
               dueDate: target.dueDate,
@@ -404,7 +400,7 @@ export class TargetsController {
     const evaluated = targets.map(({ _count, ...target }) => ({
       ...target,
       ...evaluateTarget({
-        targetValue: target.targetValue, targetText: target.targetText,
+        targetValue: target.targetValue,
         currentValue: target.currentValue,
         direction: target.direction,
         dueDate: target.dueDate,
@@ -456,7 +452,7 @@ export class TargetsController {
       currentPeriodLabel: keptPeriod(update),
       evidenceCount: _count.evidences,
       autoApproveAt: autoDays > 0 ? new Date(update.createdAt.getTime() + autoDays * 86_400_000) : null,
-      canReview: update.userId !== actor.id && actor.role !== Role.ADMIN,
+      canReview: update.userId !== actor.id,
     }));
   }
 
@@ -504,7 +500,6 @@ export class TargetsController {
   @Roles(...LEADERSHIP_ROLES, Role.MANAGER)
   async create(@Req() req: any, @Body() dto: CreateTargetDto) {
     const actor = getActor(req);
-    if (actor.role === Role.ADMIN && dto.assigneeId) throw new ForbiddenException('Quản trị hệ thống không được giao chuyên viên phụ trách');
     await assertTargetDefinitionAccess(this.prisma, actor, dto);
     const departmentId = dto.departmentId;
     if (!departmentId) throw new BadRequestException('Vui lòng chọn phòng ban phụ trách');
@@ -623,7 +618,7 @@ export class TargetsController {
       throw new BadRequestException('Hạn hoàn thành phải thuộc cùng năm kế hoạch');
     }
     const evaluation = evaluateTarget({
-      targetValue, targetText: target.targetText,
+      targetValue,
       currentValue: target.currentValue,
       direction,
       dueDate,
@@ -843,7 +838,7 @@ export class TargetsController {
 
   @Post(':id/progress')
   @UseGuards(RolesGuard)
-  @Roles(Role.MANAGER, Role.STAFF)
+  @Roles(Role.ADMIN, Role.MANAGER, Role.STAFF)
   async progress(@Param('id') id: string, @Body() dto: ProgressDto, @Req() req: any) {
     const actor = getActor(req);
     assertCanEnterProgress(actor);
@@ -894,7 +889,7 @@ export class TargetsController {
               ...(departmentId ? { departmentId } : {}),
             },
           });
-          if (!currentTarget || currentTarget.assigneeId !== target.assigneeId) {
+          if (!currentTarget) {
             throw new ConflictException('Dữ liệu chỉ tiêu vừa thay đổi. Vui lòng tải lại trước khi gửi báo cáo.');
           }
           const existing = await tx.progressUpdate.findFirst({
@@ -961,7 +956,7 @@ export class TargetsController {
           throw new ConflictException('Dữ liệu chỉ tiêu vừa thay đổi. Vui lòng tải lại trước khi báo cáo.');
         }
         const evaluation = evaluateTarget({
-          targetValue: currentTarget.targetValue, targetText: currentTarget.targetText,
+          targetValue: currentTarget.targetValue,
           currentValue: dto.value,
           direction: currentTarget.direction,
           dueDate: currentTarget.dueDate,
@@ -1030,7 +1025,7 @@ export class TargetsController {
 
   @Patch('updates/:updateId/review')
   @UseGuards(RolesGuard)
-  @Roles(Role.LEADER, Role.MANAGER)
+  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER)
   async review(@Req() req: any, @Param('updateId') updateId: string, @Body() dto: ReviewDto) {
     const actor = getActor(req);
     const departmentId = resolveDepartmentScope(actor);
@@ -1093,7 +1088,7 @@ export class TargetsController {
       throw new ConflictException('Chỉ tiêu đã có số liệu mới. Hãy đối chiếu và yêu cầu người gửi báo cáo lại.');
     }
     const evaluation = evaluateTarget({
-      targetValue: update.target.targetValue, targetText: update.target.targetText,
+      targetValue: update.target.targetValue,
       currentValue: update.value,
       direction: update.target.direction,
       dueDate: update.target.dueDate,

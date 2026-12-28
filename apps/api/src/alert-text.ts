@@ -1,7 +1,7 @@
 export type AlertKind = 'OVERDUE' | 'AT_RISK' | 'MISSING_REPORT' | 'REPORT_PENDING' | 'UNASSIGNED' | 'EXPLANATION_OVERDUE' | 'STALLED' | 'DUE_SOON' | 'PROPOSAL_PENDING';
 
-/** Mô tả ngắn gọn tình trạng cảnh báo (không kèm tên chỉ tiêu). */
-export function alertStatusText(kind: AlertKind, options: { days?: number; period?: string; count?: number } = {}) {
+/** Câu ngắn, tên trước trạng thái; các chi tiết thuộc dòng phụ. */
+export function alertTitle(title: string, kind: AlertKind, options: { days?: number; period?: string; count?: number } = {}) {
   const days = Math.max(0, Math.floor(options.days ?? 0));
   const status: Record<AlertKind, string> = {
     OVERDUE: `quá hạn ${days} ngày`,
@@ -14,10 +14,5 @@ export function alertStatusText(kind: AlertKind, options: { days?: number; perio
     DUE_SOON: `sắp đến hạn${options.period ? ` báo cáo ${options.period}` : ''}`,
     PROPOSAL_PENDING: `đề xuất chờ duyệt ${days} ngày`,
   };
-  return status[kind];
-}
-
-/** Câu ngắn, tên trước trạng thái; các chi tiết thuộc dòng phụ. */
-export function alertTitle(title: string, kind: AlertKind, options: { days?: number; period?: string; count?: number } = {}) {
-  return `${title.trim()} — ${alertStatusText(kind, options)}`;
+  return `${title.trim()} — ${status[kind]}`;
 }

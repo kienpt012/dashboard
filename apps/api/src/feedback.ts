@@ -123,7 +123,7 @@ export class CreatePublicFeedbackDto {
   @Trim() @IsString() @MinLength(LOOKUP_SECRET_MIN_LENGTH) @MaxLength(LOOKUP_SECRET_MAX_LENGTH) lookupSecret!: string;
   @Trim() @IsString() @MinLength(8) @MaxLength(200) title!: string;
   @Trim() @IsString() @MinLength(20) @MaxLength(5000) content!: string;
-  @IsOptional() @IsEnum(FeedbackCategory) category?: FeedbackCategory;
+  @IsEnum(FeedbackCategory) category!: FeedbackCategory;
   @Trim() @IsString() @MinLength(2) @MaxLength(160) submitterName!: string;
   @Trim() @IsString() @Matches(/^(?=(?:\D*\d){9,15}\D*$)\+?[0-9().\-\s]+$/, { message: 'Số điện thoại phải có từ 9 đến 15 chữ số hợp lệ' }) submitterPhone!: string;
   @IsOptional() @Trim() @IsEmail() @MaxLength(180) submitterEmail?: string;
@@ -621,7 +621,7 @@ export class PublicFeedbackController {
               lookupSecretHash,
               title: dto.title.trim(),
               content: dto.content.trim(),
-              category: dto.category ?? FeedbackCategory.OTHER,
+              category: dto.category,
               submitterName: dto.submitterName.trim(),
               submitterPhone: dto.submitterPhone.trim(),
               submitterEmail: dto.submitterEmail?.trim().toLowerCase(),

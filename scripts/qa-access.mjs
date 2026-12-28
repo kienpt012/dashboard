@@ -148,10 +148,7 @@ async function runSuite() {
     },
   });
   checks.push('Chỉ tiêu đã lưu trữ không thể được công bố lại bằng API');
-  const archivedProgress = { value: 10, note: 'Không được báo cáo sau lưu trữ', baseVersion: archivedTarget.data.version };
-  await request(`/targets/${qaTargetId}/progress`, { method: 'POST', token: admin.accessToken, expected: [403], body: archivedProgress });
-  checks.push('Quản trị không được gửi báo cáo kỳ thay đơn vị');
-  await request(`/targets/${qaTargetId}/progress`, { method: 'POST', token: manager.accessToken, expected: [409], body: archivedProgress });
+  await request(`/targets/${qaTargetId}/progress`, { method: 'POST', token: admin.accessToken, expected: [409], body: { value: 10, note: 'Không được báo cáo sau lưu trữ', baseVersion: archivedTarget.data.version } });
   checks.push('Chỉ tiêu lưu trữ không nhận báo cáo mới');
   const restoredTarget = await request(`/targets/${qaTargetId}/unarchive`, { method: 'POST', token: admin.accessToken, expected: [201], body: { reason: 'Khôi phục để xác nhận QA', expectedVersion: archivedTarget.data.version, expectedPublicationVersion: archivedTarget.data.publicationVersion } });
   check('Khôi phục chỉ tiêu trở về nội bộ và yêu cầu công bố lại', restoredTarget.data.isArchived === false && restoredTarget.data.isPublic === false);

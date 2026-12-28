@@ -23,5 +23,5 @@
     "baseUrl": ".",
     "paths": { "@/*": ["src/*"] }
   },
-  "include": ["src", "../api/src/workspace-schema.ts", "../api/src/target-threshold.ts"]
+  "include": ["src", "../api/src/workspace-schema.ts"]
 }

@@ -842,7 +842,7 @@ async function notifySheetApproval(
   for (const [count, ids] of groups) {
     await notifyUsers(tx, ids, {
       kind: 'PROPOSAL_APPROVED', title: `${count} chỉ tiêu đã được duyệt · ${document.docNumber ?? document.code}`,
-      body: `${actor.fullName} đã duyệt bảng chỉ tiêu. Thủ trưởng đơn vị hãy giao chuyên viên phụ trách.`,
+      body: `${actor.fullName} đã duyệt bảng chỉ tiêu. Trưởng phòng hãy giao chuyên viên phụ trách.`,
       link: `/admin/documents/${document.id}`, entityType: 'SourceDocument', entityId: document.id,
       dedupeKey: `sheet-approved:${document.id}:${rows[0].id}`,
     }, actor.id);
@@ -972,7 +972,7 @@ export class CandidateSheetController {
             body.recipient === 'LEADER' || items.every(item => item.proposedById !== uid));
           if (!ids.length) throw new ConflictException(body.recipient === 'LEADER'
             ? 'Chưa có Lãnh đạo UBND khác đang hoạt động.'
-            : `Không có Thủ trưởng đủ điều kiện nhận bảng của ${items[0].responsibleDepartment?.name ?? key}.`);
+            : `Không có Trưởng phòng đủ điều kiện nhận bảng của ${items[0].responsibleDepartment?.name ?? key}.`);
           for (const row of items) {
             const changed = await tx.indicatorCandidate.updateMany({
               where: { id: row.id, version: row.version, status: CandidateStatus.PROPOSED, verificationSheetId: null },
@@ -981,7 +981,7 @@ export class CandidateSheetController {
             });
             if (!changed.count) throw new ConflictException('Dữ liệu vừa thay đổi. Hãy tải lại bảng.');
             await recordWorkEvent(tx, { action: 'PROPOSAL_SUBMITTED', actor, candidateId: row.id,
-              departmentId: row.responsibleDepartmentId, note: `Gửi phụ lục ${document.code} đến ${body.recipient === 'LEADER' ? 'Lãnh đạo UBND' : 'Thủ trưởng đơn vị'} kiểm tra` });
+              departmentId: row.responsibleDepartmentId, note: `Gửi phụ lục ${document.code} đến ${body.recipient === 'LEADER' ? 'Lãnh đạo UBND' : 'Trưởng phòng'} kiểm tra` });
           }
           await notifyUsers(tx, ids, {
             kind: 'PROPOSAL_SUBMITTED', title: `${items.length} chỉ tiêu cần kiểm tra · ${document.docNumber ?? document.code}`,
@@ -1004,7 +1004,7 @@ export class CandidateSheetController {
 
   /** Kiểm tra cả bảng trước khi cấp mã. Mọi dòng và thông báo cùng một giao dịch. */
   @Post('approve')
-  @Roles('LEADER', 'MANAGER')
+  @Roles('ADMIN', 'LEADER', 'MANAGER')
   async approve(@Req() req: any, @Param('id') id: string, @Body() body: SheetRowsDto) {
     const actor = getActor(req);
     const versions = sheetVersions(body.rows);
@@ -1042,7 +1042,7 @@ export class CandidateSheetController {
     const actor = getActor(req);
     const document = await this.loadDocument(id, actor);
     const submitted = status === CandidateStatus.SUBMITTED;
-    if (submitted && (!actor.isActive || !['LEADER', 'MANAGER'].includes(actor.role))) {
+    if (submitted && (!actor.isActive || !['ADMIN', 'LEADER', 'MANAGER'].includes(actor.role))) {
       throw new ForbiddenException('Chỉ người có quyền duyệt mới được tải bảng đã gửi.');
     }
     const setting = submitted ? await dispatchSetting(this.prisma) : undefined;

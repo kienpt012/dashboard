@@ -1,5 +1,5 @@
 import { FileExcelOutlined, PrinterOutlined } from '@ant-design/icons';
-import { App, Button, Card, Col, Dropdown, Empty, Flex, Row, Select, Table, Tooltip, Typography, type TableColumnsType } from 'antd';
+import { App, Button, Card, Col, Empty, Flex, Row, Select, Table, Tooltip, Typography, type TableColumnsType } from 'antd';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { localityTitle, useLocality } from '@/app/locality';
@@ -204,32 +204,6 @@ export default function Reports() {
     }
   }
 
-  // Báo cáo tổng kết theo mẫu Phụ lục 1: gộp mọi bộ chỉ tiêu kế hoạch của năm, số luỹ kế đến hết kỳ được chọn.
-  async function exportSummary(period: string, format: 'xlsx' | 'docx') {
-    setExporting(true);
-    try {
-      const blob = await http.blob(`/exports/summary-report.${format}${query({ period, departmentId: global ? departmentId || undefined : undefined })}`);
-      saveBlob(blob, `bao-cao-tong-ket-${period}.${format}`.toLowerCase());
-    } catch (error) {
-      message.error(errorText(error, 'Không xuất được báo cáo tổng kết'));
-    } finally {
-      setExporting(false);
-    }
-  }
-  const summaryPeriods = (['xlsx', 'docx'] as const).map(format => {
-    const option = (period: string, label: string) => ({
-      key: `${format}-${period}`, label, onClick: () => void exportSummary(period, format),
-    });
-    return {
-      key: format, label: format === 'xlsx' ? 'Excel' : 'Word',
-      children: [
-        option(String(year), `Năm ${year}`),
-        { key: format + '-quarter', label: 'Quý', children: ['I', 'II', 'III', 'IV'].map((name, i) => option(`${year}-Q${i + 1}`, `Quý ${name}`)) },
-        { key: format + '-month', label: 'Tháng', children: Array.from({ length: 12 }, (_, i) => option(`${year}-M${String(i + 1).padStart(2, '0')}`, `Tháng ${i + 1}`)) },
-      ],
-    };
-  });
-
   const statOnly = rows.length > 0 && rows.every(row => row.kind === 'STAT');
   const allColumns: (TableColumnsType<Target>[number] & { hideForStat?: boolean })[] = [
     {
@@ -268,9 +242,6 @@ export default function Reports() {
           <Button icon={<FileExcelOutlined />} loading={exporting} onClick={() => void exportExcel()}>
             Xuất Excel
           </Button>
-          <Dropdown menu={{ items: summaryPeriods }} disabled={exporting}>
-            <Button icon={<FileExcelOutlined />}>Báo cáo tổng kết</Button>
-          </Dropdown>
           <Button
             type="primary"
             icon={<PrinterOutlined />}

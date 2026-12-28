@@ -1,6 +1,6 @@
 import { CheckCircleOutlined, SaveOutlined } from '@ant-design/icons';
 import { useQueryClient } from '@tanstack/react-query';
-import { Alert, App, Button, Card, Checkbox, ColorPicker, Descriptions, Flex, Form, Input, InputNumber, Result, Segmented, Select, Space, Steps, Table, Tag, Typography } from 'antd';
+import { App, Button, Card, Checkbox, ColorPicker, Descriptions, Flex, Form, Input, InputNumber, Result, Segmented, Select, Space, Steps, Table, Tag, Typography } from 'antd';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LOCALITY_KEY } from '@/app/locality';
@@ -69,35 +69,6 @@ function text(value: unknown) {
   return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
-function readHexColor(value: unknown): string {
-  const raw = typeof value === 'string' ? value : (value as { toHexString?: () => string } | null)?.toHexString?.();
-  return raw && /^#[0-9a-f]{6}$/i.test(raw.trim()) ? raw.trim().toLowerCase() : '#1d4ed8';
-}
-
-function parseRgb(hex: string): [number, number, number] {
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function contrastOnWhite(hex: string): number {
-  const [r, g, b] = parseRgb(hex).map(channel => {
-    const s = channel / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  });
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return 1.05 / (luminance + 0.05);
-}
-
-function suggestDarkerColor(hex: string, target = 4.5): string {
-  const [r, g, b] = parseRgb(hex);
-  for (let step = 1; step <= 50; step++) {
-    const factor = 1 - step * 0.02;
-    const candidate = `#${[r, g, b].map(c => Math.max(0, Math.round(c * factor)).toString(16).padStart(2, '0')).join('')}`;
-    if (contrastOnWhite(candidate) >= target) return candidate;
-  }
-  return '#1f2937';
-}
-
 function Wizard({ templates, current }: { templates: Templates; current: Locality }) {
   const { message } = App.useApp();
   const client = useQueryClient();
@@ -106,10 +77,6 @@ function Wizard({ templates, current }: { templates: Templates; current: Localit
   const [settingsForm] = Form.useForm<SettingsShape>();
   const kind = Form.useWatch('kind', form) ?? current.kind;
   const shortName = Form.useWatch('shortName', form) as string | undefined;
-  const primaryColorWatch = Form.useWatch('primaryColor', form);
-  const activeColor = readHexColor(primaryColorWatch ?? current.primaryColor);
-  const contrastRatio = contrastOnWhite(activeColor);
-  const suggestedColor = contrastRatio < 4.5 ? suggestDarkerColor(activeColor) : null;
   const [orgKey, setOrgKey] = useState('');
   const [departments, setDepartments] = useState<Dept[]>([]);
   const [frameworkKeys, setFrameworkKeys] = useState<string[]>([]);
@@ -316,32 +283,7 @@ function Wizard({ templates, current }: { templates: Templates; current: Localit
           <Form.Item name="agencyCode" label="Mã định danh cơ quan">
             <Input />
           </Form.Item>
-          <Form.Item
-            name="primaryColor"
-            label="Màu chủ đạo"
-            extra={
-              suggestedColor && (
-                <Alert
-                  type="warning"
-                  showIcon
-                  style={{ marginTop: 8 }}
-                  title={`Chữ trắng trên màu này chỉ đạt độ tương phản ${contrastRatio.toFixed(1)}:1 (dưới mức 4,5:1).`}
-                  description={
-                    <Space size={8} wrap>
-                      <span>Gợi ý màu đậm hơn:</span>
-                      <Tag
-                        color={suggestedColor}
-                        style={{ cursor: 'pointer', marginInlineEnd: 0 }}
-                        onClick={() => form.setFieldValue('primaryColor', suggestedColor)}
-                      >
-                        {suggestedColor}
-                      </Tag>
-                    </Space>
-                  }
-                />
-              )
-            }
-          >
+          <Form.Item name="primaryColor" label="Màu chủ đạo">
             <ColorPicker showText format="hex" defaultValue="#1d4ed8" disabledAlpha />
           </Form.Item>
           <Form.Item name="address" label="Địa chỉ" className="span-2">

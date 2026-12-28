@@ -318,8 +318,6 @@ export function canEditCandidate(actor: Actor, candidate: { responsibleDepartmen
 /** Người được duyệt hoặc từ chối: lãnh đạo UBND, hoặc trưởng phòng của phòng phụ trách (không tự duyệt đề xuất của mình). */
 export function canDecideCandidate(actor: Actor, candidate: { responsibleDepartmentId: string | null; proposedById: string | null }, setting?: DispatchSetting) {
   if (!actor.isActive) return false;
-  // Quản trị hệ thống không duyệt nghiệp vụ; lượt tự thông qua của hệ thống không đi qua hàm này.
-  if (actor.role === Role.ADMIN) return false;
   if (candidate.proposedById === actor.id && !isLeadership(actor)) return false;
   if (isDispatcher(actor, setting)) return true;
   return Boolean(candidate.responsibleDepartmentId && canSuperviseDepartment(actor, candidate.responsibleDepartmentId));
@@ -635,7 +633,7 @@ export class CandidatesController {
 
   @Post(':id/approve')
   @UseGuards(RolesGuard)
-  @Roles(Role.LEADER, Role.MANAGER)
+  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER)
   async approve(@Req() req: any, @Param('id') id: string, @Body() dto: ApproveCandidateDto) {
     const actor = getActor(req);
     return approveCandidateById(this.prisma, actor, id, {
@@ -650,7 +648,7 @@ export class CandidatesController {
    */
   @Post(':id/merge')
   @UseGuards(RolesGuard)
-  @Roles(Role.LEADER, Role.MANAGER)
+  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER)
   async merge(@Req() req: any, @Param('id') id: string, @Body() dto: MergeCandidateDto) {
     const actor = getActor(req);
     try {
@@ -727,7 +725,7 @@ export class CandidatesController {
 
   @Post(':id/reject')
   @UseGuards(RolesGuard)
-  @Roles(Role.LEADER, Role.MANAGER, Role.CLERK)
+  @Roles(Role.ADMIN, Role.LEADER, Role.MANAGER, Role.CLERK)
   async reject(@Req() req: any, @Param('id') id: string, @Body() dto: RejectCandidateDto) {
     const actor = getActor(req);
     try {

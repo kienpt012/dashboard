@@ -12,8 +12,8 @@ import { frequencyLabel } from '@/lib/periods';
 import type { IndicatorCandidate } from '@/types/core';
 
 const stages = {
-  SUBMITTED: 'Chờ Lãnh đạo Văn phòng', DISPATCHED: 'Chờ tiếp nhận', RECEIVED: 'Chờ phân công',
-  CHECKING: 'Đang đối chiếu', REVIEWED: 'Chờ Thủ trưởng xem xét', CORRECTION: 'Kiến nghị sửa',
+  SUBMITTED: 'Chờ Chánh Văn phòng', DISPATCHED: 'Chờ tiếp nhận', RECEIVED: 'Chờ phân công',
+  CHECKING: 'Đang đối chiếu', REVIEWED: 'Chờ Trưởng phòng xem xét', CORRECTION: 'Kiến nghị sửa',
   RETURNED: 'Đã trả Văn thư', FINALIZED: 'Đã chốt',
 };
 const commands = {
@@ -74,7 +74,7 @@ function SubmitPanel({ documentId, candidates, onSelect, onAdd }: {
   const submit = useAction((rows: IndicatorCandidate[]) => http.post<{ id: string }>(`/verification/${documentId}/submit`, {
     departmentId: rows[0].responsibleDepartmentId,
     rows: rows.map(({ id, version }) => ({ id, version })),
-  }), { refresh, success: 'Đã trình Lãnh đạo Văn phòng', onDone: result => onSelect(result.id) });
+  }), { refresh, success: 'Đã trình Chánh Văn phòng', onDone: result => onSelect(result.id) });
   for (const item of candidates) {
     if (item.status !== 'PROPOSED' || item.verificationSheetId) continue;
     const key = item.responsibleDepartmentId ?? '';
@@ -91,7 +91,7 @@ function SubmitPanel({ documentId, candidates, onSelect, onAdd }: {
         <Flex key={id} justify="space-between" align="center" wrap gap={6}>
           <span>{rows[0].responsibleDepartment?.name ?? 'Chưa phân đơn vị'} · {rows.length} dòng</span>
           {id && <Button size="small" loading={submit.isPending} onClick={() => modal.confirm({
-            title: 'Trình Lãnh đạo Văn phòng · ' + rows[0].responsibleDepartment?.name,
+            title: 'Trình Chánh Văn phòng · ' + rows[0].responsibleDepartment?.name,
             content: <ol style={{ maxHeight: 270, overflowY: 'auto' }}>{rows.map(row => (
               <li key={row.id}>{row.ordinal && `Mục ${row.ordinal} · `}{row.name} · {candidatePlan(row)}</li>
             ))}</ol>,
