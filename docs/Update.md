@@ -104,7 +104,6 @@ Dữ liệu huấn luyện, tệp mô hình và kết quả chấm chi tiết ch
 ## 6. Tài liệu
 
 - [Thiết kế use case](../UC.md) và 8 sơ đồ trong [`docs/uc`](uc/).
-- [Kế hoạch giao diện](requirements/06-ke-hoach-giao-dien.md).
 - [Đánh giá quy trình xử lý văn bản](requirements/07-danh-gia-quy-trinh-xu-ly-van-ban.md).
 - [Nhật ký quyết định](DECISIONS.md): các mã D-0xx nhắc ở trên.
 

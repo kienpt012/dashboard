@@ -546,7 +546,7 @@ Các số D-043 đến D-047 dành cho phần trích xuất văn bản đang là
 
 ## D-043 · 2026-12-02 · Ngưỡng cỡ chữ, bộ lọc hai tầng, ưu tiên cảnh báo và kiểm tra tương phản giao diện
 
-- **Bối cảnh**: rà soát giao diện `apps/web` sau khi hoàn tất phần lớn góp ý G-30…G-34 (`docs/requirements/06-ke-hoach-giao-dien.md`).
+- **Bối cảnh**: rà soát giao diện `apps/web` sau khi hoàn tất phần lớn góp ý G-30…G-34.
 - **Chọn**:
   - **Cỡ chữ Bàn làm việc**: đặt ngưỡng tối thiểu `11px` cho nhãn phụ, thời gian, chú thích và `12px` cho nội dung có nghĩa đọc (`workspace.css`, `desk.css`); gom toàn bộ màu sáng/tối của Bàn làm việc về biến `--ws-*` ở một chỗ, bỏ khối ghi đè ở cuối tệp.
   - **Bộ lọc Danh mục chỉ tiêu**: giữ 4 bộ lọc chính (Tìm kiếm, Năm, Phòng ban, Tình trạng) trên thanh chính để vừa một dòng ở 1366px; đưa các lọc phụ vào nút **Bộ lọc khác** kèm hàng chip lọc và nút **Đặt lại**, giữ nguyên tham số URL cũ.
