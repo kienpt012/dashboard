@@ -44,7 +44,7 @@ test('Báo cáo tổng kết: gộp chỉ tiêu Đảng ủy và cấp trên the
   const updates = [
     update('a', 500, { periodKey: '2026-M06' }),
     update('a', 1408.7, { periodKey: '2026-M09', note: 'Luỹ kế 1.408,7 tỷ/1.133 tỷ' }),
-    update('a', 1500, { periodKey: '2026-M10' }),
+    update('a', 1500, { periodKey: '2026-M10', note: 'Số chốt cả năm.' }),
     update('b', 83.3, { periodKey: '2026', valueText: '5/6 trường', createdAt: new Date('2026-09-20T00:00:00Z') }),
     update('b', 100, { periodKey: '2026', createdAt: new Date('2026-12-20T00:00:00Z') }),
   ];
@@ -58,6 +58,7 @@ test('Báo cáo tổng kết: gộp chỉ tiêu Đảng ủy và cấp trên the
   assert.deepEqual([rows[2].local, rows[2].cumulative, rows[2].note], ['Trên 95%', '5/6 trường', 'Chưa đạt']);
   // Báo cáo năm lấy lượt mới nhất của cả năm.
   assert.equal(summaryRows(targets, updates, '2026')[0].cumulative, '1.500 tỷ');
+  assert.equal(summaryRows(targets, updates, '2026')[0].note, 'Số chốt cả năm; Đạt');
   assert.throws(() => summaryRows(targets, updates, 'sai'));
 });
 

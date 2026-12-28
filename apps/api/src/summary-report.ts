@@ -101,7 +101,7 @@ export function summaryRows(targets: SummaryTarget[], updates: SummaryUpdate[], 
       local: planText(local),
       upper: planText(upper),
       cumulative: update ? update.valueText?.trim() || withUnit(update.value, reported!.unit) : '',
-      note: [update?.note?.trim(), verdict].filter(Boolean).join('; '),
+      note: [update?.note?.trim().replace(/[.;\s]+$/, ''), verdict].filter(Boolean).join('; '),
     };
   });
   // Giữ thứ tự nhóm theo lần xuất hiện đầu, các dòng cùng nhóm đứng liền nhau.
