@@ -663,3 +663,16 @@ Kho vector và tài liệu nguồn nằm ngoài Git, cấu hình bằng `TTHC_DA
 - **Không chọn**: (a) — phụ thuộc vào việc gõ đúng thứ tự; (b) — phải cài thêm và cấp quyền Docker, không biết về migration và không kiểm bản sao lưu.
 - **Căn cứ**: không cài thêm phần mềm; cú pháp, mã hoá tệp và mã thoát có kiểm thử tự động (`scripts/qa-workspace-launchers.test.ts`).
 - **Câu hỏi mở**: sao lưu theo lịch và cất một bản ngoài máy chủ.
+
+## D-050 · 2026-12-28 · Phạm vi từng phần việc trên nhánh `battle-wars`
+
+- **Bối cảnh**: nhánh gộp ba phần việc. Phần xử lý văn bản và phần hỏi đáp mang theo thay đổi về quyền, chức danh, cách tính
+  hoàn thành và cách hiển thị ở những màn hình không thuộc phần đó.
+- **Chọn**: phần văn bản gồm kho văn bản, đọc OCR, trích xuất, đối chiếu bảng chỉ tiêu và mô hình. Phần hỏi đáp gồm hộp hỏi đáp
+  thủ tục và gợi ý phân loại phản ánh. Mọi phần còn lại giữ như `dev/kien`: quyền của Quản trị, chức danh Trưởng phòng và Chánh
+  Văn phòng, cách tính hoàn thành chỉ tiêu, cảnh báo, trang công khai, tìm nhanh, biểu mẫu phản ánh có chọn lĩnh vực.
+- **Không áp dụng trên nhánh này**: báo cáo tổng kết theo Phụ lục 1 (D-026), các mục giao diện ngoài kho văn bản của D-043, màn
+  hình quản lý kho hỏi đáp của D-049.
+- **Quyền ở thao tác mới**: gộp đề xuất và duyệt bảng chỉ tiêu mở cho Quản trị, như quyền duyệt đề xuất sẵn có. Duyệt chuyển, tiếp
+  nhận và chốt bảng đối chiếu vẫn theo vai trong luồng đối chiếu.
+- **Gợi ý phân loại phản ánh**: người dân đã chọn lĩnh vực thì chỉ hiện gợi ý. Hệ thống chỉ điền sẵn khi người dân chọn `Nội dung khác`.

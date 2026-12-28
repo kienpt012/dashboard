@@ -302,10 +302,10 @@ Nội bộ, dưới `/procedure-admin`, `JwtAuthGuard` và `RolesGuard`:
 
 | Đường dẫn | Vai trò |
 | --- | --- |
-| `GET changes`, `GET changes/:id`, `GET forms`, `GET runs`, `GET gaps` | `procedures:read` dành cho Chuyên viên, Văn thư, Thủ trưởng đơn vị, Lãnh đạo UBND, Quản trị hệ thống |
-| `POST changes/:id/approve`, `POST changes/:id/reject` | `procedures:review` dành cho Thủ trưởng đơn vị và Lãnh đạo UBND |
+| `GET changes`, `GET changes/:id`, `GET forms`, `GET runs`, `GET gaps` | `procedures:read`: Chuyên viên, Văn thư, Trưởng phòng, Lãnh đạo, Quản trị |
+| `POST changes/:id/approve`, `POST changes/:id/reject` | `procedures:review`: Trưởng phòng, Lãnh đạo, Quản trị |
 | `GET wards`, `GET wards/:code`, `PUT wards/:code` | `procedures:read` |
-| `POST wards/:code/publish`, `POST wards/:code/restore` | `procedures:review`. Người soạn không được tự công bố bản nháp. |
+| `POST wards/:code/publish`, `POST wards/:code/restore` | `procedures:review`; người công bố khác người soạn |
 | `GET reports`, `POST reports/:id/resolve` | `procedures:read` |
 | `POST forms/:id/state` | `procedures:review` |
 | `GET demand` | `procedures:read` |

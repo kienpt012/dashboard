@@ -51,14 +51,17 @@ Phát triển cùng Claude trên nhánh `claude/quy-trinh-xu-ly-van-ban-v2`, tí
 
 ## 2. Phân quyền
 
+Nhánh `battle-wars` không áp dụng mục này, xem [D-050](DECISIONS.md).
+
 - Quản trị hệ thống không còn duyệt đề xuất chỉ tiêu, duyệt báo cáo kỳ, giao chuyên viên hay đánh giá kỳ.
 - Yêu cầu giải trình chỉ dành cho Lãnh đạo UBND.
 - Chánh và Phó Chánh Văn phòng ngang quyền, dùng chung nhãn "Lãnh đạo Văn phòng".
 - Thống nhất nhãn "Thủ trưởng đơn vị" thay cho "Trưởng phòng".
 - Quyền hiển thị trên giao diện khớp với máy chủ, có kiểm thử cho vai trò quản trị.
-- Chi tiết: [Phân quyền theo tác nhân](PHAN-QUYEN-THEO-TAC-NHAN.md).
 
 ## 3. Giao diện
+
+Nhánh `battle-wars` giữ giao diện của `dev/kien`, trừ kho văn bản.
 
 - **Trang người dân:** làm lại bố cục trang chủ, trang phản ánh và màu sắc.
 - **Khu quản trị:** tinh gọn menu bên, bàn làm việc, trung tâm điều hành, việc của tôi và bảng chỉ tiêu.
@@ -101,7 +104,6 @@ Dữ liệu huấn luyện, tệp mô hình và kết quả chấm chi tiết ch
 ## 6. Tài liệu
 
 - [Thiết kế use case](../UC.md) và 8 sơ đồ trong [`docs/uc`](uc/).
-- [Phân quyền theo tác nhân](PHAN-QUYEN-THEO-TAC-NHAN.md).
 - [Kế hoạch giao diện](requirements/06-ke-hoach-giao-dien.md).
 - [Đánh giá quy trình xử lý văn bản](requirements/07-danh-gia-quy-trinh-xu-ly-van-ban.md).
 - [Nhật ký quyết định](DECISIONS.md): các mã D-0xx nhắc ở trên.

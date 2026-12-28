@@ -45,7 +45,7 @@ chờ người dân. Người xem được xem thông tin theo dõi nhưng nội
 
 #### Phân loại phản ánh mới
 
-Với hồ sơ mới tiếp nhận hoặc đã phân công, kiểm tra gợi ý nhóm vấn đề và đơn vị xử lý. Có thể chọn lại trước khi xác nhận. Khi chưa có gợi ý, chọn thủ công hoặc bấm `Thử lại`.
+Với hồ sơ mới tiếp nhận hoặc đã phân công, kiểm tra gợi ý nhóm vấn đề và đơn vị xử lý. Có thể chọn lại trước khi xác nhận. Khi chưa có gợi ý, chọn thủ công hoặc bấm `Thử lại`. Người dân đã chọn lĩnh vực thì hệ thống chỉ hiện gợi ý, không tự đổi lĩnh vực đó.
 1. Quản trị, lãnh đạo, văn thư hoặc trưởng phòng mở hồ sơ `Mới tiếp nhận` hoặc `Đã phân công`, bấm `Phân loại`.
 2. Chọn `Nhóm vấn đề`, `Mức ưu tiên`; nhập `Ghi chú` từ 3 đến 1.000 ký tự.
 3. Bấm `Xác nhận`. Thao tác này cập nhật phân loại, không đổi trạng thái hồ sơ.
@@ -208,7 +208,7 @@ Nếu xuất hiện `Bản nháp đã thay đổi ở nơi khác`, đọc thông
 
 ### ND-03 · Rà soát thủ tục
 
-Mở `Người dân` › `Rà soát thủ tục` (`/admin/ra-soat-thu-tuc`). Mọi vai trò trừ Người xem đều có thể mở màn hình, lưu nháp và xử lý nội dung người dân báo. Chỉ Lãnh đạo UBND và Thủ trưởng đơn vị được kết luận việc cần rà, khoá hoặc mở mẫu, công bố và quay lại bản cũ.
+**Đường dẫn:** menu `Người dân` › `Rà soát thủ tục` (`/admin/ra-soat-thu-tuc`) · **Vai trò:** mọi vai trò trừ người xem. Kết luận việc cần rà, khoá, mở mẫu, công bố và quay lại bản cũ: quản trị, lãnh đạo, trưởng phòng.
 
 Dùng để theo dõi thay đổi của thủ tục hành chính và văn bản căn cứ, ngừng hoặc mở lại tờ khai điền trên trang, sửa phần nội dung do phường soạn và xử lý nội dung người dân báo chưa đúng.
 
@@ -232,7 +232,7 @@ Dùng để theo dõi thay đổi của thủ tục hành chính và văn bản 
 
 1. **Phần khác nhau** — nội dung đang dùng và nội dung mới. Bấm số hiệu văn bản mới để mở bản gốc.
 2. **Câu trong văn bản** — điều khoản làm phát sinh việc rà.
-3. **Kết luận** — `Từ chối` hoặc `Duyệt`. Chuyên viên, Văn thư và Quản trị hệ thống chỉ xem được kết luận.
+3. **Kết luận** — `Từ chối` hoặc `Duyệt`; chuyên viên và văn thư xem được nhưng không có hai nút này.
 
 1. Mở việc cần rà, đối chiếu từng mục với văn bản gốc.
 2. Nếu phần do phường soạn phải sửa theo, bấm `Xem nội dung của phường` và sửa trước.

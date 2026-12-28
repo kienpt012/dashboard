@@ -5,7 +5,7 @@ dữ liệu nghiệp vụ hoặc do cán bộ báo cáo kèm minh chứng, gom t
 và mọi việc chờ đều có hạn, có người chịu trách nhiệm. Cài cho địa phương nào cũng được: tên đơn vị, cơ cấu tổ chức
 và bộ chỉ tiêu được chọn qua trình thiết lập, không viết cứng trong mã nguồn.
 
-[Bảng kiểm chung trong 60 phút](docs/KIEM_TRA_CHUNG.md) · [Phân quyền theo tác nhân](docs/PHAN-QUYEN-THEO-TAC-NHAN.md)
+[Bảng kiểm chung trong 60 phút](docs/KIEM_TRA_CHUNG.md)
 
 ## Tính năng
 

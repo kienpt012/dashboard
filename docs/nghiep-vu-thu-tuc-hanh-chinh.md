@@ -59,8 +59,8 @@ quầy (Nghị định 385/2026, Điều 26 khoản 2).
 | Người dân, người làm thay | Hỏi, chuẩn bị giấy tờ, điền tờ khai, báo nội dung sai | Không cần tài khoản |
 | Cán bộ hướng dẫn tại quầy | Mở chế độ tại quầy, in phiếu hướng dẫn | Không cần tài khoản |
 | Người rà soát (tư pháp – hộ tịch, địa chính, kinh tế, văn hóa – xã hội) | Rà thay đổi, sửa thẻ tóm tắt, cách gọi, xử lý nội dung người dân báo | Chuyên viên, Văn thư, Thủ trưởng đơn vị, Lãnh đạo UBND, Quản trị hệ thống |
-| Người công bố | Kết luận việc rà, khoá hoặc mở mẫu, công bố bản nháp do người khác soạn, quay lại bản trước | Thủ trưởng đơn vị, Lãnh đạo UBND |
-| Quản trị | Theo dõi nguồn, lịch cập nhật và tình trạng dịch vụ | Quản trị hệ thống |
+| Người công bố | Kết luận việc rà, khoá hoặc mở mẫu, công bố bản nháp do người khác soạn, quay lại bản trước | Trưởng phòng, Lãnh đạo UBND, Quản trị |
+| Quản trị | Theo dõi nguồn, lịch cập nhật, quay lại bản trước | Quản trị |
 
 ## 4. Khái niệm
 
