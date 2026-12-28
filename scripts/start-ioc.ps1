@@ -1501,21 +1501,14 @@ function Initialize-DemoData {
 
   $count = Get-UserCount
   if ($count -gt 0) {
-    # Máy đang dùng bộ dữ liệu mẫu cũ: thay bằng bộ mẫu chính thức hiện hành, có sao lưu trước.
+    # Dữ liệu nhập trên nền bộ mẫu có thể chưa được nhận diện. Luôn hỏi trước khi thay.
     # Dữ liệu thật của địa phương (không có tài khoản mẫu) không bao giờ bị đụng tới.
     $status = Get-IocDataStatus
     $replaceable = $status -and $status.Version -ne $status.Latest -and ($status.State -in @('demo', 'demo-old', 'demo-used'))
     if ($replaceable) {
-      if ($status.State -eq 'demo-used') {
-        Write-Caution "Máy đang dùng bộ dữ liệu mẫu $($status.Version) và ĐÃ có dữ liệu nhập thêm sau khi nạp."
-        Write-Note "Bản này có bộ dữ liệu mẫu mới ($($status.Latest)). Thay thì mọi dữ liệu hiện có sẽ bị xoá (có sao lưu trước)."
-        # Có thể là dữ liệu thật nhập trên nền bộ mẫu: chỉ thay khi người dùng tự gõ đồng ý, không tự đồng ý.
-        $agree = (Test-Interactive) -and (Confirm-IocChoice -Question 'Thay bằng bộ dữ liệu mẫu mới?' -DefaultYes $false)
-      } else {
-        $label = if ($status.State -eq 'demo-old') { 'bộ dữ liệu mẫu đời trước' } else { "bộ dữ liệu mẫu $($status.Version)" }
-        Write-Note "Máy đang dùng $label; bản này có bộ dữ liệu mẫu mới ($($status.Latest))."
-        $agree = if ($status.State -eq 'demo') { $true } else { Confirm-IocChoice -Question 'Thay bằng bộ dữ liệu mẫu mới? Dữ liệu mẫu hiện tại sẽ bị xoá (có sao lưu trước).' -DefaultYes $true -AssumeYes:$Yes }
-      }
+      $label = if ($status.State -eq 'demo-old') { 'bộ dữ liệu mẫu đời trước' } else { "bộ dữ liệu mẫu $($status.Version)" }
+      Write-Caution "Máy đang dùng $label. Thay bằng bộ mẫu $($status.Latest) sẽ xoá cả dữ liệu đã nhập thêm (có sao lưu trước)."
+      $agree = (Test-Interactive) -and (Confirm-IocChoice -Question 'Thay bằng bộ dữ liệu mẫu mới?' -DefaultYes $false)
       if ($agree) {
         Backup-IocDatabase 'truoc-thay-du-lieu-mau'
         $passwords = Get-DemoPasswords
@@ -1523,7 +1516,7 @@ function Initialize-DemoData {
         Write-Ok "Đã thay bằng bộ dữ liệu mẫu $($status.Latest)"
         $script:newAccounts = [pscustomobject]@{ AdminPassword = $passwords.AdminPassword; UserPassword = $passwords.UserPassword }
       } else {
-        Write-Note 'Giữ dữ liệu hiện tại. Muốn dùng bộ mẫu mới sau này: start-ioc.cmd -ResetData.'
+        Write-Note 'Giữ dữ liệu hiện tại.'
       }
       return
     }
